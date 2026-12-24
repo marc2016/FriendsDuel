@@ -1,7 +1,8 @@
 server/target/
-web/node_modules/
+web/node_modules
 web/dist/
 web/src/generated/
 web/test-results/
 web/playwright-report/
 .env
+website/dist/

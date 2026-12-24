@@ -3,9 +3,13 @@ package de.friendsduel.round.estimationduel;
 import de.friendsduel.estimation.EstimationCatalog;
 import de.friendsduel.estimation.EstimationPack;
 import de.friendsduel.estimation.EstimationQuestion;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -17,6 +21,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.estimationduel.EstimationDuelChoices.EstimationDuelPack;
@@ -39,6 +44,16 @@ import org.springframework.stereotype.Component;
 @Component
 class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, EstimationDuel> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Gesucht ist eine Zahl, und alle schätzen gleichzeitig und geheim. Wer am nächsten dran ist, holt die Punkte für sein Team.",
+          List.of(
+              "Eine Frage mit einer Zahl als Antwort erscheint.",
+              "Alle tippen gleichzeitig und geheim ihre Schätzung.",
+              "Die nächste Schätzung holt die Punkte für ihr Team."),
+          Lineup.EVERYONE,
+          5);
+
   static final Duration REVEAL = Duration.ofSeconds(12);
 
   private final EstimationCatalog catalog;
@@ -55,6 +70,11 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   @Override
   public String name() {
     return "Schätzduell";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override
@@ -199,7 +219,7 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
           state.phase() instanceof Estimating
               && state.participates(player)
               && state.estimateOf(player).isEmpty();
-      case BUZZ, SUGGEST, ACCEPT_ANSWER -> false;
+      case BUZZ, SUGGEST, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 
@@ -226,6 +246,29 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
       case Revealing revealing -> Optional.of(revealing.timeLimit());
       case Over over -> Optional.empty();
     };
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(EstimationDuel state, Nickname bot, BotLevel level) {
+    return EstimationDuelBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      EstimationDuel state, Nickname bot, BotLevel level, BotMind mind) {
+    return EstimationDuelBot.thinkingMoveOf(state, bot, level, mind);
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(EstimationDuel state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
   }
 
   @Override

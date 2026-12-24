@@ -100,7 +100,7 @@ class WhoAmIAcceptanceTest {
                   {"pack":"tiere","packName":"Tierreich","questionsPerPlayer":8,"secondsPerTurn":90,"secondsToVote":15,
                    "maxMinutes":20,"basePoints":10,"pointsPerSpareQuestion":2}
                   """));
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode annasTurn = anna.nextViewOfARound();
       assertThat(remainingTimeIn(annasTurn)).isEqualTo(Duration.ofSeconds(90));
       assertThat(playerIn(contentIn(annasTurn), "Anna").get("questionsLeft").asInt()).isEqualTo(8);

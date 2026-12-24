@@ -171,7 +171,7 @@ class InterventionAcceptanceTest {
 
       assertThat(anna.nextRejection().get("message").asString())
           .isEqualTo("Der Punktestand muss danach zwischen 0 und 99 999 liegen.");
-      ben.declareReady();
+      ben.acceptAnnouncement();
       assertThat(pointsOf(anna.nextView(), "RED")).isEqualTo(120);
     }
   }
@@ -205,7 +205,7 @@ class InterventionAcceptanceTest {
       assertThat(anna.nextRejection().get("message").asString())
           .isEqualTo("Gerade läuft kein Abend.");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       ben.nextMessageOfType("roundStarted");
       ben.buzz();
       anna.nextMessageOfType("eveningFinished");
@@ -257,8 +257,8 @@ class InterventionAcceptanceTest {
       anna.addTestRound(10);
       anna.addTestRound(10);
       skipViews(2, anna, ben, cleo);
-      anna.startEvening();
-      skipViews(1, anna, ben, cleo);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben, cleo);
 
       anna.removePlayer("Ben");
 
@@ -279,8 +279,8 @@ class InterventionAcceptanceTest {
         var ben = BrowserConnection.open(port);
         var cleo = BrowserConnection.open(port)) {
       roundBreakOfAnnaInRedAndBenAndCleoInBlue(anna, ben, cleo);
-      anna.declareReady();
-      ben.declareReady();
+      anna.acceptAnnouncement();
+      ben.acceptAnnouncement();
       skipViews(2, anna, ben);
 
       anna.removePlayer("Cleo");
@@ -319,8 +319,8 @@ class InterventionAcceptanceTest {
     anna.addTestRound(10);
     anna.addTestRound(10);
     skipViews(2, anna, ben, cleo);
-    anna.startEvening();
-    skipViews(1, anna, ben, cleo);
+    anna.startEveningPastTheCard();
+    skipViews(2, anna, ben, cleo);
     ben.buzz();
     skipViews(1, anna, ben, cleo);
   }
@@ -343,8 +343,8 @@ class InterventionAcceptanceTest {
     anna.addTestRound(120);
     anna.addTestRound(10);
     skipViews(2, anna, ben);
-    anna.startEvening();
-    skipViews(1, anna, ben);
+    anna.startEveningPastTheCard();
+    skipViews(2, anna, ben);
     buzzer.buzz();
     skipViews(1, anna, ben);
   }
@@ -358,7 +358,7 @@ class InterventionAcceptanceTest {
       anna.addTestRound(10);
     }
     skipViews(rounds, anna, ben);
-    anna.startEvening();
-    skipViews(1, anna, ben);
+    anna.startEveningPastTheCard();
+    skipViews(2, anna, ben);
   }
 }

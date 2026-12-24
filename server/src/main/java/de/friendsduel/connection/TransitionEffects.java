@@ -22,6 +22,8 @@ final class TransitionEffects {
     return effects;
   }
 
+  // Intro and lead run in the round break, so a round starts for the show only as the card of the
+  // round break gives way to it.
   private static boolean startsARound(Room before, Room after) {
     return after.phase() == RoomPhase.ROUND
         && (before.phase() != RoomPhase.ROUND

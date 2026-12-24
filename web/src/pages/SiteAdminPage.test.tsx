@@ -46,12 +46,21 @@ const SETTINGS_CONTROLS = {
   onSaveTmdbApiKey: vi.fn(),
   onRemoveTmdbApiKey: vi.fn(),
   onSwitchTestRound: vi.fn(),
+  onSwitchMusicQuiz: vi.fn(),
+  onSaveLanguageModel: vi.fn(),
+  onRemoveLanguageModel: vi.fn(),
+  onSwitchThinkingBots: vi.fn(),
 }
 
 const NO_KEY_AND_TEST_ROUND_OFF: SiteSettingsView = {
   type: 'siteSettingsView',
   tmdbApiKeySet: false,
   testRoundEnabled: false,
+  musicQuizEnabled: false,
+  languageModelUrl: null,
+  languageModelName: null,
+  languageModelKeySet: false,
+  thinkingBotsEnabled: false,
 }
 
 function detailsOf(code: string) {
@@ -560,7 +569,16 @@ describe('SiteAdminPage', () => {
     const { rerender } = render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -572,7 +590,16 @@ describe('SiteAdminPage', () => {
     rerender(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: true }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: true,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -589,7 +616,16 @@ describe('SiteAdminPage', () => {
     const { rerender } = render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -603,7 +639,16 @@ describe('SiteAdminPage', () => {
     rerender(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: true }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: true,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -616,11 +661,60 @@ describe('SiteAdminPage', () => {
     expect(onSwitchTestRound).toHaveBeenLastCalledWith(false)
   })
 
+  it('switches the music quiz and points to the terms of Deezer', async () => {
+    const user = userEvent.setup()
+    const onSwitchMusicQuiz = vi.fn()
+    const page = (musicQuizEnabled: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: false,
+          musicQuizEnabled,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onSwitchMusicQuiz={onSwitchMusicQuiz}
+      />
+    )
+    const { rerender } = render(page(false))
+    const musicQuiz = screen.getByRole('switch', { name: 'Musikquiz' })
+    expect(musicQuiz).not.toBeChecked()
+    expect(screen.getByRole('link', { name: 'Bedingungen von Deezer' })).toHaveAttribute(
+      'href',
+      'https://developers.deezer.com/guidelines',
+    )
+
+    await user.click(musicQuiz)
+    expect(onSwitchMusicQuiz).toHaveBeenLastCalledWith(true)
+    rerender(page(true))
+    expect(screen.getByRole('switch', { name: 'Musikquiz' })).toBeChecked()
+    await user.click(screen.getByRole('switch', { name: 'Musikquiz' }))
+
+    expect(onSwitchMusicQuiz).toHaveBeenLastCalledWith(false)
+  })
+
   it('says whether a TMDB key is set as the server sends it', () => {
     const page = (tmdbApiKeySet: boolean) => (
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -643,7 +737,16 @@ describe('SiteAdminPage', () => {
     render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: true, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: true,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -668,7 +771,16 @@ describe('SiteAdminPage', () => {
     const page = (tmdbApiKeySet: boolean) => (
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -744,7 +856,16 @@ describe('SiteAdminPage', () => {
       <SiteAdminPage
         rooms={[]}
         overviewCurrent={false}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: true, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: true,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -789,7 +910,16 @@ describe('SiteAdminPage', () => {
     const page = (tmdbApiKeySet: boolean) => (
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+          languageModelUrl: null,
+          languageModelName: null,
+          languageModelKeySet: false,
+          thinkingBotsEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -829,5 +959,73 @@ describe('SiteAdminPage', () => {
     expect(within(key).getByRole('alert')).toHaveTextContent('Das darf nur der Hauptadmin.')
     expect(screen.getAllByRole('alert')).toHaveLength(1)
     expect(within(key).queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('saves the language model for thinking bots and empties only the key field', async () => {
+    const user = userEvent.setup()
+    const onSaveLanguageModel = vi.fn()
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={NO_KEY_AND_TEST_ROUND_OFF}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onSaveLanguageModel={onSaveLanguageModel}
+      />,
+    )
+    const form = screen.getByRole('form', { name: 'Sprachmodell' })
+    expect(form).toHaveTextContent('Kein Sprachmodell eingerichtet.')
+    expect(screen.getByRole('switch', { name: 'KI-Bots' })).toBeDisabled()
+
+    await user.type(within(form).getByLabelText('Adresse'), ' http://ollama:11434/v1 ')
+    await user.type(within(form).getByLabelText('Modell'), 'llama3.2')
+    await user.type(within(form).getByLabelText('API-Schlüssel'), 'geheim')
+    await user.click(within(form).getByRole('button', { name: 'Sprachmodell speichern' }))
+
+    expect(onSaveLanguageModel).toHaveBeenCalledWith('http://ollama:11434/v1', 'llama3.2', 'geheim')
+    expect(within(form).getByLabelText('API-Schlüssel')).toHaveValue('')
+    expect(within(form).getByLabelText('Modell')).toHaveValue('llama3.2')
+  })
+
+  it('shows the set up language model, removes it and switches thinking bots', async () => {
+    const user = userEvent.setup()
+    const onRemoveLanguageModel = vi.fn()
+    const onSwitchThinkingBots = vi.fn()
+    const modelSet: SiteSettingsView = {
+      ...NO_KEY_AND_TEST_ROUND_OFF,
+      languageModelUrl: 'https://api.example.org/v1',
+      languageModelName: 'klein',
+      languageModelKeySet: true,
+    }
+    const page = (problem?: string) => (
+      <SiteAdminPage
+        rooms={[]}
+        problem={problem}
+        siteSettings={modelSet}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onRemoveLanguageModel={onRemoveLanguageModel}
+        onSwitchThinkingBots={onSwitchThinkingBots}
+      />
+    )
+    const { rerender } = render(page())
+    const form = screen.getByRole('form', { name: 'Sprachmodell' })
+    expect(form).toHaveTextContent('Eingerichtet: klein bei https://api.example.org/v1')
+    expect(within(form).getByLabelText('API-Schlüssel')).toHaveAttribute(
+      'placeholder',
+      'bleibt, wenn leer',
+    )
+
+    await user.click(screen.getByRole('switch', { name: 'KI-Bots' }))
+    expect(onSwitchThinkingBots).toHaveBeenCalledWith(true)
+
+    await user.click(within(form).getByRole('button', { name: 'Sprachmodell entfernen' }))
+    expect(onRemoveLanguageModel).toHaveBeenCalledOnce()
+    rerender(page('Bitte gib eine Adresse mit http:// oder https:// und ein Modell an.'))
+    expect(within(form).getByRole('alert')).toHaveTextContent('Bitte gib eine Adresse')
   })
 })

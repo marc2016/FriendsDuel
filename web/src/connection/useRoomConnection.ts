@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { rememberAccountFrom, resumeAccountMessage, type SignedInPlayer } from '@/account/account'
+import {
+  bestOffset,
+  RESYNC_MILLIS,
+  sampleOf,
+  SAMPLE_SPACING_MILLIS,
+  SAMPLES_ON_CONNECT,
+  SAMPLES_ON_RESYNC,
+  withSample,
+  type ClockSample,
+} from '@/connection/clockSync'
 import { entrancesBetween, NO_ENTRANCES, type Entrances } from '@/connection/entrances'
 import {
   closeWithoutAbortingHandshake,
@@ -8,6 +18,7 @@ import {
   sendOver,
   serverUrl,
 } from '@/connection/socket'
+import { isMovement, tellMovement } from '@/connection/movements'
 import { scoresIn, type PreviousScores } from '@/connection/previousScores'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import { isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
@@ -18,20 +29,24 @@ import {
   moveToSpectatorAddressOf,
   watchedRoomCode,
 } from '@/lib/invitation'
+import { libraryPlace } from '@/lib/libraryAddress'
 import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
 import type {
+  AiProvidersView,
+  CatalogGame,
   ClientMessageUnion,
   LeaderboardView,
   ProfileView,
   RoomFound,
   RoomView,
   ServerMessageUnion,
+  Waved,
 } from '@/generated/messages'
 
 // A change of the room may come from anyone, so it leaves a rejection of the viewer's action shown.
 function changesTheRoom(message: ServerMessageUnion) {
-  return message.type === 'roomView' || isShowMoment(message)
+  return message.type === 'roomView' || message.type === 'waved' || isShowMoment(message)
 }
 
 // A new profile action makes the notice about the previous one stale.
@@ -43,7 +58,7 @@ const PROFILE_ACTIONS: ReadonlySet<ClientMessageUnion['type']> = new Set([
 
 // The phase and the round of a room; a rejection belongs to the stage in which its action was taken.
 function stageOf(view: RoomView | undefined) {
-  return view && `${view.phase}:${view.match?.round.number ?? ''}`
+  return view && `${view.phase}:${view.match?.round?.number ?? ''}`
 }
 
 export function useRoomConnection() {
@@ -55,6 +70,7 @@ export function useRoomConnection() {
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
   const [entrances, setEntrances] = useState<Entrances>(NO_ENTRANCES)
   const [previousScores, setPreviousScores] = useState<PreviousScores>({})
+  const [wave, setWave] = useState<Waved>()
   const [foundRoom, setFoundRoom] = useState<RoomFound>()
   const [invitationPending, setInvitationPending] = useState(
     () => Boolean(invitedRoomCode()) && !isProfileAddress() && !isLeaderboardAddress(),
@@ -64,6 +80,9 @@ export function useRoomConnection() {
   const [account, setAccount] = useState<SignedInPlayer>()
   const [profile, setProfile] = useState<ProfileView>()
   const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
+  const [games, setGames] = useState<CatalogGame[]>()
+  const [aiProviders, setAiProviders] = useState<AiProvidersView>()
+  const [checkingAiKey, setCheckingAiKey] = useState(false)
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
   const unansweredAction = useRef<ClientMessageUnion['type']>(undefined)
@@ -73,6 +92,28 @@ export function useRoomConnection() {
     let showMomentsSoFar = 0
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
+    let clockSamples: ClockSample[] = []
+    let clockSyncs: ReturnType<typeof setTimeout>[] = []
+    let resync: ReturnType<typeof setInterval> | undefined
+
+    function stopSyncingClock() {
+      clockSyncs.forEach(clearTimeout)
+      clockSyncs = []
+      clearInterval(resync)
+    }
+
+    // A few samples spread out, so that one delayed by chance does not decide the offset.
+    function syncClock(over: WebSocket, samples: number) {
+      for (let sample = 0; sample < samples; sample++) {
+        clockSyncs.push(
+          setTimeout(() => {
+            if (over.readyState === WebSocket.OPEN) {
+              over.send(JSON.stringify({ type: 'syncClock', deviceTime: Date.now() }))
+            }
+          }, sample * SAMPLE_SPACING_MILLIS),
+        )
+      }
+    }
 
     function stopSpectating() {
       watchUnanswered.current = false
@@ -95,6 +136,9 @@ export function useRoomConnection() {
         }
         setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
         stageOfOwnAction.current = undefined
+        stopSyncingClock()
+        syncClock(connection, SAMPLES_ON_CONNECT)
+        resync = setInterval(() => syncClock(connection, SAMPLES_ON_RESYNC), RESYNC_MILLIS)
         const resumeAccount = resumeAccountMessage()
         if (resumeAccount) {
           resumeUnanswered = true
@@ -121,11 +165,15 @@ export function useRoomConnection() {
           invitationUnanswered = true
           sendNow({ type: 'findRoom', code })
         }
+        if (libraryPlace()) {
+          sendNow({ type: 'showGameCatalog' })
+        }
       })
       const forgetShownRoom = () => {
         previousView = undefined
         setRoom(null)
         setFoundRoom(undefined)
+        setAiProviders(undefined)
       }
       const forgetRoom = () => {
         forgetSessionKey()
@@ -135,6 +183,28 @@ export function useRoomConnection() {
         stageOfOwnAction.current !== undefined && stageOfOwnAction.current !== shownStage.current
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
+        // The answer to a clock sync answers no action and changes no room.
+        if (message.type === 'clockSynced') {
+          clockSamples = withSample(
+            clockSamples,
+            sampleOf(message.deviceTime, message.serverTime, Date.now()),
+          )
+          const offset = bestOffset(clockSamples)
+          if (offset !== undefined) {
+            setServerClockOffset(offset)
+          }
+          return
+        }
+        // Movements come many times a second and go straight to the picture that shows them.
+        if (isMovement(message)) {
+          tellMovement(message.effect)
+          return
+        }
+        // The catalog may come unasked, right before the rejection of a game no longer on offer.
+        if (message.type === 'gameCatalog') {
+          setGames(message.games)
+          return
+        }
         if (resumeUnanswered && (message.type === 'signedIn' || message.type === 'signedOut')) {
           resumeUnanswered = false
           setAccount(rememberAccountFrom(message))
@@ -146,6 +216,7 @@ export function useRoomConnection() {
           setProblem(
             message.type === 'rejected' && !answersAnEarlierStage() ? message.message : undefined,
           )
+          setCheckingAiKey(false)
           stageOfOwnAction.current = undefined
           answeredAction = unansweredAction.current
           unansweredAction.current = undefined
@@ -166,7 +237,10 @@ export function useRoomConnection() {
           setInvitationPending(false)
           setNotice(undefined)
           setRoom(message)
-          setServerClockOffset(message.serverTime - Date.now())
+          // Until the clock is synced, the time the view was sent is the best guess.
+          if (clockSamples.length === 0) {
+            setServerClockOffset(message.serverTime - Date.now())
+          }
           setShowMoments([])
           setEntrances(entrancesBetween(previousView, message))
           setPreviousScores(scoresIn(previousView))
@@ -178,6 +252,8 @@ export function useRoomConnection() {
         } else if (isShowMoment(message)) {
           const numbered = { id: ++showMomentsSoFar, moment: message }
           setShowMoments((earlier) => [...earlier, numbered])
+        } else if (message.type === 'waved') {
+          setWave(message)
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'signedIn' || message.type === 'signedOut') {
@@ -190,6 +266,8 @@ export function useRoomConnection() {
           if (answeredAction === 'changePassword') {
             setNotice('Dein Passwort ist geändert. Alle anderen Geräte sind abgemeldet.')
           }
+        } else if (message.type === 'aiProvidersView') {
+          setAiProviders(message)
         } else if (message.type === 'leaderboardView') {
           setLeaderboard(message)
         } else if (message.type === 'roomFound') {
@@ -215,7 +293,9 @@ export function useRoomConnection() {
         }
       })
       connection.addEventListener('close', () => {
+        stopSyncingClock()
         if (!givenUp) {
+          setCheckingAiKey(false)
           nextAttempt = setTimeout(connect, RECONNECT_DELAY_MILLIS)
         }
       })
@@ -225,6 +305,7 @@ export function useRoomConnection() {
     return () => {
       givenUp = true
       clearTimeout(nextAttempt)
+      stopSyncingClock()
       closeWithoutAbortingHandshake(connection)
     }
   }, [])
@@ -236,7 +317,11 @@ export function useRoomConnection() {
     }
     unansweredAction.current = message.type
     stageOfOwnAction.current = shownStage.current
-    sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
+    setCheckingAiKey(message.type === 'saveAiKey')
+    sendOver(socket.current, message, () => {
+      setCheckingAiKey(false)
+      setProblem(NO_CONNECTION)
+    })
   }, [])
 
   // A connection that is not open yet asks to watch by itself once it opens, from the address.
@@ -249,12 +334,22 @@ export function useRoomConnection() {
     }
   }, [])
 
+  // A connection that is not open yet asks by itself once it opens, from the address.
+  const showGameCatalog = useCallback(() => {
+    if (socket.current?.readyState === WebSocket.OPEN) {
+      socket.current.send(JSON.stringify({ type: 'showGameCatalog' } satisfies ClientMessageUnion))
+    }
+  }, [])
+
+  const dismissProblem = useCallback(() => setProblem(undefined), [])
+
   return {
     room,
     serverClockOffset,
     showMoments,
     entrances,
     previousScores,
+    wave,
     foundRoomCode: foundRoom?.code,
     foundRoomLook: foundRoom?.look,
     pendingInvitationCode: invitationPending ? invitedRoomCode() : undefined,
@@ -264,6 +359,11 @@ export function useRoomConnection() {
     account,
     profile,
     leaderboard,
+    games,
+    aiProviders,
+    checkingAiKey,
+    showGameCatalog,
+    dismissProblem,
     send,
     watch,
   }

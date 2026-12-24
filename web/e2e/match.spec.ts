@@ -9,6 +9,7 @@ import {
   playersIn,
   roundStartBandOf,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -24,7 +25,7 @@ test('two phones in different teams play an evening of one test round up to the 
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 30)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
@@ -78,7 +79,7 @@ test('a phone whose clock is minutes off shows the same remaining time as anothe
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 30)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('timer', { name: 'Restzeit' })).toBeVisible()
   await expect(anna.getByRole('timer', { name: 'Restzeit' })).toBeVisible()
 
@@ -110,10 +111,17 @@ test('the game frame fits a 360 × 640 phone and shows the same state without mo
   await expect(playersIn(anna, 'Blau')).toHaveText(['Maximilian-Alexander'])
   await addTestRound(anna, 30)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
-  await expect(anna.getByText('Runde 1 von 1', { exact: true })).toHaveCSS('animation-name', 'pop')
-  await expect(ben.getByText('Runde 1 von 1', { exact: true })).toHaveCSS('animation-name', 'none')
+  // The name of the game and the number of the round pop in together.
+  await expect(anna.getByText('Runde 1 von 1', { exact: true }).locator('..')).toHaveCSS(
+    'animation-name',
+    'pop',
+  )
+  await expect(ben.getByText('Runde 1 von 1', { exact: true }).locator('..')).toHaveCSS(
+    'animation-name',
+    'none',
+  )
   for (const page of [anna, ben]) {
     await expect(scoreboardOf(page)).toBeInViewport()
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeInViewport()
@@ -144,7 +152,7 @@ test('a phone that reloads the result shows the same result without replaying th
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await expect(scoreboardOf(anna).getByText('30')).toHaveCSS('animation-name', 'pop')
 
@@ -169,7 +177,7 @@ test('a new round is announced by a band with a countdown while the buzzer stays
   await addTestRound(anna, 10)
   await addTestRound(anna, 20)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben]) {
     await expect(roundStartBandOf(page)).toHaveText(/RUNDE 1 von 2/)
@@ -182,6 +190,8 @@ test('a new round is announced by a band with a countdown while the buzzer stays
 
   await anna.reload()
 
+  // Red has nobody but Anna, so that the evening pauses as soon as her page is gone.
+  await anna.getByRole('button', { name: 'Fortsetzen' }).click()
   await expect(anna.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
   // Not a wait for the band: a reloaded page joins the round after its start and must not show it.
   await expect(roundStartBandOf(anna)).toHaveCount(0)
@@ -273,7 +283,7 @@ test('a buzz sends a shockwave out of the buzzer, lets the edge glow in the team
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 10)
   await addTestRound(anna, 20)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
   for (const page of [anna, ben]) {

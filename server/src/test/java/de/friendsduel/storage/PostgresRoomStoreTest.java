@@ -10,13 +10,16 @@ import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomLook;
 import de.friendsduel.room.SavedRoom;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
@@ -29,6 +32,8 @@ import java.util.Optional;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
@@ -59,6 +64,23 @@ class PostgresRoomStoreTest {
   }
 
   @Test
+  void aRoomOnTheCardBeforeItsFirstRoundComesBackWithoutARoundAndWithWhoHasAccepted() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(
+                ANNA, "surveyBoard", ROUND_TYPES.defaultSettingsOf(SURVEY_BOARD))
+            .startedBy(ANNA, start, 7, ROUND_TYPES)
+            .withReadyDeclaredBy(BEN, start.plusSeconds(4), ROUND_TYPES);
+    Instant savedAt = start.plusSeconds(5);
+
+    store.save(room, savedAt);
+
+    assertThat(store.all()).containsExactly(new SavedRoom(room, savedAt));
+  }
+
+  @Test
   void aRoomInTeamPlayOfASurveyBoardComesBackWithTheSameBoardPotStrikesAndCorrectionPoint() {
     Instant start = Instant.parse("2026-11-28T20:00:00Z");
     Room room =
@@ -70,6 +92,7 @@ class PostgresRoomStoreTest {
                         .withPlaylistEntryAddedBy(
                             ANNA, "surveyBoard", ROUND_TYPES.defaultSettingsOf(SURVEY_BOARD))
                         .startedBy(ANNA, start, 7, ROUND_TYPES)
+                        .withNextRoundStartedBy(ANNA, start, ROUND_TYPES)
                         .withRoundWakeUpIfDue(start.plusSeconds(3))
                         .room(),
                     RoundAction.BUZZ,
@@ -168,6 +191,32 @@ class PostgresRoomStoreTest {
   }
 
   @Test
+  void aRoomSavedPausedBeforePausesKeptTheirGreetingsComesBackWithoutGreetings() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(roomInARunningRound(savedAt), savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    ((ObjectNode) saved.at("/room/match/pauses")).remove("greetings");
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> assertThat(restored.room().match().pauses().greetings()).isEmpty());
+  }
+
+  @Test
+  void aRoomInTheAnimatedLookComesBackInTheAnimatedLook() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(
+        Room.openedBy("ABCDE", ANNA, Team.RED).withLookSetBy(ANNA, RoomLook.ANIMATED), savedAt);
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.ANIMATED));
+  }
+
+  @Test
   void aRoomSavedBeforeRoomsKeptTheirNumberOfPlacesComesBackWithTwelvePlaces() {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
@@ -180,17 +229,6 @@ class PostgresRoomStoreTest {
     assertThat(store.all())
         .singleElement()
         .satisfies(restored -> assertThat(restored.room().maxPlayers()).isEqualTo(12));
-  }
-
-  @Test
-  void aRoomInComicPopComesBackInComicPop() {
-    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
-    store.save(
-        Room.openedBy("ABCDE", ANNA, Team.RED).withLookSetBy(ANNA, RoomLook.COMIC_POP), savedAt);
-
-    assertThat(store.all())
-        .singleElement()
-        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.COMIC_POP));
   }
 
   @Test
@@ -208,12 +246,13 @@ class PostgresRoomStoreTest {
         .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PIXEL));
   }
 
-  @Test
-  void aRoomSavedWithALookNoLongerOfferedComesBackWithTheLookPixel() {
+  @ParameterizedTest
+  @ValueSource(strings = {"primetime", "comic-pop", "retro"})
+  void aRoomSavedWithALookNoLongerOfferedComesBackWithTheLookPixel(String look) {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
     ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
-    ((ObjectNode) saved.get("room")).put("look", "retro");
+    ((ObjectNode) saved.get("room")).put("look", look);
     jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
         .params(JSON.writeValueAsString(saved), "ABCDE")
         .update();
@@ -314,15 +353,16 @@ class PostgresRoomStoreTest {
   }
 
   private static Room roomInARunningRound(Instant savedAt) {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    RoundStarter startsTimedRound =
+        (entry, roundStart) ->
+            new Round<>(TIMED_ROUND, TIMED_ROUND.start(new Settings(), roundStart));
     return Room.openedBy("ABCDE", ANNA, Team.RED)
         .joinedBy(BEN, Team.BLUE)
         .withPlaylistEntryAddedBy(ANNA, "timedRound", Map.of())
         .withMultiplierSetBy(ANNA, 0, 3)
-        .startedBy(
-            ANNA,
-            Instant.parse("2026-11-28T20:00:00Z"),
-            7,
-            (entry, start) -> new Round<>(TIMED_ROUND, TIMED_ROUND.start(new Settings(), start)))
+        .startedBy(ANNA, start, 7, startsTimedRound)
+        .withNextRoundStartedBy(ANNA, start, startsTimedRound)
         .withPlayerAway(BEN, savedAt);
   }
 
@@ -340,6 +380,18 @@ class PostgresRoomStoreTest {
     @Override
     public String name() {
       return "Runde mit Zeitlimit";
+    }
+
+    @Override
+    public RoundTypePresentation presentation() {
+      return new RoundTypePresentation(
+          "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.",
+          List.of(
+              "Eine Runde nur für Tests beginnt.",
+              "Jeder spielt nach ihren Regeln.",
+              "Am Ende gibt es Punkte."),
+          Lineup.EVERYONE,
+          1);
     }
 
     @Override

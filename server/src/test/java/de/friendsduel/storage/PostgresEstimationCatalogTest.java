@@ -26,6 +26,27 @@ class PostgresEstimationCatalogTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final int ALL_QUESTIONS = 806;
+  private static final List<String> SWITCHED_OFF =
+      List.of(
+          "est-de-0052",
+          "est-de-0053",
+          "est-de-0078",
+          "est-de-0084",
+          "est-gt-0003",
+          "est-gt-0007",
+          "est-gt-0008",
+          "est-gt-0012",
+          "est-gt-0013",
+          "est-gt-0087",
+          "est-gt-0161",
+          "est-gt-0184",
+          "est-gt-0185",
+          "est-wn-0060",
+          "est-wn-0179",
+          "est-wn-0180",
+          "est-wn-0181");
+  private static final int ENABLED_QUESTIONS = ALL_QUESTIONS - SWITCHED_OFF.size();
+  private static final int ENABLED_IN_WELT_NATUR = 196;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final JdbcClient jdbc = JdbcClient.create(database.migratedDataSource());
@@ -34,17 +55,31 @@ class PostgresEstimationCatalogTest {
       new PostgresEstimationCatalog(jdbc, JSON, time, new Random(1));
 
   @Test
-  void onTheFirstStartTheCatalogHoldsAllReviewedQuestionsOfThe4PacksEnabled() {
+  void
+      onTheFirstStartTheCatalogHoldsAllReviewedQuestionsOfThe4PacksEnabledExceptThoseSwitchedOff() {
     assertThat(
             jdbc.sql("SELECT pack, count(*) FROM estimation_questions WHERE enabled GROUP BY pack")
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("deutschland", 206),
-            entry("welt-natur", 200),
+            entry("deutschland", 202),
+            entry("welt-natur", ENABLED_IN_WELT_NATUR),
             entry("alltag-essen", 201),
-            entry("geschichte-technik", 199));
+            entry("geschichte-technik", 190));
     assertThat(questionsInTheDatabase()).isEqualTo(ALL_QUESTIONS);
+  }
+
+  @Test
+  void theQuestionsSwitchedOffForTheContentRuleStayInTheCatalogButAreNeverPicked() {
+    assertThat(
+            jdbc.sql("SELECT id FROM estimation_questions WHERE NOT enabled")
+                .query(String.class)
+                .list())
+        .containsExactlyInAnyOrderElementsOf(SWITCHED_OFF);
+    assertThat(catalog.pick(Optional.empty(), ALL_QUESTIONS, Set.of()))
+        .hasSize(ENABLED_QUESTIONS)
+        .extracting(EstimationQuestion::id)
+        .doesNotContainAnyElementsOf(SWITCHED_OFF);
   }
 
   @Test
@@ -88,9 +123,9 @@ class PostgresEstimationCatalogTest {
   }
 
   @Test
-  void allReviewedStartQuestionsAreValid(CapturedOutput log) {
+  void allEnabledStartQuestionsAreValid(CapturedOutput log) {
     assertThat(catalog.packs().stream().mapToInt(EstimationPack::selectableQuestions).sum())
-        .isEqualTo(ALL_QUESTIONS);
+        .isEqualTo(ENABLED_QUESTIONS);
     assertThat(log).doesNotContain("breaks the rules").doesNotContain("could not be read");
   }
 
@@ -98,10 +133,10 @@ class PostgresEstimationCatalogTest {
   void thePacksOfTheStartQuestionsAreNamedInTheirOrderEachWithItsNumberOfQuestions() {
     assertThat(catalog.packs())
         .containsExactly(
-            new EstimationPack("deutschland", "Deutschland in Zahlen", 206),
-            new EstimationPack("welt-natur", "Welt & Natur", 200),
+            new EstimationPack("deutschland", "Deutschland in Zahlen", 202),
+            new EstimationPack("welt-natur", "Welt & Natur", ENABLED_IN_WELT_NATUR),
             new EstimationPack("alltag-essen", "Alltag, Essen & Konsum", 201),
-            new EstimationPack("geschichte-technik", "Geschichte, Technik & Rekorde", 199));
+            new EstimationPack("geschichte-technik", "Geschichte, Technik & Rekorde", 190));
   }
 
   @Test
@@ -123,7 +158,7 @@ class PostgresEstimationCatalogTest {
         .update();
 
     assertThat(catalog.pick(Optional.empty(), ALL_QUESTIONS, Set.of()))
-        .hasSize(ALL_QUESTIONS - 1)
+        .hasSize(ENABLED_QUESTIONS - 1)
         .extracting(EstimationQuestion::id)
         .doesNotContain("est-wn-0001");
     assertThat(questionsInTheDatabase()).isEqualTo(ALL_QUESTIONS);
@@ -137,7 +172,8 @@ class PostgresEstimationCatalogTest {
                 + " WHERE id = 'est-wn-0001'")
         .update();
 
-    assertThat(catalog.packs()).contains(new EstimationPack("welt-natur", "Welt & Natur", 199));
+    assertThat(catalog.packs())
+        .contains(new EstimationPack("welt-natur", "Welt & Natur", ENABLED_IN_WELT_NATUR - 1));
     assertThat(log).contains("est-wn-0001").contains("keine ganze Zahl");
   }
 
@@ -148,22 +184,23 @@ class PostgresEstimationCatalogTest {
                 + " WHERE id = 'est-wn-0001'")
         .update();
 
-    assertThat(catalog.packs()).contains(new EstimationPack("welt-natur", "Welt & Natur", 199));
+    assertThat(catalog.packs())
+        .contains(new EstimationPack("welt-natur", "Welt & Natur", ENABLED_IN_WELT_NATUR - 1));
     assertThat(log).contains("Estimation question est-wn-0001 could not be read");
   }
 
   @Test
   void aDisabledQuestionIsNotPickedAndAgainPickedOnceEnabledAgain() {
     jdbc.sql("UPDATE estimation_questions SET enabled = false WHERE id = 'est-wn-0002'").update();
-    assertThat(catalog.pick(Optional.of("welt-natur"), 199, Set.of()))
-        .hasSize(199)
+    assertThat(catalog.pick(Optional.of("welt-natur"), ENABLED_IN_WELT_NATUR - 1, Set.of()))
+        .hasSize(ENABLED_IN_WELT_NATUR - 1)
         .allMatch(question -> question.pack().equals("welt-natur"))
         .extracting(EstimationQuestion::id)
         .doesNotContain("est-wn-0002");
 
     jdbc.sql("UPDATE estimation_questions SET enabled = true WHERE id = 'est-wn-0002'").update();
 
-    assertThat(catalog.pick(Optional.of("welt-natur"), 200, Set.of()))
+    assertThat(catalog.pick(Optional.of("welt-natur"), ENABLED_IN_WELT_NATUR, Set.of()))
         .extracting(EstimationQuestion::id)
         .contains("est-wn-0002");
   }
@@ -186,7 +223,8 @@ class PostgresEstimationCatalogTest {
 
   @Test
   void anExcludedQuestionIsNotPicked() {
-    assertThat(catalog.pick(Optional.of("welt-natur"), 200, Set.of("est-wn-0002")))
+    assertThat(
+            catalog.pick(Optional.of("welt-natur"), ENABLED_IN_WELT_NATUR, Set.of("est-wn-0002")))
         .extracting(EstimationQuestion::id)
         .doesNotContain("est-wn-0002");
   }
@@ -263,7 +301,7 @@ class PostgresEstimationCatalogTest {
                     entry(row.getInt(1), row.getObject(2, OffsetDateTime.class).toInstant()))
                 .single())
         .isEqualTo(entry(2, secondTime));
-    assertThat(restartedCatalog.pick(Optional.of("welt-natur"), 200, Set.of()))
+    assertThat(restartedCatalog.pick(Optional.of("welt-natur"), ENABLED_IN_WELT_NATUR, Set.of()))
         .last()
         .extracting(EstimationQuestion::id)
         .isEqualTo("est-wn-0002");

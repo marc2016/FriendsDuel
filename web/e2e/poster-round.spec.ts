@@ -15,6 +15,7 @@ import {
   scoreboardOf,
   switchHelpOff,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.use({ baseURL: `http://localhost:${POSTER_APP_PORT}` })
@@ -48,7 +49,7 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 10 })
   await switchHelpOff(anna, 0)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   for (const page of [anna, ben, screen]) {
@@ -98,7 +99,7 @@ test('a wrong title locks the player out, a right title of another player scores
   await watchOn(screen, anna)
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
   await playOnlyWesternsWithoutHelp(anna, 0)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(anna.getByRole('img', POSTER)).toBeVisible()
 
   await anna.getByRole('button', { name: 'Buzzer' }).click()
@@ -150,7 +151,7 @@ test('the answerer taps the right title of the help and the team gets five point
   await watchOn(screen, anna)
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
   await playOnlyWesternsWithHelpFromTheStart(anna, 0)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben, screen]) {
     const help = page.getByRole('list', { name: 'Hilfe' })

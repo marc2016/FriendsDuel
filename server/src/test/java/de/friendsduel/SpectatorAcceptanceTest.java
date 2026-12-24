@@ -85,7 +85,7 @@ class SpectatorAcceptanceTest {
         var screen = BrowserConnection.open(port)) {
       watchRoomOfAnnaInRedAndBenInBlue(screen, anna, ben);
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       screen.nextMessageOfType("roundStarted");
 
       screen.buzz();
@@ -114,7 +114,7 @@ class SpectatorAcceptanceTest {
         var screen = BrowserConnection.open(port)) {
       watchRoomOfAnnaInRedAndBenInBlue(screen, anna, ben);
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       screen.nextMessageOfType("roundStarted");
 
       anna.correctScore("BLUE", 30);
@@ -135,14 +135,14 @@ class SpectatorAcceptanceTest {
       watchRoomOfAnnaInRedAndBenInBlue(screen, anna, ben);
       anna.addTestRound(10);
       anna.addTestRound(20);
-      anna.startEvening();
-      skipViews(3, screen);
+      anna.startEveningPastTheCard();
+      skipViews(4, screen);
       ben.buzz();
       skipViews(1, screen);
-      anna.declareReady();
+      anna.acceptAnnouncement();
       skipViews(1, screen);
 
-      ben.declareReady();
+      ben.acceptAnnouncement();
 
       JsonNode view = screen.nextView();
       assertThat(view.get("phase").asString()).isEqualTo("ROUND");
@@ -158,7 +158,7 @@ class SpectatorAcceptanceTest {
         var screen = BrowserConnection.open(port)) {
       watchRoomOfAnnaInRedAndBenInBlue(screen, anna, ben);
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
       screen.nextMessageOfType("roundStarted");
 
@@ -188,10 +188,9 @@ class SpectatorAcceptanceTest {
       anna.addTestRound(10);
       skipViews(1, screen);
 
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
-      JsonNode view = screen.nextView();
-      assertThat(view.get("phase").asString()).isEqualTo("ROUND");
+      JsonNode view = screen.nextViewOfARound();
       assertThat(view.get("match").get("round").get("allowedActions")).isEmpty();
       assertThat(view.findValues("self")).allMatch(self -> !self.asBoolean());
     }

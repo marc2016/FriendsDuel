@@ -9,6 +9,7 @@ import {
   phone,
   playersIn,
   playlistOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -24,9 +25,11 @@ test('the room admin puts the playlist together in the settings menu and every c
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
 
   const menu = await openSettings(anna, 'Playlist')
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Testrunde' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await expect(menu.getByRole('article', { name: 'Umfragebrett' })).toContainText(
+    'Team gegen Team · ca. 10 Min.',
+  )
+  await menu.getByRole('button', { name: 'Testrunde hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Testrunde hinzufügen' }).click()
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([
     /Testrunde.*10 Punkte.*×1/,
     /Testrunde.*10 Punkte.*×1/,
@@ -44,6 +47,7 @@ test('the room admin puts the playlist together in the settings menu and every c
   await closeSettings(anna)
   for (const page of [anna, ben]) {
     await expect(playlistOf(page).getByRole('listitem')).toHaveText([/Testrunde.*10 Punkte.*×3/])
+    await expect(playlistOf(page).getByText('1. Testrunde')).toBeVisible()
     await expect(playlistOf(page).getByRole('button')).toHaveCount(0)
     await expect(playlistOf(page).getByRole('combobox')).toHaveCount(0)
   }
@@ -59,13 +63,12 @@ test('once the evening has started, the settings menu only shows the playlist an
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   const menu = await openSettings(anna, 'Playlist')
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Testrunde' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Testrunde hinzufügen' }).click()
   await menu.getByLabel('Multiplikator Runde 1').selectOption('2')
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([/×2/])
   await closeSettings(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   await openSettings(anna, 'Playlist')
 

@@ -1,4 +1,17 @@
 package de.friendsduel.protocol;
 
-public record SiteSettingsView(boolean tmdbApiKeySet, boolean testRoundEnabled)
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The settings of the site for its admin. Of the language model only address and name are shown,
+ * never the key.
+ */
+public record SiteSettingsView(
+    boolean tmdbApiKeySet,
+    boolean testRoundEnabled,
+    boolean musicQuizEnabled,
+    @Nullable String languageModelUrl,
+    @Nullable String languageModelName,
+    boolean languageModelKeySet,
+    boolean thinkingBotsEnabled)
     implements ServerMessage {}

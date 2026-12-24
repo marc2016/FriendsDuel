@@ -166,7 +166,7 @@ class SiteAdminAccountsAcceptanceTest {
       String code = anna.openRoom("Anna");
       spammer.joinRoom(code, "Spam", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       spammer.nextViewIn("ROUND");
       siteAdmin.signInAsSiteAdmin(SECRET);
 
@@ -197,7 +197,7 @@ class SiteAdminAccountsAcceptanceTest {
       phone.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       phone.nextViewIn("ROUND");
       siteAdmin.signInAsSiteAdmin(SECRET);
 

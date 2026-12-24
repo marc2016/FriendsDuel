@@ -19,6 +19,7 @@ import {
   roundStartBandOf,
   roundStartBandPlayed,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -125,7 +126,7 @@ async function startEveningOnPhoneAndTelevision(browser: Browser, rounds: number
   for (let round = 1; round <= rounds; round++) {
     await addTestRound(anna, 30)
   }
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   return { anna, ben, television }
 }
 

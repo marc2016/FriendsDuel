@@ -1,0 +1,10675 @@
+{
+  "pack": "natur-wissen",
+  "name": "Natur, Tiere & Wissen",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "tab-nw-0001",
+      "term": "Hund",
+      "variants": [
+        "Hunde"
+      ],
+      "forbidden": [
+        {
+          "word": "bellen",
+          "forms": [
+            "bell"
+          ]
+        },
+        {
+          "word": "Haustier",
+          "forms": []
+        },
+        {
+          "word": "Gassi",
+          "forms": []
+        },
+        {
+          "word": "Leine",
+          "forms": []
+        },
+        {
+          "word": "Knochen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0002",
+      "term": "Katze",
+      "variants": [
+        "Katzen"
+      ],
+      "forbidden": [
+        {
+          "word": "miauen",
+          "forms": [
+            "miau"
+          ]
+        },
+        {
+          "word": "Haustier",
+          "forms": []
+        },
+        {
+          "word": "Maus",
+          "forms": []
+        },
+        {
+          "word": "schnurren",
+          "forms": [
+            "schnurr"
+          ]
+        },
+        {
+          "word": "Kater",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0003",
+      "term": "Pferd",
+      "variants": [
+        "Pferde"
+      ],
+      "forbidden": [
+        {
+          "word": "reiten",
+          "forms": [
+            "reit"
+          ]
+        },
+        {
+          "word": "Stall",
+          "forms": []
+        },
+        {
+          "word": "Hufe",
+          "forms": [
+            "Huf"
+          ]
+        },
+        {
+          "word": "wiehern",
+          "forms": [
+            "wieher"
+          ]
+        },
+        {
+          "word": "Sattel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0004",
+      "term": "Kuh",
+      "variants": [
+        "Kühe"
+      ],
+      "forbidden": [
+        {
+          "word": "Milch",
+          "forms": []
+        },
+        {
+          "word": "muhen",
+          "forms": []
+        },
+        {
+          "word": "Weide",
+          "forms": []
+        },
+        {
+          "word": "Stall",
+          "forms": []
+        },
+        {
+          "word": "Bauernhof",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0005",
+      "term": "Schwein",
+      "variants": [
+        "Schweine"
+      ],
+      "forbidden": [
+        {
+          "word": "Ferkel",
+          "forms": []
+        },
+        {
+          "word": "grunzen",
+          "forms": [
+            "grunz"
+          ]
+        },
+        {
+          "word": "rosa",
+          "forms": []
+        },
+        {
+          "word": "Stall",
+          "forms": []
+        },
+        {
+          "word": "Schnitzel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0006",
+      "term": "Schaf",
+      "variants": [
+        "Schafe"
+      ],
+      "forbidden": [
+        {
+          "word": "Wolle",
+          "forms": []
+        },
+        {
+          "word": "Lamm",
+          "forms": []
+        },
+        {
+          "word": "mähen",
+          "forms": [
+            "blöken"
+          ]
+        },
+        {
+          "word": "Herde",
+          "forms": []
+        },
+        {
+          "word": "Schäfer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0007",
+      "term": "Ziege",
+      "variants": [
+        "Ziegen"
+      ],
+      "forbidden": [
+        {
+          "word": "meckern",
+          "forms": [
+            "mecker"
+          ]
+        },
+        {
+          "word": "Bock",
+          "forms": []
+        },
+        {
+          "word": "Milch",
+          "forms": []
+        },
+        {
+          "word": "Käse",
+          "forms": []
+        },
+        {
+          "word": "Hörner",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0008",
+      "term": "Huhn",
+      "variants": [
+        "Hühner"
+      ],
+      "forbidden": [
+        {
+          "word": "Ei",
+          "forms": [
+            "Eier"
+          ]
+        },
+        {
+          "word": "gackern",
+          "forms": [
+            "gacker"
+          ]
+        },
+        {
+          "word": "Hahn",
+          "forms": []
+        },
+        {
+          "word": "Feder",
+          "forms": [
+            "Federn"
+          ]
+        },
+        {
+          "word": "Stall",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0009",
+      "term": "Hahn",
+      "variants": [
+        "Hähne"
+      ],
+      "forbidden": [
+        {
+          "word": "krähen",
+          "forms": [
+            "kräh"
+          ]
+        },
+        {
+          "word": "Huhn",
+          "forms": [
+            "Hühner"
+          ]
+        },
+        {
+          "word": "Morgen",
+          "forms": []
+        },
+        {
+          "word": "Kamm",
+          "forms": []
+        },
+        {
+          "word": "Feder",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0010",
+      "term": "Ente",
+      "variants": [
+        "Enten"
+      ],
+      "forbidden": [
+        {
+          "word": "quaken",
+          "forms": [
+            "quak"
+          ]
+        },
+        {
+          "word": "Teich",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Schnabel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0011",
+      "term": "Gans",
+      "variants": [
+        "Gänse"
+      ],
+      "forbidden": [
+        {
+          "word": "Martin",
+          "forms": [
+            "Martinsgans"
+          ]
+        },
+        {
+          "word": "Weihnachten",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "schnattern",
+          "forms": [
+            "schnatter"
+          ]
+        },
+        {
+          "word": "Feder",
+          "forms": [
+            "Federn"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0012",
+      "term": "Hase",
+      "variants": [
+        "Hasen"
+      ],
+      "forbidden": [
+        {
+          "word": "Ohr",
+          "forms": [
+            "Ohren"
+          ]
+        },
+        {
+          "word": "Ostern",
+          "forms": []
+        },
+        {
+          "word": "hoppeln",
+          "forms": [
+            "hoppel"
+          ]
+        },
+        {
+          "word": "Möhre",
+          "forms": [
+            "Karotte"
+          ]
+        },
+        {
+          "word": "Kaninchen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0013",
+      "term": "Kaninchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Hase",
+          "forms": []
+        },
+        {
+          "word": "Stall",
+          "forms": []
+        },
+        {
+          "word": "Ohren",
+          "forms": []
+        },
+        {
+          "word": "Haustier",
+          "forms": []
+        },
+        {
+          "word": "Möhre",
+          "forms": [
+            "Karotte"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0014",
+      "term": "Meerschweinchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Schwein",
+          "forms": []
+        },
+        {
+          "word": "Haustier",
+          "forms": []
+        },
+        {
+          "word": "Käfig",
+          "forms": []
+        },
+        {
+          "word": "quieken",
+          "forms": [
+            "quiek"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0015",
+      "term": "Hamster",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Backen",
+          "forms": [
+            "Hamsterbacke"
+          ]
+        },
+        {
+          "word": "Rad",
+          "forms": [
+            "Laufrad"
+          ]
+        },
+        {
+          "word": "Käfig",
+          "forms": []
+        },
+        {
+          "word": "Haustier",
+          "forms": []
+        },
+        {
+          "word": "Nager",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0016",
+      "term": "Maus",
+      "variants": [
+        "Mäuse"
+      ],
+      "forbidden": [
+        {
+          "word": "Käse",
+          "forms": []
+        },
+        {
+          "word": "Falle",
+          "forms": []
+        },
+        {
+          "word": "Katze",
+          "forms": []
+        },
+        {
+          "word": "piepsen",
+          "forms": [
+            "pieps"
+          ]
+        },
+        {
+          "word": "klein",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0017",
+      "term": "Ratte",
+      "variants": [
+        "Ratten"
+      ],
+      "forbidden": [
+        {
+          "word": "Nager",
+          "forms": []
+        },
+        {
+          "word": "Kanal",
+          "forms": []
+        },
+        {
+          "word": "Schwanz",
+          "forms": []
+        },
+        {
+          "word": "Maus",
+          "forms": []
+        },
+        {
+          "word": "Keller",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0018",
+      "term": "Igel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Stachel",
+          "forms": [
+            "Stacheln"
+          ]
+        },
+        {
+          "word": "Herbst",
+          "forms": []
+        },
+        {
+          "word": "Laub",
+          "forms": []
+        },
+        {
+          "word": "Winterschlaf",
+          "forms": []
+        },
+        {
+          "word": "rollen",
+          "forms": [
+            "Kugel",
+            "roll"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0019",
+      "term": "Eichhörnchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Nuss",
+          "forms": [
+            "Nüsse"
+          ]
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "Schwanz",
+          "forms": []
+        },
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "klettern",
+          "forms": [
+            "kletter"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0020",
+      "term": "Fuchs",
+      "variants": [
+        "Füchse"
+      ],
+      "forbidden": [
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "schlau",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Schwanz",
+          "forms": []
+        },
+        {
+          "word": "Gans",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0021",
+      "term": "Wolf",
+      "variants": [
+        "Wölfe"
+      ],
+      "forbidden": [
+        {
+          "word": "heulen",
+          "forms": [
+            "heul"
+          ]
+        },
+        {
+          "word": "Rudel",
+          "forms": []
+        },
+        {
+          "word": "Rotkäppchen",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Hund",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0022",
+      "term": "Bär",
+      "variants": [
+        "Bären"
+      ],
+      "forbidden": [
+        {
+          "word": "Winterschlaf",
+          "forms": []
+        },
+        {
+          "word": "Honig",
+          "forms": []
+        },
+        {
+          "word": "braun",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "Teddy",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0023",
+      "term": "Hirsch",
+      "variants": [
+        "Hirsche"
+      ],
+      "forbidden": [
+        {
+          "word": "Geweih",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Reh",
+          "forms": []
+        },
+        {
+          "word": "röhren",
+          "forms": [
+            "röhr"
+          ]
+        },
+        {
+          "word": "Brunft",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0024",
+      "term": "Reh",
+      "variants": [
+        "Rehe"
+      ],
+      "forbidden": [
+        {
+          "word": "Bambi",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Hirsch",
+          "forms": []
+        },
+        {
+          "word": "scheu",
+          "forms": []
+        },
+        {
+          "word": "Kitz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0025",
+      "term": "Wildschwein",
+      "variants": [
+        "Wildschweine"
+      ],
+      "forbidden": [
+        {
+          "word": "Schwein",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Keiler",
+          "forms": []
+        },
+        {
+          "word": "Frischling",
+          "forms": [
+            "Frischlinge"
+          ]
+        },
+        {
+          "word": "wühlen",
+          "forms": [
+            "wühl"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0026",
+      "term": "Elefant",
+      "variants": [
+        "Elefanten"
+      ],
+      "forbidden": [
+        {
+          "word": "Rüssel",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "grau",
+          "forms": []
+        },
+        {
+          "word": "Afrika",
+          "forms": []
+        },
+        {
+          "word": "Stoßzahn",
+          "forms": [
+            "Stoßzähne"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0027",
+      "term": "Giraffe",
+      "variants": [
+        "Giraffen"
+      ],
+      "forbidden": [
+        {
+          "word": "Hals",
+          "forms": []
+        },
+        {
+          "word": "lang",
+          "forms": []
+        },
+        {
+          "word": "Afrika",
+          "forms": []
+        },
+        {
+          "word": "Flecken",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0028",
+      "term": "Löwe",
+      "variants": [
+        "Löwen"
+      ],
+      "forbidden": [
+        {
+          "word": "König",
+          "forms": []
+        },
+        {
+          "word": "Mähne",
+          "forms": []
+        },
+        {
+          "word": "brüllen",
+          "forms": [
+            "brüll"
+          ]
+        },
+        {
+          "word": "Afrika",
+          "forms": []
+        },
+        {
+          "word": "Katze",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0029",
+      "term": "Tiger",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Streifen",
+          "forms": []
+        },
+        {
+          "word": "Katze",
+          "forms": []
+        },
+        {
+          "word": "Asien",
+          "forms": []
+        },
+        {
+          "word": "gestreift",
+          "forms": []
+        },
+        {
+          "word": "orange",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0030",
+      "term": "Zebra",
+      "variants": [
+        "Zebras"
+      ],
+      "forbidden": [
+        {
+          "word": "Streifen",
+          "forms": []
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Afrika",
+          "forms": []
+        },
+        {
+          "word": "Pferd",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0031",
+      "term": "Affe",
+      "variants": [
+        "Affen"
+      ],
+      "forbidden": [
+        {
+          "word": "Banane",
+          "forms": [
+            "Bananen"
+          ]
+        },
+        {
+          "word": "klettern",
+          "forms": [
+            "kletter"
+          ]
+        },
+        {
+          "word": "Urwald",
+          "forms": [
+            "Dschungel"
+          ]
+        },
+        {
+          "word": "Schimpanse",
+          "forms": []
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0032",
+      "term": "Krokodil",
+      "variants": [
+        "Krokodile"
+      ],
+      "forbidden": [
+        {
+          "word": "Zähne",
+          "forms": []
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Reptil",
+          "forms": []
+        },
+        {
+          "word": "Maul",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0033",
+      "term": "Schlange",
+      "variants": [
+        "Schlangen"
+      ],
+      "forbidden": [
+        {
+          "word": "zischen",
+          "forms": [
+            "zisch"
+          ]
+        },
+        {
+          "word": "Gift",
+          "forms": []
+        },
+        {
+          "word": "lang",
+          "forms": []
+        },
+        {
+          "word": "Reptil",
+          "forms": []
+        },
+        {
+          "word": "kriechen",
+          "forms": [
+            "kriech"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0034",
+      "term": "Schildkröte",
+      "variants": [
+        "Schildkröten"
+      ],
+      "forbidden": [
+        {
+          "word": "Panzer",
+          "forms": []
+        },
+        {
+          "word": "langsam",
+          "forms": []
+        },
+        {
+          "word": "Reptil",
+          "forms": []
+        },
+        {
+          "word": "alt",
+          "forms": []
+        },
+        {
+          "word": "Kröte",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0035",
+      "term": "Frosch",
+      "variants": [
+        "Frösche"
+      ],
+      "forbidden": [
+        {
+          "word": "quaken",
+          "forms": [
+            "quak"
+          ]
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Teich",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "hüpfen",
+            "spring"
+          ]
+        },
+        {
+          "word": "Kaulquappe",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0036",
+      "term": "Pinguin",
+      "variants": [
+        "Pinguine"
+      ],
+      "forbidden": [
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Antarktis",
+          "forms": []
+        },
+        {
+          "word": "watscheln",
+          "forms": [
+            "watschel"
+          ]
+        },
+        {
+          "word": "Frack",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0037",
+      "term": "Eisbär",
+      "variants": [
+        "Eisbären"
+      ],
+      "forbidden": [
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Bär",
+          "forms": []
+        },
+        {
+          "word": "Arktis",
+          "forms": []
+        },
+        {
+          "word": "Nordpol",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0038",
+      "term": "Delfin",
+      "variants": [
+        "Delphin",
+        "Delfine"
+      ],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "schlau",
+          "forms": []
+        },
+        {
+          "word": "Flosse",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Säugetier",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0039",
+      "term": "Wal",
+      "variants": [
+        "Wale"
+      ],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "Fontäne",
+          "forms": []
+        },
+        {
+          "word": "Blauwal",
+          "forms": []
+        },
+        {
+          "word": "Säugetier",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0040",
+      "term": "Hai",
+      "variants": [
+        "Haie"
+      ],
+      "forbidden": [
+        {
+          "word": "Zähne",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Flosse",
+          "forms": []
+        },
+        {
+          "word": "gefährlich",
+          "forms": []
+        },
+        {
+          "word": "Fisch",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0041",
+      "term": "Krake",
+      "variants": [
+        "Oktopus",
+        "Tintenfisch"
+      ],
+      "forbidden": [
+        {
+          "word": "Arm",
+          "forms": [
+            "Arme"
+          ]
+        },
+        {
+          "word": "acht",
+          "forms": []
+        },
+        {
+          "word": "Tinte",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Saugnapf",
+          "forms": [
+            "Saugnäpfe"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0042",
+      "term": "Qualle",
+      "variants": [
+        "Quallen"
+      ],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "glibberig",
+          "forms": []
+        },
+        {
+          "word": "nesseln",
+          "forms": [
+            "nessel"
+          ]
+        },
+        {
+          "word": "durchsichtig",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0043",
+      "term": "Seestern",
+      "variants": [
+        "Seesterne"
+      ],
+      "forbidden": [
+        {
+          "word": "Stern",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "fünf",
+          "forms": []
+        },
+        {
+          "word": "Arm",
+          "forms": [
+            "Arme"
+          ]
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0044",
+      "term": "Krebs",
+      "variants": [
+        "Krebse",
+        "Krabbe"
+      ],
+      "forbidden": [
+        {
+          "word": "Schere",
+          "forms": [
+            "Scheren"
+          ]
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "seitwärts",
+          "forms": []
+        },
+        {
+          "word": "Panzer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0045",
+      "term": "Muschel",
+      "variants": [
+        "Muscheln"
+      ],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "Schale",
+          "forms": []
+        },
+        {
+          "word": "Perle",
+          "forms": []
+        },
+        {
+          "word": "sammeln",
+          "forms": [
+            "sammel"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0046",
+      "term": "Goldfisch",
+      "variants": [
+        "Goldfische"
+      ],
+      "forbidden": [
+        {
+          "word": "Gold",
+          "forms": []
+        },
+        {
+          "word": "Fisch",
+          "forms": []
+        },
+        {
+          "word": "Glas",
+          "forms": []
+        },
+        {
+          "word": "Aquarium",
+          "forms": []
+        },
+        {
+          "word": "orange",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0047",
+      "term": "Papagei",
+      "variants": [
+        "Papageien"
+      ],
+      "forbidden": [
+        {
+          "word": "bunt",
+          "forms": []
+        },
+        {
+          "word": "sprechen",
+          "forms": [
+            "nachsprechen",
+            "sprech"
+          ]
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Feder",
+          "forms": [
+            "Federn"
+          ]
+        },
+        {
+          "word": "Pirat",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0048",
+      "term": "Eule",
+      "variants": [
+        "Eulen"
+      ],
+      "forbidden": [
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "weise",
+          "forms": []
+        },
+        {
+          "word": "Uhu",
+          "forms": []
+        },
+        {
+          "word": "Augen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0049",
+      "term": "Adler",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Wappen",
+          "forms": []
+        },
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Raubvogel",
+          "forms": []
+        },
+        {
+          "word": "Krallen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0050",
+      "term": "Storch",
+      "variants": [
+        "Störche"
+      ],
+      "forbidden": [
+        {
+          "word": "Baby",
+          "forms": [
+            "Babys"
+          ]
+        },
+        {
+          "word": "Nest",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "klappern",
+          "forms": [
+            "klapper"
+          ]
+        },
+        {
+          "word": "Frosch",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0051",
+      "term": "Specht",
+      "variants": [
+        "Spechte"
+      ],
+      "forbidden": [
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "klopfen",
+          "forms": [
+            "hämmern",
+            "klopf"
+          ]
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Schnabel",
+          "forms": []
+        },
+        {
+          "word": "Holz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0052",
+      "term": "Taube",
+      "variants": [
+        "Tauben"
+      ],
+      "forbidden": [
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Stadt",
+          "forms": []
+        },
+        {
+          "word": "gurren",
+          "forms": [
+            "gurr"
+          ]
+        },
+        {
+          "word": "Frieden",
+          "forms": []
+        },
+        {
+          "word": "Brief",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0053",
+      "term": "Spatz",
+      "variants": [
+        "Spatzen",
+        "Sperling"
+      ],
+      "forbidden": [
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "braun",
+          "forms": []
+        },
+        {
+          "word": "Dach",
+          "forms": []
+        },
+        {
+          "word": "piepen",
+          "forms": [
+            "piep"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0054",
+      "term": "Schwan",
+      "variants": [
+        "Schwäne"
+      ],
+      "forbidden": [
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Hals",
+          "forms": []
+        },
+        {
+          "word": "See",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Ballett",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0055",
+      "term": "Schmetterling",
+      "variants": [
+        "Schmetterlinge"
+      ],
+      "forbidden": [
+        {
+          "word": "Raupe",
+          "forms": []
+        },
+        {
+          "word": "Flügel",
+          "forms": []
+        },
+        {
+          "word": "bunt",
+          "forms": []
+        },
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Blume",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0056",
+      "term": "Raupe",
+      "variants": [
+        "Raupen"
+      ],
+      "forbidden": [
+        {
+          "word": "Schmetterling",
+          "forms": []
+        },
+        {
+          "word": "kriechen",
+          "forms": [
+            "kriech"
+          ]
+        },
+        {
+          "word": "Blatt",
+          "forms": [
+            "Blätter"
+          ]
+        },
+        {
+          "word": "Kokon",
+          "forms": []
+        },
+        {
+          "word": "Nimmersatt",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0057",
+      "term": "Biene",
+      "variants": [
+        "Bienen"
+      ],
+      "forbidden": [
+        {
+          "word": "Honig",
+          "forms": []
+        },
+        {
+          "word": "summen",
+          "forms": [
+            "summ"
+          ]
+        },
+        {
+          "word": "Stachel",
+          "forms": []
+        },
+        {
+          "word": "Wabe",
+          "forms": []
+        },
+        {
+          "word": "Imker",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0058",
+      "term": "Wespe",
+      "variants": [
+        "Wespen"
+      ],
+      "forbidden": [
+        {
+          "word": "stechen",
+          "forms": [
+            "Stich",
+            "stech"
+          ]
+        },
+        {
+          "word": "gelb",
+          "forms": []
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "Kuchen",
+          "forms": []
+        },
+        {
+          "word": "Sommer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0059",
+      "term": "Ameise",
+      "variants": [
+        "Ameisen"
+      ],
+      "forbidden": [
+        {
+          "word": "Haufen",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "fleißig",
+          "forms": []
+        },
+        {
+          "word": "Königin",
+          "forms": []
+        },
+        {
+          "word": "krabbeln",
+          "forms": [
+            "krabbel"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0060",
+      "term": "Marienkäfer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Käfer",
+          "forms": []
+        },
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "Punkt",
+          "forms": [
+            "Punkte"
+          ]
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0061",
+      "term": "Spinne",
+      "variants": [
+        "Spinnen"
+      ],
+      "forbidden": [
+        {
+          "word": "Netz",
+          "forms": []
+        },
+        {
+          "word": "acht",
+          "forms": []
+        },
+        {
+          "word": "Bein",
+          "forms": [
+            "Beine"
+          ]
+        },
+        {
+          "word": "Faden",
+          "forms": []
+        },
+        {
+          "word": "krabbeln",
+          "forms": [
+            "krabbel"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0062",
+      "term": "Mücke",
+      "variants": [
+        "Mücken",
+        "Schnake"
+      ],
+      "forbidden": [
+        {
+          "word": "stechen",
+          "forms": [
+            "Stich",
+            "stech"
+          ]
+        },
+        {
+          "word": "jucken",
+          "forms": [
+            "juck"
+          ]
+        },
+        {
+          "word": "Sommer",
+          "forms": []
+        },
+        {
+          "word": "Blut",
+          "forms": []
+        },
+        {
+          "word": "summen",
+          "forms": [
+            "summ"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0063",
+      "term": "Fliege",
+      "variants": [
+        "Fliegen"
+      ],
+      "forbidden": [
+        {
+          "word": "summen",
+          "forms": [
+            "summ"
+          ]
+        },
+        {
+          "word": "Fenster",
+          "forms": []
+        },
+        {
+          "word": "Insekt",
+          "forms": []
+        },
+        {
+          "word": "Klatsche",
+          "forms": []
+        },
+        {
+          "word": "Mist",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0064",
+      "term": "Regenwurm",
+      "variants": [
+        "Regenwürmer"
+      ],
+      "forbidden": [
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Wurm",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Boden",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0065",
+      "term": "Schnecke",
+      "variants": [
+        "Schnecken"
+      ],
+      "forbidden": [
+        {
+          "word": "langsam",
+          "forms": []
+        },
+        {
+          "word": "Haus",
+          "forms": []
+        },
+        {
+          "word": "Schleim",
+          "forms": []
+        },
+        {
+          "word": "Salat",
+          "forms": []
+        },
+        {
+          "word": "kriechen",
+          "forms": [
+            "kriech"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0066",
+      "term": "Dinosaurier",
+      "variants": [
+        "Dino"
+      ],
+      "forbidden": [
+        {
+          "word": "ausgestorben",
+          "forms": [
+            "ausgestorb"
+          ]
+        },
+        {
+          "word": "Urzeit",
+          "forms": []
+        },
+        {
+          "word": "T-Rex",
+          "forms": []
+        },
+        {
+          "word": "Saurier",
+          "forms": []
+        },
+        {
+          "word": "Fossil",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0067",
+      "term": "Baum",
+      "variants": [
+        "Bäume"
+      ],
+      "forbidden": [
+        {
+          "word": "Blatt",
+          "forms": [
+            "Blätter"
+          ]
+        },
+        {
+          "word": "Stamm",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Ast",
+          "forms": [
+            "Äste"
+          ]
+        },
+        {
+          "word": "Wurzel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0068",
+      "term": "Wald",
+      "variants": [
+        "Wälder"
+      ],
+      "forbidden": [
+        {
+          "word": "Baum",
+          "forms": [
+            "Bäume"
+          ]
+        },
+        {
+          "word": "Förster",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Pilze",
+          "forms": []
+        },
+        {
+          "word": "Natur",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0069",
+      "term": "Tanne",
+      "variants": [
+        "Tannen"
+      ],
+      "forbidden": [
+        {
+          "word": "Nadel",
+          "forms": [
+            "Nadeln"
+          ]
+        },
+        {
+          "word": "Weihnachten",
+          "forms": []
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Zapfen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0070",
+      "term": "Eiche",
+      "variants": [
+        "Eichen"
+      ],
+      "forbidden": [
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "Eichel",
+          "forms": [
+            "Eicheln"
+          ]
+        },
+        {
+          "word": "Blatt",
+          "forms": []
+        },
+        {
+          "word": "Holz",
+          "forms": []
+        },
+        {
+          "word": "alt",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0071",
+      "term": "Blume",
+      "variants": [
+        "Blumen"
+      ],
+      "forbidden": [
+        {
+          "word": "Blüte",
+          "forms": []
+        },
+        {
+          "word": "Duft",
+          "forms": []
+        },
+        {
+          "word": "Garten",
+          "forms": []
+        },
+        {
+          "word": "Strauß",
+          "forms": []
+        },
+        {
+          "word": "Biene",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0072",
+      "term": "Rose",
+      "variants": [
+        "Rosen"
+      ],
+      "forbidden": [
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "Dorn",
+          "forms": [
+            "Dornen"
+          ]
+        },
+        {
+          "word": "Blume",
+          "forms": []
+        },
+        {
+          "word": "Liebe",
+          "forms": []
+        },
+        {
+          "word": "Duft",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0073",
+      "term": "Sonnenblume",
+      "variants": [
+        "Sonnenblumen"
+      ],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "gelb",
+          "forms": []
+        },
+        {
+          "word": "Kern",
+          "forms": [
+            "Kerne"
+          ]
+        },
+        {
+          "word": "Blume",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0074",
+      "term": "Gänseblümchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gans",
+          "forms": []
+        },
+        {
+          "word": "Blume",
+          "forms": []
+        },
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Wiese",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0075",
+      "term": "Löwenzahn",
+      "variants": [
+        "Pusteblume"
+      ],
+      "forbidden": [
+        {
+          "word": "Löwe",
+          "forms": []
+        },
+        {
+          "word": "Zahn",
+          "forms": []
+        },
+        {
+          "word": "gelb",
+          "forms": []
+        },
+        {
+          "word": "pusten",
+          "forms": [
+            "pust"
+          ]
+        },
+        {
+          "word": "Wiese",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0076",
+      "term": "Kaktus",
+      "variants": [
+        "Kakteen"
+      ],
+      "forbidden": [
+        {
+          "word": "Stachel",
+          "forms": [
+            "Stacheln"
+          ]
+        },
+        {
+          "word": "Wüste",
+          "forms": []
+        },
+        {
+          "word": "Pflanze",
+          "forms": []
+        },
+        {
+          "word": "trocken",
+          "forms": [
+            "trock"
+          ]
+        },
+        {
+          "word": "grün",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0077",
+      "term": "Pilz",
+      "variants": [
+        "Pilze"
+      ],
+      "forbidden": [
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "sammeln",
+          "forms": [
+            "sammel"
+          ]
+        },
+        {
+          "word": "giftig",
+          "forms": []
+        },
+        {
+          "word": "Hut",
+          "forms": []
+        },
+        {
+          "word": "Fliegenpilz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0078",
+      "term": "Gras",
+      "variants": [
+        "Gräser"
+      ],
+      "forbidden": [
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Wiese",
+          "forms": []
+        },
+        {
+          "word": "Rasen",
+          "forms": []
+        },
+        {
+          "word": "mähen",
+          "forms": []
+        },
+        {
+          "word": "Halm",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0079",
+      "term": "Blatt",
+      "variants": [
+        "Blätter"
+      ],
+      "forbidden": [
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Herbst",
+          "forms": []
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "Laub",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0080",
+      "term": "Wurzel",
+      "variants": [
+        "Wurzeln"
+      ],
+      "forbidden": [
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Pflanze",
+          "forms": []
+        },
+        {
+          "word": "unten",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0081",
+      "term": "Sonne",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "hell",
+          "forms": []
+        },
+        {
+          "word": "warm",
+          "forms": []
+        },
+        {
+          "word": "Stern",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "scheinen",
+          "forms": [
+            "schein"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0082",
+      "term": "Mond",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Vollmond",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Astronaut",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0083",
+      "term": "Stern",
+      "variants": [
+        "Sterne"
+      ],
+      "forbidden": [
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "leuchten",
+          "forms": [
+            "leucht"
+          ]
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "funkeln",
+          "forms": [
+            "funkel"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0084",
+      "term": "Regenbogen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Farbe",
+          "forms": [
+            "Farben"
+          ]
+        },
+        {
+          "word": "bunt",
+          "forms": []
+        },
+        {
+          "word": "Bogen",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0085",
+      "term": "Gewitter",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Blitz",
+          "forms": []
+        },
+        {
+          "word": "Donner",
+          "forms": []
+        },
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Sturm",
+          "forms": []
+        },
+        {
+          "word": "Wolke",
+          "forms": [
+            "Wolken"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0086",
+      "term": "Blitz",
+      "variants": [
+        "Blitze"
+      ],
+      "forbidden": [
+        {
+          "word": "Gewitter",
+          "forms": []
+        },
+        {
+          "word": "Donner",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "hell",
+          "forms": []
+        },
+        {
+          "word": "einschlagen",
+          "forms": [
+            "einschlag"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0087",
+      "term": "Wolke",
+      "variants": [
+        "Wolken"
+      ],
+      "forbidden": [
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "grau",
+          "forms": []
+        },
+        {
+          "word": "schweben",
+          "forms": [
+            "schweb"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0088",
+      "term": "Regen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "nass",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Wolke",
+          "forms": [
+            "Wolken"
+          ]
+        },
+        {
+          "word": "Schirm",
+          "forms": []
+        },
+        {
+          "word": "tropfen",
+          "forms": [
+            "tropf"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0089",
+      "term": "Schnee",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "kalt",
+          "forms": []
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "Flocke",
+          "forms": [
+            "Flocken"
+          ]
+        },
+        {
+          "word": "Schneemann",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0090",
+      "term": "Nebel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "grau",
+          "forms": []
+        },
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "Herbst",
+          "forms": []
+        },
+        {
+          "word": "dicht",
+          "forms": []
+        },
+        {
+          "word": "Wetter",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0091",
+      "term": "Wind",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "wehen",
+          "forms": []
+        },
+        {
+          "word": "Luft",
+          "forms": []
+        },
+        {
+          "word": "Sturm",
+          "forms": []
+        },
+        {
+          "word": "blasen",
+          "forms": [
+            "blas"
+          ]
+        },
+        {
+          "word": "Windmühle",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0092",
+      "term": "Sturm",
+      "variants": [
+        "Stürme"
+      ],
+      "forbidden": [
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "stark",
+          "forms": []
+        },
+        {
+          "word": "Orkan",
+          "forms": []
+        },
+        {
+          "word": "Wetter",
+          "forms": []
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0093",
+      "term": "Hagel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Körner",
+          "forms": [
+            "Korn"
+          ]
+        },
+        {
+          "word": "Gewitter",
+          "forms": []
+        },
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Schaden",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0094",
+      "term": "Wetterbericht",
+      "variants": [
+        "Wettervorhersage"
+      ],
+      "forbidden": [
+        {
+          "word": "Wetter",
+          "forms": []
+        },
+        {
+          "word": "Bericht",
+          "forms": []
+        },
+        {
+          "word": "Fernsehen",
+          "forms": []
+        },
+        {
+          "word": "morgen",
+          "forms": [
+            "morg"
+          ]
+        },
+        {
+          "word": "Regen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0095",
+      "term": "Jahreszeit",
+      "variants": [
+        "Jahreszeiten"
+      ],
+      "forbidden": [
+        {
+          "word": "Frühling",
+          "forms": []
+        },
+        {
+          "word": "Sommer",
+          "forms": []
+        },
+        {
+          "word": "Herbst",
+          "forms": []
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "vier",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0096",
+      "term": "Frühling",
+      "variants": [
+        "Frühjahr"
+      ],
+      "forbidden": [
+        {
+          "word": "Jahreszeit",
+          "forms": []
+        },
+        {
+          "word": "Blume",
+          "forms": [
+            "Blumen"
+          ]
+        },
+        {
+          "word": "März",
+          "forms": []
+        },
+        {
+          "word": "warm",
+          "forms": []
+        },
+        {
+          "word": "Ostern",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0097",
+      "term": "Sommer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Jahreszeit",
+          "forms": []
+        },
+        {
+          "word": "warm",
+          "forms": [
+            "heiß"
+          ]
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Juli",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0098",
+      "term": "Herbst",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Jahreszeit",
+          "forms": []
+        },
+        {
+          "word": "Blätter",
+          "forms": []
+        },
+        {
+          "word": "bunt",
+          "forms": []
+        },
+        {
+          "word": "Oktober",
+          "forms": []
+        },
+        {
+          "word": "Laub",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0099",
+      "term": "Winter",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Jahreszeit",
+          "forms": []
+        },
+        {
+          "word": "kalt",
+          "forms": []
+        },
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "Dezember",
+          "forms": []
+        },
+        {
+          "word": "Weihnachten",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0100",
+      "term": "Berg",
+      "variants": [
+        "Berge"
+      ],
+      "forbidden": [
+        {
+          "word": "hoch",
+          "forms": []
+        },
+        {
+          "word": "Gipfel",
+          "forms": []
+        },
+        {
+          "word": "Alpen",
+          "forms": []
+        },
+        {
+          "word": "steigen",
+          "forms": [
+            "steig"
+          ]
+        },
+        {
+          "word": "Tal",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0101",
+      "term": "Vulkan",
+      "variants": [
+        "Vulkane"
+      ],
+      "forbidden": [
+        {
+          "word": "Lava",
+          "forms": []
+        },
+        {
+          "word": "Ausbruch",
+          "forms": []
+        },
+        {
+          "word": "Krater",
+          "forms": []
+        },
+        {
+          "word": "Feuer",
+          "forms": []
+        },
+        {
+          "word": "heiß",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0102",
+      "term": "Insel",
+      "variants": [
+        "Inseln"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Ufer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0103",
+      "term": "Wüste",
+      "variants": [
+        "Wüsten"
+      ],
+      "forbidden": [
+        {
+          "word": "Sand",
+          "forms": []
+        },
+        {
+          "word": "heiß",
+          "forms": []
+        },
+        {
+          "word": "trocken",
+          "forms": [
+            "trock"
+          ]
+        },
+        {
+          "word": "Kamel",
+          "forms": []
+        },
+        {
+          "word": "Sahara",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0104",
+      "term": "Meer",
+      "variants": [
+        "Meere"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Salz",
+          "forms": []
+        },
+        {
+          "word": "Welle",
+          "forms": [
+            "Wellen"
+          ]
+        },
+        {
+          "word": "Ozean",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0105",
+      "term": "Fluss",
+      "variants": [
+        "Flüsse"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "fließen",
+          "forms": [
+            "fließ"
+          ]
+        },
+        {
+          "word": "Ufer",
+          "forms": []
+        },
+        {
+          "word": "Rhein",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0106",
+      "term": "See",
+      "variants": [
+        "Seen"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Ufer",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Boot",
+          "forms": []
+        },
+        {
+          "word": "Teich",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0107",
+      "term": "Wasserfall",
+      "variants": [
+        "Wasserfälle"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "hoch",
+          "forms": []
+        },
+        {
+          "word": "Niagara",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0108",
+      "term": "Höhle",
+      "variants": [
+        "Höhlen"
+      ],
+      "forbidden": [
+        {
+          "word": "dunkel",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "Fledermaus",
+          "forms": []
+        },
+        {
+          "word": "Stein",
+          "forms": []
+        },
+        {
+          "word": "Eingang",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0109",
+      "term": "Erde",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Planet",
+          "forms": []
+        },
+        {
+          "word": "Welt",
+          "forms": []
+        },
+        {
+          "word": "Boden",
+          "forms": []
+        },
+        {
+          "word": "rund",
+          "forms": []
+        },
+        {
+          "word": "blau",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0110",
+      "term": "Planet",
+      "variants": [
+        "Planeten"
+      ],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Mars",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "kreisen",
+          "forms": [
+            "kreis"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0111",
+      "term": "Astronaut",
+      "variants": [
+        "Astronauten"
+      ],
+      "forbidden": [
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "Rakete",
+          "forms": []
+        },
+        {
+          "word": "Mond",
+          "forms": []
+        },
+        {
+          "word": "Raumanzug",
+          "forms": []
+        },
+        {
+          "word": "Raumfahrt",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0112",
+      "term": "Rakete",
+      "variants": [
+        "Raketen"
+      ],
+      "forbidden": [
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Start",
+          "forms": []
+        },
+        {
+          "word": "Feuerwerk",
+          "forms": []
+        },
+        {
+          "word": "Mond",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0113",
+      "term": "Weltall",
+      "variants": [
+        "Weltraum",
+        "All"
+      ],
+      "forbidden": [
+        {
+          "word": "Sterne",
+          "forms": []
+        },
+        {
+          "word": "Planet",
+          "forms": [
+            "Planeten"
+          ]
+        },
+        {
+          "word": "Astronaut",
+          "forms": []
+        },
+        {
+          "word": "Universum",
+          "forms": []
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0114",
+      "term": "Magnet",
+      "variants": [
+        "Magnete"
+      ],
+      "forbidden": [
+        {
+          "word": "anziehen",
+          "forms": [
+            "anzieh"
+          ]
+        },
+        {
+          "word": "Eisen",
+          "forms": []
+        },
+        {
+          "word": "Kühlschrank",
+          "forms": []
+        },
+        {
+          "word": "Pol",
+          "forms": [
+            "Pole"
+          ]
+        },
+        {
+          "word": "Kompass",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0115",
+      "term": "Kompass",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Norden",
+          "forms": []
+        },
+        {
+          "word": "Nadel",
+          "forms": []
+        },
+        {
+          "word": "Richtung",
+          "forms": []
+        },
+        {
+          "word": "Himmelsrichtung",
+          "forms": []
+        },
+        {
+          "word": "Magnet",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0116",
+      "term": "Lupe",
+      "variants": [
+        "Lupen"
+      ],
+      "forbidden": [
+        {
+          "word": "vergrößern",
+          "forms": [
+            "vergrößer"
+          ]
+        },
+        {
+          "word": "Glas",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Detektiv",
+          "forms": []
+        },
+        {
+          "word": "sehen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0117",
+      "term": "Mikroskop",
+      "variants": [
+        "Mikroskope"
+      ],
+      "forbidden": [
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "vergrößern",
+          "forms": [
+            "vergrößer"
+          ]
+        },
+        {
+          "word": "Linse",
+          "forms": []
+        },
+        {
+          "word": "Labor",
+          "forms": []
+        },
+        {
+          "word": "Zelle",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0118",
+      "term": "Fernglas",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "weit",
+          "forms": []
+        },
+        {
+          "word": "Auge",
+          "forms": [
+            "Augen"
+          ]
+        },
+        {
+          "word": "Linse",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0119",
+      "term": "Skelett",
+      "variants": [
+        "Skelette"
+      ],
+      "forbidden": [
+        {
+          "word": "Knochen",
+          "forms": []
+        },
+        {
+          "word": "Körper",
+          "forms": []
+        },
+        {
+          "word": "Totenkopf",
+          "forms": []
+        },
+        {
+          "word": "Halloween",
+          "forms": []
+        },
+        {
+          "word": "Gerippe",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0120",
+      "term": "Herz",
+      "variants": [
+        "Herzen"
+      ],
+      "forbidden": [
+        {
+          "word": "schlagen",
+          "forms": [
+            "klopfen",
+            "schlag"
+          ]
+        },
+        {
+          "word": "Blut",
+          "forms": []
+        },
+        {
+          "word": "Liebe",
+          "forms": []
+        },
+        {
+          "word": "Organ",
+          "forms": []
+        },
+        {
+          "word": "Brust",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0121",
+      "term": "Gehirn",
+      "variants": [
+        "Hirn"
+      ],
+      "forbidden": [
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "denken",
+          "forms": [
+            "denk"
+          ]
+        },
+        {
+          "word": "Organ",
+          "forms": []
+        },
+        {
+          "word": "Nerven",
+          "forms": []
+        },
+        {
+          "word": "klug",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0122",
+      "term": "Zunge",
+      "variants": [
+        "Zungen"
+      ],
+      "forbidden": [
+        {
+          "word": "Mund",
+          "forms": []
+        },
+        {
+          "word": "schmecken",
+          "forms": [
+            "schmeck"
+          ]
+        },
+        {
+          "word": "lecken",
+          "forms": [
+            "leck"
+          ]
+        },
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "sprechen",
+          "forms": [
+            "sprech"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0123",
+      "term": "Nase",
+      "variants": [
+        "Nasen"
+      ],
+      "forbidden": [
+        {
+          "word": "riechen",
+          "forms": [
+            "riech"
+          ]
+        },
+        {
+          "word": "Gesicht",
+          "forms": []
+        },
+        {
+          "word": "Schnupfen",
+          "forms": []
+        },
+        {
+          "word": "atmen",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": [
+            "Löcher"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0124",
+      "term": "Auge",
+      "variants": [
+        "Augen"
+      ],
+      "forbidden": [
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "Gesicht",
+          "forms": []
+        },
+        {
+          "word": "Brille",
+          "forms": []
+        },
+        {
+          "word": "blau",
+          "forms": []
+        },
+        {
+          "word": "Wimper",
+          "forms": [
+            "Wimpern"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0125",
+      "term": "Ohr",
+      "variants": [
+        "Ohren"
+      ],
+      "forbidden": [
+        {
+          "word": "hören",
+          "forms": []
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "Läppchen",
+          "forms": []
+        },
+        {
+          "word": "laut",
+          "forms": []
+        },
+        {
+          "word": "Muschel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0126",
+      "term": "Daumen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Finger",
+          "forms": []
+        },
+        {
+          "word": "Hand",
+          "forms": []
+        },
+        {
+          "word": "hoch",
+          "forms": []
+        },
+        {
+          "word": "drücken",
+          "forms": [
+            "drück"
+          ]
+        },
+        {
+          "word": "dick",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0127",
+      "term": "Schnupfen",
+      "variants": [
+        "Erkältung"
+      ],
+      "forbidden": [
+        {
+          "word": "Nase",
+          "forms": []
+        },
+        {
+          "word": "krank",
+          "forms": []
+        },
+        {
+          "word": "niesen",
+          "forms": [
+            "nies"
+          ]
+        },
+        {
+          "word": "Taschentuch",
+          "forms": []
+        },
+        {
+          "word": "Husten",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0128",
+      "term": "Fieber",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "krank",
+          "forms": []
+        },
+        {
+          "word": "Temperatur",
+          "forms": []
+        },
+        {
+          "word": "Thermometer",
+          "forms": []
+        },
+        {
+          "word": "heiß",
+          "forms": []
+        },
+        {
+          "word": "Grad",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0129",
+      "term": "Gähnen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "müde",
+          "forms": []
+        },
+        {
+          "word": "Mund",
+          "forms": []
+        },
+        {
+          "word": "öffnen",
+          "forms": [
+            "öffn"
+          ]
+        },
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        },
+        {
+          "word": "ansteckend",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0130",
+      "term": "Schluckauf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "hicksen",
+          "forms": [
+            "Hicks"
+          ]
+        },
+        {
+          "word": "Zwerchfell",
+          "forms": []
+        },
+        {
+          "word": "erschrecken",
+          "forms": [
+            "erschreck"
+          ]
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "trinken",
+          "forms": [
+            "trink"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0131",
+      "term": "Niesen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Nase",
+          "forms": []
+        },
+        {
+          "word": "Hatschi",
+          "forms": []
+        },
+        {
+          "word": "Gesundheit",
+          "forms": []
+        },
+        {
+          "word": "Schnupfen",
+          "forms": []
+        },
+        {
+          "word": "Pollen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0132",
+      "term": "Muskelkater",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Muskel",
+          "forms": [
+            "Muskeln"
+          ]
+        },
+        {
+          "word": "Kater",
+          "forms": []
+        },
+        {
+          "word": "Sport",
+          "forms": []
+        },
+        {
+          "word": "Schmerz",
+          "forms": [
+            "Schmerzen"
+          ]
+        },
+        {
+          "word": "Training",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0133",
+      "term": "Sonnenbrand",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Haut",
+          "forms": []
+        },
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "brennen",
+          "forms": [
+            "Brand",
+            "brenn"
+          ]
+        },
+        {
+          "word": "Creme",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0134",
+      "term": "Zahnlücke",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zahn",
+          "forms": [
+            "Zähne"
+          ]
+        },
+        {
+          "word": "Lücke",
+          "forms": []
+        },
+        {
+          "word": "Kind",
+          "forms": []
+        },
+        {
+          "word": "fehlen",
+          "forms": [
+            "fehl"
+          ]
+        },
+        {
+          "word": "Milchzahn",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0135",
+      "term": "Gänsehaut",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gans",
+          "forms": []
+        },
+        {
+          "word": "Haut",
+          "forms": []
+        },
+        {
+          "word": "kalt",
+          "forms": []
+        },
+        {
+          "word": "Haare",
+          "forms": []
+        },
+        {
+          "word": "Schauder",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-nw-0136",
+      "term": "Fledermaus",
+      "variants": [
+        "Fledermäuse"
+      ],
+      "forbidden": [
+        {
+          "word": "Maus",
+          "forms": []
+        },
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Höhle",
+          "forms": []
+        },
+        {
+          "word": "Ultraschall",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0137",
+      "term": "Maulwurf",
+      "variants": [
+        "Maulwürfe"
+      ],
+      "forbidden": [
+        {
+          "word": "graben",
+          "forms": [
+            "grab"
+          ]
+        },
+        {
+          "word": "Hügel",
+          "forms": []
+        },
+        {
+          "word": "blind",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Garten",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0138",
+      "term": "Dachs",
+      "variants": [
+        "Dachse"
+      ],
+      "forbidden": [
+        {
+          "word": "Bau",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Streifen",
+          "forms": []
+        },
+        {
+          "word": "Marder",
+          "forms": []
+        },
+        {
+          "word": "graben",
+          "forms": [
+            "grab"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0139",
+      "term": "Biber",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Damm",
+          "forms": []
+        },
+        {
+          "word": "Zähne",
+          "forms": []
+        },
+        {
+          "word": "Holz",
+          "forms": []
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "Nager",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0140",
+      "term": "Otter",
+      "variants": [
+        "Fischotter"
+      ],
+      "forbidden": [
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Fisch",
+          "forms": []
+        },
+        {
+          "word": "Marder",
+          "forms": []
+        },
+        {
+          "word": "niedlich",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0141",
+      "term": "Waschbär",
+      "variants": [
+        "Waschbären"
+      ],
+      "forbidden": [
+        {
+          "word": "Bär",
+          "forms": []
+        },
+        {
+          "word": "waschen",
+          "forms": [
+            "wasch"
+          ]
+        },
+        {
+          "word": "Maske",
+          "forms": []
+        },
+        {
+          "word": "Mülltonne",
+          "forms": []
+        },
+        {
+          "word": "Nordamerika",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0142",
+      "term": "Luchs",
+      "variants": [
+        "Luchse"
+      ],
+      "forbidden": [
+        {
+          "word": "Katze",
+          "forms": []
+        },
+        {
+          "word": "Ohren",
+          "forms": []
+        },
+        {
+          "word": "Pinsel",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Augen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0143",
+      "term": "Elch",
+      "variants": [
+        "Elche"
+      ],
+      "forbidden": [
+        {
+          "word": "Schweden",
+          "forms": [
+            "Skandinavien"
+          ]
+        },
+        {
+          "word": "Geweih",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "Hirsch",
+          "forms": []
+        },
+        {
+          "word": "Schild",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0144",
+      "term": "Rentier",
+      "variants": [
+        "Rentiere"
+      ],
+      "forbidden": [
+        {
+          "word": "Weihnachtsmann",
+          "forms": []
+        },
+        {
+          "word": "Schlitten",
+          "forms": []
+        },
+        {
+          "word": "Geweih",
+          "forms": []
+        },
+        {
+          "word": "Rudolph",
+          "forms": []
+        },
+        {
+          "word": "Lappland",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0145",
+      "term": "Kamel",
+      "variants": [
+        "Kamele"
+      ],
+      "forbidden": [
+        {
+          "word": "Höcker",
+          "forms": []
+        },
+        {
+          "word": "Wüste",
+          "forms": []
+        },
+        {
+          "word": "Dromedar",
+          "forms": []
+        },
+        {
+          "word": "spucken",
+          "forms": [
+            "spuck"
+          ]
+        },
+        {
+          "word": "Trampeltier",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0146",
+      "term": "Lama",
+      "variants": [
+        "Lamas"
+      ],
+      "forbidden": [
+        {
+          "word": "spucken",
+          "forms": [
+            "spuck"
+          ]
+        },
+        {
+          "word": "Wolle",
+          "forms": []
+        },
+        {
+          "word": "Südamerika",
+          "forms": []
+        },
+        {
+          "word": "Alpaka",
+          "forms": []
+        },
+        {
+          "word": "Anden",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0147",
+      "term": "Känguru",
+      "variants": [
+        "Kängurus"
+      ],
+      "forbidden": [
+        {
+          "word": "Beutel",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "hüpfen",
+            "spring"
+          ]
+        },
+        {
+          "word": "Australien",
+          "forms": []
+        },
+        {
+          "word": "Baby",
+          "forms": []
+        },
+        {
+          "word": "Schwanz",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0148",
+      "term": "Koala",
+      "variants": [
+        "Koalas"
+      ],
+      "forbidden": [
+        {
+          "word": "Australien",
+          "forms": []
+        },
+        {
+          "word": "Eukalyptus",
+          "forms": []
+        },
+        {
+          "word": "Bär",
+          "forms": []
+        },
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0149",
+      "term": "Panda",
+      "variants": [
+        "Pandas"
+      ],
+      "forbidden": [
+        {
+          "word": "Bambus",
+          "forms": []
+        },
+        {
+          "word": "China",
+          "forms": []
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Bär",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0150",
+      "term": "Nashorn",
+      "variants": [
+        "Nashörner"
+      ],
+      "forbidden": [
+        {
+          "word": "Horn",
+          "forms": []
+        },
+        {
+          "word": "Nase",
+          "forms": []
+        },
+        {
+          "word": "Afrika",
+          "forms": []
+        },
+        {
+          "word": "grau",
+          "forms": []
+        },
+        {
+          "word": "dick",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0151",
+      "term": "Nilpferd",
+      "variants": [
+        "Flusspferd"
+      ],
+      "forbidden": [
+        {
+          "word": "Nil",
+          "forms": []
+        },
+        {
+          "word": "Pferd",
+          "forms": []
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "dick",
+          "forms": []
+        },
+        {
+          "word": "Afrika",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0152",
+      "term": "Gorilla",
+      "variants": [
+        "Gorillas"
+      ],
+      "forbidden": [
+        {
+          "word": "Affe",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "stark",
+          "forms": []
+        },
+        {
+          "word": "Brust",
+          "forms": []
+        },
+        {
+          "word": "Silberrücken",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0153",
+      "term": "Faultier",
+      "variants": [
+        "Faultiere"
+      ],
+      "forbidden": [
+        {
+          "word": "faul",
+          "forms": []
+        },
+        {
+          "word": "langsam",
+          "forms": []
+        },
+        {
+          "word": "hängen",
+          "forms": [
+            "häng"
+          ]
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0154",
+      "term": "Chamäleon",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Farbe",
+          "forms": []
+        },
+        {
+          "word": "wechseln",
+          "forms": [
+            "wechsel"
+          ]
+        },
+        {
+          "word": "Zunge",
+          "forms": []
+        },
+        {
+          "word": "Echse",
+          "forms": []
+        },
+        {
+          "word": "Tarnung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0155",
+      "term": "Gecko",
+      "variants": [
+        "Geckos"
+      ],
+      "forbidden": [
+        {
+          "word": "Echse",
+          "forms": []
+        },
+        {
+          "word": "Wand",
+          "forms": []
+        },
+        {
+          "word": "klettern",
+          "forms": [
+            "kletter"
+          ]
+        },
+        {
+          "word": "Haftzehen",
+          "forms": [
+            "Füße"
+          ]
+        },
+        {
+          "word": "Terrarium",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0156",
+      "term": "Leguan",
+      "variants": [
+        "Leguane"
+      ],
+      "forbidden": [
+        {
+          "word": "Echse",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Reptil",
+          "forms": []
+        },
+        {
+          "word": "Terrarium",
+          "forms": []
+        },
+        {
+          "word": "Schuppen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0157",
+      "term": "Flamingo",
+      "variants": [
+        "Flamingos"
+      ],
+      "forbidden": [
+        {
+          "word": "rosa",
+          "forms": []
+        },
+        {
+          "word": "Bein",
+          "forms": []
+        },
+        {
+          "word": "stehen",
+          "forms": [
+            "steh"
+          ]
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Schnabel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0158",
+      "term": "Pfau",
+      "variants": [
+        "Pfauen"
+      ],
+      "forbidden": [
+        {
+          "word": "Rad",
+          "forms": []
+        },
+        {
+          "word": "Feder",
+          "forms": [
+            "Federn"
+          ]
+        },
+        {
+          "word": "bunt",
+          "forms": []
+        },
+        {
+          "word": "eitel",
+          "forms": []
+        },
+        {
+          "word": "Schwanz",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0159",
+      "term": "Kolibri",
+      "variants": [
+        "Kolibris"
+      ],
+      "forbidden": [
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        },
+        {
+          "word": "Flügel",
+          "forms": []
+        },
+        {
+          "word": "Nektar",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0160",
+      "term": "Strauß",
+      "variants": [
+        "Strauße"
+      ],
+      "forbidden": [
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "Sand",
+          "forms": []
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "Ei",
+          "forms": [
+            "Eier"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0161",
+      "term": "Möwe",
+      "variants": [
+        "Möwen"
+      ],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "kreischen",
+          "forms": [
+            "kreisch"
+          ]
+        },
+        {
+          "word": "Fischbrötchen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0162",
+      "term": "Kuckuck",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Uhr",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Ei",
+          "forms": [
+            "Eier"
+          ]
+        },
+        {
+          "word": "Nest",
+          "forms": []
+        },
+        {
+          "word": "rufen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0163",
+      "term": "Amsel",
+      "variants": [
+        "Amseln"
+      ],
+      "forbidden": [
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "singen",
+          "forms": [
+            "sing"
+          ]
+        },
+        {
+          "word": "Garten",
+          "forms": []
+        },
+        {
+          "word": "Drossel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0164",
+      "term": "Rabe",
+      "variants": [
+        "Raben"
+      ],
+      "forbidden": [
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "krächzen",
+          "forms": [
+            "krächz"
+          ]
+        },
+        {
+          "word": "schlau",
+          "forms": []
+        },
+        {
+          "word": "Krähe",
+          "forms": [
+            "Krähen"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0165",
+      "term": "Glühwürmchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Glühen",
+          "forms": []
+        },
+        {
+          "word": "Wurm",
+          "forms": []
+        },
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Käfer",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0166",
+      "term": "Libelle",
+      "variants": [
+        "Libellen"
+      ],
+      "forbidden": [
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Flügel",
+          "forms": []
+        },
+        {
+          "word": "Teich",
+          "forms": []
+        },
+        {
+          "word": "Insekt",
+          "forms": []
+        },
+        {
+          "word": "schillern",
+          "forms": [
+            "schiller"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0167",
+      "term": "Heuschrecke",
+      "variants": [
+        "Grashüpfer"
+      ],
+      "forbidden": [
+        {
+          "word": "springen",
+          "forms": [
+            "hüpfen",
+            "spring"
+          ]
+        },
+        {
+          "word": "Gras",
+          "forms": []
+        },
+        {
+          "word": "Insekt",
+          "forms": []
+        },
+        {
+          "word": "zirpen",
+          "forms": [
+            "zirp"
+          ]
+        },
+        {
+          "word": "Plage",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0168",
+      "term": "Hummel",
+      "variants": [
+        "Hummeln"
+      ],
+      "forbidden": [
+        {
+          "word": "summen",
+          "forms": [
+            "summ"
+          ]
+        },
+        {
+          "word": "dick",
+          "forms": []
+        },
+        {
+          "word": "Biene",
+          "forms": []
+        },
+        {
+          "word": "pelzig",
+          "forms": []
+        },
+        {
+          "word": "Blume",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0169",
+      "term": "Kaulquappe",
+      "variants": [
+        "Kaulquappen"
+      ],
+      "forbidden": [
+        {
+          "word": "Frosch",
+          "forms": []
+        },
+        {
+          "word": "Teich",
+          "forms": []
+        },
+        {
+          "word": "Schwanz",
+          "forms": []
+        },
+        {
+          "word": "Laich",
+          "forms": []
+        },
+        {
+          "word": "Ei",
+          "forms": [
+            "Eier"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0170",
+      "term": "Schwertfisch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schwert",
+          "forms": []
+        },
+        {
+          "word": "Fisch",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "spitz",
+          "forms": []
+        },
+        {
+          "word": "Nase",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0171",
+      "term": "Lachs",
+      "variants": [
+        "Lachse"
+      ],
+      "forbidden": [
+        {
+          "word": "Fisch",
+          "forms": []
+        },
+        {
+          "word": "rosa",
+          "forms": []
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "geräuchert",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0172",
+      "term": "Hering",
+      "variants": [
+        "Heringe"
+      ],
+      "forbidden": [
+        {
+          "word": "Fisch",
+          "forms": []
+        },
+        {
+          "word": "Matjes",
+          "forms": []
+        },
+        {
+          "word": "Nordsee",
+          "forms": []
+        },
+        {
+          "word": "Brötchen",
+          "forms": []
+        },
+        {
+          "word": "Salz",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0173",
+      "term": "Aal",
+      "variants": [
+        "Aale"
+      ],
+      "forbidden": [
+        {
+          "word": "Fisch",
+          "forms": []
+        },
+        {
+          "word": "glitschig",
+          "forms": []
+        },
+        {
+          "word": "Schlange",
+          "forms": []
+        },
+        {
+          "word": "geräuchert",
+          "forms": []
+        },
+        {
+          "word": "lang",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0174",
+      "term": "Robbe",
+      "variants": [
+        "Seehund"
+      ],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Heuler",
+          "forms": []
+        },
+        {
+          "word": "Fell",
+          "forms": []
+        },
+        {
+          "word": "Sandbank",
+          "forms": []
+        },
+        {
+          "word": "Flosse",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0175",
+      "term": "Walross",
+      "variants": [
+        "Walrösser"
+      ],
+      "forbidden": [
+        {
+          "word": "Stoßzahn",
+          "forms": [
+            "Stoßzähne"
+          ]
+        },
+        {
+          "word": "Bart",
+          "forms": []
+        },
+        {
+          "word": "Arktis",
+          "forms": []
+        },
+        {
+          "word": "Robbe",
+          "forms": []
+        },
+        {
+          "word": "dick",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0176",
+      "term": "Orca",
+      "variants": [
+        "Schwertwal",
+        "Killerwal"
+      ],
+      "forbidden": [
+        {
+          "word": "Wal",
+          "forms": []
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Free Willy",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0177",
+      "term": "Koralle",
+      "variants": [
+        "Korallen",
+        "Korallenriff"
+      ],
+      "forbidden": [
+        {
+          "word": "Riff",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "bunt",
+          "forms": []
+        },
+        {
+          "word": "tauchen",
+          "forms": [
+            "tauch"
+          ]
+        },
+        {
+          "word": "Fisch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0178",
+      "term": "Plankton",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Wal",
+          "forms": []
+        },
+        {
+          "word": "schweben",
+          "forms": [
+            "schweb"
+          ]
+        },
+        {
+          "word": "Nahrung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0179",
+      "term": "Fossil",
+      "variants": [
+        "Fossilien"
+      ],
+      "forbidden": [
+        {
+          "word": "Stein",
+          "forms": []
+        },
+        {
+          "word": "versteinert",
+          "forms": []
+        },
+        {
+          "word": "alt",
+          "forms": []
+        },
+        {
+          "word": "Dinosaurier",
+          "forms": []
+        },
+        {
+          "word": "Knochen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0180",
+      "term": "Mammut",
+      "variants": [
+        "Mammuts"
+      ],
+      "forbidden": [
+        {
+          "word": "Elefant",
+          "forms": []
+        },
+        {
+          "word": "Eiszeit",
+          "forms": []
+        },
+        {
+          "word": "Fell",
+          "forms": []
+        },
+        {
+          "word": "ausgestorben",
+          "forms": [
+            "ausgestorb"
+          ]
+        },
+        {
+          "word": "Stoßzahn",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0181",
+      "term": "Säbelzahntiger",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Säbel",
+          "forms": []
+        },
+        {
+          "word": "Zahn",
+          "forms": [
+            "Zähne"
+          ]
+        },
+        {
+          "word": "Tiger",
+          "forms": []
+        },
+        {
+          "word": "Eiszeit",
+          "forms": []
+        },
+        {
+          "word": "ausgestorben",
+          "forms": [
+            "ausgestorb"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0182",
+      "term": "Neandertaler",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Steinzeit",
+          "forms": []
+        },
+        {
+          "word": "Mensch",
+          "forms": []
+        },
+        {
+          "word": "Höhle",
+          "forms": []
+        },
+        {
+          "word": "Urmensch",
+          "forms": []
+        },
+        {
+          "word": "Keule",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0183",
+      "term": "Steinzeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Stein",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Mensch",
+          "forms": []
+        },
+        {
+          "word": "Höhle",
+          "forms": []
+        },
+        {
+          "word": "früher",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0184",
+      "term": "Eiszeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "kalt",
+          "forms": []
+        },
+        {
+          "word": "Gletscher",
+          "forms": []
+        },
+        {
+          "word": "Mammut",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0185",
+      "term": "Gletscher",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": [
+            "Berge"
+          ]
+        },
+        {
+          "word": "schmelzen",
+          "forms": [
+            "schmelz"
+          ]
+        },
+        {
+          "word": "Alpen",
+          "forms": []
+        },
+        {
+          "word": "Schnee",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0186",
+      "term": "Lawine",
+      "variants": [
+        "Lawinen"
+      ],
+      "forbidden": [
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "rutschen",
+          "forms": [
+            "rutsch"
+          ]
+        },
+        {
+          "word": "Gefahr",
+          "forms": []
+        },
+        {
+          "word": "Ski",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0189",
+      "term": "Hurrikan",
+      "variants": [
+        "Hurrikans",
+        "Hurricane"
+      ],
+      "forbidden": [
+        {
+          "word": "Sturm",
+          "forms": []
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Wirbel",
+          "forms": []
+        },
+        {
+          "word": "Amerika",
+          "forms": []
+        },
+        {
+          "word": "stark",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0190",
+      "term": "Tornado",
+      "variants": [
+        "Wirbelsturm",
+        "Windhose"
+      ],
+      "forbidden": [
+        {
+          "word": "Wirbel",
+          "forms": []
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Sturm",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Amerika",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0191",
+      "term": "Dürre",
+      "variants": [
+        "Trockenheit"
+      ],
+      "forbidden": [
+        {
+          "word": "trocken",
+          "forms": [
+            "trock"
+          ]
+        },
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "heiß",
+          "forms": []
+        },
+        {
+          "word": "Ernte",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0192",
+      "term": "Hochwasser",
+      "variants": [
+        "Überschwemmung"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "Flut",
+          "forms": []
+        },
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Damm",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0193",
+      "term": "Klimawandel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Klima",
+          "forms": []
+        },
+        {
+          "word": "Erwärmung",
+          "forms": []
+        },
+        {
+          "word": "CO2",
+          "forms": []
+        },
+        {
+          "word": "Wetter",
+          "forms": []
+        },
+        {
+          "word": "warm",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0194",
+      "term": "Treibhauseffekt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Treibhaus",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "warm",
+          "forms": []
+        },
+        {
+          "word": "Gas",
+          "forms": []
+        },
+        {
+          "word": "Klima",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0195",
+      "term": "Ozonloch",
+      "variants": [
+        "Ozonschicht"
+      ],
+      "forbidden": [
+        {
+          "word": "Ozon",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": []
+        },
+        {
+          "word": "Schicht",
+          "forms": []
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Atmosphäre",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0196",
+      "term": "Regenwald",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Amazonas",
+          "forms": []
+        },
+        {
+          "word": "Urwald",
+          "forms": []
+        },
+        {
+          "word": "Tropen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0197",
+      "term": "Savanne",
+      "variants": [
+        "Savannen"
+      ],
+      "forbidden": [
+        {
+          "word": "Afrika",
+          "forms": []
+        },
+        {
+          "word": "Gras",
+          "forms": []
+        },
+        {
+          "word": "Steppe",
+          "forms": []
+        },
+        {
+          "word": "Löwe",
+          "forms": []
+        },
+        {
+          "word": "trocken",
+          "forms": [
+            "trock"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0198",
+      "term": "Moor",
+      "variants": [
+        "Moore"
+      ],
+      "forbidden": [
+        {
+          "word": "Sumpf",
+          "forms": []
+        },
+        {
+          "word": "nass",
+          "forms": []
+        },
+        {
+          "word": "Torf",
+          "forms": []
+        },
+        {
+          "word": "versinken",
+          "forms": [
+            "versink"
+          ]
+        },
+        {
+          "word": "Frosch",
+          "forms": [
+            "Frösche"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0199",
+      "term": "Düne",
+      "variants": [
+        "Dünen"
+      ],
+      "forbidden": [
+        {
+          "word": "Sand",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Wüste",
+          "forms": []
+        },
+        {
+          "word": "Hügel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0200",
+      "term": "Wattenmeer",
+      "variants": [
+        "Watt"
+      ],
+      "forbidden": [
+        {
+          "word": "Nordsee",
+          "forms": []
+        },
+        {
+          "word": "Ebbe",
+          "forms": []
+        },
+        {
+          "word": "Schlick",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Weltnaturerbe",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0201",
+      "term": "Halbinsel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "halb",
+          "forms": []
+        },
+        {
+          "word": "Insel",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0202",
+      "term": "Kontinent",
+      "variants": [
+        "Kontinente"
+      ],
+      "forbidden": [
+        {
+          "word": "Erdteil",
+          "forms": []
+        },
+        {
+          "word": "Afrika",
+          "forms": []
+        },
+        {
+          "word": "Europa",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        },
+        {
+          "word": "sieben",
+          "forms": [
+            "sieb"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0203",
+      "term": "Äquator",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Mitte",
+          "forms": []
+        },
+        {
+          "word": "Linie",
+          "forms": []
+        },
+        {
+          "word": "Hälfte",
+          "forms": [
+            "Halbkugel"
+          ]
+        },
+        {
+          "word": "heiß",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0204",
+      "term": "Nordpol",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Norden",
+          "forms": []
+        },
+        {
+          "word": "Pol",
+          "forms": []
+        },
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Arktis",
+          "forms": []
+        },
+        {
+          "word": "Weihnachtsmann",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0205",
+      "term": "Südpol",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Süden",
+          "forms": []
+        },
+        {
+          "word": "Pol",
+          "forms": []
+        },
+        {
+          "word": "Antarktis",
+          "forms": []
+        },
+        {
+          "word": "Pinguin",
+          "forms": []
+        },
+        {
+          "word": "Eis",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0206",
+      "term": "Polarlicht",
+      "variants": [
+        "Nordlicht"
+      ],
+      "forbidden": [
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Norden",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Polar",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0207",
+      "term": "Sternschnuppe",
+      "variants": [
+        "Sternschnuppen"
+      ],
+      "forbidden": [
+        {
+          "word": "Stern",
+          "forms": []
+        },
+        {
+          "word": "wünschen",
+          "forms": [
+            "Wunsch",
+            "wünsch"
+          ]
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0208",
+      "term": "Komet",
+      "variants": [
+        "Kometen"
+      ],
+      "forbidden": [
+        {
+          "word": "Schweif",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Stern",
+          "forms": []
+        },
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Halley",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0209",
+      "term": "Meteorit",
+      "variants": [
+        "Meteoriten"
+      ],
+      "forbidden": [
+        {
+          "word": "Stein",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Einschlag",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "Krater",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0210",
+      "term": "Mondfinsternis",
+      "variants": [
+        "Sonnenfinsternis",
+        "Finsternis"
+      ],
+      "forbidden": [
+        {
+          "word": "Mond",
+          "forms": []
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "dunkel",
+          "forms": []
+        },
+        {
+          "word": "Schatten",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0211",
+      "term": "Vollmond",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mond",
+          "forms": []
+        },
+        {
+          "word": "rund",
+          "forms": []
+        },
+        {
+          "word": "voll",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Werwolf",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0212",
+      "term": "Schwarzes Loch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Schwerkraft",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0213",
+      "term": "Milchstraße",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Milch",
+          "forms": []
+        },
+        {
+          "word": "Straße",
+          "forms": []
+        },
+        {
+          "word": "Galaxie",
+          "forms": []
+        },
+        {
+          "word": "Sterne",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0214",
+      "term": "Urknall",
+      "variants": [
+        "Big Bang"
+      ],
+      "forbidden": [
+        {
+          "word": "Knall",
+          "forms": []
+        },
+        {
+          "word": "Anfang",
+          "forms": []
+        },
+        {
+          "word": "Universum",
+          "forms": []
+        },
+        {
+          "word": "Explosion",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0215",
+      "term": "Schwerkraft",
+      "variants": [
+        "Gravitation"
+      ],
+      "forbidden": [
+        {
+          "word": "schwer",
+          "forms": []
+        },
+        {
+          "word": "Kraft",
+          "forms": []
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Newton",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0216",
+      "term": "Satellit",
+      "variants": [
+        "Satelliten"
+      ],
+      "forbidden": [
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "kreisen",
+          "forms": [
+            "kreis"
+          ]
+        },
+        {
+          "word": "Signal",
+          "forms": []
+        },
+        {
+          "word": "Fernsehen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0217",
+      "term": "Mondlandung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mond",
+          "forms": []
+        },
+        {
+          "word": "landen",
+          "forms": [
+            "land"
+          ]
+        },
+        {
+          "word": "Astronaut",
+          "forms": []
+        },
+        {
+          "word": "Armstrong",
+          "forms": []
+        },
+        {
+          "word": "1969",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0218",
+      "term": "Raumstation",
+      "variants": [
+        "ISS"
+      ],
+      "forbidden": [
+        {
+          "word": "Raum",
+          "forms": []
+        },
+        {
+          "word": "Station",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "Astronaut",
+          "forms": []
+        },
+        {
+          "word": "kreisen",
+          "forms": [
+            "kreis"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0219",
+      "term": "Teleskop",
+      "variants": [
+        "Fernrohr"
+      ],
+      "forbidden": [
+        {
+          "word": "Stern",
+          "forms": [
+            "Sterne"
+          ]
+        },
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "weit",
+          "forms": []
+        },
+        {
+          "word": "Linse",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0220",
+      "term": "Sonnensystem",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Planet",
+          "forms": [
+            "Planeten"
+          ]
+        },
+        {
+          "word": "System",
+          "forms": []
+        },
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0221",
+      "term": "Photosynthese",
+      "variants": [
+        "Fotosynthese"
+      ],
+      "forbidden": [
+        {
+          "word": "Pflanze",
+          "forms": [
+            "Pflanzen"
+          ]
+        },
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Blatt",
+          "forms": []
+        },
+        {
+          "word": "Sauerstoff",
+          "forms": []
+        },
+        {
+          "word": "Chlorophyll",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0222",
+      "term": "Sauerstoff",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Luft",
+          "forms": []
+        },
+        {
+          "word": "atmen",
+          "forms": []
+        },
+        {
+          "word": "Gas",
+          "forms": []
+        },
+        {
+          "word": "O2",
+          "forms": []
+        },
+        {
+          "word": "Pflanze",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0223",
+      "term": "Wasserstoff",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Gas",
+          "forms": []
+        },
+        {
+          "word": "Element",
+          "forms": []
+        },
+        {
+          "word": "H",
+          "forms": []
+        },
+        {
+          "word": "leicht",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0224",
+      "term": "Atom",
+      "variants": [
+        "Atome"
+      ],
+      "forbidden": [
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Kern",
+          "forms": []
+        },
+        {
+          "word": "Elektron",
+          "forms": [
+            "Elektronen"
+          ]
+        },
+        {
+          "word": "Teilchen",
+          "forms": []
+        },
+        {
+          "word": "Physik",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0225",
+      "term": "Molekül",
+      "variants": [
+        "Moleküle"
+      ],
+      "forbidden": [
+        {
+          "word": "Atom",
+          "forms": [
+            "Atome"
+          ]
+        },
+        {
+          "word": "Chemie",
+          "forms": []
+        },
+        {
+          "word": "Verbindung",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0226",
+      "term": "Periodensystem",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Element",
+          "forms": [
+            "Elemente"
+          ]
+        },
+        {
+          "word": "Chemie",
+          "forms": []
+        },
+        {
+          "word": "Tabelle",
+          "forms": []
+        },
+        {
+          "word": "Atom",
+          "forms": []
+        },
+        {
+          "word": "Mendelejew",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0227",
+      "term": "Strom",
+      "variants": [
+        "Elektrizität"
+      ],
+      "forbidden": [
+        {
+          "word": "Steckdose",
+          "forms": []
+        },
+        {
+          "word": "Kabel",
+          "forms": []
+        },
+        {
+          "word": "Energie",
+          "forms": []
+        },
+        {
+          "word": "Volt",
+          "forms": []
+        },
+        {
+          "word": "Spannung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0228",
+      "term": "Gefrierpunkt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "gefrieren",
+          "forms": [
+            "gefrier"
+          ]
+        },
+        {
+          "word": "Punkt",
+          "forms": []
+        },
+        {
+          "word": "null",
+          "forms": []
+        },
+        {
+          "word": "Grad",
+          "forms": []
+        },
+        {
+          "word": "Eis",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0229",
+      "term": "Siedepunkt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "sieden",
+          "forms": [
+            "kochen",
+            "sied"
+          ]
+        },
+        {
+          "word": "Punkt",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "hundert",
+          "forms": []
+        },
+        {
+          "word": "Grad",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0230",
+      "term": "Echo",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schall",
+          "forms": []
+        },
+        {
+          "word": "zurück",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "rufen",
+          "forms": []
+        },
+        {
+          "word": "wiederholen",
+          "forms": [
+            "wiederhol"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0231",
+      "term": "Schall",
+      "variants": [
+        "Schallgeschwindigkeit"
+      ],
+      "forbidden": [
+        {
+          "word": "hören",
+          "forms": []
+        },
+        {
+          "word": "Geschwindigkeit",
+          "forms": []
+        },
+        {
+          "word": "Ton",
+          "forms": []
+        },
+        {
+          "word": "Welle",
+          "forms": []
+        },
+        {
+          "word": "Knall",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0232",
+      "term": "Lichtgeschwindigkeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Geschwindigkeit",
+          "forms": []
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        },
+        {
+          "word": "Einstein",
+          "forms": []
+        },
+        {
+          "word": "Kilometer",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0233",
+      "term": "Hebel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kraft",
+          "forms": []
+        },
+        {
+          "word": "Stange",
+          "forms": []
+        },
+        {
+          "word": "heben",
+          "forms": []
+        },
+        {
+          "word": "Physik",
+          "forms": []
+        },
+        {
+          "word": "Punkt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0234",
+      "term": "Flaschenzug",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Flasche",
+          "forms": []
+        },
+        {
+          "word": "ziehen",
+          "forms": [
+            "zieh"
+          ]
+        },
+        {
+          "word": "Seil",
+          "forms": []
+        },
+        {
+          "word": "Rolle",
+          "forms": [
+            "Rollen"
+          ]
+        },
+        {
+          "word": "heben",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0235",
+      "term": "Zahnrad",
+      "variants": [
+        "Zahnräder"
+      ],
+      "forbidden": [
+        {
+          "word": "Zahn",
+          "forms": []
+        },
+        {
+          "word": "Rad",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Maschine",
+          "forms": []
+        },
+        {
+          "word": "Uhr",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0236",
+      "term": "Dampfmaschine",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Dampf",
+          "forms": []
+        },
+        {
+          "word": "Maschine",
+          "forms": []
+        },
+        {
+          "word": "Kohle",
+          "forms": []
+        },
+        {
+          "word": "Watt",
+          "forms": []
+        },
+        {
+          "word": "Industrie",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0237",
+      "term": "Blutgruppe",
+      "variants": [
+        "Blutgruppen"
+      ],
+      "forbidden": [
+        {
+          "word": "Blut",
+          "forms": []
+        },
+        {
+          "word": "Gruppe",
+          "forms": []
+        },
+        {
+          "word": "Spende",
+          "forms": []
+        },
+        {
+          "word": "Rhesus",
+          "forms": []
+        },
+        {
+          "word": "null",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0238",
+      "term": "Blutspende",
+      "variants": [
+        "Blut spenden"
+      ],
+      "forbidden": [
+        {
+          "word": "Blut",
+          "forms": []
+        },
+        {
+          "word": "spenden",
+          "forms": [
+            "spend"
+          ]
+        },
+        {
+          "word": "Rotes Kreuz",
+          "forms": []
+        },
+        {
+          "word": "Nadel",
+          "forms": []
+        },
+        {
+          "word": "Arm",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0239",
+      "term": "Impfung",
+      "variants": [
+        "Impfen"
+      ],
+      "forbidden": [
+        {
+          "word": "Spritze",
+          "forms": []
+        },
+        {
+          "word": "Arzt",
+          "forms": []
+        },
+        {
+          "word": "Virus",
+          "forms": []
+        },
+        {
+          "word": "Schutz",
+          "forms": []
+        },
+        {
+          "word": "Pieks",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0240",
+      "term": "Allergie",
+      "variants": [
+        "Allergien"
+      ],
+      "forbidden": [
+        {
+          "word": "Pollen",
+          "forms": []
+        },
+        {
+          "word": "niesen",
+          "forms": [
+            "nies"
+          ]
+        },
+        {
+          "word": "Reaktion",
+          "forms": []
+        },
+        {
+          "word": "Heuschnupfen",
+          "forms": []
+        },
+        {
+          "word": "Nüsse",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0241",
+      "term": "Heuschnupfen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Heu",
+          "forms": []
+        },
+        {
+          "word": "Schnupfen",
+          "forms": []
+        },
+        {
+          "word": "Pollen",
+          "forms": []
+        },
+        {
+          "word": "niesen",
+          "forms": [
+            "nies"
+          ]
+        },
+        {
+          "word": "Frühling",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0242",
+      "term": "Herzschlag",
+      "variants": [
+        "Puls"
+      ],
+      "forbidden": [
+        {
+          "word": "Herz",
+          "forms": []
+        },
+        {
+          "word": "schlagen",
+          "forms": [
+            "schlag"
+          ]
+        },
+        {
+          "word": "messen",
+          "forms": [
+            "mess"
+          ]
+        },
+        {
+          "word": "Takt",
+          "forms": []
+        },
+        {
+          "word": "Blut",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0243",
+      "term": "Lunge",
+      "variants": [
+        "Lungen"
+      ],
+      "forbidden": [
+        {
+          "word": "atmen",
+          "forms": []
+        },
+        {
+          "word": "Luft",
+          "forms": []
+        },
+        {
+          "word": "Organ",
+          "forms": []
+        },
+        {
+          "word": "Brust",
+          "forms": []
+        },
+        {
+          "word": "rauchen",
+          "forms": [
+            "rauch"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0244",
+      "term": "Leber",
+      "variants": [
+        "Lebern"
+      ],
+      "forbidden": [
+        {
+          "word": "Organ",
+          "forms": []
+        },
+        {
+          "word": "Alkohol",
+          "forms": []
+        },
+        {
+          "word": "Galle",
+          "forms": []
+        },
+        {
+          "word": "Bauch",
+          "forms": []
+        },
+        {
+          "word": "entgiften",
+          "forms": [
+            "entgift"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0245",
+      "term": "Niere",
+      "variants": [
+        "Nieren"
+      ],
+      "forbidden": [
+        {
+          "word": "Organ",
+          "forms": []
+        },
+        {
+          "word": "Urin",
+          "forms": []
+        },
+        {
+          "word": "zwei",
+          "forms": []
+        },
+        {
+          "word": "Blut",
+          "forms": []
+        },
+        {
+          "word": "filtern",
+          "forms": [
+            "filter"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0246",
+      "term": "Magen",
+      "variants": [
+        "Mägen"
+      ],
+      "forbidden": [
+        {
+          "word": "Bauch",
+          "forms": []
+        },
+        {
+          "word": "Essen",
+          "forms": []
+        },
+        {
+          "word": "verdauen",
+          "forms": [
+            "verdau"
+          ]
+        },
+        {
+          "word": "Organ",
+          "forms": []
+        },
+        {
+          "word": "knurren",
+          "forms": [
+            "knurr"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0247",
+      "term": "Blinddarm",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "blind",
+          "forms": []
+        },
+        {
+          "word": "Darm",
+          "forms": []
+        },
+        {
+          "word": "entzündet",
+          "forms": []
+        },
+        {
+          "word": "Operation",
+          "forms": []
+        },
+        {
+          "word": "Bauch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0248",
+      "term": "Ellenbogen",
+      "variants": [
+        "Ellbogen"
+      ],
+      "forbidden": [
+        {
+          "word": "Arm",
+          "forms": []
+        },
+        {
+          "word": "Gelenk",
+          "forms": []
+        },
+        {
+          "word": "stoßen",
+          "forms": [
+            "stoß"
+          ]
+        },
+        {
+          "word": "Knick",
+          "forms": []
+        },
+        {
+          "word": "Musikantenknochen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0249",
+      "term": "Kniescheibe",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Knie",
+          "forms": []
+        },
+        {
+          "word": "Scheibe",
+          "forms": []
+        },
+        {
+          "word": "Bein",
+          "forms": []
+        },
+        {
+          "word": "Gelenk",
+          "forms": []
+        },
+        {
+          "word": "Knochen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0250",
+      "term": "Wirbelsäule",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wirbel",
+          "forms": []
+        },
+        {
+          "word": "Rücken",
+          "forms": []
+        },
+        {
+          "word": "Knochen",
+          "forms": []
+        },
+        {
+          "word": "Säule",
+          "forms": []
+        },
+        {
+          "word": "gerade",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0251",
+      "term": "Gedächtnis",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "erinnern",
+          "forms": [
+            "erinner"
+          ]
+        },
+        {
+          "word": "merken",
+          "forms": [
+            "merk"
+          ]
+        },
+        {
+          "word": "Gehirn",
+          "forms": []
+        },
+        {
+          "word": "vergessen",
+          "forms": [
+            "vergess"
+          ]
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0252",
+      "term": "Traum",
+      "variants": [
+        "Träume"
+      ],
+      "forbidden": [
+        {
+          "word": "träumen",
+          "forms": [
+            "träum"
+          ]
+        },
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Albtraum",
+          "forms": []
+        },
+        {
+          "word": "Bett",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0253",
+      "term": "Linkshänder",
+      "variants": [
+        "Linkshänderin"
+      ],
+      "forbidden": [
+        {
+          "word": "links",
+          "forms": []
+        },
+        {
+          "word": "Hand",
+          "forms": []
+        },
+        {
+          "word": "schreiben",
+          "forms": [
+            "schreib"
+          ]
+        },
+        {
+          "word": "rechts",
+          "forms": []
+        },
+        {
+          "word": "Schere",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0254",
+      "term": "Sommersprossen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sommer",
+          "forms": []
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Gesicht",
+          "forms": []
+        },
+        {
+          "word": "Punkt",
+          "forms": [
+            "Punkte"
+          ]
+        },
+        {
+          "word": "braun",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0255",
+      "term": "Grübchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wange",
+          "forms": [
+            "Wangen"
+          ]
+        },
+        {
+          "word": "lachen",
+          "forms": [
+            "lach"
+          ]
+        },
+        {
+          "word": "Delle",
+          "forms": []
+        },
+        {
+          "word": "Gesicht",
+          "forms": []
+        },
+        {
+          "word": "Lächeln",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0256",
+      "term": "Muttermal",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mutter",
+          "forms": []
+        },
+        {
+          "word": "Haut",
+          "forms": []
+        },
+        {
+          "word": "Fleck",
+          "forms": []
+        },
+        {
+          "word": "braun",
+          "forms": []
+        },
+        {
+          "word": "Leberfleck",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0257",
+      "term": "Fingerabdruck",
+      "variants": [
+        "Fingerabdrücke"
+      ],
+      "forbidden": [
+        {
+          "word": "Finger",
+          "forms": []
+        },
+        {
+          "word": "Abdruck",
+          "forms": []
+        },
+        {
+          "word": "Polizei",
+          "forms": []
+        },
+        {
+          "word": "Spur",
+          "forms": []
+        },
+        {
+          "word": "einzigartig",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0258",
+      "term": "DNA",
+      "variants": [
+        "DNS",
+        "Erbgut"
+      ],
+      "forbidden": [
+        {
+          "word": "Gen",
+          "forms": [
+            "Gene"
+          ]
+        },
+        {
+          "word": "Doppelhelix",
+          "forms": []
+        },
+        {
+          "word": "Zelle",
+          "forms": []
+        },
+        {
+          "word": "Vererbung",
+          "forms": []
+        },
+        {
+          "word": "Chromosom",
+          "forms": [
+            "Chromosomen"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0259",
+      "term": "Zwilling",
+      "variants": [
+        "Zwillinge"
+      ],
+      "forbidden": [
+        {
+          "word": "zwei",
+          "forms": []
+        },
+        {
+          "word": "gleich",
+          "forms": []
+        },
+        {
+          "word": "Geschwister",
+          "forms": []
+        },
+        {
+          "word": "eineiig",
+          "forms": []
+        },
+        {
+          "word": "Bruder",
+          "forms": [
+            "Schwester"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0260",
+      "term": "Evolution",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Darwin",
+          "forms": []
+        },
+        {
+          "word": "Entwicklung",
+          "forms": []
+        },
+        {
+          "word": "Affe",
+          "forms": []
+        },
+        {
+          "word": "Art",
+          "forms": [
+            "Arten"
+          ]
+        },
+        {
+          "word": "Anpassung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0261",
+      "term": "Winterschlaf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        },
+        {
+          "word": "Igel",
+          "forms": []
+        },
+        {
+          "word": "Bär",
+          "forms": []
+        },
+        {
+          "word": "Höhle",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0262",
+      "term": "Vogelzug",
+      "variants": [
+        "Zugvogel"
+      ],
+      "forbidden": [
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Süden",
+          "forms": []
+        },
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Herbst",
+          "forms": []
+        },
+        {
+          "word": "Storch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0263",
+      "term": "Nahrungskette",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Nahrung",
+          "forms": []
+        },
+        {
+          "word": "Kette",
+          "forms": []
+        },
+        {
+          "word": "fressen",
+          "forms": [
+            "fress"
+          ]
+        },
+        {
+          "word": "Tier",
+          "forms": [
+            "Tiere"
+          ]
+        },
+        {
+          "word": "Raubtier",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0264",
+      "term": "Raubtier",
+      "variants": [
+        "Raubtiere"
+      ],
+      "forbidden": [
+        {
+          "word": "fressen",
+          "forms": [
+            "fress"
+          ]
+        },
+        {
+          "word": "Fleisch",
+          "forms": []
+        },
+        {
+          "word": "jagen",
+          "forms": []
+        },
+        {
+          "word": "Löwe",
+          "forms": []
+        },
+        {
+          "word": "Beute",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0265",
+      "term": "Säugetier",
+      "variants": [
+        "Säugetiere"
+      ],
+      "forbidden": [
+        {
+          "word": "säugen",
+          "forms": [
+            "säug"
+          ]
+        },
+        {
+          "word": "Milch",
+          "forms": []
+        },
+        {
+          "word": "Mutter",
+          "forms": []
+        },
+        {
+          "word": "Tier",
+          "forms": []
+        },
+        {
+          "word": "Mensch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0266",
+      "term": "Insekt",
+      "variants": [
+        "Insekten"
+      ],
+      "forbidden": [
+        {
+          "word": "sechs",
+          "forms": []
+        },
+        {
+          "word": "Bein",
+          "forms": [
+            "Beine"
+          ]
+        },
+        {
+          "word": "Käfer",
+          "forms": []
+        },
+        {
+          "word": "krabbeln",
+          "forms": [
+            "krabbel"
+          ]
+        },
+        {
+          "word": "Fliege",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0267",
+      "term": "Reptil",
+      "variants": [
+        "Reptilien"
+      ],
+      "forbidden": [
+        {
+          "word": "Schuppe",
+          "forms": [
+            "Schuppen"
+          ]
+        },
+        {
+          "word": "Echse",
+          "forms": []
+        },
+        {
+          "word": "Schlange",
+          "forms": []
+        },
+        {
+          "word": "Krokodil",
+          "forms": []
+        },
+        {
+          "word": "kaltblütig",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0268",
+      "term": "Amphibie",
+      "variants": [
+        "Amphibien",
+        "Lurch"
+      ],
+      "forbidden": [
+        {
+          "word": "Frosch",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        },
+        {
+          "word": "Kröte",
+          "forms": []
+        },
+        {
+          "word": "Molch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0269",
+      "term": "Laich",
+      "variants": [
+        "Froschlaich"
+      ],
+      "forbidden": [
+        {
+          "word": "Frosch",
+          "forms": []
+        },
+        {
+          "word": "Ei",
+          "forms": [
+            "Eier"
+          ]
+        },
+        {
+          "word": "Teich",
+          "forms": []
+        },
+        {
+          "word": "Kaulquappe",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0270",
+      "term": "Bienenstock",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Biene",
+          "forms": [
+            "Bienen"
+          ]
+        },
+        {
+          "word": "Honig",
+          "forms": []
+        },
+        {
+          "word": "Imker",
+          "forms": []
+        },
+        {
+          "word": "Wabe",
+          "forms": []
+        },
+        {
+          "word": "Volk",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0271",
+      "term": "Ameisenhaufen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ameise",
+          "forms": [
+            "Ameisen"
+          ]
+        },
+        {
+          "word": "Haufen",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Königin",
+          "forms": []
+        },
+        {
+          "word": "Hügel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0272",
+      "term": "Spinnennetz",
+      "variants": [
+        "Spinnwebe"
+      ],
+      "forbidden": [
+        {
+          "word": "Spinne",
+          "forms": []
+        },
+        {
+          "word": "Netz",
+          "forms": []
+        },
+        {
+          "word": "Faden",
+          "forms": []
+        },
+        {
+          "word": "Fliege",
+          "forms": []
+        },
+        {
+          "word": "kleben",
+          "forms": [
+            "kleb"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0273",
+      "term": "Vogelscheuche",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Feld",
+          "forms": []
+        },
+        {
+          "word": "erschrecken",
+          "forms": [
+            "Scheu",
+            "erschreck"
+          ]
+        },
+        {
+          "word": "Stroh",
+          "forms": []
+        },
+        {
+          "word": "Bauer",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0274",
+      "term": "Mähdrescher",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Getreide",
+          "forms": []
+        },
+        {
+          "word": "mähen",
+          "forms": []
+        },
+        {
+          "word": "dreschen",
+          "forms": [
+            "dresch"
+          ]
+        },
+        {
+          "word": "Feld",
+          "forms": []
+        },
+        {
+          "word": "Bauer",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0275",
+      "term": "Traktor",
+      "variants": [
+        "Trecker",
+        "Schlepper"
+      ],
+      "forbidden": [
+        {
+          "word": "Bauer",
+          "forms": []
+        },
+        {
+          "word": "Feld",
+          "forms": []
+        },
+        {
+          "word": "Landwirtschaft",
+          "forms": []
+        },
+        {
+          "word": "Anhänger",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0276",
+      "term": "Heuballen",
+      "variants": [
+        "Strohballen"
+      ],
+      "forbidden": [
+        {
+          "word": "Heu",
+          "forms": []
+        },
+        {
+          "word": "Stroh",
+          "forms": []
+        },
+        {
+          "word": "Ballen",
+          "forms": []
+        },
+        {
+          "word": "Feld",
+          "forms": []
+        },
+        {
+          "word": "rund",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0277",
+      "term": "Kuhfladen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kuh",
+          "forms": []
+        },
+        {
+          "word": "Mist",
+          "forms": []
+        },
+        {
+          "word": "Weide",
+          "forms": []
+        },
+        {
+          "word": "stinken",
+          "forms": [
+            "stink"
+          ]
+        },
+        {
+          "word": "treten",
+          "forms": [
+            "tret"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0278",
+      "term": "Misthaufen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mist",
+          "forms": []
+        },
+        {
+          "word": "Haufen",
+          "forms": []
+        },
+        {
+          "word": "Bauernhof",
+          "forms": []
+        },
+        {
+          "word": "Dünger",
+          "forms": []
+        },
+        {
+          "word": "stinken",
+          "forms": [
+            "stink"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0279",
+      "term": "Landkarte",
+      "variants": [
+        "Atlas"
+      ],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        },
+        {
+          "word": "Weg",
+          "forms": []
+        },
+        {
+          "word": "Stadt",
+          "forms": []
+        },
+        {
+          "word": "Maßstab",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0280",
+      "term": "Globus",
+      "variants": [
+        "Globen"
+      ],
+      "forbidden": [
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Kugel",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Weltkarte",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0281",
+      "term": "Zeitzone",
+      "variants": [
+        "Zeitzonen"
+      ],
+      "forbidden": [
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Zone",
+          "forms": []
+        },
+        {
+          "word": "Uhr",
+          "forms": []
+        },
+        {
+          "word": "Welt",
+          "forms": []
+        },
+        {
+          "word": "verschieben",
+          "forms": [
+            "verschieb"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0282",
+      "term": "Schaltjahr",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Februar",
+          "forms": []
+        },
+        {
+          "word": "Jahr",
+          "forms": []
+        },
+        {
+          "word": "Tag",
+          "forms": []
+        },
+        {
+          "word": "vier",
+          "forms": []
+        },
+        {
+          "word": "29",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0283",
+      "term": "Sommerzeit",
+      "variants": [
+        "Zeitumstellung"
+      ],
+      "forbidden": [
+        {
+          "word": "Uhr",
+          "forms": []
+        },
+        {
+          "word": "Stunde",
+          "forms": []
+        },
+        {
+          "word": "vorstellen",
+          "forms": [
+            "umstellen",
+            "vorstell"
+          ]
+        },
+        {
+          "word": "März",
+          "forms": []
+        },
+        {
+          "word": "Winterzeit",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-nw-0284",
+      "term": "Pubertät",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Jugend",
+          "forms": [
+            "Jugendliche"
+          ]
+        },
+        {
+          "word": "Hormone",
+          "forms": []
+        },
+        {
+          "word": "Teenager",
+          "forms": []
+        },
+        {
+          "word": "Pickel",
+          "forms": []
+        },
+        {
+          "word": "Stimmbruch",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0285",
+      "term": "Stimmbruch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Stimme",
+          "forms": []
+        },
+        {
+          "word": "Junge",
+          "forms": [
+            "Jungen"
+          ]
+        },
+        {
+          "word": "tief",
+          "forms": []
+        },
+        {
+          "word": "Pubertät",
+          "forms": []
+        },
+        {
+          "word": "brechen",
+          "forms": [
+            "brech"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0286",
+      "term": "Adamsapfel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Adam",
+          "forms": []
+        },
+        {
+          "word": "Apfel",
+          "forms": []
+        },
+        {
+          "word": "Hals",
+          "forms": []
+        },
+        {
+          "word": "Mann",
+          "forms": []
+        },
+        {
+          "word": "Kehlkopf",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0287",
+      "term": "Zwerchfell",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Atmung",
+          "forms": [
+            "atmen"
+          ]
+        },
+        {
+          "word": "Muskel",
+          "forms": []
+        },
+        {
+          "word": "Schluckauf",
+          "forms": []
+        },
+        {
+          "word": "Bauch",
+          "forms": []
+        },
+        {
+          "word": "Lunge",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0288",
+      "term": "Trommelfell",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ohr",
+          "forms": []
+        },
+        {
+          "word": "Trommel",
+          "forms": []
+        },
+        {
+          "word": "Fell",
+          "forms": []
+        },
+        {
+          "word": "hören",
+          "forms": []
+        },
+        {
+          "word": "Schall",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0289",
+      "term": "Hornhaut",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Horn",
+          "forms": []
+        },
+        {
+          "word": "Haut",
+          "forms": []
+        },
+        {
+          "word": "Fuß",
+          "forms": [
+            "Füße"
+          ]
+        },
+        {
+          "word": "Auge",
+          "forms": []
+        },
+        {
+          "word": "hart",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0290",
+      "term": "Schienbein",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bein",
+          "forms": []
+        },
+        {
+          "word": "Knochen",
+          "forms": []
+        },
+        {
+          "word": "vorne",
+          "forms": []
+        },
+        {
+          "word": "Knie",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0291",
+      "term": "Musikantenknochen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Musik",
+          "forms": []
+        },
+        {
+          "word": "Knochen",
+          "forms": []
+        },
+        {
+          "word": "Ellenbogen",
+          "forms": []
+        },
+        {
+          "word": "Nerv",
+          "forms": []
+        },
+        {
+          "word": "kribbeln",
+          "forms": [
+            "kribbel"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0292",
+      "term": "Placebo",
+      "variants": [
+        "Placeboeffekt"
+      ],
+      "forbidden": [
+        {
+          "word": "Medikament",
+          "forms": []
+        },
+        {
+          "word": "Wirkung",
+          "forms": []
+        },
+        {
+          "word": "Zucker",
+          "forms": []
+        },
+        {
+          "word": "Schein",
+          "forms": []
+        },
+        {
+          "word": "Studie",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0293",
+      "term": "Antibiotikum",
+      "variants": [
+        "Antibiotika"
+      ],
+      "forbidden": [
+        {
+          "word": "Bakterien",
+          "forms": []
+        },
+        {
+          "word": "Medikament",
+          "forms": []
+        },
+        {
+          "word": "Penicillin",
+          "forms": []
+        },
+        {
+          "word": "Infektion",
+          "forms": []
+        },
+        {
+          "word": "Arzt",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0294",
+      "term": "Bakterie",
+      "variants": [
+        "Bakterien"
+      ],
+      "forbidden": [
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Keim",
+          "forms": [
+            "Keime"
+          ]
+        },
+        {
+          "word": "Krankheit",
+          "forms": []
+        },
+        {
+          "word": "Antibiotika",
+          "forms": []
+        },
+        {
+          "word": "Mikroskop",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0295",
+      "term": "Virus",
+      "variants": [
+        "Viren"
+      ],
+      "forbidden": [
+        {
+          "word": "krank",
+          "forms": []
+        },
+        {
+          "word": "Grippe",
+          "forms": []
+        },
+        {
+          "word": "Ansteckung",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Computer",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0297",
+      "term": "Quarantäne",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "isolieren",
+          "forms": [
+            "isolier"
+          ]
+        },
+        {
+          "word": "Krankheit",
+          "forms": []
+        },
+        {
+          "word": "Tage",
+          "forms": []
+        },
+        {
+          "word": "zu Hause",
+          "forms": [
+            "Hause"
+          ]
+        },
+        {
+          "word": "Ansteckung",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0298",
+      "term": "Stoffwechsel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Stoff",
+          "forms": []
+        },
+        {
+          "word": "wechseln",
+          "forms": [
+            "wechsel"
+          ]
+        },
+        {
+          "word": "Körper",
+          "forms": []
+        },
+        {
+          "word": "Energie",
+          "forms": []
+        },
+        {
+          "word": "verbrennen",
+          "forms": [
+            "verbrenn"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0299",
+      "term": "Kalorie",
+      "variants": [
+        "Kalorien"
+      ],
+      "forbidden": [
+        {
+          "word": "Energie",
+          "forms": []
+        },
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "Diät",
+          "forms": []
+        },
+        {
+          "word": "zählen",
+          "forms": [
+            "zähl"
+          ]
+        },
+        {
+          "word": "dick",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0300",
+      "term": "Vitamin",
+      "variants": [
+        "Vitamine"
+      ],
+      "forbidden": [
+        {
+          "word": "gesund",
+          "forms": []
+        },
+        {
+          "word": "Obst",
+          "forms": []
+        },
+        {
+          "word": "C",
+          "forms": []
+        },
+        {
+          "word": "Zitrone",
+          "forms": []
+        },
+        {
+          "word": "Mangel",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0301",
+      "term": "Chlorophyll",
+      "variants": [
+        "Blattgrün"
+      ],
+      "forbidden": [
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Blatt",
+          "forms": []
+        },
+        {
+          "word": "Pflanze",
+          "forms": []
+        },
+        {
+          "word": "Photosynthese",
+          "forms": []
+        },
+        {
+          "word": "Farbstoff",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0302",
+      "term": "Bestäubung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Biene",
+          "forms": [
+            "Bienen"
+          ]
+        },
+        {
+          "word": "Blüte",
+          "forms": []
+        },
+        {
+          "word": "Pollen",
+          "forms": []
+        },
+        {
+          "word": "Insekt",
+          "forms": []
+        },
+        {
+          "word": "Frucht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0303",
+      "term": "Jahresringe",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Jahr",
+          "forms": []
+        },
+        {
+          "word": "Ring",
+          "forms": [
+            "Ringe"
+          ]
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "Stamm",
+          "forms": []
+        },
+        {
+          "word": "Alter",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0304",
+      "term": "Mischwald",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "gemischt",
+          "forms": [
+            "mischen"
+          ]
+        },
+        {
+          "word": "Laub",
+          "forms": []
+        },
+        {
+          "word": "Nadel",
+          "forms": []
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0305",
+      "term": "Nadelbaum",
+      "variants": [
+        "Nadelbäume"
+      ],
+      "forbidden": [
+        {
+          "word": "Nadel",
+          "forms": [
+            "Nadeln"
+          ]
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "Tanne",
+          "forms": []
+        },
+        {
+          "word": "Fichte",
+          "forms": []
+        },
+        {
+          "word": "Zapfen",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0306",
+      "term": "Artenschutz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Art",
+          "forms": [
+            "Arten"
+          ]
+        },
+        {
+          "word": "Schutz",
+          "forms": []
+        },
+        {
+          "word": "Tier",
+          "forms": [
+            "Tiere"
+          ]
+        },
+        {
+          "word": "aussterben",
+          "forms": [
+            "aussterb"
+          ]
+        },
+        {
+          "word": "Natur",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0307",
+      "term": "Aussterben",
+      "variants": [
+        "ausgestorben"
+      ],
+      "forbidden": [
+        {
+          "word": "Art",
+          "forms": [
+            "Arten"
+          ]
+        },
+        {
+          "word": "Dinosaurier",
+          "forms": []
+        },
+        {
+          "word": "sterben",
+          "forms": [
+            "sterb"
+          ]
+        },
+        {
+          "word": "letzte",
+          "forms": []
+        },
+        {
+          "word": "Tier",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0308",
+      "term": "Rote Liste",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "Liste",
+          "forms": []
+        },
+        {
+          "word": "bedroht",
+          "forms": []
+        },
+        {
+          "word": "Art",
+          "forms": [
+            "Arten"
+          ]
+        },
+        {
+          "word": "Tier",
+          "forms": [
+            "Tiere"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0309",
+      "term": "Nationalpark",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Natur",
+          "forms": []
+        },
+        {
+          "word": "Park",
+          "forms": []
+        },
+        {
+          "word": "Schutz",
+          "forms": []
+        },
+        {
+          "word": "national",
+          "forms": []
+        },
+        {
+          "word": "Wald",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0311",
+      "term": "Naturschutzgebiet",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Natur",
+          "forms": []
+        },
+        {
+          "word": "Schutz",
+          "forms": []
+        },
+        {
+          "word": "Gebiet",
+          "forms": []
+        },
+        {
+          "word": "verboten",
+          "forms": [
+            "verbot"
+          ]
+        },
+        {
+          "word": "Tiere",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0312",
+      "term": "Ökosystem",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Natur",
+          "forms": []
+        },
+        {
+          "word": "System",
+          "forms": []
+        },
+        {
+          "word": "Gleichgewicht",
+          "forms": []
+        },
+        {
+          "word": "Lebensraum",
+          "forms": []
+        },
+        {
+          "word": "Tiere",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0313",
+      "term": "Nachhaltigkeit",
+      "variants": [
+        "nachhaltig"
+      ],
+      "forbidden": [
+        {
+          "word": "Umwelt",
+          "forms": []
+        },
+        {
+          "word": "Zukunft",
+          "forms": []
+        },
+        {
+          "word": "Ressourcen",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Klima",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0314",
+      "term": "Recycling",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Müll",
+          "forms": []
+        },
+        {
+          "word": "wiederverwerten",
+          "forms": [
+            "verwerten",
+            "wiederverwert"
+          ]
+        },
+        {
+          "word": "Plastik",
+          "forms": []
+        },
+        {
+          "word": "Papier",
+          "forms": []
+        },
+        {
+          "word": "Kreislauf",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0315",
+      "term": "Mikroplastik",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Plastik",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Kosmetik",
+          "forms": []
+        },
+        {
+          "word": "Umwelt",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0316",
+      "term": "Erneuerbare Energien",
+      "variants": [
+        "Ökostrom"
+      ],
+      "forbidden": [
+        {
+          "word": "Energie",
+          "forms": []
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0317",
+      "term": "Windrad",
+      "variants": [
+        "Windkraftanlage"
+      ],
+      "forbidden": [
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Rad",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Flügel",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0318",
+      "term": "Solarzelle",
+      "variants": [
+        "Solaranlage",
+        "Photovoltaik"
+      ],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "Dach",
+          "forms": []
+        },
+        {
+          "word": "Zelle",
+          "forms": []
+        },
+        {
+          "word": "Energie",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0319",
+      "term": "Atomkraftwerk",
+      "variants": [
+        "Kernkraftwerk",
+        "AKW"
+      ],
+      "forbidden": [
+        {
+          "word": "Atom",
+          "forms": []
+        },
+        {
+          "word": "Kraft",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "Reaktor",
+          "forms": [
+            "Reaktoren"
+          ]
+        },
+        {
+          "word": "Kern",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0320",
+      "term": "Kohlekraftwerk",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kohle",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "Kraftwerk",
+          "forms": []
+        },
+        {
+          "word": "CO2",
+          "forms": []
+        },
+        {
+          "word": "Schornstein",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0321",
+      "term": "Gezeitenkraftwerk",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gezeiten",
+          "forms": []
+        },
+        {
+          "word": "Ebbe",
+          "forms": []
+        },
+        {
+          "word": "Flut",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0322",
+      "term": "Erdwärme",
+      "variants": [
+        "Geothermie"
+      ],
+      "forbidden": [
+        {
+          "word": "Erde",
+          "forms": []
+        },
+        {
+          "word": "Wärme",
+          "forms": []
+        },
+        {
+          "word": "heiß",
+          "forms": []
+        },
+        {
+          "word": "Energie",
+          "forms": []
+        },
+        {
+          "word": "Boden",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0323",
+      "term": "Grundwasser",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Grund",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Boden",
+          "forms": []
+        },
+        {
+          "word": "Brunnen",
+          "forms": []
+        },
+        {
+          "word": "trinken",
+          "forms": [
+            "trink"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0324",
+      "term": "Kläranlage",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "klären",
+          "forms": [
+            "klär"
+          ]
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Abwasser",
+          "forms": []
+        },
+        {
+          "word": "sauber",
+          "forms": []
+        },
+        {
+          "word": "Becken",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0325",
+      "term": "Wasserkreislauf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Kreislauf",
+          "forms": []
+        },
+        {
+          "word": "verdunsten",
+          "forms": [
+            "verdunst"
+          ]
+        },
+        {
+          "word": "Regen",
+          "forms": []
+        },
+        {
+          "word": "Wolke",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0326",
+      "term": "Verdunstung",
+      "variants": [
+        "verdunsten"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Dampf",
+          "forms": []
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "trocknen",
+          "forms": [
+            "trockn"
+          ]
+        },
+        {
+          "word": "warm",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0327",
+      "term": "Aggregatzustand",
+      "variants": [
+        "Aggregatzustände"
+      ],
+      "forbidden": [
+        {
+          "word": "fest",
+          "forms": []
+        },
+        {
+          "word": "flüssig",
+          "forms": []
+        },
+        {
+          "word": "gasförmig",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Zustand",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0329",
+      "term": "Relativitätstheorie",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Einstein",
+          "forms": []
+        },
+        {
+          "word": "relativ",
+          "forms": []
+        },
+        {
+          "word": "Theorie",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Licht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0330",
+      "term": "Quantenphysik",
+      "variants": [
+        "Quantenmechanik"
+      ],
+      "forbidden": [
+        {
+          "word": "Quant",
+          "forms": [
+            "Quanten"
+          ]
+        },
+        {
+          "word": "Physik",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Teilchen",
+          "forms": []
+        },
+        {
+          "word": "Planck",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0331",
+      "term": "Kernspaltung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kern",
+          "forms": []
+        },
+        {
+          "word": "spalten",
+          "forms": [
+            "spalt"
+          ]
+        },
+        {
+          "word": "Atom",
+          "forms": []
+        },
+        {
+          "word": "Energie",
+          "forms": []
+        },
+        {
+          "word": "Uran",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0332",
+      "term": "Halbwertszeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "halb",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "radioaktiv",
+          "forms": []
+        },
+        {
+          "word": "zerfallen",
+          "forms": [
+            "zerfall"
+          ]
+        },
+        {
+          "word": "Atom",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0333",
+      "term": "Lichtjahr",
+      "variants": [
+        "Lichtjahre"
+      ],
+      "forbidden": [
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Jahr",
+          "forms": []
+        },
+        {
+          "word": "Entfernung",
+          "forms": []
+        },
+        {
+          "word": "Stern",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0334",
+      "term": "Exoplanet",
+      "variants": [
+        "Exoplaneten"
+      ],
+      "forbidden": [
+        {
+          "word": "Planet",
+          "forms": []
+        },
+        {
+          "word": "Stern",
+          "forms": []
+        },
+        {
+          "word": "fremd",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "Teleskop",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0335",
+      "term": "Mondphase",
+      "variants": [
+        "Mondphasen"
+      ],
+      "forbidden": [
+        {
+          "word": "Mond",
+          "forms": []
+        },
+        {
+          "word": "Phase",
+          "forms": []
+        },
+        {
+          "word": "Vollmond",
+          "forms": []
+        },
+        {
+          "word": "Neumond",
+          "forms": []
+        },
+        {
+          "word": "zunehmend",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0336",
+      "term": "Sonnenwende",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Wende",
+          "forms": []
+        },
+        {
+          "word": "Juni",
+          "forms": []
+        },
+        {
+          "word": "längster Tag",
+          "forms": [
+            "Tag"
+          ]
+        },
+        {
+          "word": "Dezember",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0337",
+      "term": "Tagundnachtgleiche",
+      "variants": [
+        "Tag-und-Nacht-Gleiche"
+      ],
+      "forbidden": [
+        {
+          "word": "Tag",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "gleich",
+          "forms": []
+        },
+        {
+          "word": "März",
+          "forms": []
+        },
+        {
+          "word": "September",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0338",
+      "term": "Sternbild",
+      "variants": [
+        "Sternbilder"
+      ],
+      "forbidden": [
+        {
+          "word": "Stern",
+          "forms": [
+            "Sterne"
+          ]
+        },
+        {
+          "word": "Bild",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Großer Wagen",
+          "forms": [
+            "Wagen"
+          ]
+        },
+        {
+          "word": "Tierkreis",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0339",
+      "term": "Großer Wagen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "Wagen",
+          "forms": []
+        },
+        {
+          "word": "Sternbild",
+          "forms": []
+        },
+        {
+          "word": "Bär",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0340",
+      "term": "Morsezeichen",
+      "variants": [
+        "Morsecode"
+      ],
+      "forbidden": [
+        {
+          "word": "Morse",
+          "forms": []
+        },
+        {
+          "word": "Zeichen",
+          "forms": []
+        },
+        {
+          "word": "kurz",
+          "forms": []
+        },
+        {
+          "word": "lang",
+          "forms": []
+        },
+        {
+          "word": "SOS",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0341",
+      "term": "Binärcode",
+      "variants": [
+        "Binärsystem"
+      ],
+      "forbidden": [
+        {
+          "word": "Null",
+          "forms": []
+        },
+        {
+          "word": "Eins",
+          "forms": []
+        },
+        {
+          "word": "Computer",
+          "forms": []
+        },
+        {
+          "word": "Bit",
+          "forms": []
+        },
+        {
+          "word": "zwei",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0342",
+      "term": "Algorithmus",
+      "variants": [
+        "Algorithmen"
+      ],
+      "forbidden": [
+        {
+          "word": "Computer",
+          "forms": []
+        },
+        {
+          "word": "Rechnung",
+          "forms": []
+        },
+        {
+          "word": "Schritte",
+          "forms": []
+        },
+        {
+          "word": "Programm",
+          "forms": []
+        },
+        {
+          "word": "Anleitung",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0343",
+      "term": "Primzahl",
+      "variants": [
+        "Primzahlen"
+      ],
+      "forbidden": [
+        {
+          "word": "Zahl",
+          "forms": []
+        },
+        {
+          "word": "teilbar",
+          "forms": []
+        },
+        {
+          "word": "eins",
+          "forms": []
+        },
+        {
+          "word": "sich selbst",
+          "forms": [
+            "selbst"
+          ]
+        },
+        {
+          "word": "sieben",
+          "forms": [
+            "sieb"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0344",
+      "term": "Pi",
+      "variants": [
+        "Kreiszahl"
+      ],
+      "forbidden": [
+        {
+          "word": "Kreis",
+          "forms": []
+        },
+        {
+          "word": "Zahl",
+          "forms": []
+        },
+        {
+          "word": "Mathe",
+          "forms": []
+        },
+        {
+          "word": "Umfang",
+          "forms": []
+        },
+        {
+          "word": "Archimedes",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0345",
+      "term": "Dreisatz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "drei",
+          "forms": []
+        },
+        {
+          "word": "Satz",
+          "forms": []
+        },
+        {
+          "word": "Mathe",
+          "forms": []
+        },
+        {
+          "word": "rechnen",
+          "forms": [
+            "rechn"
+          ]
+        },
+        {
+          "word": "Verhältnis",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0346",
+      "term": "Bruchrechnung",
+      "variants": [
+        "Bruch"
+      ],
+      "forbidden": [
+        {
+          "word": "Prozent",
+          "forms": []
+        },
+        {
+          "word": "Zähler",
+          "forms": []
+        },
+        {
+          "word": "Nenner",
+          "forms": []
+        },
+        {
+          "word": "Mathe",
+          "forms": []
+        },
+        {
+          "word": "teilen",
+          "forms": [
+            "teil"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0347",
+      "term": "Wahrscheinlichkeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "wahrscheinlich",
+          "forms": []
+        },
+        {
+          "word": "Zufall",
+          "forms": []
+        },
+        {
+          "word": "Prozent",
+          "forms": []
+        },
+        {
+          "word": "Würfel",
+          "forms": []
+        },
+        {
+          "word": "Chance",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-nw-0348",
+      "term": "Unendlichkeit",
+      "variants": [
+        "unendlich"
+      ],
+      "forbidden": [
+        {
+          "word": "endlos",
+          "forms": []
+        },
+        {
+          "word": "Ende",
+          "forms": []
+        },
+        {
+          "word": "liegende Acht",
+          "forms": [
+            "Acht"
+          ]
+        },
+        {
+          "word": "Zahl",
+          "forms": []
+        },
+        {
+          "word": "immer",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

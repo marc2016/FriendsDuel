@@ -123,7 +123,10 @@ class EstimationDuelRoundTypeTest {
         arguments(() -> new EstimationDuelSettings(5, null, null, 30, 0, 5), points),
         arguments(() -> new EstimationDuelSettings(5, null, null, 30, 101, 5), points),
         arguments(() -> new EstimationDuelSettings(5, null, null, 30, 10, 101), bonus),
-        arguments(() -> new EstimationDuelSettings(5, null, null, 30, 10, -1), bonus));
+        arguments(() -> new EstimationDuelSettings(5, null, null, 30, 10, -1), bonus),
+        arguments(
+            () -> new EstimationDuelSettings(5, null, "Welt & Natur", 30, 10, 5),
+            "Dieses Paket gibt es nicht."));
   }
 
   private static org.junit.jupiter.params.provider.Arguments arguments(
@@ -147,6 +150,17 @@ class EstimationDuelRoundTypeTest {
             estimationDuel.checkSettings(new EstimationDuelSettings(3, "mond", "Mond", 30, 10, 5)))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Dieses Paket gibt es im Katalog nicht.");
+  }
+
+  @Test
+  void aKnownPackUnderAnotherNameIsRejected() {
+    catalog.names(new EstimationPack("welt-natur", "Welt & Natur", 200));
+
+    assertThatThrownBy(() ->
+            estimationDuel.checkSettings(
+                new EstimationDuelSettings(3, "welt-natur", "Natur", 30, 10, 5)))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieses Paket gibt es nicht.");
   }
 
   @Test
@@ -212,6 +226,19 @@ class EstimationDuelRoundTypeTest {
     assertThat(estimationDuel.pointsOnceOver(round)).contains(Map.of(Team.RED, 0, Team.BLUE, 0));
     assertThat(estimationDuel.timeLimit(round)).isEmpty();
     assertThat(estimationDuel.viewFor(round, SPECTATOR).questionCount()).isZero();
+  }
+
+  @Test
+  void theResultOfAQuestionEndsWithTheReveal() {
+    EstimationDuel round = hamburg();
+    round = estimated(round, "Anna", "800", 3);
+    round = estimated(round, "Ben", "3.000", 6);
+    round = estimated(round, "Carla", "1 500", 9);
+    assertThat(estimationDuel.resultEndsAt(round)).isEmpty();
+
+    RoundStep<EstimationDuel> step = estimationDuel.handle(round, acted("Dirk", "2200", 12));
+
+    assertThat(estimationDuel.resultEndsAt(step.state())).contains(ROUND_START.plusSeconds(24));
   }
 
   @Test
@@ -294,8 +321,14 @@ class EstimationDuelRoundTypeTest {
                 RoundAction.ANSWER,
                 new RoundInput("1.000.000.000.000", null)))
         .hasMessage("Die Zahl ist zu groß.");
+    assertThatThrownBy(() ->
+            estimationDuel.checkInput(
+                round, new Nickname("Anna"), RoundAction.ANSWER, new RoundInput(null, null)))
+        .hasMessage("Bitte gib eine ganze Zahl ein.");
     estimationDuel.checkInput(
         round, new Nickname("Anna"), RoundAction.ANSWER, new RoundInput("2.400", null));
+    estimationDuel.checkInput(
+        round, new Nickname("Anna"), RoundAction.SUGGEST, new RoundInput(null, null));
   }
 
   @Test

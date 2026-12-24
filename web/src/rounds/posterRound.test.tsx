@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
+import { ADMIN_CHOOSES, ignoredSettingsControls } from '@/test/rooms'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type {
@@ -533,26 +534,41 @@ describe('posterRound', () => {
           phase: 'LOBBY',
           serverTime: 0,
           maxPlayers: 12,
-          look: 'primetime',
+          look: 'pixel',
+          order: 'FIXED' as const,
+          preview: 'SHOWN' as const,
+          advance: 'AUTOMATIC' as const,
+          choice: ADMIN_CHOOSES,
+          vote: null,
           match: null,
           roundTypes: [
             {
+              botsCanPlay: false,
+              thinkingBotsCanPlay: false,
               id: 'posterRound',
               name: 'Filmplakate',
               defaultSettings: DEFAULTS,
               settingsChoices: null,
               offered: true,
               notOfferedReason: null,
+              description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+              steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+              lineup: 'EVERYONE' as const,
+              minutes: 5,
             },
           ],
-          playlist: [{ roundType: 'posterRound', settings: DEFAULTS, multiplier: 1 }],
+          playlist: [
+            { roundType: 'posterRound', settings: DEFAULTS, multiplier: 1, hidden: false },
+          ],
           teams: [],
         }}
-        controls={{ onSetPlaylistEntrySettings: vi.fn() }}
+        controls={ignoredSettingsControls()}
+        round={0}
+        onShowRound={() => {}}
       />,
     )
 
-    expect(screen.getByText('Runde 1 · Filmplakate')).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Runde 1' })).toHaveTextContent('Filmplakate')
     expect(screen.getByLabelText('Plakate pro Runde')).toHaveValue(5)
     expect(screen.getByText(/weder unterstützt noch zertifiziert/)).toBeVisible()
   })
@@ -615,6 +631,7 @@ function roundOf(roundType: string, content: RoundView['content']): RoundView {
     roundType,
     timeLimitStart: null,
     deadline: null,
+    signalAt: null,
     atTurn: [],
     everyoneAtTurn: false,
     allowedActions: [],

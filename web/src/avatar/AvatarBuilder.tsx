@@ -29,8 +29,9 @@ export function AvatarBuilder({ avatar, team, onChange }: AvatarBuilderProps) {
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-center gap-4">
+    // Every screen but a phone keeps the figure in view on the left beside the choices (issue 178).
+    <div className="flex flex-col gap-5 md:flex-row md:items-start md:gap-8">
+      <div className="flex items-center justify-center gap-4 md:sticky md:top-0 md:w-36 md:shrink-0 md:flex-col">
         <div className="w-28">
           <AvatarFigure avatar={avatar} team={team} name="Vorschau" />
         </div>
@@ -38,60 +39,67 @@ export function AvatarBuilder({ avatar, team, onChange }: AvatarBuilderProps) {
           Zufall
         </Button>
       </div>
-      <Choices legend="Stufe" parts={BUILDS} chosen={avatar.build} onChoose={choose('build')} />
-      <fieldset className="flex min-w-0 flex-col gap-3">
-        <legend className="mb-2 text-sm font-medium">Hautfarbe</legend>
-        {(['Natürlich', 'Fantasie'] as const).map((group) => (
-          <Swatches
-            key={group}
-            legend={group}
-            radioGroup="Hautfarbe"
-            colours={entriesOf(SKINS).filter(([, skin]) => skin.group === group)}
-            chosen={avatar.skin}
-            onChoose={choose('skin')}
-          />
-        ))}
-      </fieldset>
-      <Choices
-        legend="Frisur oder Kopfbedeckung"
-        parts={HAIRS}
-        chosen={avatar.hair}
-        onChoose={choose('hair')}
-      />
-      <Swatches
-        legend="Haarfarbe"
-        colours={entriesOf(HAIR_COLOURS)}
-        chosen={avatar.hairColour}
-        onChoose={choose('hairColour')}
-      />
-      <Choices legend="Oberteil" parts={TOPS} chosen={avatar.top} onChoose={choose('top')} />
-      <Swatches
-        legend="Farbe des Oberteils"
-        colours={entriesOf(TOP_COLOURS)}
-        chosen={avatar.topColour}
-        onChoose={choose('topColour')}
-      />
-      <fieldset className="flex min-w-0 flex-col gap-2">
-        <legend className="mb-2 text-sm font-medium">Extras</legend>
-        <div className="flex flex-wrap gap-2">
-          {entriesOf(EXTRAS).map(([id, extra]) => (
-            <label key={id} className={CHIP}>
-              <input
-                type="checkbox"
-                className="absolute inset-0 cursor-pointer opacity-0"
-                checked={avatar.extras.includes(id)}
-                onChange={(event) =>
-                  onChange({
-                    ...avatar,
-                    extras: withExtra(avatar.extras, id, event.target.checked),
-                  })
-                }
-              />
-              {extra.name}
-            </label>
+      <div className="flex min-w-0 flex-1 flex-col gap-5">
+        <Choices
+          legend="Stufe"
+          parts={BUILDS}
+          chosen={avatar.build as keyof typeof BUILDS}
+          onChoose={choose('build')}
+        />
+        <fieldset className="flex min-w-0 flex-col gap-3">
+          <legend className="mb-2 text-sm font-medium">Hautfarbe</legend>
+          {(['Natürlich', 'Fantasie'] as const).map((group) => (
+            <Swatches
+              key={group}
+              legend={group}
+              radioGroup="Hautfarbe"
+              colours={entriesOf(SKINS).filter(([, skin]) => skin.group === group)}
+              chosen={avatar.skin}
+              onChoose={choose('skin')}
+            />
           ))}
-        </div>
-      </fieldset>
+        </fieldset>
+        <Choices
+          legend="Frisur oder Kopfbedeckung"
+          parts={HAIRS}
+          chosen={avatar.hair}
+          onChoose={choose('hair')}
+        />
+        <Swatches
+          legend="Haarfarbe"
+          colours={entriesOf(HAIR_COLOURS)}
+          chosen={avatar.hairColour}
+          onChoose={choose('hairColour')}
+        />
+        <Choices legend="Oberteil" parts={TOPS} chosen={avatar.top} onChoose={choose('top')} />
+        <Swatches
+          legend="Farbe des Oberteils"
+          colours={entriesOf(TOP_COLOURS)}
+          chosen={avatar.topColour}
+          onChoose={choose('topColour')}
+        />
+        <fieldset className="flex min-w-0 flex-col gap-2">
+          <legend className="mb-2 text-sm font-medium">Extras</legend>
+          <div className="flex flex-wrap gap-2">
+            {entriesOf(EXTRAS).map(([id, extra]) => (
+              <label key={id} className={CHIP}>
+                <input
+                  type="checkbox"
+                  className="absolute inset-0 cursor-pointer opacity-0"
+                  checked={avatar.extras.includes(id)}
+                  onChange={(event) =>
+                    onChange({
+                      ...avatar,
+                      extras: withExtra(avatar.extras, id, event.target.checked),
+                    })
+                  }
+                />
+                {extra.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
     </div>
   )
 }

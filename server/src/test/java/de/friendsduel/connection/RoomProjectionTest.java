@@ -3,7 +3,9 @@ package de.friendsduel.connection;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.protocol.EveningFinished;
+import de.friendsduel.protocol.GreetingView;
 import de.friendsduel.protocol.MatchView;
+import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundStarted;
@@ -14,6 +16,7 @@ import de.friendsduel.protocol.ScoreCorrected;
 import de.friendsduel.protocol.ScoreCorrectionView;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
+import de.friendsduel.protocol.Waved;
 import de.friendsduel.room.Avatar;
 import de.friendsduel.room.AvatarBuild;
 import de.friendsduel.room.AvatarColour;
@@ -33,6 +36,7 @@ import de.friendsduel.round.CategoryRound;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
+import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundTypes;
 import java.time.Instant;
 import java.util.List;
@@ -45,6 +49,7 @@ class RoomProjectionTest {
 
   private static final Nickname ANNA = new Nickname("Anna");
   private static final Nickname BEN = new Nickname("Ben");
+  private static final Nickname CARLA = new Nickname("Carla");
   private static final RoundTypes NO_ROUND_TYPES =
       new RoundTypes(List.of(), JsonMapper.builder().build());
 
@@ -55,7 +60,21 @@ class RoomProjectionTest {
     var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true, null);
     var room =
         new Room(
-            "ABCDE", List.of(anna, ben, cleo), null, null, List.of(), null, null, null, 12, null);
+            "ABCDE",
+            List.of(anna, ben, cleo),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
 
     RoomView view = RoomProjection.viewFor(room, ben.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
@@ -66,15 +85,20 @@ class RoomProjectionTest {
                 "Rot",
                 List.of(
                     new PlayerView(
-                        "Anna", true, false, true, Avatar.fallbackFor(new Nickname("Anna"))),
+                        "Anna", true, false, true, Avatar.fallbackFor(new Nickname("Anna")), null),
                     new PlayerView(
-                        "Cleo", false, false, true, Avatar.fallbackFor(new Nickname("Cleo"))))),
+                        "Cleo",
+                        false,
+                        false,
+                        true,
+                        Avatar.fallbackFor(new Nickname("Cleo")),
+                        null))),
             new TeamView(
                 Team.BLUE,
                 "Blau",
                 List.of(
                     new PlayerView(
-                        "Ben", false, true, true, Avatar.fallbackFor(new Nickname("Ben"))))));
+                        "Ben", false, true, true, Avatar.fallbackFor(new Nickname("Ben")), null))));
   }
 
   @Test
@@ -82,7 +106,22 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false, null);
     var room =
-        new Room("ABCDE", List.of(anna, ben), null, null, List.of(), null, null, null, 12, null);
+        new Room(
+            "ABCDE",
+            List.of(anna, ben),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
 
     RoomView view = RoomProjection.viewFor(room, anna.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
@@ -90,10 +129,11 @@ class RoomProjectionTest {
         .extracting(TeamView::players)
         .containsExactly(
             List.of(
-                new PlayerView("Anna", true, true, true, Avatar.fallbackFor(new Nickname("Anna")))),
+                new PlayerView(
+                    "Anna", true, true, true, Avatar.fallbackFor(new Nickname("Anna")), null)),
             List.of(
                 new PlayerView(
-                    "Ben", false, false, false, Avatar.fallbackFor(new Nickname("Ben")))));
+                    "Ben", false, false, false, Avatar.fallbackFor(new Nickname("Ben")), null)));
   }
 
   @Test
@@ -149,6 +189,21 @@ class RoomProjectionTest {
   }
 
   @Test
+  void everyRoundTypeComesWithItsStepsSoGehts() {
+    var anna = new Nickname("Anna");
+    var recording = new RecordingRound();
+    var roundTypes = new RoundTypes(List.of(recording), JsonMapper.builder().build());
+
+    RoomView view =
+        RoomProjection.viewFor(
+            Room.openedBy("ABCDE", anna, Team.RED), anna, roundTypes, Instant.EPOCH);
+
+    assertThat(view.roundTypes())
+        .extracting(RoundTypeView::steps)
+        .containsExactly(recording.presentation().steps());
+  }
+
+  @Test
   void anActionOnlyForTheRoomAdminIsOfferedOnlyToTheRoomAdminWithoutMakingThemAtTurn() {
     var anna = new Nickname("Anna");
     var ben = new Nickname("Ben");
@@ -192,7 +247,23 @@ class RoomProjectionTest {
   @Test
   void theStartOfARoundReachesPlayersAndScreensWithItsNumberAndTheNumberOfRounds() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var room =
+        new Room(
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
     var roundStarted = new MatchEffect.RoundStarted(2, 3);
 
     assertThat(RoomProjection.effectFor(roundStarted, room, anna.nickname()))
@@ -203,7 +274,23 @@ class RoomProjectionTest {
   @Test
   void theEndOfTheEveningReachesPlayersAndScreensWithTheWinnerOrNoneForADraw() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var room =
+        new Room(
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
     var wonByBlue = new MatchEffect.EveningFinished(Optional.of(Team.BLUE));
     var draw = new MatchEffect.EveningFinished(Optional.empty());
 
@@ -215,13 +302,56 @@ class RoomProjectionTest {
   @Test
   void aCorrectionReachesPlayersAndScreensWithTeamAndAmount() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var room =
+        new Room(
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
     var corrected = new MatchEffect.ScoreCorrected(Team.BLUE, -20);
 
     assertThat(RoomProjection.effectFor(corrected, room, anna.nickname()))
         .contains(new ScoreCorrected(Team.BLUE, -20));
     assertThat(RoomProjection.spectatorEffectFor(corrected))
         .contains(new ScoreCorrected(Team.BLUE, -20));
+  }
+
+  @Test
+  void aWaveReachesPlayersAndScreensWithWhoWavedAndWhen() {
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
+    var room =
+        new Room(
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
+    var waved = new MatchEffect.Waved(ANNA, Instant.ofEpochMilli(1_234));
+
+    assertThat(RoomProjection.effectFor(waved, room, anna.nickname()))
+        .contains(new Waved("Anna", 1_234));
+    assertThat(RoomProjection.spectatorEffectFor(waved)).contains(new Waved("Anna", 1_234));
   }
 
   @Test
@@ -234,6 +364,7 @@ class RoomProjectionTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withMultiplierSetBy(ANNA, 1, 2)
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
@@ -269,7 +400,8 @@ class RoomProjectionTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundSkippedBy(ANNA)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withRoundSkippedBy(ANNA, Instant.EPOCH)
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     MatchView view =
@@ -286,6 +418,7 @@ class RoomProjectionTest {
             .joinedBy(BEN, Team.BLUE)
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withScoreCorrectedBy(ANNA, Team.RED, 20)
             .room();
 
@@ -294,16 +427,40 @@ class RoomProjectionTest {
     assertThat(view.corrections()).containsExactly(new ScoreCorrectionView(1, Team.RED, 20));
   }
 
+  @Test
+  void aPhoneThatReloadsDuringTheGreetingSeesItWhereTheTvDoes() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+    Instant duringBensGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(5_000);
+
+    PauseView onBensPhone =
+        RoomProjection.viewFor(inIntro, BEN, NO_ROUND_TYPES, duringBensGreeting).match().pause();
+    PauseView onTheTv =
+        RoomProjection.spectatorViewFor(inIntro, NO_ROUND_TYPES, duringBensGreeting)
+            .match()
+            .pause();
+
+    assertThat(onBensPhone.greetingStartsAt())
+        .isEqualTo(inIntro.greetingStartsAt().orElseThrow().toEpochMilli());
+    assertThat(onBensPhone.greetings())
+        .extracting(GreetingView::nickname)
+        .containsExactly("Anna", "Ben", "Carla");
+    assertThat(onBensPhone).isEqualTo(onTheTv);
+  }
+
   private static Room withRecordingRoundStartedBy(Nickname admin, Nickname answerer, Room room) {
     var recordingRound = new RecordingRound();
+    RoundStarter startsRecordingRound =
+        (entry, start) ->
+            new Round<>(
+                recordingRound, recordingRound.start(recordingRound.defaultSettings(), start));
     return room.withPlaylistEntryAddedBy(admin, "recordingRound", Map.of())
-        .startedBy(
-            admin,
-            Instant.EPOCH,
-            7,
-            (entry, start) ->
-                new Round<>(
-                    recordingRound, recordingRound.start(recordingRound.defaultSettings(), start)))
+        .startedBy(admin, Instant.EPOCH, 7, startsRecordingRound)
+        .withNextRoundStartedBy(admin, Instant.EPOCH, startsRecordingRound)
         .withRoundActionBy(answerer, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }

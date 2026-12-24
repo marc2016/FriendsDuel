@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { PointsSection } from './PointsSection'
 
 const lobby: RoomView = {
@@ -10,7 +10,12 @@ const lobby: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   roundTypes: [],
   playlist: [],
@@ -18,13 +23,29 @@ const lobby: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -45,6 +66,7 @@ const roundRunning: RoomView = {
       roundType: 'testRound',
       timeLimitStart: null,
       deadline: null,
+      signalAt: null,
       atTurn: [],
       everyoneAtTurn: false,
       allowedActions: [],
@@ -52,11 +74,13 @@ const roundRunning: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 
@@ -69,7 +93,7 @@ const roundBreakAfterTwoRounds: RoomView = {
       { team: 'RED', name: 'Rot', points: 30 },
       { team: 'BLUE', name: 'Blau', points: 80 },
     ],
-    round: { ...roundRunning.match!.round, number: 2, count: 3, multiplier: 2 },
+    round: { ...roundRunning.match!.round!, number: 2, count: 3, multiplier: 2 },
     rounds: [
       {
         number: 1,
@@ -114,7 +138,7 @@ describe('PointsSection', () => {
       ...roundRunning,
       match: {
         ...roundRunning.match!,
-        round: { ...roundRunning.match!.round, number: 2, count: 2 },
+        round: { ...roundRunning.match!.round!, number: 2, count: 2 },
         rounds: [{ number: 1, multiplier: 1, skipped: true, points: [] }],
       },
     }
@@ -138,6 +162,8 @@ describe('PointsSection', () => {
           { team: 'BLUE', name: 'Blau', points: 0 },
         ],
         corrections: [{ roundNumber: 1, team: 'RED', amount: 20 }],
+        wheel: [],
+        lead: null,
       },
     }
     render(<PointsSection room={correctedInTheFirstRound} controls={{ onCorrectScore: vi.fn() }} />)

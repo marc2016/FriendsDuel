@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
+import { ADMIN_CHOOSES, ignoredSettingsControls } from '@/test/rooms'
 import type {
   RoomView,
   SurveyBoardChoices,
@@ -188,35 +189,60 @@ describe('surveyBoard', () => {
       phase: 'LOBBY',
       serverTime: 0,
       maxPlayers: 12,
-      look: 'primetime',
+      look: 'pixel',
+      order: 'FIXED' as const,
+      preview: 'SHOWN' as const,
+      advance: 'AUTOMATIC' as const,
+      choice: ADMIN_CHOOSES,
+      vote: null,
       match: null,
       roundTypes: [
         {
+          botsCanPlay: false,
+          thinkingBotsCanPlay: false,
           id: 'surveyBoard',
           name: 'Umfragebrett',
           defaultSettings: defaults,
           settingsChoices: choices,
           offered: true,
           notOfferedReason: null,
+          description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+          steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+          lineup: 'EVERYONE' as const,
+          minutes: 5,
         },
       ],
-      playlist: [{ roundType: 'surveyBoard', settings: defaults, multiplier: 1 }],
+      playlist: [{ roundType: 'surveyBoard', settings: defaults, multiplier: 1, hidden: false }],
       teams: [
         {
           id: 'RED',
           name: 'Rot',
           players: [
-            { nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
+            {
+              bot: null,
+              nickname: 'Anna',
+              admin: true,
+              self: true,
+              connected: true,
+              avatar: ANY_AVATAR,
+            },
           ],
         },
         { id: 'BLUE', name: 'Blau', players: [] },
       ],
     }
 
-    render(<GamesSection room={lobby} controls={{ onSetPlaylistEntrySettings: vi.fn() }} />)
+    render(
+      <GamesSection
+        room={lobby}
+        controls={ignoredSettingsControls()}
+        round={0}
+        onShowRound={() => {}}
+      />,
+    )
 
-    const round = screen.getByRole('listitem')
-    expect(round).toHaveTextContent('Runde 1 · Umfragebrett')
+    const round = screen.getByRole('region', { name: 'Runde 1' })
+    expect(round).toHaveTextContent('Umfragebrett')
     expect(within(round).getByRole('option', { name: 'IT & Nerdkram' })).toBeInTheDocument()
   })
 

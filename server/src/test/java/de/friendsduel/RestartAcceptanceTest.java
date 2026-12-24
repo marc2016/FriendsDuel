@@ -50,8 +50,8 @@ class RestartAcceptanceTest {
       anna.addTestRound(10);
       anna.addTestRound(10);
       skipViews(2, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       anna.buzz();
       skipViews(1, anna, ben);
       anna.startNextRound();
@@ -113,26 +113,6 @@ class RestartAcceptanceTest {
   }
 
   @Test
-  void aRoomInComicPopIsStillInComicPopAfterARestart() throws Exception {
-    String sessionKeyOfAnna;
-    ConfigurableApplicationContext server = startServer(new ArtificialTime());
-    try (var anna = BrowserConnection.open(portOf(server))) {
-      anna.openRoom("Anna");
-      anna.setRoomLook("comic-pop");
-      anna.nextView();
-      sessionKeyOfAnna = anna.sessionKey();
-
-      server.close();
-    }
-    try (var restarted = startServer(new ArtificialTime());
-        var anna = BrowserConnection.open(portOf(restarted))) {
-      JsonNode view = anna.returnToSeat(sessionKeyOfAnna);
-
-      assertThat(view.get("look").asString()).isEqualTo("comic-pop");
-    }
-  }
-
-  @Test
   void afterARestartDuringTheEveningEveryoneSeesWhichTeamHasNotReturned() throws Exception {
     String sessionKeyOfAnna;
     ConfigurableApplicationContext server = startServer(new ArtificialTime());
@@ -143,8 +123,8 @@ class RestartAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(10);
       skipViews(1, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       sessionKeyOfAnna = anna.sessionKey();
 
       server.close();
@@ -235,8 +215,8 @@ class RestartAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(10);
       skipViews(1, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       siteAdmin.signInAsSiteAdmin(SITE_ADMIN_SECRET);
       siteAdmin.switchTestRound(false);
       sessionKeyOfAnna = anna.sessionKey();
@@ -281,7 +261,7 @@ class RestartAcceptanceTest {
         siteAdmin.signInAsSiteAdmin(SITE_ADMIN_SECRET);
         siteAdmin.skipEverythingSoFar();
         siteAdmin.removeTmdbApiKey();
-        anna.startEvening();
+        anna.startEveningPastTheCard();
         anna.nextViewOfARound();
         sessionKeyOfAnna = anna.sessionKey();
 

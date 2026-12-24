@@ -23,7 +23,7 @@ export function GoldCounter({
     <div
       aria-hidden
       className={cn(
-        'panel relative flex min-w-[24cqmin] flex-col items-center overflow-hidden rounded-[2cqmin] px-[3cqmin] pt-[0.6cqmin] pb-[0.4cqmin]',
+        'panel relative flex min-w-[24cqmin] flex-col items-center overflow-hidden rounded-[2cqmin] px-[3cqmin] pt-[0.6cqmin] pb-[0.4cqmin] wide-wall:flex-row wide-wall:justify-center wide-wall:gap-[2cqmin]',
         className,
       )}
     >

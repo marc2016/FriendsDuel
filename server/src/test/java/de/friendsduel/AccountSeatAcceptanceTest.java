@@ -139,7 +139,7 @@ class AccountSeatAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       firstPhone.addTestRound(10);
       firstPhone.addTestRound(10);
-      firstPhone.startEvening();
+      firstPhone.startEveningPastTheCard();
       ben.nextViewOfARound();
       secondPhone.signIn("marc_l", "geheim12");
 
@@ -279,7 +279,7 @@ class AccountSeatAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       cleo.joinRoom(code, "Cleo", "RED");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
       for (var player : List.of(anna, ben, cleo)) {
         assertThat(player.nextViewOfARound().at("/match/round/allowedActions").toString())
@@ -353,7 +353,7 @@ class AccountSeatAcceptanceTest {
     ben.joinRoom(code, "Ben", "BLUE");
     anna.addTestRound(10);
     anna.addTestRound(10);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     ben.nextViewOfARound();
     return code;
   }

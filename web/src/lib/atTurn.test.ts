@@ -1,3 +1,4 @@
+import { ADMIN_CHOOSES } from '@/test/rooms'
 import type { MatchView, RoomView, RoundView } from '@/generated/messages'
 import { spotlitIn } from './atTurn'
 
@@ -8,7 +9,12 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
     phase: 'ROUND',
     serverTime: 0,
     maxPlayers: 12,
-    look: 'primetime',
+    look: 'pixel',
+    order: 'FIXED' as const,
+    preview: 'SHOWN' as const,
+    advance: 'AUTOMATIC' as const,
+    choice: ADMIN_CHOOSES,
+    vote: null,
     playlist: [],
     roundTypes: [],
     teams: [],
@@ -21,6 +27,7 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
         roundType: 'testRound',
         timeLimitStart: null,
         deadline: null,
+        signalAt: null,
         atTurn: ['Anna'],
         everyoneAtTurn: false,
         allowedActions: [],
@@ -29,11 +36,13 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],
       corrections: [],
+      wheel: [],
+      lead: null,
       ...match,
     },
   }
@@ -49,7 +58,17 @@ describe('spotlitIn', () => {
   })
 
   it('puts no one into the spotlight while the game is paused', () => {
-    const paused = { since: 0, missingTeams: [], forMissingTeam: false }
+    const paused = {
+      since: 0,
+      missingTeams: [],
+      forMissingTeam: false,
+      intro: false,
+      standings: false,
+      introEndsAt: null,
+      greetingStartsAt: null,
+      greetings: [],
+      endsAt: null,
+    }
 
     expect(spotlitIn(roomInRound({}, { pause: paused }))).toEqual([])
   })

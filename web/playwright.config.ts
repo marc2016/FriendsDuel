@@ -1,6 +1,12 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@playwright/test'
-import { FAKE_TMDB_PORT, POSTER_APP_PORT, POSTER_SERVER_PORT } from './e2e/fakeTmdb'
+import {
+  FAKE_AI_URL,
+  FAKE_DEEZER_URL,
+  FAKE_TMDB_PORT,
+  POSTER_APP_PORT,
+  POSTER_SERVER_PORT,
+} from './e2e/fakeTmdb'
 import { SITE_ADMIN_SECRET } from './e2e/siteAdminSecret'
 
 // Both Spring servers run from the same server/target. Playwright starts the web servers one after
@@ -43,7 +49,11 @@ export default defineConfig({
         SPRING_DOCKER_COMPOSE_ENABLED: 'true',
         SPRING_DOCKER_COMPOSE_FILE: DATABASE,
         FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
+        FRIENDSDUEL_INTRO_ENABLED: 'false',
+        FRIENDSDUEL_SHOW_ADVANCE: 'AUTOMATIC',
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
+        FRIENDSDUEL_AIPROVIDERS_TESTURL: FAKE_AI_URL,
+        FRIENDSDUEL_COMMONS_UPLOAD_URL: `http://localhost:${FAKE_TMDB_PORT}/commons/`,
       },
       port: 8080,
       timeout: 120_000,
@@ -63,8 +73,12 @@ export default defineConfig({
         SPRING_DOCKER_COMPOSE_FILE: POSTER_DATABASE,
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
         FRIENDSDUEL_TMDB_API_KEY: 'fake-tmdb-key',
+        FRIENDSDUEL_INTRO_ENABLED: 'false',
+        FRIENDSDUEL_SHOW_ADVANCE: 'AUTOMATIC',
         FRIENDSDUEL_TMDB_API_URL: `http://localhost:${FAKE_TMDB_PORT}/3`,
         FRIENDSDUEL_TMDB_IMAGE_URL: `http://localhost:${FAKE_TMDB_PORT}/t/p`,
+        FRIENDSDUEL_MUSIC_QUIZ_ENABLED: 'true',
+        FRIENDSDUEL_DEEZER_BASE_URL: FAKE_DEEZER_URL,
       },
       port: POSTER_SERVER_PORT,
       timeout: 120_000,

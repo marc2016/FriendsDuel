@@ -63,7 +63,7 @@ class WhoAmIEveningAcceptanceTest {
       emil.joinRoom(code, "Emil", "BLUE");
       anna.addPlaylistEntry("whoAmI", SHORT_TURNS);
       anna.setMultiplier(0, 2);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode firstTurn = contentIn(ben.nextViewOfARound());
       String annasTerm = termIn(firstTurn, "Anna");
       String carlasTerm = termIn(firstTurn, "Carla");
@@ -98,7 +98,7 @@ class WhoAmIEveningAcceptanceTest {
       ben.joinRoom(code, "Ben", "RED");
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("whoAmI", MANY_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       ben.nextViewOfARound();
       time.advanceBy(Duration.ofSeconds(20));
       spokenQuestionOfAnnaAnsweredByBenAndCarla(anna, ben, carla, 1);
@@ -207,7 +207,7 @@ class WhoAmIEveningAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addPlaylistEntry("whoAmI");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextViewOfARound();
       emil.joinRoom(code, "Emil", "BLUE");
       anna.handOverAdmin("Emil");
@@ -231,7 +231,7 @@ class WhoAmIEveningAcceptanceTest {
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("whoAmI");
       anna.addPlaylistEntry("whoAmI");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode annasView = contentIn(anna.nextViewOfARound());
       String annasTerm = termIn(contentIn(carla.nextViewOfARound()), "Anna");
       String carlasTerm = termIn(annasView, "Carla");
@@ -269,7 +269,7 @@ class WhoAmIEveningAcceptanceTest {
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("whoAmI");
       anna.addPlaylistEntry("whoAmI");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       String annasTerm = termIn(contentIn(carla.nextViewOfARound()), "Anna");
       String carlasTerm = termIn(contentIn(anna.nextViewOfARound()), "Carla");
       guess(anna, "Anna", annasTerm);
@@ -304,7 +304,7 @@ class WhoAmIEveningAcceptanceTest {
               "UPDATE whoami_terms SET enabled = (id IN ('wer-pr-0001', 'wer-ti-0096', 'wer-di-0006'))")
           .update();
       try {
-        anna.startEvening();
+        anna.startEveningPastTheCard();
 
         JsonNode result = anna.nextViewIn("RESULT");
         assertThat(RoomViews.pointsOf(result, "RED")).isZero();
@@ -328,7 +328,7 @@ class WhoAmIEveningAcceptanceTest {
       carla.joinRoom(code, "Carla", "BLUE");
       screen.watchRoom(code);
       anna.addPlaylistEntry("whoAmI");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode bensView = contentIn(ben.nextViewOfARound());
       String annasTerm = termIn(bensView, "Anna");
       String carlasTerm = termIn(bensView, "Carla");
@@ -375,7 +375,7 @@ class WhoAmIEveningAcceptanceTest {
     carla.joinRoom(code, "Carla", "BLUE");
     dirk.joinRoom(code, "Dirk", "BLUE");
     anna.addPlaylistEntry("whoAmI");
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextViewOfARound();
     emil.joinRoom(code, "Emil", "BLUE");
     anna.handOverAdmin("Emil");

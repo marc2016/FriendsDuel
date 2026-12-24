@@ -45,7 +45,7 @@ class SiteSettingsTest {
             throw new IllegalStateException("database unreachable");
           }
         };
-    var settings = new SiteSettings(failingStore, "", false, published::add);
+    var settings = new SiteSettings(failingStore, "", false, false, published::add);
 
     assertThatThrownBy(() -> settings.switchTestRound(true))
         .isInstanceOf(IllegalStateException.class);
@@ -83,11 +83,51 @@ class SiteSettingsTest {
     assertThat(settingsStartingWithTmdbKey("start-key").tmdbApiKey()).isEmpty();
   }
 
+  @Test
+  void
+      aLanguageModelIsSavedWithoutTrailingSlashKeepsItsKeyWhenSavedAgainWithoutOneAndSurvivesARestart() {
+    SiteSettings settings = settingsStartingWith(false);
+
+    settings.saveLanguageModel(" https://llm.example/v1/ ", "klein", "geheim");
+    settings.saveLanguageModel("https://llm.example/v1", "gross", "");
+
+    assertThat(settings.languageModel())
+        .contains(new LanguageModel("https://llm.example/v1", "gross", "geheim"));
+    assertThat(settingsStartingWith(false).languageModel())
+        .contains(new LanguageModel("https://llm.example/v1", "gross", "geheim"));
+    assertThat(settings.languageModel().orElseThrow().toString()).doesNotContain("geheim");
+    assertThat(published).hasSize(2);
+  }
+
+  @Test
+  void aLanguageModelWithoutWebAddressOrNameIsRefused() {
+    SiteSettings settings = settingsStartingWith(false);
+
+    assertThatThrownBy(() -> settings.saveLanguageModel("ftp://llm.example", "klein", ""))
+        .isInstanceOf(IllegalArgumentException.class);
+    assertThatThrownBy(() -> settings.saveLanguageModel("https://llm.example", " ", ""))
+        .isInstanceOf(IllegalArgumentException.class);
+    assertThat(settings.languageModel()).isEmpty();
+  }
+
+  @Test
+  void thinkingBotsAreOffUntilSwitchedOnAndARemovedModelIsGoneAfterARestart() {
+    SiteSettings settings = settingsStartingWith(false);
+    assertThat(settings.thinkingBotsEnabled()).isFalse();
+    settings.saveLanguageModel("http://localhost:11434/v1", "llama", "");
+
+    settings.switchThinkingBots(true);
+    settings.removeLanguageModel();
+
+    assertThat(settingsStartingWith(false).thinkingBotsEnabled()).isTrue();
+    assertThat(settingsStartingWith(false).languageModel()).isEmpty();
+  }
+
   private SiteSettings settingsStartingWith(boolean testRoundEnabled) {
-    return new SiteSettings(store, "", testRoundEnabled, published::add);
+    return new SiteSettings(store, "", testRoundEnabled, false, published::add);
   }
 
   private SiteSettings settingsStartingWithTmdbKey(String tmdbApiKey) {
-    return new SiteSettings(store, tmdbApiKey, false, published::add);
+    return new SiteSettings(store, tmdbApiKey, false, false, published::add);
   }
 }

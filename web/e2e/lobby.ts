@@ -88,6 +88,13 @@ export function invitationLink(page: Page) {
   return page.locator('dt:text-is("Einladungslink") + dd')
 }
 
+export async function chooseLook(page: Page, look: 'Pixel' | 'Trickfilm') {
+  const menu = await openSettings(page, 'Raum')
+  await menu.getByRole('radio', { name: look }).click()
+  await expect(menu.getByRole('radio', { name: look })).toBeChecked()
+  await closeSettings(page)
+}
+
 export const SETTINGS_SECTIONS = ['Raum', 'Spieler', 'Playlist', 'Spiele', 'Punkte'] as const
 type SettingsSection = (typeof SETTINGS_SECTIONS)[number]
 
@@ -103,24 +110,20 @@ export async function showSettingsSection(page: Page, section: SettingsSection) 
   return menu.getByRole('tabpanel', { name: section, exact: true })
 }
 
+/**
+ * Opens the settings of one round from its entry in the playlist and returns them, in the section
+ * Spiele of the open settings menu. Every change there is saved by itself.
+ */
+export async function entrySettingsOf(page: Page, position: number) {
+  const round = (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position)
+  await round.getByRole('button', { name: `Runde ${position + 1} einstellen` }).click()
+  return settingsMenuOf(page)
+    .getByRole('tabpanel', { name: 'Spiele', exact: true })
+    .getByRole('region', { name: `Runde ${position + 1}`, exact: true })
+}
+
 export function settingsMenuOf(page: Page) {
-  return page.getByRole('dialog', { name: 'Einstellungen' })
-}
-
-export type LookName = 'Pixel' | 'Primetime' | 'Comic-Pop'
-
-export const LOOK_IDS: Record<LookName, string> = {
-  Pixel: 'pixel',
-  Primetime: 'primetime',
-  'Comic-Pop': 'comic-pop',
-}
-
-export async function chooseLook(page: Page, look: LookName) {
-  const menu = await openSettings(page, 'Raum')
-  await menu.getByRole('radio', { name: look }).click()
-  await expect(menu.getByRole('radio', { name: look })).toBeChecked()
-  await closeSettings(page)
-  await expect(page.locator('html')).toHaveAttribute('data-look', LOOK_IDS[look])
+  return page.getByRole('dialog', { name: 'Spielleitung' })
 }
 
 export async function closeSettings(page: Page) {
@@ -134,8 +137,7 @@ export async function addTestRound(page: Page, points: number) {
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const entriesBefore = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Testrunde' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Testrunde hinzufügen' }).click()
   await expect(entries).toHaveCount(entriesBefore + 1)
   if (points !== DEFAULT_TEST_ROUND_POINTS) {
     await setPointsOfTestRound(page, entriesBefore, points)
@@ -144,9 +146,8 @@ export async function addTestRound(page: Page, points: number) {
 }
 
 async function setPointsOfTestRound(page: Page, position: number, points: number) {
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Punkte').fill(String(points))
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText(`${points} Punkte`)
@@ -231,14 +232,12 @@ export async function addSurveyBoard(page: Page, changes: SurveyBoardChanges) {
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const position = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Umfragebrett' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Umfragebrett hinzufügen' }).click()
   await expect(entries).toHaveCount(position + 1)
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Zahl der Fragen').fill(String(changes.questions))
   await round.getByLabel('Antworten auf dem Brett').selectOption(String(changes.boardSize))
   await round.getByLabel('Klauen erlaubt').setChecked(changes.stealEnabled)
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   const questions = changes.questions === 1 ? '1 Frage' : `${changes.questions} Fragen`
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
@@ -253,14 +252,12 @@ export async function addPosterRound(
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const position = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Filmplakate' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Filmplakate hinzufügen' }).click()
   await expect(entries).toHaveCount(position + 1)
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Plakate pro Runde').fill(String(posterCount))
   await round.getByLabel('Sekunden bis scharf').fill(String(secondsUntilSharp))
   await round.getByLabel('Hilfe ab Sekunde').fill('0')
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText(posterCount === 1 ? '1 Plakat' : `${posterCount} Plakate`)
@@ -274,12 +271,11 @@ export async function watchOn(screen: Page, memberOfRoom: Page) {
 }
 
 export async function playOnlyWesternsWithoutHelp(page: Page, position: number) {
-  await openSettings(page, 'Spiele')
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await openSettings(page, 'Playlist')
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Hilfe mit Titeln').uncheck()
   await round.getByLabel('Filmauswahl').selectOption({ label: 'Ein Genre' })
   await round.getByLabel('Genre').selectOption({ label: 'Western' })
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText('Western')
@@ -287,30 +283,23 @@ export async function playOnlyWesternsWithoutHelp(page: Page, position: number) 
 }
 
 export async function switchHelpOff(page: Page, position: number) {
-  await openSettings(page, 'Spiele')
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await openSettings(page, 'Playlist')
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Hilfe mit Titeln').uncheck()
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
-  // The playlist names no help; leaving the tab drops the draft, so coming back shows the room.
-  await showSettingsSection(page, 'Playlist')
-  await expect(
-    (await showSettingsSection(page, 'Spiele'))
-      .getByRole('listitem')
-      .nth(position)
-      .getByLabel('Hilfe mit Titeln'),
-  ).not.toBeChecked()
+  // The playlist names no help; the form takes the settings of the room again once they arrive.
+  await expect(round.getByLabel('Hilfe mit Titeln')).not.toBeChecked()
+  await expect(round.getByRole('status')).toHaveText('✓ Gespeichert')
   await closeSettings(page)
 }
 
 export async function playOnlyWesternsWithHelpFromTheStart(page: Page, position: number) {
-  await openSettings(page, 'Spiele')
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await openSettings(page, 'Playlist')
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Hilfe mit Titeln').check()
   await round.getByLabel('Hilfe ab Sekunde').fill('0')
   await round.getByLabel('Titel in der Hilfe').fill('4')
   await round.getByLabel('Filmauswahl').selectOption({ label: 'Ein Genre' })
   await round.getByLabel('Genre').selectOption({ label: 'Western' })
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText('Western')
@@ -332,4 +321,12 @@ export async function expectSignedInAs(page: Page, username: string) {
   await expect(page.getByRole('region', { name: 'Konto' })).toContainText(
     `Angemeldet als ${username}`,
   )
+}
+
+/** Starts the evening and, as room admin, the first round at once without waiting on its card. */
+export async function startEvening(admin: Page) {
+  await admin.getByRole('button', { name: 'Abend starten' }).click()
+  const startFirstRound = admin.getByRole('button', { name: 'Nächste Runde starten' })
+  await startFirstRound.click()
+  await expect(startFirstRound).toHaveCount(0)
 }

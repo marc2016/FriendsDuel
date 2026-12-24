@@ -33,6 +33,13 @@ export function useLatestShowMoment(matches: (moment: ShowMoment) => boolean) {
     .at(-1)
 }
 
+// All matching show moments since the last view, oldest first. Unlike animations they also count
+// on devices that turned animations off: a round type uses them for content that the view only
+// catches up with later, such as the strokes of a drawing between two views.
+export function useShowMomentsSinceView(matches: (moment: ShowMoment) => boolean) {
+  return useContext(ShowMomentsContext).filter(({ moment }) => matches(moment))
+}
+
 export function useKeptAcrossViews<T extends { id: number }>(latest: T | undefined) {
   const [last, setLast] = useState(latest)
   if (latest && latest.id !== last?.id) {

@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import type { SignedInPlayer } from '@/account/account'
 import { AccountForm } from '@/components/AccountForm'
+import { LibraryLink } from '@/components/LibraryLink'
 import { Logo } from '@/components/Logo'
+import { CrtFilterSetting } from '@/components/settings/CrtFilterSetting'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
 import { Stage } from '@/components/Stage'
@@ -9,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Avatar, Team } from '@/generated/messages'
+import { LIBRARY_ADDRESS } from '@/lib/libraryAddress'
 
 type HomePageProps = {
   onOpenRoom: (nickname: string, team: Team, avatar: Avatar) => void
@@ -16,6 +19,8 @@ type HomePageProps = {
   onRegister: (username: string, password: string) => void
   onSignIn: (username: string, password: string) => void
   onSignOut: () => void
+  /** Goes to another address of the app. */
+  onGo: (address: string) => void
   account?: SignedInPlayer
   problem?: string
   notice?: string
@@ -27,6 +32,7 @@ export function HomePage({
   onRegister,
   onSignIn,
   onSignOut,
+  onGo,
   account,
   problem,
   notice,
@@ -54,67 +60,96 @@ export function HomePage({
 
   return (
     <Stage>
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8">
-        <header className="flex flex-col items-center gap-3 text-center">
-          <h1 className="flex justify-center">
-            <Logo className="text-7xl sm:text-8xl" />
-          </h1>
-          <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
-        </header>
+      {/* Every screen but a phone: the logo on top, below it code and account on the left and a new
+          room on the right, all of it without scrolling (issue 178). Both columns start and end on
+          the same line (issue 208). */}
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8 md:max-w-5xl md:gap-4 md:py-4 low-window:md:py-3">
+        {/* A window too low for everything below each other has the logo beside the library. */}
+        <div className="contents low-window:md:grid low-window:md:grid-cols-2 low-window:md:items-center low-window:md:gap-x-10">
+          <header className="flex flex-col items-center gap-3 text-center md:gap-1">
+            <h1 className="flex justify-center">
+              <Logo className="text-7xl sm:text-8xl md:text-7xl" />
+            </h1>
+            <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
+          </header>
+          <section
+            aria-labelledby="library"
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg border bg-card p-5 text-card-foreground md:py-3"
+          >
+            <div className="flex min-w-0 flex-1 basis-60 flex-col">
+              <h2 id="library" className="font-display text-xl">
+                Schnell ein Spiel starten
+              </h2>
+              <p className="text-sm">Alle Spiele ansehen, mit Freunden oder mit Bots loslegen.</p>
+            </div>
+            <Button asChild size="lg" className="max-md:w-full">
+              <LibraryLink href={LIBRARY_ADDRESS} onGo={onGo}>
+                Spielebibliothek
+              </LibraryLink>
+            </Button>
+          </section>
+        </div>
         {notice && (
           <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
             {notice}
           </p>
         )}
-        <form
-          aria-label="Mit Code beitreten"
-          onSubmit={findRoom}
-          className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground"
-        >
-          <Label htmlFor="code">Raum-Code</Label>
-          <div className="flex gap-3">
-            <Input
-              id="code"
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              autoComplete="off"
-              autoCapitalize="characters"
-              className="font-mono tracking-widest uppercase"
+        <div className="contents md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-4">
+          <form
+            aria-label="Mit Code beitreten"
+            onSubmit={findRoom}
+            className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground md:col-start-1"
+          >
+            <Label htmlFor="code">Raum-Code</Label>
+            <div className="flex gap-3">
+              <Input
+                id="code"
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                autoComplete="off"
+                autoCapitalize="characters"
+                className="font-mono tracking-widest uppercase"
+              />
+              <Button type="submit" variant="secondary" size="lg">
+                Raum suchen
+              </Button>
+            </div>
+            {missingCode ? (
+              <Problem>Bitte gib einen Raum-Code ein.</Problem>
+            ) : (
+              problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>
+            )}
+          </form>
+          <div className="md:col-start-2 md:row-span-2 md:row-start-1 md:grid">
+            <SeatForm
+              submitLabel="Raum eröffnen"
+              onSubmit={openRoom}
+              account={account}
+              problem={lastAttempt === 'openRoom' ? problem : undefined}
             />
-            <Button type="submit" variant="secondary" size="lg">
-              Raum suchen
-            </Button>
           </div>
-          {missingCode ? (
-            <Problem>Bitte gib einen Raum-Code ein.</Problem>
-          ) : (
-            problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>
-          )}
-        </form>
-        <SeatForm
-          submitLabel="Raum eröffnen"
-          onSubmit={openRoom}
-          account={account}
-          problem={lastAttempt === 'openRoom' ? problem : undefined}
-        />
-        {account ? (
-          <SignedInAccount account={account} onSignOut={onSignOut} />
-        ) : (
-          <AccountForm
-            onRegister={(username, password) => {
-              setLastAttempt('account')
-              setMissingCode(false)
-              onRegister(username, password)
-            }}
-            onSignIn={(username, password) => {
-              setLastAttempt('account')
-              setMissingCode(false)
-              onSignIn(username, password)
-            }}
-            problem={lastAttempt === 'account' ? problem : undefined}
-          />
-        )}
-        <footer className="text-center">
+          <div className="md:col-start-1 md:grid">
+            {account ? (
+              <SignedInAccount account={account} onSignOut={onSignOut} />
+            ) : (
+              <AccountForm
+                onRegister={(username, password) => {
+                  setLastAttempt('account')
+                  setMissingCode(false)
+                  onRegister(username, password)
+                }}
+                onSignIn={(username, password) => {
+                  setLastAttempt('account')
+                  setMissingCode(false)
+                  onSignIn(username, password)
+                }}
+                problem={lastAttempt === 'account' ? problem : undefined}
+              />
+            )}
+          </div>
+        </div>
+        <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-lg border bg-card px-5 py-2 text-card-foreground low-window:md:py-0">
+          <CrtFilterSetting withHint={false} />
           <a
             href="/admin"
             className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -137,7 +172,7 @@ function SignedInAccount({
   return (
     <section
       aria-label="Konto"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-5 text-card-foreground"
+      className="flex flex-wrap content-center items-center justify-between gap-3 rounded-lg border bg-card p-5 text-card-foreground"
     >
       <p className="min-w-0 break-words">Angemeldet als {account.nickname}</p>
       <div className="flex flex-wrap gap-3">

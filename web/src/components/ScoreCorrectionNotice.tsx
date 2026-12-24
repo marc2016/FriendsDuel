@@ -26,7 +26,7 @@ export function ScoreCorrectionNotice({
       role="status"
       className={cn(
         'pointer-events-none fixed inset-x-0 top-20 z-60 lg:top-10 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-full border-2 border-(--team) bg-ink px-5 py-2 text-center font-semibold shadow-[0_0_18px_var(--team)] motion-safe:animate-pop',
-        large && 'lg:border-4 lg:px-12 lg:py-5 lg:text-5xl',
+        large && 'lg:top-3 lg:border-4 lg:px-12 lg:py-5 lg:text-5xl',
         TEAM_COLOURS[correction.team].team,
       )}
     >

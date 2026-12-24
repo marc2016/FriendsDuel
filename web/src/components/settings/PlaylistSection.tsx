@@ -1,61 +1,241 @@
-import { useState } from 'react'
+import { useState, type DragEvent } from 'react'
 import { Badge } from '@/components/Badge'
+import { GameCard } from '@/components/GameCard'
+import { GameCover } from '@/components/GameCover'
 import { EntryLabel } from '@/components/Playlist'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
-import type { RoomView, RoundTypeView } from '@/generated/messages'
-import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
+import type {
+  EveningOrder,
+  EveningPreview,
+  GameChoice,
+  RoomView,
+  RoundTypeView,
+} from '@/generated/messages'
+import { cn } from '@/lib/utils'
+import {
+  ORDER_EXPLANATIONS,
+  ORDER_LABELS,
+  PREVIEW_EXPLANATIONS,
+  PREVIEW_LABELS,
+} from '@/rounds/evening'
+import { ROUND_TYPE_BLOCKS, type RoundSettings } from '@/rounds/roundTypes'
+import { Choice } from './Choice'
+import { GameChoiceSettings } from './GameChoiceSettings'
 
 export type PlaylistControls = {
-  onAddPlaylistEntry: (roundType: string) => void
+  /** Without a position, the entry is appended. */
+  onAddPlaylistEntry: (roundType: string, position?: number) => void
   onRemovePlaylistEntry: (position: number) => void
   onMovePlaylistEntry: (from: number, to: number) => void
   onSetMultiplier: (position: number, multiplier: number) => void
+  onSetPlaylistEntrySettings: (position: number, settings: RoundSettings) => void
+  onSetEveningOrder: (order: EveningOrder) => void
+  onSetEveningPreview: (preview: EveningPreview) => void
+  onSetGameChoice: (choice: GameChoice) => void
 }
 
 type PlaylistSectionProps = {
   room: RoomView
   controls: PlaylistControls
+  /** Shows the settings of the round at this position. */
+  onEditEntry: (position: number) => void
 }
 
 const MULTIPLIERS = [1, 2, 3, 4, 5]
+const GAME = 'application/x-friendsduel-game'
+const ENTRY = 'application/x-friendsduel-entry'
 
-export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
+/**
+ * The editor for the whole evening: how it is played, the evening itself and the library of
+ * games. On a large screen games are dragged from the library into the evening and entries are
+ * dragged into place; buttons do the same everywhere, for phones and keyboards.
+ */
+export function PlaylistSection({ room, controls, onEditEntry }: PlaylistSectionProps) {
   const playable = room.roundTypes.filter((roundType) => ROUND_TYPE_BLOCKS[roundType.id])
   const offered = playable.filter((roundType) => roundType.offered)
   const notOffered = playable.filter((roundType) => !roundType.offered)
   const editable = room.phase === 'LOBBY'
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       {!editable && (
         <p className="text-sm text-muted-foreground">Die Playlist steht während des Abends fest.</p>
       )}
-      <ol className="flex flex-col gap-2">
-        {room.playlist.map((entry, position) => (
-          <li key={position} className="flex flex-wrap items-center gap-2">
-            <EntryLabel room={room} entry={entry} position={position} />
-            {editable ? (
-              <EntryActions
-                position={position}
-                multiplier={entry.multiplier}
-                isLast={position === room.playlist.length - 1}
-                controls={controls}
-              />
+      <GameChoiceSettings
+        room={room}
+        editable={editable}
+        onSetGameChoice={controls.onSetGameChoice}
+      />
+      <EveningSettings room={room} controls={controls} editable={editable} />
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* On a large screen the evening stays in view while the library scrolls past. */}
+        <section
+          aria-label="Der Abend"
+          className="flex flex-col gap-2 bg-background md:sticky md:top-0 md:max-h-[calc(100dvh-3rem)] md:self-start md:overflow-y-auto"
+        >
+          <h3 className="font-display text-xl uppercase">Der Abend</h3>
+          <EveningLineUp
+            room={room}
+            controls={controls}
+            editable={editable}
+            onEditEntry={onEditEntry}
+          />
+        </section>
+        {editable && (
+          <section aria-label="Spielebibliothek" className="flex flex-col gap-2">
+            <h3 className="font-display text-xl uppercase">Spielebibliothek</h3>
+            {offered.length > 0 ? (
+              <GameLibrary roundTypes={offered} onAdd={controls.onAddPlaylistEntry} />
             ) : (
-              <Badge>{`×${entry.multiplier}`}</Badge>
+              <p className="text-sm text-muted-foreground">Zurzeit ist kein Rundentyp verfügbar.</p>
             )}
+            {notOffered.length > 0 && <NotOffered roundTypes={notOffered} />}
+          </section>
+        )}
+      </div>
+    </div>
+  )
+}
+
+type EveningSettingsProps = {
+  room: RoomView
+  controls: PlaylistControls
+  editable: boolean
+}
+
+function EveningSettings({ room, controls, editable }: EveningSettingsProps) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <Choice
+        legend="Reihenfolge"
+        name="evening-order"
+        value={room.order}
+        labels={ORDER_LABELS}
+        explanations={ORDER_EXPLANATIONS}
+        disabled={!editable}
+        onChange={controls.onSetEveningOrder}
+      />
+      <Choice
+        legend="Vorschau"
+        name="evening-preview"
+        value={room.preview}
+        labels={PREVIEW_LABELS}
+        explanations={PREVIEW_EXPLANATIONS}
+        disabled={!editable}
+        onChange={controls.onSetEveningPreview}
+      />
+    </div>
+  )
+}
+
+type EveningLineUpProps = {
+  room: RoomView
+  controls: PlaylistControls
+  editable: boolean
+  onEditEntry: (position: number) => void
+}
+
+// Where a dragged game or entry would land: before the entry at this index, or at the end.
+function insertionIndexOf(event: DragEvent<HTMLElement>, index: number): number {
+  const box = event.currentTarget.getBoundingClientRect()
+  return event.clientY < box.top + box.height / 2 ? index : index + 1
+}
+
+function EveningLineUp({ room, controls, editable, onEditEntry }: EveningLineUpProps) {
+  const [insertAt, setInsertAt] = useState<number | null>(null)
+  const entries = room.playlist
+
+  function dropAt(event: DragEvent<HTMLElement>, index: number) {
+    event.preventDefault()
+    setInsertAt(null)
+    const game = event.dataTransfer.getData(GAME)
+    const entry = event.dataTransfer.getData(ENTRY)
+    if (game) {
+      controls.onAddPlaylistEntry(game, index)
+    } else if (entry !== '') {
+      const from = Number(entry)
+      const to = index > from ? index - 1 : index
+      if (to !== from) {
+        controls.onMovePlaylistEntry(from, to)
+      }
+    }
+  }
+
+  function acceptsDrop(event: DragEvent<HTMLElement>) {
+    return [...event.dataTransfer.types].some((type) => type === GAME || type === ENTRY)
+  }
+
+  return (
+    <div
+      className={cn(
+        'flex min-h-24 flex-col gap-2 rounded-lg border border-dashed p-2',
+        editable && insertAt === entries.length && 'border-primary',
+      )}
+      data-testid="evening-line-up"
+      onDragOver={(event) => {
+        if (!editable || !acceptsDrop(event)) return
+        event.preventDefault()
+        if (event.target === event.currentTarget) setInsertAt(entries.length)
+      }}
+      onDragLeave={(event) => {
+        if (event.target === event.currentTarget) setInsertAt(null)
+      }}
+      onDrop={(event) => editable && dropAt(event, insertAt ?? entries.length)}
+    >
+      {entries.length === 0 && (
+        <p className="p-2 text-sm text-muted-foreground">
+          {editable && room.choice.chooser === 'PLAYERS'
+            ? 'Alle Spiele kommen aus der Abstimmung. Was du hier einträgst, ist gesetzt und kommt zuerst.'
+            : editable
+              ? 'Noch keine Runden. Füge Spiele aus der Bibliothek hinzu oder zieh sie hierher.'
+              : 'Noch keine Runden.'}
+        </p>
+      )}
+      <ol className="flex flex-col gap-2">
+        {entries.map((entry, position) => (
+          <li
+            key={position}
+            data-insert-before={insertAt === position || undefined}
+            className={cn(
+              'flex flex-col gap-2 rounded-md border-t-4 border-transparent bg-card p-2 text-card-foreground',
+              insertAt === position && 'border-primary',
+            )}
+            draggable={editable}
+            onDragStart={(event) => {
+              event.dataTransfer.setData(ENTRY, String(position))
+              event.dataTransfer.effectAllowed = 'move'
+            }}
+            onDragOver={(event) => {
+              if (!editable || !acceptsDrop(event)) return
+              event.preventDefault()
+              event.stopPropagation()
+              setInsertAt(insertionIndexOf(event, position))
+            }}
+            onDrop={(event) => {
+              if (!editable) return
+              event.stopPropagation()
+              dropAt(event, insertionIndexOf(event, position))
+            }}
+            onDragEnd={() => setInsertAt(null)}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <EntryLabel room={room} entry={entry} position={position} />
+              {editable ? (
+                <EntryActions
+                  position={position}
+                  multiplier={entry.multiplier}
+                  isLast={position === entries.length - 1}
+                  onEdit={() => onEditEntry(position)}
+                  controls={controls}
+                />
+              ) : (
+                <Badge>{`×${entry.multiplier}`}</Badge>
+              )}
+            </div>
           </li>
         ))}
       </ol>
-      {editable &&
-        (offered.length > 0 ? (
-          <NewEntry roundTypes={offered} onAdd={controls.onAddPlaylistEntry} />
-        ) : (
-          <p className="text-sm text-muted-foreground">Zurzeit ist kein Rundentyp verfügbar.</p>
-        ))}
-      {editable && notOffered.length > 0 && <NotOffered roundTypes={notOffered} />}
     </div>
   )
 }
@@ -64,13 +244,14 @@ type EntryActionsProps = {
   position: number
   multiplier: number
   isLast: boolean
+  onEdit: () => void
   controls: PlaylistControls
 }
 
-function EntryActions({ position, multiplier, isLast, controls }: EntryActionsProps) {
+function EntryActions({ position, multiplier, isLast, onEdit, controls }: EntryActionsProps) {
   const label = `Runde ${position + 1}`
   return (
-    <>
+    <div className="flex flex-wrap items-center gap-2">
       <NativeSelect
         aria-label={`Multiplikator ${label}`}
         className="h-8 w-auto text-sm"
@@ -83,9 +264,12 @@ function EntryActions({ position, multiplier, isLast, controls }: EntryActionsPr
           </option>
         ))}
       </NativeSelect>
+      <Button variant="secondary" size="sm" aria-label={`${label} einstellen`} onClick={onEdit}>
+        Einstellen
+      </Button>
       {position > 0 && (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           aria-label={`${label} nach oben`}
           onClick={() => controls.onMovePlaylistEntry(position, position - 1)}
@@ -95,7 +279,7 @@ function EntryActions({ position, multiplier, isLast, controls }: EntryActionsPr
       )}
       {!isLast && (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           aria-label={`${label} nach unten`}
           onClick={() => controls.onMovePlaylistEntry(position, position + 1)}
@@ -104,43 +288,38 @@ function EntryActions({ position, multiplier, isLast, controls }: EntryActionsPr
         </Button>
       )}
       <Button
-        variant="outline"
+        variant="danger"
         size="sm"
         aria-label={`${label} entfernen`}
         onClick={() => controls.onRemovePlaylistEntry(position)}
       >
         Entfernen
       </Button>
-    </>
+    </div>
   )
 }
 
-type NewEntryProps = {
+type GameLibraryProps = {
   roundTypes: RoundTypeView[]
   onAdd: PlaylistControls['onAddPlaylistEntry']
 }
 
-function NewEntry({ roundTypes, onAdd }: NewEntryProps) {
-  const [chosenId, choose] = useState(roundTypes[0].id)
-  const chosen = roundTypes.find((offered) => offered.id === chosenId) ?? roundTypes[0]
-
+function GameLibrary({ roundTypes, onAdd }: GameLibraryProps) {
   return (
-    <div className="flex flex-col gap-3 border-t pt-3">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="round-type">Rundentyp</Label>
-        <NativeSelect
-          id="round-type"
-          value={chosen.id}
-          onChange={(event) => choose(event.target.value)}
+    <div role="group" aria-label="Spiele" className="grid grid-cols-1 gap-2">
+      {roundTypes.map((roundType) => (
+        <div
+          key={roundType.id}
+          draggable
+          onDragStart={(event) => {
+            event.dataTransfer.setData(GAME, roundType.id)
+            event.dataTransfer.effectAllowed = 'copy'
+          }}
+          className="cursor-grab"
         >
-          {roundTypes.map((roundType) => (
-            <option key={roundType.id} value={roundType.id}>
-              {roundType.name}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
-      <Button onClick={() => onAdd(chosen.id)}>Zur Playlist hinzufügen</Button>
+          <GameCard roundType={roundType} onAdd={() => onAdd(roundType.id)} className="h-full" />
+        </div>
+      ))}
     </div>
   )
 }
@@ -155,7 +334,14 @@ function NotOffered({ roundTypes }: { roundTypes: RoundTypeView[] }) {
     >
       <p>Gerade nicht verfügbar:</p>
       {roundTypes.map((roundType) => (
-        <p key={roundType.id}>
+        <p key={roundType.id} className="flex items-center gap-2">
+          <GameCover
+            roundType={roundType.id}
+            name={roundType.name}
+            form="card"
+            decorative
+            className="w-10 shrink-0 opacity-60"
+          />
           <span className="font-medium">{roundType.name}</span>
           {roundType.notOfferedReason && ` – ${roundType.notOfferedReason}`}
         </p>

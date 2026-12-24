@@ -2,15 +2,20 @@ package de.friendsduel.round.surveyboard;
 
 import de.friendsduel.catalog.CatalogCategory;
 import de.friendsduel.catalog.QuestionCatalog;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.surveyboard.SurveyBoardChoices.SurveyBoardCategory;
@@ -27,8 +32,18 @@ import org.springframework.stereotype.Component;
 @Component
 class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Gesucht sind die häufigsten Antworten einer Umfrage. Wer das Duell am Buzzer gewinnt, deckt mit seinem Team das Brett auf, nach drei Fehlern darf das andere Team klauen.",
+          List.of(
+              "Je ein Spieler beider Teams buzzert und nennt eine Antwort.",
+              "Das Team mit der besseren Antwort deckt reihum weitere Antworten auf.",
+              "Nach drei Fehlern darf das andere Team den Topf klauen."),
+          Lineup.TEAM_VS_TEAM,
+          10);
+
   private static final Duration CATEGORIES_STAY_FRESH = Duration.ofMinutes(1);
-  private static final int MAX_ANSWER_LENGTH = 80;
+  static final int MAX_ANSWER_LENGTH = 80;
   private static final int MAX_SUGGESTION_LENGTH = 140;
 
   private record ReadCategories(List<CatalogCategory> categories, Instant readAt) {}
@@ -50,6 +65,11 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   @Override
   public String name() {
     return "Umfragebrett";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override
@@ -120,7 +140,7 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
       case ANSWER -> rejectLongerThan(MAX_ANSWER_LENGTH, input, "Die Antwort ist zu lang.");
       case SUGGEST -> rejectLongerThan(MAX_SUGGESTION_LENGTH, input, "Der Vorschlag ist zu lang.");
       case ACCEPT_ANSWER -> rejectSlotNotHiddenAtCorrection(state, input);
-      case BUZZ -> {}
+      case BUZZ, DRAW -> {}
     }
   }
 
@@ -140,6 +160,22 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   }
 
   @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(SurveyBoard state, Nickname bot, BotLevel level) {
+    return SurveyBoardBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      SurveyBoard state, Nickname bot, BotLevel level, BotMind mind) {
+    return SurveyBoardBot.thinkingMoveOf(state, bot, level, mind);
+  }
+
+  @Override
   public SurveyBoardView viewFor(SurveyBoard state, Viewer viewer) {
     return state.viewFor(viewer);
   }
@@ -152,6 +188,11 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   @Override
   public Optional<Instant> wakeUpAt(SurveyBoard state) {
     return state.wakeUpAt();
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(SurveyBoard state) {
+    return state.resultEndsAt();
   }
 
   @Override

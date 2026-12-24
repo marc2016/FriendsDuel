@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { WhoAmIView } from '@/generated/messages'
+import { whoAmI } from './whoAmI'
 import { WhoAmIPhoneView } from './WhoAmIPhoneView'
 
 const ANNA_AT_TURN: WhoAmIView = {
@@ -146,7 +147,7 @@ function textsIn(list: HTMLElement) {
 }
 
 describe('WhoAmIPhoneView', () => {
-  it('shows Anna at her turn her history with answers, the questions left, „Frage gestellt“, „Tipp abgeben“ and the terms of the others', () => {
+  it('shows Anna at her turn her history with answers, the questions left, „Laut gefragt“, „Ich weiß es!“ and the terms of the others', () => {
     render(<WhoAmIPhoneView content={ANNA_AT_TURN} allowedActions={['ANSWER']} act={vi.fn()} />)
 
     expect(textsIn(screen.getByRole('list', { name: 'Dein Frageverlauf' }))).toEqual([
@@ -154,8 +155,8 @@ describe('WhoAmIPhoneView', () => {
       'gesprochene Frage – Nein (2)',
     ])
     expect(screen.getByText('noch 3 Fragen')).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Frage gestellt' })).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Tipp abgeben' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Laut gefragt' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Ich weiß es!' })).toBeVisible()
     const players = textsIn(screen.getByRole('list', { name: 'Spieler' }))
     expect(players).toEqual([
       expect.stringMatching(/^Anna.*\?\?\?/),
@@ -165,23 +166,50 @@ describe('WhoAmIPhoneView', () => {
     ])
   })
 
-  it('tells the others with „Frage gestellt“ that Anna has asked her question aloud', async () => {
+  it('tells the others with „Laut gefragt“ that Anna has asked her question aloud', async () => {
     const act = vi.fn()
     render(<WhoAmIPhoneView content={ANNA_AT_TURN} allowedActions={['ANSWER']} act={act} />)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Frage gestellt' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Laut gefragt' }))
 
     expect(act).toHaveBeenCalledExactlyOnceWith('ANSWER', { choice: 1 })
   })
 
-  it('sends a guess typed into „Tipp“ with „Tipp abgeben“', async () => {
+  it('sends a guess typed into the field with „Ich weiß es!“', async () => {
     const act = vi.fn()
     render(<WhoAmIPhoneView content={ANNA_AT_TURN} allowedActions={['ANSWER']} act={act} />)
 
-    await userEvent.type(screen.getByLabelText('Tipp'), 'merkel')
-    await userEvent.click(screen.getByRole('button', { name: 'Tipp abgeben' }))
+    await userEvent.type(screen.getByLabelText('Frage oder Tipp'), 'merkel')
+    await userEvent.click(screen.getByRole('button', { name: 'Ich weiß es!' }))
 
     expect(act).toHaveBeenCalledExactlyOnceWith('ANSWER', { choice: 2, text: 'merkel' })
+  })
+
+  it('keeps the standing short with more than eight players', () => {
+    const [anna] = ANNA_AT_TURN.players
+    const extra = Array.from({ length: 9 }, (_, index) => ({ ...anna, nickname: `Gast ${index}` }))
+    render(
+      <WhoAmIPhoneView
+        content={{ ...ANNA_AT_TURN, players: [anna, ...extra] }}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    const rows = within(screen.getByRole('list', { name: 'Spieler' })).getAllByRole('listitem')
+    expect(rows).toHaveLength(10)
+    const used = `${anna.questionsUsed}/${anna.questionsUsed + anna.questionsLeft}`
+    expect(within(rows[0]).getByText(used)).toBeVisible()
+  })
+
+  it('sends a typed question with „Fragen“', async () => {
+    const act = vi.fn()
+    render(<WhoAmIPhoneView content={ANNA_AT_TURN} allowedActions={['ANSWER']} act={act} />)
+
+    await userEvent.type(screen.getByLabelText('Frage oder Tipp'), 'Lebe ich noch?')
+    await userEvent.click(screen.getByRole('button', { name: 'Fragen' }))
+
+    expect(act).toHaveBeenCalledExactlyOnceWith('ANSWER', { text: 'Lebe ich noch?' })
   })
 
   it('offers Anna with all 5 questions used only the last guess in the answer field', () => {
@@ -195,8 +223,8 @@ describe('WhoAmIPhoneView', () => {
     render(<WhoAmIPhoneView content={allUsed} allowedActions={['ANSWER']} act={vi.fn()} />)
 
     expect(screen.getByText('Letzter Tipp: Schreib deinen Tipp in das Feld.')).toBeVisible()
-    expect(screen.queryByRole('button', { name: 'Frage gestellt' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Tipp abgeben' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Laut gefragt' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ich weiß es!' })).not.toBeInTheDocument()
     expect(screen.queryByText(/noch \d+ Fragen/)).not.toBeInTheDocument()
   })
 
@@ -206,7 +234,7 @@ describe('WhoAmIPhoneView', () => {
     const vote = screen.getByRole('region', { name: 'Abstimmung' })
     expect(within(vote).getByText('Bin ich ein Mensch?')).toBeVisible()
     expect(within(vote).getByText('Begriff von Anna: Angela Merkel')).toBeVisible()
-    expect(textsIn(within(vote).getByRole('list', { name: 'Frageverlauf von Anna' }))).toEqual([
+    expect(textsIn(screen.getByRole('list', { name: 'Frageverlauf von Anna' }))).toEqual([
       'Bin ich eine echte Person? – Ja (3)',
       'gesprochene Frage – Nein (2)',
     ])
@@ -252,7 +280,7 @@ describe('WhoAmIPhoneView', () => {
 
     const vote = screen.getByRole('region', { name: 'Abstimmung' })
     expect(within(vote).getByText('Bin ich ein Mensch?')).toBeVisible()
-    expect(textsIn(within(vote).getByRole('list', { name: 'Abgestimmt' }))).toEqual(['Ben'])
+    expect(whoAmI.taskPanel!.finished!(benVoted)).toEqual({ Ben: true, Carla: false, Dirk: false })
     expect(within(vote).getByText('Deine Stimme: Ja')).toBeVisible()
     expect(within(vote).queryByRole('button')).not.toBeInTheDocument()
   })
@@ -308,12 +336,12 @@ describe('WhoAmIPhoneView', () => {
     expect(screen.getByText('Punkte der Runde: Rot 7 · Blau 13')).toBeVisible()
   })
 
-  it('shows the rejection of a guess under the field „Tipp“', async () => {
+  it('shows the rejection of a guess under the field', async () => {
     const { rerender } = render(
       <WhoAmIPhoneView content={ANNA_AT_TURN} allowedActions={['ANSWER']} act={vi.fn()} />,
     )
-    await userEvent.type(screen.getByLabelText('Tipp'), 'merkel')
-    await userEvent.click(screen.getByRole('button', { name: 'Tipp abgeben' }))
+    await userEvent.type(screen.getByLabelText('Frage oder Tipp'), 'merkel')
+    await userEvent.click(screen.getByRole('button', { name: 'Ich weiß es!' }))
 
     rerender(
       <WhoAmIPhoneView
@@ -324,7 +352,7 @@ describe('WhoAmIPhoneView', () => {
       />,
     )
 
-    const guess = screen.getByRole('button', { name: 'Tipp abgeben' }).closest('form')!
+    const guess = screen.getByRole('button', { name: 'Ich weiß es!' }).closest('form')!
     expect(within(guess).getByText('Der Tipp ist zu lang.')).toBeVisible()
   })
 

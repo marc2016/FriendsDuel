@@ -1,6 +1,6 @@
-export type Sound = 'buzzer' | 'roundStart' | 'points' | 'fanfare'
+export type Sound = 'buzzer' | 'roundStart' | 'points' | 'fanfare' | 'signal'
 
-type Tone = {
+export type Tone = {
   type: OscillatorType
   frequency: number
   endFrequency?: number
@@ -10,6 +10,17 @@ type Tone = {
 
 const VOLUME = 0.3
 const SILENCE = 0.001
+const MUSIC_VOLUME = 0.25
+const MUSIC_FADE_SECONDS = 1.5
+
+/** Recorded sounds under public/sounds, see docs/betrieb.md for where they come from. */
+export type Recording = 'talkShowMusic' | 'applause' | 'cameraMove'
+
+const RECORDINGS: Record<Recording, string> = {
+  talkShowMusic: '/sounds/talk-show-music.mp3',
+  applause: '/sounds/applause.mp3',
+  cameraMove: '/sounds/camera-move.mp3',
+}
 
 const TONES: Record<Sound, Tone[]> = {
   buzzer: [{ type: 'sawtooth', frequency: 140, delay: 0, duration: 0.4 }],
@@ -21,6 +32,10 @@ const TONES: Record<Sound, Tone[]> = {
     { type: 'sine', frequency: 1320, delay: 0, duration: 0.6 },
     { type: 'sine', frequency: 1760, delay: 0.08, duration: 0.6 },
   ],
+  signal: [
+    { type: 'square', frequency: 1568, delay: 0, duration: 0.12 },
+    { type: 'square', frequency: 2093, delay: 0.1, duration: 0.25 },
+  ],
   fanfare: [
     { type: 'triangle', frequency: 523, delay: 0, duration: 0.2 },
     { type: 'triangle', frequency: 659, delay: 0.15, duration: 0.2 },
@@ -31,6 +46,10 @@ const TONES: Record<Sound, Tone[]> = {
 
 export class SoundBoard {
   private context?: AudioContext
+  private readonly recordings = new Map<Recording, AudioBuffer>()
+  private music?: { source: AudioBufferSourceNode; gain: GainNode }
+  private loading = false
+  private musicWanted = false
   private readonly listeners = new Set<() => void>()
 
   get unlocked() {
@@ -46,6 +65,7 @@ export class SoundBoard {
   close() {
     void this.context?.close()
     this.context = undefined
+    this.music = undefined
     this.tellListeners()
   }
 
@@ -67,13 +87,95 @@ export class SoundBoard {
   }
 
   play(sound: Sound) {
+    this.playTones(TONES[sound])
+  }
+
+  /** Loads the recordings once; until one has arrived, playing it does nothing. */
+  async load() {
+    const context = this.context
+    if (!context || typeof fetch !== 'function' || this.loading) {
+      return
+    }
+    this.loading = true
+    await Promise.all(
+      (Object.keys(RECORDINGS) as Recording[]).map(async (recording) => {
+        try {
+          const response = await fetch(RECORDINGS[recording])
+          if (!response.ok) {
+            return
+          }
+          this.recordings.set(
+            recording,
+            await context.decodeAudioData(await response.arrayBuffer()),
+          )
+        } catch {
+          // A missing recording leaves the board with its tones.
+        }
+      }),
+    )
+    if (this.musicWanted) {
+      this.startMusic()
+    }
+  }
+
+  /** Plays a recording once; says whether it could. */
+  playRecording(recording: Recording) {
+    const buffer = this.recordings.get(recording)
+    if (!this.context || !buffer) {
+      return false
+    }
+    const source = this.context.createBufferSource()
+    source.buffer = buffer
+    const voice = this.context.createGain()
+    voice.gain.value = VOLUME
+    source.connect(voice).connect(this.context.destination)
+    source.start()
+    return true
+  }
+
+  /** Lets the talk show music run quietly in a loop, fading in. */
+  startMusic() {
+    this.musicWanted = true
+    const buffer = this.recordings.get('talkShowMusic')
+    if (!this.context || !buffer || this.music) {
+      return
+    }
+    const source = this.context.createBufferSource()
+    source.buffer = buffer
+    source.loop = true
+    const gain = this.context.createGain()
+    const now = this.context.currentTime
+    gain.gain.setValueAtTime(SILENCE, now)
+    gain.gain.exponentialRampToValueAtTime(MUSIC_VOLUME, now + MUSIC_FADE_SECONDS)
+    source.connect(gain).connect(this.context.destination)
+    source.start()
+    this.music = { source, gain }
+  }
+
+  /** Fades the music out. */
+  stopMusic() {
+    this.musicWanted = false
+    if (!this.context || !this.music) {
+      return
+    }
+    const { source, gain } = this.music
+    const now = this.context.currentTime
+    gain.gain.cancelScheduledValues(now)
+    gain.gain.setValueAtTime(Math.max(gain.gain.value, SILENCE), now)
+    gain.gain.exponentialRampToValueAtTime(SILENCE, now + MUSIC_FADE_SECONDS)
+    source.stop(now + MUSIC_FADE_SECONDS)
+    this.music = undefined
+  }
+
+  /** Free tones, such as the sound of a round type's field. */
+  playTones(tones: Tone[]) {
     if (!this.context) {
       return
     }
     const voice = this.context.createGain()
     voice.gain.value = VOLUME
     voice.connect(this.context.destination)
-    for (const tone of TONES[sound]) {
+    for (const tone of tones) {
       playTone(this.context, voice, tone)
     }
   }

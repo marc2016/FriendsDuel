@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredInterventions } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredInterventions } from '@/test/rooms'
 import { AdminBar } from './AdminBar'
 
 const roomInRound: RoomView = {
@@ -11,29 +11,56 @@ const roomInRound: RoomView = {
   phase: 'ROUND',
   serverTime: 1_000_000,
   maxPlayers: 12,
-  look: 'primetime',
-  playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+  look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
+  playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   roundTypes: [
     {
+      botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
       notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -49,6 +76,7 @@ const roomInRound: RoomView = {
       roundType: 'testRound',
       timeLimitStart: 995_000,
       deadline: 1_015_000,
+      signalAt: null,
       atTurn: ['Anna', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
@@ -56,11 +84,13 @@ const roomInRound: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 
@@ -80,13 +110,48 @@ describe('AdminBar', () => {
     const onResume = vi.fn()
     renderAdminBar(
       { onResume },
-      withMatch({ pause: { since: 1_000_000, missingTeams: [], forMissingTeam: false } }),
+      withMatch({
+        pause: {
+          since: 1_000_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: null,
+        },
+      }),
     )
 
     await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))
 
     expect(onResume).toHaveBeenCalledOnce()
     expect(screen.queryByRole('button', { name: 'Anhalten' })).toBeNull()
+  })
+
+  it('leaves moving the show on after a question to the "Weiter" next to the result', () => {
+    renderAdminBar(
+      {},
+      withMatch({
+        pause: {
+          since: 1_000_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          standings: true,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: null,
+        },
+      }),
+    )
+
+    expect(screen.queryByRole('button', { name: 'Fortsetzen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Anhalten' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Runde überspringen' })).toBeInTheDocument()
   })
 
   it('lets the room admin skip the running round', async () => {

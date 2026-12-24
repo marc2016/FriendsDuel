@@ -1,5 +1,7 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.protocol.RoomView;
+import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.RejectionException;
@@ -14,6 +16,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Component;
@@ -38,6 +41,8 @@ class Participants {
   private final Map<String, Seat> seatsBySessionKey = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, String> roomCodesOfSpectators = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
+  // The last view of the room each connection got, without the server time.
+  private final Map<WebSocketSession, RoomView> lastShown = new ConcurrentHashMap<>();
   private final Map<String, String> roomCodesBySessionKeyOfRemovedPlayer =
       new ConcurrentHashMap<>();
 
@@ -182,39 +187,73 @@ class Participants {
   // this room, or the others would be shown it after the newer one.
   void showToEveryoneIn(Room room) {
     Instant now = clock.instant();
+    List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes, room.code());
+    RoomView spectatorView = RoomProjection.spectatorViewFor(room, offered, now);
     deliverToEveryoneIn(
         room,
-        seat -> Stream.of(RoomProjection.viewFor(room, seat.nickname(), roundTypes, now)),
-        List.of(RoomProjection.spectatorViewFor(room, roundTypes, now)));
+        (session, seat) ->
+            unlessShown(session, RoomProjection.viewFor(room, seat.nickname(), offered, now)),
+        session -> unlessShown(session, spectatorView));
+  }
+
+  // A view that differs from the last one a connection got only in the server time changes
+  // nothing on the device, which counts remaining times from their start and end. Not sending it
+  // keeps a real-time round with many inputs light: an input without effect goes to nobody.
+  private Stream<ServerMessage> unlessShown(WebSocketSession session, RoomView view) {
+    return withoutTime(view).equals(lastShown.get(session)) ? Stream.empty() : Stream.of(view);
+  }
+
+  private static RoomView withoutTime(RoomView view) {
+    return new RoomView(
+        view.code(),
+        view.phase(),
+        0,
+        view.teams(),
+        view.maxPlayers(),
+        view.look(),
+        view.order(),
+        view.preview(),
+        view.advance(),
+        view.choice(),
+        view.playlist(),
+        view.roundTypes(),
+        view.vote(),
+        view.match());
   }
 
   // Effects follow the view they belong to, and each participant gets only those it may know.
   void tellEveryoneIn(Room room, List<MatchEffect> effects) {
+    List<ServerMessage> forSpectators =
+        effects.stream()
+            .flatMap(effect -> RoomProjection.spectatorEffectFor(effect).stream())
+            .toList();
     deliverToEveryoneIn(
         room,
-        seat ->
+        (session, seat) ->
             effects.stream()
                 .flatMap(
                     effect -> RoomProjection.effectFor(effect, room, seat.nickname()).stream()),
-        effects.stream()
-            .flatMap(effect -> RoomProjection.spectatorEffectFor(effect).stream())
-            .toList());
+        session -> forSpectators.stream());
   }
 
   private void deliverToEveryoneIn(
       Room room,
-      Function<Seat, Stream<ServerMessage>> messagesForPlayer,
-      List<ServerMessage> messagesForSpectators) {
+      BiFunction<WebSocketSession, Seat, Stream<ServerMessage>> messagesForPlayer,
+      Function<WebSocketSession, Stream<ServerMessage>> messagesForSpectator) {
     var unwritable = new ArrayList<WebSocketSession>();
     seats.forEach((session, seat) -> {
       if (seat.roomCode().equals(room.code())
-          && !messagesForPlayer.apply(seat).allMatch(message -> delivered(session, message))) {
+          && !messagesForPlayer
+              .apply(session, seat)
+              .allMatch(message -> delivered(session, message))) {
         unwritable.add(session);
       }
     });
     roomCodesOfSpectators.forEach((session, roomCode) -> {
       if (roomCode.equals(room.code())
-          && !messagesForSpectators.stream().allMatch(message -> delivered(session, message))) {
+          && !messagesForSpectator
+              .apply(session)
+              .allMatch(message -> delivered(session, message))) {
         unwritable.add(session);
       }
     });
@@ -268,9 +307,13 @@ class Participants {
                 new ConcurrentWebSocketSessionDecorator(
                     connection, SEND_TIME_LIMIT_MILLIS, SEND_BUFFER_LIMIT_BYTES))
         .sendMessage(new TextMessage(json.writeValueAsString(message)));
+    if (message instanceof RoomView view) {
+      lastShown.put(session, withoutTime(view));
+    }
   }
 
   void discardWriterOf(WebSocketSession session) {
     writers.remove(session);
+    lastShown.remove(session);
   }
 }

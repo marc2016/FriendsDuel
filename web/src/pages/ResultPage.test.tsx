@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { ResultPage } from './ResultPage'
 
 const finalMatch: MatchView = {
@@ -18,6 +18,7 @@ const finalMatch: MatchView = {
     roundType: 'testRound',
     timeLimitStart: null,
     deadline: null,
+    signalAt: null,
     atTurn: [],
     everyoneAtTurn: false,
     allowedActions: [],
@@ -25,11 +26,13 @@ const finalMatch: MatchView = {
   },
   winner: 'RED',
   upcoming: null,
-  ready: [],
+  accepted: [],
   pause: null,
   roundSkipped: false,
   rounds: [],
   corrections: [],
+  wheel: [],
+  lead: null,
 }
 
 const roomWithResult: RoomView = {
@@ -38,16 +41,27 @@ const roomWithResult: RoomView = {
   phase: 'RESULT',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
-  playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1 }],
+  look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
+  playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1, hidden: false }],
   roundTypes: [
     {
+      botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
       notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [
@@ -55,13 +69,29 @@ const roomWithResult: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
   ],
   match: finalMatch,
@@ -95,7 +125,7 @@ describe('ResultPage', () => {
     expect(within(screen.getByTestId('stage')).getByRole('main')).toBeInTheDocument()
   })
 
-  it('frames the winner and the final score with stage lights', () => {
+  it('shows the winner and the final score on the wall of the studio', () => {
     render(
       <ResultPage
         settingsControls={ignoredSettingsControls()}
@@ -104,9 +134,10 @@ describe('ResultPage', () => {
       />,
     )
 
-    const litPanel = within(screen.getAllByTestId('lit-panel')[0])
-    expect(litPanel.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
-    expect(litPanel.getByRole('region', { name: 'Punktestand' })).toBeInTheDocument()
+    const wall = within(screen.getByTestId('studio-wall'))
+    expect(wall.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
+    expect(wall.getByText(/^Endstand:/)).toHaveTextContent('Endstand: Rot 30 · Blau 0')
+    expect(screen.getByTestId('farewell')).toHaveTextContent('Glückwunsch, Rot!')
   })
 
   it('puts the winning team under a spotlight in its own frame of stage lights', () => {
@@ -123,7 +154,7 @@ describe('ResultPage', () => {
     expect(red.getByTestId('lit-panel')).toBeInTheDocument()
   })
 
-  it('shows the viewer the compact podium of the own team under the score', () => {
+  it('stands both teams in the studio, the winners on the stage', () => {
     render(
       <ResultPage
         settingsControls={ignoredSettingsControls()}
@@ -132,10 +163,12 @@ describe('ResultPage', () => {
       />,
     )
 
-    const podium = screen.getByRole('region', { name: 'Team Blau' })
-    expect(podium).toHaveAttribute('data-size', 'compact')
-    expect(within(podium).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+    const winners = screen.getByRole('region', { name: 'Team Rot' })
+    const others = screen.getByRole('region', { name: 'Team Blau' })
+    expect(winners.parentElement).toHaveAttribute('data-won', 'true')
+    expect(others.parentElement).toHaveAttribute('data-won', 'false')
+    expect(within(winners).getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'happy')
+    expect(within(others).getByRole('img', { name: 'Ben' })).toHaveAttribute('data-mood', 'sad')
   })
 
   it('highlights the podium of the viewer when the own team won, not when it lost', () => {
@@ -282,7 +315,7 @@ describe('ResultPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
-    expect(screen.getByRole('dialog', { name: 'Einstellungen' })).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Spielleitung' })).toBeInTheDocument()
   })
 
   it('offers a player without the role room admin no settings menu', () => {

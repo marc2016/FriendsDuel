@@ -6,11 +6,13 @@ import org.jspecify.annotations.Nullable;
 
 public record MatchView(
     List<TeamScoreView> scores,
-    RoundView round,
+    @Nullable RoundView round,
     @Nullable Team winner,
     @Nullable UpcomingRoundView upcoming,
-    List<String> ready,
+    List<String> accepted,
     @Nullable PauseView pause,
     boolean roundSkipped,
     List<RoundTallyView> rounds,
-    List<ScoreCorrectionView> corrections) {}
+    List<ScoreCorrectionView> corrections,
+    List<WheelFieldView> wheel,
+    @Nullable LeadView lead) {}

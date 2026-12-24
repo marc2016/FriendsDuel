@@ -1,5 +1,6 @@
 package de.friendsduel.room;
 
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -12,6 +13,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import java.time.Duration;
@@ -119,6 +121,18 @@ public final class RecordingRound
   @Override
   public String name() {
     return "Aufzeichnende Runde";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return new RoundTypePresentation(
+        "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.",
+        List.of(
+            "Eine Runde nur für Tests beginnt.",
+            "Jeder spielt nach ihren Regeln.",
+            "Am Ende gibt es Punkte."),
+        Lineup.EVERYONE,
+        1);
   }
 
   @Override

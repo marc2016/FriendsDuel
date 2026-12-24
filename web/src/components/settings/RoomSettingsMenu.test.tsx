@@ -1,8 +1,8 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { RoomSettingsMenu } from './RoomSettingsMenu'
 
 const lobbySeenByItsAdmin: RoomView = {
@@ -11,30 +11,57 @@ const lobbySeenByItsAdmin: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   playlist: [],
   roundTypes: [
     {
+      botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
       notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -47,15 +74,15 @@ describe('RoomSettingsMenu', () => {
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
-    const menu = screen.getByRole('dialog', { name: 'Einstellungen' })
+    const menu = screen.getByRole('dialog', { name: 'Spielleitung' })
     expect(
       within(menu)
         .getAllByRole('tab')
-        .map((tab) => tab.textContent),
+        .map((tab) => tab.querySelector('span')?.textContent),
     ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
   })
 
-  it('shows the code of the room and its invitation link in the section Raum', async () => {
+  it('shows the code of the room and its invitation link, also as a QR code, in the section Raum', async () => {
     const user = userEvent.setup()
     renderMenu()
 
@@ -64,6 +91,9 @@ describe('RoomSettingsMenu', () => {
     const section = screen.getByRole('tabpanel', { name: 'Raum' })
     expect(section).toHaveTextContent('K7QM')
     expect(section).toHaveTextContent(`${window.location.origin}/r/K7QM`)
+    expect(
+      within(section).getByRole('img', { name: 'QR-Code mit dem Einladungslink' }),
+    ).toBeInTheDocument()
   })
 
   it('shows in the open section why the server rejected an action', async () => {
@@ -95,7 +125,7 @@ describe('RoomSettingsMenu', () => {
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
 
     expect(controls.onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound')
   })
@@ -124,20 +154,30 @@ describe('RoomSettingsMenu', () => {
     )
   })
 
-  it('keeps the rejected settings of a round in the section Spiele and shows what does not fit', async () => {
+  it('saves a changed setting of a round in the section Spiele by itself and shows why the server rejected it', async () => {
     const user = userEvent.setup()
     const controls = ignoredSettingsControls()
     const room = {
       ...lobbySeenByItsAdmin,
-      playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+      playlist: [
+        { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+      ],
     }
     const { rerender } = render(<RoomSettingsMenu room={room} controls={controls} />)
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
-    await user.click(screen.getByRole('tab', { name: 'Spiele' }))
+    await user.click(screen.getByRole('tab', { name: 'Playlist' }))
+    await user.click(screen.getByRole('button', { name: 'Runde 1 einstellen' }))
     const section = screen.getByRole('tabpanel', { name: 'Spiele' })
+    expect(section).toHaveTextContent('Runde 1 von 1')
+    expect(section).toHaveTextContent('Testrunde')
     await user.clear(within(section).getByLabelText('Punkte'))
     await user.type(within(section).getByLabelText('Punkte'), '0')
-    await user.click(within(section).getByRole('button', { name: 'Runde 1 übernehmen' }))
+    await waitFor(() =>
+      expect(controls.onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(0, {
+        points: 0,
+      }),
+    )
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
 
     rerender(
       <RoomSettingsMenu
@@ -147,7 +187,6 @@ describe('RoomSettingsMenu', () => {
       />,
     )
 
-    expect(controls.onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(0, { points: 0 })
     expect(within(section).getByRole('alert')).toHaveTextContent(
       'Die Testrunde braucht mindestens 1 Punkt.',
     )

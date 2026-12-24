@@ -30,6 +30,7 @@ class RoomTest {
   private static final Nickname BEN = new Nickname("Ben");
   private static final Nickname CLEO = new Nickname("Cleo");
   private static final Nickname DORA = new Nickname("Dora");
+  private static final Nickname CARLA = new Nickname("Carla");
   private static final Avatar ROUND_AFRO_WITH_BEARD =
       new Avatar(
           AvatarBuild.ROUND,
@@ -327,7 +328,8 @@ class RoomTest {
             .joinedBy(BEN, Team.BLUE)
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
-            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThatThrownBy(() ->
             started.withPlaylistEntrySettingsSetBy(
@@ -359,11 +361,77 @@ class RoomTest {
         Room.openedBy("ABCDE", anna, Team.RED)
             .joinedBy(new Nickname("Ben"), Team.BLUE)
             .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 10))
-            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
+            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(anna, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThatThrownBy(() -> started.startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Der Abend läuft schon.");
+  }
+
+  @Test
+  void withoutTheIntroTheEveningStartsInTheRoundBreakBeforeTheFirstRoundWithNoTimeRunning() {
+    Room started =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 20))
+            .startedBy(ANNA, Instant.EPOCH, 7, TimeUpForPointsRound::start);
+
+    assertThat(started.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(started.upcomingEntry()).contains(started.playlist().getFirst());
+    assertThat(started.roundDeadline()).isEmpty();
+    assertThat(started.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 0));
+  }
+
+  @Test
+  void onceEveryConnectedPlayerHasAcceptedTheCardTheFirstRoundBeginsAndItsTimeRuns() {
+    Room started =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, TimeUpForPointsRound::start);
+    Instant accepted = Instant.EPOCH.plusSeconds(20);
+
+    Room firstRound =
+        started
+            .withReadyDeclaredBy(ANNA, accepted, TimeUpForPointsRound::start)
+            .withReadyDeclaredBy(BEN, accepted, TimeUpForPointsRound::start);
+
+    assertThat(firstRound.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(firstRound.match().roundIndex()).isZero();
+    assertThat(firstRound.roundDeadline()).contains(accepted.plus(TimeUpForPointsRound.TIME_LIMIT));
+  }
+
+  @Test
+  void theFirstRoundBeginsWithoutWaitingForAPlayerAwayFromTheCard() {
+    Room card =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withPlayerAway(CLEO, Instant.EPOCH);
+
+    Room firstRound =
+        card.withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(firstRound.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(firstRound.match().roundIndex()).isZero();
+  }
+
+  @Test
+  void aBotDoesNotHoldUpTheCardOfTheFirstRound() {
+    Room card =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .withBotAddedBy(ANNA, Team.BLUE, BotLevel.EASY)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    Room firstRound = card.withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(firstRound.phase()).isEqualTo(RoomPhase.ROUND);
   }
 
   @Test
@@ -375,7 +443,8 @@ class RoomTest {
             .joinedBy(ben, Team.BLUE)
             .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 20))
-            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
+            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(anna, Instant.EPOCH, BuzzForPointsRound::start);
 
     Room afterFirstRound =
         started.withRoundActionBy(ben, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH).room();
@@ -394,7 +463,8 @@ class RoomTest {
             .joinedBy(ben, Team.BLUE)
             .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 10))
             .withMultiplierSetBy(anna, 0, 3)
-            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
+            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(anna, Instant.EPOCH, BuzzForPointsRound::start);
 
     Room afterRound =
         started.withRoundActionBy(ben, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH).room();
@@ -498,6 +568,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 40))
             .withMultiplierSetBy(ANNA, 1, 3)
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
@@ -524,6 +595,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 25))
             .startedBy(ANNA, Instant.EPOCH, 7, eitherRoundType)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, eitherRoundType)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, eitherRoundType);
@@ -547,7 +619,8 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
-            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
     var fronts = new ArrayList<Nickname>();
 
     for (int round = 1; round <= 3; round++) {
@@ -572,6 +645,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withPlayerAway(CLEO, Instant.EPOCH);
@@ -592,7 +666,10 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlayerAway(BEN, Instant.EPOCH);
 
-    Room started = withBenAway.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+    Room started =
+        withBenAway
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThat(frontOf(started, Team.BLUE)).isEqualTo(CLEO);
   }
@@ -606,6 +683,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .joinedBy(CLEO, Team.BLUE);
 
     Room secondRound =
@@ -626,6 +704,7 @@ class RoomTest {
             .joinedBy(BEN, Team.BLUE)
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .joinedBy(CLEO, Team.BLUE);
 
     assertThat(cleoJoinedDuringTheRound.allows(CLEO, RoundAction.BUZZ)).isFalse();
@@ -727,7 +806,8 @@ class RoomTest {
             .joinedBy(CLEO, Team.BLUE)
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
-            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     Room newBenJoined =
         round
@@ -769,7 +849,10 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlayerAway(CLEO, Instant.EPOCH);
 
-    Room started = withCleoAway.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+    Room started =
+        withCleoAway
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThat(lineUpOf(started, Team.BLUE)).containsExactly(BEN, DORA);
     assertThat(started.match().turnOrder().order().get(Team.BLUE)).containsExactly(BEN, CLEO, DORA);
@@ -837,6 +920,222 @@ class RoomTest {
     Room withDora = result.joinedBy(DORA, Team.BLUE);
 
     assertThat(withDora.match().turnOrder().order()).isEqualTo(result.match().turnOrder().order());
+  }
+
+  @Test
+  void withTheIntroAnEveningStartsInTheIntroUntilEveryPlayerHasArrived() {
+    Room inIntro = introOfAnnaInRedAndBenInBlue();
+
+    assertThat(inIntro.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(inIntro.isInIntro()).isTrue();
+    assertThat(inIntro.allows(BEN, RoundAction.BUZZ)).isFalse();
+    assertThat(inIntro.introEndsAt())
+        .contains(Instant.EPOCH.plusMillis(3_000 + 2 * 4_000 + 2_500 + 2 * 4_000));
+  }
+
+  @Test
+  void theIntroEndsOnItsOwnOnceItsTimeIsUpInTheRoundBreakBeforeTheFirstRound() {
+    Room inIntro = introOfAnnaInRedAndBenInBlue();
+    Instant end = inIntro.introEndsAt().orElseThrow();
+
+    Room early = inIntro.withIntroEndedIfDue(end.minusMillis(1)).room();
+    Room ended = inIntro.withIntroEndedIfDue(end).room();
+
+    assertThat(early.isInIntro()).isTrue();
+    assertThat(ended.isInIntro()).isFalse();
+    assertThat(ended.isPaused()).isFalse();
+    assertThat(ended.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(ended.upcomingEntry()).contains(ended.playlist().getFirst());
+    assertThat(ended.roundDeadline()).isEmpty();
+    assertThat(ended.allows(BEN, RoundAction.BUZZ)).isFalse();
+  }
+
+  @Test
+  void theRoomAdminSkipsTheIntroByResumingButNotTheCardOfTheFirstRound() {
+    Room inIntro = introOfAnnaInRedAndBenInBlue();
+
+    Room skipped =
+        inIntro.resumedBy(ANNA, Instant.EPOCH.plusSeconds(2), BuzzForPointsRound::start).room();
+
+    assertThat(skipped.isInIntro()).isFalse();
+    assertThat(skipped.introEndsAt()).isEmpty();
+    assertThat(skipped.isPaused()).isFalse();
+    assertThat(skipped.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(skipped.upcomingEntry()).contains(skipped.playlist().getFirst());
+    assertThat(skipped.allows(BEN, RoundAction.BUZZ)).isFalse();
+  }
+
+  @Test
+  void afterTheRedCarpetTheHostGreetsEveryPlayerInTurnWhileTheFirstRoundStandsStill() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant greetingStart = Instant.EPOCH.plusMillis(3_000 + 3 * 4_000 + 2_500);
+
+    assertThat(inIntro.greetingStartsAt()).contains(greetingStart);
+    assertThat(inIntro.greetings())
+        .extracting(Greeting::nickname)
+        .containsExactly(ANNA, BEN, CARLA);
+    assertThat(inIntro.introEndsAt()).contains(greetingStart.plusMillis(3 * 4_000));
+    assertThat(inIntro.isPaused()).isTrue();
+    assertThat(inIntro.allows(CARLA, RoundAction.BUZZ)).isFalse();
+  }
+
+  @Test
+  void onceTheLastPlayerIsGreetedTheCardFollowsAndTheTimeOfTheFirstRoundRunsOnlyOnceItStarts() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, TimeUpForPointsRound::start, true);
+    Instant lastGreetingOver = inIntro.greetingStartsAt().orElseThrow().plusMillis(3 * 4_000);
+
+    Room duringLastGreeting = inIntro.withIntroEndedIfDue(lastGreetingOver.minusMillis(1)).room();
+    Room afterGreeting = inIntro.withIntroEndedIfDue(lastGreetingOver).room();
+
+    Instant roundStart = lastGreetingOver.plusSeconds(30);
+    Room firstRound =
+        afterGreeting.withNextRoundStartedBy(ANNA, roundStart, TimeUpForPointsRound::start);
+
+    assertThat(duringLastGreeting.isInIntro()).isTrue();
+    assertThat(afterGreeting.isPaused()).isFalse();
+    assertThat(afterGreeting.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(afterGreeting.roundDeadline()).isEmpty();
+    assertThat(firstRound.roundDeadline())
+        .contains(roundStart.plus(TimeUpForPointsRound.TIME_LIMIT));
+  }
+
+  @Test
+  void aPlayerAwayAtTheStartOfTheGreetingIsNotGreetedAndNotWaitedFor() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+
+    assertThat(inIntro.greetings()).extracting(Greeting::nickname).containsExactly(ANNA, CARLA);
+    assertThat(inIntro.introEndsAt())
+        .contains(inIntro.greetingStartsAt().orElseThrow().plusMillis(2 * 4_000));
+  }
+
+  @Test
+  void aBotInTheRoomIsGreetedLikeEveryConnectedPlayer() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .withBotAddedBy(ANNA, Team.BLUE, BotLevel.EASY)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+
+    assertThat(inIntro.greetings())
+        .extracting(Greeting::nickname)
+        .containsExactly(ANNA, new Nickname("Byte"));
+  }
+
+  @Test
+  void inARoomOfFourPlayersEveryPlayerHearsAnotherGreeting() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .joinedBy(DORA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+
+    assertThat(inIntro.greetings())
+        .extracting(Greeting::sentence)
+        .doesNotHaveDuplicates()
+        .allSatisfy(sentence -> assertThat(sentence).isBetween(0, Room.GREETING_SENTENCES - 1));
+  }
+
+  @Test
+  void theRoomAdminSkipsRedCarpetAndGreetingByResumingDuringTheSecondOfThreeGreetings() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringBensGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(5_000);
+
+    Room skipped = inIntro.resumedBy(ANNA, duringBensGreeting, BuzzForPointsRound::start).room();
+
+    assertThat(skipped.isInIntro()).isFalse();
+    assertThat(skipped.greetingStartsAt()).isEmpty();
+    assertThat(skipped.greetings()).isEmpty();
+    assertThat(skipped.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(skipped.allows(CARLA, RoundAction.BUZZ)).isFalse();
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotSkipTheGreeting() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringTheGreeting = inIntro.greetingStartsAt().orElseThrow();
+
+    assertThatThrownBy(() -> inIntro.resumedBy(BEN, duringTheGreeting, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class);
+    assertThat(inIntro.isInIntro()).isTrue();
+  }
+
+  @Test
+  void thePlayerBeingGreetedWavesToEveryone() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringAnnasGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(1_000);
+
+    RoomChange waved = inIntro.withWaveBy(ANNA, duringAnnasGreeting);
+
+    assertThat(waved.effects()).containsExactly(new MatchEffect.Waved(ANNA, duringAnnasGreeting));
+    assertThat(waved.room()).isEqualTo(inIntro);
+    assertThat(waved.light()).isTrue();
+  }
+
+  @Test
+  void anotherPlayerCannotWaveWhileAnnaIsGreeted() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringAnnasGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(1_000);
+
+    assertThatThrownBy(() -> inIntro.withWaveBy(BEN, duringAnnasGreeting))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  @Test
+  void annaCannotWaveOnceHerGreetingIsOver() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant afterTheGreeting = inIntro.introEndsAt().orElseThrow();
+
+    assertThatThrownBy(() -> inIntro.withWaveBy(ANNA, afterTheGreeting))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  @Test
+  void nobodyCanWaveOnTheRedCarpetBeforeTheGreeting() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant onTheRedCarpet = inIntro.greetingStartsAt().orElseThrow().minusMillis(1);
+
+    assertThatThrownBy(() -> inIntro.withWaveBy(ANNA, onTheRedCarpet))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  @Test
+  void nobodyCanWaveWithoutAGreeting() {
+    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    assertThatThrownBy(() -> lobby.withWaveBy(ANNA, Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  private static Room introOfAnnaAndBenInRedAndCarlaInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.RED)
+        .joinedBy(CARLA, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+  }
+
+  private static Room introOfAnnaInRedAndBenInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
   }
 
   @Test
@@ -914,6 +1213,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
@@ -981,6 +1281,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
             .startedBy(ANNA, start, 7, TimeUpForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, start, TimeUpForPointsRound::start)
             .pausedBy(ANNA, start)
             .resumedBy(ANNA, start.plusSeconds(60), TimeUpForPointsRound::start)
             .room();
@@ -998,7 +1299,7 @@ class RoomTest {
   void noRoundCanBeSkippedDuringTheRoundBreak() {
     Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
 
-    assertThatThrownBy(() -> inBreak.withRoundSkippedBy(ANNA))
+    assertThatThrownBy(() -> inBreak.withRoundSkippedBy(ANNA, Instant.EPOCH))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Gerade läuft keine Runde.");
   }
@@ -1013,6 +1314,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withMultiplierSetBy(ANNA, 1, 2)
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
@@ -1027,7 +1329,7 @@ class RoomTest {
 
   @Test
   void aSkippedRoundIsKeptAsSkippedWithoutPoints() {
-    Room skipped = roundOfAnnaInRedAndBenInBlue().withRoundSkippedBy(ANNA);
+    Room skipped = roundOfAnnaInRedAndBenInBlue().withRoundSkippedBy(ANNA, Instant.EPOCH);
 
     assertThat(skipped.match().tallies()).containsExactly(new RoundTally(0, Map.of(), true));
   }
@@ -1039,7 +1341,8 @@ class RoomTest {
     Room newEvening =
         result
             .withNewEveningPreparedBy(ANNA)
-            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThat(result.match().tallies()).hasSize(2);
     assertThat(newEvening.match().tallies()).isEmpty();
@@ -1079,6 +1382,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 120))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room();
 
@@ -1157,7 +1461,7 @@ class RoomTest {
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .pausedBy(ANNA, Instant.EPOCH);
 
-    Room result = lastRoundPaused.withRoundSkippedBy(ANNA);
+    Room result = lastRoundPaused.withRoundSkippedBy(ANNA, Instant.EPOCH);
 
     assertThat(result.phase()).isEqualTo(RoomPhase.RESULT);
     assertThat(result.isPaused()).isFalse();
@@ -1174,6 +1478,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room();
 
@@ -1214,6 +1519,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlayerAway(ANNA, Instant.EPOCH)
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withPlayerBack(ANNA)
             .joinedBy(DORA, Team.BLUE);
 
@@ -1279,7 +1585,7 @@ class RoomTest {
             .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, TurnForPointsRound::start)
             .room();
 
-    Room skipped = pausedWithoutBen.withRoundSkippedBy(ANNA);
+    Room skipped = pausedWithoutBen.withRoundSkippedBy(ANNA, Instant.EPOCH);
 
     assertThat(skipped.match().pauses().turnEndsOnResume()).isFalse();
   }
@@ -1316,7 +1622,8 @@ class RoomTest {
             .joinedBy(BEN, Team.BLUE)
             .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
-            .startedBy(ANNA, Instant.EPOCH, 7, TurnForPointsRound::start);
+            .startedBy(ANNA, Instant.EPOCH, 7, TurnForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, TurnForPointsRound::start);
 
     Room withoutBen =
         roundWithBenAtTurn
@@ -1348,6 +1655,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withPlayerAway(BEN, Instant.EPOCH)
@@ -1371,6 +1679,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
@@ -1485,7 +1794,8 @@ class RoomTest {
         .joinedBy(CLEO, Team.BLUE)
         .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
         .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
-        .startedBy(ANNA, Instant.EPOCH, 7, TurnForPointsRound::start);
+        .startedBy(ANNA, Instant.EPOCH, 7, TurnForPointsRound::start)
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, TurnForPointsRound::start);
   }
 
   @Test
@@ -1713,7 +2023,7 @@ class RoomTest {
         recordingRoundOfAnnaInRedAndBenAndCleoInBlue(
             Instant.EPOCH, Map.of("wakeUpAfterSeconds", 3));
 
-    Room skipped = round.withRoundSkippedBy(ANNA);
+    Room skipped = round.withRoundSkippedBy(ANNA, Instant.EPOCH);
 
     assertThat(skipped.roundWakeUp()).isEmpty();
     assertThat(skipped.withRoundWakeUpIfDue(Instant.EPOCH.plusSeconds(3)).room())
@@ -1819,6 +2129,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "recordingRound", Map.of())
             .withPlayerAway(ANNA, Instant.EPOCH)
             .startedBy(ANNA, Instant.EPOCH, 7, RecordingRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, RecordingRound::start)
             .withPlayerBack(ANNA);
 
     Room accepted =
@@ -1938,46 +2249,6 @@ class RoomTest {
   }
 
   @Test
-  void theRoomAdminChoosesPrimetimeForARoomInPixel() {
-    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
-
-    Room inPrimetime = room.withLookSetBy(ANNA, RoomLook.PRIMETIME);
-
-    assertThat(inPrimetime.look()).isEqualTo(RoomLook.PRIMETIME);
-  }
-
-  @Test
-  void theRoomAdminChoosesComicPopForARoomInPixel() {
-    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
-
-    Room inComicPop = room.withLookSetBy(ANNA, RoomLook.COMIC_POP);
-
-    assertThat(inComicPop.look()).isEqualTo(RoomLook.COMIC_POP);
-  }
-
-  @Test
-  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheLookAndPixelStays() {
-    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
-
-    assertThatThrownBy(() -> room.withLookSetBy(BEN, RoomLook.COMIC_POP))
-        .isInstanceOf(RejectionException.class)
-        .hasMessage("Das darf nur der Raum-Admin.");
-    assertThat(room.look()).isEqualTo(RoomLook.PIXEL);
-  }
-
-  @Test
-  void theRoomAdminChangesTheLookDuringARoundWhichRunsOnWithTheSameScoresTimeAndTurn() {
-    Room round = annaAnsweringInRecordingRound();
-
-    Room inComicPop = round.withLookSetBy(ANNA, RoomLook.COMIC_POP);
-
-    assertThat(inComicPop.look()).isEqualTo(RoomLook.COMIC_POP);
-    assertThat(inComicPop.phase()).isEqualTo(RoomPhase.ROUND);
-    assertThat(inComicPop.match()).isEqualTo(round.match());
-    assertThat(inComicPop.roundTimeLimit()).isEqualTo(round.roundTimeLimit());
-  }
-
-  @Test
   void theRoomAdminHandsTheRoleToAConnectedPlayerAndStaysOnTheSeatAsAnOrdinaryPlayer() {
     var marc = new Nickname("Marc");
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(marc, Team.BLUE);
@@ -2043,6 +2314,37 @@ class RoomTest {
         .hasMessage("Das darf nur der Raum-Admin.");
   }
 
+  @Test
+  void theRoomAdminChoosesTheAnimatedLookForARoomInPixel() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    Room animated = room.withLookSetBy(ANNA, RoomLook.ANIMATED);
+
+    assertThat(animated.look()).isEqualTo(RoomLook.ANIMATED);
+    assertThat(animated.withLookSetBy(ANNA, RoomLook.PIXEL).look()).isEqualTo(RoomLook.PIXEL);
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheLookAndPixelStays() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
+
+    assertThatThrownBy(() -> room.withLookSetBy(BEN, RoomLook.ANIMATED))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+    assertThat(room.look()).isEqualTo(RoomLook.PIXEL);
+  }
+
+  @Test
+  void theRoomAdminChangesTheLookDuringARoundWhichRunsOnWithTheSameScoresTimeAndTurn() {
+    Room round = annaAnsweringInRecordingRound();
+
+    Room animated = round.withLookSetBy(ANNA, RoomLook.ANIMATED);
+
+    assertThat(animated.look()).isEqualTo(RoomLook.ANIMATED);
+    assertThat(animated.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(animated.match()).isEqualTo(round.match());
+  }
+
   private static Room lobbyOfAnnaWith(int otherPlayers) {
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
     for (int number = 1; number <= otherPlayers; number++) {
@@ -2081,7 +2383,8 @@ class RoomTest {
         .joinedBy(BEN, Team.BLUE)
         .joinedBy(CLEO, Team.BLUE)
         .withPlaylistEntryAddedBy(ANNA, "recordingRound", settings)
-        .startedBy(ANNA, start, 7, RecordingRound::start);
+        .startedBy(ANNA, start, 7, RecordingRound::start)
+        .withNextRoundStartedBy(ANNA, start, RecordingRound::start);
   }
 
   private static Room roundOfAnnaInRedAndBenInBlue() {
@@ -2089,7 +2392,8 @@ class RoomTest {
         .joinedBy(BEN, Team.BLUE)
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
-        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
   }
 
   private static Room roundsOfAnnaInRedAndBenCleoAndDoraInBlue(int rounds) {
@@ -2101,7 +2405,8 @@ class RoomTest {
     for (int round = 0; round < rounds; round++) {
       room = room.withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10));
     }
-    return room.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+    return room.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
   }
 
   private static Room resultOfAnnaInRedAndBenAndCleoInBlue() {
@@ -2117,6 +2422,7 @@ class RoomTest {
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 120))
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
         .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
         .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }
@@ -2128,6 +2434,7 @@ class RoomTest {
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
         .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
         .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }

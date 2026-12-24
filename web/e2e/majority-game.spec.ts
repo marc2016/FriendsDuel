@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -21,8 +22,7 @@ async function addMajorityWins(page: Page) {
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const entriesBefore = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Mehrheit gewinnt' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Mehrheit gewinnt hinzufügen' }).click()
   await expect(entries).toHaveCount(entriesBefore + 1)
   await closeSettings(page)
 }
@@ -37,7 +37,11 @@ async function expectRoundViewWithoutScrolling(screen: Page) {
   await expect(roundView).toBeInViewport({ ratio: 1 })
   const shown = await roundView.evaluate((view) => {
     const box = view.getBoundingClientRect()
-    return Array.from(view.querySelectorAll('h2, h3, li')).every((piece) => {
+    // On the broad wall the lamps at the desks tell who is done, the list is for screen readers.
+    const pieces = Array.from(view.querySelectorAll('h2, h3, li')).filter(
+      (piece) => piece.parentElement!.clientWidth > 1,
+    )
+    return pieces.every((piece) => {
       const pieceBox = piece.getBoundingClientRect()
       return pieceBox.top >= box.top && pieceBox.bottom <= box.bottom
     })
@@ -67,7 +71,7 @@ test('three phones without a main screen answer a question of majority wins, see
     /Mehrheit gewinnt.*5 Fragen · alle Pakete · 30 s · 12 Punkte/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben, carla]) {
     await expect(page.getByText('Frage 1 von 5')).toBeVisible()
@@ -75,9 +79,10 @@ test('three phones without a main screen answer a question of majority wins, see
   await answer(anna, 'Zzzz Eins')
   await expect(anna.getByText('Deine Antwort: Zzzz Eins')).toBeVisible()
   await expect(anna.getByPlaceholder('Deine Antwort')).toBeHidden()
-  for (const page of [ben, carla]) {
-    await expect(page.getByRole('list', { name: 'Geantwortet' })).toHaveText(['Anna'])
-  }
+  await expect(
+    ben.getByRole('region', { name: 'Team Rot' }).getByTestId('done-lamp').first(),
+  ).toHaveAttribute('data-done', 'true')
+  await expect(carla.getByText('1 von 2 fertig')).toBeVisible()
   await answer(ben, 'zzzz eins!')
   await answer(carla, 'Zzzz Zwei')
 
@@ -121,7 +126,7 @@ test('a main screen of 1920 × 1080 shows without scrolling first the question a
   await watchOn(screen, anna)
   await addMajorityWins(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText('Frage 1 von 5')).toBeVisible()

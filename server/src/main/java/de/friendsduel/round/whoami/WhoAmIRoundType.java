@@ -1,8 +1,12 @@
 package de.friendsduel.round.whoami;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
@@ -14,6 +18,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.whoami.WhoAmIChoices.WhoAmIChoicePack;
@@ -45,9 +50,19 @@ import org.springframework.stereotype.Component;
 @Component
 class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Jeder hat einen geheimen Begriff, den alle außer ihm kennen, und errät ihn mit Ja-Nein-Fragen. Je weniger Fragen du brauchst, desto mehr Punkte.",
+          List.of(
+              "Jeder bekommt einen geheimen Begriff, den nur die anderen sehen.",
+              "Reihum stellst du Ja-Nein-Fragen, und die anderen antworten.",
+              "Je weniger Fragen du bis zum Treffer brauchst, desto mehr Punkte."),
+          Lineup.IN_TURN,
+          15);
+
   private static final Duration REVEAL = Duration.ofSeconds(15);
   private static final int SPOKEN_QUESTION = 1;
-  private static final int GUESS = 2;
+  static final int GUESS = 2;
   private static final int MAX_QUESTION_LENGTH = 120;
   private static final int MAX_GUESS_LENGTH = 60;
   private static final String NOT_ALLOWED = "Das ist gerade nicht erlaubt.";
@@ -66,6 +81,11 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   @Override
   public String name() {
     return "Wer bin ich?";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override
@@ -337,7 +357,7 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
               && state.participates(player)
               && !voting.player().equals(player)
               && !voting.votes().containsKey(player.value());
-      case BUZZ, ACCEPT_ANSWER -> false;
+      case BUZZ, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 
@@ -388,6 +408,17 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   }
 
   @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      WhoAmI state, Nickname bot, BotLevel level, BotMind mind) {
+    return WhoAmIBot.move(state, bot, level, mind);
+  }
+
+  @Override
   public WhoAmIView viewFor(WhoAmI state, Viewer viewer) {
     return WhoAmIView.of(state, viewer);
   }
@@ -406,6 +437,13 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   public Optional<Instant> wakeUpAt(WhoAmI state) {
     return state.phase() instanceof Asking || state.phase() instanceof Voting
         ? Optional.of(state.deadline())
+        : Optional.empty();
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(WhoAmI state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
   }
 

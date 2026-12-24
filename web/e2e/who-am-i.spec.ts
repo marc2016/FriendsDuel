@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -44,8 +45,7 @@ async function addWhoAmI(page: Page) {
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const entriesBefore = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Wer bin ich?' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Wer bin ich? hinzufügen' }).click()
   await expect(entries).toHaveCount(entriesBefore + 1)
   await closeSettings(page)
 }
@@ -72,8 +72,8 @@ async function vote(page: Page, answer: 'Ja' | 'Nein' | 'Weiß nicht') {
 }
 
 async function guess(page: Page, text: string) {
-  await page.getByLabel('Tipp', { exact: true }).fill(text)
-  await page.getByRole('button', { name: 'Tipp abgeben' }).click()
+  await page.getByLabel('Frage oder Tipp', { exact: true }).fill(text)
+  await page.getByRole('button', { name: 'Ich weiß es!' }).click()
 }
 
 async function expectRoundViewWithoutScrolling(screen: Page) {
@@ -113,13 +113,13 @@ test('three phones without a main screen ask, vote and guess in a round of Who a
     /Wer bin ich\?.*alle Pakete · 5 Fragen · 60 s je Zug · max\. 15 min · 5 \+ 3 je übrige Frage/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben, carla]) {
     await expect(page.getByRole('heading', { name: 'Anna ist am Zug' })).toBeVisible()
   }
   await expect(anna.getByText('noch 5 Fragen')).toBeVisible()
-  await expect(anna.getByRole('button', { name: 'Frage gestellt' })).toBeVisible()
+  await expect(anna.getByRole('button', { name: 'Laut gefragt' })).toBeVisible()
   const terms = {
     anna: await termOf(ben, 'Anna'),
     ben: await termOf(carla, 'Ben'),
@@ -130,17 +130,14 @@ test('three phones without a main screen ask, vote and guess in a round of Who a
   expect(received.ben.strings).not.toContain(terms.ben)
   expect(received.carla.strings).not.toContain(terms.carla)
 
-  await anna.getByPlaceholder('Deine Frage, z. B. Bin ich ein Mensch?').fill('Bin ich ein Mensch?')
-  await anna.getByRole('button', { name: 'Abschicken' }).click()
+  await anna.getByLabel('Frage oder Tipp', { exact: true }).fill('Bin ich ein Mensch?')
+  await anna.getByRole('button', { name: 'Fragen', exact: true }).click()
   for (const page of [anna, ben, carla]) {
     await expect(voteOn(page).getByText('Bin ich ein Mensch?')).toBeVisible()
   }
   await expect(voteOn(anna).getByRole('button')).toHaveCount(0)
   await expect(voteOn(ben).getByText(`Begriff von Anna: ${terms.anna}`)).toBeVisible()
   await vote(ben, 'Ja')
-  await expect(
-    voteOn(carla).getByRole('list', { name: 'Abgestimmt' }).getByRole('listitem'),
-  ).toHaveText(['Ben'])
   await expect(voteOn(ben).getByText('Deine Stimme: Ja')).toBeVisible()
   await vote(carla, 'Nein')
   await expect(itemsOf(anna, 'Dein Frageverlauf')).toHaveText([
@@ -150,7 +147,7 @@ test('three phones without a main screen ask, vote and guess in a round of Who a
   for (const page of [anna, ben, carla]) {
     await expect(page.getByRole('heading', { name: 'Carla ist am Zug' })).toBeVisible()
   }
-  await carla.getByRole('button', { name: 'Frage gestellt' }).click()
+  await carla.getByRole('button', { name: 'Laut gefragt' }).click()
   await expect(voteOn(anna).getByText('Gesprochene Frage')).toBeVisible()
   await vote(anna, 'Ja')
   await vote(ben, 'Ja')
@@ -212,7 +209,7 @@ test('a main screen of 1920 × 1080 shows without scrolling who is at turn, the 
   await watchOn(screen, anna)
   await addWhoAmI(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await expect(anna.getByRole('heading', { name: 'Anna ist am Zug' })).toBeVisible()
   const terms = {
@@ -220,8 +217,8 @@ test('a main screen of 1920 × 1080 shows without scrolling who is at turn, the 
     ben: await termOf(carla, 'Ben'),
     carla: await termOf(anna, 'Carla'),
   }
-  await anna.getByPlaceholder('Deine Frage, z. B. Bin ich ein Mensch?').fill('Bin ich ein Mensch?')
-  await anna.getByRole('button', { name: 'Abschicken' }).click()
+  await anna.getByLabel('Frage oder Tipp', { exact: true }).fill('Bin ich ein Mensch?')
+  await anna.getByRole('button', { name: 'Fragen', exact: true }).click()
   await vote(ben, 'Ja')
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByRole('heading', { name: 'Anna' })).toBeVisible()

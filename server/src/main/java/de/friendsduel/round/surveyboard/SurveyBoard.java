@@ -380,6 +380,7 @@ record SurveyBoard(
       case SUGGEST ->
           play instanceof Stealing stealing && playing(stealing.stealingTeam()).contains(player);
       case ACCEPT_ANSWER -> correction != null;
+      case DRAW -> false;
     };
   }
 
@@ -389,6 +390,14 @@ record SurveyBoard(
 
   Optional<Instant> wakeUpAt() {
     return play.wakeUpAt();
+  }
+
+  // The last answer of a question stays uncovered until the next question or the end of the round.
+  Optional<Instant> resultEndsAt() {
+    return play instanceof Reveal reveal
+            && hiddenIn(reveal.revealed(), reveal.uncovered()).isEmpty()
+        ? Optional.of(reveal.until())
+        : Optional.empty();
   }
 
   Optional<Map<Team, Integer>> pointsOnceOver() {
@@ -411,7 +420,7 @@ record SurveyBoard(
                 team -> team, team -> playing(team).get(question % playing(team).size())));
   }
 
-  private List<Nickname> playing(Team team) {
+  List<Nickname> playing(Team team) {
     return teams.getOrDefault(team, List.of()).stream().filter(not(removed::contains)).toList();
   }
 

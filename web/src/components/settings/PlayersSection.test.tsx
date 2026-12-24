@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { PlayersSection } from './PlayersSection'
 
 const lobbySeenByItsAdmin: RoomView = {
@@ -11,7 +11,12 @@ const lobbySeenByItsAdmin: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   roundTypes: [],
   playlist: [],
@@ -20,15 +25,36 @@ const lobbySeenByItsAdmin: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
-        { nickname: 'Cleo', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+        {
+          bot: null,
+          nickname: 'Cleo',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -79,7 +105,13 @@ describe('PlayersSection', () => {
       const { unmount } = render(
         <PlayersSection
           room={{ ...lobbySeenByItsAdmin, phase }}
-          controls={{ onMovePlayer: vi.fn(), onRemovePlayer: vi.fn(), onHandOverAdmin: vi.fn() }}
+          controls={{
+            onAddBot: vi.fn(),
+            onMovePlayer: vi.fn(),
+            onRemovePlayer: vi.fn(),
+            onHandOverAdmin: vi.fn(),
+            aiKeys: ignoredSettingsControls().aiKeys,
+          }}
         />,
       )
 
@@ -119,6 +151,144 @@ describe('PlayersSection', () => {
   })
 })
 
+describe('PlayersSection with bots', () => {
+  const withBot: RoomView = {
+    ...lobbySeenByItsAdmin,
+    roundTypes: [
+      {
+        id: 'estimationDuel',
+        name: 'Schätzduell',
+        defaultSettings: {},
+        settingsChoices: null,
+        offered: true,
+        notOfferedReason: null,
+        botsCanPlay: true,
+        thinkingBotsCanPlay: false,
+        description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+        steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+        lineup: 'EVERYONE' as const,
+        minutes: 5,
+      },
+      {
+        id: 'whoAmI',
+        name: 'Wer bin ich?',
+        defaultSettings: {},
+        settingsChoices: null,
+        offered: true,
+        notOfferedReason: null,
+        botsCanPlay: false,
+        thinkingBotsCanPlay: false,
+        description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+        steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+        lineup: 'EVERYONE' as const,
+        minutes: 5,
+      },
+    ],
+    teams: lobbySeenByItsAdmin.teams.map((team) =>
+      team.id === 'BLUE'
+        ? {
+            ...team,
+            players: [
+              ...team.players,
+              {
+                nickname: 'Byte',
+                admin: false,
+                self: false,
+                connected: true,
+                avatar: { ...ANY_AVATAR, build: 'ROBOT' },
+                bot: 'MEDIUM',
+              },
+            ],
+          }
+        : team,
+    ),
+  }
+
+  it('brings in a bot with the chosen level, by default into the smaller team', async () => {
+    const user = userEvent.setup()
+    const onAddBot = vi.fn()
+    renderSection({ onAddBot }, withBot)
+
+    await user.click(screen.getByRole('button', { name: 'Schwer' }))
+    await user.click(screen.getByRole('button', { name: 'Bot hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Blau' }))
+    await user.click(screen.getByRole('button', { name: 'Bot hinzufügen' }))
+
+    expect(onAddBot.mock.calls).toEqual([
+      ['HARD', null],
+      ['HARD', 'BLUE'],
+    ])
+  })
+
+  it('names the level of a bot and offers no admin role for it', () => {
+    renderSection({}, withBot)
+
+    expect(screen.getByText('Bot · Mittel')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Byte entfernen' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Byte zum Raum-Admin machen' })).toBeNull()
+  })
+
+  it('shows in which games bots play along', () => {
+    renderSection({}, withBot)
+
+    const games = screen.getByRole('list', { name: 'Spiele für Bots' })
+    expect(games).toHaveTextContent('Schätzduell')
+    expect(games).toHaveTextContent('Wer bin ich? (Bots setzen aus)')
+  })
+
+  it('offers no thinking bots while the server has no language model', () => {
+    renderSection({}, withBot)
+
+    expect(screen.queryByRole('group', { name: 'KI-Bots' })).toBeNull()
+  })
+
+  it('brings in a thinking bot and shows the games it plays along in', async () => {
+    const user = userEvent.setup()
+    const onAddBot = vi.fn()
+    const thinking: RoomView = {
+      ...withBot,
+      roundTypes: withBot.roundTypes.map((type) => ({ ...type, thinkingBotsCanPlay: true })),
+    }
+    renderSection({ onAddBot }, thinking)
+
+    const games = screen.getByRole('list', { name: 'Spiele für Bots' })
+    expect(games).toHaveTextContent('Wer bin ich? (Bots setzen aus)')
+
+    await user.click(screen.getByRole('button', { name: 'KI Bluffer' }))
+    expect(screen.getByRole('button', { name: 'KI Bluffer' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(games).not.toHaveTextContent('Bots setzen aus')
+    await user.click(screen.getByRole('button', { name: 'Bot hinzufügen' }))
+
+    expect(onAddBot).toHaveBeenCalledWith('BLUFFER', null)
+  })
+
+  it('names a thinking bot by its personality', () => {
+    renderSection(
+      {},
+      {
+        ...withBot,
+        teams: withBot.teams.map((team) => ({
+          ...team,
+          players: team.players.map((player) =>
+            player.bot ? { ...player, bot: 'QUIZ_ACE' as const } : player,
+          ),
+        })),
+      },
+    )
+
+    expect(screen.getByText('Bot · KI · Quiz-Ass')).toBeInTheDocument()
+  })
+
+  it('brings in no bots once the evening runs', () => {
+    renderSection({}, { ...withBot, phase: 'ROUND_BREAK' })
+
+    expect(screen.queryByRole('region', { name: 'Bot dazuholen' })).toBeNull()
+  })
+})
+
 function renderSection(
   controls: Partial<ComponentProps<typeof PlayersSection>['controls']> = {},
   room: RoomView = lobbySeenByItsAdmin,
@@ -127,9 +297,11 @@ function renderSection(
     <PlayersSection
       room={room}
       controls={{
+        onAddBot: vi.fn(),
         onMovePlayer: vi.fn(),
         onRemovePlayer: vi.fn(),
         onHandOverAdmin: vi.fn(),
+        aiKeys: ignoredSettingsControls().aiKeys,
         ...controls,
       }}
     />,

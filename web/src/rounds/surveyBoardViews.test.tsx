@@ -9,7 +9,13 @@ import type {
 } from '@/generated/messages'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import { MatchPage } from '@/pages/MatchPage'
-import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import {
+  ADMIN_CHOOSES,
+  ANY_AVATAR,
+  ignoredInterventions,
+  ignoredSettingsControls,
+  seenBy,
+} from '@/test/rooms'
 import { surveyBoard } from './surveyBoard'
 
 function hidden(position: number): SurveyBoardSlot {
@@ -112,8 +118,13 @@ function renderMatchSeenBy(
     phase: 'ROUND',
     serverTime: 1_000_000,
     maxPlayers: 12,
-    look: 'primetime',
-    playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1 }],
+    look: 'pixel',
+    order: 'FIXED' as const,
+    preview: 'SHOWN' as const,
+    advance: 'AUTOMATIC' as const,
+    choice: ADMIN_CHOOSES,
+    vote: null,
+    playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1, hidden: false }],
     roundTypes: [],
     teams: [
       {
@@ -125,6 +136,7 @@ function renderMatchSeenBy(
           self: false,
           connected: true,
           avatar: ANY_AVATAR,
+          bot: null,
         })),
       },
       {
@@ -136,6 +148,7 @@ function renderMatchSeenBy(
           self: false,
           connected: true,
           avatar: ANY_AVATAR,
+          bot: null,
         })),
       },
     ],
@@ -151,6 +164,7 @@ function renderMatchSeenBy(
         roundType: 'surveyBoard',
         timeLimitStart: 995_000,
         deadline: 1_035_000,
+        signalAt: null,
         atTurn: ['Ben'],
         everyoneAtTurn: false,
         allowedActions,
@@ -158,11 +172,13 @@ function renderMatchSeenBy(
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],
       corrections: [],
+      wheel: [],
+      lead: null,
     },
   }
   return render(
@@ -188,10 +204,10 @@ function renderPhoneView(
 }
 
 describe('surveyBoard views', () => {
-  it('shows which question of how many and its text on the phone', () => {
+  it('shows the question on the phone, and the platform which question of how many it is', () => {
     renderPhoneView()
 
-    expect(screen.getByText('Frage 1 von 2')).toBeInTheDocument()
+    expect(surveyBoard.taskPanel!.progress!(annaCounters)).toBe('Frage 1 von 2')
     expect(
       screen.getByRole('heading', { name: 'Nenne etwas, das man morgens als Erstes macht.' }),
     ).toBeInTheDocument()
@@ -230,8 +246,8 @@ describe('surveyBoard views', () => {
     expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
     expect(screen.getByText('Kontrolle: Team Blau')).toBeInTheDocument()
   })
-  it('shows the strikes and the points of both teams in this round', () => {
-    renderPhoneView({ ...doraAtTurnForBlue, roundPoints: { RED: 96, BLUE: 0 } })
+  it('shows the strikes and at the reveal the points of both teams in this round', () => {
+    renderPhoneView({ ...doraAtTurnForBlue, phase: 'REVEAL', roundPoints: { RED: 96, BLUE: 0 } })
 
     expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
     expect(screen.getByText('Punkte dieser Runde: Rot 96 · Blau 0')).toBeInTheDocument()
@@ -239,7 +255,7 @@ describe('surveyBoard views', () => {
   it('names the two front players, who answers and the place to beat in a counter', () => {
     renderPhoneView()
 
-    expect(screen.getByText('Vorne: Anna (Rot) gegen Cem (Blau)')).toBeInTheDocument()
+    expect(screen.getByText(/^Vorne: Anna/)).toHaveTextContent('Vorne: Anna (Rot) gegen Cem (Blau)')
     expect(screen.getByText('Anna antwortet')).toBeInTheDocument()
     expect(screen.getByText('Zu schlagen: Platz 3')).toBeInTheDocument()
   })

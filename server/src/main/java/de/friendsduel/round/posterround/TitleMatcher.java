@@ -1,6 +1,8 @@
 package de.friendsduel.round.posterround;
 
 import java.text.Normalizer;
+import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -16,8 +18,13 @@ public final class TitleMatcher {
   private TitleMatcher() {}
 
   static boolean matches(String typed, String title, String originalTitle) {
+    return matchesAny(typed, List.of(title, originalTitle));
+  }
+
+  /** Whether the typed text counts as one of the candidates, as a poster's title would. */
+  public static boolean matchesAny(String typed, Collection<String> candidates) {
     String joinedTyped = joined(normalized(typed));
-    return Stream.of(title, originalTitle)
+    return candidates.stream()
         .flatMap(TitleMatcher::withMainTitle)
         .map(candidate -> joined(normalized(candidate)))
         .anyMatch(candidate -> distance(joinedTyped, candidate) <= toleranceFor(candidate));

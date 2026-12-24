@@ -125,18 +125,25 @@ describe('AvatarFigure', () => {
       const wearing = (kind: string) => (
         <AvatarFigure avatar={{ ...MARC, [part]: kind }} name="Marc" />
       )
+      const drawnFresh = new Map(
+        kinds.map((kind) => {
+          const fresh = render(wearing(kind))
+          const drawing = drawingOf(fresh.container)
+          fresh.unmount()
+          return [kind, drawing]
+        }),
+      )
       for (const before of kinds) {
         for (const after of kinds) {
-          const fresh = render(wearing(after))
-          const expected = drawingOf(fresh.container)
-          fresh.unmount()
           const changed = render(wearing(before))
           changed.rerender(wearing(after))
-          expect(drawingOf(changed.container), `${before} to ${after}`).toBe(expected)
+          expect(drawingOf(changed.container), `${before} to ${after}`).toBe(drawnFresh.get(after))
           changed.unmount()
         }
       }
     },
+    // Every pair of kinds takes a slow runner close to the usual 5 seconds.
+    15_000,
   )
 
   it('stands on two feet', () => {

@@ -8,7 +8,15 @@ import { ANY_AVATAR } from '@/test/rooms'
 import { TeamPodium } from './TeamPodium'
 
 function player(nickname: string, seat: Partial<PlayerView> = {}): PlayerView {
-  return { nickname, admin: false, self: false, connected: true, avatar: ANY_AVATAR, ...seat }
+  return {
+    nickname,
+    admin: false,
+    self: false,
+    connected: true,
+    avatar: ANY_AVATAR,
+    bot: null,
+    ...seat,
+  }
 }
 
 function red(...players: PlayerView[]): TeamView {
@@ -24,6 +32,54 @@ function motionOf(nickname: string) {
 }
 
 describe('TeamPodium', () => {
+  it('tells by a lamp beside each figure at a desk whether the player is done', () => {
+    render(
+      <TeamPodium
+        team={red(player('Anna', { self: true, admin: true }), player('Ben'), player('Cleo'))}
+        size="desk"
+        finished={{ Anna: true, Ben: false }}
+      />,
+    )
+
+    expect(within(seatOf('Anna')).getByRole('img', { name: 'ist fertig' })).toBeInTheDocument()
+    expect(within(seatOf('Ben')).getByRole('img', { name: 'ist noch dran' })).toBeInTheDocument()
+    // Cleo joined during the round and takes no part in it.
+    expect(within(seatOf('Cleo')).queryByTestId('done-lamp')).toBeNull()
+  })
+
+  it('shows no lamps outside the studio', () => {
+    render(<TeamPodium team={red(player('Anna'))} size="compact" finished={{ Anna: true }} />)
+
+    expect(screen.queryByTestId('done-lamp')).toBeNull()
+  })
+
+  it('stands all players of a desk in one row', () => {
+    const nicknames = Array.from({ length: 8 }, (_, place) => `Spieler ${place + 1}`)
+    render(<TeamPodium team={red(...nicknames.map((nickname) => player(nickname)))} size="desk" />)
+
+    expect(screen.getByRole('list')).toHaveStyle({
+      '--figures-per-row': '8',
+      '--text-per-row': '8',
+    })
+  })
+
+  it('lets the figures of a team in the studio cheer when it scores, but not on a phone podium', () => {
+    const scored = { type: 'scoreChanged', team: 'RED', points: 10 } as const
+    const podiumOf = (size: 'desk' | 'compact') => (
+      <PreviousScoresContext value={{ RED: 0 }}>
+        <ShowMomentsContext value={[{ id: 1, moment: scored }]}>
+          <TeamPodium team={red(player('Anna'))} size={size} />
+        </ShowMomentsContext>
+      </PreviousScoresContext>
+    )
+    const { unmount } = render(podiumOf('desk'))
+    expect(motionOf('Anna')).toHaveClass('motion-safe:animate-avatar-cheer')
+    unmount()
+
+    render(podiumOf('compact'))
+    expect(motionOf('Anna')).toHaveClass('motion-safe:animate-avatar-bob')
+  })
+
   it.each(['hero', 'compact'] as const)(
     'shows the figure of a player who lost the connection dimmed and marked absent on a %s podium',
     (size) => {
@@ -118,6 +174,46 @@ describe('TeamPodium', () => {
       )
     },
   )
+
+  it.each([
+    [7, 1],
+    [120, 3],
+    [99999, 5],
+    [-12345, 6],
+  ])(
+    'tells the desk that a score of %i takes %i characters, so the look can fit it',
+    (points, characters) => {
+      render(
+        <TeamPodium
+          team={red(player('Anna'))}
+          size="tv"
+          score={{ team: 'RED', name: 'Rot', points }}
+        />,
+      )
+
+      expect(screen.getByTestId('podium-score')).toHaveStyle({
+        '--score-characters': String(characters),
+      })
+    },
+  )
+
+  it('makes room for the longer of the counted and the final score while the points count', () => {
+    render(
+      <PreviousScoresContext value={{ RED: 1000 }}>
+        <ShowMomentsContext
+          value={[{ id: 1, moment: { type: 'scoreChanged', team: 'RED', points: 5 } }]}
+        >
+          <TeamPodium
+            team={red(player('Anna'))}
+            size="tv"
+            score={{ team: 'RED', name: 'Rot', points: 5 }}
+          />
+        </ShowMomentsContext>
+      </PreviousScoresContext>,
+    )
+
+    expect(screen.getByTestId('podium-score')).toHaveStyle({ '--score-characters': '4' })
+  })
 
   it('names its team, so that the look can colour the desk and a shining name', () => {
     render(<TeamPodium team={red(player('Anna'))} size="tv" />)

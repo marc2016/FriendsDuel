@@ -28,7 +28,7 @@ class GuessMatcherOfAllPacksTest {
                     .map(form -> "%s: „%s“".formatted(term.id(), form)))
             .toList();
 
-    assertThat(terms).hasSize(1030);
+    assertThat(terms).hasSize(1018);
     assertThat(unrecognised).isEmpty();
   }
 }

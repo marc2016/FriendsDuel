@@ -22,6 +22,8 @@ import de.friendsduel.account.Accounts;
 import de.friendsduel.room.InMemoryRoomStore;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomRegistry;
+import de.friendsduel.room.ShowAdvance;
+import de.friendsduel.round.BotMinds;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
@@ -30,6 +32,7 @@ import de.friendsduel.stats.Evenings;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.time.Clock;
+import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
@@ -94,7 +97,12 @@ class RoomSocketHandlerTest {
           new DeviceOrigins("localhost"),
           mock(Accounts.class),
           accountSessions,
-          mock(Evenings.class));
+          mock(Evenings.class),
+          BotMinds.NONE,
+          mock(RoomAiKeySettings.class),
+          false,
+          Duration.ZERO,
+          ShowAdvance.AUTOMATIC);
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {
@@ -546,7 +554,12 @@ class RoomSocketHandlerTest {
         new DeviceOrigins("localhost"),
         mock(Accounts.class),
         mock(AccountSessions.class),
-        mock(Evenings.class));
+        mock(Evenings.class),
+        BotMinds.NONE,
+        mock(RoomAiKeySettings.class),
+        false,
+        Duration.ZERO,
+        ShowAdvance.AUTOMATIC);
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {
@@ -555,6 +568,21 @@ class RoomSocketHandlerTest {
     } catch (Exception failure) {
       throw new IllegalStateException(failure);
     }
+  }
+
+  @Test
+  void aWaveOfAPlayerWhoIsNotBeingGreetedIsRejected() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+
+    receive(
+        anna,
+        """
+        {"type":"wave"}
+        """);
+
+    assertThat(lastMessageTo(anna).toString())
+        .contains("rejected", "Du wirst gerade nicht begrüßt.");
   }
 
   private void receive(WebSocketSession from, String json) throws Exception {

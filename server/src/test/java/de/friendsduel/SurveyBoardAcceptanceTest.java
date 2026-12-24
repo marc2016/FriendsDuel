@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -218,7 +219,7 @@ class SurveyBoardAcceptanceTest {
       dora.joinRoom(code, "Dora", "BLUE");
       screen.watchRoom(code);
       anna.addPlaylistEntry("surveyBoard", TWO_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, dora, screen}) {
         device.nextMessageOfType("roundStarted");
       }
@@ -371,7 +372,7 @@ class SurveyBoardAcceptanceTest {
       carla.joinRoom(code, "Carla", "RED");
       cem.joinRoom(code, "Cem", "BLUE");
       anna.addPlaylistEntry("surveyBoard", TWO_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, carla, cem}) {
         device.nextMessageOfType("roundStarted");
       }
@@ -424,7 +425,7 @@ class SurveyBoardAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addPlaylistEntry("surveyBoard", ONE_QUESTION);
       anna.addPlaylistEntry("surveyBoard", ONE_QUESTION);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben}) {
         device.nextMessageOfType("roundStarted");
       }
@@ -579,13 +580,18 @@ class SurveyBoardAcceptanceTest {
 
   private static void assertNothingHiddenIn(
       List<String> received, JsonNode current, JsonNode later) {
-    String everything = String.join("\n", received);
+    // The questions are drawn at random, and an answer can be the name of a team, such as "Blau".
+    String everything =
+        String.join("\n", received).replaceAll("\"(name|nickname|player)\":\"[^\"]*\"", "");
     assertThat(everything).doesNotContain(later.get("question").asString());
     List<JsonNode> answers = sortedAnswers(current);
+    // An answer can also be the name of a field, such as "admin", so only values count.
     for (int position = 1; position <= answers.size(); position++) {
       if (position != 2) {
         assertThat(everything)
-            .doesNotContain("\"" + answers.get(position - 1).get("text").asString() + "\"");
+            .doesNotContainPattern(
+                Pattern.quote("\"" + answers.get(position - 1).get("text").asString() + "\"")
+                    + "(?!:)");
       }
     }
     for (String message : received) {
@@ -621,9 +627,12 @@ class SurveyBoardAcceptanceTest {
     screen.watchRoom(code);
     anna.addPlaylistEntry("surveyBoard", settings);
     skipViews(1, anna, ben, screen);
-    anna.setMultiplier(0, multiplier);
-    skipViews(1, anna, ben, screen);
-    anna.startEvening();
+    if (multiplier != 1) {
+      // Setting the multiplier it already has changes nothing and brings no view.
+      anna.setMultiplier(0, multiplier);
+      skipViews(1, anna, ben, screen);
+    }
+    anna.startEveningPastTheCard();
     for (var device : new BrowserConnection[] {anna, ben, screen}) {
       device.nextMessageOfType("roundStarted");
     }

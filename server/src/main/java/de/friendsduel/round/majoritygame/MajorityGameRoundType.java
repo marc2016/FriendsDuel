@@ -3,9 +3,13 @@ package de.friendsduel.round.majoritygame;
 import de.friendsduel.majority.MajorityCatalog;
 import de.friendsduel.majority.MajorityPack;
 import de.friendsduel.majority.MajorityQuestion;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -17,6 +21,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.majoritygame.MajorityGameChoices.MajorityGamePack;
@@ -40,8 +45,18 @@ import org.springframework.stereotype.Component;
 @Component
 class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityGame> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Zu einer offenen Frage schreibt jeder geheim eine kurze Antwort. Punkte gibt es nicht fürs Richtige, sondern dafür, so zu antworten wie die meisten.",
+          List.of(
+              "Eine offene Frage erscheint auf dem Bildschirm.",
+              "Jeder tippt geheim eine kurze Antwort.",
+              "Wer so antwortet wie die meisten, holt Punkte."),
+          Lineup.EVERYONE,
+          5);
+
   private static final Duration REVEAL = Duration.ofSeconds(15);
-  private static final int MAX_ANSWER_LENGTH = 40;
+  static final int MAX_ANSWER_LENGTH = 40;
 
   private final MajorityCatalog catalog;
 
@@ -57,6 +72,11 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   @Override
   public String name() {
     return "Mehrheit gewinnt";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override
@@ -223,7 +243,7 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
               && state.participates(player)
               && state.answerOf(player).isEmpty();
       case ACCEPT_ANSWER -> state.phase() instanceof Revealing;
-      case BUZZ, SUGGEST -> false;
+      case BUZZ, SUGGEST, DRAW -> false;
     };
   }
 
@@ -233,7 +253,7 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
     switch (action) {
       case ANSWER -> rejectMissingOrTooLongAnswer(input.text());
       case ACCEPT_ANSWER -> rejectUnknownGroup(state, input.choice());
-      case BUZZ, SUGGEST -> {}
+      case BUZZ, SUGGEST, DRAW -> {}
     }
   }
 
@@ -266,6 +286,29 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
       case Revealing revealing -> Optional.of(revealing.timeLimit());
       case Over over -> Optional.empty();
     };
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(MajorityGame state, Nickname bot, BotLevel level) {
+    return MajorityGameBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      MajorityGame state, Nickname bot, BotLevel level, BotMind mind) {
+    return MajorityGameBot.thinkingMoveOf(state, bot, level, mind);
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(MajorityGame state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
   }
 
   @Override

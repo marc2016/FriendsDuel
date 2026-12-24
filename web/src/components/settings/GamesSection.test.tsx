@@ -1,247 +1,141 @@
-import { render, screen, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import type { ComponentProps } from 'react'
+import { ADMIN_CHOOSES } from '@/test/rooms'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import type { RoomView } from '@/generated/messages'
-import type { SettingsFieldsProps } from '@/rounds/roundTypes'
-import { ANY_AVATAR } from '@/test/rooms'
-import { GamesSection } from './GamesSection'
+import { GamesSection, SAVE_DELAY_MS } from './GamesSection'
 
-vi.mock('@/rounds/roundTypes', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/rounds/roundTypes')>()
-  return {
-    ...original,
-    ROUND_TYPE_BLOCKS: {
-      ...original.ROUND_TYPE_BLOCKS,
-      categoryRound: { summary: () => '', SettingsFields: CategoryFields },
-    },
-  }
-})
-
-function CategoryFields({ idPrefix, choices }: SettingsFieldsProps) {
-  return (
-    <>
-      <label htmlFor={`${idPrefix}-category`}>Kategorie</label>
-      <select id={`${idPrefix}-category`}>
-        {(choices as { categories: string[] }).categories.map((category) => (
-          <option key={category}>{category}</option>
-        ))}
-      </select>
-    </>
-  )
+const TEST_ROUND = {
+  botsCanPlay: false,
+  thinkingBotsCanPlay: false,
+  id: 'testRound',
+  name: 'Testrunde',
+  defaultSettings: { points: 10 },
+  settingsChoices: null,
+  offered: true,
+  notOfferedReason: null,
+  description: 'Eine Runde für die Tests.',
+  steps: ['Erster Schritt.', 'Zweiter Schritt.', 'Dritter Schritt.'],
+  lineup: 'EVERYONE' as const,
+  minutes: 5,
 }
 
-const roundBreak: RoomView = {
+const lobby: RoomView = {
   type: 'roomView',
   code: 'K7QM',
-  phase: 'ROUND_BREAK',
+  phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
+  order: 'FIXED',
+  preview: 'SHOWN',
+  advance: 'AUTOMATIC',
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
-  roundTypes: [
-    {
-      id: 'testRound',
-      name: 'Testrunde',
-      defaultSettings: { points: 10 },
-      settingsChoices: null,
-      offered: true,
-      notOfferedReason: null,
-    },
-  ],
+  roundTypes: [TEST_ROUND],
   playlist: [
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 20 }, multiplier: 2, hidden: false },
   ],
-  teams: [
-    {
-      id: 'RED',
-      name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
-    },
-    { id: 'BLUE', name: 'Blau', players: [] },
-  ],
+  teams: [],
 }
 
-const lobby: RoomView = { ...roundBreak, phase: 'LOBBY' }
+beforeEach(() => vi.useFakeTimers())
+afterEach(() => vi.useRealTimers())
+
+function renderSection(room: RoomView = lobby, round = 0) {
+  const onSave = vi.fn()
+  const onShowRound = vi.fn()
+  const view = render(
+    <GamesSection
+      room={room}
+      controls={{ onSetPlaylistEntrySettings: onSave }}
+      round={round}
+      onShowRound={onShowRound}
+    />,
+  )
+  return { onSave, onShowRound, view }
+}
 
 describe('GamesSection', () => {
-  it('only shows the settings of every round once the evening has started and says that they are fixed', () => {
-    renderSection({ room: roundBreak })
+  it('shows the chosen round with its number, name and description, and offers every round', () => {
+    const { onShowRound } = renderSection(lobby, 1)
 
-    const rounds = screen.getAllByRole('listitem')
-    expect(rounds[0]).toHaveTextContent(/Runde 1 · Testrunde.*30 Punkte/)
-    expect(rounds[1]).toHaveTextContent(/Runde 2 · Testrunde.*10 Punkte/)
-    expect(
-      screen.getByText('Die Einstellungen der Runden stehen während des Abends fest.'),
-    ).toBeInTheDocument()
-    expect(screen.queryByRole('button')).toBeNull()
+    const round = screen.getByRole('region', { name: 'Runde 2' })
+    expect(round).toHaveTextContent('Runde 2 von 2')
+    expect(round).toHaveTextContent('Testrunde')
+    expect(round).toHaveTextContent('Eine Runde für die Tests.')
+    expect(within(round).getByLabelText('Punkte')).toHaveValue(20)
+    const rounds = screen.getByRole('group', { name: 'Runden' })
+    expect(within(rounds).getByRole('button', { name: 'Runde 2: Testrunde' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    fireEvent.click(within(rounds).getByRole('button', { name: 'Runde 1: Testrunde' }))
+    expect(onShowRound).toHaveBeenCalledExactlyOnceWith(0)
   })
 
-  it('shows a separate form of its round type with its own settings for every round in the lobby', () => {
-    const { container } = renderSection({ room: lobby })
+  it('saves a change by itself a moment after the last one, without a button', () => {
+    const { onSave } = renderSection()
+    const points = screen.getByLabelText('Punkte')
 
-    const rounds = screen.getAllByRole('listitem')
-    expect(rounds[0]).toHaveTextContent('Runde 1 · Testrunde')
-    expect(within(rounds[0]).getByLabelText('Punkte')).toHaveValue(30)
-    expect(rounds[1]).toHaveTextContent('Runde 2 · Testrunde')
-    expect(within(rounds[1]).getByLabelText('Punkte')).toHaveValue(10)
-    const ids = [...container.querySelectorAll('[id]')].map((element) => element.id)
-    expect(new Set(ids).size).toBe(ids.length)
+    fireEvent.change(points, { target: { value: '3' } })
+    fireEvent.change(points, { target: { value: '35' } })
+    act(() => vi.advanceTimersByTime(SAVE_DELAY_MS - 1))
+    expect(onSave).not.toHaveBeenCalled()
+    act(() => vi.advanceTimersByTime(1))
+
+    expect(onSave).toHaveBeenCalledExactlyOnceWith(0, { points: 35 })
+    expect(screen.getByRole('status')).toHaveTextContent('✓ Gespeichert')
+    expect(screen.queryByRole('button', { name: /übernehmen/i })).toBeNull()
   })
 
-  it('applies the changed settings of only the second of two rounds of the same round type', async () => {
-    const user = userEvent.setup()
-    const onSetPlaylistEntrySettings = vi.fn()
-    renderSection({ controls: { onSetPlaylistEntrySettings } })
+  it('does not save an empty field', () => {
+    const { onSave } = renderSection()
 
-    const second = screen.getAllByRole('listitem')[1]
-    await user.clear(within(second).getByLabelText('Punkte'))
-    await user.type(within(second).getByLabelText('Punkte'), '50')
-    await user.click(within(second).getByRole('button', { name: 'Runde 2 übernehmen' }))
+    fireEvent.change(screen.getByLabelText('Punkte'), { target: { value: '' } })
+    act(() => vi.advanceTimersByTime(SAVE_DELAY_MS * 2))
 
-    expect(onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(1, { points: 50 })
-    expect(within(screen.getAllByRole('listitem')[0]).getByLabelText('Punkte')).toHaveValue(30)
+    expect(onSave).not.toHaveBeenCalled()
   })
 
-  it('replaces the draft of a round with its settings once the room shows them changed', async () => {
-    const user = userEvent.setup()
-    const { rerender } = renderSection()
-    const second = () => screen.getAllByRole('listitem')[1]
-    await user.clear(within(second()).getByLabelText('Punkte'))
-    await user.type(within(second()).getByLabelText('Punkte'), '50')
+  it('sends a change still waiting when the section goes away', () => {
+    const { onSave, view } = renderSection()
 
-    rerender(
+    fireEvent.change(screen.getByLabelText('Punkte'), { target: { value: '42' } })
+    view.unmount()
+
+    expect(onSave).toHaveBeenCalledExactlyOnceWith(0, { points: 42 })
+  })
+
+  it('takes settings that arrive from the room while nothing waits to be saved', () => {
+    const { view } = renderSection()
+    const changed = {
+      ...lobby,
+      playlist: [{ ...lobby.playlist[0], settings: { points: 77 } }, lobby.playlist[1]],
+    }
+
+    view.rerender(
       <GamesSection
-        room={{
-          ...lobby,
-          playlist: [lobby.playlist[0], { ...lobby.playlist[1], settings: { points: 40 } }],
-        }}
+        room={changed}
         controls={{ onSetPlaylistEntrySettings: vi.fn() }}
+        round={0}
+        onShowRound={vi.fn()}
       />,
     )
 
-    expect(within(second()).getByLabelText('Punkte')).toHaveValue(40)
+    expect(screen.getByLabelText('Punkte')).toHaveValue(77)
   })
 
-  it('keeps the name and settings form of a round whose round type is no longer offered', () => {
-    renderSection({
-      room: { ...lobby, roundTypes: [{ ...lobby.roundTypes[0], offered: false }] },
-    })
+  it('says that the settings are fixed while the evening runs', () => {
+    renderSection({ ...lobby, phase: 'ROUND_BREAK' as RoomView['phase'] })
 
-    const first = screen.getAllByRole('listitem')[0]
-    expect(first).toHaveTextContent('Runde 1 · Testrunde')
-    expect(within(first).getByLabelText('Punkte')).toHaveValue(30)
-    expect(within(first).getByRole('button', { name: 'Runde 1 übernehmen' })).toBeEnabled()
+    expect(screen.getByText('Die Einstellungen stehen während des Abends fest.')).toBeVisible()
+    expect(screen.queryByLabelText('Punkte')).toBeNull()
   })
 
-  it('says that there are no rounds to set up yet while the playlist is empty', () => {
-    renderSection({ room: { ...lobby, playlist: [] } })
+  it('points to the playlist while it has no rounds', () => {
+    renderSection({ ...lobby, playlist: [] })
 
-    expect(screen.getByText('Es gibt noch keine Runden zum Einstellen.')).toBeInTheDocument()
-  })
-
-  it('says instead of a form that the round type of a round is not available without its blocks or on the server', () => {
-    renderSection({
-      room: {
-        ...lobby,
-        roundTypes: [],
-        playlist: [
-          { roundType: 'vanishedRound', settings: {}, multiplier: 1 },
-          { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
-        ],
-      },
-    })
-
-    for (const round of screen.getAllByRole('listitem')) {
-      expect(round).toHaveTextContent('Dieser Rundentyp ist nicht verfügbar.')
-    }
-    expect(screen.queryByRole('button')).toBeNull()
-  })
-
-  it('lets the room admin choose exactly among the values the round type offers for its form', () => {
-    renderSection({
-      room: {
-        ...lobby,
-        roundTypes: [
-          {
-            id: 'categoryRound',
-            name: 'Kategorierunde',
-            defaultSettings: { category: 'Film' },
-            settingsChoices: { categories: ['Film', 'Sport'] },
-            offered: true,
-            notOfferedReason: null,
-          },
-        ],
-        playlist: [{ roundType: 'categoryRound', settings: { category: 'Film' }, multiplier: 1 }],
-      },
-    })
-
-    const round = screen.getByRole('listitem')
-    expect(round).toHaveTextContent('Runde 1 · Kategorierunde')
-    expect(
-      within(within(round).getByLabelText('Kategorie'))
-        .getAllByRole('option')
-        .map((option) => option.textContent),
-    ).toEqual(['Film', 'Sport'])
-  })
-
-  it('names the button that applies the settings of every round after its round', async () => {
-    const user = userEvent.setup()
-    const onSetPlaylistEntrySettings = vi.fn()
-    renderSection({ controls: { onSetPlaylistEntrySettings } })
-
-    await user.click(screen.getByRole('button', { name: 'Runde 1 übernehmen' }))
-    await user.click(screen.getByRole('button', { name: 'Runde 2 übernehmen' }))
-
-    expect(onSetPlaylistEntrySettings.mock.calls).toEqual([
-      [0, { points: 30 }],
-      [1, { points: 10 }],
-    ])
-    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
-      'Übernehmen',
-      'Übernehmen',
-    ])
-  })
-
-  it('applies the settings of a round when the room admin presses Enter in its form', async () => {
-    const user = userEvent.setup()
-    const onSetPlaylistEntrySettings = vi.fn()
-    renderSection({ controls: { onSetPlaylistEntrySettings } })
-
-    const first = screen.getAllByRole('listitem')[0]
-    await user.clear(within(first).getByLabelText('Punkte'))
-    await user.type(within(first).getByLabelText('Punkte'), '40{Enter}')
-
-    expect(onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(0, { points: 40 })
-  })
-
-  it('says instead of a form that the round type of a round is not available when the server offers it but the web has no blocks for it', () => {
-    renderSection({
-      room: {
-        ...lobby,
-        roundTypes: [
-          {
-            id: 'serverOnlyRound',
-            name: 'Serverrunde',
-            defaultSettings: {},
-            settingsChoices: null,
-            offered: true,
-            notOfferedReason: null,
-          },
-        ],
-        playlist: [{ roundType: 'serverOnlyRound', settings: {}, multiplier: 1 }],
-      },
-    })
-
-    expect(screen.getByRole('listitem')).toHaveTextContent(
-      'Runde 1 · ServerrundeDieser Rundentyp ist nicht verfügbar.',
-    )
-    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.getByText(/Füge unter „Playlist“ Spiele hinzu/)).toBeVisible()
   })
 })
-
-function renderSection(props: Partial<ComponentProps<typeof GamesSection>> = {}) {
-  return render(
-    <GamesSection room={lobby} controls={{ onSetPlaylistEntrySettings: vi.fn() }} {...props} />,
-  )
-}

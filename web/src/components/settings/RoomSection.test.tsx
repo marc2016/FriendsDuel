@@ -1,8 +1,8 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { RoomSection } from './RoomSection'
 
 const lobbySeenByItsAdmin: RoomView = {
@@ -11,7 +11,12 @@ const lobbySeenByItsAdmin: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   roundTypes: [],
   playlist: [],
@@ -19,20 +24,36 @@ const lobbySeenByItsAdmin: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
 }
 
 describe('RoomSection', () => {
-  it('applies a changed number of places in the lobby', async () => {
+  it('saves a changed number of places in the lobby by itself', async () => {
     const user = userEvent.setup()
     const onSetMaxPlayers = vi.fn()
     renderSection({ onSetMaxPlayers })
@@ -41,40 +62,38 @@ describe('RoomSection', () => {
     expect(places).toHaveValue(12)
     await user.clear(places)
     await user.type(places, '6')
-    await user.click(screen.getByRole('button', { name: 'Spielerplätze übernehmen' }))
 
-    expect(onSetMaxPlayers).toHaveBeenCalledExactlyOnceWith(6)
+    await waitFor(() => expect(onSetMaxPlayers).toHaveBeenCalledExactlyOnceWith(6))
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
   })
 
   it('only shows the number of places once the evening runs', () => {
     renderSection({}, { ...lobbySeenByItsAdmin, phase: 'ROUND', maxPlayers: 8 })
 
     expect(screen.queryByLabelText('Spielerplätze')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Spielerplätze übernehmen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 
-  it('offers the room admin Pixel, Primetime and Comic-Pop with the look of the room marked as chosen', () => {
-    renderSection({}, { ...lobbySeenByItsAdmin, look: 'comic-pop' })
+  it('offers the room admin Pixel and Trickfilm with the look of the room marked as chosen', () => {
+    renderSection({}, { ...lobbySeenByItsAdmin, look: 'animated' })
 
     const looks = screen.getByRole('group', { name: 'Look' })
     const pixel = within(looks).getByRole('radio', { name: 'Pixel' })
-    const primetime = within(looks).getByRole('radio', { name: 'Primetime' })
-    const comicPop = within(looks).getByRole('radio', { name: 'Comic-Pop' })
-    expect(within(looks).getAllByRole('radio')).toEqual([pixel, primetime, comicPop])
-    expect(comicPop).toBeChecked()
+    const animated = within(looks).getByRole('radio', { name: 'Trickfilm' })
+    expect(within(looks).getAllByRole('radio')).toEqual([pixel, animated])
+    expect(animated).toBeChecked()
     expect(pixel).not.toBeChecked()
-    expect(primetime).not.toBeChecked()
   })
 
-  it('asks for Comic-Pop once the room admin chooses it', async () => {
+  it('asks for Trickfilm once the room admin chooses it', async () => {
     const user = userEvent.setup()
     const onSetRoomLook = vi.fn()
     renderSection({ onSetRoomLook })
 
-    await user.click(screen.getByRole('radio', { name: 'Comic-Pop' }))
+    await user.click(screen.getByRole('radio', { name: 'Trickfilm' }))
 
-    expect(onSetRoomLook).toHaveBeenCalledExactlyOnceWith('comic-pop')
+    expect(onSetRoomLook).toHaveBeenCalledExactlyOnceWith('animated')
   })
 
   it('closes the room only once the room admin confirms it', async () => {
@@ -104,6 +123,35 @@ describe('RoomSection', () => {
   })
 })
 
+describe('RoomSection: Automatisch weiter', () => {
+  it('shows whether the show goes on by itself', () => {
+    renderSection({}, { ...lobbySeenByItsAdmin, advance: 'MANUAL' })
+
+    expect(screen.getByRole('checkbox', { name: 'Automatisch weiter' })).not.toBeChecked()
+    expect(screen.getByText(/wartet die Show, bis du „Weiter“ drückst/)).toBeInTheDocument()
+  })
+
+  it('switches the show to go on by itself', async () => {
+    const user = userEvent.setup()
+    const onSetShowAdvance = vi.fn()
+    renderSection({ onSetShowAdvance }, { ...lobbySeenByItsAdmin, advance: 'MANUAL' })
+
+    await user.click(screen.getByRole('checkbox', { name: 'Automatisch weiter' }))
+
+    expect(onSetShowAdvance).toHaveBeenCalledExactlyOnceWith('AUTOMATIC')
+  })
+
+  it('switches the show back to wait for the room admin, also during the evening', async () => {
+    const user = userEvent.setup()
+    const onSetShowAdvance = vi.fn()
+    renderSection({ onSetShowAdvance }, { ...lobbySeenByItsAdmin, phase: 'ROUND_BREAK' })
+
+    await user.click(screen.getByRole('checkbox', { name: 'Automatisch weiter' }))
+
+    expect(onSetShowAdvance).toHaveBeenCalledExactlyOnceWith('MANUAL')
+  })
+})
+
 function renderSection(
   controls: Partial<ComponentProps<typeof RoomSection>['controls']> = {},
   room: RoomView = lobbySeenByItsAdmin,
@@ -113,6 +161,7 @@ function renderSection(
       room={room}
       controls={{
         onSetMaxPlayers: vi.fn(),
+        onSetShowAdvance: vi.fn(),
         onSetRoomLook: vi.fn(),
         onCloseRoom: vi.fn(),
         ...controls,

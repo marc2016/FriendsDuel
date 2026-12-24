@@ -1,0 +1,127 @@
+import type { ReactNode } from 'react'
+import { Problem } from '@/components/Problem'
+import { Scoreboard } from '@/components/Scoreboard'
+import { CloseTeams } from '@/components/stage/CloseTeams'
+import { OwnTeams } from '@/components/stage/OwnTeams'
+import { StudioWall } from '@/components/stage/StudioWall'
+import type { RoomView } from '@/generated/messages'
+import { HostFigure } from '@/looks/host/HostFigure'
+import { playersOf } from '@/lib/roomAboveHeads'
+import { spotlitIn } from '@/lib/atTurn'
+import { useWideScreen } from '@/lib/useWideScreen'
+import { cn } from '@/lib/utils'
+import type { TaskPanel } from '@/rounds/roundTypes'
+
+type TaskPanelMainProps = {
+  room: RoomView
+  taskPanel: TaskPanel
+  pauseNotice?: ReactNode
+  problem?: string
+  /** The running time limit as a strip of lights below the wall. */
+  timer?: ReactNode
+  /** Who is at turn, beside the time in games without lamps. */
+  atTurn?: string | null
+  /** The answer field; a large screen has it in the bar at the bottom instead (issue 212). */
+  input?: ReactNode
+  children: ReactNode
+}
+
+/**
+ * The game page of a round with a task panel (issues 206 and 212): the player stands in the TV
+ * studio. The task is on the big wall, the teams stand at their desks with their points, and a lamp
+ * beside each figure tells who is done. A large screen shows both teams, a phone the own one, in one
+ * line how far the other one is, and the answer field below them. Around a playing field the camera is
+ * closer (issue 215): the teams stand left and right of the wall, on a phone only their points.
+ */
+export function TaskPanelMain({
+  room,
+  taskPanel,
+  pauseNotice,
+  problem,
+  timer,
+  atTurn,
+  input,
+  children,
+}: TaskPanelMainProps) {
+  const wide = useWideScreen()
+  const match = room.match!
+  const round = match.round!
+  const finished = taskPanel.finished?.(round.content)
+  const teamsShown = finished !== null
+  const spotlit = finished ? [] : spotlitIn(room)
+  const notes = taskPanel.figures?.(round.content, playersOf(room.teams))
+  const close = taskPanel.camera === 'close'
+  // That everybody plays at once needs no words, and beside the lit figures of a large screen the
+  // names are for screen readers alone.
+  const turn = finished || round.everyoneAtTurn ? null : atTurn
+  const seen = turn !== null && turn !== undefined && !(wide && spotlit.length > 0)
+  const lights = (timer || turn) && (
+    <div
+      className={cn(
+        'light-strip-row flex flex-wrap items-center gap-x-4 px-3 py-1',
+        !timer && !seen && 'sr-only',
+      )}
+    >
+      {turn && <p className={cn('wrap-anywhere', !seen && 'sr-only')}>{turn}</p>}
+      {timer && <div className="min-w-32 flex-1">{timer}</div>}
+    </div>
+  )
+  const wall = (
+    <StudioWall
+      round={round}
+      roundTypes={room.roundTypes}
+      progress={taskPanel.progress?.(round.content)}
+    >
+      <section
+        aria-label="Runde"
+        className={cn('flex flex-1 flex-col justify-center p-2', !close && 'md:px-8')}
+      >
+        {children}
+      </section>
+    </StudioWall>
+  )
+
+  return (
+    <main
+      data-testid="own-studio"
+      className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-2 px-4 py-2 md:max-w-7xl md:gap-3 md:px-8 md:py-4"
+    >
+      {pauseNotice}
+      {problem && <Problem>{problem}</Problem>}
+      {close ? (
+        <div className="own-studio-close">
+          <div className="own-studio-centre">
+            {wall}
+            {lights}
+          </div>
+          <CloseTeams
+            room={room}
+            finished={finished ?? undefined}
+            spotlit={spotlit}
+            notes={notes}
+          />
+        </div>
+      ) : (
+        <>
+          {wall}
+          {lights}
+          {teamsShown && (
+            <OwnTeams
+              room={room}
+              finished={finished}
+              spotlit={spotlit}
+              notes={notes}
+              host={
+                <div aria-hidden="true" className="own-studio-host">
+                  <HostFigure />
+                </div>
+              }
+            />
+          )}
+          {!teamsShown && <Scoreboard scores={match.scores} />}
+        </>
+      )}
+      {input}
+    </main>
+  )
+}

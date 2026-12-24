@@ -1,0 +1,1586 @@
+{
+  "pack": "freizeit",
+  "name": "Freizeit, Orte & Fahrzeuge",
+  "language": "de",
+  "reviewed": true,
+  "terms": [
+    {
+      "id": "draw-fr-0001",
+      "term": "Fußball",
+      "accepted": [
+        "Fußballspielen",
+        "Kicken"
+      ],
+      "nearMisses": [
+        "Handball",
+        "Ball",
+        "Tor"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0002",
+      "term": "Tennis",
+      "accepted": [
+        "Tennisspielen",
+        "Tennisschläger"
+      ],
+      "nearMisses": [
+        "Federball",
+        "Badminton",
+        "Tischtennis"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0003",
+      "term": "Tischtennis",
+      "accepted": [
+        "Pingpong",
+        "Ping-Pong"
+      ],
+      "nearMisses": [
+        "Tennis",
+        "Federball"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Pingpong“ als richtig gewertet."
+    },
+    {
+      "id": "draw-fr-0004",
+      "term": "Basketball",
+      "accepted": [
+        "Basketballkorb",
+        "Korbball"
+      ],
+      "nearMisses": [
+        "Fußball",
+        "Volleyball"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0005",
+      "term": "Schwimmen",
+      "accepted": [
+        "Schwimmer",
+        "Schwimmerin",
+        "Baden"
+      ],
+      "nearMisses": [
+        "Tauchen",
+        "Surfen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0006",
+      "term": "Tauchen",
+      "accepted": [
+        "Schnorcheln"
+      ],
+      "nearMisses": [
+        "Taucher",
+        "Schwimmen",
+        "Fischen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0007",
+      "term": "Surfen",
+      "accepted": [
+        "Surfer",
+        "Wellenreiten",
+        "Surfbrett"
+      ],
+      "nearMisses": [
+        "Segeln",
+        "Skateboard"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0008",
+      "term": "Skifahren",
+      "accepted": [
+        "Ski",
+        "Skier",
+        "Skifahrer",
+        "Skilaufen",
+        "Schifahren"
+      ],
+      "nearMisses": [
+        "Snowboard",
+        "Langlauf",
+        "Rodeln"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0009",
+      "term": "Snowboard",
+      "accepted": [
+        "Snowboarden",
+        "Snowboarder"
+      ],
+      "nearMisses": [
+        "Skifahren",
+        "Skateboard",
+        "Surfen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0010",
+      "term": "Schlittschuhlaufen",
+      "accepted": [
+        "Schlittschuh",
+        "Schlittschuhe",
+        "Eislaufen",
+        "Eiskunstlauf"
+      ],
+      "nearMisses": [
+        "Rollschuh",
+        "Eishockey"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0011",
+      "term": "Schlitten",
+      "accepted": [
+        "Schlitten fahren",
+        "Rodeln",
+        "Rodel",
+        "Schlittenfahren"
+      ],
+      "nearMisses": [
+        "Ski",
+        "Bob"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0012",
+      "term": "Angeln",
+      "accepted": [
+        "Angler",
+        "Angel",
+        "Fischen"
+      ],
+      "nearMisses": [
+        "Tauchen",
+        "Jagen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0013",
+      "term": "Reiten",
+      "accepted": [
+        "Reiter",
+        "Reiterin",
+        "Pferd reiten"
+      ],
+      "nearMisses": [
+        "Pferd",
+        "Cowboy"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0014",
+      "term": "Radfahren",
+      "accepted": [
+        "Fahrradfahren",
+        "Radfahrer",
+        "Radeln"
+      ],
+      "nearMisses": [
+        "Fahrrad",
+        "Motorrad"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0015",
+      "term": "Joggen",
+      "accepted": [
+        "Jogger",
+        "Laufen",
+        "Rennen",
+        "Läufer"
+      ],
+      "nearMisses": [
+        "Wandern",
+        "Marathon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0016",
+      "term": "Wandern",
+      "accepted": [
+        "Wanderer",
+        "Wanderung"
+      ],
+      "nearMisses": [
+        "Joggen",
+        "Bergsteigen",
+        "Spazieren"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0017",
+      "term": "Klettern",
+      "accepted": [
+        "Kletterer",
+        "Bergsteigen",
+        "Bouldern"
+      ],
+      "nearMisses": [
+        "Wandern",
+        "Leiter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0018",
+      "term": "Golf",
+      "accepted": [
+        "Golfen",
+        "Golfspielen",
+        "Golfschläger"
+      ],
+      "nearMisses": [
+        "Hockey",
+        "Minigolf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0019",
+      "term": "Bowling",
+      "accepted": [
+        "Kegeln",
+        "Bowlingkugel"
+      ],
+      "nearMisses": [
+        "Billard",
+        "Boccia"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Kegeln“ als richtig gewertet."
+    },
+    {
+      "id": "draw-fr-0020",
+      "term": "Billard",
+      "accepted": [
+        "Billardtisch",
+        "Pool"
+      ],
+      "nearMisses": [
+        "Bowling",
+        "Snooker"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-fr-0021",
+      "term": "Boxen",
+      "accepted": [
+        "Boxer",
+        "Boxhandschuhe"
+      ],
+      "nearMisses": [
+        "Kampf",
+        "Karate"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0022",
+      "term": "Karate",
+      "accepted": [
+        "Kampfsport",
+        "Judo"
+      ],
+      "nearMisses": [
+        "Boxen",
+        "Taekwondo"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "„Judo“ und „Kampfsport“ als richtig gewertet – vielleicht zu großzügig."
+    },
+    {
+      "id": "draw-fr-0023",
+      "term": "Yoga",
+      "accepted": [
+        "Yogaübung"
+      ],
+      "nearMisses": [
+        "Turnen",
+        "Meditation",
+        "Gymnastik"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0024",
+      "term": "Gewichtheben",
+      "accepted": [
+        "Hanteln",
+        "Hantel",
+        "Krafttraining",
+        "Gewichtheber"
+      ],
+      "nearMisses": [
+        "Fitness",
+        "Turnen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0025",
+      "term": "Fallschirmspringen",
+      "accepted": [
+        "Fallschirm",
+        "Fallschirmspringer"
+      ],
+      "nearMisses": [
+        "Paragliding",
+        "Drachenfliegen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-fr-0026",
+      "term": "Bungeejumping",
+      "accepted": [
+        "Bungee",
+        "Bungee-Springen",
+        "Bungeesprung"
+      ],
+      "nearMisses": [
+        "Fallschirmspringen",
+        "Klippenspringen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-fr-0027",
+      "term": "Zelten",
+      "accepted": [
+        "Camping",
+        "Zeltlager"
+      ],
+      "nearMisses": [
+        "Picknick",
+        "Wandern"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0028",
+      "term": "Picknick",
+      "accepted": [
+        "Picknickdecke",
+        "Picknicken"
+      ],
+      "nearMisses": [
+        "Grillen",
+        "Zelten"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0029",
+      "term": "Grillen",
+      "accepted": [
+        "Grill",
+        "Barbecue",
+        "Grillparty"
+      ],
+      "nearMisses": [
+        "Kochen",
+        "Lagerfeuer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0030",
+      "term": "Lagerfeuer",
+      "accepted": [
+        "Feuer",
+        "Lagerfeuerplatz"
+      ],
+      "nearMisses": [
+        "Grillen",
+        "Kamin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0031",
+      "term": "Kochen",
+      "accepted": [
+        "am Herd kochen"
+      ],
+      "nearMisses": [
+        "Koch",
+        "Backen",
+        "Grillen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0032",
+      "term": "Backen",
+      "accepted": [
+        "Kuchen backen",
+        "Plätzchen backen"
+      ],
+      "nearMisses": [
+        "Bäcker",
+        "Kochen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0033",
+      "term": "Lesen",
+      "accepted": [
+        "Leser",
+        "Buch lesen"
+      ],
+      "nearMisses": [
+        "Schreiben",
+        "Lernen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0034",
+      "term": "Schlafen",
+      "accepted": [
+        "Schlaf",
+        "Nickerchen"
+      ],
+      "nearMisses": [
+        "Bett",
+        "Träumen",
+        "Gähnen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0035",
+      "term": "Tanzen",
+      "accepted": [
+        "Tanz",
+        "Disco"
+      ],
+      "nearMisses": [
+        "Tänzer",
+        "Tänzerin",
+        "Singen",
+        "Springen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0036",
+      "term": "Singen",
+      "accepted": [
+        "Gesang",
+        "Karaoke"
+      ],
+      "nearMisses": [
+        "Sänger",
+        "Tanzen",
+        "Schreien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0037",
+      "term": "Fotografieren",
+      "accepted": [
+        "Foto",
+        "Fotos"
+      ],
+      "nearMisses": [
+        "Fotograf",
+        "Fotografin",
+        "Filmen",
+        "Kamera"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0038",
+      "term": "Malen",
+      "accepted": [
+        "Zeichnen"
+      ],
+      "nearMisses": [
+        "Maler",
+        "Malerin",
+        "Schreiben",
+        "Basteln"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0039",
+      "term": "Gärtnern",
+      "accepted": [
+        "Gartenarbeit",
+        "Garten"
+      ],
+      "nearMisses": [
+        "Pflanzen",
+        "Gießen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-fr-0040",
+      "term": "Einkaufen",
+      "accepted": [
+        "Shopping",
+        "Einkauf",
+        "Shoppen"
+      ],
+      "nearMisses": [
+        "Kaufen",
+        "Supermarkt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0041",
+      "term": "Staubsaugen",
+      "accepted": [
+        "Saugen"
+      ],
+      "nearMisses": [
+        "Staubsauger",
+        "Putzen",
+        "Fegen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0042",
+      "term": "Zähneputzen",
+      "accepted": [],
+      "nearMisses": [
+        "Zahnbürste",
+        "Duschen",
+        "Waschen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0043",
+      "term": "Niesen",
+      "accepted": [
+        "Hatschi",
+        "Schnupfen"
+      ],
+      "nearMisses": [
+        "Husten",
+        "Gähnen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-fr-0044",
+      "term": "Gähnen",
+      "accepted": [
+        "Müde",
+        "Müdigkeit"
+      ],
+      "nearMisses": [
+        "Schlafen",
+        "Schreien"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-fr-0045",
+      "term": "Weinen",
+      "accepted": [
+        "Tränen",
+        "Heulen"
+      ],
+      "nearMisses": [
+        "Lachen",
+        "Regen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0046",
+      "term": "Lachen",
+      "accepted": [
+        "Lächeln",
+        "Gelächter"
+      ],
+      "nearMisses": [
+        "Weinen",
+        "Freude"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0047",
+      "term": "Kino",
+      "accepted": [
+        "Kinosaal",
+        "Film",
+        "Filme"
+      ],
+      "nearMisses": [
+        "Fernsehen",
+        "Theater"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0048",
+      "term": "Theater",
+      "accepted": [
+        "Bühne",
+        "Theaterstück"
+      ],
+      "nearMisses": [
+        "Kino",
+        "Oper"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0049",
+      "term": "Zirkus",
+      "accepted": [
+        "Zirkuszelt"
+      ],
+      "nearMisses": [
+        "Zelt",
+        "Zoo",
+        "Clown"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0050",
+      "term": "Zoo",
+      "accepted": [
+        "Tiergarten",
+        "Tierpark"
+      ],
+      "nearMisses": [
+        "Zirkus",
+        "Bauernhof"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0051",
+      "term": "Bauernhof",
+      "accepted": [
+        "Hof",
+        "Farm"
+      ],
+      "nearMisses": [
+        "Zoo",
+        "Stall",
+        "Scheune"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0052",
+      "term": "Schloss",
+      "accepted": [
+        "Schlösser",
+        "Burg",
+        "Burgen"
+      ],
+      "nearMisses": [
+        "Palast",
+        "Turm"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0053",
+      "term": "Kirche",
+      "accepted": [
+        "Kirchen",
+        "Kapelle"
+      ],
+      "nearMisses": [
+        "Dom",
+        "Turm",
+        "Moschee"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0054",
+      "term": "Insel",
+      "accepted": [
+        "Inseln",
+        "einsame Insel"
+      ],
+      "nearMisses": [
+        "Strand",
+        "Palme"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0055",
+      "term": "Strand",
+      "accepted": [
+        "Strände",
+        "Sandstrand"
+      ],
+      "nearMisses": [
+        "Meer",
+        "Insel",
+        "Wüste"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0056",
+      "term": "Berg",
+      "accepted": [
+        "Berge",
+        "Gebirge"
+      ],
+      "nearMisses": [
+        "Hügel",
+        "Vulkan",
+        "Pyramide"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0057",
+      "term": "Vulkan",
+      "accepted": [
+        "Vulkane",
+        "Vulkanausbruch"
+      ],
+      "nearMisses": [
+        "Berg",
+        "Feuer"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0058",
+      "term": "Wüste",
+      "accepted": [
+        "Wüsten",
+        "Sahara"
+      ],
+      "nearMisses": [
+        "Strand",
+        "Düne"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0059",
+      "term": "Wasserfall",
+      "accepted": [
+        "Wasserfälle"
+      ],
+      "nearMisses": [
+        "Fluss",
+        "Dusche"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0060",
+      "term": "Regenbogen",
+      "accepted": [
+        "Regenbögen"
+      ],
+      "nearMisses": [
+        "Brücke",
+        "Bogen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0061",
+      "term": "Wolke",
+      "accepted": [
+        "Wolken"
+      ],
+      "nearMisses": [
+        "Nebel",
+        "Schaf",
+        "Watte"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0062",
+      "term": "Blitz",
+      "accepted": [
+        "Blitze",
+        "Gewitter",
+        "Donner"
+      ],
+      "nearMisses": [
+        "Zickzack",
+        "Strom"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0063",
+      "term": "Regen",
+      "accepted": [
+        "Regentropfen",
+        "Regenwetter"
+      ],
+      "nearMisses": [
+        "Schnee",
+        "Dusche",
+        "Tränen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0064",
+      "term": "Schnee",
+      "accepted": [
+        "Schneeflocke",
+        "Schneeflocken",
+        "Schneefall"
+      ],
+      "nearMisses": [
+        "Regen",
+        "Eis"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0065",
+      "term": "Tornado",
+      "accepted": [
+        "Wirbelsturm",
+        "Tornados",
+        "Windhose"
+      ],
+      "nearMisses": [
+        "Sturm",
+        "Wind",
+        "Strudel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0066",
+      "term": "Fluss",
+      "accepted": [
+        "Flüsse",
+        "Bach"
+      ],
+      "nearMisses": [
+        "See",
+        "Meer",
+        "Straße"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0067",
+      "term": "Brücke",
+      "accepted": [
+        "Brücken"
+      ],
+      "nearMisses": [
+        "Regenbogen",
+        "Tunnel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0068",
+      "term": "Tunnel",
+      "accepted": [],
+      "nearMisses": [
+        "Höhle",
+        "Brücke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0069",
+      "term": "Höhle",
+      "accepted": [
+        "Höhlen"
+      ],
+      "nearMisses": [
+        "Tunnel",
+        "Berg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0070",
+      "term": "Pyramide",
+      "accepted": [
+        "Pyramiden"
+      ],
+      "nearMisses": [
+        "Dreieck",
+        "Zelt",
+        "Berg"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0071",
+      "term": "Palme",
+      "accepted": [
+        "Palmen"
+      ],
+      "nearMisses": [
+        "Baum",
+        "Insel",
+        "Ananas"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0072",
+      "term": "Kaktus",
+      "accepted": [
+        "Kakteen",
+        "Kaktusse"
+      ],
+      "nearMisses": [
+        "Gurke",
+        "Baum"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0073",
+      "term": "Blume",
+      "accepted": [
+        "Blumen",
+        "Blüte"
+      ],
+      "nearMisses": [
+        "Rose",
+        "Tulpe",
+        "Sonnenblume"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0074",
+      "term": "Rose",
+      "accepted": [
+        "Rosen"
+      ],
+      "nearMisses": [
+        "Blume",
+        "Tulpe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0075",
+      "term": "Sonnenblume",
+      "accepted": [
+        "Sonnenblumen"
+      ],
+      "nearMisses": [
+        "Blume",
+        "Sonne"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0076",
+      "term": "Tannenbaum",
+      "accepted": [
+        "Weihnachtsbaum",
+        "Christbaum",
+        "Tanne"
+      ],
+      "nearMisses": [
+        "Baum",
+        "Dreieck"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0077",
+      "term": "Spielplatz",
+      "accepted": [
+        "Spielplätze"
+      ],
+      "nearMisses": [
+        "Park",
+        "Rutsche",
+        "Schaukel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0078",
+      "term": "Rutsche",
+      "accepted": [
+        "Rutschen",
+        "Wasserrutsche"
+      ],
+      "nearMisses": [
+        "Schaukel",
+        "Treppe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0079",
+      "term": "Schaukel",
+      "accepted": [
+        "Schaukeln"
+      ],
+      "nearMisses": [
+        "Rutsche",
+        "Wippe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0080",
+      "term": "Karussell",
+      "accepted": [
+        "Karussells",
+        "Kinderkarussell"
+      ],
+      "nearMisses": [
+        "Riesenrad",
+        "Kreisel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0081",
+      "term": "Riesenrad",
+      "accepted": [
+        "Riesenräder"
+      ],
+      "nearMisses": [
+        "Rad",
+        "Karussell",
+        "Uhr"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0082",
+      "term": "Achterbahn",
+      "accepted": [
+        "Achterbahnen"
+      ],
+      "nearMisses": [
+        "Bahn",
+        "Zug",
+        "Looping"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0083",
+      "term": "Schwimmbad",
+      "accepted": [
+        "Freibad",
+        "Hallenbad",
+        "Pool"
+      ],
+      "nearMisses": [
+        "Badewanne",
+        "See"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0084",
+      "term": "Bahnhof",
+      "accepted": [
+        "Bahnhöfe",
+        "Bahnsteig"
+      ],
+      "nearMisses": [
+        "Zug",
+        "Haltestelle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0085",
+      "term": "Flughafen",
+      "accepted": [
+        "Flughäfen",
+        "Airport"
+      ],
+      "nearMisses": [
+        "Flugzeug",
+        "Bahnhof"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0086",
+      "term": "Krankenhaus",
+      "accepted": [
+        "Krankenhäuser",
+        "Klinik",
+        "Hospital"
+      ],
+      "nearMisses": [
+        "Arzt",
+        "Apotheke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0087",
+      "term": "Supermarkt",
+      "accepted": [
+        "Supermärkte",
+        "Laden",
+        "Geschäft"
+      ],
+      "nearMisses": [
+        "Einkaufen",
+        "Kiosk"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0088",
+      "term": "Bibliothek",
+      "accepted": [
+        "Bücherei",
+        "Bibliotheken"
+      ],
+      "nearMisses": [
+        "Buch",
+        "Schule",
+        "Regal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0089",
+      "term": "Schule",
+      "accepted": [
+        "Schulen",
+        "Klassenzimmer"
+      ],
+      "nearMisses": [
+        "Lehrer",
+        "Universität"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0090",
+      "term": "Zug",
+      "accepted": [
+        "Züge",
+        "Eisenbahn",
+        "Bahn",
+        "Lok",
+        "Lokomotive"
+      ],
+      "nearMisses": [
+        "Straßenbahn",
+        "U-Bahn"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0091",
+      "term": "Flugzeug",
+      "accepted": [
+        "Flugzeuge",
+        "Flieger"
+      ],
+      "nearMisses": [
+        "Hubschrauber",
+        "Vogel",
+        "Rakete"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0092",
+      "term": "Hubschrauber",
+      "accepted": [
+        "Helikopter"
+      ],
+      "nearMisses": [
+        "Flugzeug",
+        "Libelle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0093",
+      "term": "Schiff",
+      "accepted": [
+        "Schiffe",
+        "Dampfer"
+      ],
+      "nearMisses": [
+        "Boot",
+        "U-Boot",
+        "Segelboot"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0094",
+      "term": "Boot",
+      "accepted": [
+        "Boote",
+        "Ruderboot",
+        "Segelboot"
+      ],
+      "nearMisses": [
+        "Schiff",
+        "Kanu"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0095",
+      "term": "U-Boot",
+      "accepted": [
+        "U-Boote",
+        "Unterseeboot"
+      ],
+      "nearMisses": [
+        "Schiff",
+        "Wal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0096",
+      "term": "Bus",
+      "accepted": [
+        "Busse",
+        "Omnibus",
+        "Linienbus"
+      ],
+      "nearMisses": [
+        "Straßenbahn",
+        "Lastwagen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-fr-0097",
+      "term": "Lastwagen",
+      "accepted": [
+        "LKW",
+        "Laster",
+        "Lastkraftwagen"
+      ],
+      "nearMisses": [
+        "Bus",
+        "Auto",
+        "Traktor"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0098",
+      "term": "Traktor",
+      "accepted": [
+        "Traktoren",
+        "Trecker",
+        "Schlepper"
+      ],
+      "nearMisses": [
+        "Bagger",
+        "Lastwagen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0099",
+      "term": "Bagger",
+      "accepted": [],
+      "nearMisses": [
+        "Kran",
+        "Traktor"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0100",
+      "term": "Kran",
+      "accepted": [
+        "Kräne",
+        "Baukran"
+      ],
+      "nearMisses": [
+        "Bagger"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0101",
+      "term": "Motorrad",
+      "accepted": [
+        "Motorräder",
+        "Motorbike"
+      ],
+      "nearMisses": [
+        "Fahrrad",
+        "Roller",
+        "Moped"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0102",
+      "term": "Roller",
+      "accepted": [
+        "Tretroller",
+        "Scooter"
+      ],
+      "nearMisses": [
+        "Motorrad",
+        "Fahrrad"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0103",
+      "term": "Skateboard",
+      "accepted": [
+        "Skateboards",
+        "Skaten"
+      ],
+      "nearMisses": [
+        "Roller",
+        "Surfbrett",
+        "Snowboard"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0104",
+      "term": "Feuerwehrauto",
+      "accepted": [
+        "Feuerwehrautos",
+        "Löschfahrzeug",
+        "Feuerwehr"
+      ],
+      "nearMisses": [
+        "Krankenwagen",
+        "Polizeiauto"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0105",
+      "term": "Krankenwagen",
+      "accepted": [
+        "Rettungswagen"
+      ],
+      "nearMisses": [
+        "Feuerwehrauto",
+        "Polizeiauto"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0106",
+      "term": "Heißluftballon",
+      "accepted": [
+        "Heißluftballone",
+        "Heißluftballons",
+        "Ballon"
+      ],
+      "nearMisses": [
+        "Luftballon",
+        "Zeppelin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0107",
+      "term": "Ampel",
+      "accepted": [
+        "Ampeln"
+      ],
+      "nearMisses": [
+        "Lampe",
+        "Schild"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0108",
+      "term": "Weltall",
+      "accepted": [
+        "Weltraum",
+        "All",
+        "Universum",
+        "Kosmos"
+      ],
+      "nearMisses": [
+        "Planet",
+        "Stern",
+        "Mond"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0109",
+      "term": "Planet",
+      "accepted": [
+        "Planeten",
+        "Saturn"
+      ],
+      "nearMisses": [
+        "Mond",
+        "Stern",
+        "Ball"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0110",
+      "term": "Feuerwerk",
+      "accepted": [
+        "Feuerwerke",
+        "Silvesterfeuerwerk"
+      ],
+      "nearMisses": [
+        "Rakete",
+        "Silvester",
+        "Wunderkerze"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0111",
+      "term": "Geburtstag",
+      "accepted": [
+        "Geburtstagsfeier",
+        "Geburtstagsparty"
+      ],
+      "nearMisses": [
+        "Party",
+        "Torte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0112",
+      "term": "Hochzeit",
+      "accepted": [
+        "Hochzeiten",
+        "Brautpaar",
+        "Heirat"
+      ],
+      "nearMisses": [
+        "Verlobung",
+        "Kirche"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0113",
+      "term": "Weihnachten",
+      "accepted": [
+        "Heiligabend",
+        "Weihnachtsfest"
+      ],
+      "nearMisses": [
+        "Ostern",
+        "Tannenbaum"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0114",
+      "term": "Ostern",
+      "accepted": [
+        "Osterfest"
+      ],
+      "nearMisses": [
+        "Weihnachten",
+        "Osterhase",
+        "Ei"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0115",
+      "term": "Halloween",
+      "accepted": [
+        "Halloweenparty"
+      ],
+      "nearMisses": [
+        "Kürbis",
+        "Fasching",
+        "Gespenst"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0116",
+      "term": "Karneval",
+      "accepted": [
+        "Fasching",
+        "Fastnacht",
+        "Fasnet"
+      ],
+      "nearMisses": [
+        "Halloween",
+        "Party"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-fr-0117",
+      "term": "Oktoberfest",
+      "accepted": [
+        "Wiesn"
+      ],
+      "nearMisses": [
+        "Bier",
+        "Volksfest",
+        "Kirmes"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "„Wiesn“ als richtig gewertet."
+    }
+  ]
+}

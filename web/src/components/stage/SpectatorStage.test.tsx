@@ -1,10 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import type { RoomView } from '@/generated/messages'
-import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
-import type { LookId } from '@/looks/looks'
 import { SpectatorPage } from '@/pages/SpectatorPage'
 import { ROUND_TYPE_BLOCKS, type RoundContent, type SpectatorViewProps } from '@/rounds/roundTypes'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { SpectatorStage } from './SpectatorStage'
 
 function BoardSpectatorView({ content }: SpectatorViewProps) {
@@ -18,7 +16,12 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
     phase: 'ROUND',
     serverTime: 1_000_000,
     maxPlayers: 12,
-    look: 'primetime',
+    look: 'pixel',
+    order: 'FIXED' as const,
+    preview: 'SHOWN' as const,
+    advance: 'AUTOMATIC' as const,
+    choice: ADMIN_CHOOSES,
+    vote: null,
     playlist: [],
     roundTypes: [],
     teams: [
@@ -26,14 +29,28 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
         id: 'RED',
         name: 'Rot',
         players: [
-          { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+          {
+            bot: null,
+            nickname: 'Anna',
+            admin: true,
+            self: false,
+            connected: true,
+            avatar: ANY_AVATAR,
+          },
         ],
       },
       {
         id: 'BLUE',
         name: 'Blau',
         players: [
-          { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+          {
+            bot: null,
+            nickname: 'Ben',
+            admin: false,
+            self: false,
+            connected: true,
+            avatar: ANY_AVATAR,
+          },
         ],
       },
     ],
@@ -49,6 +66,7 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
         roundType,
         timeLimitStart: null,
         deadline: null,
+        signalAt: null,
         atTurn: [],
         everyoneAtTurn: false,
         allowedActions: [],
@@ -56,11 +74,13 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],
       corrections: [],
+      wheel: [],
+      lead: null,
     },
   }
 }
@@ -97,28 +117,46 @@ describe('SpectatorStage', () => {
 
 const ROUND_TYPES: RoomView['roundTypes'] = [
   {
+    botsCanPlay: false,
+    thinkingBotsCanPlay: false,
     id: 'testRound',
     name: 'Testrunde',
     defaultSettings: {},
     settingsChoices: null,
     offered: true,
     notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
   {
+    botsCanPlay: false,
+    thinkingBotsCanPlay: false,
     id: 'surveyBoard',
     name: 'Umfragebrett',
     defaultSettings: {},
     settingsChoices: null,
     offered: true,
     notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
   {
+    botsCanPlay: false,
+    thinkingBotsCanPlay: false,
     id: 'posterRound',
     name: 'Filmplakate',
     defaultSettings: {},
     settingsChoices: null,
     offered: true,
     notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
 ]
 
@@ -129,45 +167,60 @@ function secondOfFiveRounds(roundType: string): RoomView {
     ...room,
     code: 'H9X4K',
     roundTypes: ROUND_TYPES,
-    match: { ...match, round: { ...match.round, number: 2, count: 5 } },
+    match: { ...match, round: { ...match.round!, number: 2, count: 5 } },
   }
 }
 
-function renderStageIn(look: LookId, room: RoomView) {
-  render(
-    <LookOfTheScreen look={look}>
-      <SpectatorStage room={room}>
-        <p>Mitte</p>
-      </SpectatorStage>
-    </LookOfTheScreen>,
-  )
-}
+describe('the wall of the studio on the television', () => {
+  const real = { ...ROUND_TYPE_BLOCKS }
 
-describe('the head bar of the television in Primetime', () => {
+  beforeEach(() => {
+    for (const roundType of ['surveyBoard', 'posterRound']) {
+      ROUND_TYPE_BLOCKS[roundType] = {
+        ...ROUND_TYPE_BLOCKS[roundType]!,
+        SpectatorView: () => <p>Mitte</p>,
+      }
+    }
+  })
+
+  afterEach(() => {
+    Object.assign(ROUND_TYPE_BLOCKS, real)
+  })
+
   it.each([
     ['surveyBoard', 'Umfragebrett'],
     ['posterRound', 'Filmplakate'],
     ['testRound', 'Testrunde'],
   ])(
-    'shows in its middle during the second of five rounds, a round of %s, the round and below it %s, and the room code on its right',
+    'shows at its top during the second of five rounds, a round of %s, the round and %s, and leaves the logo and the room code beside it',
     (roundType, name) => {
-      renderStageIn('primetime', secondOfFiveRounds(roundType))
+      render(<SpectatorPage room={secondOfFiveRounds(roundType)} serverClockOffset={0} />)
 
+      const head = within(screen.getByTestId('round-head'))
+      expect(head.getByText('Runde 2 von 5')).toBeInTheDocument()
+      expect(head.getByText(name)).toBeInTheDocument()
       const bar = screen.getByTestId('broadcast-bar')
-      const round = within(bar).getByText('Runde 2 von 5')
-      expect(round.compareDocumentPosition(within(bar).getByText(name))).toBe(
-        Node.DOCUMENT_POSITION_FOLLOWING,
-      )
-      const code = within(bar).getByRole('region', { name: 'Raum-Code' })
-      expect(code).toHaveTextContent('H9X4K')
-      expect(bar.lastElementChild).toBe(code)
+      expect(within(bar).getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
+      expect(within(bar).getByRole('region', { name: 'Raum-Code' })).toHaveTextContent('H9X4K')
+      expect(bar).not.toHaveTextContent(name)
     },
   )
 
+  it('shows only the round when the room does not know the type of the round', () => {
+    const known = secondOfFiveRounds('testRound')
+    render(<SpectatorPage room={{ ...known, roundTypes: [] }} serverClockOffset={0} />)
+
+    expect(screen.getByTestId('round-head')).toHaveTextContent(/^Runde 2 von 5$/)
+  })
+
   it.each(['ROUND_BREAK', 'RESULT'] as const)(
-    'shows in the phase %s the logo and the room code, but no round type',
+    'gives way in the phase %s to the logo and the room code, without a round type',
     (phase) => {
-      renderStageIn('primetime', { ...secondOfFiveRounds('surveyBoard'), phase })
+      render(
+        <SpectatorStage room={{ ...secondOfFiveRounds('surveyBoard'), phase }}>
+          <p>Mitte</p>
+        </SpectatorStage>,
+      )
 
       const bar = screen.getByTestId('broadcast-bar')
       expect(within(bar).getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
@@ -175,33 +228,58 @@ describe('the head bar of the television in Primetime', () => {
       expect(bar).not.toHaveTextContent('Umfragebrett')
     },
   )
-
-  it('shows only the round when the room does not know the type of the round', () => {
-    renderStageIn('primetime', secondOfFiveRounds('quizNight'))
-
-    const round = within(screen.getByTestId('broadcast-bar')).getByText('Runde 2 von 5')
-    expect(round.closest('div')).toHaveTextContent(/^Runde 2 von 5$/)
-  })
 })
 
-describe('the television in Comic-Pop', () => {
-  it('shows logo, room code and the round with its multiplier above the round view as before, without a head bar', () => {
-    const room = secondOfFiveRounds('testRound')
-    const match = room.match!
+describe('the camera of the studio', () => {
+  function onAScreen(matches: boolean) {
+    vi.stubGlobal('matchMedia', () => ({
+      matches,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+  }
+
+  beforeEach(() => {
+    ROUND_TYPE_BLOCKS.board = {
+      ...ROUND_TYPE_BLOCKS.testRound!,
+      SpectatorView: BoardSpectatorView,
+      camera: 'wide',
+    }
+  })
+
+  afterEach(() => {
+    delete ROUND_TYPE_BLOCKS.board
+    vi.unstubAllGlobals()
+  })
+
+  it('stands far away for a game that asks for it, with the points on the desks and the host between them', () => {
+    onAScreen(true)
+    render(<SpectatorPage room={roundOf('board', { answers: 8 })} serverClockOffset={0} />)
+
+    expect(screen.getByTestId('studio-round')).toHaveAttribute('data-camera', 'wide')
+    const red = within(screen.getByRole('region', { name: 'Team Rot' }))
+    expect(red.getByRole('group', { name: 'Rot 10' })).toBeInTheDocument()
+    expect(screen.queryByTestId('score-sign')).toBeNull()
+    expect(screen.getByTestId('studio-host')).toBeInTheDocument()
+  })
+
+  it('stands close for every other game, with the points on signs above the teams', () => {
+    onAScreen(true)
     render(
-      <LookOfTheScreen look="comic-pop">
-        <SpectatorPage
-          room={{ ...room, match: { ...match, round: { ...match.round, multiplier: 2 } } }}
-          serverClockOffset={0}
-        />
-      </LookOfTheScreen>,
+      <SpectatorPage room={roundOf('testRound', { firstBuzzer: null })} serverClockOffset={0} />,
     )
 
-    expect(screen.queryByTestId('broadcast-bar')).toBeNull()
-    expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Raum-Code' })).toHaveTextContent('Raum-CodeH9X4K')
-    const head = screen.getByTestId('round-head')
-    expect(head).toHaveTextContent('Runde 2 von 5Zählt ×2')
-    expect(screen.queryByText('Testrunde')).toBeNull()
+    expect(screen.getByTestId('studio-round')).toHaveAttribute('data-camera', 'close')
+    expect(screen.getByRole('group', { name: 'Rot 10' })).toBe(
+      screen.getAllByTestId('score-sign')[0],
+    )
+    expect(screen.queryByTestId('studio-host')).toBeNull()
+  })
+
+  it('stands close on a screen too small for the desks below the wall', () => {
+    onAScreen(false)
+    render(<SpectatorPage room={roundOf('board', { answers: 8 })} serverClockOffset={0} />)
+
+    expect(screen.getByTestId('studio-round')).toHaveAttribute('data-camera', 'close')
   })
 })

@@ -2,7 +2,13 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView, RoundAction, RoundView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import {
+  ADMIN_CHOOSES,
+  ANY_AVATAR,
+  ignoredInterventions,
+  ignoredSettingsControls,
+  seenBy,
+} from '@/test/rooms'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { NO_CONNECTION } from '@/connection/socket'
 import { MatchPage } from './MatchPage'
@@ -46,19 +52,30 @@ const roomInRound: RoomView = {
   phase: 'ROUND',
   serverTime: 1_000_000,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   playlist: [
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
   ],
   roundTypes: [
     {
+      botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
       notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [
@@ -66,13 +83,29 @@ const roomInRound: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
   ],
   match: {
@@ -87,6 +120,7 @@ const roomInRound: RoomView = {
       roundType: 'testRound',
       timeLimitStart: 995_000,
       deadline: 1_015_000,
+      signalAt: null,
       atTurn: ['Anna', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
@@ -94,11 +128,13 @@ const roomInRound: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 
@@ -111,6 +147,23 @@ describe('MatchPage', () => {
     )
     expect(screen.getByText('Runde 2 von 2')).toBeInTheDocument()
     expect(screen.getByText('Zählt ×2')).toBeInTheDocument()
+  })
+
+  it('names the game that runs above the number of the round', () => {
+    renderMatch()
+
+    const roundLine = screen.getByText('Runde 2 von 2').parentElement!
+    expect(roundLine).toHaveTextContent(/^Testrunde\s*Runde 2 von 2$/)
+  })
+
+  it('puts the settings menu of the room admin into the control bar', () => {
+    renderMatch({ room: seenBy(roomInRound, 'Anna') })
+
+    expect(
+      within(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).getByRole('button', {
+        name: 'Einstellungen',
+      }),
+    ).toBeInTheDocument()
   })
 
   it('stands on the studio stage together with the control bar of the room admin', () => {
@@ -165,6 +218,7 @@ describe('MatchPage', () => {
         allowedActions: [],
         timeLimitStart: null,
         deadline: null,
+        signalAt: null,
       }),
     })
 
@@ -469,7 +523,19 @@ describe('MatchPage', () => {
 
   it('keeps the remaining time where it stood when the game was paused', () => {
     renderMatch({
-      room: withMatch({ pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false } }),
+      room: withMatch({
+        pause: {
+          since: 1_003_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: null,
+        },
+      }),
     })
 
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('12 s')
@@ -482,7 +548,17 @@ describe('MatchPage', () => {
         ...paused,
         match: {
           ...paused.match!,
-          pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false },
+          pause: {
+            since: 1_003_000,
+            missingTeams: [],
+            forMissingTeam: false,
+            intro: false,
+            standings: false,
+            introEndsAt: null,
+            greetingStartsAt: null,
+            greetings: [],
+            endsAt: null,
+          },
         },
       },
     })
@@ -492,7 +568,19 @@ describe('MatchPage', () => {
 
   it('tells every player that the game is paused', () => {
     renderMatch({
-      room: withMatch({ pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false } }),
+      room: withMatch({
+        pause: {
+          since: 1_003_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: null,
+        },
+      }),
     })
 
     expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')
@@ -501,7 +589,17 @@ describe('MatchPage', () => {
   it('names a team that went missing while the game was paused for another reason', () => {
     renderMatch({
       room: withMatch({
-        pause: { since: 1_003_000, missingTeams: ['BLUE'], forMissingTeam: false },
+        pause: {
+          since: 1_003_000,
+          missingTeams: ['BLUE'],
+          forMissingTeam: false,
+          intro: false,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: null,
+        },
       }),
     })
 
@@ -513,7 +611,17 @@ describe('MatchPage', () => {
   it('tells every player that the game is paused because a team is missing', () => {
     renderMatch({
       room: withMatch({
-        pause: { since: 1_003_000, missingTeams: ['BLUE'], forMissingTeam: true },
+        pause: {
+          since: 1_003_000,
+          missingTeams: ['BLUE'],
+          forMissingTeam: true,
+          intro: false,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: null,
+        },
       }),
     })
 
@@ -535,11 +643,11 @@ describe('MatchPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
-    const menu = screen.getByRole('dialog', { name: 'Einstellungen' })
+    const menu = screen.getByRole('dialog', { name: 'Spielleitung' })
     expect(
       within(menu)
         .getAllByRole('tab')
-        .map((tab) => tab.textContent),
+        .map((tab) => tab.querySelector('span')?.textContent),
     ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
     for (const intervention of Object.values(interventions)) {
       expect(intervention).not.toHaveBeenCalled()
@@ -567,7 +675,17 @@ describe('MatchPage', () => {
   it('names both teams in the plural when both are missing', () => {
     renderMatch({
       room: withMatch({
-        pause: { since: 1_003_000, missingTeams: ['RED', 'BLUE'], forMissingTeam: true },
+        pause: {
+          since: 1_003_000,
+          missingTeams: ['RED', 'BLUE'],
+          forMissingTeam: true,
+          intro: false,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: null,
+        },
       }),
     })
 
@@ -579,7 +697,14 @@ describe('MatchPage', () => {
 
 function withTeammateOfBen(): RoomView {
   const [red, blue] = roomInRound.teams
-  const dana = { nickname: 'Dana', admin: false, self: false, connected: true, avatar: ANY_AVATAR }
+  const dana = {
+    nickname: 'Dana',
+    admin: false,
+    self: false,
+    connected: true,
+    avatar: ANY_AVATAR,
+    bot: null,
+  }
   return { ...roomInRound, teams: [red, { ...blue, players: [...blue.players, dana] }] }
 }
 
@@ -598,13 +723,13 @@ function annaMayAnswer(): RoomView {
 }
 
 function withAllowedActions(room: RoomView, allowedActions: RoundAction[]): RoomView {
-  return { ...room, match: { ...room.match!, round: { ...room.match!.round, allowedActions } } }
+  return { ...room, match: { ...room.match!, round: { ...room.match!.round!, allowedActions } } }
 }
 
 function withRound(changes: Partial<RoundView>): RoomView {
   return {
     ...roomInRound,
-    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round, ...changes } },
+    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round!, ...changes } },
   }
 }
 

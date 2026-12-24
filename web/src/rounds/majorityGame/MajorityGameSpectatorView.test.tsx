@@ -145,8 +145,8 @@ describe('the majority game on the TV', () => {
     renderTv(FRIDGE_REVEALED)
 
     const list = screen.getByRole('list', { name: 'Antwortgruppen' })
-    expect(list.style.gridTemplateColumns).toBe('repeat(1, minmax(0px, 1fr))')
-    expect(list.style.gridTemplateRows).toBe('repeat(3, minmax(0px, 11cqmin))')
+    expect(list.style.getPropertyValue('--columns')).toBe('1')
+    expect(list.style.getPropertyValue('--rows')).toBe('3')
   })
 
   it('splits twelve single answers into two columns of six, filled from top to bottom', () => {
@@ -154,8 +154,27 @@ describe('the majority game on the TV', () => {
 
     const list = screen.getByRole('list', { name: 'Antwortgruppen' })
     expect(list).toHaveClass('grid-flow-col')
-    expect(list.style.gridTemplateColumns).toBe('repeat(2, minmax(0px, 1fr))')
-    expect(list.style.gridTemplateRows).toBe('repeat(6, minmax(0px, 11cqmin))')
+    expect(list.style.getPropertyValue('--columns')).toBe('2')
+    expect(list.style.getPropertyValue('--rows')).toBe('6')
+  })
+
+  it('starts a second column earlier on the broad wall, which is less high', () => {
+    renderTv({
+      ...FRIDGE_REVEALED,
+      reveal: {
+        ...FRIDGE_REVEALED.reveal!,
+        groups: ['Milch', 'Butter', 'Ketchup', 'Eier'].map((name, index) => ({
+          ...FRIDGE_REVEALED.reveal!.groups[1],
+          number: index + 1,
+          name,
+        })),
+      },
+    })
+
+    const list = screen.getByRole('list', { name: 'Antwortgruppen' })
+    expect(list.style.getPropertyValue('--columns')).toBe('1')
+    expect(list.style.getPropertyValue('--broad-columns')).toBe('2')
+    expect(list.style.getPropertyValue('--broad-rows')).toBe('2')
   })
 
   it('keeps what does not fit into a shrunken row inside that row', () => {

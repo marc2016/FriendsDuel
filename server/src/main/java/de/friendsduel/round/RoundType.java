@@ -1,5 +1,6 @@
 package de.friendsduel.round;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import java.time.Instant;
@@ -11,6 +12,13 @@ public interface RoundType<S extends Record, R> {
   String id();
 
   String name();
+
+  /**
+   * Short description, lineup and duration that every view shows next to the name; required for
+   * every round type, see docs/rundentypen.md. The cover motif lives in the web app under {@code
+   * web/src/rounds/<id>/cover/}.
+   */
+  RoundTypePresentation presentation();
 
   default boolean offered() {
     return true;
@@ -49,5 +57,76 @@ public interface RoundType<S extends Record, R> {
     return Optional.empty();
   }
 
+  /**
+   * When every device should show a signal by itself, such as the moment to react. The platform
+   * shifts it over pauses like a time limit and gives it to the devices in server time with the
+   * view of the round, without showing it anywhere; while the game is paused it gives nothing.
+   */
+  default Optional<Instant> signalAt(R state) {
+    return Optional.empty();
+  }
+
+  /**
+   * When the result of the current question stops being shown, in round time; empty while no result
+   * is shown. With a room whose admin moves the show on, the platform holds there.
+   */
+  default Optional<Instant> resultEndsAt(R state) {
+    return Optional.empty();
+  }
+
   Optional<Map<Team, Integer>> pointsOnceOver(R state);
+
+  /**
+   * Whether bots take part in rounds of this type. Without, the platform leaves them out of the
+   * round: they are not in {@link RoundStart#teams()} and sit the round out.
+   */
+  default boolean botsCanPlay() {
+    return false;
+  }
+
+  /**
+   * Whether thinking bots, whose moves a language model writes ({@link BotMind}), take part in
+   * rounds of this type. Every type that rule-based bots can play, thinking bots can play too.
+   */
+  default boolean thinkingBotsCanPlay() {
+    return botsCanPlay();
+  }
+
+  /** Whether thinking bots take part in a round with these settings. */
+  default boolean thinkingBotsCanPlay(S settings) {
+    return thinkingBotsCanPlay();
+  }
+
+  /**
+   * The settings for a single player against bots, where bots cannot play with the default ones.
+   */
+  default S settingsAgainstBots() {
+    return defaultSettings();
+  }
+
+  /**
+   * Whether a single player gets something out of a round without opponents, so that the library
+   * can offer to try the game out although bots sit it out.
+   */
+  default boolean playableAlone() {
+    return false;
+  }
+
+  /**
+   * What this bot does next, if anything; only asked when {@link #botsCanPlay()}. The move must
+   * follow from the state alone (draw chance with {@link BotDice}), because the platform asks again
+   * after every change and carries out the move only once its moment has come.
+   */
+  default Optional<BotMove> botMove(R state, Nickname bot, BotLevel level) {
+    return Optional.empty();
+  }
+
+  /**
+   * What this thinking bot does next, if anything; only asked when {@link #thinkingBotsCanPlay()}.
+   * The mind is the language model of the bot's room. Without own rules for thinking bots it moves
+   * like a rule-based one.
+   */
+  default Optional<BotMove> thinkingBotMove(R state, Nickname bot, BotLevel level, BotMind mind) {
+    return botMove(state, bot, level);
+  }
 }

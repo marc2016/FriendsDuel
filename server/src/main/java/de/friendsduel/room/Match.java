@@ -8,9 +8,12 @@ import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.SplittableRandom;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
@@ -19,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public record Match(
     Map<Team, Integer> scores,
     int roundIndex,
-    Round<?> round,
+    @Nullable Round<?> round,
     long seed,
     TurnOrder turnOrder,
     List<Nickname> ready,
@@ -27,7 +30,8 @@ public record Match(
     boolean roundSkipped,
     List<RoundTally> tallies,
     List<ScoreCorrection> corrections,
-    @Nullable UUID evening) {
+    @Nullable UUID evening,
+    List<Integer> order) {
 
   // Evenings saved before they kept their rounds and corrections have none of either; those
   // started before there were accounts have no id and do not count.
@@ -38,28 +42,63 @@ public record Match(
     if (corrections == null) {
       corrections = List.of();
     }
+    // Evenings saved before they kept an order play the playlist from top to bottom; the room
+    // fills that in, since only it knows the length of the playlist.
+    if (order == null) {
+      order = List.of();
+    }
   }
 
+  /** Positions of the playlist in the order they are played: as arranged or as the wheel picks. */
+  static List<Integer> orderOf(int entries, EveningOrder eveningOrder, long seed) {
+    var positions = new ArrayList<Integer>();
+    for (int position = 0; position < entries; position++) {
+      positions.add(position);
+    }
+    if (eveningOrder == EveningOrder.WHEEL) {
+      // A uniform shuffle is a wheel on which every remaining field is equally likely and the
+      // field it lands on leaves the wheel. Drawn once from the chance of the evening, so the
+      // result of every spin is fixed before any wheel turns, and no device can change it.
+      var chance = new SplittableRandom(seed ^ WHEEL_SALT);
+      for (int last = positions.size() - 1; last > 0; last--) {
+        Collections.swap(positions, last, chance.nextInt(last + 1));
+      }
+    }
+    return List.copyOf(positions);
+  }
+
+  private static final long WHEEL_SALT = 0x5EED_0F_3EE1L;
+
+  Match withOrderIfMissing(int entries) {
+    return order.size() == entries ? this : withOrder(orderOf(entries, EveningOrder.FIXED, seed));
+  }
+
+  /** The position in the playlist of the round with this index. */
+  public int positionOf(int roundIndex) {
+    return order.get(roundIndex);
+  }
+
+  // Before the first round the evening stands in the round break that announces it: no round runs
+  // yet, and the next one has the index 0.
   static Match start(
-      PlaylistEntry firstEntry,
-      Map<Team, List<Nickname>> order,
-      Predicate<Nickname> connected,
-      Instant now,
-      long seed,
-      RoundStarter roundStarter) {
-    TurnOrder firstTurnOrder = TurnOrder.fixedAt(order).forNextRound(connected);
+      Map<Team, List<Nickname>> order, Instant now, long seed, List<Integer> positions) {
     return new Match(
         Team.perTeam(team -> 0),
-        0,
-        roundStarter.start(firstEntry, roundStart(0, firstTurnOrder, now, seed)),
+        -1,
+        null,
         seed,
-        firstTurnOrder,
+        TurnOrder.fixedAt(order),
         List.of(),
         Pauses.none(),
         false,
         List.of(),
         List.of(),
-        eveningIdOf(now, seed));
+        eveningIdOf(now, seed),
+        positions);
+  }
+
+  boolean hasARound() {
+    return round != null;
   }
 
   Match withNextRound(
@@ -77,7 +116,8 @@ public record Match(
         false,
         tallies,
         corrections,
-        evening);
+        evening,
+        order);
   }
 
   Match withLateJoiner(Nickname player, Team team) {
@@ -101,6 +141,18 @@ public record Match(
 
   Match pausedAt(Instant now, PauseCause cause) {
     return withPauses(pauses.pausedAt(now, cause));
+  }
+
+  Match inIntroAt(Instant now, List<Greeting> greetings) {
+    return withPauses(pauses.inIntroAt(now, greetings));
+  }
+
+  Match withPauseEndingAt(Instant end, List<Team> missingTeams) {
+    return withPauses(pauses.endingAt(end, missingTeams));
+  }
+
+  Match withPauseCause(PauseCause cause) {
+    return withPauses(pauses.withCause(cause));
   }
 
   Match resumedAt(Instant now, List<Team> missingTeams) {
@@ -127,7 +179,8 @@ public record Match(
         roundSkipped,
         tallies,
         appended(corrections, new ScoreCorrection(roundIndex, team, amount)),
-        evening);
+        evening,
+        order);
   }
 
   Match withRoundSkipped() {
@@ -142,7 +195,8 @@ public record Match(
         true,
         appended(tallies, new RoundTally(roundIndex, Map.of(), true)),
         corrections,
-        evening);
+        evening,
+        order);
   }
 
   boolean takesPartInTheRound(Nickname player) {
@@ -155,6 +209,14 @@ public record Match(
 
   Optional<Instant> wakeUpAt() {
     return round.wakeUpAt().map(pauses::shifted);
+  }
+
+  Optional<Instant> resultEndsAt() {
+    return round.resultEndsAt().map(pauses::shifted);
+  }
+
+  Optional<Instant> signalAt() {
+    return round.signalAt().map(pauses::shifted);
   }
 
   boolean isOver() {
@@ -193,8 +255,10 @@ public record Match(
                 .map(points -> appended(tallies, new RoundTally(roundIndex, points, false)))
                 .orElse(tallies),
             corrections,
-            evening),
-        step.effects());
+            evening,
+            order),
+        step.effects(),
+        step.light() && pointsOfRound.isEmpty());
   }
 
   private Match withTurnOrder(TurnOrder changedTurnOrder, List<Nickname> changedReady) {
@@ -209,7 +273,24 @@ public record Match(
         roundSkipped,
         tallies,
         corrections,
-        evening);
+        evening,
+        order);
+  }
+
+  private Match withOrder(List<Integer> changedOrder) {
+    return new Match(
+        scores,
+        roundIndex,
+        round,
+        seed,
+        turnOrder,
+        ready,
+        pauses,
+        roundSkipped,
+        tallies,
+        corrections,
+        evening,
+        changedOrder);
   }
 
   private Match withPauses(Pauses changedPauses) {
@@ -224,7 +305,8 @@ public record Match(
         roundSkipped,
         tallies,
         corrections,
-        evening);
+        evening,
+        order);
   }
 
   private static <T> List<T> appended(List<T> list, T element) {

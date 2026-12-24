@@ -1,0 +1,274 @@
+# FriendsDuel betreiben
+
+Wie man FriendsDuel auf einem eigenen Rechner oder Server dauerhaft betreibt. Für den Einstieg reicht der [Schnellstart im README](../README.md#selbst-betreiben); hier stehen alle Einzelheiten. Wie man es zum Entwickeln startet, steht in [Entwicklung](entwicklung.md).
+
+## Betrieb per Compose
+
+FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` die Plakatbilder unter `/poster-images/` und die Bilder des Bildzooms unter `/picture-images/` an `server` weiter, und `server` speichert Räume und Plätze in der PostgreSQL-Datenbank im Container `db`. Nur `web` ist von außen erreichbar; `db` hängt allein in einem internen Netz, `server` zusätzlich in einem ausgehenden Netz für TMDB und Wikimedia Commons (siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate) und [Rundentyp „Bildzoom“](#rundentyp-bildzoom)), und die Daten der Datenbank liegen auf einem Volume.
+
+Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht: Die Abbilder von `server` und `web` baut GitHub und legt sie in der GitHub-Registry ab (siehe [Abbilder aus GitHub](#abbilder-aus-github)); Compose lädt sie von dort, für `amd64` und `arm64`, also auch für einen Raspberry Pi. Wer stattdessen selbst bauen will, siehe [Abbilder selbst bauen](#abbilder-selbst-bauen).
+
+1. Im Wurzelverzeichnis des Repositories eine Datei `.env` mit den Einstellungen anlegen (siehe [Einstellungen im Compose-Betrieb](#einstellungen-im-compose-betrieb)). Am einfachsten aus der Vorlage `cp .env.example .env` und dann die Geheimnisse ersetzen. Das Wichtigste sieht so aus:
+
+   ```
+   FRIENDSDUEL_DB_PASSWORD=ein-anderes-langes-geheimnis
+   FRIENDSDUEL_SITE_ADMIN_SECRET=ein-langes-geheimnis
+   FRIENDSDUEL_TEST_ROUND_ENABLED=true
+   FRIENDSDUEL_PORT=8000
+   ```
+
+   Compose liest `.env` von selbst. Die Datei enthält Geheimnisse und gehört nicht ins Repository. Ohne `FRIENDSDUEL_DB_PASSWORD` bricht `docker compose up` mit einer Meldung ab, die die Variable nennt.
+
+2. Abbilder laden und starten:
+
+   ```
+   docker compose pull
+   docker compose up --detach --wait
+   ```
+
+   `--wait` kehrt zurück, sobald alle drei Container bereit sind. Der Server startet erst, wenn die Datenbank bereit ist, und legt beim ersten Start ihre Tabellen an.
+
+3. <http://localhost:8000> öffnen (bzw. die Adresse des Rechners mit dem gewählten Port). Alle Handys und Bildschirme nutzen diese eine Adresse. Den Abend spielt man wie unter [Lokal starten](entwicklung.md#lokal-starten) beschrieben; ohne eingeschaltete Testrunde steht das Umfragebrett zur Auswahl, mit TMDB-Schlüssel auch „Filmplakate“.
+
+Weitere Befehle, ebenfalls im Wurzelverzeichnis:
+
+| Befehl                                                               | Wirkung                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker compose ps`                                                  | Zeigt, ob alle drei Container laufen und bereit sind                                                                                                                                                                                                             |
+| `docker compose logs -f server`                                      | Zeigt die Ausgaben des Servers (`web` für die Oberfläche)                                                                                                                                                                                                        |
+| `docker compose pull` und danach `docker compose up --detach --wait` | Holt die neuesten Abbilder der eingestellten Version und tauscht die Container aus, deren Abbild sich geändert hat. Räume, Plätze und Punktestände bleiben; ein laufender Abend ist danach angehalten, behält seine Restzeit, und der Raum-Admin setzt ihn fort. |
+| `docker compose up --detach --wait --no-deps web`                    | Startet nur die Oberfläche neu. Laufende Spiele bleiben bestehen; die Handys verbinden sich von selbst wieder. Weil dabei kurz alle Verbindungen abreißen, hält ein laufender Abend an, und der Raum-Admin setzt ihn fort.                                       |
+| `docker compose up --detach --wait --no-deps server`                 | Startet nur den Server neu. Räume, Plätze und Punktestände bleiben; ein laufender Abend ist danach angehalten, behält seine Restzeit, und der Raum-Admin setzt ihn fort.                                                                                         |
+| `docker compose down`                                                | Hält alle Container an und entfernt sie. Die Daten bleiben im Volume erhalten.                                                                                                                                                                                   |
+| `docker compose down --volumes`                                      | Wie oben, löscht aber auch alle Räume unwiderruflich                                                                                                                                                                                                             |
+
+Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` die neuen Werte.
+
+### Abbilder aus GitHub
+
+Der Workflow `.github/workflows/build.yml` prüft jeden Pull Request und jeden Push auf `main` mit allen Tests: Server-Tests, Prüfungen der Oberfläche und Browser-Tests laufen als drei Jobs nebeneinander, danach die Compose-Tests gegen die drei Container. Danach baut er die Abbilder für `linux/amd64` und `linux/arm64` und legt sie in der GitHub-Registry ab:
+
+| Abbild                                | Tags                                                                                                |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `ghcr.io/marc2016/friendsduel-server` | `latest` und `sha-<commit>` bei jedem Push auf `main`; `1.2.0` und `1.2` bei einem Git-Tag `v1.2.0` |
+| `ghcr.io/marc2016/friendsduel-web`    | ebenso                                                                                              |
+
+Bei Pull Requests werden die Abbilder nur zur Probe gebaut (für `amd64`) und nicht abgelegt. Eine neue Version entsteht mit einem Git-Tag, etwa `git tag v1.2.0 && git push origin v1.2.0`.
+
+Lädt `docker compose pull` die Abbilder nicht (`denied` oder `unauthorized`), sind die Pakete in der Registry noch privat. Entweder in den Paket-Einstellungen auf GitHub die Sichtbarkeit auf „Public“ stellen oder sich vorher mit einem Token mit dem Recht `read:packages` anmelden: `docker login ghcr.io -u <github-name>`.
+
+### Abbilder selbst bauen
+
+Wer aus dem eigenen Arbeitsstand bauen will, nimmt `compose.build.yaml` dazu. Sie baut beide Abbilder aus diesem Repository und nennt sie `friendsduel-server:local` und `friendsduel-web:local`:
+
+```
+docker compose -f compose.yaml -f compose.build.yaml up --detach --build --wait
+```
+
+Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrigen Befehle dieses Abschnitts gelten dann ebenso, jeweils mit `-f compose.yaml -f compose.build.yaml`; bequemer ist `COMPOSE_FILE=compose.yaml:compose.build.yaml` in `.env`.
+
+### Einstellungen im Compose-Betrieb
+
+| Umgebungsvariable in `.env`              | Standard                  | Wirkung                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `FRIENDSDUEL_DB_PASSWORD`                | keiner, muss gesetzt sein | Passwort, mit dem sich `server` bei der Datenbank in `db` anmeldet. Die Datenbank übernimmt es nur, wenn ihr Volume neu angelegt wird; wer es danach in `.env` ändert, muss es auch in der Datenbank ändern, sonst startet der Server nicht. Für Sonderzeichen gilt dasselbe wie beim Geheimnis für den Admin-Bereich.                                                                                                                           |
+| `FRIENDSDUEL_SITE_ADMIN_SECRET`          | leer                      | Geheimnis für den Admin-Bereich unter `/admin`, siehe [Einstellungen des Betreibers](#einstellungen-des-betreibers). Ohne Geheimnis kann sich niemand anmelden. Umlaute und andere Zeichen außerhalb von ASCII sind erlaubt; `.env` muss dafür als UTF-8 gespeichert sein. Enthält das Geheimnis `$`, `#`, Leerzeichen oder Anführungszeichen, gehört es in einfache Anführungszeichen, etwa `FRIENDSDUEL_SITE_ADMIN_SECRET='Sesam öffne dich'`. |
+| `FRIENDSDUEL_TEST_ROUND_ENABLED`         | `false`                   | Optionaler Startwert: `true` bietet die Testrunde in der Auswahl der Rundentypen an, solange der Hauptadmin sie im Admin-Bereich nie umgeschaltet hat. Danach gilt die dort gespeicherte Einstellung, siehe [Lokal starten](entwicklung.md#lokal-starten).                                                                                                                                                                                       |
+| `FRIENDSDUEL_INTRO_ENABLED`              | `true`                    | `false` schaltet den Einzug über den roten Teppich vor der ersten Runde ab; der Abend beginnt dann sofort mit Runde 1.                                                                                                                                                                                                                                                                                                                           |
+| `FRIENDSDUEL_SHOW_ADVANCE`               | `MANUAL`                  | Wie neue Räume die Show weiterführen: `MANUAL` wartet nach jeder Frage und nach der Begrüßung, bis der Raum-Admin „Weiter“ drückt, `AUTOMATIC` geht von selbst weiter. Der Raum-Admin kann es im Raum-Menü unter „Raum“ jederzeit umstellen.                                                                                                                                                                                                     |
+| `FRIENDSDUEL_THINKINGBOTS_DAILYREQUESTS` | `1000`                    | Höchstzahl der Anfragen der KI-Bots an das Sprachmodell pro Tag, siehe [KI-Bots](#ki-bots).                                                                                                                                                                                                                                                                                                                                                      |
+| `FRIENDSDUEL_PORT`                       | `8000`                    | Port des Rechners, unter dem `web` erreichbar ist                                                                                                                                                                                                                                                                                                                                                                                                |
+| `FRIENDSDUEL_VERSION`                    | `latest`                  | Welche Abbilder Compose aus der GitHub-Registry lädt: `latest` ist der neueste Stand von `main`, eine Versionsnummer wie `1.2.0` oder `1.2` hält den Betrieb auf einer Version fest.                                                                                                                                                                                                                                                             |
+| `FRIENDSDUEL_TMDB_API_KEY`               | leer                      | Optionaler Startwert für den API-Schlüssel von TMDB, siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand. Leer oder nicht gesetzt gilt wie kein Schlüssel. Der Startwert wird nicht bei TMDB geprüft.                                                                                           |
+
+Ablageort der Daten: Räume, Plätze, der Fragenkatalog und der Katalog von „Wer bin ich?“ liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
+
+Der Fragenkatalog besteht aus den Tabellen `categories` (Kategorien mit Anzeigenamen und Reihenfolge), `questions` (eine Zeile je Frage: Kategorie, ob sie eingeschaltet ist, und in `content` Fragetext und Antworten mit Punkten und Synonymen) und `question_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server ihn mit 400 Startfragen in 8 Kategorien an; spätere Starts und Updates setzen ihn nicht zurück. Bis es eine Pflege-Seite gibt, lassen sich Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
+
+```
+docker compose exec -T db psql -U friendsduel -d friendsduel -c "UPDATE questions SET enabled = false WHERE id = 'q0001'"
+```
+
+Eine Frage, die gegen die Regeln für Fragen verstößt oder deren `content` sich nicht lesen lässt, bleibt in der Datenbank, wird aber nicht verwendet; das Log des Servers (`docker compose logs server`) nennt sie mit Kennung und Grund.
+
+Die Mehrheitsfragen für „Mehrheit gewinnt“ liegen ebenso in der Datenbank, in den Tabellen `majority_packs` (Pakete mit Anzeigenamen und Reihenfolge), `majority_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, Schwierigkeit und wahrscheinliche Antworten mit Anteil und Formen) und `majority_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 586 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE majority_questions SET enabled = false WHERE id = 'maj-al-0001'`, und ungültige Fragen nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Mehrheitsfragen samt ihrer Nutzung.
+
+Die Schätzfragen für das „Schätzduell“ liegen in den Tabellen `estimation_packs` (Pakete mit Anzeigenamen und Reihenfolge), `estimation_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, richtige Zahl, Einheit, Quelle, Stand und Schwierigkeit) und `estimation_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 806 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE estimation_questions SET enabled = false WHERE id = 'est-de-0001'`, und ungültige Fragen nennt das Log. Die Sicherung per `pg_dump` unten umfasst die Schätzfragen samt ihrer Nutzung.
+
+Der Katalog von „Wer bin ich?“ besteht ebenso aus den Tabellen `whoami_packs` (Pakete mit Anzeigenamen und Reihenfolge), `whoami_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, und in `content` Begriff, Kategorie, Schwierigkeit, gültige Formen und Eigenschaften) und `whoami_usage` (wann jeder Begriff zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server ihn mit 1.030 geprüften Begriffen in 5 Paketen an; spätere Starts und Updates setzen ihn nicht zurück. Begriffe lassen sich wie Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
+
+```
+docker compose exec -T db psql -U friendsduel -d friendsduel -c "UPDATE whoami_terms SET enabled = false WHERE id = 'wer-pr-0001'"
+```
+
+Ein Begriff, der gegen die Regeln für Begriffe verstößt oder dessen `content` sich nicht lesen lässt, bleibt in der Datenbank, wird aber nicht verwendet; das Log des Servers nennt ihn mit Kennung und Grund.
+
+Die Wortpaare für „Undercover“ liegen ebenso in der Datenbank, in den Tabellen `undercover_packs` (Pakete mit Anzeigenamen und Reihenfolge), `undercover_pairs` (eine Zeile je Paar: Paket, ob es eingeschaltet ist, und in `content` Wort der Mehrheit, Wort des Spions und Schwierigkeit) und `undercover_usage` (wann jedes Paar zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit den 461 geprüften Paaren in 5 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE undercover_pairs SET enabled = false WHERE id = 'uc-et-0001'`, und ungültige Paare nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Wortpaare samt ihrer Nutzung.
+
+Die Karten für „Tabu“ liegen ebenso in der Datenbank, in den Tabellen `taboo_packs` (Pakete mit Anzeigenamen und Reihenfolge), `taboo_cards` (eine Zeile je Karte: Paket, ob sie eingeschaltet ist, und in `content` Begriff, richtige Varianten, fünf verbotene Wörter mit ihren Wortformen und Schwierigkeit) und `taboo_usage` (wann jede Karte zuletzt gezogen wurde und wie oft). Beim ersten Start legt der Server sie mit 1.293 geprüften Karten in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE taboo_cards SET enabled = false WHERE id = 'tab-al-0001'`, und ungültige Karten nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Karten samt ihrer Nutzung.
+
+Die Kategorien von „Stadt, Land, Fluss“ liegen ebenso in der Datenbank, in den Tabellen `word_packs` (Pakete mit Anzeigenamen und Reihenfolge), `word_categories` (eine Zeile je Kategorie: Paket, Reihenfolge, ob sie eingeschaltet ist, und in `content` Name, Beschreibung und je Buchstabe die bekannten Antworten mit ihren gültigen Formen) und `word_category_usage` (wann jede Kategorie zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 21 geprüften Kategorien und 3.369 Antworten in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE word_categories SET enabled = false WHERE id = 'slf-kl-stadt'`, und ungültige Kategorien nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Kategorien samt ihrer Nutzung.
+
+Der Bildkatalog für den „Bildzoom“ liegt ebenso in der Datenbank, in den Tabellen `picture_packs` (Pakete mit Anzeigenamen und Reihenfolge), `pictures` (eine Zeile je Bild: Paket, ob es eingeschaltet ist, und in `content` Lösung, richtige, zu allgemeine und verwechselte Antworten, Schwierigkeit, Commons-Datei, Urheber, Lizenz und Verweis auf den Lizenztext) und `picture_usage` (wann jedes Bild zuletzt gezeigt wurde und wie oft). Beim ersten Start legt der Server ihn mit 558 geprüften Bildern in 5 Paketen an; spätere Starts und Updates setzen ihn nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE pictures SET enabled = false WHERE id = 'pic-ti-0001'`, und ungültige Bilder, etwa unter einer nicht erlaubten Lizenz, nennt das Log. Die Bilddateien selbst liegen nicht in der Datenbank. Die Sicherung per `pg_dump` unten umfasst den Bildkatalog samt seiner Nutzung.
+
+Die Fragen des „Bluff-Quiz“ liegen ebenso in der Datenbank, in den Tabellen `bluff_packs` (Pakete mit Anzeigenamen und Reihenfolge), `bluff_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, richtige Antwort, gleichwertige Formen, Köder, Quelle und Schwierigkeit) und `bluff_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 432 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE bluff_questions SET enabled = false WHERE id = 'bl-sp-0001'`, und ungültige Fragen nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Bluff-Fragen samt ihrer Nutzung.
+
+Die Begriffe für „Zeichnen & Raten“ liegen ebenso in der Datenbank, in den Tabellen `drawing_packs` (Pakete mit Anzeigenamen und Reihenfolge), `drawing_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, Schwierigkeit und in `content` Begriff, Varianten, die als richtig gelten, und „knapp daneben“-Tipps) und `drawing_usage` (wann jeder Begriff zuletzt gezeichnet wurde und wie oft). Beim ersten Start legt der Server sie mit 663 geprüften Begriffen in 6 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE drawing_terms SET enabled = false WHERE id = 'draw-ti-0001'`, und ungültige Begriffe nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Zeichenbegriffe samt ihrer Nutzung.
+
+Die Skalen für „Gleiche Welle“ liegen ebenso in der Datenbank, in den Tabellen `wavelength_packs` (Pakete mit Anzeigenamen und Reihenfolge), `wavelength_scales` (eine Zeile je Skala: Paket, ob sie eingeschaltet ist, und in `content` die beiden Enden und fünf Beispielhinweise von links nach rechts, die Bots benutzen) und `wavelength_usage` (wann jede Skala zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 310 geprüften Skalen in 5 Paketen an; spätere Starts und Updates setzen eigene Änderungen nicht zurück.
+
+Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
+
+```
+docker compose exec -T db pg_dump --clean --if-exists -U friendsduel friendsduel > friendsduel.sql
+```
+
+Zum Wiederherstellen den Server anhalten, die Sicherung einspielen und den Server wieder starten:
+
+```
+docker compose stop server
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel < friendsduel.sql
+docker compose start server
+```
+
+Die Sicherung umfasst auch den Fragenkatalog samt der Angaben, wann welche Frage gestellt wurde, den Katalog von „Wer bin ich?“ samt der Angaben, wann welcher Begriff gespielt wurde, die Lieder des Musikquiz (ohne Hörproben), und die Einstellungen des Admin-Bereichs, darunter einen dort gespeicherten TMDB-Schlüssel im Klartext; eine Sicherung gehört deshalb nicht in fremde Hände. Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr, und Änderungen am Fragenkatalog seit der Sicherung sind verloren. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
+
+Eine Sicherung von vor dem Update auf die Version mit Fragenkatalog löscht beim Einspielen nur die Tabellen, die sie selbst enthält. Die Tabellen des Fragenkatalogs bleiben dann zurück, während die Datenbank wieder als Stand ohne Fragenkatalog gilt, und der nächste Start des Servers scheitert beim Anlegen des Katalogs. Deshalb nach dem Einspielen einer solchen Sicherung und vor `docker compose start server` die Tabellen des Katalogs löschen; der Server legt ihn beim Start mit den Startfragen neu an:
+
+```
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel -c "DROP TABLE question_usage, questions, categories"
+```
+
+Für eine Sicherung von vor der Version mit „Wer bin ich?“ gilt dasselbe für dessen Katalog:
+
+```
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel -c "DROP TABLE whoami_usage, whoami_terms, whoami_packs"
+```
+
+Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Servers gespeichert hat: `FRIENDSDUEL_DB_PASSWORD` in `.env` eintragen und `docker compose pull` sowie `docker compose up --detach --wait` ausführen. Vorhandene Räume und Plätze werden dabei nicht übernommen, das Spiel beginnt ohne Räume. Das alte Volume wird nicht mehr eingebunden, bleibt aber liegen; wer nicht zur alten Version zurückkehren will, entfernt es mit:
+
+```
+docker volume rm friendsduel_data
+```
+
+Die Sperre nach Fehlanmeldungen im Admin-Bereich trifft im Compose-Betrieb nur das Gerät, das sie ausgelöst hat: `web` hängt die Adresse des Geräts an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, sieht der Server dessen Adresse als die des Geräts, und eine Sperre trifft alle, die über diesen Proxy kommen.
+
+### Rundentyp „Filmplakate“
+
+Der Rundentyp „Filmplakate“ holt Filme und Plakate von [TMDB](https://www.themoviedb.org) und erscheint nur, wenn ein TMDB-Schlüssel eingerichtet ist. So schaltet man ihn ein:
+
+1. Bei TMDB ein kostenloses Konto anlegen und unter Einstellungen → API (<https://www.themoviedb.org/settings/api>) einen API-Schlüssel beantragen. Der API-Schlüssel (v3) und das Lesezugriffs-Token (v4) gehen beide.
+2. Als Hauptadmin unter `/admin` anmelden und den Schlüssel im Abschnitt „Einstellungen“ eintragen und speichern. Der Server fragt einmal bei TMDB nach, ob der Schlüssel gilt, und speichert ihn nur dann. Lehnt TMDB ihn ab, steht am Feld „TMDB hat diesen Schlüssel nicht angenommen.“; ist TMDB nicht erreichbar, steht dort „TMDB ist gerade nicht erreichbar. Der Schlüssel wurde nicht gespeichert.“, und in beiden Fällen bleibt der bisherige Stand. Leerzeichen am Anfang und Ende zählen nicht.
+3. „Filmplakate“ steht sofort in der Auswahl der Rundentypen, ohne Neustart, auch in einem schon geöffneten Einstellungsmenü.
+
+Ein eingerichteter Schlüssel lässt sich dort jederzeit durch einen anderen ersetzen, der ebenso geprüft wird, oder mit „Entfernen“ entfernen; danach bietet keine Lobby „Filmplakate“ mehr an, und der Server stellt keine neuen Anfragen an die TMDB-API mehr. Einträge „Filmplakate“, die schon in einer Playlist stehen, bleiben dort.
+
+Alternativ trägt man den Schlüssel als Startwert in `.env` ein, etwa `FRIENDSDUEL_TMDB_API_KEY=0123456789abcdef`, und führt `docker compose up --detach --wait` aus. Der Startwert wird nicht geprüft und gilt nur, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach wirkt eine Änderung in `.env` nicht mehr, auch nicht nach einem Neustart.
+
+Mit Schlüssel verbindet sich `server` von selbst mit `api.themoviedb.org`: Er lädt beim Start einen Vorrat bekannter Filme, erneuert ihn täglich und versucht es nach einem Fehler alle 5 Minuten wieder. Dafür hängt `server` zusätzlich am Netz `egress`, das ins Internet führt; `db` bleibt allein im internen Netz, und von außen erreichbar ist weiterhin nur `web`. Ohne Schlüssel baut der Server keine Verbindung nach außen auf, außer für die Plakatbilder einer Runde „Filmplakate“, die beim Entfernen des Schlüssels schon lief (über `image.tmdb.org`, ohne Schlüssel); sonst ist das Netz `egress` nur angelegt. Lehnt TMDB den Schlüssel später ab, etwa einen ungeprüften Startwert oder einen bei TMDB widerrufenen Schlüssel, oder ist TMDB nicht erreichbar, steht das in `docker compose logs server`, beim abgelehnten Schlüssel mit dem Hinweis, ihn im Admin-Bereich zu ersetzen; eine Runde „Filmplakate“ zeigt dann allen kurz „Gerade können keine Filmplakate geladen werden.“ und endet ohne Punkte, und der Abend geht weiter.
+
+Die Daten der API sind für nicht kommerzielle Nutzung frei, wenn TMDB als Quelle genannt wird. Wer seinen Schlüssel einträgt, stimmt selbst den [Nutzungsbedingungen von TMDB](https://www.themoviedb.org/api-terms-of-use) zu. FriendsDuel nennt die Quelle bei den Einstellungen des Rundentyps, in der Fußzeile des Fernsehers und auf den Handys mit dem Hinweis „Diese Anwendung verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.“
+
+Wird der Schlüssel entfernt, spielt eine Runde „Filmplakate“, die schon läuft, ihre schon gewählten Plakate zu Ende und vergibt die Punkte wie sonst; ihre Plakatbilder erscheinen weiter, und muss der Server eines davon neu laden, nimmt er statt eines Plakats ohne Schrift das normale Plakat. Eine Runde „Filmplakate“, die erst danach beginnt, zeigt allen kurz „Gerade können keine Filmplakate geladen werden.“ und endet ohne Punkte, und der Abend geht weiter. Räume mit einer Runde „Filmplakate“ in der Playlist überstehen auch einen Neustart ohne Schlüssel wie jeder andere Raum: Sie sind unter ihrem Code da, ihre Spieler kehren auf ihre Plätze zurück, und die Runde steht weiter in der Playlist.
+
+### Rundentyp „Musikquiz“
+
+Das Musikquiz spielt Hörproben von [Deezer](https://www.deezer.com) und ist deshalb zunächst ausgeschaltet. Der Hauptadmin schaltet es unter `/admin` im Abschnitt „Einstellungen“ mit dem Schalter „Musikquiz“ ein und stimmt damit für seinen Betrieb den [Nutzungsbedingungen der Deezer-API](https://developers.deezer.com/guidelines) zu. Einen Schlüssel braucht es nicht. Alternativ gilt der Startwert `FRIENDSDUEL_MUSIC_QUIZ_ENABLED=true` in `.env`, solange der Hauptadmin den Schalter nie umgelegt hat.
+
+Die Lieder stehen in der Datenbank (Tabellen `music_packs`, `music_songs`, `music_usage`) und kommen mit jeder Sicherung mit, die Hörproben nicht: Jedes Lied kennt seine Nummer bei Deezer (`music_songs.deezer_track_id`); fehlt sie, sucht der Server beim ersten Spielen über die Suche von Deezer die Originalaufnahme und merkt sich die Nummer. Er lädt die Hörprobe (30 Sekunden MP3) und das Cover bei jeder Runde neu. Er schneidet daraus die Ausschnitte und reicht sie unter `/music-snippets/` und `/music-covers/` über `web` an die Geräte weiter; die Geräte sprechen nie selbst mit Deezer, nur der Link „Deezer“ in der Auflösung führt dorthin. Dafür verbindet sich `server` über das Netz `egress` mit `api.deezer.com` und den Servern, auf denen Deezer die Hörproben ablegt.
+
+Hat Deezer zu einem Lied keine Hörprobe, nimmt der Server ein anderes und lässt dieses Lied 30 Tage lang aus. Ist Deezer beim Start einer Runde nicht erreichbar, zeigt die Runde allen kurz „Gerade können keine Hörproben geladen werden.“ und endet ohne Punkte, und der Abend geht weiter. Wird der Schalter ausgeschaltet, spielt eine laufende Runde zu Ende; danach bietet keine Lobby das Musikquiz mehr an, Einträge in einer Playlist bleiben stehen.
+
+### Rundentyp „Bildzoom“
+
+Der „Bildzoom“ zeigt Bilder von [Wikimedia Commons](https://commons.wikimedia.org) und braucht keinen Schlüssel. Der Server lädt die Bilder einer Runde beim Start von `upload.wikimedia.org` (als Vorschaubild mit 1.280 Bildpunkten Breite), hält einige im Speicher, schneidet jede Zoomstufe selbst zu und gibt sie nur über versiegelte Adressen unter `/picture-images/` an die Geräte. So kann kein Gerät vorab ein größeres Bild oder den Dateinamen lesen. Dafür hängt `server` am Netz `egress`. Ist Commons nicht erreichbar, wird ein einzelnes Bild übersprungen; geht gar keines, zeigt die Runde allen kurz „Gerade können keine Bilder geladen werden.“ und endet ohne Punkte.
+
+Im Katalog stehen nur Bilder unter einer freien Lizenz, die Zeigen und Bearbeiten erlaubt: gemeinfrei, CC0, CC BY und CC BY-SA. Nach jedem Bild nennt die Auflösung Urheber, Lizenz mit Verweis, „Ausschnitt“ und die Dateiseite auf Commons; während der Runde steht „Bilder: Wikimedia Commons“ im Fuß, und die Einstellungen des Rundentyps nennen die Quelle. Die Angaben im Katalog wurden einmalig mit `scripts/bildzoom-commons.py` aus Commons übernommen, der Startbestand mit `scripts/bildzoom-startbestand.py` erzeugt.
+
+### Musik und Klänge im Studio
+
+Der Fernseher spielt in der Rundenpause leise Talkshow-Musik, Applaus bei Punkten und ein
+Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien liegen fertig unter
+`web/public/sounds/` und brauchen im Betrieb weder Schlüssel noch Netz:
+
+| Datei                 | Herkunft                                                                         |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `talk-show-music.mp3` | erzeugt mit Google Lyria über die Gemini API (enthält ein SynthID-Wasserzeichen) |
+| `applause.mp3`        | erzeugt mit Google Lyria, auf 3,5 Sekunden gekürzt                               |
+| `camera-move.mp3`     | selbst synthetisiert mit `docs/ui-vorschlaege/studio-raum/klang.py`              |
+
+Der Fernseher lädt sie erst, wenn der Ton an ist. Fehlt eine Datei, bleibt es bei den einfachen
+Tönen.
+
+### KI-Bots
+
+Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin KI-Bots dazuholen: „Quiz-Ass“, „Spaßvogel“ und „Bluffer“. Hinter ihnen steht ein Sprachmodell. Es denkt in diesen Spielen:
+
+| Spiel              | Was das Sprachmodell übernimmt                                                                                        |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Wer bin ich?       | Fragen stellen, raten und Fragen anderer beantworten                                                                  |
+| Undercover         | Hinweise geben, abstimmen und als Spion raten                                                                         |
+| Stadt, Land, Fluss | Wörter schreiben                                                                                                      |
+| Bluff-Quiz         | Bluffs erfinden und für die Antwort stimmen, die es für echt hält                                                     |
+| Tabu               | Begriffe erklären und raten, nur bei getippten Hinweisen; bei gesprochenen setzen sie aus                             |
+| Zeichnen & Raten   | zeichnen und Zeichnungen erkennen; fürs Erkennen muss das Modell Bilder verstehen                                     |
+| Bildzoom           | den Ausschnitt ansehen, den alle sehen, und buzzern, sobald es etwas erkennt; braucht ein Modell, das Bilder versteht |
+| Umfragebrett       | die häufigsten Antworten nennen, ohne das Brett zu kennen                                                             |
+| Schätzduell        | schätzen, ohne die Zahl zu kennen                                                                                     |
+| Mehrheit gewinnt   | sagen, was die meisten antworten                                                                                      |
+| Gleiche Welle      | Hinweise geben, den Zeiger stellen und die Seite tippen                                                               |
+
+In den übrigen Spielen, in denen Bots mitspielen, folgen sie festen Regeln wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass): Dort zählen Reaktion, Bewegung, Sehen oder Hören, und ein Sprachmodell braucht für jeden Zug einige Sekunden.
+
+Das Sprachmodell kommt entweder vom Raum-Admin, nur für seinen Raum, oder vom Hauptadmin für alle Räume. Hat ein Raum einen eigenen Schlüssel, gilt dieser.
+
+#### Schlüssel eines Raums
+
+Der Raum-Admin trägt ihn in den Einstellungen des Raums unter „Spieler“ bei „KI-Schlüssel“ ein. Das geht auch, wenn der Hauptadmin kein Sprachmodell eingerichtet oder den Schalter „KI-Bots“ ausgeschaltet hat. Zur Wahl stehen:
+
+| Anbieter           | Vorgeschlagenes Modell | Adresse                                                   |
+| ------------------ | ---------------------- | --------------------------------------------------------- |
+| OpenAI (ChatGPT)   | `gpt-6-luna`           | `https://api.openai.com/v1`                               |
+| Anthropic (Claude) | `claude-haiku-5-5`     | `https://api.anthropic.com/v1`                            |
+| Google (Gemini)    | `gemini-flash-latest`  | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Mistral            | `mistral-small-latest` | `https://api.mistral.ai/v1`                               |
+
+- Für jeden Anbieter lässt sich ein Schlüssel speichern; die Bots benutzen den zuletzt gespeicherten oder den mit „Benutzen“ gewählten. Das Modell lässt sich ändern.
+- Vor dem Speichern stellt der Server dem Anbieter mit dem Schlüssel eine winzige Frage. Lehnt er ab, wird nichts gespeichert.
+- Der Schlüssel geht nur an die feste Adresse seines Anbieters. Der Server zeigt ihn niemandem, auch dem Raum-Admin nicht, und schreibt ihn in kein Log. Wechselt der Raum-Admin, kann der neue den Schlüssel benutzen, ersetzen und entfernen, aber nicht lesen.
+- Er steht wie die anderen Schlüssel im Klartext in der Datenbank (Tabelle `room_ai_keys`) und damit in jeder Sicherung. Mit dem Raum wird er gelöscht.
+- Die Höchstzahl der Anfragen pro Tag zählt für jeden Raum mit eigenem Schlüssel für sich. Die Kosten rechnet der Anbieter mit dem Inhaber des Schlüssels ab.
+- Der Server muss die Adressen erreichen können.
+
+#### Sprachmodell für alle Räume
+
+1. Ein Sprachmodell mit OpenAI-kompatibler Schnittstelle (`POST <Adresse>/chat/completions`) wählen, etwa einen gehosteten Dienst oder ein eigenes [Ollama](https://ollama.com) (`http://<rechner>:11434/v1`).
+2. Als Hauptadmin unter `/admin` im Abschnitt „Einstellungen“ bei „Sprachmodell für KI-Bots“ Adresse, Modell und, wenn der Dienst einen verlangt, den API-Schlüssel eintragen und speichern. Ein leeres Schlüsselfeld behält den gespeicherten Schlüssel; „Entfernen“ löscht Adresse, Modell und Schlüssel.
+3. Den Schalter „KI-Bots“ einschalten. Erst dann bieten auch die Lobbys ohne eigenen Schlüssel die KI-Bots an.
+
+Der Server spricht das Modell über [Spring AI](https://docs.spring.io/spring-ai/reference/) an und baut den Zugang aus den gespeicherten Einstellungen, sobald sie sich ändern; ein Neustart ist nicht nötig. Er schickt dem Modell nur die Spielregeln, was der Bot gerade sehen darf, und die Anzeigenamen der Mitspieler, nie andere Daten. Bei „Zeichnen & Raten“ gehört dazu die Zeichnung als Bild, nach dem 1., 3., 6., 10. und so weiter Strich, beim „Bildzoom“ der gezeigte Ausschnitt in jeder vierten Zoomstufe. Filmplakate bekommt das Modell nicht: TMDB behält sich in seinen Nutzungsbedingungen den Einsatz seiner Inhalte in KI-Anwendungen vor. Jede Frage geht einmal hinaus; die Antwort bleibt im Speicher. Antwortet das Modell nicht innerhalb von 15 Sekunden, ist die Antwort leer oder berührt sie die Themen, die FriendsDuel ausspart, nimmt der Bot einen einfachen Zug ohne Modell, damit keine Runde hängt. Pro Tag (UTC) stellt der Server höchstens `friendsduel.thinking-bots.daily-requests` Anfragen, danach spielen KI-Bots bis Mitternacht ohne Modell weiter. Der Schlüssel steht wie der TMDB-Schlüssel im Klartext in der Datenbank und damit in jeder Sicherung. Die Kosten eines gehosteten Dienstes trägt, wer ihn einträgt.
+
+## Einstellungen des Betreibers
+
+| Einstellung                                | Umgebungsvariable                        | Standard                                          | Wirkung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------ | ---------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `friendsduel.site-admin.secret`            | `FRIENDSDUEL_SITE_ADMIN_SECRET`          | leer                                              | Geheimnis, mit dem sich der Hauptadmin unter `/admin` anmeldet. Ohne Geheimnis kann sich niemand anmelden. Nach 5 falschen Geheimnissen hintereinander lehnt der Server weitere Versuche von derselben Netzadresse 5 Minuten lang ab; als Netzadresse zählt die zuletzt in `X-Forwarded-For` angehängte, wenn die Verbindung vom vertrauenswürdigen Proxy kommt, sonst die der Verbindung.                                                                                                                 |
+| `friendsduel.trusted-proxy`                | `FRIENDSDUEL_TRUSTED_PROXY`              | `localhost`                                       | Name oder Adresse des Proxys, dessen Angabe in `X-Forwarded-For` der Server glaubt. Lokal ist das der Entwicklungsserver der Oberfläche, im Compose-Betrieb der Container `web`. Von jedem anderen Absender zählt die Adresse der Verbindung, eine mitgeschickte Angabe wird übergangen. Der Name wird bei jeder Anmeldung neu aufgelöst; das Server-Abbild schaltet dafür den DNS-Zwischenspeicher der JVM ab (`-Dsun.net.inetaddr.ttl=0`), damit ein neu erstelltes `web` mit neuer Adresse sofort gilt. |
+| `friendsduel.test-round.enabled`           | `FRIENDSDUEL_TEST_ROUND_ENABLED`         | `false`                                           | Optionaler Startwert für die Testrunde („wer zuerst buzzert, bekommt die Punkte“), die nur der Prüfung der Plattform dient. `true` bietet sie in der Auswahl der Rundentypen an, solange der Hauptadmin sie im Admin-Bereich nie umgeschaltet hat; danach gilt die dort gespeicherte Einstellung, siehe [Lokal starten](entwicklung.md#lokal-starten).                                                                                                                                                     |
+| `friendsduel.intro.enabled`                | `FRIENDSDUEL_INTRO_ENABLED`              | `true`                                            | Spielt vor der ersten Runde eines Abends den Einzug der Gäste über den roten Teppich. Die Tests schalten ihn ab.                                                                                                                                                                                                                                                                                                                                                                                           |
+| `friendsduel.break.way-back`               | `FRIENDSDUEL_BREAK_WAY_BACK`             | `3s`                                              | Wie lange nach „Fortsetzen“ alle Figuren aus der Talkshow-Ecke zurückgehen, bevor die Zeiten weiterlaufen. Die Szene im Browser ist auf 3 Sekunden ausgelegt; die Server-Tests setzen `0s`.                                                                                                                                                                                                                                                                                                                |
+| `friendsduel.show.advance`                 | `FRIENDSDUEL_SHOW_ADVANCE`               | `MANUAL`                                          | Standard der Raum-Einstellung „Automatisch weiter“: `MANUAL` (aus) wartet nach jeder Frage und nach der Begrüßung auf „Weiter“ des Raum-Admins, `AUTOMATIC` (an) geht von selbst weiter. Die Tests stellen `AUTOMATIC` ein.                                                                                                                                                                                                                                                                                |
+| `friendsduel.tmdb.api-key`                 | `FRIENDSDUEL_TMDB_API_KEY`               | leer                                              | Optionaler Startwert für den API-Schlüssel (v3) oder das Lesezugriffs-Token (v4) von TMDB. Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand, auch „kein Schlüssel“. Nur mit Schlüssel bietet der Server den Rundentyp „Filmplakate“ an und verbindet sich mit TMDB; ein leerer Wert gilt wie keiner. Siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate).                                                   |
+| `friendsduel.thinking-bots.daily-requests` | `FRIENDSDUEL_THINKINGBOTS_DAILYREQUESTS` | `1000`                                            | Höchstzahl der Anfragen der KI-Bots an das Sprachmodell pro Tag (UTC), für die ganze Seite und für jeden Raum mit eigenem Schlüssel getrennt. Siehe [KI-Bots](#ki-bots).                                                                                                                                                                                                                                                                                                                                   |
+| `friendsduel.ai-providers.test-url`        | `FRIENDSDUEL_AIPROVIDERS_TESTURL`        | leer                                              | Nur für Tests: eine Adresse, die alle Anbieter der KI-Schlüssel nachbildet. Im Betrieb nicht setzen.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `friendsduel.music-quiz.enabled`           | `FRIENDSDUEL_MUSIC_QUIZ_ENABLED`         | `false`                                           | Optionaler Startwert für den Schalter „Musikquiz“. Er gilt, solange der Hauptadmin den Schalter im Admin-Bereich nie umgelegt hat. Siehe [Rundentyp „Musikquiz“](#rundentyp-musikquiz).                                                                                                                                                                                                                                                                                                                    |
+| `friendsduel.deezer.base-url`              | `FRIENDSDUEL_DEEZER_BASE_URL`            | `https://api.deezer.com`                          | Nur für Tests: Basisadresse der Deezer-API, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen.                                                                                                                                                                                                                                                                                                                                                                                       |
+| `friendsduel.tmdb.api-url`                 | `FRIENDSDUEL_TMDB_API_URL`               | `https://api.themoviedb.org/3`                    | Nur für Tests: Basisadresse der TMDB-API, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen.                                                                                                                                                                                                                                                                                                                                                                                         |
+| `friendsduel.tmdb.image-url`               | `FRIENDSDUEL_TMDB_IMAGE_URL`             | `https://image.tmdb.org/t/p`                      | Nur für Tests: Basisadresse der Plakatbilder von TMDB, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen.                                                                                                                                                                                                                                                                                                                                                                            |
+| `friendsduel.commons.upload-url`           | `FRIENDSDUEL_COMMONS_UPLOAD_URL`         | `https://upload.wikimedia.org/wikipedia/commons/` | Nur für Tests: Basisadresse der Bilddateien von Wikimedia Commons, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen.                                                                                                                                                                                                                                                                                                                                                                |
+
+Zum Beispiel lokal mit eingeschalteter Testrunde und eingerichtetem Admin-Bereich, in `server/`:
+
+```
+FRIENDSDUEL_TEST_ROUND_ENABLED=true FRIENDSDUEL_SITE_ADMIN_SECRET=geheim ./mvnw spring-boot:run
+```

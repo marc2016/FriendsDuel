@@ -266,6 +266,21 @@ class SurveyBoardCorrectionTest {
   }
 
   @Test
+  void theResultOfAQuestionEndsWithTheLastUncoveredAnswerAndNotBefore() {
+    questions = 1;
+    SurveyBoard resolution =
+        judged(
+            blueStealingWith39InThePot(), answer(CEM, "Fenster putzen", STEALING.plusSeconds(20)));
+    SurveyBoard lastStep = resolvedUntil(resolution, SurveyBoardPhase.REVEAL);
+    assertThat(surveyBoard.resultEndsAt(lastStep)).isEmpty();
+    while (viewOf(lastStep).slots().stream().anyMatch(slot -> !slot.revealed())) {
+      lastStep = handled(lastStep, new WakeUp(surveyBoard.wakeUpAt(lastStep).orElseThrow()));
+    }
+
+    assertThat(surveyBoard.resultEndsAt(lastStep)).isEqualTo(surveyBoard.wakeUpAt(lastStep));
+  }
+
+  @Test
   void acceptingBensAnswerWithSlot1WhichWasAlreadyRevealedIsRejected() {
     SurveyBoard benStruck =
         handled(redInControlAfterAnnaFoundTheTopAnswer(), answer(BEN, "Morgenkaffee", TEAM_PLAY));

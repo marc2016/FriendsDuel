@@ -131,6 +131,20 @@ export function useSiteAdminConnection() {
     (enabled: boolean) => send({ type: 'switchTestRound', enabled }),
     [send],
   )
+  const switchMusicQuiz = useCallback(
+    (enabled: boolean) => send({ type: 'switchMusicQuiz', enabled }),
+    [send],
+  )
+  const saveLanguageModel = useCallback(
+    (url: string, model: string, apiKey: string) =>
+      send({ type: 'saveLanguageModel', url, model, apiKey }),
+    [send],
+  )
+  const removeLanguageModel = useCallback(() => send({ type: 'removeLanguageModel' }), [send])
+  const switchThinkingBots = useCallback(
+    (enabled: boolean) => send({ type: 'switchThinkingBots', enabled }),
+    [send],
+  )
 
   return {
     rooms,
@@ -148,5 +162,9 @@ export function useSiteAdminConnection() {
     saveTmdbApiKey,
     removeTmdbApiKey,
     switchTestRound,
+    switchMusicQuiz,
+    saveLanguageModel,
+    removeLanguageModel,
+    switchThinkingBots,
   }
 }

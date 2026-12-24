@@ -17,7 +17,23 @@ class RoomLookAcceptanceTest {
   @LocalServerPort private int port;
 
   @Test
-  void theRoomAdminChoosesComicPopAndTheTvAndAllThreePhonesShowIt() throws Exception {
+  void aNewRoomIsInPixelOnThePhonesTheTvAndTheJoinPage() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var tv = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+
+      assertThat(ben.joinRoom(code, "Ben", "BLUE").get("look").asString()).isEqualTo("pixel");
+      assertThat(tv.watchRoom(code).get("look").asString()).isEqualTo("pixel");
+      JsonNode found = visitor.findRoom(code);
+      assertThat(found.get("type").asString()).isEqualTo("roomFound");
+      assertThat(found.get("look").asString()).isEqualTo("pixel");
+    }
+  }
+
+  @Test
+  void theRoomAdminChoosesTheAnimatedLookAndTheTvAndAllThreePhonesShowIt() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
         var cleo = BrowserConnection.open(port);
@@ -29,10 +45,10 @@ class RoomLookAcceptanceTest {
       skipViews(2, anna);
       skipViews(1, ben);
 
-      anna.setRoomLook("comic-pop");
+      anna.setRoomLook("animated");
 
       for (var device : new BrowserConnection[] {anna, ben, cleo, tv}) {
-        assertThat(device.nextView().get("look").asString()).isEqualTo("comic-pop");
+        assertThat(device.nextView().get("look").asString()).isEqualTo("animated");
       }
     }
   }
@@ -48,7 +64,7 @@ class RoomLookAcceptanceTest {
       tv.watchRoom(code);
       anna.nextView();
 
-      ben.setRoomLook("comic-pop");
+      ben.setRoomLook("animated");
 
       assertThat(ben.nextRejection().get("message").asString())
           .isEqualTo("Das darf nur der Raum-Admin.");
@@ -59,7 +75,7 @@ class RoomLookAcceptanceTest {
   }
 
   @Test
-  void aLookThatDoesNotExistIsRejectedAndPixelStays() throws Exception {
+  void aLookThatIsNoLongerOfferedIsRejectedAndPixelStays() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
         var cleo = BrowserConnection.open(port)) {
@@ -67,7 +83,7 @@ class RoomLookAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextView();
 
-      anna.setRoomLook("retro");
+      anna.setRoomLook("comic-pop");
 
       assertThat(anna.nextRejection().get("message").asString())
           .isEqualTo("Diese Nachricht verstehe ich nicht.");
@@ -84,36 +100,22 @@ class RoomLookAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode before = ben.nextViewOfARound();
       anna.skipEverythingSoFar();
 
-      anna.setRoomLook("comic-pop");
+      anna.setRoomLook("animated");
 
       JsonNode after = ben.nextView();
-      assertThat(after.get("look").asString()).isEqualTo("comic-pop");
-      assertThat(after.get("phase").asString()).isEqualTo("ROUND");
+      assertThat(after.get("look").asString()).isEqualTo("animated");
       assertThat(after.get("match")).isEqualTo(before.get("match"));
       ben.expectNoFurtherMessage();
     }
   }
 
   @Test
-  void aPlayerJoiningARoomInComicPopSeesComicPopRightAway() throws Exception {
-    try (var anna = BrowserConnection.open(port);
-        var ben = BrowserConnection.open(port)) {
-      String code = anna.openRoom("Anna");
-      anna.setRoomLook("comic-pop");
-      anna.nextView();
-
-      JsonNode view = ben.joinRoom(code, "Ben", "BLUE");
-
-      assertThat(view.get("look").asString()).isEqualTo("comic-pop");
-    }
-  }
-
-  @Test
-  void aPhoneThatLostItsConnectionInPixelReturnsToComicPopChosenMeanwhile() throws Exception {
+  void aPhoneThatLostItsConnectionInPixelReturnsToTheAnimatedLookChosenMeanwhile()
+      throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
         var benAgain = BrowserConnection.open(port)) {
@@ -122,70 +124,28 @@ class RoomLookAcceptanceTest {
       anna.nextView();
       ben.loseConnection();
       anna.nextView();
-      anna.setRoomLook("comic-pop");
+      anna.setRoomLook("animated");
       anna.nextView();
 
       JsonNode view = benAgain.returnToSeat(ben.sessionKey());
 
-      assertThat(view.get("look").asString()).isEqualTo("comic-pop");
+      assertThat(view.get("look").asString()).isEqualTo("animated");
     }
   }
 
   @Test
-  void aScreenWatchingARoomInComicPopShowsComicPop() throws Exception {
+  void theJoinPageAndATvOfARoomInTheAnimatedLookAreToldTheLook() throws Exception {
     try (var anna = BrowserConnection.open(port);
-        var tv = BrowserConnection.open(port)) {
-      String code = anna.openRoom("Anna");
-      anna.setRoomLook("comic-pop");
-      anna.nextView();
-
-      JsonNode view = tv.watchRoom(code);
-
-      assertThat(view.get("look").asString()).isEqualTo("comic-pop");
-    }
-  }
-
-  @Test
-  void theJoinPageOfARoomInComicPopIsToldTheLookWhenItFindsTheRoom() throws Exception {
-    try (var anna = BrowserConnection.open(port);
-        var visitor = BrowserConnection.open(port)) {
-      String code = anna.openRoom("Anna");
-      anna.setRoomLook("comic-pop");
-      anna.nextView();
-
-      JsonNode found = visitor.findRoom(code);
-
-      assertThat(found.get("type").asString()).isEqualTo("roomFound");
-      assertThat(found.get("look").asString()).isEqualTo("comic-pop");
-    }
-  }
-
-  @Test
-  void aNewRoomStartsInPixelWhileAnotherRoomIsInComicPop() throws Exception {
-    try (var anna = BrowserConnection.open(port);
+        var tv = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port);
         var dora = BrowserConnection.open(port)) {
-      anna.openRoom("Anna");
-      anna.setRoomLook("comic-pop");
+      String code = anna.openRoom("Anna");
+      anna.setRoomLook("animated");
       anna.nextView();
 
-      JsonNode view = dora.openRoomSeeingView("Dora");
-
-      assertThat(view.get("look").asString()).isEqualTo("pixel");
-    }
-  }
-
-  @Test
-  void theRoomAdminChoosingComicPopAgainKeepsComicPop() throws Exception {
-    try (var anna = BrowserConnection.open(port);
-        var ben = BrowserConnection.open(port)) {
-      String code = anna.openRoom("Anna");
-      ben.joinRoom(code, "Ben", "BLUE");
-      anna.setRoomLook("comic-pop");
-      ben.nextView();
-
-      anna.setRoomLook("comic-pop");
-
-      assertThat(ben.nextView().get("look").asString()).isEqualTo("comic-pop");
+      assertThat(tv.watchRoom(code).get("look").asString()).isEqualTo("animated");
+      assertThat(visitor.findRoom(code).get("look").asString()).isEqualTo("animated");
+      assertThat(dora.openRoomSeeingView("Dora").get("look").asString()).isEqualTo("pixel");
     }
   }
 }

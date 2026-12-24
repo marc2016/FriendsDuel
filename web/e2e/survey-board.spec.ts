@@ -87,6 +87,10 @@ test('an evening with one round of the survey board from the playlist to the res
   }
 })
 
+function questionOn(page: Page) {
+  return page.getByRole('heading', { level: 2, name: /^Nenne / })
+}
+
 test('the phone shows the board in two columns and the buzzer large at the bottom, below the team, within a 390 × 844 phone', async ({
   browser,
 }) => {
@@ -111,6 +115,11 @@ test('the phone shows the board in two columns and the buzzer large at the botto
   expect(topOfSecondColumn.y).toBeCloseTo(first.y, 0)
   expect(topOfSecondColumn.x).toBeGreaterThan(first.x + first.width / 2)
 
+  // Chance picks the question, but even the longest one of the catalog has to fit.
+  await questionOn(anna).evaluate((question) => {
+    question.textContent =
+      'Nenne etwas, das man zu seinem Geburtstag für die Kollegen ins Büro mitbringt.'
+  })
   const buzzer = anna.getByRole('button', { name: 'Buzzer' })
   await expect(buzzer).toBeInViewport({ ratio: 1 })
   const buzzerBox = (await buzzer.boundingBox())!

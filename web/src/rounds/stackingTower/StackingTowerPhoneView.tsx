@@ -32,7 +32,7 @@ export function StackingTowerPhoneView({
             ? 'Stapelturm · Du bist dran'
             : `Stapelturm · ${waitingLine(own, view.me)}`}
       </p>
-      <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,1fr)] items-end gap-3">
+      <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,1fr)] items-end gap-3 md:grid-cols-2">
         <div className="flex flex-col gap-1">
           <p className={cn('text-sm', own.team === 'RED' ? 'text-team-red' : 'text-team-blue')}>
             {TEAM_NAMES[own.team]} · {heightLine(own)}
@@ -40,7 +40,12 @@ export function StackingTowerPhoneView({
           <LiveTower view={view} tower={own} signalAt={signalAt} size="small" swing={ownSwing} />
         </div>
         <div className="flex flex-col gap-1">
-          <p className={cn('text-xs', other.team === 'RED' ? 'text-team-red' : 'text-team-blue')}>
+          <p
+            className={cn(
+              'text-xs md:text-sm',
+              other.team === 'RED' ? 'text-team-red' : 'text-team-blue',
+            )}
+          >
             {TEAM_NAMES[other.team]} · {heightLine(other)}
           </p>
           <LiveTower view={view} tower={other} signalAt={signalAt} size="small" />

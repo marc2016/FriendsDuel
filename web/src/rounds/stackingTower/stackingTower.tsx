@@ -1,4 +1,9 @@
-import type { StackingTowerEffectUnion, StackingTowerSettings, Team } from '@/generated/messages'
+import type {
+  StackingTowerEffectUnion,
+  StackingTowerSettings,
+  StackingTowerView,
+  Team,
+} from '@/generated/messages'
 import { ExampleClip } from '@/rounds/stackingTower/ExampleClip'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 import { StackingTowerPhoneView } from '@/rounds/stackingTower/StackingTowerPhoneView'
@@ -29,7 +34,18 @@ export const stackingTower: RoundTypeBlocks = {
   PhoneView: StackingTowerPhoneView,
   SpectatorView: StackingTowerSpectatorView,
   ExampleClip,
-  taskPanel: { camera: 'close' },
+  taskPanel: {
+    camera: 'close',
+    figures: (content) => {
+      const { towers, phase } = content as StackingTowerView
+      if (phase === 'result' || phase === 'over') return undefined
+      return Object.fromEntries(
+        towers.flatMap(({ atTurn, nextUp }) =>
+          nextUp && nextUp !== atTurn ? [[nextUp, { says: 'Danach ich' }]] : [],
+        ),
+      )
+    },
+  },
   avatarCues,
   ownBuzzer: true,
 }

@@ -4,8 +4,8 @@ import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { PAD_SYMBOLS } from '@/rounds/colourSequence/colourSequenceText'
 import { PadGrid, padClasses } from '@/rounds/colourSequence/PadGrid'
 import { PadSymbol } from '@/rounds/colourSequence/PadSymbol'
-import { PlayersStillIn } from '@/rounds/colourSequence/PlayersStillIn'
 import { ResultLine } from '@/rounds/colourSequence/ResultLine'
+import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
 import { watchLine } from '@/rounds/colourSequence/colourSequenceText'
 
@@ -14,6 +14,7 @@ const LEAST_TAP_GAP_MILLIS = 100
 
 export function ColourSequencePhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as ColourSequenceView
+  const wide = useWideScreen()
   const own = view.players.find((player) => player.nickname === view.me)
   // Every tap sent in this pass, shown at once, before the server's view counts it.
   const [local, setLocal] = useState<{ key: string; pads: Pad[] }>({ key: '', pads: [] })
@@ -73,8 +74,19 @@ export function ColourSequencePhoneView({ content, allowedActions, act, problem 
         <PadGrid lit={showLit} size="buttons" enabled={mayTap} pressed={null} onTap={tap} />
       )}
       {problem && <p className="text-center text-sm text-danger-foreground">{problem}</p>}
-      <PlayersStillIn players={view.players} />
+      {!wide && view.phase !== 'result' && view.phase !== 'over' && <StillInLine view={view} />}
     </div>
+  )
+}
+
+/** A phone has no room for the figures, which tell this on a large screen. */
+function StillInLine({ view }: { view: ColourSequenceView }) {
+  const stillIn = view.players.filter((player) => !player.removed && player.outAt === null)
+  const done = stillIn.filter((player) => player.done).length
+  return (
+    <p className="text-center text-muted-foreground">
+      Noch {stillIn.length} dabei{view.phase === 'repeating' && ` · ${done} fertig`}
+    </p>
   )
 }
 

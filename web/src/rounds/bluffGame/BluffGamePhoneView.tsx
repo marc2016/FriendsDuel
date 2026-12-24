@@ -70,9 +70,11 @@ export function BluffGamePhoneView({ content, allowedActions, act, problem }: Ph
           )}
         </>
       )}
-      <p className="text-center text-sm text-muted-foreground">
-        Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
-      </p>
+      {reveal && (
+        <p className="text-center text-sm text-muted-foreground">
+          Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
+        </p>
+      )}
     </div>
   )
 }

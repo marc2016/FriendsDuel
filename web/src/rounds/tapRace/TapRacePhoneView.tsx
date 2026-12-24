@@ -14,6 +14,7 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
   const own = view.lanes.find((lane) =>
     view.mode === 'relay' ? lane.team === view.myTeam : lane.owner === view.me,
   )
+  const hasResult = ['heatResult', 'finalResult', 'over'].includes(view.phase)
   const running = view.lanes.find((lane) => lane.runner === view.me)
   const enabled = allowedActions.includes('SUGGEST') && running !== undefined
   const confirmed = own?.taps ?? 0
@@ -23,10 +24,12 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
   return (
     <div className="relative flex flex-col gap-3">
       <p className="text-sm text-muted-foreground uppercase">{heatLine(view)}</p>
-      <OnTheWall rest={6}>
-        {(size) => <Lanes view={view} size={size} ownTaps={enabled ? shown : undefined} />}
-      </OnTheWall>
-      {own && (
+      {!hasResult && (
+        <OnTheWall rest={6}>
+          {(size) => <Lanes view={view} size={size} ownTaps={enabled ? shown : undefined} />}
+        </OnTheWall>
+      )}
+      {own && !hasResult && (
         <p className="flex justify-between font-display text-2xl" aria-live="polite">
           <span>
             Tipps {shown}/{view.distance}
@@ -64,9 +67,7 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
           </p>
         </InBar>
       )}
-      {(view.phase === 'heatResult' || view.phase === 'finalResult' || view.phase === 'over') && (
-        <HeatBoard view={view} />
-      )}
+      {hasResult && <HeatBoard view={view} />}
     </div>
   )
 }

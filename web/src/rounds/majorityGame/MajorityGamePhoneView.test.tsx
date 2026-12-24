@@ -115,10 +115,10 @@ describe('MajorityGamePhoneView', () => {
     expect(screen.getByText('Punkte dieser Frage: Rot 8 · Blau 6')).toBeVisible()
   })
 
-  it('shows the points both teams have so far in this round', () => {
+  it('leaves the points of the round out until the reveal', () => {
     render(<MajorityGamePhoneView content={SECOND_QUESTION} allowedActions={[]} act={vi.fn()} />)
 
-    expect(screen.getByText('Punkte dieser Runde: Rot 8 · Blau 6')).toBeVisible()
+    expect(screen.queryByText(/^Punkte dieser Runde/)).toBeNull()
   })
 
   it('says so when the catalog had no question for the round', () => {

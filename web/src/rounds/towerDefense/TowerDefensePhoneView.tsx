@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { InBar } from '@/components/InBar'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
@@ -66,10 +66,20 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
     <div className="flex flex-col gap-3">
       <Breakthroughs view={view} className="text-[1.6em]" />
       <div
-        className="studio-field flex items-start gap-2"
-        style={fieldSize((own.width * 1.5) / own.rows, others.length > 0 ? 11 : 3)}
+        className="studio-field flex flex-col-reverse items-center gap-2 md:flex-row md:items-start"
+        style={
+          {
+            ...fieldSize((own.width * 1.5) / own.rows, others.length > 0 ? 11 : 3),
+            '--own-ratio': own.width / own.rows,
+          } as CSSProperties
+        }
       >
-        <div className={cn('min-w-0 flex-[2] rounded-md p-1', TEAM_COLOURS[own.team].glass)}>
+        <div
+          className={cn(
+            'w-full min-w-0 max-w-[calc((100dvh-29rem)*var(--own-ratio))] rounded-md p-1 md:w-auto md:max-w-none md:flex-[2]',
+            TEAM_COLOURS[own.team].glass,
+          )}
+        >
           <FieldGrid
             field={own}
             colours={colours}
@@ -84,7 +94,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
             onPick={canMove && plan ? (place) => setPlan({ kind: plan.kind, place }) : undefined}
           />
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="grid w-full min-w-0 grid-cols-2 items-center gap-2 md:flex md:w-auto md:flex-1 md:flex-col md:items-stretch">
           <div className="panel-lit rounded-md p-2 text-center">
             <p className="text-[0.8em] tracking-widest text-muted-foreground uppercase">
               {own.player === null ? 'Teamkasse' : 'Münzen'}
@@ -95,11 +105,16 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
             <p className="text-[0.8em]">+{own.income} je Sek.</p>
           </div>
           {opponent ? (
-            <div className="flex flex-col gap-1">
-              <p className="text-center text-[0.8em] tracking-widest uppercase">
+            <div className="flex flex-row-reverse items-center justify-end gap-2 md:flex-col md:items-stretch md:gap-1">
+              <p className="text-center text-[0.8em] tracking-widest uppercase max-md:sr-only">
                 Bei {opponent.owner}
               </p>
-              <div className={cn('rounded-md p-0.5', TEAM_COLOURS[opponent.team].glass)}>
+              <div
+                className={cn(
+                  'w-20 shrink-0 rounded-md p-0.5 md:w-auto',
+                  TEAM_COLOURS[opponent.team].glass,
+                )}
+              >
                 <FieldGrid
                   field={opponent}
                   colours={colours}

@@ -9,7 +9,7 @@ export function OwnQuestion({ children, revealed }: { children: ReactNode; revea
         'text-center wrap-anywhere',
         revealed
           ? 'text-lg text-muted-foreground md:text-xl'
-          : 'text-2xl leading-tight font-bold md:text-4xl',
+          : 'text-2xl leading-tight font-bold md:text-4xl xl:text-5xl',
       )}
     >
       {children}

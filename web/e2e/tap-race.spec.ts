@@ -77,9 +77,13 @@ test('alone: Anna taps into the finish first, the main screen shows the lanes, a
     await shot(screen, 'tv-tap-race')
     await shot(anna, 'phone-tap-race')
   }
-  await Promise.all([tap(anna, 120), SHOTS ? Promise.resolve() : tap(ben, 20)])
-  await expect(lanes.filter({ hasText: 'Ben' })).toHaveAccessibleName(/Ben: 20 von 120 Tipps/)
-  await expect(anna.getByText(/^Tipps \d+\/120/)).not.toHaveText('Tipps 0/120')
+  // Checked while Anna still taps: the result takes the place of the lanes and the taps.
+  const bensRun = async () => {
+    if (!SHOTS) await tap(ben, 20)
+    await expect(lanes.filter({ hasText: 'Ben' })).toHaveAccessibleName(/Ben: 20 von 120 Tipps/)
+    await expect(anna.getByText(/^Tipps \d+\/120/)).not.toHaveText('Tipps 0/120')
+  }
+  await Promise.all([tap(anna, 120), bensRun()])
 
   await expect(screen.getByRole('region', { name: 'Ergebnis Lauf 1' })).toContainText(
     '1. Anna+20',

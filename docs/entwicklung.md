@@ -116,6 +116,23 @@ Der Server speichert für ein Konto nur Benutzername, Spitzname, Figur, Registri
 
 Einen im Admin-Bereich gespeicherten TMDB-Schlüssel speichert der Server im Klartext in der Tabelle `site_settings` der Datenbank, weil er ihn für jede Anfrage an TMDB braucht; damit steht er auch in jeder Sicherung mit `pg_dump`. An einen Browser geht er nie, auch nicht an den Hauptadmin, und ins Log des Servers schreibt der Server ihn nicht, auch nicht bei Fehlern von TMDB.
 
+## Prototyp der 2D-Welt
+
+Für das Versteckspiel ([#236](https://github.com/marc2016/FriendsDuel/issues/236)) gibt es einen Prototyp ohne Spielregeln: Bis zu zwölf Leute laufen mit einer eigenen Figur durch eine Welt, die größer ist als der Bildschirm. Er soll zeigen, ob das Laufen über den Server flüssig ist. Eingeschaltet wird er beim Start des Servers:
+
+```bash
+cd server
+FRIENDSDUEL_WORLDPROTOTYPE_ENABLED=true ./mvnw spring-boot:run
+```
+
+Danach öffnet man `/welt-prototyp` auf zwei Geräten oder in zwei Fenstern. Am Rechner läuft man mit den Pfeiltasten, am Handy mit dem Knopf unten links. „Licht aus“ schaltet die Taschenlampen ein, nur auf dem eigenen Gerät.
+
+- **Eigene Verbindung `/ws/world`:** Ein Raum verschickt und speichert bei jeder Änderung seine ganze Sicht. Für 20 Schritte in der Sekunde ist das zu viel.
+- **Eigene Figur (`web/src/world/ownWalk.ts`):** Sie läuft sofort los. Der Server rechnet jeden Schritt nach (`Walker.java`), und das Gerät übernimmt sein Ergebnis. Beide Seiten müssen gleich rechnen, das prüfen dieselben Wege aus `world/walks.json`.
+- **Andere Figuren (`web/src/world/otherWalks.ts`):** Sie erscheinen etwas verzögert, damit sie auch bei schwankender Verbindung gleichmäßig laufen.
+- **Bild (`web/src/world/WorldGame.ts`):** Phaser zeichnet die Welt. Es wird erst geladen, wenn jemand sie betritt.
+- **Karte:** `server/src/main/resources/world/world.json` enthält alle Gegenstände und die Flächen, durch die niemand laufen kann.
+
 ## Prüfen
 
 Server, in `server/`:

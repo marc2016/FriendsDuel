@@ -17,6 +17,7 @@ import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
 import { isAdminAreaAddress } from '@/lib/adminArea'
 import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
+import { isWorldAddress } from '@/lib/worldAddress'
 import type { ClientMessageUnion } from '@/generated/messages'
 import { DEFAULT_LOOK } from '@/looks/looks'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
@@ -33,8 +34,16 @@ import { RoundBreakPage } from '@/pages/RoundBreakPage'
 import { SiteAdminPage } from '@/pages/SiteAdminPage'
 import { VotePage } from '@/pages/VotePage'
 import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
+import { WorldPage } from '@/world/WorldPage'
 
 export function App() {
+  if (isWorldAddress()) {
+    return (
+      <LookOfTheScreen look={DEFAULT_LOOK}>
+        <WorldPage />
+      </LookOfTheScreen>
+    )
+  }
   return isAdminAreaAddress() ? <AdminArea /> : <PlayerAndSpectatorArea />
 }
 

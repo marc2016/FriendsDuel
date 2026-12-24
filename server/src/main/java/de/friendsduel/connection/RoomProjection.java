@@ -1,6 +1,8 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.protocol.CatalogGame;
 import de.friendsduel.protocol.EveningFinished;
+import de.friendsduel.protocol.GameCatalog;
 import de.friendsduel.protocol.GreetingView;
 import de.friendsduel.protocol.LeadView;
 import de.friendsduel.protocol.MatchView;
@@ -87,6 +89,16 @@ final class RoomProjection {
     return roundTypes.available().stream()
         .map(roundType -> roundTypeView(roundType, roundTypes))
         .toList();
+  }
+
+  /** The games a visitor without a room can start: only those on offer. */
+  static GameCatalog gameCatalogOf(RoundTypes roundTypes) {
+    return new GameCatalog(
+        roundTypes.available().stream()
+            .filter(RoundType::offered)
+            .map(game ->
+                new CatalogGame(roundTypeView(game, roundTypes), roundTypes.soloPlayOf(game)))
+            .toList());
   }
 
   private static RoomView view(

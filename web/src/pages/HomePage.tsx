@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import type { SignedInPlayer } from '@/account/account'
 import { AccountForm } from '@/components/AccountForm'
+import { LibraryLink } from '@/components/LibraryLink'
 import { Logo } from '@/components/Logo'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
@@ -9,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Avatar, Team } from '@/generated/messages'
+import { LIBRARY_ADDRESS } from '@/lib/libraryAddress'
 
 type HomePageProps = {
   onOpenRoom: (nickname: string, team: Team, avatar: Avatar) => void
@@ -16,6 +18,8 @@ type HomePageProps = {
   onRegister: (username: string, password: string) => void
   onSignIn: (username: string, password: string) => void
   onSignOut: () => void
+  /** Goes to another address of the app. */
+  onGo: (address: string) => void
   account?: SignedInPlayer
   problem?: string
   notice?: string
@@ -27,6 +31,7 @@ export function HomePage({
   onRegister,
   onSignIn,
   onSignOut,
+  onGo,
   account,
   problem,
   notice,
@@ -58,12 +63,31 @@ export function HomePage({
           room on the right, all of it without scrolling (issue 178). Both columns start and end on
           the same line (issue 208). */}
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8 md:max-w-5xl md:gap-4 md:py-4">
-        <header className="flex flex-col items-center gap-3 text-center md:gap-1">
-          <h1 className="flex justify-center">
-            <Logo className="text-7xl sm:text-8xl md:text-7xl" />
-          </h1>
-          <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
-        </header>
+        {/* A window too low for everything below each other has the logo beside the library. */}
+        <div className="contents low-window:md:grid low-window:md:grid-cols-2 low-window:md:items-center low-window:md:gap-x-10">
+          <header className="flex flex-col items-center gap-3 text-center md:gap-1">
+            <h1 className="flex justify-center">
+              <Logo className="text-7xl sm:text-8xl md:text-7xl" />
+            </h1>
+            <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
+          </header>
+          <section
+            aria-labelledby="library"
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg border bg-card p-5 text-card-foreground md:py-3"
+          >
+            <div className="flex min-w-0 flex-1 basis-60 flex-col">
+              <h2 id="library" className="font-display text-xl">
+                Schnell ein Spiel starten
+              </h2>
+              <p className="text-sm">Alle Spiele ansehen, mit Freunden oder mit Bots loslegen.</p>
+            </div>
+            <Button asChild size="lg" className="max-md:w-full">
+              <LibraryLink href={LIBRARY_ADDRESS} onGo={onGo}>
+                Spielebibliothek
+              </LibraryLink>
+            </Button>
+          </section>
+        </div>
         {notice && (
           <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
             {notice}

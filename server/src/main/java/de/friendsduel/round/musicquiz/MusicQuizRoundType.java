@@ -111,6 +111,11 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public String name() {
     return "Musikquiz";
   }

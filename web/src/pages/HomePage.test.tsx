@@ -4,7 +4,12 @@ import { buildFigure, openFigureDialog } from '@/test/figureDialog'
 import { ANY_AVATAR } from '@/test/rooms'
 import { HomePage } from './HomePage'
 
-const ACCOUNT_ACTIONS = { onRegister: vi.fn(), onSignIn: vi.fn(), onSignOut: vi.fn() }
+const ACCOUNT_ACTIONS = {
+  onRegister: vi.fn(),
+  onSignIn: vi.fn(),
+  onSignOut: vi.fn(),
+  onGo: vi.fn(),
+}
 
 describe('HomePage', () => {
   it('shows the FriendsDuel logo as its title', () => {

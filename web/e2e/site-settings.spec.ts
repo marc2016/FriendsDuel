@@ -8,16 +8,17 @@ import { SITE_ADMIN_SECRET } from './siteAdminSecret'
 test.use({ baseURL: `http://localhost:${POSTER_APP_PORT}` })
 test.afterEach(closeOpenDevices)
 
-async function signInAsSiteAdmin(siteAdmin: Page) {
+async function signInAsSiteAdmin(siteAdmin: Page, area: 'Spiele' | 'Einstellungen') {
   await siteAdmin.goto('/admin')
   await siteAdmin.getByLabel('Geheimnis').fill(SITE_ADMIN_SECRET)
-  await siteAdmin.getByRole('button', { name: 'Anmelden' }).click()
+  await siteAdmin.getByRole('button', { name: 'Anmelden', exact: true }).click()
+  await siteAdmin.getByRole('button', { name: area, exact: true }).click()
 }
 
 async function testRoundSwitchOf(siteAdmin: Page) {
-  await signInAsSiteAdmin(siteAdmin)
+  await signInAsSiteAdmin(siteAdmin, 'Spiele')
   const testRound = siteAdmin
-    .getByRole('region', { name: 'Einstellungen' })
+    .getByRole('region', { name: 'Spiele' })
     .getByRole('switch', { name: 'Testrunde' })
   await expect(testRound).toBeVisible()
   if ((await testRound.getAttribute('aria-checked')) === 'true') {
@@ -58,7 +59,7 @@ test('the site admin sees a key rejected by TMDB at the field and a valid key as
   browser,
 }) => {
   const siteAdmin = await phone(browser)
-  await signInAsSiteAdmin(siteAdmin)
+  await signInAsSiteAdmin(siteAdmin, 'Einstellungen')
   const tmdbKey = siteAdmin.getByRole('form', { name: 'TMDB-Schlüssel' })
   const field = tmdbKey.getByLabel('TMDB-API-Schlüssel')
 
@@ -83,7 +84,7 @@ test('with a language model set up and switched on, room admins bring in thinkin
 }) => {
   const siteAdmin = await phone(browser)
   const anna = await phone(browser)
-  await signInAsSiteAdmin(siteAdmin)
+  await signInAsSiteAdmin(siteAdmin, 'Einstellungen')
   const settings = siteAdmin.getByRole('region', { name: 'Einstellungen' })
   const model = settings.getByRole('form', { name: 'Sprachmodell' })
   const thinkingBots = settings.getByRole('switch', { name: 'KI-Bots' })

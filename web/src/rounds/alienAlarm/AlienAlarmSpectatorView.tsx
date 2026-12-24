@@ -4,7 +4,8 @@ import type { SpectatorViewProps } from '@/rounds/roundTypes'
 import { AlarmField } from './AlarmField'
 import { TEAM_NAMES, otherTeam } from './alienAlarmText'
 import { StationResults } from './StationResults'
-import { useAlarmWatch, useWatched } from './useAlarmWatch'
+import { useWatched } from '@/rounds/moving/useWatched'
+import { useAlarmWatch } from './useAlarmWatch'
 
 /** The TV shows the whole field; nothing on it is secret. */
 export function AlienAlarmSpectatorView({ content }: SpectatorViewProps) {

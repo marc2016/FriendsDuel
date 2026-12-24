@@ -2,6 +2,7 @@ package de.friendsduel.round.hideandseek;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.friendsduel.round.walking.WorldMap;
 import java.util.List;
 import java.util.stream.LongStream;
 import org.junit.jupiter.api.Test;
@@ -13,7 +14,7 @@ class ThingPlacesTest {
   @ParameterizedTest
   @CsvSource({"2, 13", "6, 26", "12, 39"})
   void fillsTheOpenPartOfTheWorldWithEveryKind(int players, int expected) {
-    WorldMap map = WorldMap.WORLD.openTo(HideAndSeekRules.edgeFor(players));
+    WorldMap map = World.MAP.openTo(HideAndSeekRules.edgeFor(players));
 
     LongStream.range(0, 50)
         .forEach(seed -> {
@@ -35,7 +36,7 @@ class ThingPlacesTest {
 
   @Test
   void theSameSeedGivesTheSamePlacesAndAnotherOneOthers() {
-    assertThat(ThingPlaces.in(WorldMap.WORLD, 5)).isEqualTo(ThingPlaces.in(WorldMap.WORLD, 5));
-    assertThat(ThingPlaces.in(WorldMap.WORLD, 5)).isNotEqualTo(ThingPlaces.in(WorldMap.WORLD, 6));
+    assertThat(ThingPlaces.in(World.MAP, 5)).isEqualTo(ThingPlaces.in(World.MAP, 5));
+    assertThat(ThingPlaces.in(World.MAP, 5)).isNotEqualTo(ThingPlaces.in(World.MAP, 6));
   }
 }

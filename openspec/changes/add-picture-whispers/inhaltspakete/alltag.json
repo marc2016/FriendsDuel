@@ -1,0 +1,296 @@
+{
+  "pack": "alltag",
+  "name": "Alltag",
+  "language": "de",
+  "reviewed": true,
+  "sentences": [
+    {
+      "id": "whisper-al-0001",
+      "sentence": "Opa sucht seine Brille auf der eigenen Nase"
+    },
+    {
+      "id": "whisper-al-0002",
+      "sentence": "Oma fährt Achterbahn"
+    },
+    {
+      "id": "whisper-al-0003",
+      "sentence": "Ein Mann bügelt sein Hemd im Garten"
+    },
+    {
+      "id": "whisper-al-0004",
+      "sentence": "Eine Frau trägt zu viele Einkaufstüten"
+    },
+    {
+      "id": "whisper-al-0005",
+      "sentence": "Ein Kind malt die Wand an"
+    },
+    {
+      "id": "whisper-al-0006",
+      "sentence": "Papa baut ein Regal schief auf"
+    },
+    {
+      "id": "whisper-al-0007",
+      "sentence": "Mama schläft auf dem Sofa ein"
+    },
+    {
+      "id": "whisper-al-0008",
+      "sentence": "Jemand rutscht auf einer Seife aus"
+    },
+    {
+      "id": "whisper-al-0009",
+      "sentence": "Ein Mann singt unter der Dusche"
+    },
+    {
+      "id": "whisper-al-0010",
+      "sentence": "Eine Frau wartet an der Bushaltestelle im Schnee"
+    },
+    {
+      "id": "whisper-al-0011",
+      "sentence": "Ein Kind versteckt sich im Wäschekorb"
+    },
+    {
+      "id": "whisper-al-0012",
+      "sentence": "Opa tanzt mit dem Staubsauger"
+    },
+    {
+      "id": "whisper-al-0013",
+      "sentence": "Jemand lässt sein Eis fallen"
+    },
+    {
+      "id": "whisper-al-0014",
+      "sentence": "Ein Mann steht im Aufzug fest"
+    },
+    {
+      "id": "whisper-al-0015",
+      "sentence": "Eine Frau gießt eine Plastikblume"
+    },
+    {
+      "id": "whisper-al-0016",
+      "sentence": "Zwei Nachbarn plaudern über die Hecke"
+    },
+    {
+      "id": "whisper-al-0017",
+      "sentence": "Ein Kind schüttet Milch über das Müsli"
+    },
+    {
+      "id": "whisper-al-0018",
+      "sentence": "Jemand verliert einen Schuh im Matsch"
+    },
+    {
+      "id": "whisper-al-0019",
+      "sentence": "Ein Kind wickelt Papa in Klopapier ein"
+    },
+    {
+      "id": "whisper-al-0020",
+      "sentence": "Eine Frau jagt einer Fliege hinterher"
+    },
+    {
+      "id": "whisper-al-0021",
+      "sentence": "Ein Kind bläst Kerzen auf der Torte aus"
+    },
+    {
+      "id": "whisper-al-0022",
+      "sentence": "Oma strickt eine Socke für einen Riesen"
+    },
+    {
+      "id": "whisper-al-0023",
+      "sentence": "Jemand hat zwei verschiedene Schuhe an"
+    },
+    {
+      "id": "whisper-al-0024",
+      "sentence": "Ein Mann verbrennt den Toast"
+    },
+    {
+      "id": "whisper-al-0025",
+      "sentence": "Eine Frau trägt eine Matratze die Treppe hoch"
+    },
+    {
+      "id": "whisper-al-0026",
+      "sentence": "Ein Kind hat einen Topf auf dem Kopf"
+    },
+    {
+      "id": "whisper-al-0027",
+      "sentence": "Der Wecker klingelt, und niemand steht auf"
+    },
+    {
+      "id": "whisper-al-0028",
+      "sentence": "Jemand putzt das Fenster von außen"
+    },
+    {
+      "id": "whisper-al-0029",
+      "sentence": "Ein Mann rennt dem Bus hinterher"
+    },
+    {
+      "id": "whisper-al-0030",
+      "sentence": "Eine Frau findet ein Haar in der Suppe"
+    },
+    {
+      "id": "whisper-al-0031",
+      "sentence": "Der Regenschirm klappt im Wind um"
+    },
+    {
+      "id": "whisper-al-0032",
+      "sentence": "Ein Kind baut einen Schneemann im Wohnzimmer"
+    },
+    {
+      "id": "whisper-al-0033",
+      "sentence": "Jemand isst nachts am Kühlschrank"
+    },
+    {
+      "id": "whisper-al-0034",
+      "sentence": "Ein Mann mäht den Rasen im Schlafanzug"
+    },
+    {
+      "id": "whisper-al-0035",
+      "sentence": "Eine Frau schminkt sich im Zug"
+    },
+    {
+      "id": "whisper-al-0036",
+      "sentence": "Die Familie sitzt im Dunkeln vor dem Fernseher"
+    },
+    {
+      "id": "whisper-al-0037",
+      "sentence": "Ein Kind kitzelt Papa am Fuß"
+    },
+    {
+      "id": "whisper-al-0038",
+      "sentence": "Opa fällt aus der Hängematte"
+    },
+    {
+      "id": "whisper-al-0039",
+      "sentence": "Jemand niest in die Blumen"
+    },
+    {
+      "id": "whisper-al-0040",
+      "sentence": "Ein Mann trägt seine Frau über eine Pfütze"
+    },
+    {
+      "id": "whisper-al-0041",
+      "sentence": "Eine Frau repariert ihr Fahrrad"
+    },
+    {
+      "id": "whisper-al-0042",
+      "sentence": "Ein Kind isst Spaghetti mit den Händen"
+    },
+    {
+      "id": "whisper-al-0043",
+      "sentence": "Jemand steckt den Finger in den Kuchen"
+    },
+    {
+      "id": "whisper-al-0044",
+      "sentence": "Oma schlägt alle beim Kartenspielen"
+    },
+    {
+      "id": "whisper-al-0045",
+      "sentence": "Ein Mann klebt sich selbst am Paket fest"
+    },
+    {
+      "id": "whisper-al-0046",
+      "sentence": "Eine Frau hält ein Baby und ein Telefon"
+    },
+    {
+      "id": "whisper-al-0047",
+      "sentence": "Zwei Kinder schaukeln um die Wette"
+    },
+    {
+      "id": "whisper-al-0048",
+      "sentence": "Jemand packt einen viel zu vollen Koffer"
+    },
+    {
+      "id": "whisper-al-0049",
+      "sentence": "Ein Mann steht auf einem Spielzeugauto"
+    },
+    {
+      "id": "whisper-al-0050",
+      "sentence": "Eine Frau tanzt beim Kochen"
+    },
+    {
+      "id": "whisper-al-0051",
+      "sentence": "Ein Kind füttert die Enten mit Pizza"
+    },
+    {
+      "id": "whisper-al-0052",
+      "sentence": "Der Postbote bringt ein riesiges Paket"
+    },
+    {
+      "id": "whisper-al-0053",
+      "sentence": "Jemand schläft im Kino ein"
+    },
+    {
+      "id": "whisper-al-0054",
+      "sentence": "Ein Mann rasiert sich nur halb"
+    },
+    {
+      "id": "whisper-al-0055",
+      "sentence": "Eine Frau findet einen Frosch im Salat"
+    },
+    {
+      "id": "whisper-al-0056",
+      "sentence": "Ein Kind trägt Papas große Schuhe"
+    },
+    {
+      "id": "whisper-al-0057",
+      "sentence": "Opa spielt Videospiele"
+    },
+    {
+      "id": "whisper-al-0058",
+      "sentence": "Jemand sucht eine Socke in der Waschmaschine"
+    },
+    {
+      "id": "whisper-al-0059",
+      "sentence": "Ein Mann schüttelt einen Baum mit Äpfeln"
+    },
+    {
+      "id": "whisper-al-0060",
+      "sentence": "Eine Frau wirft einen Pfannkuchen an die Decke"
+    },
+    {
+      "id": "whisper-al-0061",
+      "sentence": "Der Weihnachtsbaum fällt um"
+    },
+    {
+      "id": "whisper-al-0062",
+      "sentence": "Ein Kind liest unter der Bettdecke"
+    },
+    {
+      "id": "whisper-al-0063",
+      "sentence": "Jemand sucht den Schlüssel im Müll"
+    },
+    {
+      "id": "whisper-al-0064",
+      "sentence": "Ein Mann malt den Zaun und sich selbst an"
+    },
+    {
+      "id": "whisper-al-0065",
+      "sentence": "Eine Frau pustet auf eine heiße Suppe"
+    },
+    {
+      "id": "whisper-al-0066",
+      "sentence": "Oma telefoniert mit der Fernbedienung"
+    },
+    {
+      "id": "whisper-al-0067",
+      "sentence": "Zwei Freunde tragen ein Klavier"
+    },
+    {
+      "id": "whisper-al-0068",
+      "sentence": "Ein Kind springt in eine Pfütze"
+    },
+    {
+      "id": "whisper-al-0069",
+      "sentence": "Ein Mann sitzt auf einem frisch gestrichenen Stuhl"
+    },
+    {
+      "id": "whisper-al-0070",
+      "sentence": "Eine Frau zieht einen Schlitten voller Kinder"
+    },
+    {
+      "id": "whisper-al-0071",
+      "sentence": "Jemand öffnet eine geschüttelte Limo"
+    },
+    {
+      "id": "whisper-al-0072",
+      "sentence": "Opa schläft beim Angeln ein"
+    }
+  ]
+}

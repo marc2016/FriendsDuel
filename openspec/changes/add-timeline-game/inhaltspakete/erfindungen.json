@@ -1,0 +1,748 @@
+{
+  "pack": "erfindungen",
+  "name": "Erfindungen & Technik",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-er-0001",
+      "title": "Thermometer mit Celsius-Skala",
+      "event": "vorgeschlagen",
+      "year": 1742,
+      "about": false,
+      "fact": "Celsius setzte den Siedepunkt zuerst auf 0 und den Gefrierpunkt auf 100 Grad. Umgedreht wurde das erst später.",
+      "source": "Wikipedia: Anders Celsius",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-er-0002",
+      "title": "Blitzableiter",
+      "event": "erfunden",
+      "year": 1752,
+      "about": false,
+      "fact": "Benjamin Franklin erfand ihn und verzichtete auf ein Patent.",
+      "source": "Wikipedia: Blitzableiter",
+      "icon": "bulb"
+    },
+    {
+      "id": "zeit-er-0003",
+      "title": "Heißluftballon mit Menschen an Bord",
+      "event": "erster freier Flug",
+      "year": 1783,
+      "about": false,
+      "fact": "Vor den Menschen durften ein Hammel, eine Ente und ein Hahn mitfahren.",
+      "source": "Wikipedia: Montgolfière",
+      "icon": "plane"
+    },
+    {
+      "id": "zeit-er-0004",
+      "title": "Pockenimpfung mit Kuhpocken",
+      "event": "erste Impfung",
+      "year": 1796,
+      "about": false,
+      "fact": "Das Wort Vakzin kommt vom lateinischen „vacca“, der Kuh.",
+      "source": "Wikipedia: Edward Jenner",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-er-0005",
+      "title": "Batterie",
+      "event": "vorgestellt",
+      "year": 1800,
+      "about": false,
+      "fact": "Alessandro Volta stapelte Metallscheiben und feuchte Pappe. Nach ihm ist das Volt benannt.",
+      "source": "Wikipedia: Voltasche Säule",
+      "icon": "bulb"
+    },
+    {
+      "id": "zeit-er-0006",
+      "title": "Laufmaschine von Karl Drais",
+      "event": "erste Fahrt",
+      "year": 1817,
+      "about": false,
+      "fact": "Der Vorläufer des Fahrrads hatte keine Pedale: Man stieß sich mit den Füßen ab.",
+      "source": "Wikipedia: Draisine (Laufmaschine)",
+      "icon": "bike"
+    },
+    {
+      "id": "zeit-er-0007",
+      "title": "Stethoskop",
+      "event": "erfunden",
+      "year": 1816,
+      "about": false,
+      "fact": "René Laënnec rollte zuerst einfach ein Heft zusammen, um ein Herz abzuhören.",
+      "source": "Wikipedia: Stethoskop",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-er-0008",
+      "title": "Blindenschrift von Louis Braille",
+      "event": "entwickelt",
+      "year": 1825,
+      "about": false,
+      "fact": "Louis Braille war erst 16 Jahre alt, als seine Schrift fertig war.",
+      "source": "Wikipedia: Brailleschrift",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-er-0009",
+      "title": "Älteste erhaltene Fotografie",
+      "event": "aufgenommen",
+      "year": 1826,
+      "about": false,
+      "fact": "Die Belichtung dauerte viele Stunden. Zu sehen sind die Dächer vor einem Fenster in Frankreich.",
+      "source": "Wikipedia: Blick aus dem Arbeitszimmer",
+      "icon": "camera"
+    },
+    {
+      "id": "zeit-er-0010",
+      "title": "Erste Eisenbahn mit Dampf in Deutschland",
+      "event": "erste Fahrt",
+      "year": 1835,
+      "about": false,
+      "fact": "Der „Adler“ fuhr von Nürnberg nach Fürth, sechs Kilometer weit.",
+      "source": "Wikipedia: Bayerische Ludwigsbahn",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-er-0011",
+      "title": "Briefmarke „One Penny Black“",
+      "event": "erschienen",
+      "year": 1840,
+      "about": false,
+      "fact": "Großbritannien schreibt bis heute keinen Landesnamen auf seine Marken, weil es die erste hatte.",
+      "source": "Wikipedia: One Penny Black",
+      "icon": "letter"
+    },
+    {
+      "id": "zeit-er-0012",
+      "title": "Saxophon",
+      "event": "zum Patent angemeldet",
+      "year": 1846,
+      "about": false,
+      "fact": "Der Erfinder Adolphe Sax gab dem Instrument gleich seinen Namen.",
+      "source": "Wikipedia: Saxophon",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-er-0013",
+      "title": "Sicherheitsnadel",
+      "event": "patentiert",
+      "year": 1849,
+      "about": false,
+      "fact": "Walter Hunt verkaufte sein Patent für 400 Dollar, um Schulden zu bezahlen.",
+      "source": "Wikipedia: Sicherheitsnadel",
+      "icon": "gear"
+    },
+    {
+      "id": "zeit-er-0014",
+      "title": "Jeans mit Kupfernieten",
+      "event": "patentiert",
+      "year": 1873,
+      "about": false,
+      "fact": "Die Idee mit den Nieten hatte der Schneider Jacob Davis, Levi Strauss bezahlte das Patent.",
+      "source": "Wikipedia: Jeans",
+      "icon": "shirt"
+    },
+    {
+      "id": "zeit-er-0015",
+      "title": "Telefon von Alexander Graham Bell",
+      "event": "patentiert",
+      "year": 1876,
+      "about": false,
+      "fact": "Bell wollte, dass man sich am Telefon mit „Ahoy“ meldet.",
+      "source": "Wikipedia: Alexander Graham Bell",
+      "icon": "phone"
+    },
+    {
+      "id": "zeit-er-0016",
+      "title": "Phonograph von Edison",
+      "event": "erfunden",
+      "year": 1877,
+      "about": false,
+      "fact": "Als Erstes nahm Edison das Kinderlied „Mary Had a Little Lamb“ auf.",
+      "source": "Wikipedia: Phonograph",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-er-0017",
+      "title": "Edisons Glühlampe mit Kohlefaden",
+      "event": "zum Patent angemeldet",
+      "year": 1879,
+      "about": false,
+      "fact": "Edison verkaufte gleich das ganze System dazu: Schalter, Leitungen und Kraftwerke.",
+      "source": "Wikipedia: Glühlampe",
+      "icon": "bulb"
+    },
+    {
+      "id": "zeit-er-0018",
+      "title": "Elektrische Straßenbahn in Lichterfelde",
+      "event": "erste Fahrt",
+      "year": 1881,
+      "about": false,
+      "fact": "Die erste elektrische Straßenbahn der Welt fuhr bei Berlin, gebaut von Werner von Siemens.",
+      "source": "Wikipedia: Straßenbahn Groß-Lichterfelde",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-er-0019",
+      "title": "Benz Patent-Motorwagen",
+      "event": "patentiert",
+      "year": 1886,
+      "about": false,
+      "fact": "Das erste Auto von Carl Benz hatte nur drei Räder.",
+      "source": "Wikipedia: Benz Patent-Motorwagen Nummer 1",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-er-0020",
+      "title": "Bertha Benz fährt nach Pforzheim",
+      "event": "erste Fernfahrt im Auto",
+      "year": 1888,
+      "about": false,
+      "fact": "Das Benzin kaufte sie unterwegs in einer Apotheke in Wiesloch.",
+      "source": "Wikipedia: Bertha Benz",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-er-0021",
+      "title": "Kodak-Kamera für alle",
+      "event": "auf dem Markt",
+      "year": 1888,
+      "about": false,
+      "fact": "Man schickte die ganze Kamera ein und bekam sie mit Abzügen und neuem Film zurück.",
+      "source": "Wikipedia: Kodak",
+      "icon": "camera"
+    },
+    {
+      "id": "zeit-er-0022",
+      "title": "Geschirrspüler von Josephine Cochrane",
+      "event": "patentiert",
+      "year": 1886,
+      "about": false,
+      "fact": "Sie ärgerte sich darüber, dass beim Spülen von Hand ihr gutes Porzellan zu Bruch ging.",
+      "source": "Wikipedia: Josephine Cochrane",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-er-0023",
+      "title": "Röntgenstrahlen",
+      "event": "entdeckt",
+      "year": 1895,
+      "about": false,
+      "fact": "Eines der ersten Bilder zeigt die Hand seiner Frau mit dem Ring.",
+      "source": "Wikipedia: Wilhelm Conrad Röntgen",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-er-0024",
+      "title": "Aspirin als Marke",
+      "event": "eingetragen",
+      "year": 1899,
+      "about": false,
+      "fact": "Zuerst gab es Aspirin als Pulver, erst danach als Tablette.",
+      "source": "Wikipedia: Aspirin (Marke)",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-er-0025",
+      "title": "Büroklammer von Gem",
+      "event": "erste Belege",
+      "year": 1890,
+      "about": true,
+      "fact": "In Norwegen steht ein riesiges Denkmal für die Büroklammer.",
+      "source": "Wikipedia: Büroklammer",
+      "icon": "pen"
+    },
+    {
+      "id": "zeit-er-0026",
+      "title": "Zeppelin LZ 1",
+      "event": "erste Fahrt",
+      "year": 1900,
+      "about": false,
+      "fact": "Das Luftschiff war 128 Meter lang und stieg über dem Bodensee auf.",
+      "source": "Wikipedia: LZ 1",
+      "icon": "plane"
+    },
+    {
+      "id": "zeit-er-0027",
+      "title": "Staubsauger von Hubert Cecil Booth",
+      "event": "erfunden",
+      "year": 1901,
+      "about": false,
+      "fact": "Sein Gerät war so groß, dass es mit Pferden vor das Haus gezogen wurde.",
+      "source": "Wikipedia: Hubert Cecil Booth",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-er-0028",
+      "title": "Motorflug der Brüder Wright",
+      "event": "erster Flug",
+      "year": 1903,
+      "about": false,
+      "fact": "Der erste Flug dauerte nur zwölf Sekunden.",
+      "source": "Wikipedia: Brüder Wright",
+      "icon": "plane"
+    },
+    {
+      "id": "zeit-er-0029",
+      "title": "Teddybär von Steiff",
+      "event": "vorgestellt",
+      "year": 1903,
+      "about": false,
+      "fact": "Seinen Namen hat er vom amerikanischen Präsidenten Theodore „Teddy“ Roosevelt.",
+      "source": "Wikipedia: Teddybär",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-er-0030",
+      "title": "Thermoskanne",
+      "event": "patentiert",
+      "year": 1903,
+      "about": false,
+      "fact": "Reinhold Burger baute vorher Glasgefäße für das Labor.",
+      "source": "Wikipedia: Isolierkanne",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-er-0031",
+      "title": "Waschmittel Persil",
+      "event": "auf dem Markt",
+      "year": 1907,
+      "about": false,
+      "fact": "Der Name kommt von den Zutaten Perborat und Silikat.",
+      "source": "Wikipedia: Persil",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-er-0032",
+      "title": "Melitta-Kaffeefilter",
+      "event": "erfunden",
+      "year": 1908,
+      "about": false,
+      "fact": "Melitta Bentz nahm Löschpapier aus dem Schulheft ihres Sohnes und eine gelochte Dose.",
+      "source": "Wikipedia: Melitta Bentz",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-er-0033",
+      "title": "Ford Modell T",
+      "event": "vorgestellt",
+      "year": 1908,
+      "about": false,
+      "fact": "Wegen seines günstigen Preises fuhr zeitweise jedes zweite Auto der Welt als Modell T.",
+      "source": "Wikipedia: Ford Modell T",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-er-0034",
+      "title": "Fließband bei Ford",
+      "event": "eingeführt",
+      "year": 1913,
+      "about": false,
+      "fact": "Die Idee soll auch von den Schlachthöfen in Chicago kommen, nur andersherum.",
+      "source": "Wikipedia: Fließbandfertigung",
+      "icon": "gear"
+    },
+    {
+      "id": "zeit-er-0035",
+      "title": "Elektrische Ampel in Cleveland",
+      "event": "in Betrieb",
+      "year": 1914,
+      "about": false,
+      "fact": "Sie hatte nur Rot und Grün. Gelb kam erst später dazu.",
+      "source": "Wikipedia: Ampel",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-er-0036",
+      "title": "Penicillin",
+      "event": "entdeckt",
+      "year": 1928,
+      "about": false,
+      "fact": "Alexander Fleming hatte vor dem Urlaub vergessen, eine Schale wegzuräumen.",
+      "source": "Wikipedia: Penicillin",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-er-0037",
+      "title": "Tesafilm",
+      "event": "unter diesem Namen auf dem Markt",
+      "year": 1936,
+      "about": false,
+      "fact": "Der Name kommt von der Sekretärin Elsa Tesmer.",
+      "source": "Wikipedia: Tesa SE",
+      "icon": "pen"
+    },
+    {
+      "id": "zeit-er-0038",
+      "title": "Klettverschluss",
+      "event": "patentiert",
+      "year": 1951,
+      "about": false,
+      "fact": "Georges de Mestral entdeckte die Idee im Fell seines Hundes nach einem Spaziergang.",
+      "source": "Wikipedia: Klettverschluss",
+      "icon": "shirt"
+    },
+    {
+      "id": "zeit-er-0039",
+      "title": "Transistor",
+      "event": "vorgeführt",
+      "year": 1947,
+      "about": false,
+      "fact": "In einem heutigen Handy stecken viele Milliarden davon.",
+      "source": "Wikipedia: Transistor",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0040",
+      "title": "Polaroid-Sofortbildkamera",
+      "event": "erstmals im Verkauf",
+      "year": 1948,
+      "about": false,
+      "fact": "Die Tochter des Erfinders Edwin Land hatte gefragt, warum sie Fotos nicht sofort sehen könne.",
+      "source": "Wikipedia: Sofortbildkamera",
+      "icon": "camera"
+    },
+    {
+      "id": "zeit-er-0041",
+      "title": "Rollkoffer",
+      "event": "patentiert",
+      "year": 1972,
+      "about": false,
+      "fact": "Bernard Sadow zog den ersten noch an einem Gurt hinter sich her.",
+      "source": "Wikipedia: Rollkoffer",
+      "icon": "plane"
+    },
+    {
+      "id": "zeit-er-0042",
+      "title": "Dübel aus Kunststoff von Artur Fischer",
+      "event": "erfunden",
+      "year": 1958,
+      "about": false,
+      "fact": "Fischer meldete im Lauf seines Lebens mehr als 1.100 Patente und Gebrauchsmuster an.",
+      "source": "Wikipedia: Artur Fischer",
+      "icon": "gear"
+    },
+    {
+      "id": "zeit-er-0043",
+      "title": "Hollerith-Lochkartenmaschine",
+      "event": "patentiert",
+      "year": 1889,
+      "about": false,
+      "fact": "Mit ihr zählten die USA ihre Bevölkerung viel schneller als zuvor.",
+      "source": "Wikipedia: Herman Hollerith",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0044",
+      "title": "Zuse Z3",
+      "event": "fertiggestellt",
+      "year": 1941,
+      "about": false,
+      "fact": "Der erste funktionierende programmierbare Rechner rechnete mit Relais aus der Telefontechnik.",
+      "source": "Wikipedia: Zuse Z3",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0045",
+      "title": "Compact Disc",
+      "event": "erstmals im Verkauf",
+      "year": 1982,
+      "about": false,
+      "fact": "Die CD wurde gemeinsam von Philips und Sony entwickelt.",
+      "source": "Wikipedia: Compact Disc",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-er-0046",
+      "title": "Integrierter Schaltkreis von Jack Kilby",
+      "event": "vorgeführt",
+      "year": 1958,
+      "about": false,
+      "fact": "Kilby war neu in der Firma, hatte keinen Urlaub und baute ihn, während die anderen weg waren.",
+      "source": "Wikipedia: Jack Kilby",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0047",
+      "title": "Laser",
+      "event": "erstmals gebaut",
+      "year": 1960,
+      "about": false,
+      "fact": "Am Anfang nannte man ihn eine Lösung, die noch ein Problem sucht.",
+      "source": "Wikipedia: Laser",
+      "icon": "bulb"
+    },
+    {
+      "id": "zeit-er-0048",
+      "title": "Kunstrasen im Astrodome",
+      "event": "verlegt",
+      "year": 1966,
+      "about": false,
+      "fact": "Unter dem Dach der Halle in Houston war das echte Gras eingegangen.",
+      "source": "Wikipedia: Kunstrasen",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-er-0049",
+      "title": "Computermaus",
+      "event": "öffentlich vorgeführt",
+      "year": 1968,
+      "about": false,
+      "fact": "Das erste Modell von Douglas Engelbart war ein Holzkasten mit zwei Rädern.",
+      "source": "Wikipedia: Maus (Computer)",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0050",
+      "title": "Geldautomat in London",
+      "event": "in Betrieb",
+      "year": 1967,
+      "about": false,
+      "fact": "Ein Schauspieler aus einer Fernsehserie hob als Erster Geld ab.",
+      "source": "Wikipedia: Geldautomat",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-er-0051",
+      "title": "E-Mail mit dem @-Zeichen",
+      "event": "erstmals verschickt",
+      "year": 1971,
+      "about": false,
+      "fact": "Tomlinson konnte sich später nicht mehr erinnern, was in der ersten Mail stand.",
+      "source": "Wikipedia: Ray Tomlinson",
+      "icon": "letter"
+    },
+    {
+      "id": "zeit-er-0052",
+      "title": "Taschenrechner HP-35",
+      "event": "auf dem Markt",
+      "year": 1972,
+      "about": false,
+      "fact": "Er hieß so, weil er 35 Tasten hatte.",
+      "source": "Wikipedia: HP-35",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0053",
+      "title": "Handygespräch von Martin Cooper",
+      "event": "erstes öffentliches",
+      "year": 1973,
+      "about": false,
+      "fact": "Cooper rief ausgerechnet seinen Konkurrenten bei den Bell Labs an.",
+      "source": "Wikipedia: Martin Cooper",
+      "icon": "phone"
+    },
+    {
+      "id": "zeit-er-0054",
+      "title": "Barcode an der Supermarktkasse",
+      "event": "erstmals gescannt",
+      "year": 1974,
+      "about": false,
+      "fact": "Das erste gescannte Produkt war eine Packung Kaugummi.",
+      "source": "Wikipedia: Strichcode",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-er-0055",
+      "title": "Zauberwürfel",
+      "event": "erfunden",
+      "year": 1974,
+      "about": false,
+      "fact": "Ernő Rubik brauchte selbst Wochen, bis er seinen Würfel gelöst hatte.",
+      "source": "Wikipedia: Zauberwürfel",
+      "icon": "puzzle"
+    },
+    {
+      "id": "zeit-er-0056",
+      "title": "Post-it",
+      "event": "landesweit im Verkauf in den USA",
+      "year": 1980,
+      "about": false,
+      "fact": "Der Kleber sollte eigentlich besonders stark werden, haftete aber nur schwach.",
+      "source": "Wikipedia: Arthur Fry",
+      "icon": "pen"
+    },
+    {
+      "id": "zeit-er-0057",
+      "title": "Walkman",
+      "event": "auf dem Markt",
+      "year": 1979,
+      "about": false,
+      "fact": "Das erste Modell hatte zwei Kopfhörerbuchsen, damit man zu zweit hören konnte.",
+      "source": "Wikipedia: Walkman",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-er-0058",
+      "title": "IBM Personal Computer",
+      "event": "vorgestellt",
+      "year": 1981,
+      "about": false,
+      "fact": "Das Betriebssystem kam von einer kleinen Firma namens Microsoft.",
+      "source": "Wikipedia: IBM Personal Computer",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0059",
+      "title": "Smiley :-) im Computer",
+      "event": "vorgeschlagen",
+      "year": 1982,
+      "about": false,
+      "fact": "Scott Fahlman wollte damit Scherze in einem Diskussionsforum kennzeichnen.",
+      "source": "Wikipedia: Emoticon",
+      "icon": "letter"
+    },
+    {
+      "id": "zeit-er-0060",
+      "title": "Apple Macintosh",
+      "event": "vorgestellt",
+      "year": 1984,
+      "about": false,
+      "fact": "Bei der Vorstellung stellte sich der Computer mit eigener Stimme selbst vor.",
+      "source": "Wikipedia: Macintosh 128K",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0061",
+      "title": "World Wide Web",
+      "event": "vorgeschlagen",
+      "year": 1989,
+      "about": false,
+      "fact": "Der Chef von Tim Berners-Lee schrieb „vage, aber aufregend“ auf das Papier.",
+      "source": "Wikipedia: World Wide Web",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0062",
+      "title": "Erste SMS",
+      "event": "verschickt",
+      "year": 1992,
+      "about": false,
+      "fact": "Der Text lautete „Merry Christmas“.",
+      "source": "Wikipedia: Short Message Service",
+      "icon": "letter"
+    },
+    {
+      "id": "zeit-er-0063",
+      "title": "Suchmaschine Google",
+      "event": "Firma gegründet",
+      "year": 1998,
+      "about": false,
+      "fact": "Das Firmenkonto wurde mit einem Scheck eröffnet, der schon vor der Gründung ausgestellt war.",
+      "source": "Wikipedia: Google LLC",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0064",
+      "title": "Wikipedia",
+      "event": "gestartet",
+      "year": 2001,
+      "about": false,
+      "fact": "„Wiki“ ist das hawaiische Wort für „schnell“.",
+      "source": "Wikipedia: Wikipedia",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-er-0065",
+      "title": "iPod",
+      "event": "vorgestellt",
+      "year": 2001,
+      "about": false,
+      "fact": "Apple warb mit „1.000 Songs in deiner Tasche“.",
+      "source": "Wikipedia: iPod",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-er-0066",
+      "title": "Facebook",
+      "event": "gestartet",
+      "year": 2004,
+      "about": false,
+      "fact": "Am Anfang durften nur Studierende der Universität Harvard mitmachen.",
+      "source": "Wikipedia: Facebook",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0067",
+      "title": "YouTube",
+      "event": "gegründet",
+      "year": 2005,
+      "about": false,
+      "fact": "Das erste Video zeigt einen der Gründer vor den Elefanten im Zoo.",
+      "source": "Wikipedia: YouTube",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-er-0068",
+      "title": "Erstes iPhone",
+      "event": "vorgestellt",
+      "year": 2007,
+      "about": false,
+      "fact": "Einen App Store gab es am Anfang noch nicht, er kam ein Jahr später.",
+      "source": "Wikipedia: IPhone (1. Generation)",
+      "icon": "phone"
+    },
+    {
+      "id": "zeit-er-0069",
+      "title": "WhatsApp",
+      "event": "gegründet",
+      "year": 2009,
+      "about": false,
+      "fact": "Der Name spielt mit der englischen Frage „What’s up?“.",
+      "source": "Wikipedia: WhatsApp",
+      "icon": "letter"
+    },
+    {
+      "id": "zeit-er-0070",
+      "title": "Instagram",
+      "event": "gestartet",
+      "year": 2010,
+      "about": false,
+      "fact": "Vorher hieß die App Burbn und war zum Einchecken an Orten gedacht.",
+      "source": "Wikipedia: Instagram",
+      "icon": "camera"
+    },
+    {
+      "id": "zeit-er-0071",
+      "title": "Erstes iPad",
+      "event": "vorgestellt",
+      "year": 2010,
+      "about": false,
+      "fact": "Eine Kamera hatte das erste Modell noch nicht.",
+      "source": "Wikipedia: IPad (1. Generation)",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0072",
+      "title": "ChatGPT",
+      "event": "veröffentlicht",
+      "year": 2022,
+      "about": false,
+      "fact": "Nach fünf Tagen hatte der Chatbot schon eine Million Nutzer.",
+      "source": "Wikipedia: ChatGPT",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-er-0073",
+      "title": "Gutenberg-Bibel",
+      "event": "fertig gedruckt",
+      "year": 1454,
+      "about": true,
+      "fact": "Johannes Gutenberg goss einzelne Buchstaben aus Metall und setzte sie immer wieder neu zusammen.",
+      "source": "Wikipedia: Gutenberg-Bibel",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-er-0074",
+      "title": "Dieselmotor",
+      "event": "Patent für Rudolf Diesel",
+      "year": 1893,
+      "about": false,
+      "fact": "Ein brauchbarer Motor lief erst Jahre nach dem Patent.",
+      "source": "Wikipedia: Rudolf Diesel",
+      "icon": "gear"
+    }
+  ]
+}

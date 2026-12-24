@@ -19,7 +19,9 @@ final class AccountProjection {
                     account.username(),
                     account.nickname().value(),
                     account.registeredAt().toEpochMilli(),
-                    eveningsPerAccount.getOrDefault(account.id(), 0)))
+                    eveningsPerAccount.getOrDefault(account.id(), 0),
+                    account.superAdmin(),
+                    account.blocked()))
             .toList());
   }
 }

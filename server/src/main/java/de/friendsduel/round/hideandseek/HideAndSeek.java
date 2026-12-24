@@ -20,6 +20,7 @@ import java.util.stream.Stream;
  * @param edge the closed part of the world, the same for the whole round
  * @param things what stands in other places in every half, without the costumes
  * @param tick the ticks played since the hiding or the seeking began
+ * @param giggles where the hiders were at the last giggle of this half
  * @param removed players the room admin removed during the round
  */
 record HideAndSeek(
@@ -33,8 +34,14 @@ record HideAndSeek(
     List<Thing> things,
     int tick,
     HideAndSeekPhase phase,
+    List<WorldPlace> giggles,
     Set<Nickname> removed,
     List<HalfResult> results) {
+
+  // A round saved before bots could play knows no giggles.
+  HideAndSeek {
+    giggles = giggles == null ? List.of() : giggles;
+  }
 
   Team seekers() {
     return HideAndSeekRules.otherThan(hiders);
@@ -92,17 +99,26 @@ record HideAndSeek(
   }
 
   HideAndSeek in(HideAndSeekPhase next) {
-    return with(figures, tick, next, removed, results);
+    return with(figures, tick, next, giggles, removed, results);
   }
 
   HideAndSeek ticked() {
-    return with(figures, tick + 1, phase, removed, results);
+    return with(figures, tick + 1, phase, giggles, removed, results);
+  }
+
+  HideAndSeek withGiggles(List<WorldPlace> places) {
+    return with(figures, tick, phase, places, removed, results);
   }
 
   /** The seeking begins: every tick is counted from here. */
   HideAndSeek seekingFrom(HideAndSeekPhase.Seeking seeking) {
     return with(
-        figures.stream().map(Figure::atTheFirstTick).toList(), 0, seeking, removed, results);
+        figures.stream().map(Figure::atTheFirstTick).toList(),
+        0,
+        seeking,
+        List.of(),
+        removed,
+        results);
   }
 
   HideAndSeek withFigure(Nickname player, UnaryOperator<Figure> change) {
@@ -112,6 +128,7 @@ record HideAndSeek(
             .toList(),
         tick,
         phase,
+        giggles,
         removed,
         results);
   }
@@ -121,6 +138,7 @@ record HideAndSeek(
         figures.stream().filter(figure -> !figure.player().equals(player)).toList(),
         tick,
         phase,
+        giggles,
         Stream.concat(removed.stream(), Stream.of(player)).collect(Collectors.toUnmodifiableSet()),
         results);
   }
@@ -128,13 +146,14 @@ record HideAndSeek(
   HideAndSeek revealing(HideAndSeekPhase.Reveal reveal, HalfResult result) {
     List<HalfResult> all = new ArrayList<>(results);
     all.add(result);
-    return with(figures, tick, reveal, removed, List.copyOf(all));
+    return with(figures, tick, reveal, giggles, removed, List.copyOf(all));
   }
 
   private HideAndSeek with(
       List<Figure> nextFigures,
       int nextTick,
       HideAndSeekPhase nextPhase,
+      List<WorldPlace> nextGiggles,
       Set<Nickname> nextRemoved,
       List<HalfResult> nextResults) {
     return new HideAndSeek(
@@ -148,6 +167,7 @@ record HideAndSeek(
         things,
         nextTick,
         nextPhase,
+        nextGiggles,
         nextRemoved,
         nextResults);
   }

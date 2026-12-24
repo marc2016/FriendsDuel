@@ -202,6 +202,24 @@ class BotAcceptanceTest {
     }
   }
 
+  @Test
+  void aBotSeeksAPlayerWhoNeverMovesAndHidesItself() throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      anna.openRoom("Anna");
+      anna.addBot("HARD", "BLUE");
+      anna.nextView();
+      anna.addPlaylistEntry("hideAndSeek", "{\"hideSeconds\":15,\"seekSeconds\":30,\"points\":10}");
+      anna.nextView();
+      anna.startEveningPastTheCard();
+      anna.nextMessageOfType("roundStarted");
+
+      playUntilTheResult(anna);
+
+      assertThat(String.join("\n", anna.everythingReceived()))
+          .contains("\"type\":\"hiderCaught\",\"player\":\"Anna\",\"by\":\"Byte\"");
+    }
+  }
+
   private void playUntilTheResult(BrowserConnection device) throws Exception {
     for (int step = 0; step < 1000; step++) {
       time.advanceBy(Duration.ofSeconds(1));

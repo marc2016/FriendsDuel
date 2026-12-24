@@ -108,3 +108,30 @@ test('one hides as a barrel and is caught, then the other runs away and stays hi
   ).toBeVisible({ timeout: 45_000 })
   await expect(scoreboardOf(anna)).toContainText('20', { timeout: 30_000 })
 })
+
+test('a player alone is sought and found by a bot, which hides from her as well', async ({
+  browser,
+}) => {
+  test.setTimeout(240_000)
+  const anna = await (await device(browser, LAPTOP)).newPage()
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  const players = await openSettings(anna, 'Spieler')
+  const addBot = players.getByRole('region', { name: 'Bot dazuholen' })
+  await addBot.getByRole('button', { name: 'Schwer' }).click()
+  await addBot.getByRole('button', { name: 'Bot hinzufügen' }).click()
+  await expect(players.getByText('Bot · Schwer')).toBeVisible()
+  await closeSettings(anna)
+  await watchOn(screen, anna)
+  await addHideAndSeek(anna)
+  await startEvening(anna)
+
+  // Chance decides who hides first. Anna stays where everybody starts, in the way of the bot.
+  const foundAnna = screen.getByText('Anna hatte sich hier geduckt · gefunden')
+  const byte = screen.getByText(/^Byte (war|hatte sich).* · nicht gefunden$/)
+  await expect(foundAnna.or(byte)).toBeVisible({ timeout: 90_000 })
+  const annaFirst = await foundAnna.isVisible()
+  await shot(screen, annaFirst ? 'tv-bot-found-anna' : 'tv-bot-hidden')
+  await expect(annaFirst ? byte : foundAnna).toBeVisible({ timeout: 90_000 })
+  await shot(screen, annaFirst ? 'tv-bot-hidden' : 'tv-bot-found-anna')
+})

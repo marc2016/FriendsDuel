@@ -113,6 +113,7 @@ class HideAndSeekRoundTypeTest {
         List.of(),
         round.tick(),
         round.phase(),
+        round.giggles(),
         round.removed(),
         round.results());
   }
@@ -277,6 +278,7 @@ class HideAndSeekRoundTypeTest {
             List.of(new Thing(Costume.BARREL, 640, 430)),
             real.tick(),
             real.phase(),
+            real.giggles(),
             real.removed(),
             real.results());
 

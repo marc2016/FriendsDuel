@@ -24,6 +24,7 @@ export const GAMES = [
   ['sameWavelength', 'Gleiche Welle', 'Wie peinlich sind Socken in Sandalen? Ein Hinweis, ein Zeiger und viel Streit.'],
   ['confettiBomb', 'Konfetti-Bombe', 'Einer sieht die Bombe, die anderen haben die Anleitung. Redet, bevor es Konfetti regnet.'],
   ['pixelRace', 'Pixel-Rennen', 'Das Handy ist das Lenkrad. Ein Rennen mit Öl, Bananenschalen und Turbo.'],
+  ['museumNight', 'Nacht im Museum', 'Im Dunkeln an Kameras vorbeischleichen und Bilder hinaustragen.'],
   ['towerDefense', 'Turmverteidigung', 'Baut ein Labyrinth aus Kanonen und schickt den anderen eure Monster.'],
   ['posterRound', 'Filmplakate', 'Ein verpixeltes Plakat wird langsam scharf. Welcher Film ist es?', 'Mit kostenlosem TMDB-Schlüssel'],
   ['musicQuiz', 'Musikquiz', 'Zwei Sekunden Musik, dann fünf, dann zehn. Wer erkennt das Lied?', 'Schaltet der Betreiber ein'],

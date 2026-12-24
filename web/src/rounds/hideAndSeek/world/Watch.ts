@@ -8,9 +8,10 @@ import type {
 } from '@/generated/messages'
 import { OtherWalks } from '@/rounds/moving/otherWalks'
 import type { RoundEffect } from '@/rounds/roundTypes'
-import { OwnWalk } from './ownWalk'
-import { FULL_SPEED, PACE_IN_COSTUME } from './steps'
-import { WORLD, type Point } from './worldMap'
+import { OwnWalk } from '@/rounds/moving/ownWalk'
+import { FULL_SPEED, PACE_IN_COSTUME } from '@/rounds/moving/steps'
+import type { Point } from '@/rounds/moving/worldMap'
+import { WORLD } from './worldMap'
 
 // Until the server has answered, the own choice of a costume counts.
 const COSTUME_ANSWER_MILLIS = 1000

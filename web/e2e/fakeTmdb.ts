@@ -46,6 +46,10 @@ const DEEZER_FILES = new URL('./fake-deezer/', import.meta.url)
 // with a short melody as preview, so that the music quiz plays any song of the catalog.
 export const FAKE_DEEZER_URL = `http://localhost:${FAKE_TMDB_PORT}/deezer`
 
+// It also stands in for every provider of AI models under /ai and answers each question with OK.
+export const FAKE_AI_URL = `http://localhost:${FAKE_TMDB_PORT}/ai`
+export const ACCEPTED_AI_KEY = 'fake-ai-key'
+
 const deezerTracks = new Map<number, { artist: string; title: string }>()
 
 function deezerTrack(id: number) {
@@ -114,6 +118,19 @@ const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost')
   if (url.pathname.startsWith('/deezer/')) {
     answerDeezer(response, url)
+  } else if (url.pathname === '/ai/chat/completions') {
+    if (request.headers.authorization === `Bearer ${ACCEPTED_AI_KEY}`) {
+      const message = { role: 'assistant', content: 'OK', refusal: null }
+      answerJson(response, {
+        id: 'fake',
+        object: 'chat.completion',
+        created: 1,
+        model: 'fake',
+        choices: [{ index: 0, finish_reason: 'stop', logprobs: null, message }],
+      })
+    } else {
+      answerJson(response, { error: { message: 'Incorrect API key provided' } }, 401)
+    }
   } else if (url.pathname === '/3/authentication') {
     const key =
       request.headers.authorization?.replace(/^Bearer /, '') ?? url.searchParams.get('api_key')

@@ -42,9 +42,13 @@ public record Round<R>(RoundType<?, R> type, R state) {
     return type.signalAt(state);
   }
 
-  public Optional<BotMove> botMove(Nickname bot, BotLevel level) {
-    boolean plays = level.thinks() ? type.thinkingBotsCanPlay() : type.botsCanPlay();
-    return plays ? type.botMove(state, bot, level) : Optional.empty();
+  public Optional<BotMove> botMove(Nickname bot, BotLevel level, BotMind mind) {
+    if (level.thinks()) {
+      return type.thinkingBotsCanPlay()
+          ? type.thinkingBotMove(state, bot, level, mind)
+          : Optional.empty();
+    }
+    return type.botsCanPlay() ? type.botMove(state, bot, level) : Optional.empty();
   }
 
   public Optional<Map<Team, Integer>> pointsOnceOver() {

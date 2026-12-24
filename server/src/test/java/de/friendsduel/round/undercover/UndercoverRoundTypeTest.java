@@ -7,7 +7,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
-import de.friendsduel.round.BotMind;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
@@ -56,7 +55,7 @@ class UndercoverRoundTypeTest {
       new UndercoverSettings(2, null, null, 1, 30, 45, 20);
 
   private final PlannedWordPairCatalog catalog = new PlannedWordPairCatalog();
-  private final UndercoverRoundType undercover = new UndercoverRoundType(catalog, BotMind.NONE);
+  private final UndercoverRoundType undercover = new UndercoverRoundType(catalog);
 
   /** Number of a player in votes: red then blue. */
   private static int numberOf(Nickname player) {

@@ -101,12 +101,20 @@ public interface RoundType<S extends Record, R> {
   }
 
   /**
-   * What this bot does next, if anything; only asked when {@link #botsCanPlay()}, or for a thinking
-   * bot when {@link #thinkingBotsCanPlay()}. The move must follow from the state alone (draw chance
-   * with {@link BotDice}), because the platform asks again after every change and carries out the
-   * move only once its moment has come.
+   * What this bot does next, if anything; only asked when {@link #botsCanPlay()}. The move must
+   * follow from the state alone (draw chance with {@link BotDice}), because the platform asks again
+   * after every change and carries out the move only once its moment has come.
    */
   default Optional<BotMove> botMove(R state, Nickname bot, BotLevel level) {
     return Optional.empty();
+  }
+
+  /**
+   * What this thinking bot does next, if anything; only asked when {@link #thinkingBotsCanPlay()}.
+   * The mind is the language model of the bot's room. Without own rules for thinking bots it moves
+   * like a rule-based one.
+   */
+  default Optional<BotMove> thinkingBotMove(R state, Nickname bot, BotLevel level, BotMind mind) {
+    return botMove(state, bot, level);
   }
 }

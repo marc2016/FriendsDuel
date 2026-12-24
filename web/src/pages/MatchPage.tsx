@@ -154,11 +154,18 @@ export function MatchPage({
       problem={sentFromBar ? problemAt('roundView') : undefined}
     />
   )
+  const settingsControlsSending = ({ aiKeys, ...controls }: SettingsControls) => {
+    const { onSave, onUse, onRemove } = aiKeys
+    return {
+      ...controlsSending(controls),
+      aiKeys: { ...aiKeys, ...controlsSending({ onSave, onUse, onRemove }) },
+    }
+  }
   const adminBar = viewerIsAdmin && (
     <AdminBar room={room} controls={controlsSending(interventions)} problem={problemAt('controls')}>
       <RoomSettingsMenu
         room={room}
-        controls={controlsSending(settingsControls)}
+        controls={settingsControlsSending(settingsControls)}
         problem={problemAt('controls')}
       />
     </AdminBar>

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { PlayersSection } from './PlayersSection'
 
 const lobbySeenByItsAdmin: RoomView = {
@@ -110,6 +110,7 @@ describe('PlayersSection', () => {
             onMovePlayer: vi.fn(),
             onRemovePlayer: vi.fn(),
             onHandOverAdmin: vi.fn(),
+            aiKeys: ignoredSettingsControls().aiKeys,
           }}
         />,
       )
@@ -300,6 +301,7 @@ function renderSection(
         onMovePlayer: vi.fn(),
         onRemovePlayer: vi.fn(),
         onHandOverAdmin: vi.fn(),
+        aiKeys: ignoredSettingsControls().aiKeys,
         ...controls,
       }}
     />,

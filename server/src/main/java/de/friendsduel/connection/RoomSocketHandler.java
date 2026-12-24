@@ -31,6 +31,7 @@ import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
 import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
+import de.friendsduel.protocol.RemoveAiKey;
 import de.friendsduel.protocol.RemoveLanguageModel;
 import de.friendsduel.protocol.RemovePlayer;
 import de.friendsduel.protocol.RemovePlaylistEntry;
@@ -45,6 +46,7 @@ import de.friendsduel.protocol.RoomClosed;
 import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
+import de.friendsduel.protocol.SaveAiKey;
 import de.friendsduel.protocol.SaveLanguageModel;
 import de.friendsduel.protocol.SaveProfile;
 import de.friendsduel.protocol.SaveTmdbApiKey;
@@ -60,6 +62,7 @@ import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.SetShowAdvance;
 import de.friendsduel.protocol.ShowAccounts;
+import de.friendsduel.protocol.ShowAiProviders;
 import de.friendsduel.protocol.ShowGameCatalog;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
@@ -77,6 +80,7 @@ import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
 import de.friendsduel.protocol.SwitchThinkingBots;
 import de.friendsduel.protocol.SyncClock;
+import de.friendsduel.protocol.UseAiProvider;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.protocol.Wave;
 import de.friendsduel.room.Avatar;
@@ -87,6 +91,7 @@ import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomChange;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.room.ShowAdvance;
+import de.friendsduel.round.BotMinds;
 import de.friendsduel.round.BotThoughtArrived;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
@@ -109,6 +114,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
@@ -142,6 +148,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final Accounts accounts;
   private final AccountSessions accountSessions;
   private final Evenings evenings;
+  private final BotMinds botMinds;
+  private final RoomAiKeySettings aiKeySettings;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
   private final ShowAdvance showAdvance;
@@ -163,6 +171,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       Accounts accounts,
       AccountSessions accountSessions,
       Evenings evenings,
+      BotMinds botMinds,
+      RoomAiKeySettings aiKeySettings,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
@@ -180,6 +190,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.accounts = accounts;
     this.accountSessions = accountSessions;
     this.evenings = evenings;
+    this.botMinds = botMinds;
+    this.aiKeySettings = aiKeySettings;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
     this.showAdvance = showAdvance;
@@ -316,13 +328,30 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case MovePlayer movePlayer ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> movePlayer(session, movePlayer));
       case AddBot addBot -> {
-        if (addBot.level().thinks() && !roundTypes.thinkingBotsAvailable()) {
-          throw new RejectionException("KI-Bots sind auf diesem Server nicht eingerichtet.");
+        if (addBot.level().thinks()
+            && !roundTypes.thinkingBotsAvailableIn(participants.seatOf(session).roomCode())) {
+          throw new RejectionException("Für KI-Bots fehlt in diesem Raum noch ein KI-Schlüssel.");
         }
         changeRoomOf(
             session,
             (room, requester) -> room.withBotAddedBy(requester, addBot.team(), addBot.level()));
       }
+      case ShowAiProviders showAiProviders -> {
+        String code = roomAdministeredBy(session).code();
+        participants.reply(session, aiKeySettings.viewFor(code));
+      }
+      case SaveAiKey saveAiKey -> {
+        String code = roomAdministeredBy(session).code();
+        // Asks the provider, which may take a while: outside the turn of the room.
+        RoomAiKeySettings.CheckedKey checked = aiKeySettings.checked(code, saveAiKey);
+        changeAiKeys(session, room -> aiKeySettings.save(room, checked));
+      }
+      case UseAiProvider useAiProvider ->
+          changeAiKeys(
+              session, room -> aiKeySettings.use(room, requireValue(useAiProvider.provider())));
+      case RemoveAiKey removeAiKey ->
+          changeAiKeys(
+              session, room -> aiKeySettings.remove(room, requireValue(removeAiKey.provider())));
       case HandOverAdmin handOverAdmin ->
           changeRoomOf(
               session,
@@ -594,6 +623,25 @@ class RoomSocketHandler extends TextWebSocketHandler {
         participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
       }
     }
+  }
+
+  private Room roomAdministeredBy(WebSocketSession session) {
+    Seat seat = participants.seatOf(session);
+    Room room = rooms.find(seat.roomCode());
+    room.requireAdmin(seat.nickname());
+    return room;
+  }
+
+  // Everyone sees whether thinking bots are on offer now; what is saved only the admin sees.
+  private void changeAiKeys(WebSocketSession session, Consumer<String> change) {
+    inTurnOf(
+        participants.seatOf(session).roomCode(),
+        () -> {
+          Room room = roomAdministeredBy(session);
+          change.accept(room.code());
+          participants.reply(session, aiKeySettings.viewFor(room.code()));
+          participants.showToEveryoneIn(room);
+        });
   }
 
   private void openQuickGame(WebSocketSession session, OpenQuickGame request) {
@@ -934,7 +982,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // A bot acts by the same rules as a player; its move is asked for anew when it is due, so a move
   // that the round has overtaken meanwhile comes to nothing.
   private void scheduleBotTurns(Room room) {
-    for (BotTurn turn : room.botTurns()) {
+    for (BotTurn turn : room.botTurns(botMinds.ofRoom(room.code()))) {
       String planned = room.code() + "/" + turn.bot().value() + "/" + turn.at();
       if (plannedBotTurns.add(planned)) {
         timer.schedule(
@@ -945,7 +993,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.code(),
                   () ->
                       changeRoundIfDue(
-                          room.code(), due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
+                          room.code(),
+                          due ->
+                              due.withBotMoveIfDue(
+                                  turn.bot(), clock.instant(), botMinds.ofRoom(room.code()))));
             });
       }
     }
@@ -1103,6 +1154,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   private void delete(String roomCode, ServerMessage farewell) {
     rooms.delete(roomCode);
+    aiKeySettings.forgetRoom(roomCode);
     participants.forgetRoom(roomCode, farewell);
     turns.remove(roomCode);
   }

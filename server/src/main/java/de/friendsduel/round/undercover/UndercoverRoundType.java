@@ -69,11 +69,9 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   private static final int MAX_GUESS_LENGTH = 40;
 
   private final WordPairCatalog catalog;
-  private final BotMind mind;
 
-  UndercoverRoundType(WordPairCatalog catalog, BotMind mind) {
+  UndercoverRoundType(WordPairCatalog catalog) {
     this.catalog = catalog;
-    this.mind = mind;
   }
 
   @Override
@@ -82,7 +80,8 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   }
 
   @Override
-  public Optional<BotMove> botMove(UndercoverRound state, Nickname bot, BotLevel level) {
+  public Optional<BotMove> thinkingBotMove(
+      UndercoverRound state, Nickname bot, BotLevel level, BotMind mind) {
     return UndercoverBot.move(state, bot, level, mind);
   }
 

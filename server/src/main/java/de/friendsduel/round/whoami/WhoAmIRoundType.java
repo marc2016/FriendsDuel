@@ -68,11 +68,9 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   private static final String NOT_ALLOWED = "Das ist gerade nicht erlaubt.";
 
   private final WhoAmICatalog catalog;
-  private final BotMind mind;
 
-  WhoAmIRoundType(WhoAmICatalog catalog, BotMind mind) {
+  WhoAmIRoundType(WhoAmICatalog catalog) {
     this.catalog = catalog;
-    this.mind = mind;
   }
 
   @Override
@@ -415,7 +413,8 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   }
 
   @Override
-  public Optional<BotMove> botMove(WhoAmI state, Nickname bot, BotLevel level) {
+  public Optional<BotMove> thinkingBotMove(
+      WhoAmI state, Nickname bot, BotLevel level, BotMind mind) {
     return WhoAmIBot.move(state, bot, level, mind);
   }
 

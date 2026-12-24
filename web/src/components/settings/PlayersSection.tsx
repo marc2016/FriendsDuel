@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { AiKeysSection, type AiKeyControls } from './AiKeysSection'
 import type { BotLevel, PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
 
 export const BOT_LEVELS: Record<BotLevel, string> = {
@@ -13,8 +14,8 @@ export const BOT_LEVELS: Record<BotLevel, string> = {
 
 const RULE_LEVELS: BotLevel[] = ['EASY', 'MEDIUM', 'HARD']
 
-// Thinking bots: a language model, set up by the site admin, writes their questions, hints and
-// clues. They show only when the server has one.
+// Thinking bots: a language model writes their questions, hints and clues, with a key of the room
+// admin or set up by the site admin. They show only when there is one.
 const THINKING_LEVELS: { level: BotLevel; name: string; hint: string }[] = [
   { level: 'QUIZ_ACE', name: 'Quiz-Ass', hint: 'weiß viel, rät klug' },
   { level: 'JOKER', name: 'Spaßvogel', hint: 'albern, manchmal daneben' },
@@ -28,6 +29,7 @@ export type PlayerControls = {
   onRemovePlayer: (nickname: string) => void
   onMovePlayer: (nickname: string, team: Team) => void
   onHandOverAdmin: (nickname: string) => void
+  aiKeys: AiKeyControls
 }
 
 type PlayersSectionProps = {
@@ -88,6 +90,7 @@ export function PlayersSection({ room, controls }: PlayersSectionProps) {
         )
       })}
       {room.phase === 'LOBBY' && <AddBot room={room} onAddBot={controls.onAddBot} />}
+      <AiKeysSection controls={controls.aiKeys} />
     </div>
   )
 }

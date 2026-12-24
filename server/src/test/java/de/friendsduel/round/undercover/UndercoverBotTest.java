@@ -34,60 +34,76 @@ class UndercoverBotTest {
   @Test
   void aThinkingBotGivesTheClueOfTheModelWhenItIsItsTurn() {
     FakeBotMind mind = FakeBotMind.answering(question -> "„Morgenmuffel“");
-    UndercoverRoundType undercover = new UndercoverRoundType(catalog, mind);
+    UndercoverRoundType undercover = new UndercoverRoundType(catalog);
     UndercoverRound round = atClues(undercover);
     Nickname first = round.atClue();
 
-    BotMove move = undercover.botMove(round, first, BotLevel.BLUFFER).orElseThrow();
+    BotMove move = undercover.thinkingBotMove(round, first, BotLevel.BLUFFER, mind).orElseThrow();
 
     assertThat(move.action()).isEqualTo(RoundAction.ANSWER);
     assertThat(move.input()).isEqualTo(new RoundInput("Morgenmuffel", null));
     assertThat(mind.asked().getFirst().situation()).contains(round.currentPass().wordOf(first));
     Nickname other = ALL.stream().filter(player -> !player.equals(first)).findFirst().orElseThrow();
-    assertThat(undercover.botMove(round, other, BotLevel.BLUFFER)).isEmpty();
+    assertThat(undercover.thinkingBotMove(round, other, BotLevel.BLUFFER, mind)).isEmpty();
   }
 
   @Test
   void aClueThatHoldsTheBotsOwnWordIsNotGivenAndWithoutAReplyTheBotWaits() {
-    UndercoverRoundType silent = new UndercoverRoundType(catalog, FakeBotMind.silent());
+    UndercoverRoundType silent = new UndercoverRoundType(catalog);
     UndercoverRound round = atClues(silent);
     Nickname first = round.atClue();
     String word = round.currentPass().wordOf(first);
-    UndercoverRoundType echoing =
-        new UndercoverRoundType(catalog, FakeBotMind.answering(question -> word));
+    UndercoverRoundType echoing = new UndercoverRoundType(catalog);
 
-    assertThat(silent.botMove(round, first, BotLevel.BLUFFER)).isEmpty();
-    assertThat(echoing.botMove(round, first, BotLevel.BLUFFER)).isEmpty();
+    assertThat(silent.thinkingBotMove(round, first, BotLevel.BLUFFER, FakeBotMind.silent()))
+        .isEmpty();
+    assertThat(
+            echoing.thinkingBotMove(
+                round, first, BotLevel.BLUFFER, FakeBotMind.answering(question -> word)))
+        .isEmpty();
   }
 
   @Test
   void aThinkingBotVotesForThePlayerTheModelNamesAndNeverForItself() {
-    UndercoverRoundType undercover =
-        new UndercoverRoundType(catalog, FakeBotMind.answering(question -> "Carla"));
+    UndercoverRoundType undercover = new UndercoverRoundType(catalog);
     UndercoverRound voting = allCluesGiven(undercover);
 
-    BotMove move = undercover.botMove(voting, ANNA, BotLevel.QUIZ_ACE).orElseThrow();
+    BotMove move =
+        undercover
+            .thinkingBotMove(
+                voting, ANNA, BotLevel.QUIZ_ACE, FakeBotMind.answering(question -> "Carla"))
+            .orElseThrow();
 
     assertThat(move.action()).isEqualTo(RoundAction.SUGGEST);
     assertThat(move.input()).isEqualTo(new RoundInput(null, ALL.indexOf(CARLA)));
-    BotMove carlasMove = undercover.botMove(voting, CARLA, BotLevel.QUIZ_ACE).orElseThrow();
+    BotMove carlasMove =
+        undercover
+            .thinkingBotMove(
+                voting, CARLA, BotLevel.QUIZ_ACE, FakeBotMind.answering(question -> "Carla"))
+            .orElseThrow();
     assertThat(carlasMove.input().choice()).isNotEqualTo(ALL.indexOf(CARLA));
   }
 
   @Test
   void theUnmaskedSpyGuessesTheWordOfTheOthers() {
-    UndercoverRoundType undercover =
-        new UndercoverRoundType(catalog, FakeBotMind.answering(question -> "Kaffee"));
+    UndercoverRoundType undercover = new UndercoverRoundType(catalog);
     UndercoverRound round = allCluesGiven(undercover);
     for (Nickname voter : List.of(ANNA, BEN, DIRK)) {
       round = act(undercover, round, voter, new RoundInput(null, ALL.indexOf(CARLA)), 21);
     }
     round = act(undercover, round, CARLA, new RoundInput(null, ALL.indexOf(BEN)), 22);
 
-    BotMove move = undercover.botMove(round, CARLA, BotLevel.BLUFFER).orElseThrow();
+    BotMove move =
+        undercover
+            .thinkingBotMove(
+                round, CARLA, BotLevel.BLUFFER, FakeBotMind.answering(question -> "Kaffee"))
+            .orElseThrow();
 
     assertThat(move.input()).isEqualTo(new RoundInput("Kaffee", null));
-    assertThat(undercover.botMove(round, ANNA, BotLevel.BLUFFER)).isEmpty();
+    assertThat(
+            undercover.thinkingBotMove(
+                round, ANNA, BotLevel.BLUFFER, FakeBotMind.answering(question -> "Kaffee")))
+        .isEmpty();
   }
 
   private UndercoverRound atClues(UndercoverRoundType undercover) {

@@ -65,11 +65,11 @@ final class RoomProjection {
   private RoomProjection() {}
 
   static RoomView viewFor(Room room, Nickname viewer, RoundTypes roundTypes, Instant now) {
-    return viewFor(room, viewer, roundTypeViews(roundTypes), now);
+    return viewFor(room, viewer, roundTypeViews(roundTypes, room.code()), now);
   }
 
   static RoomView spectatorViewFor(Room room, RoundTypes roundTypes, Instant now) {
-    return spectatorViewFor(room, roundTypeViews(roundTypes), now);
+    return spectatorViewFor(room, roundTypeViews(roundTypes, room.code()), now);
   }
 
   static RoomView viewFor(
@@ -82,22 +82,25 @@ final class RoomProjection {
   }
 
   /**
-   * The games on offer, the same for every viewer. Their choices come from the database, so a room
-   * shown to all its devices asks for them once, not once per device.
+   * The games on offer in a room, the same for every viewer. Their choices come from the database,
+   * so a room shown to all its devices asks for them once, not once per device.
    */
-  static List<RoundTypeView> roundTypeViews(RoundTypes roundTypes) {
+  static List<RoundTypeView> roundTypeViews(RoundTypes roundTypes, String roomCode) {
+    boolean thinkingBots = roundTypes.thinkingBotsAvailableIn(roomCode);
     return roundTypes.available().stream()
-        .map(roundType -> roundTypeView(roundType, roundTypes))
+        .map(roundType -> roundTypeView(roundType, roundTypes, thinkingBots))
         .toList();
   }
 
   /** The games a visitor without a room can start: only those on offer. */
   static GameCatalog gameCatalogOf(RoundTypes roundTypes) {
+    boolean thinkingBots = roundTypes.thinkingBotsAvailable();
     return new GameCatalog(
         roundTypes.available().stream()
             .filter(RoundType::offered)
             .map(game ->
-                new CatalogGame(roundTypeView(game, roundTypes), roundTypes.soloPlayOf(game)))
+                new CatalogGame(
+                    roundTypeView(game, roundTypes, thinkingBots), roundTypes.soloPlayOf(game)))
             .toList());
   }
 
@@ -151,7 +154,8 @@ final class RoomProjection {
         .anyMatch(player -> player.admin() && player.nickname().equals(nickname));
   }
 
-  private static RoundTypeView roundTypeView(RoundType<?, ?> roundType, RoundTypes roundTypes) {
+  private static RoundTypeView roundTypeView(
+      RoundType<?, ?> roundType, RoundTypes roundTypes, boolean thinkingBots) {
     boolean offered = roundType.offered();
     RoundTypePresentation presentation = roundType.presentation();
     return new RoundTypeView(
@@ -166,7 +170,7 @@ final class RoomProjection {
         offered,
         offered ? null : roundType.notOfferedReason(),
         roundType.botsCanPlay(),
-        roundTypes.thinkingBotsAvailable() && roundType.thinkingBotsCanPlay());
+        thinkingBots && roundType.thinkingBotsCanPlay());
   }
 
   static RoomOverview overviewOf(Collection<Room> rooms) {

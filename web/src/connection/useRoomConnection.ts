@@ -33,6 +33,7 @@ import { libraryPlace } from '@/lib/libraryAddress'
 import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
 import type {
+  AiProvidersView,
   CatalogGame,
   ClientMessageUnion,
   LeaderboardView,
@@ -80,6 +81,8 @@ export function useRoomConnection() {
   const [profile, setProfile] = useState<ProfileView>()
   const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
   const [games, setGames] = useState<CatalogGame[]>()
+  const [aiProviders, setAiProviders] = useState<AiProvidersView>()
+  const [checkingAiKey, setCheckingAiKey] = useState(false)
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
   const unansweredAction = useRef<ClientMessageUnion['type']>(undefined)
@@ -170,6 +173,7 @@ export function useRoomConnection() {
         previousView = undefined
         setRoom(null)
         setFoundRoom(undefined)
+        setAiProviders(undefined)
       }
       const forgetRoom = () => {
         forgetSessionKey()
@@ -212,6 +216,7 @@ export function useRoomConnection() {
           setProblem(
             message.type === 'rejected' && !answersAnEarlierStage() ? message.message : undefined,
           )
+          setCheckingAiKey(false)
           stageOfOwnAction.current = undefined
           answeredAction = unansweredAction.current
           unansweredAction.current = undefined
@@ -261,6 +266,8 @@ export function useRoomConnection() {
           if (answeredAction === 'changePassword') {
             setNotice('Dein Passwort ist geändert. Alle anderen Geräte sind abgemeldet.')
           }
+        } else if (message.type === 'aiProvidersView') {
+          setAiProviders(message)
         } else if (message.type === 'leaderboardView') {
           setLeaderboard(message)
         } else if (message.type === 'roomFound') {
@@ -288,6 +295,7 @@ export function useRoomConnection() {
       connection.addEventListener('close', () => {
         stopSyncingClock()
         if (!givenUp) {
+          setCheckingAiKey(false)
           nextAttempt = setTimeout(connect, RECONNECT_DELAY_MILLIS)
         }
       })
@@ -309,7 +317,11 @@ export function useRoomConnection() {
     }
     unansweredAction.current = message.type
     stageOfOwnAction.current = shownStage.current
-    sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
+    setCheckingAiKey(message.type === 'saveAiKey')
+    sendOver(socket.current, message, () => {
+      setCheckingAiKey(false)
+      setProblem(NO_CONNECTION)
+    })
   }, [])
 
   // A connection that is not open yet asks to watch by itself once it opens, from the address.
@@ -348,6 +360,8 @@ export function useRoomConnection() {
     profile,
     leaderboard,
     games,
+    aiProviders,
+    checkingAiKey,
     showGameCatalog,
     dismissProblem,
     send,

@@ -1,5 +1,6 @@
 package de.friendsduel.room;
 
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
@@ -1466,7 +1467,7 @@ public record Room(
         vote);
   }
 
-  private void requireAdmin(Nickname requester) {
+  public void requireAdmin(Nickname requester) {
     if (!isAdmin(requester)) {
       throw new RejectionException("Das darf nur der Raum-Admin.");
     }
@@ -1536,8 +1537,12 @@ public record Room(
         .anyMatch(player -> player.nickname().equals(nickname) && player.isBot());
   }
 
-  /** The bots of the running round with the moment of their next move, in server time. */
-  public List<BotTurn> botTurns() {
+  /**
+   * The bots of the running round with the moment of their next move, in server time.
+   *
+   * @param mind the language model behind the thinking bots of this room
+   */
+  public List<BotTurn> botTurns(BotMind mind) {
     if (phase() != RoomPhase.ROUND || isPaused()) {
       return List.of();
     }
@@ -1545,13 +1550,13 @@ public record Room(
         .filter(Player::isBot)
         .filter(player -> match.takesPartInTheRound(player.nickname()))
         .flatMap(player ->
-            match.round().botMove(player.nickname(), player.bot()).stream()
+            match.round().botMove(player.nickname(), player.bot(), mind).stream()
                 .map(move -> new BotTurn(player.nickname(), match.pauses().shifted(move.at()))))
         .toList();
   }
 
   /** The bot makes its next move, if its moment has come and the round still allows it. */
-  public RoomChange withBotMoveIfDue(Nickname bot, Instant now) {
+  public RoomChange withBotMoveIfDue(Nickname bot, Instant now, BotMind mind) {
     Optional<Player> player =
         players.stream().filter(each -> each.nickname().equals(bot)).findFirst();
     if (player.isEmpty()
@@ -1561,7 +1566,7 @@ public record Room(
         || !match.takesPartInTheRound(bot)) {
       return RoomChange.withoutEffects(this);
     }
-    Optional<BotMove> move = match.round().botMove(bot, player.get().bot());
+    Optional<BotMove> move = match.round().botMove(bot, player.get().bot(), mind);
     if (move.isEmpty()
         || match.pauses().shifted(move.get().at()).isAfter(now)
         || !allows(bot, move.get().action())) {

@@ -28,6 +28,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = LeaderboardView.class, name = "leaderboardView"),
   @JsonSubTypes.Type(value = AccountOverview.class, name = "accountOverview"),
   @JsonSubTypes.Type(value = SiteSettingsView.class, name = "siteSettingsView"),
+  @JsonSubTypes.Type(value = AiProvidersView.class, name = "aiProvidersView"),
   @JsonSubTypes.Type(value = ClockSynced.class, name = "clockSynced")
 })
 public sealed interface ServerMessage
@@ -54,4 +55,5 @@ public sealed interface ServerMessage
         LeaderboardView,
         AccountOverview,
         SiteSettingsView,
+        AiProvidersView,
         ClockSynced {}

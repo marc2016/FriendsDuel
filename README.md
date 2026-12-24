@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Zwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Einundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -346,6 +346,21 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
 <p>
   <img src="docs/screenshots/alien-alarm/game/phone-defends.png" alt="Handy beim Verteidigen: das Feld, der Steuerknüppel und der Laserknopf" width="250">
   <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
+</p>
+
+### Nacht im Museum
+
+Der Museumsdirektor wettet, dass niemand an seiner Alarmanlage vorbeikommt. Ein Team schleicht durchs dunkle Museum und holt Bilder, das andere passt auf. Danach wird getauscht.
+
+- Wer schleicht, hält 3 Sekunden „Abhängen“ und trägt bis zu zwei Bilder zum Ausgang. Mit jedem Bild wird man langsamer.
+- Das andere Team dreht Kameras, schlägt Alarm und läuft als Wächter mit Taschenlampe herum. Wer eine Sekunde im Licht steht, ist erwischt.
+- Einmal je Hälfte schalten die Schleicher den Strom ab. Je mehr Bilder draußen sind, desto mehr Punkte gibt es. Bots spielen auf beiden Seiten mit.
+
+![Nacht im Museum auf dem Fernseher: sechs dunkle Säle, die Lichtkegel der Kameras und die Wächter mit Taschenlampen](docs/screenshots/museum-night/game/tv-playing.png)
+
+<p>
+  <img src="docs/screenshots/museum-night/game/phone-sneak.png" alt="Handy beim Schleichen: die eigene Figur, das rote Licht einer Kamera, Steuerknüppel, Abhängen und Strom aus" width="250">
+  <img src="docs/screenshots/museum-night/game/phone-camera.png" alt="Handy an den Kameras: das Bild der eigenen Kamera, Pfeile zum Drehen und der Alarmknopf" width="250">
 </p>
 
 ### Reaktionsrunde

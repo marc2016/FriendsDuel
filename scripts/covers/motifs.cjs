@@ -348,6 +348,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "museumNight",
+    name: "Nacht im Museum",
+    grid: fromRows([
+      "..KKKKKKKKKKKK..",
+      "..KYYYYYYYYYYK..",
+      "..KYOOOOOOOOYK..",
+      "..KYPPPPPPPPYK..",
+      "..KYPPNNNNPPYK..",
+      "..KYPNNNNNNPYK..",
+      "..KYPKKKKKKPYK..",
+      "..KYPKWKKWKPYK..",
+      "..KYPKKKKKKPYK..",
+      "..KYPPpppppPYK..",
+      "..KYPPpRRppPYK..",
+      "..KYPRRRRRRPYK..",
+      "..KYOOOOOOOOYK..",
+      "..KYYYYYYYYYYK..",
+      "..KKKKKKKKKKKK..",
+      "................",
+    ]),
+  },
+  {
     id: "pixelSnakes",
     name: "Pixel-Schlangen",
     grid: fromRows([

@@ -25,12 +25,48 @@
     { "x": 475, "y": 380, "width": 10, "height": 88 }
   ],
   "exhibits": [
-    { "kind": "vase", "x": 80, "y": 140, "high": true, "block": { "x": 64, "y": 126, "width": 32, "height": 14 } },
-    { "kind": "globe", "x": 420, "y": 150, "high": true, "block": { "x": 404, "y": 136, "width": 32, "height": 14 } },
-    { "kind": "armour", "x": 640, "y": 150, "high": true, "block": { "x": 624, "y": 136, "width": 32, "height": 14 } },
-    { "kind": "bench", "x": 190, "y": 350, "high": false, "block": { "x": 168, "y": 340, "width": 44, "height": 10 } },
-    { "kind": "dinosaur", "x": 360, "y": 380, "high": true, "block": { "x": 310, "y": 364, "width": 100, "height": 16 } },
-    { "kind": "crown", "x": 650, "y": 370, "high": true, "block": { "x": 634, "y": 356, "width": 32, "height": 14 } }
+    {
+      "kind": "vase",
+      "x": 80,
+      "y": 140,
+      "high": true,
+      "block": { "x": 64, "y": 126, "width": 32, "height": 14 }
+    },
+    {
+      "kind": "globe",
+      "x": 420,
+      "y": 150,
+      "high": true,
+      "block": { "x": 404, "y": 136, "width": 32, "height": 14 }
+    },
+    {
+      "kind": "armour",
+      "x": 640,
+      "y": 150,
+      "high": true,
+      "block": { "x": 624, "y": 136, "width": 32, "height": 14 }
+    },
+    {
+      "kind": "bench",
+      "x": 190,
+      "y": 350,
+      "high": false,
+      "block": { "x": 168, "y": 340, "width": 44, "height": 10 }
+    },
+    {
+      "kind": "dinosaur",
+      "x": 360,
+      "y": 380,
+      "high": true,
+      "block": { "x": 310, "y": 364, "width": 100, "height": 16 }
+    },
+    {
+      "kind": "crown",
+      "x": 650,
+      "y": 370,
+      "high": true,
+      "block": { "x": 634, "y": 356, "width": 32, "height": 14 }
+    }
   ],
   "exits": [
     { "x": 121, "y": 462 },

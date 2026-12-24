@@ -1,6 +1,7 @@
 package de.friendsduel.round.drawingguess;
 
 import de.friendsduel.drawing.DrawingTerm;
+import de.friendsduel.drawing.Sheet;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.drawingguess.PicturePhase.Drawing;

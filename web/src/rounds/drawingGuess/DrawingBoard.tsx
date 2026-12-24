@@ -15,12 +15,14 @@ type DrawingBoardProps = {
   strokes: readonly Stroke[]
   className?: string
   label?: string
+  /** How much thicker the pens draw, for a small sheet that is seen from afar. */
+  penScale?: number
   onPointerDown?: PointerEventHandler<HTMLCanvasElement>
   onPointerMove?: PointerEventHandler<HTMLCanvasElement>
   onPointerUp?: PointerEventHandler<HTMLCanvasElement>
 }
 
-function paint(canvas: HTMLCanvasElement, strokes: readonly Stroke[]) {
+function paint(canvas: HTMLCanvasElement, strokes: readonly Stroke[], penScale: number) {
   const context = canvas.getContext('2d')
   if (!context) {
     return
@@ -36,7 +38,7 @@ function paint(canvas: HTMLCanvasElement, strokes: readonly Stroke[]) {
     if (points.length === 0) {
       continue
     }
-    const width = tool === ERASER ? ERASER_WIDTH : PEN_WIDTH
+    const width = tool === ERASER ? ERASER_WIDTH : PEN_WIDTH * penScale
     context.strokeStyle = colourOf(tool)
     context.fillStyle = colourOf(tool)
     if (points.length === 1) {
@@ -56,7 +58,13 @@ function paint(canvas: HTMLCanvasElement, strokes: readonly Stroke[]) {
 }
 
 /** A white sheet in 4 : 3 that shows the strokes, as large as its container allows. */
-export function DrawingBoard({ strokes, className, label, ...pointer }: DrawingBoardProps) {
+export function DrawingBoard({
+  strokes,
+  className,
+  label,
+  penScale = 1,
+  ...pointer
+}: DrawingBoardProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -71,7 +79,7 @@ export function DrawingBoard({ strokes, className, label, ...pointer }: DrawingB
         element.width = width
         element.height = height
       }
-      paint(element, strokes)
+      paint(element, strokes, penScale)
     }
     fit()
     if (typeof ResizeObserver === 'undefined') {
@@ -80,7 +88,7 @@ export function DrawingBoard({ strokes, className, label, ...pointer }: DrawingB
     const observer = new ResizeObserver(fit)
     observer.observe(element)
     return () => observer.disconnect()
-  }, [strokes])
+  }, [strokes, penScale])
 
   return (
     <canvas

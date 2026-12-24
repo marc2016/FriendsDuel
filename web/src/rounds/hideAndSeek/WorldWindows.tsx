@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { loadWorldGame } from './loadWorldGame'
 import type { Arrow, WorldPicture, WorldWindow } from './world/WorldGame'
 import type { Watch } from './world/Watch'
-import type { Point } from './world/worldMap'
+import type { Point } from '@/rounds/moving/worldMap'
 
 const ARROW_MILLIS = 2000
 const STILL = () => ({ x: 0, y: 0 })

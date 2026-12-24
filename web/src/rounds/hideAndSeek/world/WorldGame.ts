@@ -6,11 +6,12 @@ import { COSTUME_ART, drawPlayerInside } from '@/looks/hideAndSeekWorld/costumeA
 import { CELL, SHADES, paintDarkness, type Torch } from './darkness'
 import { drawGround } from '@/looks/hideAndSeekWorld/ground'
 import { PROP_ART, type Paint } from '@/looks/hideAndSeekWorld/propArt'
-import { liftedNames } from './names'
+import { liftedNames } from '@/rounds/moving/names'
 import type { Watch } from './Watch'
 import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
 import { FIGURE, drawWalker } from '@/looks/hideAndSeekWorld/walkerArt'
-import { WORLD, openPart, type Point } from './worldMap'
+import type { Point } from '@/rounds/moving/worldMap'
+import { WORLD, openPart } from './worldMap'
 
 const STEPS_OF_WALK = [1, 0, 2, 0] as const
 const WALK_PICTURE_MILLIS = 110

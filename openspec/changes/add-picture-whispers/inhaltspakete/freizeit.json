@@ -1,0 +1,296 @@
+{
+  "pack": "freizeit",
+  "name": "Freizeit",
+  "language": "de",
+  "reviewed": true,
+  "sentences": [
+    {
+      "id": "whisper-fr-0001",
+      "sentence": "Ein Mann verliert beim Surfen die Badehose"
+    },
+    {
+      "id": "whisper-fr-0002",
+      "sentence": "Zwei Freunde rudern im Kreis"
+    },
+    {
+      "id": "whisper-fr-0003",
+      "sentence": "Eine Frau fliegt mit dem Drachen davon"
+    },
+    {
+      "id": "whisper-fr-0004",
+      "sentence": "Ein Camper kämpft mit seinem Zelt"
+    },
+    {
+      "id": "whisper-fr-0005",
+      "sentence": "Eine Familie steckt im Maislabyrinth"
+    },
+    {
+      "id": "whisper-fr-0006",
+      "sentence": "Jemand grillt im strömenden Regen"
+    },
+    {
+      "id": "whisper-fr-0007",
+      "sentence": "Ein Mann schlittert über die Eisbahn"
+    },
+    {
+      "id": "whisper-fr-0008",
+      "sentence": "Eine Frau trifft beim Bowling alle Kegel"
+    },
+    {
+      "id": "whisper-fr-0009",
+      "sentence": "Ein Kind hält eine riesige Zuckerwatte"
+    },
+    {
+      "id": "whisper-fr-0010",
+      "sentence": "Ein Tourist fotografiert eine Taube"
+    },
+    {
+      "id": "whisper-fr-0011",
+      "sentence": "Ein Mann bleibt in der Wasserrutsche stecken"
+    },
+    {
+      "id": "whisper-fr-0012",
+      "sentence": "Zwei Leute tanzen Tango im Supermarkt"
+    },
+    {
+      "id": "whisper-fr-0013",
+      "sentence": "Eine Frau macht ein Tor mit dem Kopf"
+    },
+    {
+      "id": "whisper-fr-0014",
+      "sentence": "Ein Mann wird im Sand eingebuddelt"
+    },
+    {
+      "id": "whisper-fr-0015",
+      "sentence": "Ein Heißluftballon landet auf einem Kirchturm"
+    },
+    {
+      "id": "whisper-fr-0016",
+      "sentence": "Eine Oma gewinnt beim Armdrücken"
+    },
+    {
+      "id": "whisper-fr-0017",
+      "sentence": "Ein Skifahrer fährt rückwärts den Berg hinunter"
+    },
+    {
+      "id": "whisper-fr-0018",
+      "sentence": "Jemand isst Popcorn in der Geisterbahn"
+    },
+    {
+      "id": "whisper-fr-0019",
+      "sentence": "Eine Frau taucht in einer Pfütze"
+    },
+    {
+      "id": "whisper-fr-0020",
+      "sentence": "Ein Mann singt falsch beim Karaoke"
+    },
+    {
+      "id": "whisper-fr-0021",
+      "sentence": "Ein Kind reitet auf einem Schwimmtier"
+    },
+    {
+      "id": "whisper-fr-0022",
+      "sentence": "Zwei Männer fahren auf einem Tandem"
+    },
+    {
+      "id": "whisper-fr-0023",
+      "sentence": "Eine Frau verliert beim Schach gegen ein Kind"
+    },
+    {
+      "id": "whisper-fr-0024",
+      "sentence": "Ein Wanderer trägt den Rucksack auf dem Kopf"
+    },
+    {
+      "id": "whisper-fr-0025",
+      "sentence": "Jemand fängt beim Angeln einen Regenschirm"
+    },
+    {
+      "id": "whisper-fr-0026",
+      "sentence": "Ein Mann badet seine Füße in einem Eimer"
+    },
+    {
+      "id": "whisper-fr-0027",
+      "sentence": "Eine Frau spielt Tennis mit einer Bratpfanne"
+    },
+    {
+      "id": "whisper-fr-0028",
+      "sentence": "Ein Kind lässt einen Drachen im Zimmer steigen"
+    },
+    {
+      "id": "whisper-fr-0029",
+      "sentence": "Eine Band spielt auf Kochtöpfen"
+    },
+    {
+      "id": "whisper-fr-0030",
+      "sentence": "Zwei Leute spielen Federball im Sturm"
+    },
+    {
+      "id": "whisper-fr-0031",
+      "sentence": "Ein Mann macht einen Spagat und kommt nicht hoch"
+    },
+    {
+      "id": "whisper-fr-0032",
+      "sentence": "Eine Frau backt Waffeln im Zelt"
+    },
+    {
+      "id": "whisper-fr-0033",
+      "sentence": "Ein Radfahrer wird von einer Schnecke überholt"
+    },
+    {
+      "id": "whisper-fr-0034",
+      "sentence": "Jemand puzzelt, und das letzte Teil fehlt"
+    },
+    {
+      "id": "whisper-fr-0035",
+      "sentence": "Ein Mann hüpft im Sack um die Wette"
+    },
+    {
+      "id": "whisper-fr-0036",
+      "sentence": "Eine Frau trägt drei Hüte übereinander"
+    },
+    {
+      "id": "whisper-fr-0037",
+      "sentence": "Ein Kind schminkt Opa als Tiger"
+    },
+    {
+      "id": "whisper-fr-0038",
+      "sentence": "Freunde machen eine Kissenschlacht"
+    },
+    {
+      "id": "whisper-fr-0039",
+      "sentence": "Ein Mann jongliert mit Melonen"
+    },
+    {
+      "id": "whisper-fr-0040",
+      "sentence": "Eine Frau schaukelt über einem See"
+    },
+    {
+      "id": "whisper-fr-0041",
+      "sentence": "Ein Taucher spielt Karten mit einem Fisch"
+    },
+    {
+      "id": "whisper-fr-0042",
+      "sentence": "Jemand steckt mit dem Schlitten im Busch"
+    },
+    {
+      "id": "whisper-fr-0043",
+      "sentence": "Ein Mann kegelt mit einer Melone"
+    },
+    {
+      "id": "whisper-fr-0044",
+      "sentence": "Eine Frau fährt Einrad und isst ein Eis"
+    },
+    {
+      "id": "whisper-fr-0045",
+      "sentence": "Ein Kind rutscht das Treppengeländer hinunter"
+    },
+    {
+      "id": "whisper-fr-0046",
+      "sentence": "Zwei Leute bauen eine Sandburg mit Aufzug"
+    },
+    {
+      "id": "whisper-fr-0047",
+      "sentence": "Ein Mann sonnt sich im Wintermantel"
+    },
+    {
+      "id": "whisper-fr-0048",
+      "sentence": "Eine Frau spielt Minigolf im Wohnzimmer"
+    },
+    {
+      "id": "whisper-fr-0049",
+      "sentence": "Ein Boot voller Leute hat nur ein Paddel"
+    },
+    {
+      "id": "whisper-fr-0050",
+      "sentence": "Jemand verliert beim Karneval die Perücke"
+    },
+    {
+      "id": "whisper-fr-0051",
+      "sentence": "Ein Mann geht mit Skiern ins Schwimmbad"
+    },
+    {
+      "id": "whisper-fr-0052",
+      "sentence": "Eine Frau springt Seil mit einem Gartenschlauch"
+    },
+    {
+      "id": "whisper-fr-0053",
+      "sentence": "Ein Kind baut eine Höhle aus Decken"
+    },
+    {
+      "id": "whisper-fr-0054",
+      "sentence": "Zwei Leute tanzen im Regen"
+    },
+    {
+      "id": "whisper-fr-0055",
+      "sentence": "Ein Mann röstet eine Gurke am Lagerfeuer"
+    },
+    {
+      "id": "whisper-fr-0056",
+      "sentence": "Eine Frau findet beim Pilzesuchen einen Schuh"
+    },
+    {
+      "id": "whisper-fr-0057",
+      "sentence": "Ein Mann winkt aus dem Riesenrad"
+    },
+    {
+      "id": "whisper-fr-0058",
+      "sentence": "Freunde teilen sich eine meterlange Pizza"
+    },
+    {
+      "id": "whisper-fr-0059",
+      "sentence": "Jemand schläft auf der Luftmatratze und treibt ab"
+    },
+    {
+      "id": "whisper-fr-0060",
+      "sentence": "Ein Kind trifft Papa mit einem Schneeball"
+    },
+    {
+      "id": "whisper-fr-0061",
+      "sentence": "Eine Frau macht Yoga auf dem Dach"
+    },
+    {
+      "id": "whisper-fr-0062",
+      "sentence": "Ein Mann spielt Trompete im Schwimmbecken"
+    },
+    {
+      "id": "whisper-fr-0063",
+      "sentence": "Ein Läufer kommt als Letzter mit Torte ins Ziel"
+    },
+    {
+      "id": "whisper-fr-0064",
+      "sentence": "Eine Frau klettert die Kletterwand kopfüber"
+    },
+    {
+      "id": "whisper-fr-0065",
+      "sentence": "Ein Mann wirft den Bumerang und duckt sich"
+    },
+    {
+      "id": "whisper-fr-0066",
+      "sentence": "Jemand trägt eine Taucherbrille beim Zwiebelschneiden"
+    },
+    {
+      "id": "whisper-fr-0067",
+      "sentence": "Ein Kind sitzt im Einkaufswagen und lenkt"
+    },
+    {
+      "id": "whisper-fr-0068",
+      "sentence": "Zwei Omas fahren Autoscooter"
+    },
+    {
+      "id": "whisper-fr-0069",
+      "sentence": "Ein Mann tanzt mit einem Besen"
+    },
+    {
+      "id": "whisper-fr-0070",
+      "sentence": "Eine Frau feiert Geburtstag mit lauter Katzen"
+    },
+    {
+      "id": "whisper-fr-0071",
+      "sentence": "Ein Mann steht auf dem Kopf und trinkt Tee"
+    },
+    {
+      "id": "whisper-fr-0072",
+      "sentence": "Ein Kind verkauft Limonade an einen Bären"
+    }
+  ]
+}

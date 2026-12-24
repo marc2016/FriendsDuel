@@ -132,7 +132,10 @@ class EstimationDuelAcceptanceTest {
         assertThat(contentIn(view).get("estimated").valueStream().map(JsonNode::asString))
             .containsExactly("Anna");
         assertThat(contentIn(view).get("ownEstimate").isNull()).isTrue();
-        String everything = String.join("\n", other.everythingReceived());
+        // The random key of the seat may contain any number by chance.
+        String everything =
+            String.join("\n", other.everythingReceived())
+                .replaceAll("\"sessionKey\":\"[^\"]*\"", "");
         assertThat(everything)
             .doesNotContain("4711")
             .doesNotContain("2962")

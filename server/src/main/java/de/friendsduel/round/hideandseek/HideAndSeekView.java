@@ -6,6 +6,7 @@ import de.friendsduel.round.hideandseek.HideAndSeekPhase.Hiding;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Over;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Reveal;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Seeking;
+import de.friendsduel.round.walking.WorldEdge;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 

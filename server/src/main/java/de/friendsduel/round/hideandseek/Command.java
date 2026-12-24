@@ -1,6 +1,7 @@
 package de.friendsduel.round.hideandseek;
 
 import de.friendsduel.room.RejectionException;
+import de.friendsduel.round.walking.Walker;
 import org.jspecify.annotations.Nullable;
 
 /** What a device sends: {@code walk 1 27 100 -40}, {@code costume BARREL} or {@code catch}. */

@@ -1,0 +1,296 @@
+{
+  "pack": "quatsch",
+  "name": "Quatsch",
+  "language": "de",
+  "reviewed": true,
+  "sentences": [
+    {
+      "id": "whisper-qu-0001",
+      "sentence": "Eine Banane macht Urlaub am Strand"
+    },
+    {
+      "id": "whisper-qu-0002",
+      "sentence": "Ein Roboter verliebt sich in einen Toaster"
+    },
+    {
+      "id": "whisper-qu-0003",
+      "sentence": "Der Mond trägt eine Schlafmütze"
+    },
+    {
+      "id": "whisper-qu-0004",
+      "sentence": "Eine Kartoffel gewinnt einen Schönheitspreis"
+    },
+    {
+      "id": "whisper-qu-0005",
+      "sentence": "Ein Kaktus umarmt einen Luftballon"
+    },
+    {
+      "id": "whisper-qu-0006",
+      "sentence": "Ein Schneemann sitzt in der Sauna"
+    },
+    {
+      "id": "whisper-qu-0007",
+      "sentence": "Eine Socke sucht ihre zweite Hälfte"
+    },
+    {
+      "id": "whisper-qu-0008",
+      "sentence": "Ein Alien kauft Brötchen"
+    },
+    {
+      "id": "whisper-qu-0009",
+      "sentence": "Eine Tomate spielt Fußball"
+    },
+    {
+      "id": "whisper-qu-0010",
+      "sentence": "Der Kühlschrank niest"
+    },
+    {
+      "id": "whisper-qu-0011",
+      "sentence": "Ein Brokkoli geht zum Friseur"
+    },
+    {
+      "id": "whisper-qu-0012",
+      "sentence": "Eine Wolke verliert ihren Regenschirm"
+    },
+    {
+      "id": "whisper-qu-0013",
+      "sentence": "Ein Käse fährt Ski"
+    },
+    {
+      "id": "whisper-qu-0014",
+      "sentence": "Ein Gespenst hat Angst vor einer Maus"
+    },
+    {
+      "id": "whisper-qu-0015",
+      "sentence": "Die Sonne trägt eine Sonnenbrille"
+    },
+    {
+      "id": "whisper-qu-0016",
+      "sentence": "Ein Löffel tanzt mit einer Gabel"
+    },
+    {
+      "id": "whisper-qu-0017",
+      "sentence": "Ein Vulkan spuckt Konfetti"
+    },
+    {
+      "id": "whisper-qu-0018",
+      "sentence": "Eine Ananas trägt Stöckelschuhe"
+    },
+    {
+      "id": "whisper-qu-0019",
+      "sentence": "Ein Haus läuft auf zwei Beinen davon"
+    },
+    {
+      "id": "whisper-qu-0020",
+      "sentence": "Ein Ei fährt Karussell"
+    },
+    {
+      "id": "whisper-qu-0021",
+      "sentence": "Eine Zahnbürste reitet auf einem Kamm"
+    },
+    {
+      "id": "whisper-qu-0022",
+      "sentence": "Ein Dinosaurier passt nicht ins Auto"
+    },
+    {
+      "id": "whisper-qu-0023",
+      "sentence": "Ein Donut rollt den Berg hinunter"
+    },
+    {
+      "id": "whisper-qu-0024",
+      "sentence": "Ein Stuhl sitzt auf einem Menschen"
+    },
+    {
+      "id": "whisper-qu-0025",
+      "sentence": "Eine Wassermelone hat einen Reißverschluss"
+    },
+    {
+      "id": "whisper-qu-0026",
+      "sentence": "Ein Regenbogen kommt aus dem Wasserhahn"
+    },
+    {
+      "id": "whisper-qu-0027",
+      "sentence": "Ein Pilz spielt Schlagzeug"
+    },
+    {
+      "id": "whisper-qu-0028",
+      "sentence": "Eine Lampe hat eine gute Idee"
+    },
+    {
+      "id": "whisper-qu-0029",
+      "sentence": "Ein Ufo holt sich einen Döner"
+    },
+    {
+      "id": "whisper-qu-0030",
+      "sentence": "Ein Kürbis geht zum Zahnarzt"
+    },
+    {
+      "id": "whisper-qu-0031",
+      "sentence": "Ein Bleistift fährt Fahrrad"
+    },
+    {
+      "id": "whisper-qu-0032",
+      "sentence": "Ein Fernseher schaut dem Mann beim Schlafen zu"
+    },
+    {
+      "id": "whisper-qu-0033",
+      "sentence": "Eine Wurst nimmt ein Bad im Senf"
+    },
+    {
+      "id": "whisper-qu-0034",
+      "sentence": "Ein Baum geht mit dem Hund spazieren"
+    },
+    {
+      "id": "whisper-qu-0035",
+      "sentence": "Ein Schuh isst eine Tafel Schokolade"
+    },
+    {
+      "id": "whisper-qu-0036",
+      "sentence": "Ein Keks springt in ein Glas Milch"
+    },
+    {
+      "id": "whisper-qu-0037",
+      "sentence": "Eine Gurke macht Handstand"
+    },
+    {
+      "id": "whisper-qu-0038",
+      "sentence": "Ein Staubsauger verschluckt eine Wolke"
+    },
+    {
+      "id": "whisper-qu-0039",
+      "sentence": "Ein Kuchen bläst sich selbst die Kerzen aus"
+    },
+    {
+      "id": "whisper-qu-0040",
+      "sentence": "Ein Teebeutel springt vom Zehnmeterbrett"
+    },
+    {
+      "id": "whisper-qu-0041",
+      "sentence": "Ein Marsmensch steckt im Stau"
+    },
+    {
+      "id": "whisper-qu-0042",
+      "sentence": "Ein Teppich fliegt gegen einen Baum"
+    },
+    {
+      "id": "whisper-qu-0043",
+      "sentence": "Ein Berg zieht sich eine Mütze an"
+    },
+    {
+      "id": "whisper-qu-0044",
+      "sentence": "Eine Erdbeere trägt einen Schnurrbart"
+    },
+    {
+      "id": "whisper-qu-0045",
+      "sentence": "Eine Zwiebel weint beim Liebesfilm"
+    },
+    {
+      "id": "whisper-qu-0046",
+      "sentence": "Ein Auto trinkt Limo mit Strohhalm"
+    },
+    {
+      "id": "whisper-qu-0047",
+      "sentence": "Ein Klavier spielt auf einem Menschen"
+    },
+    {
+      "id": "whisper-qu-0048",
+      "sentence": "Ein Popcorn springt Fallschirm"
+    },
+    {
+      "id": "whisper-qu-0049",
+      "sentence": "Ein Hut trägt einen Mann"
+    },
+    {
+      "id": "whisper-qu-0050",
+      "sentence": "Ein Radieschen macht Krafttraining"
+    },
+    {
+      "id": "whisper-qu-0051",
+      "sentence": "Ein Wecker schläft im Bett"
+    },
+    {
+      "id": "whisper-qu-0052",
+      "sentence": "Ein Stern fällt in die Suppe"
+    },
+    {
+      "id": "whisper-qu-0053",
+      "sentence": "Ein Pfannkuchen fährt Schlitten"
+    },
+    {
+      "id": "whisper-qu-0054",
+      "sentence": "Ein Briefkasten isst Liebesbriefe"
+    },
+    {
+      "id": "whisper-qu-0055",
+      "sentence": "Eine Karotte jagt einen Hasen"
+    },
+    {
+      "id": "whisper-qu-0056",
+      "sentence": "Ein Mülleimer duftet nach Rosen"
+    },
+    {
+      "id": "whisper-qu-0057",
+      "sentence": "Eine Pizza liefert einen Menschen aus"
+    },
+    {
+      "id": "whisper-qu-0058",
+      "sentence": "Ein Besen putzt sich die Borsten"
+    },
+    {
+      "id": "whisper-qu-0059",
+      "sentence": "Ein Fisch läuft mit dem Goldfischglas spazieren"
+    },
+    {
+      "id": "whisper-qu-0060",
+      "sentence": "Ein Schirm hat Angst vor Regen"
+    },
+    {
+      "id": "whisper-qu-0061",
+      "sentence": "Ein Zebra kauft Streifen im Laden"
+    },
+    {
+      "id": "whisper-qu-0062",
+      "sentence": "Ein Marshmallow sonnt sich am Lagerfeuer"
+    },
+    {
+      "id": "whisper-qu-0063",
+      "sentence": "Ein Koffer fliegt ohne Flugzeug in den Urlaub"
+    },
+    {
+      "id": "whisper-qu-0064",
+      "sentence": "Eine Leiter klettert auf einen Mann"
+    },
+    {
+      "id": "whisper-qu-0065",
+      "sentence": "Eine Brezel macht Yoga"
+    },
+    {
+      "id": "whisper-qu-0066",
+      "sentence": "Ein Eiswürfel friert und trägt einen Schal"
+    },
+    {
+      "id": "whisper-qu-0067",
+      "sentence": "Ein Globus spielt Basketball"
+    },
+    {
+      "id": "whisper-qu-0068",
+      "sentence": "Ein Riese putzt sich mit einem Baum die Zähne"
+    },
+    {
+      "id": "whisper-qu-0069",
+      "sentence": "Ein Zwerg wohnt in einer Teekanne"
+    },
+    {
+      "id": "whisper-qu-0070",
+      "sentence": "Eine Tasse Kaffee gähnt"
+    },
+    {
+      "id": "whisper-qu-0071",
+      "sentence": "Ein Toilettenpapier rollt um die Welt"
+    },
+    {
+      "id": "whisper-qu-0072",
+      "sentence": "Ein Taco singt in der Oper"
+    }
+  ]
+}

@@ -33,6 +33,7 @@ import { pixelSnakes } from '@/rounds/pixelSnakes/pixelSnakes'
 import { hideAndSeek } from '@/rounds/hideAndSeek/hideAndSeek'
 import { alienAlarm } from '@/rounds/alienAlarm/alienAlarm'
 import { sameWavelength } from '@/rounds/sameWavelength/sameWavelength'
+import { pixelRace } from '@/rounds/pixelRace/pixelRace'
 import { museumNight } from '@/rounds/museumNight/museumNight'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
@@ -197,6 +198,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   alienAlarm,
   sameWavelength,
   confettiBomb,
+  pixelRace,
   museumNight,
 }
 

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { useRoomPlayer } from '@/connection/roomPlayers'
 import type { SurveyBoardView } from '@/generated/messages'
@@ -41,28 +42,34 @@ function DuelFigure({ nickname }: { nickname: string | undefined }) {
   )
 }
 
+/** The figures beside it show the team on a phone, where the line is short. */
+function TeamName({ children }: { children: ReactNode }) {
+  return <span className="max-md:sr-only">{children}</span>
+}
+
 export function Front({ view }: { view: SurveyBoardView }) {
   const { RED: red, BLUE: blue } = view.front
   const sentence = whoActs(view)
   const buzz = useLatestEffect('buzzed')
   return (
-    <div className="flex flex-col items-center gap-x-6 text-center md:flex-row md:justify-center">
-      <p className="flex items-center gap-2">
-        <DuelFigure nickname={red} />
-        <span>
-          Vorne: {red} ({TEAM_NAMES.RED}) gegen {blue} ({TEAM_NAMES.BLUE})
-        </span>
-        <DuelFigure nickname={blue} />
-      </p>
-      {sentence && (
-        <p
-          key={buzz?.id ?? 'no buzz'}
-          className={cn('text-[1.125em] font-bold', buzz && 'motion-safe:animate-pop')}
-        >
-          {sentence}
+    <div className="flex items-center justify-center gap-2 text-center">
+      <DuelFigure nickname={red} />
+      <div className="flex flex-col items-center gap-x-6 md:flex-row">
+        <p>
+          Vorne: {red} <TeamName>({TEAM_NAMES.RED}) </TeamName>gegen {blue}
+          <TeamName> ({TEAM_NAMES.BLUE})</TeamName>
         </p>
-      )}
-      {view.rankToBeat !== null && <p>Zu schlagen: Platz {view.rankToBeat}</p>}
+        {sentence && (
+          <p
+            key={buzz?.id ?? 'no buzz'}
+            className={cn('text-[1.125em] font-bold', buzz && 'motion-safe:animate-pop')}
+          >
+            {sentence}
+          </p>
+        )}
+        {view.rankToBeat !== null && <p>Zu schlagen: Platz {view.rankToBeat}</p>}
+      </div>
+      <DuelFigure nickname={blue} />
     </div>
   )
 }

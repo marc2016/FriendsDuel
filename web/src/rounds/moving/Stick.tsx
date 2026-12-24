@@ -1,7 +1,10 @@
 import { HIDE_AND_SEEK_PALETTE } from '@/looks/hideAndSeekWorld/palette'
 import { useRef, useState, type PointerEvent } from 'react'
-import type { Point } from './worldMap'
-import { FULL_SPEED } from './steps'
+
+type Point = { x: number; y: number }
+
+/** How far a direction goes to each side when the stick is pushed all the way. */
+export const FULL_TILT = 100
 
 const REACH = 48
 const DEAD_PART = 0.2
@@ -23,7 +26,7 @@ export function Stick({ onSteer }: { onSteer: (direction: Point) => void }) {
     onSteer(
       distance < REACH * DEAD_PART
         ? MIDDLE
-        : { x: Math.round(part.x * FULL_SPEED), y: Math.round(part.y * FULL_SPEED) },
+        : { x: Math.round(part.x * FULL_TILT), y: Math.round(part.y * FULL_TILT) },
     )
   }
   const letGo = () => {

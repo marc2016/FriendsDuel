@@ -145,7 +145,9 @@ function Hint({ view, watch }: { view: MuseumNightView; watch: MuseumWatch }) {
         return camera ? `Kamera ${camera.number + 1}: ${roomOf(camera).name}` : ''
       }
       if (view.role === 'GUARD') {
-        return 'Achte auf den Alarm der Kameras.'
+        return view.operators.length > 0
+          ? 'Achte auf den Alarm der Kameras.'
+          : 'Im Licht der Kameras siehst du, wer schleicht.'
       }
       const mine = view.role === 'SNEAKER' ? watch.mine() : undefined
       if (!mine) {

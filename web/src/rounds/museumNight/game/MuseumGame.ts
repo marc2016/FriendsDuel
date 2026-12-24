@@ -36,6 +36,9 @@ const ABOVE_ALL = 10_000
 /** The part of the museum a window shows on a phone, on a large screen and in between. */
 const seenWidth = (width: number) => (width < 460 ? 240 : width < 900 ? 340 : 460)
 
+/** With a little of the walls, so that the camera itself is in the picture. */
+const WIDEST_ROOM = 244
+
 /** What the picture shows: the surroundings of the own figure, the room of the own camera or all. */
 export type Shown = 'figure' | 'camera' | 'whole'
 
@@ -159,7 +162,9 @@ class MuseumScene extends Phaser.Scene {
       .setZoom(
         this.view === 'whole'
           ? Math.min(width / MUSEUM.width, height / MUSEUM.height)
-          : Math.max(1, Math.round(width / seenWidth(width / density))),
+          : this.view === 'camera' && width / density < 460
+            ? Math.max(1, Math.floor(width / WIDEST_ROOM))
+            : Math.max(1, Math.round(width / seenWidth(width / density))),
       )
       .setRoundPixels(false)
       .setBackgroundColor(MUSEUM_PALETTE.dark)
@@ -204,6 +209,15 @@ class MuseumScene extends Phaser.Scene {
     }
     const angle = Math.atan2(lookY, lookX)
     const look = `${nickname} ${guards ? 'guards' : 'sneaks'}`
+    // Whoever sneaked in one half guards in the next and looks different then.
+    for (const picture of [0, 1, 2] as const) {
+      this.texture(`${look} ${picture}`, FIGURE.width, FIGURE.height, (paint) => {
+        drawWalker(paint, player, picture)
+        if (look.endsWith('sneaks')) {
+          drawMask(paint)
+        }
+      })
+    }
     const shown = this.shown.get(nickname) ?? this.newFigure(figure, player, look, angle)
     const moved = Math.abs(shown.at.x - x) + Math.abs(shown.at.y - y) > 0.01
     shown.walkedMillis = moved ? shown.walkedMillis + millis : 0
@@ -229,14 +243,6 @@ class MuseumScene extends Phaser.Scene {
     look: string,
     angle: number,
   ) {
-    for (const picture of [0, 1, 2] as const) {
-      this.texture(`${look} ${picture}`, FIGURE.width, FIGURE.height, (paint) => {
-        drawWalker(paint, player, picture)
-        if (look.endsWith('sneaks')) {
-          drawMask(paint)
-        }
-      })
-    }
     const name = this.text(
       nickname,
       player.team === 'RED' ? MUSEUM_PALETTE.nameOfRed : MUSEUM_PALETTE.nameOfBlue,

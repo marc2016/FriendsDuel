@@ -48,26 +48,26 @@ async function ownPlace(page: Page): Promise<Place> {
   return { x: Number(x) + 13, y: Number(y) + 13 }
 }
 
-/** Walks first up or down and then to the side, with the arrow keys. */
+const KEYS = { x: ['ArrowLeft', 'ArrowRight'], y: ['ArrowUp', 'ArrowDown'] } as const
+
+/** Walks first up or down and then to the side. On a busy machine it walks too far and back again. */
 async function walkTo(page: Page, goal: Place) {
-  for (const [part, less, more] of [
-    ['y', 'ArrowUp', 'ArrowDown'],
-    ['x', 'ArrowLeft', 'ArrowRight'],
-  ] as const) {
-    const start = (await ownPlace(page))[part]
-    if (Math.abs(start - goal[part]) < 8) continue
-    const key = goal[part] < start ? less : more
-    await page.keyboard.down(key)
-    await expect
-      .poll(
-        async () => {
-          const at = (await ownPlace(page))[part]
-          return key === less ? at <= goal[part] + 4 : at >= goal[part] - 4
-        },
-        { intervals: [40], timeout: 15_000 },
-      )
-      .toBe(true)
-    await page.keyboard.up(key)
+  for (const part of ['y', 'x'] as const) {
+    await expect(async () => {
+      const away = goal[part] - (await ownPlace(page))[part]
+      if (Math.abs(away) <= 8) return
+      const key = KEYS[part][away < 0 ? 0 : 1]
+      await page.keyboard.down(key)
+      await expect
+        .poll(async () => (goal[part] - (await ownPlace(page))[part]) * Math.sign(away), {
+          intervals: [40],
+          timeout: 10_000,
+        })
+        .toBeLessThanOrEqual(4)
+      await page.keyboard.up(key)
+      await page.waitForTimeout(200)
+      expect(Math.abs(goal[part] - (await ownPlace(page))[part])).toBeLessThanOrEqual(8)
+    }).toPass({ intervals: [50], timeout: 30_000 })
   }
 }
 

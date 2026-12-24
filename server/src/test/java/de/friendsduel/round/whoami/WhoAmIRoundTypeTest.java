@@ -7,7 +7,6 @@ import static org.assertj.core.api.Assertions.tuple;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
-import de.friendsduel.round.BotMind;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent.PlayerActed;
@@ -61,7 +60,7 @@ class WhoAmIRoundTypeTest {
   private static final Viewer FRITZ = new Viewer.Player(new Nickname("Fritz"), Team.RED);
 
   private final PlannedWhoAmICatalog catalog = new PlannedWhoAmICatalog();
-  private final WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog, BotMind.NONE);
+  private final WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog);
 
   @Test
   void whoAmIIsOfferedWhileTheCatalogNamesAPackWithSelectableTerms() {

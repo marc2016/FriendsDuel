@@ -20,22 +20,27 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
 
   private final List<RoundType<?, ?>> available;
   private final JsonMapper json;
-  private final BotMind mind;
+  private final BotMinds minds;
 
   public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json) {
-    this(available, json, BotMind.NONE);
+    this(available, json, BotMinds.NONE);
   }
 
   @Autowired
-  public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json, BotMind mind) {
+  public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json, BotMinds minds) {
     this.available = List.copyOf(available);
     this.json = json;
-    this.mind = mind;
+    this.minds = minds;
   }
 
-  /** Whether thinking bots can be added: a language model is set up and switched on. */
+  /** Whether the site admin has set up a language model and switched thinking bots on. */
   public boolean thinkingBotsAvailable() {
-    return mind.available();
+    return minds.ofSite().available();
+  }
+
+  /** Whether thinking bots can be added to the room: it has a language model or the site has. */
+  public boolean thinkingBotsAvailableIn(String roomCode) {
+    return minds.ofRoom(roomCode).available();
   }
 
   public List<RoundType<?, ?>> available() {

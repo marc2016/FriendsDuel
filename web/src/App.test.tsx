@@ -1329,9 +1329,45 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Ben entfernen' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'showAiProviders' },
       { type: 'movePlayer', nickname: 'Ben', team: 'RED' },
       { type: 'removePlayer', nickname: 'Ben' },
     ])
+  })
+
+  it('sends an AI key during a round and shows why the server refused it', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Anna')))
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spieler' }))
+    const provider = {
+      provider: 'MISTRAL' as const,
+      name: 'Mistral',
+      model: 'model-b',
+      keySet: false,
+      inUse: false,
+    }
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'aiProvidersView',
+        siteModelAvailable: false,
+        providers: [provider],
+      }),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Mistral: Schlüssel eintragen' }))
+    await user.type(screen.getByLabelText('API-Schlüssel'), 'fake-key')
+    await user.click(screen.getByRole('button', { name: 'Prüfen und speichern' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'showAiProviders' },
+      { type: 'saveAiKey', provider: 'MISTRAL', model: 'model-b', apiKey: 'fake-key' },
+    ])
+    expect(screen.getByText('Mistral prüft den Schlüssel …')).toBeInTheDocument()
+    act(() => FakeWebSocket.latest.receive({ type: 'rejected', message: 'Nicht angenommen.' }))
+    expect(screen.queryByText('Mistral prüft den Schlüssel …')).toBeNull()
+    expect(screen.getByRole('alert')).toHaveTextContent('Nicht angenommen.')
   })
 
   it('asks the server to change the playlist when the room admin says so in the settings menu', async () => {
@@ -1759,6 +1795,7 @@ describe('App', () => {
       { type: 'pauseMatch' },
       { type: 'skipRound' },
       { type: 'correctScore', team: 'BLUE', amount: -25 },
+      { type: 'showAiProviders' },
       { type: 'removePlayer', nickname: 'Ben' },
     ])
   })
@@ -1815,6 +1852,7 @@ describe('App', () => {
 
     expect(FakeWebSocket.latest.sent).toEqual([
       { type: 'resumeMatch' },
+      { type: 'showAiProviders' },
       { type: 'movePlayer', nickname: 'Ben', team: 'RED' },
     ])
   })

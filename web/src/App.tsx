@@ -175,12 +175,15 @@ function PlayerAndSpectatorScreens({
     watchedCode,
     account,
     games,
+    aiProviders,
+    checkingAiKey,
     showGameCatalog,
     dismissProblem,
     send,
     watch,
   } = connection
   const library = useLibraryPlace()
+  const showAiProviders = useCallback(() => send({ type: 'showAiProviders' }), [send])
   const phase = room?.phase
   const standings = useStandings(room ?? undefined)
   const pageRoom = useRoomBeforeBreak(room ?? undefined)
@@ -215,6 +218,14 @@ function PlayerAndSpectatorScreens({
       onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
       onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
       onHandOverAdmin: (nickname) => send({ type: 'handOverAdmin', nickname }),
+      aiKeys: {
+        view: aiProviders,
+        checking: checkingAiKey,
+        onShow: showAiProviders,
+        onSave: (provider, model, apiKey) => send({ type: 'saveAiKey', provider, model, apiKey }),
+        onUse: (provider) => send({ type: 'useAiProvider', provider }),
+        onRemove: (provider) => send({ type: 'removeAiKey', provider }),
+      },
       onCorrectScore: (team, amount) => send({ type: 'correctScore', team, amount }),
     }
     const viewer = watchedCode ? undefined : viewerIn(room)

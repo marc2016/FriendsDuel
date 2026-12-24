@@ -76,11 +76,9 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   private static final Set<String> CLASSICS = Set.of("slf-kl-stadt", "slf-kl-land", "slf-kl-fluss");
 
   private final WordCatalog catalog;
-  private final BotMind mind;
 
-  WordRoundType(WordCatalog catalog, BotMind mind) {
+  WordRoundType(WordCatalog catalog) {
     this.catalog = catalog;
-    this.mind = mind;
   }
 
   @Override
@@ -89,7 +87,8 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   }
 
   @Override
-  public Optional<BotMove> botMove(WordRound state, Nickname bot, BotLevel level) {
+  public Optional<BotMove> thinkingBotMove(
+      WordRound state, Nickname bot, BotLevel level, BotMind mind) {
     return WordRoundBot.move(state, bot, level, mind);
   }
 

@@ -187,7 +187,7 @@ class Participants {
   // this room, or the others would be shown it after the newer one.
   void showToEveryoneIn(Room room) {
     Instant now = clock.instant();
-    List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes);
+    List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes, room.code());
     RoomView spectatorView = RoomProjection.spectatorViewFor(room, offered, now);
     deliverToEveryoneIn(
         room,

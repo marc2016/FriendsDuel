@@ -57,5 +57,12 @@ export function ignoredSettingsControls(): SettingsControls {
     onMovePlayer: vi.fn(),
     onHandOverAdmin: vi.fn(),
     onCorrectScore: vi.fn(),
+    aiKeys: {
+      checking: false,
+      onShow: vi.fn(),
+      onSave: vi.fn(),
+      onUse: vi.fn(),
+      onRemove: vi.fn(),
+    },
   }
 }

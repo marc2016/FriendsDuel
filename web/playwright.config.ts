@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@playwright/test'
 import {
+  FAKE_AI_URL,
   FAKE_DEEZER_URL,
   FAKE_TMDB_PORT,
   POSTER_APP_PORT,
@@ -51,6 +52,7 @@ export default defineConfig({
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_SHOW_ADVANCE: 'AUTOMATIC',
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
+        FRIENDSDUEL_AIPROVIDERS_TESTURL: FAKE_AI_URL,
         FRIENDSDUEL_COMMONS_UPLOAD_URL: `http://localhost:${FAKE_TMDB_PORT}/commons/`,
       },
       port: 8080,

@@ -34,11 +34,11 @@ class WhoAmIBotTest {
   @Test
   void aThinkingBotAsksTheQuestionOfTheModelOnItsTurnWithoutKnowingItsOwnTerm() {
     FakeBotMind mind = FakeBotMind.answering(question -> "FRAGE: Bin ich ein Tier?");
-    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog, mind);
+    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog);
     WhoAmI round = started(whoAmI);
     Nickname bot = asker(round);
 
-    BotMove move = whoAmI.botMove(round, bot, BotLevel.QUIZ_ACE).orElseThrow();
+    BotMove move = whoAmI.thinkingBotMove(round, bot, BotLevel.QUIZ_ACE, mind).orElseThrow();
 
     assertThat(move.action()).isEqualTo(RoundAction.ANSWER);
     assertThat(move.input()).isEqualTo(new RoundInput("Bin ich ein Tier?", null));
@@ -51,21 +51,30 @@ class WhoAmIBotTest {
 
   @Test
   void aThinkingBotGuessesWhenTheModelAnswersWithATip() {
-    WhoAmIRoundType whoAmI =
-        new WhoAmIRoundType(catalog, FakeBotMind.answering(question -> "TIPP: Pumuckl."));
+    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog);
     WhoAmI round = started(whoAmI);
 
-    BotMove move = whoAmI.botMove(round, asker(round), BotLevel.JOKER).orElseThrow();
+    BotMove move =
+        whoAmI
+            .thinkingBotMove(
+                round,
+                asker(round),
+                BotLevel.JOKER,
+                FakeBotMind.answering(question -> "TIPP: Pumuckl."))
+            .orElseThrow();
 
     assertThat(move.input()).isEqualTo(new RoundInput("Pumuckl", WhoAmIRoundType.GUESS));
   }
 
   @Test
   void withoutAReplyTheBotAsksAPlainQuestionOnceItGaveUpWaiting() {
-    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog, FakeBotMind.silent());
+    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog);
     WhoAmI round = started(whoAmI);
 
-    BotMove move = whoAmI.botMove(round, asker(round), BotLevel.QUIZ_ACE).orElseThrow();
+    BotMove move =
+        whoAmI
+            .thinkingBotMove(round, asker(round), BotLevel.QUIZ_ACE, FakeBotMind.silent())
+            .orElseThrow();
 
     assertThat(move.input()).isEqualTo(new RoundInput("Bin ich ein Mensch?", null));
     assertThat(move.at()).isEqualTo(ROUND_START.plus(ThinkingBots.PATIENCE));
@@ -74,7 +83,7 @@ class WhoAmIBotTest {
   @Test
   void aThinkingBotVotesOnTheQuestionOfAnotherPlayerKnowingThatPlayersTerm() {
     FakeBotMind mind = FakeBotMind.answering(question -> "Nein.");
-    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog, mind);
+    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog);
     WhoAmI round = started(whoAmI);
     Nickname asker = asker(round);
     WhoAmI voting =
@@ -93,19 +102,19 @@ class WhoAmIBotTest {
             .findFirst()
             .orElseThrow();
 
-    BotMove move = whoAmI.botMove(voting, voter, BotLevel.QUIZ_ACE).orElseThrow();
+    BotMove move = whoAmI.thinkingBotMove(voting, voter, BotLevel.QUIZ_ACE, mind).orElseThrow();
 
     assertThat(move.action()).isEqualTo(RoundAction.SUGGEST);
     assertThat(move.input()).isEqualTo(new RoundInput(null, WhoAmIVote.NO.ordinal()));
     assertThat(mind.asked().getLast().task())
         .contains(voting.player(asker).term())
         .contains("Bin ich ein Tier?");
-    assertThat(whoAmI.botMove(voting, asker, BotLevel.QUIZ_ACE)).isEmpty();
+    assertThat(whoAmI.thinkingBotMove(voting, asker, BotLevel.QUIZ_ACE, mind)).isEmpty();
   }
 
   @Test
   void aRuleBasedBotSitsWhoAmIOutButAThinkingOneTakesPart() {
-    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog, FakeBotMind.silent());
+    WhoAmIRoundType whoAmI = new WhoAmIRoundType(catalog);
 
     assertThat(whoAmI.botsCanPlay()).isFalse();
     assertThat(whoAmI.thinkingBotsCanPlay()).isTrue();

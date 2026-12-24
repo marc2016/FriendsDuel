@@ -64,7 +64,7 @@ test('a phone steers with the stick and a computer with the keys, crashed snakes
   await expect(stick).toBeInViewport({ ratio: 1, timeout: 15_000 })
   await expect(anna.getByRole('button', { name: 'Hoch' })).toBeHidden()
   await expect(anna.getByTestId('name-Anna')).toHaveText('Du')
-  await shot(anna, 'phone-pixel-snakes-countdown')
+  await shot(anna, 'phone-pixel-snakes-start')
   await expect(screen.getByRole('img', { name: /^Spielfeld/ })).toBeVisible()
   const rows = screen.getByRole('list', { name: 'Schlangen nach Länge' }).getByRole('listitem')
   await expect(rows).toHaveCount(4)

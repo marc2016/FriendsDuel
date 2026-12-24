@@ -9,4 +9,4 @@
 
 <img src="gliding-snakes.gif" width="720" alt="Vier Schlangen mit Namen gleiten gleichmäßig über das Feld">
 
-<img src="phone-pixel-snakes-countdown.png" width="250" alt="Handy im Countdown: die eigene Schlange mit Rahmen und „Du“, die anderen blasser">
+<img src="phone-pixel-snakes-start.png" width="250" alt="Handy im Countdown: die eigene Schlange mit Rahmen und „Du“, die anderen blasser">

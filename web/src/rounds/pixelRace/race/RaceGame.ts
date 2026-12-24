@@ -9,7 +9,12 @@ import {
   numberOf,
 } from '@/looks/pixelRace/palette'
 import { drawTrack } from '@/looks/pixelRace/trackArt'
-import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
+import {
+  paintTexture,
+  phaserPicture,
+  pictureGraphics,
+  pictureWriting,
+} from '@/rounds/moving/phaserPicture'
 import type { RaceWatch } from './RaceWatch'
 import { FIELD } from './car'
 import { roadOf } from './road'
@@ -58,7 +63,7 @@ class RaceScene extends Phaser.Scene {
   create() {
     this.track = this.add.image(0, 0, this.trackTexture()).setOrigin(0)
     this.texture('box', BOX, drawBox)
-    this.front = this.add.graphics().setDepth(ABOVE)
+    this.front = pictureGraphics(this).setDepth(ABOVE)
     this.onReady()
   }
 
@@ -109,19 +114,10 @@ class RaceScene extends Phaser.Scene {
 
   private texture(
     name: string,
-    { width, height }: { width: number; height: number },
+    size: { width: number; height: number },
     draw: (paint: Paint) => void,
   ) {
-    if (!this.textures.exists(name)) {
-      const texture = this.textures.createCanvas(name, width, height)!
-      const { context } = texture
-      draw((x, y, wide, high, colour) => {
-        context.fillStyle = colour
-        context.fillRect(x, y, wide, high)
-      })
-      texture.refresh()
-    }
-    return name
+    return paintTexture(this, name, size, draw)
   }
 
   private extraTexture(extra: Extra) {
@@ -265,8 +261,7 @@ class RaceScene extends Phaser.Scene {
       .setDepth(CARS + 2)
     const name = this.add
       .text(0, 0, mine ? 'Du' : driver.nickname, {
-        fontFamily: PICTURE_FONT,
-        fontSize: '16px',
+        ...pictureWriting(),
         color: colour,
         backgroundColor: P.plate,
         padding: { left: 4, right: 4, top: 0, bottom: 1 },

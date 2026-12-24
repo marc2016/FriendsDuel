@@ -1,6 +1,8 @@
 // Pixel drawings of the tower defense on a 12 × 12 grid per place. Each letter is a colour
 // role; the look decides the colour (looks/towerDefensePalette.ts).
 
+import { softPath } from '@/looks/softPath'
+
 export type Run = { x: number; y: number; width: number; role: string }
 
 export const CANNON = [
@@ -66,4 +68,27 @@ export function runsOf(sprite: string[]): Run[] {
   })
   runsCache.set(sprite, runs)
   return runs
+}
+
+export type Layer = { role: string; path: string }
+
+const layersCache = new Map<string[], Layer[]>()
+
+/**
+ * The drawing as round shapes for Trickfilm: the outline in ink fills everything, the main colour
+ * all within it, and the other colours lie on top, so that no gaps show between them.
+ */
+export function softLayersOf(sprite: string[]): Layer[] {
+  const cached = layersCache.get(sprite)
+  if (cached) return cached
+  const cells = [...sprite.join('')].filter((role) => role !== '.' && role !== 'k')
+  const many = (role: string) => cells.filter((cell) => cell === role).length
+  const [main, ...others] = [...new Set(cells)].sort((one, other) => many(other) - many(one))
+  const layers = [
+    { role: 'k', path: softPath(sprite, (cell) => cell !== '.') },
+    { role: main, path: softPath(sprite, (cell) => cell !== '.' && cell !== 'k') },
+    ...others.map((role) => ({ role, path: softPath(sprite, (cell) => cell === role) })),
+  ]
+  layersCache.set(sprite, layers)
+  return layers
 }

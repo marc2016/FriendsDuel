@@ -1655,6 +1655,15 @@
   }
 }
 
+/* A small picture shown large: its pixels stay sharp, in Trickfilm it is smooth. */
+@utility pixel-picture {
+  image-rendering: pixelated;
+
+  [data-look='animated'] & {
+    image-rendering: auto;
+  }
+}
+
 /* The chequered finish banner of the tap race. */
 @utility finish-banner {
   background: repeating-conic-gradient(var(--foreground) 0 25%, var(--outline) 0 50%) 0 0 / 8px 8px;

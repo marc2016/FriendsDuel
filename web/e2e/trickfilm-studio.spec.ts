@@ -4,10 +4,12 @@ import {
   addTestRound,
   chooseLook,
   closeOpenDevices,
+  closeSettings,
   device,
   followInvitation,
   joinRoom,
   openRoom,
+  openSettings,
   phone,
   startEvening,
   watchOn,
@@ -88,6 +90,29 @@ test('in Trickfilm a draw keeps the word „Unentschieden“ in one line on the 
     expect(y).toBeGreaterThan(wall.y)
     expect(y + height).toBeLessThan(wall.y + wall.height)
   }
+})
+
+test('in Trickfilm the longest name of a game stays in one line at the standings', async ({
+  browser,
+}) => {
+  const anna = await phone(browser, PHONE)
+  const ben = await phone(browser, PHONE)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watchOn(screen, anna)
+  await addTestRound(anna, 10)
+  const menu = await openSettings(anna, 'Playlist')
+  await menu.getByRole('button', { name: 'Turmverteidigung hinzufügen' }).click()
+  await closeSettings(anna)
+  await chooseLook(anna, 'Trickfilm')
+  await startEvening(anna)
+  await anna.getByRole('button', { name: 'Runde überspringen' }).click()
+
+  const heading = screen.locator('.standings').getByRole('heading', { name: 'Turmverteidigung' })
+  await expect(heading).toBeVisible()
+  expect(await linesOf(heading)).toBe(1)
 })
 
 for (const [game, id] of [

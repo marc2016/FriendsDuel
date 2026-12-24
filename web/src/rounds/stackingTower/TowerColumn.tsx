@@ -20,7 +20,7 @@ type TowerColumnProps = {
 const ROWS = { large: 16, small: 11 }
 
 /**
- * A tower of square-edged bricks in the team's colour on its base, with the swinging brick above
+ * A tower of bricks in the team's colour on its base, with the swinging brick above
  * the top one. A high tower is shifted down so that the top and the swinging brick stay in view.
  */
 export function TowerColumn({ tower, rules, swingX, size, moment }: TowerColumnProps) {
@@ -55,7 +55,7 @@ export function TowerColumn({ tower, rules, swingX, size, moment }: TowerColumnP
       {withBase && (
         <span
           data-testid="base"
-          className="absolute border-t-4 border-muted-foreground bg-muted-foreground/50"
+          className="tower-brick absolute border-t-4 border-muted-foreground bg-muted-foreground/50"
           style={place(rules.basePosition, rules.baseWidth, 0)}
         />
       )}
@@ -64,7 +64,7 @@ export function TowerColumn({ tower, rules, swingX, size, moment }: TowerColumnP
           key={hidden + index}
           data-testid="brick"
           data-perfect={brick.perfect}
-          className={cn('absolute border-t-4', colour, edge)}
+          className={cn('tower-brick absolute border-t-4', colour, edge)}
           style={place(brick.position, brick.width, rowOf(index))}
         />
       ))}
@@ -80,7 +80,7 @@ export function TowerColumn({ tower, rules, swingX, size, moment }: TowerColumnP
           />
           <span
             data-testid="swing"
-            className="absolute border-t-4 border-ink/40 bg-gold"
+            className="tower-brick absolute border-t-4 border-ink/40 bg-gold"
             style={place(swingX, tower.swing.width, topRow + 1.5)}
           />
         </>
@@ -89,7 +89,7 @@ export function TowerColumn({ tower, rules, swingX, size, moment }: TowerColumnP
         <span
           key={moment?.id}
           data-testid="falling"
-          className={cn('absolute motion-safe:animate-brick-fall', colour)}
+          className={cn('tower-brick absolute motion-safe:animate-brick-fall', colour)}
           style={place(
             dropped.cutPosition,
             dropped.cutWidth,

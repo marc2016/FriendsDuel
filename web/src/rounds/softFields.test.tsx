@@ -1,0 +1,59 @@
+import { render } from '@testing-library/react'
+import type { ReactNode } from 'react'
+import { LookContext } from '@/looks/lookContext'
+import type { LookId } from '@/looks/looks'
+import { PadSymbol } from './colourSequence/PadSymbol'
+import { BombGlyphSign } from './confettiBomb/BombGlyphSign'
+import { BombWire } from './confettiBomb/BombWire'
+import { Potato, Puff } from './hotPotato/Potato'
+import { Dial } from './sameWavelength/Dial'
+import { DIAL_WIDTH, SOFT_FINENESS } from './sameWavelength/dialArt'
+import { BarrierIcon, CannonIcon, MonsterIcon } from './towerDefense/MonsterIcon'
+
+const PICTURES: [string, ReactNode][] = [
+  ['the sign of a pad', <PadSymbol pad="RED" />],
+  ['a sign of the bomb', <BombGlyphSign glyph="CAT" />],
+  ['a wire', <BombWire colour="BLUE" place={0} />],
+  ['a cut wire', <BombWire colour="GREEN" place={1} cut />],
+  ['the monster', <MonsterIcon colour="pink" />],
+  ['the cannon', <CannonIcon team="RED" />],
+  ['the barrier', <BarrierIcon />],
+]
+
+function shown(look: LookId, picture: ReactNode) {
+  return render(<LookContext value={look}>{picture}</LookContext>).container
+}
+
+describe('the pictures of the playing fields', () => {
+  it.each(PICTURES)('draws %s from round shapes in Trickfilm', (_, picture) => {
+    const container = shown('animated', picture)
+
+    expect(container.querySelector('path')).not.toBeNull()
+    expect(container.querySelector('rect')).toBeNull()
+    expect(container.querySelector('[shape-rendering]')).toBeNull()
+  })
+
+  it.each(PICTURES)('draws %s from square pixels in Pixel', (_, picture) => {
+    const container = shown('pixel', picture)
+
+    expect(container.querySelector('rect')).not.toBeNull()
+    expect(container.querySelector('path')).toBeNull()
+  })
+
+  it.each([
+    ['potato', <Potato />],
+    ['puff', <Puff />],
+  ])('has a %s of its own in Trickfilm', (_, picture) => {
+    const source = (look: LookId) => shown(look, picture).querySelector('img')!.src
+
+    expect(source('animated')).not.toBe(source('pixel'))
+  })
+
+  it('draws the dial finer in Trickfilm, so that its arcs are smooth', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    const dial = <Dial left="kalt" right="heiß" needle={50} dots={[]} target={null} />
+
+    expect(shown('animated', dial).querySelector('canvas')!.width).toBe(DIAL_WIDTH * SOFT_FINENESS)
+    expect(shown('pixel', dial).querySelector('canvas')!.width).toBe(DIAL_WIDTH)
+  })
+})

@@ -331,6 +331,20 @@ Mit „Feld je Spieler“ SHALL das Feld eines entfernten Spielers mit allen Bau
 - **AND** Annas und Bens Gegnerfeld ist Dirks Feld, und Dirk steht in Team Blau jetzt vorn, sein Gegnerfeld ist Annas Feld
 - **AND** Team Rot hat weiter 2 Durchbrüche
 
+### Requirement: Bots spielen mit
+Das System SHALL Bots in der Turmverteidigung mitspielen lassen, mit Teamfeld und mit Feld je Spieler. Ein Bot SHALL Kanonen und Barrieren bauen und Monster in Wellen schicken, mit denselben Prüfungen wie ein Spieler und mit einer Pause zwischen zwei Zügen. Er SHALL höchstens so viele Münzen ausgeben, wie er selbst eingebracht hat. Je höher seine Stärke, desto besser SHALL er bauen und desto schneller handeln.
+
+#### Scenario: Allein gegen einen Bot
+- **GIVEN** Anna spielt allein in Team Rot, ein Bot in Team Blau
+- **WHEN** die Runde beginnt
+- **THEN** hat Team Blau ein Feld, auf das Anna Monster schicken kann
+- **AND** der Bot baut darauf und schickt Monster auf Annas Feld
+
+#### Scenario: Bot im eigenen Team
+- **GIVEN** Anna und ein Bot teilen sich ein Teamfeld
+- **WHEN** Anna nichts ausgibt
+- **THEN** bleiben ihre Startmünzen und ihr Einkommen in der Teamkasse
+
 ### Requirement: Laufende Runde übersteht einen Neustart
 Das System SHALL eine laufende Runde Turmverteidigung nach einem Neustart des Servers mit denselben Spielfeldern, Bauten, Monstern samt Farben, Münzen, Durchbrüchen und derselben Restzeit fortsetzen, sobald der Raum-Admin den angehaltenen Abend fortsetzt.
 

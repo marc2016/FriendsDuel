@@ -29,6 +29,11 @@ public class CategoryRound implements RoundType<CategoryRound.Settings, Category
   }
 
   @Override
+  public GameLevel level() {
+    return GameLevel.BEGINNER;
+  }
+
+  @Override
   public RoundTypePresentation presentation() {
     return new RoundTypePresentation(
         "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.",

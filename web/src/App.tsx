@@ -1,5 +1,5 @@
 import { EveningLead } from '@/components/wheel/EveningLead'
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
 import { RoomAccountField } from '@/components/RoomAccountField'
 import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
@@ -35,6 +35,7 @@ import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
 import { SiteAdminPage } from '@/pages/SiteAdminPage'
 import { VotePage } from '@/pages/VotePage'
+import { NO_FILTER } from '@/rounds/gameFilter'
 import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
 
 export function App() {
@@ -183,6 +184,7 @@ function PlayerAndSpectatorScreens({
     watch,
   } = connection
   const library = useLibraryPlace()
+  const [libraryFilter, setLibraryFilter] = useState(NO_FILTER)
   const showAiProviders = useCallback(() => send({ type: 'showAiProviders' }), [send])
   const phase = room?.phase
   const standings = useStandings(room ?? undefined)
@@ -380,7 +382,14 @@ function PlayerAndSpectatorScreens({
   }
   if (library.place) {
     return (
-      <GameLibraryPage games={games} onShowCatalog={showGameCatalog} onGo={go} notice={notice} />
+      <GameLibraryPage
+        games={games}
+        filter={libraryFilter}
+        onFilter={setLibraryFilter}
+        onShowCatalog={showGameCatalog}
+        onGo={go}
+        notice={notice}
+      />
     )
   }
   if (foundRoomCode) {

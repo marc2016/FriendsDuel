@@ -16,6 +16,8 @@ import {
 test.afterEach(closeOpenDevices)
 
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
+// The year and the sentence about a card stay for nine seconds.
+const REVEAL_AND_MORE = 15_000
 const COMPUTER = { viewport: { width: 1280, height: 720 } }
 
 test('a phone and a computer place cards on the timeline, and the television shows the year only afterwards', async ({
@@ -35,7 +37,7 @@ test('a phone and a computer place cards on the timeline, and the television sho
   await startEvening(anna)
 
   for (const card of [1, 2]) {
-    await expect(screen.getByText(`Karte ${card} von 12`)).toBeVisible()
+    await expect(screen.getByText(`Karte ${card} von 12`)).toBeVisible({ timeout: REVEAL_AND_MORE })
     await expect(screen.getByText('Jahr: ????')).toBeVisible()
     await expect(screen.getByTestId('line-card')).toHaveCount(card)
     const atTurn = await whoMayPlace(anna, carla)
@@ -49,7 +51,9 @@ test('a phone and a computer place cards on the timeline, and the television sho
     // Right, or wrong and the other team steals the second card; then the year is out.
     const steal = waiting.getByRole('button', { name: 'Einloggen' })
     const source = screen.getByText(/^Quelle: Wikipedia: /)
-    await expect(steal.or(source).first()).toBeVisible()
+    await expect
+      .poll(async () => (await steal.isVisible()) || (await source.isVisible()))
+      .toBe(true)
     if (await steal.isVisible()) {
       await waiting
         .getByRole('button', { name: /einordnen$/ })

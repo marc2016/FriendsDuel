@@ -255,7 +255,7 @@ describe('surveyBoard views', () => {
   it('names the two front players, who answers and the place to beat in a counter', () => {
     renderPhoneView()
 
-    expect(screen.getByText('Vorne: Anna (Rot) gegen Cem (Blau)')).toBeInTheDocument()
+    expect(screen.getByText(/^Vorne: Anna/)).toHaveTextContent('Vorne: Anna (Rot) gegen Cem (Blau)')
     expect(screen.getByText('Anna antwortet')).toBeInTheDocument()
     expect(screen.getByText('Zu schlagen: Platz 3')).toBeInTheDocument()
   })

@@ -13,6 +13,7 @@ const FIELD_GAMES = [
   'blindStopwatch',
   'reactionRound',
   'hideAndSeek',
+  'alienAlarm',
 ]
 
 describe('the games with a playing field or a picture in the studio', () => {

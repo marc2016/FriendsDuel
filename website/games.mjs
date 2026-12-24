@@ -19,6 +19,7 @@ export const GAMES = [
   ['blindStopwatch', 'Blind-Stoppuhr', 'Genau 10 Sekunden treffen, obwohl die Uhr nach 3 Sekunden verschwindet.'],
   ['pixelSnakes', 'Pixel-Schlangen', 'Alle auf einem Feld, das Handy wird zum Steuerkreuz.'],
   ['hideAndSeek', 'Versteckspiel', 'Als Fass verkleidet im Dunkeln stehen und hoffen, dass die Taschenlampe weiterzieht.'],
+  ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
   ['towerDefense', 'Turmverteidigung', 'Baut ein Labyrinth aus Kanonen und schickt den anderen eure Monster.'],
   ['posterRound', 'Filmplakate', 'Ein verpixeltes Plakat wird langsam scharf. Welcher Film ist es?', 'Mit kostenlosem TMDB-Schlüssel'],
   ['musicQuiz', 'Musikquiz', 'Zwei Sekunden Musik, dann fünf, dann zehn. Wer erkennt das Lied?', 'Schaltet der Betreiber ein'],

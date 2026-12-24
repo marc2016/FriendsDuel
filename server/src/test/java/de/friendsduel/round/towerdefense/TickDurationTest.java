@@ -105,6 +105,7 @@ class TickDurationTest {
         state.breakthroughs(),
         100,
         state.nextTick(),
-        state.phase());
+        state.phase(),
+        state.purchases());
   }
 }

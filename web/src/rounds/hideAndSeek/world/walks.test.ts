@@ -1,6 +1,7 @@
+import type { HideAndSeekFigure } from '@/generated/messages'
 import { describe, expect, it } from 'vitest'
 import { figure } from '../fixtures'
-import { OtherWalks } from './otherWalks'
+import { OtherWalks } from '@/rounds/moving/otherWalks'
 import { OwnWalk, type Move } from './ownWalk'
 import type { WorldMap } from './worldMap'
 
@@ -82,10 +83,11 @@ describe('the own walk', () => {
 })
 
 describe('the walks of the others', () => {
+  const walks = () => new OtherWalks(({ nickname }: HideAndSeekFigure) => nickname)
   const at = (x: number) => [figure('Ben', { x, y: 10 })]
 
   function reported(arrivals: number[], x: (report: number) => number) {
-    const others = new OtherWalks(100)
+    const others = walks()
     arrivals.forEach((arrival, report) => others.serverSays(report * 50, at(x(report)), arrival))
     return others
   }
@@ -115,7 +117,7 @@ describe('the walks of the others', () => {
   })
 
   it('are shown later while reports arrive very unevenly', () => {
-    const others = new OtherWalks(100)
+    const others = walks()
     for (let report = 0; report < 60; report += 1) {
       others.serverSays(report * 50, at(report * 6), report * 50 + (report % 3 === 0 ? 200 : 0))
     }
@@ -136,7 +138,7 @@ describe('the walks of the others', () => {
   })
 
   it('stop at the last reported place', () => {
-    const others = new OtherWalks(100)
+    const others = walks()
     others.serverSays(1000, at(0), 0)
     others.serverSays(1050, at(6), 50)
 
@@ -144,6 +146,6 @@ describe('the walks of the others', () => {
   })
 
   it('are nobody before the first report', () => {
-    expect(new OtherWalks().shown(0)).toEqual([])
+    expect(walks().shown(0)).toEqual([])
   })
 })

@@ -118,7 +118,8 @@ class TowerDefenseRoundTypeTest {
         state.breakthroughs(),
         state.nextMonster(),
         state.nextTick(),
-        state.phase());
+        state.phase(),
+        state.purchases());
   }
 
   private static void rejected(TowerDefense state, Nickname player, RoundInput input, String why) {
@@ -625,7 +626,8 @@ class TowerDefenseRoundTypeTest {
           Map.of(Team.RED, red, Team.BLUE, blue),
           state.nextMonster(),
           state.nextTick(),
-          state.phase());
+          state.phase(),
+          state.purchases());
     }
   }
 
@@ -691,7 +693,8 @@ class TowerDefenseRoundTypeTest {
               Map.of(Team.RED, 2, Team.BLUE, 0),
               state.nextMonster(),
               state.nextTick(),
-              state.phase());
+              state.phase(),
+              state.purchases());
 
       state = TYPE.handle(state, new PlayerLeft(CARLA, START_AT.plusMillis(700))).state();
 

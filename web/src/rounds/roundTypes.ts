@@ -35,6 +35,7 @@ import { alienAlarm } from '@/rounds/alienAlarm/alienAlarm'
 import { sameWavelength } from '@/rounds/sameWavelength/sameWavelength'
 import { pixelRace } from '@/rounds/pixelRace/pixelRace'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
+import { countryOutlines } from '@/rounds/countryOutlines/countryOutlines'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
@@ -198,6 +199,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   sameWavelength,
   confettiBomb,
   pixelRace,
+  countryOutlines,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

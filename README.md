@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Dreiundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Vierundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Ländersache und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -346,6 +346,22 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
 <p>
   <img src="docs/screenshots/alien-alarm/game/phone-defends.png" alt="Handy beim Verteidigen: das Feld, der Steuerknüppel und der Laserknopf" width="250">
   <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
+</p>
+
+### Ländersache
+
+Ein Umriss leuchtet auf, und alle raten gleichzeitig: Welches Land ist das? Wer nur die Form braucht, holt die meisten Punkte.
+
+- Alle zehn Sekunden kommt ein Hinweis dazu: Nachbarn und Meer, die Hauptstadt, der erste Buchstabe. Aus 4 Punkten werden 3, 2 und 1.
+- Jeder hat einen Versuch je Hinweis. Die erste richtige Antwort zählt fürs Team, das andere rät weiter.
+- Kleine Tippfehler sind erlaubt. Am Ende gibt es Flagge, Hauptstadt und einen Satz zum Staunen.
+- 265 Umrisse in sechs Paketen: Länder in drei Stufen, Bundesländer, US-Staaten und Inseln.
+
+![Ländersache auf dem Fernseher: der aufgelöste Umriss mit Nachbarländern, Flagge und Hauptstadt](docs/screenshots/country-outlines/tv-reveal.jpg)
+
+<p>
+  <img src="docs/screenshots/country-outlines/phone-guess.jpg" alt="Handy beim Raten: der Umriss mit Nachbarn und Meer und das Feld für den Tipp" width="250">
+  <img src="docs/screenshots/country-outlines/phone-solved.jpg" alt="Handy, nachdem das Team das Land erkannt hat: Flagge, Name und Hauptstadt" width="250">
 </p>
 
 ### Gleiche Welle

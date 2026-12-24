@@ -117,6 +117,8 @@ Die Begriffe für „Zeichnen & Raten“ liegen ebenso in der Datenbank, in den 
 
 Die Skalen für „Gleiche Welle“ liegen ebenso in der Datenbank, in den Tabellen `wavelength_packs` (Pakete mit Anzeigenamen und Reihenfolge), `wavelength_scales` (eine Zeile je Skala: Paket, ob sie eingeschaltet ist, und in `content` die beiden Enden und fünf Beispielhinweise von links nach rechts, die Bots benutzen) und `wavelength_usage` (wann jede Skala zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 310 geprüften Skalen in 5 Paketen an; spätere Starts und Updates setzen eigene Änderungen nicht zurück.
 
+Die Umrisse für „Ländersache“ liegen ebenso in der Datenbank, in den Tabellen `outline_packs` (Pakete mit Anzeigenamen und Reihenfolge), `outline_entries` (eine Zeile je Umriss: Paket, ob er eingeschaltet ist, und in `content` Name, weitere Schreibweisen, Verwechslungen, Hauptstadt oder größter Ort und ein Satz) und `outline_usage` (wann jeder Umriss zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 265 geprüften Umrissen in 6 Paketen an; spätere Starts und Updates setzen eigene Änderungen nicht zurück. Abschalten geht etwa mit `UPDATE outline_entries SET enabled = false WHERE id = 'IT'`. Die Karten und Flaggen selbst liegen im Server unter `countries`.
+
 Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
 
 ```
@@ -217,6 +219,7 @@ Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin K
 | Schätzduell        | schätzen, ohne die Zahl zu kennen                                                                                     |
 | Mehrheit gewinnt   | sagen, was die meisten antworten                                                                                      |
 | Gleiche Welle      | Hinweise geben, den Zeiger stellen und die Seite tippen                                                               |
+| Ländersache        | den Umriss ansehen und das Land nennen; braucht ein Modell, das Bilder versteht                                       |
 
 In den übrigen Spielen, in denen Bots mitspielen, folgen sie festen Regeln wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass): Dort zählen Reaktion, Bewegung, Sehen oder Hören, und ein Sprachmodell braucht für jeden Zug einige Sekunden.
 

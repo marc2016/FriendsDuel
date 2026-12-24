@@ -35,5 +35,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Gleiche Welle (#276)       | die Skala, der Hinweis und alle Zeiger, das Ziel erst am Ende    | die Skala mit Regler, für den Hinweisgeber das Ziel, für die Gegner zwei Knöpfe        |
 | Konfetti-Bombe (#273)      | nur die Rückseite mit Uhr, Lampen und Fehlern, nie die Vorderseite | an der Bombe die Vorderseite mit Bedienung, bei allen anderen ihre Seiten der Anleitung |
 | Pixel-Rennen (#277)        | die ganze Strecke mit allen Autos, Kisten und Fallen             | der eigene Platz, das Extra und die Knöpfe zum Lenken, am PC die Strecke dazu         |
+| Ländersache (#290)         | der Umriss groß mit den Hinweisen, am Ende Name und Flagge       | der Umriss, das Feld für den Tipp und die eigenen falschen Tipps                       |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

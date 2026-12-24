@@ -17,6 +17,7 @@ const FIELD_GAMES = [
   'sameWavelength',
   'confettiBomb',
   'pixelRace',
+  'countryOutlines',
 ]
 
 describe('the games with a playing field or a picture in the studio', () => {

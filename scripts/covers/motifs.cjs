@@ -348,6 +348,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "countryOutlines",
+    name: "Ländersache",
+    grid: fromRows([
+      "................",
+      ".....LLLLLL.....",
+      "...LLYYYBBBLL...",
+      "..LBYGGGYBBBBL..",
+      "..LYGGGGYBBYYL..",
+      ".LBYGGGYBBYGGYL.",
+      ".LBBYGGYBBYGGYL.",
+      ".LbBBYGYBBBYGYL.",
+      ".LBBBBYGYBBBYBL.",
+      ".LBBBYGGGYBBBBL.",
+      ".LBBBYGRGYBBbBL.",
+      "..LBBBYGGYBBBL..",
+      "..LBBbYGYBBBBL..",
+      "...LLBBYBBBLL...",
+      ".....LLLLLL.....",
+      "................",
+    ]),
+  },
+  {
     id: "confettiBomb",
     name: "Konfetti-Bombe",
     grid: fromRows([

@@ -21,6 +21,7 @@ export const GAMES = [
   ['hideAndSeek', 'Versteckspiel', 'Als Fass verkleidet im Dunkeln stehen und hoffen, dass die Taschenlampe weiterzieht.'],
   ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
   ['sameWavelength', 'Gleiche Welle', 'Wie peinlich sind Socken in Sandalen? Ein Hinweis, ein Zeiger und viel Streit.'],
+  ['countryOutlines', 'Ländersache', 'Nur ein Umriss, und die Zeit läuft. Wer erkennt das Land, bevor die Hinweise es verraten?'],
   ['confettiBomb', 'Konfetti-Bombe', 'Einer sieht die Bombe, die anderen haben die Anleitung. Redet, bevor es Konfetti regnet.'],
   ['pixelRace', 'Pixel-Rennen', 'Das Handy ist das Lenkrad. Ein Rennen mit Öl, Bananenschalen und Turbo.'],
   ['towerDefense', 'Turmverteidigung', 'Baut ein Labyrinth aus Kanonen und schickt den anderen eure Monster.'],

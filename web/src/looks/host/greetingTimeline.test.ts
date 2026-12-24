@@ -17,6 +17,7 @@ const pause: PauseView = {
     { nickname: 'Ben', sentence: 0 },
     { nickname: 'Carla', sentence: 9 },
   ],
+  endsAt: null,
 }
 
 describe('the greeting of the show host', () => {

@@ -1,10 +1,12 @@
 import { announcedIn } from '@/components/AnnouncementCard'
+import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { NextUp } from '@/components/NextUp'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
-import { SpectatorStage } from '@/components/stage/SpectatorStage'
+import { BroadcastBar, SpectatorStage } from '@/components/stage/SpectatorStage'
+import { BreakScene } from '@/components/stage/BreakScene'
 import { StudioLobby } from '@/components/stage/StudioLobby'
 import { StudioVote } from '@/components/vote/StudioVote'
 import { StudioWall } from '@/components/stage/StudioWall'
@@ -14,6 +16,7 @@ import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
+import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { cn } from '@/lib/utils'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
 import { PlaySoundContext } from '@/sound/playSound'
@@ -35,12 +38,18 @@ export function SpectatorPage({
   /** Shows the points of both teams instead of the announcement, right after a game. */
   standings?: boolean
 }) {
-  const sound = useSpectatorSound(room.phase)
+  const pause = breakIn(room.match)
+  // In the break the guests sit in the talk show corner, with its music.
+  const sound = useSpectatorSound(pause ? 'ROUND_BREAK' : room.phase)
   return (
     <Stage backdrop={<StudioBackdrop room={room} shot={standings ? 'game' : undefined} />}>
       <main
         aria-label="Zuschaueransicht"
-        className="spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
+        inert={pause !== undefined}
+        className={cn(
+          'spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32',
+          pause && 'invisible',
+        )}
       >
         {room.phase === 'LOBBY' ? (
           <SpectatorLobby room={room} />
@@ -58,6 +67,14 @@ export function SpectatorPage({
           </SpectatorStage>
         )}
       </main>
+      {pause && (
+        <BreakScene
+          room={room}
+          pause={pause}
+          serverClockOffset={serverClockOffset}
+          top={<BroadcastBar code={room.code} />}
+        />
+      )}
       {sound.asksToUnlock && <SoundUnlockBand />}
       {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
     </Stage>
@@ -114,7 +131,7 @@ function SpectatorLobby({ room }: { room: RoomView }) {
   )
 }
 
-const JOIN_STEPS = ['Handy zücken', 'Seite öffnen', 'Code eingeben']
+const JOIN_STEPS = ['Handy zücken', 'QR-Code scannen', 'Team wählen']
 
 // Screen readers hear the code as one word; the plates show it character by character. Every
 // plate and number is a little taller than its glyph box, or contrast audits cannot measure it.
@@ -134,6 +151,7 @@ function StepsAndCodeOnPlates({ code }: { code: string }) {
           </li>
         ))}
       </ol>
+      <InvitationQrCode code={code} />
       <p className="code-plates">
         <span className="sr-only">{code}</span>
         {[...code].map((character, place) => (
@@ -159,7 +177,7 @@ function SpectatorMatch({
   const match = room.match!
   return (
     <>
-      {match.pause && (
+      {match.pause && !breakIn(match) && (
         <div className="lg:text-4xl">
           <PauseNotice pause={match.pause} teams={room.teams} />
         </div>

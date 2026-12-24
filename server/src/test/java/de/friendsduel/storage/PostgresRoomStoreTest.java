@@ -206,6 +206,17 @@ class PostgresRoomStoreTest {
   }
 
   @Test
+  void aRoomInTheAnimatedLookComesBackInTheAnimatedLook() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(
+        Room.openedBy("ABCDE", ANNA, Team.RED).withLookSetBy(ANNA, RoomLook.ANIMATED), savedAt);
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.ANIMATED));
+  }
+
+  @Test
   void aRoomSavedBeforeRoomsKeptTheirNumberOfPlacesComesBackWithTwelvePlaces() {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);

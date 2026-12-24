@@ -4,7 +4,12 @@ import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 import { WordCell } from '@/rounds/wordRound/WordCell'
-import { letterSpacingFor, likelyAnswersShownFor, textSizeFor } from '@/rounds/wordRound/textSize'
+import {
+  categorySizeFor,
+  letterSpacingFor,
+  likelyAnswersShownFor,
+  textSizeFor,
+} from '@/rounds/wordRound/textSize'
 import { useLatestEffect } from '@/rounds/wordRound/wordRoundEffects'
 
 const HEADER = 'flex items-end font-display leading-tight wrap-anywhere hyphens-auto'
@@ -19,8 +24,9 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
   const revealed = useLatestEffect('revealed')
   const scored = useLatestEffect('scored')
   const rowHeader = cn(
-    'flex items-center font-display leading-tight wrap-anywhere hyphens-auto text-gold uppercase',
+    'flex items-center font-display leading-tight wrap-anywhere hyphens-auto text-gold uppercase wide-wall:leading-none',
     letterSpacingFor(view.players.length),
+    categorySizeFor(view.players.length),
   )
   return (
     <>

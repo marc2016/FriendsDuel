@@ -40,6 +40,17 @@ async function playWithCategories(page: Page, categories: number) {
   await closeSettings(page)
 }
 
+/** The pack has exactly five categories, so a turn with five always draws its long ones. */
+async function playWithLongCategories(page: Page) {
+  await openSettings(page, 'Playlist')
+  const round = await entrySettingsOf(page, 0)
+  await round.getByLabel('Paket').selectOption({ label: 'Alltag & Zuhause' })
+  await expect(
+    (await showSettingsSection(page, 'Playlist')).getByRole('listitem').first(),
+  ).toContainText('3 × 5 Kategorien · Alltag & Zuhause')
+  await closeSettings(page)
+}
+
 async function expectRoundViewWithoutScrolling(screen: Page) {
   const overflow = await screen.evaluate(() => ({
     down: document.documentElement.scrollHeight - document.documentElement.clientHeight,
@@ -204,6 +215,7 @@ test('a main screen of 1920 × 1080 shows letter, categories and the progress of
   await expect(playersIn(anna, 'Blau')).toHaveText(['Carla'])
   await watchOn(screen, anna)
   await addWordRound(anna)
+  await playWithLongCategories(anna)
 
   await startEvening(anna)
 
@@ -214,6 +226,7 @@ test('a main screen of 1920 × 1080 shows letter, categories and the progress of
   await expect(
     roundView.getByRole('list', { name: 'Kategorien' }).getByRole('listitem'),
   ).toHaveCount(5)
+  await expect(roundView.getByText('Gegenstand im Haushalt')).toBeVisible()
   const annasWords = Array.from({ length: 5 }, (_, index) => `${letter}qanna${index}`)
   await writeAll(anna, (category) => annasWords[category])
   await writeAll(ben, (category) => `${letter}qben${category}`)

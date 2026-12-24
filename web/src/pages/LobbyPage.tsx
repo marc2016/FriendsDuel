@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { FooterBar } from '@/components/FooterBar'
+import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
@@ -115,15 +116,18 @@ export function LobbyPage({
 // On a phone a neon sign in the studio, on a large screen the end of the bar at the bottom.
 function Invitation({ code }: { code: string }) {
   return (
-    <dl className="room-invitation">
-      <div>
-        <dt>Raum-Code</dt>
-        <dd className="show-number room-invitation-code">{code}</dd>
-      </div>
-      <div>
-        <dt>Einladungslink</dt>
-        <dd className="break-all select-all">{invitationLink(code)}</dd>
-      </div>
-    </dl>
+    <div className="room-invitation">
+      <InvitationQrCode code={code} />
+      <dl>
+        <div>
+          <dt>Raum-Code</dt>
+          <dd className="show-number room-invitation-code">{code}</dd>
+        </div>
+        <div>
+          <dt>Einladungslink</dt>
+          <dd className="break-all select-all">{invitationLink(code)}</dd>
+        </div>
+      </dl>
+    </div>
   )
 }

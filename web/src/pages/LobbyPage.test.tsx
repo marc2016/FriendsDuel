@@ -183,6 +183,12 @@ describe('LobbyPage', () => {
     expect(describedAs('Einladungslink')).toHaveTextContent(`${window.location.origin}/r/K7PQM`)
   })
 
+  it('shows the invitation link as a QR code to scan', () => {
+    renderLobby()
+
+    expect(screen.getByRole('img', { name: 'QR-Code mit dem Einladungslink' })).toBeInTheDocument()
+  })
+
   it('shows the room code as a show number, both podiums with figures and the playlist, and offers changing team and leaving', () => {
     renderLobby({ room: roomWithPlaylist })
 
@@ -268,6 +274,7 @@ describe('LobbyPage', () => {
         'Raum verlassen',
       ])
       expect(bar.getByText('K7PQM')).toBeInTheDocument()
+      expect(bar.getByRole('img', { name: 'QR-Code mit dem Einladungslink' })).toBeInTheDocument()
       expect(screen.getByTestId('lobby-host')).toHaveTextContent(
         'Bei Blau ist noch ein Platz frei!',
       )

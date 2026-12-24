@@ -29,6 +29,8 @@ export function sounds(effect: RoundEffect): Tone[] | undefined {
       return tones('square', [140, 90], 0.08)
     case 'shockWave':
       return tones('sawtooth', [180, 260, 380, 560, 820], 0.07)
+    case 'powerUsed':
+      return tones('triangle', [520, 390, 660], 0.05)
     default:
       return undefined
   }

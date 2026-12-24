@@ -28,7 +28,15 @@ final class AlienBots {
           AlienKind.GLIBBER,
           AlienKind.GLIBBER,
           AlienKind.FLITZER,
-          AlienKind.BROCKEN);
+          AlienKind.GEIST,
+          AlienKind.BROCKEN,
+          AlienKind.KOENIGIN);
+
+  /** How often a bot wishes for a power instead of the next alien. */
+  private static final double POWER_WISH = 0.2;
+
+  /** With so many own aliens on the field a power is worth its price. */
+  private static final int WORTH_A_POWER = 3;
 
   private AlienBots() {}
 
@@ -38,6 +46,7 @@ final class AlienBots {
     BotDice dice = BotDice.of(level, bot.player().value(), round.half(), bot.aimedAt());
     Optional<Alien> target =
         round.aliens().stream()
+            .filter(alien -> !alien.hidden())
             .filter(alien -> distance(bot, alien) <= AlienAlarmRules.LASER_REACH)
             .min(Comparator.comparingDouble(alien -> distance(bot, alien)));
     int angle =
@@ -61,9 +70,28 @@ final class AlienBots {
         alien.placeX() - bot.x(), alien.bodyY() - bot.y() + AlienAlarmRules.LASER_HEIGHT);
   }
 
+  private static boolean isWorth(AlienAlarm round, Attacker bot, AlienPower power) {
+    boolean crowd =
+        round.aliens().stream().filter(alien -> alien.colour() == bot.colour()).count()
+            >= WORTH_A_POWER;
+    return crowd
+        && switch (power) {
+          case TURBO -> bot.turbo() == 0;
+          case STOERUNG -> round.nextToJam(bot.player()).isPresent();
+        };
+  }
+
   static Optional<BotMove> attacks(AlienAlarm round, Attacker bot, BotLevel level) {
     BotDice dice = BotDice.of(level, bot.player().value(), round.seed(), round.half(), bot.sent());
     AlienKind next = dice.oneOf(LIKED);
+    if (dice.chance(POWER_WISH)) {
+      AlienPower power = dice.chance(0.5) ? AlienPower.TURBO : AlienPower.STOERUNG;
+      if (isWorth(round, bot, power)) {
+        return bot.canPay(power.price())
+            ? Optional.of(BotMove.suggest("power " + round.half() + " " + power, round.now()))
+            : Optional.empty();
+      }
+    }
     // A weaker bot thinks longer, which here means that it saves up more than it needs.
     double spare = level.slowness() * 6 * dice.fraction();
     double enough = Math.min(AlienAlarmRules.MOST_ENERGY, next.price() + spare);

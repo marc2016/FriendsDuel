@@ -70,12 +70,13 @@ test('both defend the station once, one with the mouse and one on the phone', as
     await expect(defender.getByText(/^Noch 100 % Energie$/)).toBeVisible({ timeout: 10_000 })
 
     // Nobody shoots at the first aliens, so they reach the station.
-    const energy = attacker.getByRole('meter', { name: 'Energie' })
+    const crystals = attacker.getByRole('meter', { name: 'Kristalle' })
     await attacker.getByRole('button', { name: /^Krabbler/ }).click()
     const top = await placeOn(fieldOf(attacker), 0.5, 0.03)
     await attacker.mouse.click(top.x, top.y)
     await attacker.mouse.click(top.x + 40, top.y)
-    await expect(energy).not.toHaveAttribute('aria-valuenow', '100')
+    // 15 at the start, 5 for each Krabbler.
+    await expect(crystals).toHaveText(/^[5-9]$/)
     await expect(defender.getByText(/^Noch 9\d % Energie$/)).toBeVisible({ timeout: 15_000 })
     await attacker.getByRole('button', { name: /^Glibber/ }).click()
     const left = await placeOn(fieldOf(attacker), 0.02, 0.5)
@@ -83,6 +84,9 @@ test('both defend the station once, one with the mouse and one on the phone', as
     await attacker.getByRole('button', { name: /^Flitzer/ }).click()
     const right = await placeOn(fieldOf(attacker), 0.98, 0.5)
     await attacker.mouse.click(right.x, right.y)
+    await attacker.getByRole('button', { name: /^Königin/ }).click()
+    await attacker.mouse.click(right.x, right.y)
+    await expect(attacker.getByText(/^Es fehlen \d+ Kristalle\.$/)).toBeVisible()
     await attacker.waitForTimeout(3_000)
 
     const heat = defender.getByRole('meter', { name: 'Hitze des Lasers' })
@@ -101,6 +105,11 @@ test('both defend the station once, one with the mouse and one on the phone', as
       timeout: 10_000,
     })
     await defender.mouse.up()
+    await expect(crystals).toHaveText(/^(1[89]|[2-4]\d)$/, { timeout: 15_000 })
+    await attacker.getByRole('button', { name: /^Störung/ }).click()
+    await expect(
+      defender.getByText(/^(Gestört!|Dein Laser ist gestört!)$/).filter({ visible: true }),
+    ).toBeVisible()
 
     await expect(screen.getByRole('region', { name: 'Ergebnis' })).toContainText(
       `${half}. Hälfte: ${defender === anna ? 'Rot' : 'Blau'} rettet`,

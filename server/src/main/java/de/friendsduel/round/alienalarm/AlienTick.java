@@ -3,6 +3,8 @@ package de.friendsduel.round.alienalarm;
 import de.friendsduel.round.alienalarm.AlarmPicture.Burst;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * One tick of the field: gates open, aliens walk, lasers hit, and who gets through damages the
@@ -19,7 +21,22 @@ record AlienTick(AlienAlarm round, List<Burst> bursts, boolean shock) {
     int tick = before.tick() + 1;
     int nextId = before.nextId();
     List<Burst> bursts = new ArrayList<>();
-    List<Alien> aliens = new ArrayList<>(before.aliens().stream().map(Alien::moved).toList());
+    Set<Integer> fast =
+        before.attacking().stream()
+            .filter(attacker -> attacker.turbo() > 0)
+            .map(Attacker::colour)
+            .collect(Collectors.toSet());
+    List<Alien> aliens =
+        new ArrayList<>(
+            before.aliens().stream()
+                .map(alien -> alien.moved(fast.contains(alien.colour())))
+                .toList());
+    for (Alien queen : aliens.stream().filter(Alien::lays).toList()) {
+      if (aliens.size() < AlienAlarmRules.MOST_ALIENS) {
+        aliens.add(
+            Alien.of(nextId++, AlienKind.KRABBLER, queen.colour(), queen.pathX(), queen.pathY()));
+      }
+    }
     for (Gate gate : before.gates()) {
       if (gate.opensAt() <= tick) {
         EdgePlace place = EdgePlace.at(gate.edge());
@@ -66,7 +83,7 @@ record AlienTick(AlienAlarm round, List<Burst> bursts, boolean shock) {
         before.with(
             hull,
             before.defending().stream().map(Defender::afterATick).toList(),
-            before.attacking().stream().map(each -> each.withMoreEnergy(energy)).toList(),
+            before.attacking().stream().map(each -> each.afterATick(energy)).toList(),
             before.gates().stream().filter(gate -> gate.opensAt() > tick).toList(),
             List.copyOf(left),
             nextId,

@@ -1,7 +1,7 @@
 import Phaser from 'phaser'
 import type { RoomPlayer } from '@/connection/roomPlayers'
 import type { AlienKind, Burst, SeenAlien, SeenDefender } from '@/generated/messages'
-import { ALIEN_ART } from '@/looks/alienAlarm/alienArt'
+import { ALIEN_ART, CRYSTAL } from '@/looks/alienAlarm/alienArt'
 import {
   GATE,
   GUN,
@@ -24,7 +24,15 @@ import type { Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { FIGURE, drawWalker } from '@/looks/hideAndSeekWorld/walkerArt'
 import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
 import type { AlarmWatch } from './AlarmWatch'
-import { FIELD, LASER_HEIGHT, MIDDLE, edgePlace, laserEnd, type LaserEnd } from './field'
+import {
+  FIELD,
+  LASER_HEIGHT,
+  MIDDLE,
+  edgePlace,
+  laserEnd,
+  type LaserEnd,
+  type Point,
+} from './field'
 
 const WALK_MILLIS = 180
 const BURST_MILLIS = 420
@@ -37,9 +45,20 @@ const TEXT_DEPTH = 1100
 const GUN_LENGTH = 24
 const LEAST_TEXT = 13
 
+/** How much of a hidden ghost its own team and all others see. */
+const HALF_SEEN = 0.5
+const HARDLY_SEEN = 0.1
+
 export type AlarmGame = { shockWave: () => void; stop: () => void }
 
 type ShownAlien = { image: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image }
+type SideName = {
+  nickname: string
+  label: string
+  place: Point
+  text: Phaser.GameObjects.Text
+  crystal: Phaser.GameObjects.Image
+}
 type ShownDefender = {
   image: Phaser.GameObjects.Image
   gun: Phaser.GameObjects.Image
@@ -51,11 +70,12 @@ class AlarmScene extends Phaser.Scene {
   private readonly aliens = new Map<number, ShownAlien>()
   private readonly defenders = new Map<string, ShownDefender>()
   private readonly gates: Phaser.GameObjects.Image[] = []
-  private readonly sideNames: Phaser.GameObjects.Text[] = []
+  private readonly sideNames: SideName[] = []
   private sides!: Phaser.GameObjects.Graphics
   private sidesFor = ''
   private energy!: Phaser.GameObjects.Graphics
   private front!: Phaser.GameObjects.Graphics
+  private readonly jammed: SeenDefender[] = []
   private bursts: (Burst & { at: number })[] = []
   private waveAt = -Infinity
   private lastPictureAt = performance.now()
@@ -75,6 +95,7 @@ class AlarmScene extends Phaser.Scene {
       .setOrigin(0)
       .setDepth(FLAT - 1)
     this.standing('reactor', REACTOR, drawReactor)
+    this.standing('crystal', CRYSTAL, (paint) => CRYSTAL.draw(paint, P.full, 0))
     this.standing('glow', { width: 48, height: 52 }, drawGlow)
     this.add
       .image(MIDDLE.x, MIDDLE.y + 8, 'reactor')
@@ -103,11 +124,13 @@ class AlarmScene extends Phaser.Scene {
     const aliens = this.watch.aliens()
     const defenders = this.watch.defenders()
     this.showSides()
+    this.showCrystals()
     this.showGates(now)
     this.showEnergy()
     this.showDefenders(defenders, millis)
     this.front.clear()
     const lasers = defenders.map((defender) => this.showLaser(defender, aliens, now))
+    this.showJams(now)
     this.showAliens(aliens, new Set(lasers.map((end) => end?.hit)), now)
     this.showBursts(now)
   }
@@ -166,7 +189,10 @@ class AlarmScene extends Phaser.Scene {
     }
     this.sidesFor = key
     this.sides.clear()
-    this.sideNames.splice(0).forEach((name) => name.destroy())
+    this.sideNames.splice(0).forEach(({ text, crystal }) => {
+      text.destroy()
+      crystal.destroy()
+    })
     const attacks = sides.some(({ nickname }) => nickname === me)
     for (const { nickname, colour, section } of sides) {
       const mine = nickname === me
@@ -185,13 +211,31 @@ class AlarmScene extends Phaser.Scene {
         }
       }
       const middle = edgePlace(Math.round((section.from + section.to) / 2))
-      const name = this.text(mine ? 'Du' : nickname, plain)
-      const halfWidth = name.displayWidth / 2 + 12
-      name.setPosition(
-        Math.min(FIELD.width - halfWidth, Math.max(halfWidth, middle.x)),
-        Math.min(FIELD.height - 18, Math.max(18, middle.y)),
-      )
-      this.sideNames.push(name)
+      const label = mine ? 'Du' : nickname
+      this.sideNames.push({
+        nickname,
+        label,
+        place: middle,
+        text: this.text(label, plain),
+        crystal: this.add.image(0, 0, 'crystal').setDepth(TEXT_DEPTH),
+      })
+    }
+  }
+
+  /** The money of each attacker behind the name, so that it is in sight on every screen. */
+  private showCrystals() {
+    for (const { nickname, label, place, text, crystal } of this.sideNames) {
+      const content = `${label} ${this.watch.crystalsOf(nickname)}`
+      if (text.text !== content) {
+        text.setText(content)
+      }
+      crystal.setScale(text.scale * 0.75)
+      const width = text.displayWidth + crystal.displayWidth
+      const halfWidth = width / 2 + 12
+      const x = Math.min(FIELD.width - halfWidth, Math.max(halfWidth, place.x))
+      const y = Math.min(FIELD.height - 18, Math.max(18, place.y))
+      text.setPosition(x - crystal.displayWidth / 2, y)
+      crystal.setPosition(x + text.displayWidth / 2, y)
     }
   }
 
@@ -255,8 +299,11 @@ class AlarmScene extends Phaser.Scene {
         .setRotation(shown.angle)
         .setFlipY(Math.cos(shown.angle) < 0)
         .setDepth(y + (upwards ? -0.5 : 0.5))
-        .setTint(numberOf(defender.hot ? P.empty : P.white))
+        .setTint(numberOf(defender.jammed ? P.night : defender.hot ? P.empty : P.white))
       shown.image.setPosition(x, y).setDepth(y)
+      if (defender.jammed) {
+        this.jammed.push(defender)
+      }
     }
   }
 
@@ -327,6 +374,25 @@ class AlarmScene extends Phaser.Scene {
     return end
   }
 
+  /** Sparks around a laser that is switched off. */
+  private showJams(now: number) {
+    for (const { x, y } of this.jammed.splice(0)) {
+      const turn = Math.floor(now / 90)
+      for (let spark = 0; spark < 6; spark += 1) {
+        const angle = ((spark * 2 + (turn % 2)) * Math.PI) / 6
+        const far = 14 + ((spark + turn) % 3) * 3
+        this.front
+          .fillStyle(numberOf(spark % 2 ? P.spark : P.white), 1)
+          .fillRect(
+            x + Math.cos(angle) * far - 2,
+            y - LASER_HEIGHT + Math.sin(angle) * far - 2,
+            4,
+            4,
+          )
+      }
+    }
+  }
+
   private showAliens(aliens: SeenAlien[], hit: ReadonlySet<number | undefined>, now: number) {
     const seen = new Set(aliens.map(({ id }) => id))
     for (const [id, { image, glow }] of this.aliens) {
@@ -336,7 +402,9 @@ class AlarmScene extends Phaser.Scene {
         this.aliens.delete(id)
       }
     }
-    for (const { id, kind, colour, x, y, health } of aliens) {
+    const fast = this.watch.fastColours()
+    const seesGhosts = this.watch.seesGhosts()
+    for (const { id, kind, colour, x, y, health, hidden } of aliens) {
       const plain = attackerColour(colour)
       const picture = Math.floor(now / WALK_MILLIS + id / 2) % 2 === 0 ? 0 : 1
       const texture = this.alienTexture(kind, plain, picture)
@@ -352,13 +420,17 @@ class AlarmScene extends Phaser.Scene {
         }
         this.aliens.set(id, shown)
       }
+      if (fast.has(colour) && !hidden) {
+        this.showSpeed({ x, y }, plain, now + id * 40)
+      }
+      const seen = hidden ? (seesGhosts ? HALF_SEEN : HARDLY_SEEN) : 1
       const flash = hit.has(id) && Math.floor(now / 60) % 2 === 0
-      shown.glow.setPosition(x, y)
+      shown.glow.setPosition(x, y).setAlpha(hidden ? 0 : 1)
       shown.image
         .setTexture(texture)
         .setPosition(x, y)
         .setDepth(y)
-        .setAlpha(flash ? 0.55 : 1)
+        .setAlpha(flash ? 0.55 : seen)
       if (health < 100) {
         const top = y - ALIEN_ART[kind].height - 5
         this.front.fillStyle(numberOf(P.ink), 1).fillRect(x - 11, top, 22, 4)
@@ -366,6 +438,18 @@ class AlarmScene extends Phaser.Scene {
           .fillStyle(numberOf(energyColour(health)), 1)
           .fillRect(x - 10, top + 1, (20 * health) / 100, 2)
       }
+    }
+  }
+
+  /** Stripes behind an alien whose turbo runs. */
+  private showSpeed({ x, y }: Point, colour: string, now: number) {
+    const far = Math.max(1, Math.hypot(MIDDLE.x - x, MIDDLE.y - y))
+    const back = { x: (x - MIDDLE.x) / far, y: (y - MIDDLE.y) / far }
+    for (let stripe = 0; stripe < 3; stripe += 1) {
+      const away = 16 + stripe * 7 + (Math.floor(now / 50) % 4)
+      this.front
+        .fillStyle(numberOf(stripe % 2 ? P.white : colour), 0.9 - stripe * 0.25)
+        .fillRect(x + back.x * away - 2, y - 8 + back.y * away - 2, 4, 4)
     }
   }
 

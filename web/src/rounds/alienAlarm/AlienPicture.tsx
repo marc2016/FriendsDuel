@@ -1,17 +1,14 @@
 import { useEffect, useRef } from 'react'
-import type { AlienKind } from '@/generated/messages'
-import { ALIEN_ART } from '@/looks/alienAlarm/alienArt'
+import type { Art } from '@/looks/alienAlarm/alienArt'
 import { cn } from '@/lib/utils'
 
-const SIZE = { width: 42, height: 34 }
-
-/** One alien as a still picture, for the buttons and the example. */
-export function AlienPicture({
-  kind,
+/** One alien, power or crystal as a still picture. */
+export function StillPicture({
+  art,
   colour,
   className,
 }: {
-  kind: AlienKind
+  art: Art
   colour: string
   className?: string
 }) {
@@ -21,22 +18,23 @@ export function AlienPicture({
     if (!context) {
       return
     }
-    context.clearRect(0, 0, SIZE.width, SIZE.height)
-    ALIEN_ART[kind].draw(
+    context.clearRect(0, 0, art.width, art.height)
+    art.draw(
       (x, y, width, height, fill) => {
         context.fillStyle = fill
-        context.fillRect(x + SIZE.width / 2, y + SIZE.height, width, height)
+        context.fillRect(x + art.width / 2, y + art.height, width, height)
       },
       colour,
       0,
     )
-  }, [kind, colour])
+  }, [art, colour])
   return (
     <canvas
       ref={canvas}
       aria-hidden="true"
-      {...SIZE}
-      className={cn('[image-rendering:pixelated]', className)}
+      width={art.width}
+      height={art.height}
+      className={cn('object-contain [image-rendering:pixelated]', className)}
     />
   )
 }

@@ -19,6 +19,7 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.alienalarm.AlienAlarmEffect.AliensMoved;
+import de.friendsduel.round.alienalarm.AlienAlarmEffect.PowerUsed;
 import de.friendsduel.round.alienalarm.AlienAlarmEffect.ShockWave;
 import de.friendsduel.round.alienalarm.AlienAlarmEffect.StationHit;
 import java.time.Instant;
@@ -134,7 +135,8 @@ class AlienAlarmRoundTypeTest {
 
   @Test
   void refusesWhatItDoesNotKnow() {
-    for (String text : List.of("send 1 TROPFEN 600", "send 1 COW 600", "aim 1 up on", "jump")) {
+    for (String text :
+        List.of("send 1 TROPFEN 600", "send 1 COW 600", "aim 1 up on", "power 1 MAGIC", "jump")) {
       assertThatThrownBy(() ->
               type.checkInput(playing(), CARLA, RoundAction.SUGGEST, new RoundInput(text, null)))
           .hasMessage("Das geht beim Alien-Alarm nicht.");
@@ -287,8 +289,89 @@ class AlienAlarmRoundTypeTest {
     AlienAlarm later = ticks(two, 50);
 
     assertThat(later.attacking())
-        .allSatisfy(each -> assertThat(each.energy()).isCloseTo(15 + 5 * 4.5 / 2, within(0.001)));
+        .allSatisfy(each -> assertThat(each.energy()).isCloseTo(15 + 5 * 5.0 / 2, within(0.001)));
     assertThat(later.mostHull()).isEqualTo(100);
+  }
+
+  private static AlienAlarm rich(AlienAlarm round) {
+    AlienAlarm richer = round;
+    for (Attacker attacker : round.attacking()) {
+      richer = richer.withAttacker(attacker.afterATick(100));
+    }
+    return richer;
+  }
+
+  @Test
+  void aGhostIsHiddenUntilItIsNearOrHit() {
+    Alien far = Alien.of(1, AlienKind.GEIST, 0, 440, 184);
+    Alien near = Alien.of(2, AlienKind.GEIST, 0, 360, 184);
+
+    assertThat(far.hidden()).isTrue();
+    assertThat(near.hidden()).isFalse();
+    assertThat(far.hit().hidden()).isFalse();
+    assertThat(Alien.of(3, AlienKind.KRABBLER, 0, 440, 184).hidden()).isFalse();
+  }
+
+  @Test
+  void aQueenLaysCrawlersOnHerWay() {
+    AlienAlarm round = with(playing(), Alien.of(1, AlienKind.KOENIGIN, 0, 480, 184));
+
+    assertThat(ticks(round, 24).aliens()).hasSize(1);
+    AlienAlarm later = ticks(round, 50);
+
+    assertThat(later.aliens())
+        .extracting(Alien::kind)
+        .containsExactly(AlienKind.KOENIGIN, AlienKind.KRABBLER, AlienKind.KRABBLER);
+    assertThat(later.aliens()).extracting(Alien::id).doesNotHaveDuplicates();
+  }
+
+  @Test
+  void aTurboMakesOnlyTheOwnAliensTwiceAsFastForThreeSeconds() {
+    AlienAlarm round =
+        rich(
+            with(
+                playing(),
+                Alien.of(1, AlienKind.BROCKEN, 0, 480, 184),
+                Alien.of(2, AlienKind.BROCKEN, 1, 0, 184)));
+
+    RoundStep<AlienAlarm> used = does(round, CARLA, "power 1 TURBO");
+
+    assertThat(used.effects().getFirst().content()).isEqualTo(new PowerUsed(AlienPower.TURBO));
+    assertThat(used.state().attacker(CARLA).orElseThrow().energy()).isEqualTo(30);
+    assertThat(does(used.state(), CARLA, "power 1 TURBO").state()).isEqualTo(used.state());
+    AlienAlarm later = ticks(used.state(), 40);
+    assertThat(later.aliens().getFirst().pathX()).isCloseTo(480 - 14 * 7, within(0.5));
+    assertThat(later.aliens().getLast().pathX()).isCloseTo(14 * 4, within(0.5));
+  }
+
+  @Test
+  void aJamSwitchesOffTheNearestLaserAndThenLeavesItAloneForAWhile() {
+    AlienAlarm round = rich(does(playing(), BEN, "aim 1 0 on").state());
+
+    AlienAlarm jammed = does(round, CARLA, "power 1 STOERUNG").state();
+
+    assertThat(jammed.defender(BEN).orElseThrow().shoots()).isFalse();
+    assertThat(jammed.defender(ANNA).orElseThrow().jammed()).isFalse();
+    assertThat(ticks(jammed, 29).defender(BEN).orElseThrow().shoots()).isFalse();
+    assertThat(ticks(jammed, 30).defender(BEN).orElseThrow().shoots()).isTrue();
+
+    AlienAlarm both = does(rich(jammed), CARLA, "power 1 STOERUNG").state();
+    assertThat(both.defender(ANNA).orElseThrow().jammed()).isTrue();
+    AlienAlarm nobodyLeft = rich(both);
+    assertThat(does(nobodyLeft, CARLA, "power 1 STOERUNG").state()).isEqualTo(nobodyLeft);
+    assertThat(ticks(both, 80).nextToJam(CARLA)).isPresent();
+  }
+
+  @Test
+  void aPowerNeedsAnAttackerWithEnoughEnergyInThisHalf() {
+    AlienAlarm round = playing();
+
+    for (Nickname player : List.of(ANNA, CARLA)) {
+      RoundStep<AlienAlarm> step = does(round, player, "power 1 STOERUNG");
+      assertThat(step.state()).isEqualTo(round);
+      assertThat(step.effects()).isEmpty();
+    }
+    assertThat(does(round, CARLA, "power 2 TURBO").state()).isEqualTo(round);
   }
 
   @Test
@@ -349,7 +432,7 @@ class AlienAlarmRoundTypeTest {
 
   @Test
   void botsPlayAnOpenHalfForTeamsOfAnySize() {
-    for (int[] teams : new int[][] {{1, 1}, {1, 3}, {3, 1}, {2, 2}, {3, 3}, {6, 6}}) {
+    for (int[] teams : new int[][] {{1, 1}, {1, 3}, {3, 1}, {2, 2}, {3, 3}, {4, 4}, {6, 6}}) {
       double left =
           LongStream.range(0, 6)
               .mapToInt(seed -> leftAfterAHalf(teams[0], teams[1], LEVEL, seed))

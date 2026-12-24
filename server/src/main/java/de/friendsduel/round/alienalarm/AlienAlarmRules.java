@@ -40,11 +40,12 @@ final class AlienAlarmRules {
   static final double MOST_ENERGY = 40;
 
   /**
-   * What all attackers together get in a second. A lone defender cannot watch every side, so the
-   * first one counts for less than the others.
+   * What all attackers together get in a second. A lone defender cannot watch every side, and in a
+   * large team they stand in each other's way, so both count for less. Tuned with bots, so that
+   * about half of the station is left.
    */
   static double energyPerSecond(int defenders) {
-    return 8 * defenders - 3.5;
+    return Math.min(8 * defenders - 3, 6 * defenders + 3);
   }
 
   /** What the station holds for each defender. */
@@ -54,6 +55,18 @@ final class AlienAlarmRules {
   static final int SHOCK_PARTS = 4;
 
   static final int MOST_ALIENS = 60;
+
+  /** So often a queen lays a Krabbler. */
+  static final int LAYING_TICKS = 25;
+
+  /** A ghost shows itself once it is this near, where 1 is the edge of the station. */
+  static final double GHOST_SEEN = 1.5;
+
+  static final int TURBO_TICKS = 3 * TICKS_PER_SECOND;
+  static final int JAM_TICKS = 3 * TICKS_PER_SECOND;
+
+  /** After a jam a laser is safe from the next one for this long. */
+  static final int SAFE_TICKS = 5 * TICKS_PER_SECOND;
 
   static final Duration READY = Duration.ofSeconds(5);
   static final Duration RESULT = Duration.ofSeconds(7);

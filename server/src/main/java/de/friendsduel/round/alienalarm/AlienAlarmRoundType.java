@@ -21,6 +21,7 @@ import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.alienalarm.AlienAlarmEffect.AliensMoved;
+import de.friendsduel.round.alienalarm.AlienAlarmEffect.PowerUsed;
 import de.friendsduel.round.alienalarm.AlienAlarmEffect.ShockWave;
 import de.friendsduel.round.alienalarm.AlienAlarmEffect.StationHit;
 import de.friendsduel.round.alienalarm.AlienAlarmPhase.Over;
@@ -52,7 +53,7 @@ class AlienAlarmRoundType implements RoundType<AlienAlarmSettings, AlienAlarm> {
           List.of(
               "Verteidiger: Ziel auf die Aliens und halte den Laser gedrückt.",
               "Ein heißer Laser braucht eine Pause.",
-              "Angreifer: Wähl ein Alien und tippe auf deine Seite."),
+              "Angreifer: Wähl ein Alien und tippe auf deinen Rand."),
           Lineup.TEAM_VS_TEAM,
           4);
 
@@ -131,8 +132,8 @@ class AlienAlarmRoundType implements RoundType<AlienAlarmSettings, AlienAlarm> {
             .mapToObj(index -> Defender.at(defending.get(index), index, defending.size()))
             .toList(),
         IntStream.range(0, attacking.size())
-            .mapToObj(
-                index -> new Attacker(attacking.get(index), index, AlienAlarmRules.START_ENERGY, 0))
+            .mapToObj(index ->
+                new Attacker(attacking.get(index), index, AlienAlarmRules.START_ENERGY, 0, 0))
             .toList(),
         List.of(),
         List.of(),
@@ -150,12 +151,7 @@ class AlienAlarmRoundType implements RoundType<AlienAlarmSettings, AlienAlarm> {
   @Override
   public RoundStep<AlienAlarm> handle(AlienAlarm state, RoundEvent event) {
     return switch (event) {
-      case PlayerActed acted ->
-          RoundStep.light(
-              state.phase() instanceof Playing
-                  ? acted(state, acted.player(), Command.of(acted.input().text()))
-                  : state,
-              List.of());
+      case PlayerActed acted -> acted(state, acted);
       case WakeUp wakeUp ->
           state.phase() instanceof Playing
               ? ticked(state, wakeUp.at())
@@ -176,6 +172,19 @@ class AlienAlarmRoundType implements RoundType<AlienAlarmSettings, AlienAlarm> {
     };
   }
 
+  private static RoundStep<AlienAlarm> acted(AlienAlarm state, PlayerActed acted) {
+    if (!(state.phase() instanceof Playing)) {
+      return RoundStep.light(state, List.of());
+    }
+    Command command = Command.of(acted.input().text());
+    AlienAlarm after = acted(state, acted.player(), command);
+    return RoundStep.light(
+        after,
+        command instanceof Command.Power power && !after.equals(state)
+            ? List.of(new ForEveryone(new PowerUsed(power.power())))
+            : List.of());
+  }
+
   private static AlienAlarm acted(AlienAlarm state, Nickname player, Command command) {
     return switch (command) {
       case Command.Aim aim when aim.half() == state.half() ->
@@ -187,19 +196,43 @@ class AlienAlarmRoundType implements RoundType<AlienAlarmSettings, AlienAlarm> {
       case Command.Send send when send.half() == state.half() && !state.isFull() ->
           state
               .attacker(player)
-              .filter(attacker -> attacker.canPay(send.kind()))
+              .filter(attacker -> attacker.canPay(send.kind().price()))
               .filter(attacker -> state.sectionOf(player).contains(send.edge()))
               .map(attacker ->
-                  state.withGate(
-                      attacker.afterSending(send.kind()),
-                      new Gate(
-                          send.edge(),
-                          send.kind(),
-                          attacker.colour(),
-                          state.tick() + AlienAlarmRules.GATE_TICKS)))
+                  state
+                      .withAttacker(attacker.afterPaying(send.kind().price()))
+                      .withGate(
+                          new Gate(
+                              send.edge(),
+                              send.kind(),
+                              attacker.colour(),
+                              state.tick() + AlienAlarmRules.GATE_TICKS)))
+              .orElse(state);
+      case Command.Power power when power.half() == state.half() ->
+          state
+              .attacker(player)
+              .filter(attacker -> attacker.canPay(power.power().price()))
+              .flatMap(attacker -> powerUsed(state, attacker, power.power()))
               .orElse(state);
       case Command.Aim late -> state;
       case Command.Send late -> state;
+      case Command.Power late -> state;
+    };
+  }
+
+  /** Empty if the power would have no effect now, so that nobody pays for nothing. */
+  private static Optional<AlienAlarm> powerUsed(
+      AlienAlarm state, Attacker attacker, AlienPower power) {
+    Attacker paid = attacker.afterPaying(power.price());
+    return switch (power) {
+      case TURBO ->
+          attacker.turbo() > 0
+              ? Optional.empty()
+              : Optional.of(state.withAttacker(paid.withTurbo()));
+      case STOERUNG ->
+          state
+              .nextToJam(attacker.player())
+              .map(defender -> state.withAttacker(paid).withDefender(defender.withJam()));
     };
   }
 

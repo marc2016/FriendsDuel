@@ -13,6 +13,8 @@ const RADIUS: Record<AlienKind, number> = {
   GLIBBER: 13,
   FLITZER: 14,
   BROCKEN: 18,
+  GEIST: 12,
+  KOENIGIN: 17,
   TROPFEN: 9,
 }
 
@@ -92,7 +94,7 @@ export function laserEnd(defender: Place, angle: number, aliens: SeenAlien[]): L
 export function helpedAngle(defender: Place, angle: number, aliens: SeenAlien[]) {
   let best = angle
   let least = HELP
-  for (const alien of aliens) {
+  for (const alien of aliens.filter(({ hidden }) => !hidden)) {
     const body = bodyOf(alien)
     const far = Math.hypot(body.x - defender.x, body.y - defender.y + LASER_HEIGHT)
     const to = angleTo(defender, body)

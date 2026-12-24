@@ -4,6 +4,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -108,17 +109,40 @@ record AlienAlarm(
         tick);
   }
 
-  AlienAlarm withGate(Attacker payer, Gate gate) {
+  AlienAlarm withAttacker(Attacker changed) {
     return with(
         hull,
         defending,
         attacking.stream()
-            .map(each -> each.player().equals(payer.player()) ? payer : each)
+            .map(each -> each.player().equals(changed.player()) ? changed : each)
             .toList(),
+        gates,
+        aliens,
+        nextId,
+        tick);
+  }
+
+  AlienAlarm withGate(Gate gate) {
+    return with(
+        hull,
+        defending,
+        attacking,
         Stream.concat(gates.stream(), Stream.of(gate)).toList(),
         aliens,
         nextId,
         tick);
+  }
+
+  /** The defender nearest to the side of the attacker whose laser can be jammed. */
+  Optional<Defender> nextToJam(Nickname attacker) {
+    Section section = sectionOf(attacker);
+    EdgePlace middle =
+        EdgePlace.at(Math.floorMod((section.from() + section.to()) / 2, AlienAlarmRules.EDGE));
+    return defending.stream()
+        .filter(Defender::canBeJammed)
+        .min(
+            Comparator.comparingDouble(
+                each -> Math.hypot(each.x() - middle.x(), each.y() - middle.y())));
   }
 
   AlienAlarm with(

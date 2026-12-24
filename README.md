@@ -336,7 +336,8 @@ Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Baue
 
 Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das andere schickt von allen Seiten Aliens. Danach wird getauscht.
 
-- Jeder Angreifer hat ein eigenes Stück vom Rand und eine eigene Farbe. Zur Wahl stehen Krabbler, Glibber, Flitzer und Brocken.
+- Jeder Angreifer hat ein eigenes Stück vom Rand und eine eigene Farbe. Für Kristalle gibt es sechs Aliens, vom schnellen Krabbler über den fast unsichtbaren Geist bis zur Königin, die unterwegs Krabbler legt.
+- Turbo lässt die eigenen Aliens rennen, eine Störung schaltet kurz einen Laser aus.
 - Wer verteidigt, zielt selbst und hält den Laser gedrückt. Zu lange, und er überhitzt.
 - Je mehr Energie die Station am Ende noch hat, desto mehr Punkte bekommen die Verteidiger. Bots spielen auf beiden Seiten mit.
 
@@ -344,7 +345,7 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
 
 <p>
   <img src="docs/screenshots/alien-alarm/game/phone-defends.png" alt="Handy beim Verteidigen: das Feld, der Steuerknüppel und der Laserknopf" width="250">
-  <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite und die vier Aliens" width="250">
+  <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
 </p>
 
 ### Reaktionsrunde

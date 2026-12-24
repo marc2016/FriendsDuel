@@ -10,6 +10,10 @@ public enum AlienKind {
   FLITZER(12, 36, 5, 8, 14),
   /** Slow and tough. */
   BROCKEN(25, 14, 24, 20, 18),
+  /** Almost invisible until it is close to the station. */
+  GEIST(14, 26, 5, 9, 12),
+  /** Slow, and lays a Krabbler every few seconds. */
+  KOENIGIN(35, 11, 26, 15, 17),
   /** Half a Glibber; nobody can send it by itself. */
   TROPFEN(0, 28, 2, 3, 9);
 

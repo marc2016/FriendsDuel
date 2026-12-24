@@ -1,4 +1,4 @@
-export type Sound = 'buzzer' | 'roundStart' | 'points' | 'fanfare' | 'signal'
+export type Sound = 'buzzer' | 'roundStart' | 'points' | 'fanfare' | 'signal' | 'plop'
 
 export type Tone = {
   type: OscillatorType
@@ -23,6 +23,10 @@ const RECORDINGS: Record<Recording, string> = {
 }
 
 const TONES: Record<Sound, Tone[]> = {
+  plop: [
+    { type: 'triangle', frequency: 420, delay: 0, duration: 0.05 },
+    { type: 'triangle', frequency: 640, delay: 0.05, duration: 0.06 },
+  ],
   buzzer: [{ type: 'sawtooth', frequency: 140, delay: 0, duration: 0.4 }],
   roundStart: [
     { type: 'square', frequency: 220, endFrequency: 880, delay: 0, duration: 0.35 },

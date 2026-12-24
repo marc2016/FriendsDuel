@@ -326,6 +326,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "confettiBomb",
+    name: "Konfetti-Bombe",
+    grid: fromRows([
+      "..W...Y..G...R..",
+      "....R...B..W....",
+      "..B..G....Y..B..",
+      "..RRR.YYY.BBB...",
+      "..RpR.YWY.BbB...",
+      "..RpR.YWY.BbB...",
+      ".KKKKKKKKKKKKKK.",
+      ".KYKYKYKYKYKYKK.",
+      ".KPPPPPPPPPPPPK.",
+      ".KPKKKKKKKKKKPK.",
+      ".KPKRKRRKRRKKPK.",
+      ".KPKKKKKKKKKKPK.",
+      ".KPPGPPGPPYPPPK.",
+      ".KYKYKYKYKYKYKK.",
+      ".KKKKKKKKKKKKKK.",
+      "................",
+    ]),
+  },
+  {
     id: "alienAlarm",
     name: "Alien-Alarm",
     grid: fromRows([

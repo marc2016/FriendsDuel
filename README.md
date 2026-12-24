@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Zwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Dreiundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -346,6 +346,53 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
 <p>
   <img src="docs/screenshots/alien-alarm/game/phone-defends.png" alt="Handy beim Verteidigen: das Feld, der Steuerknüppel und der Laserknopf" width="250">
   <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
+</p>
+
+### Gleiche Welle
+
+Einer sieht ein Ziel auf einer Skala, etwa zwischen „peinlich“ und „cool“, und gibt einen einzigen Hinweis. Sein Team stellt gemeinsam den Zeiger dorthin, wo es das Ziel vermutet.
+
+- Jeder im Team schiebt seinen eigenen Zeiger, alle sehen es live. Gewertet wird die Mitte: 4, 3 oder 2 Punkte, je nachdem, wie nah sie liegt.
+- Das andere Team tippt, ob das Ziel weiter links oder rechts liegt, und holt damit einen Punkt.
+- Reihum gibt jeder Hinweise. Zahlen und die Wörter an den Enden sind verboten.
+- Über 300 Skalen in fünf Paketen, von Essen und Alltag bis Gefühle und Quatsch.
+
+![Gleiche Welle auf dem Fernseher: der Hinweis, die Skala mit dem aufgedeckten Ziel und dem Zeiger](docs/screenshots/same-wavelength/game/tv-reveal.jpg)
+
+<p>
+  <img src="docs/screenshots/same-wavelength/game/phone-hint.jpg" alt="Handy des Hinweisgebers: das Ziel auf der Skala und das Feld für den Hinweis" width="250">
+  <img src="docs/screenshots/same-wavelength/game/phone-guess.jpg" alt="Handy eines Ratenden: die Skala, der eigene Zeiger als Regler und der Knopf Hier einloggen" width="250">
+</p>
+
+### Konfetti-Bombe
+
+Das einzige Spiel, bei dem beide Teams zusammenspielen: Einer sieht die Bombe, alle anderen haben die Anleitung. Entschärfen klappt nur, wenn ihr miteinander redet.
+
+- Vier Module in vier Minuten: Drähte, Zeichen, Knopf und Lichtfolge, jede Runde neu. Nach jedem Modul geht ein anderer an die Bombe.
+- Jeder Fehler kostet 20 Sekunden, beim dritten regnet es Konfetti.
+- Für jedes gelöste Modul bekommen beide Teams gleich viele Punkte. Online braucht ihr einen Anruf, damit ihr euch hört.
+
+![Konfetti-Bombe auf dem Fernseher: die Rückseite der Bombe mit Uhr, vier Lampen und den Fehlern](docs/screenshots/confetti-bomb/tv-defusing.png)
+
+<p>
+  <img src="docs/screenshots/confetti-bomb/phone-wires.png" alt="Handy an der Bombe: fünf Drähte und eine Nummer" width="250">
+  <img src="docs/screenshots/confetti-bomb/phone-manual-symbols.png" alt="Handy mit der Anleitung: zu jedem Zeichen eine Zahl" width="250">
+</p>
+
+![Die Bombe ist hochgegangen: Konfetti, dazu Vorderseite, Anleitung und Lösung](docs/screenshots/confetti-bomb/tv-confetti.png)
+
+### Pixel-Rennen
+
+Alle fahren gleichzeitig mit kleinen Pixelautos um die Wette, jeder steuert seins mit zwei großen Knöpfen. Gas gibt das Auto selbst.
+
+- Drei Strecken: Waldsee, Wüstenkurve und Schneepass. Neben der Straße wird man langsam.
+- In den Kisten stecken Ölfleck, Bananenschale, Turbo und Seifenblase, die einmal schützt.
+- Am Ende zählt der Schnitt der Plätze jedes Teams, deshalb sind auch ungleiche Teams fair. Bots fahren mit.
+
+![Pixel-Rennen auf dem Fernseher: die ganze Strecke von oben mit allen Autos und Kisten](docs/screenshots/pixel-race/game/tv-race.png)
+
+<p>
+  <img src="docs/screenshots/pixel-race/game/phone-race.png" alt="Handy beim Pixel-Rennen: der eigene Platz, das Extra und die Knöpfe Links und Rechts" width="250">
 </p>
 
 ### Reaktionsrunde

@@ -8,22 +8,29 @@ import {
 } from '@/connection/socket'
 import type {
   AccountSummaryView,
+  AdminLogEntryView,
   ClientMessageUnion,
   RoomSummaryView,
   ServerMessageUnion,
+  ServerStatusView,
   SiteSettingsView,
 } from '@/generated/messages'
 
-function signInAs(secret: string): ClientMessageUnion {
-  return { type: 'signInAsSiteAdmin', secret }
-}
+const ACCESS_ENDED = 'Dein Zugang zum Admin-Bereich ist beendet. Melde dich neu an.'
 
 export function useSiteAdminConnection() {
   const socket = useRef<WebSocket | null>(null)
-  const attemptedSecret = useRef<string>(undefined)
-  const signedInWith = useRef<string>(undefined)
+  // Kept to sign in again after a lost connection, only as long as the page is open.
+  const attemptedSignIn = useRef<ClientMessageUnion>(undefined)
+  const signedInWith = useRef<ClientMessageUnion>(undefined)
+  const signingOut = useRef(false)
+  const accessEnded = useRef(false)
   const signInAgainUnanswered = useRef(false)
   const [rooms, setRooms] = useState<RoomSummaryView[]>()
+  const [signedInAs, setSignedInAs] = useState<string>()
+  const [serverStatus, setServerStatus] = useState<ServerStatusView>()
+  const [adminLog, setAdminLog] = useState<AdminLogEntryView[]>()
+  const [announcedTo, setAnnouncedTo] = useState<number>()
   const [accounts, setAccounts] = useState<AccountSummaryView[]>()
   const [accountNotice, setAccountNotice] = useState<string>()
   const [siteSettings, setSiteSettings] = useState<SiteSettingsView>()
@@ -36,15 +43,28 @@ export function useSiteAdminConnection() {
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
 
+    function forgetSignIn() {
+      accessEnded.current = true
+      attemptedSignIn.current = undefined
+      signedInWith.current = undefined
+      setRooms(undefined)
+      setAccounts(undefined)
+      setAccountNotice(undefined)
+      setSiteSettings(undefined)
+      setServerStatus(undefined)
+      setAdminLog(undefined)
+      setAnnouncedTo(undefined)
+    }
+
     function connect() {
       connection = new WebSocket(serverUrl())
       socket.current = connection
       connection.addEventListener('open', () => {
         setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
-        const secret = signedInWith.current
-        if (!givenUp && secret !== undefined) {
+        const signInAgain = signedInWith.current
+        if (!givenUp && signInAgain !== undefined) {
           signInAgainUnanswered.current = true
-          connection.send(JSON.stringify(signInAs(secret)))
+          connection.send(JSON.stringify(signInAgain))
         }
       })
       connection.addEventListener('message', (event: MessageEvent<string>) => {
@@ -55,12 +75,20 @@ export function useSiteAdminConnection() {
         }
         if (message.type === 'rejected' && signInAgainUnanswered.current) {
           signInAgainUnanswered.current = false
-          signedInWith.current = undefined
-          setRooms(undefined)
-        } else if (message.type === 'roomOverview') {
+          forgetSignIn()
+        } else if (message.type === 'siteAdminSignedOut') {
           signInAgainUnanswered.current = false
-          signedInWith.current ??= attemptedSecret.current
+          noticeOnceAnswered.current = undefined
+          forgetSignIn()
+          setProblem(signingOut.current ? undefined : ACCESS_ENDED)
+          signingOut.current = false
+        } else if (message.type === 'roomOverview') {
+          // An overview may still have been on its way when the access ended.
+          if (accessEnded.current) return
+          signInAgainUnanswered.current = false
+          signedInWith.current ??= attemptedSignIn.current
           setRooms(message.rooms)
+          setSignedInAs(message.signedInAs ?? undefined)
           setOverviewCurrent(true)
         } else if (message.type === 'accountOverview') {
           setAccounts(message.accounts)
@@ -68,11 +96,18 @@ export function useSiteAdminConnection() {
           noticeOnceAnswered.current = undefined
         } else if (message.type === 'siteSettingsView') {
           setSiteSettings(message)
+        } else if (message.type === 'serverStatusView') {
+          setServerStatus(message)
+        } else if (message.type === 'adminLogView') {
+          setAdminLog(message.entries)
+        } else if (message.type === 'announcementSent') {
+          setAnnouncedTo(message.rooms)
         }
       })
       connection.addEventListener('close', () => {
         if (!givenUp) {
           noticeOnceAnswered.current = undefined
+          signingOut.current = false
           setOverviewCurrent(false)
           nextAttempt = setTimeout(connect, RECONNECT_DELAY_MILLIS)
         }
@@ -95,10 +130,79 @@ export function useSiteAdminConnection() {
     })
   }, [])
 
+  // Asked for again and again while it is shown, so it leaves a shown problem alone.
+  const refresh = useCallback((message: ClientMessageUnion) => {
+    if (socket.current?.readyState === WebSocket.OPEN) {
+      socket.current.send(JSON.stringify(message))
+    }
+  }, [])
+
+  const dismissProblem = useCallback(() => setProblem(undefined), [])
+
   const signIn = useCallback(
     (secret: string) => {
-      attemptedSecret.current = secret
-      send(signInAs(secret))
+      accessEnded.current = false
+      attemptedSignIn.current = { type: 'signInAsSiteAdmin', secret }
+      send(attemptedSignIn.current)
+    },
+    [send],
+  )
+  const signInWithAccount = useCallback(
+    (username: string, password: string) => {
+      accessEnded.current = false
+      attemptedSignIn.current = { type: 'signInAsSuperAdmin', username, password }
+      send(attemptedSignIn.current)
+    },
+    [send],
+  )
+  const signOut = useCallback(() => {
+    signingOut.current = true
+    send({ type: 'signOutAsSiteAdmin' })
+  }, [send])
+  const showServerStatus = useCallback(() => refresh({ type: 'showServerStatus' }), [refresh])
+  const showAdminLog = useCallback(() => refresh({ type: 'showAdminLog' }), [refresh])
+  const appointRoomAdmin = useCallback(
+    (code: string, nickname: string) => send({ type: 'appointRoomAdmin', code, nickname }),
+    [send],
+  )
+  const removePlayer = useCallback(
+    (code: string, nickname: string) => send({ type: 'removePlayerFrom', code, nickname }),
+    [send],
+  )
+  const pauseRoom = useCallback((code: string) => send({ type: 'pauseRoom', code }), [send])
+  const resumeRoom = useCallback((code: string) => send({ type: 'resumeRoom', code }), [send])
+  const sendAnnouncement = useCallback(
+    (text: string) => {
+      setAnnouncedTo(undefined)
+      send({ type: 'sendAnnouncement', text })
+    },
+    [send],
+  )
+  const switchMaintenance = useCallback(
+    (enabled: boolean) => send({ type: 'switchMaintenance', enabled }),
+    [send],
+  )
+  const switchGame = useCallback(
+    (game: string, enabled: boolean) => send({ type: 'switchGame', game, enabled }),
+    [send],
+  )
+  const setSuperAdmin = useCallback(
+    (username: string, superAdmin: boolean) => {
+      setAccountNotice(undefined)
+      noticeOnceAnswered.current = superAdmin
+        ? `${username} ist jetzt Super-Admin und meldet sich hier mit Benutzername und Passwort an.`
+        : `${username} ist kein Super-Admin mehr.`
+      send({ type: 'setSuperAdmin', username, superAdmin })
+    },
+    [send],
+  )
+  const blockAccount = useCallback(
+    (username: string, blocked: boolean) => {
+      setAccountNotice(undefined)
+      noticeOnceAnswered.current = blocked
+        ? `Das Konto ${username} ist gesperrt.`
+        : `Das Konto ${username} ist entsperrt.`
+      send({ type: 'blockAccount', username, blocked })
     },
     [send],
   )
@@ -150,7 +254,25 @@ export function useSiteAdminConnection() {
     rooms,
     overviewCurrent,
     problem,
+    dismissProblem,
     signIn,
+    signInWithAccount,
+    signOut,
+    signedInAs,
+    serverStatus,
+    showServerStatus,
+    adminLog,
+    showAdminLog,
+    announcedTo,
+    sendAnnouncement,
+    switchMaintenance,
+    switchGame,
+    appointRoomAdmin,
+    removePlayer,
+    pauseRoom,
+    resumeRoom,
+    setSuperAdmin,
+    blockAccount,
     closeRoom,
     accounts,
     accountNotice,

@@ -1,0 +1,858 @@
+{
+  "pack": "entdeckungen",
+  "name": "Entdeckungen, Bücher & Kunst",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-en-0001",
+      "title": "Kolumbus segelt nach Amerika",
+      "event": "erste Reise",
+      "year": 1492,
+      "about": false,
+      "fact": "Er glaubte bis zum Schluss, in Asien gewesen zu sein.",
+      "source": "Wikipedia: Christoph Kolumbus",
+      "icon": "ship"
+    },
+    {
+      "id": "zeit-en-0002",
+      "title": "Erste Weltumsegelung",
+      "event": "mit der „Victoria“ beendet",
+      "year": 1522,
+      "about": false,
+      "fact": "Das Schiff kam mit nur 18 Mann aus der ersten Besatzung zurück.",
+      "source": "Wikipedia: Ferdinand Magellan",
+      "icon": "ship"
+    },
+    {
+      "id": "zeit-en-0003",
+      "title": "Gregorianischer Kalender",
+      "event": "eingeführt",
+      "year": 1582,
+      "about": false,
+      "fact": "Auf den 4. Oktober folgte gleich der 15. Oktober.",
+      "source": "Wikipedia: Gregorianischer Kalender",
+      "icon": "clock"
+    },
+    {
+      "id": "zeit-en-0004",
+      "title": "Teleskop",
+      "event": "erstmals beschrieben",
+      "year": 1608,
+      "about": false,
+      "fact": "Der Brillenmacher Hans Lipperhey bekam kein Patent, weil auch andere die Idee hatten.",
+      "source": "Wikipedia: Fernrohr",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0005",
+      "title": "Galileo sieht die großen Jupitermonde",
+      "event": "entdeckt",
+      "year": 1610,
+      "about": false,
+      "fact": "Einer von ihnen hat wahrscheinlich ein ganzes Meer unter dem Eis.",
+      "source": "Wikipedia: Galileische Monde",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0006",
+      "title": "Pendeluhr",
+      "event": "von Huygens patentiert",
+      "year": 1657,
+      "about": false,
+      "fact": "Uhren gingen damit nur noch Sekunden statt vieler Minuten am Tag falsch.",
+      "source": "Wikipedia: Pendeluhr",
+      "icon": "clock"
+    },
+    {
+      "id": "zeit-en-0007",
+      "title": "Uranus",
+      "event": "entdeckt",
+      "year": 1781,
+      "about": false,
+      "fact": "Der Entdecker Wilhelm Herschel wollte ihn nach dem englischen König „Georgsstern“ nennen.",
+      "source": "Wikipedia: Uranus (Planet)",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0008",
+      "title": "Neptun",
+      "event": "entdeckt",
+      "year": 1846,
+      "about": false,
+      "fact": "Jemand hatte vorher ausgerechnet, wo man ihn suchen muss.",
+      "source": "Wikipedia: Neptun (Planet)",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0009",
+      "title": "Humboldt reist nach Südamerika",
+      "event": "Abreise",
+      "year": 1799,
+      "about": false,
+      "fact": "Nach ihm sind mehr Orte und Tiere benannt als nach fast jedem anderen Forscher.",
+      "source": "Wikipedia: Alexander von Humboldt",
+      "icon": "ship"
+    },
+    {
+      "id": "zeit-en-0010",
+      "title": "Stein von Rosette entziffert",
+      "event": "die Hieroglyphen",
+      "year": 1822,
+      "about": false,
+      "fact": "Derselbe Text steht darauf in drei Schriften.",
+      "source": "Wikipedia: Stein von Rosette",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0011",
+      "title": "Archaeopteryx-Skelett",
+      "event": "erstes gefunden",
+      "year": 1861,
+      "about": false,
+      "fact": "Der Urvogel stammt aus den Steinbrüchen bei Solnhofen in Bayern.",
+      "source": "Wikipedia: Archaeopteryx",
+      "icon": "dino"
+    },
+    {
+      "id": "zeit-en-0012",
+      "title": "Darwins „Über die Entstehung der Arten“",
+      "event": "erschienen",
+      "year": 1859,
+      "about": false,
+      "fact": "Die erste Auflage war sofort bei den Händlern vergriffen.",
+      "source": "Wikipedia: Über die Entstehung der Arten",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0013",
+      "title": "Periodensystem von Mendelejew",
+      "event": "veröffentlicht",
+      "year": 1869,
+      "about": false,
+      "fact": "Er ließ Lücken für Elemente, die noch niemand gefunden hatte.",
+      "source": "Wikipedia: Periodensystem",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0014",
+      "title": "Funde von Schliemann in Troja",
+      "event": "„Schatz des Priamos“",
+      "year": 1873,
+      "about": false,
+      "fact": "Wie sich später zeigte, ist der Schatz viel älter als König Priamos aus der Sage.",
+      "source": "Wikipedia: Schatz des Priamos",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-en-0015",
+      "title": "Yellowstone-Nationalpark",
+      "event": "gegründet",
+      "year": 1872,
+      "about": false,
+      "fact": "Er gilt als der älteste Nationalpark der Welt.",
+      "source": "Wikipedia: Yellowstone-Nationalpark",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-en-0016",
+      "title": "Nobelpreis",
+      "event": "erstmals verliehen",
+      "year": 1901,
+      "about": false,
+      "fact": "Den ersten Preis für Physik bekam Wilhelm Conrad Röntgen.",
+      "source": "Wikipedia: Nobelpreis",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-en-0017",
+      "title": "Marie Curies zweiter Nobelpreis",
+      "event": "verliehen",
+      "year": 1911,
+      "about": false,
+      "fact": "Bis heute ist sie der einzige Mensch mit Nobelpreisen in Physik und Chemie.",
+      "source": "Wikipedia: Marie Curie",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0018",
+      "title": "Einsteins Formel E = mc²",
+      "event": "veröffentlicht",
+      "year": 1905,
+      "about": false,
+      "fact": "Einstein arbeitete damals am Patentamt in Bern.",
+      "source": "Wikipedia: Albert Einstein",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0019",
+      "title": "Südpol",
+      "event": "von Roald Amundsen erreicht",
+      "year": 1911,
+      "about": false,
+      "fact": "Eigentlich hatte er zum Nordpol fahren wollen.",
+      "source": "Wikipedia: Roald Amundsen",
+      "icon": "snow"
+    },
+    {
+      "id": "zeit-en-0020",
+      "title": "Grab des Tutanchamun",
+      "event": "entdeckt",
+      "year": 1922,
+      "about": false,
+      "fact": "Fast alle Schätze standen noch an ihrem Platz, sogar ein Wagen in Einzelteilen.",
+      "source": "Wikipedia: KV62",
+      "icon": "pyramid"
+    },
+    {
+      "id": "zeit-en-0021",
+      "title": "Pluto",
+      "event": "entdeckt",
+      "year": 1930,
+      "about": false,
+      "fact": "Den Namen schlug ein elfjähriges Mädchen aus England vor.",
+      "source": "Wikipedia: Pluto",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0022",
+      "title": "Pluto ist kein Planet mehr",
+      "event": "beschlossen",
+      "year": 2006,
+      "about": false,
+      "fact": "Seitdem zählt er zu den Zwergplaneten.",
+      "source": "Wikipedia: Pluto",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0023",
+      "title": "Büste der Nofretete",
+      "event": "gefunden",
+      "year": 1912,
+      "about": false,
+      "fact": "Warum ihr ein Auge fehlt, weiß niemand genau.",
+      "source": "Wikipedia: Büste der Nofretete",
+      "icon": "statue"
+    },
+    {
+      "id": "zeit-en-0024",
+      "title": "Lindbergh fliegt über den Atlantik",
+      "event": "allein und ohne Halt",
+      "year": 1927,
+      "about": false,
+      "fact": "Er blieb über 33 Stunden wach.",
+      "source": "Wikipedia: Charles Lindbergh",
+      "icon": "plane"
+    },
+    {
+      "id": "zeit-en-0025",
+      "title": "Amelia Earhart fliegt über den Atlantik",
+      "event": "als erste Frau allein",
+      "year": 1932,
+      "about": false,
+      "fact": "Sie landete auf einer Wiese in Nordirland.",
+      "source": "Wikipedia: Amelia Earhart",
+      "icon": "plane"
+    },
+    {
+      "id": "zeit-en-0026",
+      "title": "Schallmauer",
+      "event": "erstmals durchbrochen",
+      "year": 1947,
+      "about": false,
+      "fact": "Der Pilot Chuck Yeager hatte sich vorher bei einem Reitunfall Rippen gebrochen.",
+      "source": "Wikipedia: Chuck Yeager",
+      "icon": "plane"
+    },
+    {
+      "id": "zeit-en-0027",
+      "title": "Aufbau der DNA",
+      "event": "entschlüsselt",
+      "year": 1953,
+      "about": false,
+      "fact": "Wichtig dafür war ein Röntgenbild aus dem Labor von Rosalind Franklin.",
+      "source": "Wikipedia: Desoxyribonukleinsäure",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0028",
+      "title": "Sputnik",
+      "event": "erster Satellit im All",
+      "year": 1957,
+      "about": false,
+      "fact": "Er piepste drei Wochen lang, Funkamateure konnten ihn hören.",
+      "source": "Wikipedia: Sputnik 1",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0029",
+      "title": "Juri Gagarin",
+      "event": "erster Mensch im All",
+      "year": 1961,
+      "about": false,
+      "fact": "Sein Flug einmal um die Erde dauerte nur 108 Minuten.",
+      "source": "Wikipedia: Juri Alexejewitsch Gagarin",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0030",
+      "title": "Walentina Tereschkowa",
+      "event": "erste Frau im All",
+      "year": 1963,
+      "about": false,
+      "fact": "Sie arbeitete vorher in einer Textilfabrik.",
+      "source": "Wikipedia: Walentina Wladimirowna Tereschkowa",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0031",
+      "title": "Erster Ausstieg ins freie All",
+      "event": "von Alexei Leonow",
+      "year": 1965,
+      "about": false,
+      "fact": "Sein Anzug blähte sich so auf, dass er kaum wieder hineinkam.",
+      "source": "Wikipedia: Alexei Archipowitsch Leonow",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0032",
+      "title": "Mondlandung",
+      "event": "erste Schritte",
+      "year": 1969,
+      "about": false,
+      "fact": "Die Fußabdrücke sind noch da, denn auf dem Mond weht kein Wind.",
+      "source": "Wikipedia: Mondlandung",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0033",
+      "title": "Autofahrt auf dem Mond",
+      "event": "erstmals",
+      "year": 1971,
+      "about": false,
+      "fact": "Die drei Mondautos der NASA stehen bis heute dort oben.",
+      "source": "Wikipedia: Lunar Roving Vehicle",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0034",
+      "title": "Raumsonde Voyager 1",
+      "event": "gestartet",
+      "year": 1977,
+      "about": false,
+      "fact": "An Bord ist eine goldene Schallplatte mit Grüßen der Menschheit.",
+      "source": "Wikipedia: Voyager 1",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0035",
+      "title": "Sigmund Jähn",
+      "event": "erster Deutscher im All",
+      "year": 1978,
+      "about": false,
+      "fact": "Er hatte einen Sandmann dabei, der im All eine Puppe „heiratete“.",
+      "source": "Wikipedia: Sigmund Jähn",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0036",
+      "title": "Space Shuttle",
+      "event": "erster Flug ins All",
+      "year": 1981,
+      "about": false,
+      "fact": "Es konnte landen wie ein Flugzeug und wieder verwendet werden.",
+      "source": "Wikipedia: Space Shuttle",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0037",
+      "title": "Terrakotta-Armee in China",
+      "event": "entdeckt",
+      "year": 1974,
+      "about": false,
+      "fact": "Bauern stießen beim Graben eines Brunnens darauf.",
+      "source": "Wikipedia: Mausoleum Qin Shihuangdis",
+      "icon": "statue"
+    },
+    {
+      "id": "zeit-en-0038",
+      "title": "Retortenbaby Louise Brown",
+      "event": "geboren",
+      "year": 1978,
+      "about": false,
+      "fact": "Sie selbst bekam später ihre Kinder ganz ohne Hilfe aus dem Labor.",
+      "source": "Wikipedia: Louise Joy Brown",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0039",
+      "title": "Hubble-Weltraumteleskop",
+      "event": "gestartet",
+      "year": 1990,
+      "about": false,
+      "fact": "Es sah zuerst unscharf und bekam im All eine Art Brille.",
+      "source": "Wikipedia: Hubble-Weltraumteleskop",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0040",
+      "title": "Ötzi",
+      "event": "gefunden",
+      "year": 1991,
+      "about": false,
+      "fact": "Zwei Wanderer aus Nürnberg entdeckten ihn im Eis.",
+      "source": "Wikipedia: Ötzi",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-en-0041",
+      "title": "Planet bei einem fremden Stern",
+      "event": "erster Nachweis",
+      "year": 1995,
+      "about": false,
+      "fact": "Ein Jahr dauert dort nur gut vier Tage.",
+      "source": "Wikipedia: 51 Pegasi b",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0042",
+      "title": "Klonschaf Dolly",
+      "event": "geboren",
+      "year": 1996,
+      "about": false,
+      "fact": "Benannt ist es nach der Sängerin Dolly Parton.",
+      "source": "Wikipedia: Dolly (Schaf)",
+      "icon": "sheep"
+    },
+    {
+      "id": "zeit-en-0043",
+      "title": "Internationale Raumstation",
+      "event": "erstes Teil im All",
+      "year": 1998,
+      "about": false,
+      "fact": "Sie umrundet die Erde etwa 16-mal am Tag.",
+      "source": "Wikipedia: Internationale Raumstation",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0044",
+      "title": "Himmelsscheibe von Nebra",
+      "event": "gefunden",
+      "year": 1999,
+      "about": false,
+      "fact": "Zwei Raubgräber verkauften sie, die Polizei holte sie Jahre später zurück.",
+      "source": "Wikipedia: Himmelsscheibe von Nebra",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0045",
+      "title": "Sonnenfinsternis über Süddeutschland",
+      "event": "total",
+      "year": 1999,
+      "about": false,
+      "fact": "In Stuttgart verdeckten Wolken vielen die Sicht.",
+      "source": "Wikipedia: Sonnenfinsternis vom 11. August 1999",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0046",
+      "title": "Menschliches Erbgut",
+      "event": "Projekt abgeschlossen",
+      "year": 2003,
+      "about": false,
+      "fact": "Mehr als 1.000 Forscher aus 40 Ländern machten mit.",
+      "source": "Wikipedia: Humangenomprojekt",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-en-0047",
+      "title": "Rover „Curiosity“",
+      "event": "auf dem Mars gelandet",
+      "year": 2012,
+      "about": false,
+      "fact": "Zum ersten Geburtstag auf dem Mars summte er sich selbst ein Ständchen.",
+      "source": "Wikipedia: Mars Science Laboratory",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0048",
+      "title": "Landung auf einem Kometen",
+      "event": "mit der Sonde Philae",
+      "year": 2014,
+      "about": false,
+      "fact": "Sie hüpfte beim Landen zweimal wieder hoch.",
+      "source": "Wikipedia: Philae (Sonde)",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-en-0049",
+      "title": "Erstes Bild eines Schwarzen Lochs",
+      "event": "gezeigt",
+      "year": 2019,
+      "about": false,
+      "fact": "Dafür wurden Teleskope auf der ganzen Welt zusammengeschaltet.",
+      "source": "Wikipedia: Event Horizon Telescope",
+      "icon": "moon"
+    },
+    {
+      "id": "zeit-en-0050",
+      "title": "Pippi Langstrumpf",
+      "event": "Buch in Schweden erschienen",
+      "year": 1945,
+      "about": false,
+      "fact": "Den Namen dachte sich Astrid Lindgrens Tochter Karin aus.",
+      "source": "Wikipedia: Pippi Langstrumpf",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0051",
+      "title": "Max und Moritz",
+      "event": "Buch erschienen",
+      "year": 1865,
+      "about": false,
+      "fact": "Der erste Verleger lehnte die Geschichte ab.",
+      "source": "Wikipedia: Max und Moritz",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0052",
+      "title": "Kinder- und Hausmärchen der Brüder Grimm",
+      "event": "erster Band erschienen",
+      "year": 1812,
+      "about": false,
+      "fact": "Viele der Märchen hatten sich die Brüder von Freundinnen erzählen lassen.",
+      "source": "Wikipedia: Kinder- und Hausmärchen",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0053",
+      "title": "Alice im Wunderland",
+      "event": "Buch erschienen",
+      "year": 1865,
+      "about": false,
+      "fact": "Lewis Carroll war eigentlich Lehrer für Mathematik.",
+      "source": "Wikipedia: Alice im Wunderland",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0054",
+      "title": "Der kleine Prinz",
+      "event": "Buch erschienen",
+      "year": 1943,
+      "about": false,
+      "fact": "Die Bilder malte der Autor Antoine de Saint-Exupéry selbst.",
+      "source": "Wikipedia: Der kleine Prinz",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0055",
+      "title": "Der Struwwelpeter",
+      "event": "erschienen",
+      "year": 1845,
+      "about": false,
+      "fact": "Ein Arzt schrieb das Buch als Weihnachtsgeschenk für seinen Sohn.",
+      "source": "Wikipedia: Struwwelpeter",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0056",
+      "title": "Goethes „Faust“",
+      "event": "erster Teil erschienen",
+      "year": 1808,
+      "about": false,
+      "fact": "Goethe arbeitete fast sein ganzes Leben an dem Stoff.",
+      "source": "Wikipedia: Faust. Eine Tragödie.",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0057",
+      "title": "Asterix",
+      "event": "erstes Abenteuer im Magazin",
+      "year": 1959,
+      "about": false,
+      "fact": "Der Zeichner Uderzo war farbenschwach.",
+      "source": "Wikipedia: Asterix",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0058",
+      "title": "Die kleine Raupe Nimmersatt",
+      "event": "Buch erschienen",
+      "year": 1969,
+      "about": false,
+      "fact": "Die ersten Ausgaben wurden in Japan gedruckt, wegen der Löcher in den Seiten.",
+      "source": "Wikipedia: Die kleine Raupe Nimmersatt",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0059",
+      "title": "Harry Potter und der Stein der Weisen",
+      "event": "Buch in Großbritannien erschienen",
+      "year": 1997,
+      "about": false,
+      "fact": "Die erste Auflage hatte nur 500 Stück.",
+      "source": "Wikipedia: Harry Potter und der Stein der Weisen",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0060",
+      "title": "Sherlock Holmes’ erster Fall",
+      "event": "erschienen",
+      "year": 1887,
+      "about": false,
+      "fact": "Den Satz „Elementar, mein lieber Watson“ sagt er so in keinem der Bücher.",
+      "source": "Wikipedia: Eine Studie in Scharlachrot",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0061",
+      "title": "Donald Duck",
+      "event": "erster Auftritt",
+      "year": 1934,
+      "about": false,
+      "fact": "Auf seinem Pass steht als zweiter Vorname Fauntleroy.",
+      "source": "Wikipedia: Donald Duck",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-en-0062",
+      "title": "Mona Lisa",
+      "event": "aus dem Louvre gestohlen",
+      "year": 1911,
+      "about": false,
+      "fact": "Der Dieb versteckte sie zwei Jahre in seiner Wohnung.",
+      "source": "Wikipedia: Mona Lisa",
+      "icon": "art"
+    },
+    {
+      "id": "zeit-en-0063",
+      "title": "Sternennacht von Vincent van Gogh",
+      "event": "gemalt",
+      "year": 1889,
+      "about": false,
+      "fact": "Es zeigt den Blick aus seinem Fenster, das Dorf hat er dazuerfunden.",
+      "source": "Wikipedia: Sternennacht",
+      "icon": "art"
+    },
+    {
+      "id": "zeit-en-0064",
+      "title": "Der Schrei von Edvard Munch",
+      "event": "erste gemalte Fassung",
+      "year": 1893,
+      "about": false,
+      "fact": "Es gibt vier Fassungen davon.",
+      "source": "Wikipedia: Der Schrei",
+      "icon": "art"
+    },
+    {
+      "id": "zeit-en-0065",
+      "title": "Michelangelos David",
+      "event": "in Florenz aufgestellt",
+      "year": 1504,
+      "about": false,
+      "fact": "Der Marmorblock lag vorher jahrzehntelang herum.",
+      "source": "Wikipedia: David (Michelangelo)",
+      "icon": "statue"
+    },
+    {
+      "id": "zeit-en-0066",
+      "title": "Decke der Sixtinischen Kapelle",
+      "event": "von Michelangelo vollendet",
+      "year": 1512,
+      "about": false,
+      "fact": "Er malte im Stehen, nicht im Liegen, wie viele glauben.",
+      "source": "Wikipedia: Sixtinische Kapelle",
+      "icon": "art"
+    },
+    {
+      "id": "zeit-en-0067",
+      "title": "Warhols Campbell’s-Suppendosen",
+      "event": "gemalt",
+      "year": 1962,
+      "about": false,
+      "fact": "Es sind 32 Bilder, eins für jede Sorte.",
+      "source": "Wikipedia: Campbell’s Soup Cans",
+      "icon": "art"
+    },
+    {
+      "id": "zeit-en-0068",
+      "title": "Zoo in Berlin",
+      "event": "eröffnet",
+      "year": 1844,
+      "about": false,
+      "fact": "Er ist der älteste noch bestehende Zoo in Deutschland.",
+      "source": "Wikipedia: Zoologischer Garten Berlin",
+      "icon": "sheep"
+    },
+    {
+      "id": "zeit-en-0069",
+      "title": "Eisbär Knut",
+      "event": "geboren",
+      "year": 2006,
+      "about": false,
+      "fact": "Er kam sogar auf Briefmarken.",
+      "source": "Wikipedia: Knut (Eisbär)",
+      "icon": "sheep"
+    },
+    {
+      "id": "zeit-en-0070",
+      "title": "Euro als Bargeld",
+      "event": "eingeführt",
+      "year": 2002,
+      "about": false,
+      "fact": "Die Brücken auf den Scheinen waren erfunden, bis eine Stadt in Holland sie nachbaute.",
+      "source": "Wikipedia: Euro",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-en-0071",
+      "title": "Fünfstellige Postleitzahlen",
+      "event": "in Deutschland eingeführt",
+      "year": 1993,
+      "about": false,
+      "fact": "Das Maskottchen „Rolf“ war eine Hand mit fünf Fingern.",
+      "source": "Wikipedia: Postleitzahl (Deutschland)",
+      "icon": "letter"
+    },
+    {
+      "id": "zeit-en-0072",
+      "title": "Adventskranz",
+      "event": "erstmals aufgehängt",
+      "year": 1839,
+      "about": false,
+      "fact": "Der erste hatte viel mehr als vier Kerzen, eine für jeden Tag bis Weihnachten.",
+      "source": "Wikipedia: Adventskranz",
+      "icon": "bulb"
+    },
+    {
+      "id": "zeit-en-0073",
+      "title": "Weihnachten mit Coca-Colas Santa Claus",
+      "event": "erste Zeichnung von Sundblom",
+      "year": 1931,
+      "about": false,
+      "fact": "Den rot-weißen Mantel gab es schon vorher.",
+      "source": "Wikipedia: Haddon Sundblom",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-en-0074",
+      "title": "Rosenmontagszug in Köln",
+      "event": "erstmals",
+      "year": 1823,
+      "about": false,
+      "fact": "Das Motto drehte sich um den „Helden Carneval“.",
+      "source": "Wikipedia: Kölner Karneval",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-en-0075",
+      "title": "Der Fänger im Roggen",
+      "event": "Roman erschienen",
+      "year": 1951,
+      "about": false,
+      "fact": "Der Autor J. D. Salinger lebte später sehr zurückgezogen und gab fast nie Interviews.",
+      "source": "Wikipedia: Der Fänger im Roggen",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0076",
+      "title": "Die Schatzinsel",
+      "event": "als Buch erschienen",
+      "year": 1883,
+      "about": false,
+      "fact": "Am Anfang stand eine gemalte Karte, erst danach kam die Geschichte.",
+      "source": "Wikipedia: Die Schatzinsel",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0077",
+      "title": "Robinson Crusoe",
+      "event": "Roman erschienen",
+      "year": 1719,
+      "about": false,
+      "fact": "Vorbild war wohl ein Seemann, der wirklich mehr als vier Jahre allein auf einer Insel lebte.",
+      "source": "Wikipedia: Robinson Crusoe",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0078",
+      "title": "Don Quijote",
+      "event": "erster Teil erschienen",
+      "year": 1605,
+      "about": false,
+      "fact": "Der Ritter kämpft gegen Windmühlen, weil er sie für Riesen hält.",
+      "source": "Wikipedia: Don Quijote",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0079",
+      "title": "Die Peanuts",
+      "event": "erster Comic",
+      "year": 1950,
+      "about": false,
+      "fact": "Ihr Zeichner Charles M. Schulz mochte den Namen der Serie nie.",
+      "source": "Wikipedia: Die Peanuts",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0080",
+      "title": "Tim und Struppi",
+      "event": "erstes Abenteuer",
+      "year": 1929,
+      "about": false,
+      "fact": "Im Original heißen die beiden Tintin und Milou.",
+      "source": "Wikipedia: Tim und Struppi",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0081",
+      "title": "Jim Knopf und Lukas der Lokomotivführer",
+      "event": "Buch erschienen",
+      "year": 1960,
+      "about": false,
+      "fact": "Mehrere Verlage hatten das Buch von Michael Ende abgelehnt.",
+      "source": "Wikipedia: Jim Knopf und Lukas der Lokomotivführer",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-en-0082",
+      "title": "Momo",
+      "event": "Buch von Michael Ende",
+      "year": 1973,
+      "about": false,
+      "fact": "Die Schildkröte Kassiopeia kann eine halbe Stunde in die Zukunft sehen.",
+      "source": "Wikipedia: Momo (Roman)",
+      "icon": "clock"
+    },
+    {
+      "id": "zeit-en-0083",
+      "title": "Der kleine Hobbit",
+      "event": "Buch erschienen",
+      "year": 1937,
+      "about": false,
+      "fact": "Tolkien soll den ersten Satz auf ein leeres Blatt einer Prüfungsarbeit geschrieben haben.",
+      "source": "Wikipedia: Der kleine Hobbit",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0084",
+      "title": "Heidi",
+      "event": "erstes Buch erschienen",
+      "year": 1880,
+      "about": false,
+      "fact": "Das Buch von Johanna Spyri ist auch in Japan sehr beliebt.",
+      "source": "Wikipedia: Heidi (Roman)",
+      "icon": "book"
+    },
+    {
+      "id": "zeit-en-0085",
+      "title": "Eine Weihnachtsgeschichte",
+      "event": "von Charles Dickens, erschienen",
+      "year": 1843,
+      "about": false,
+      "fact": "Der geizige Scrooge wurde im Englischen zu einem Wort für Geizhals.",
+      "source": "Wikipedia: A Christmas Carol",
+      "icon": "book"
+    }
+  ]
+}

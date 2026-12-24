@@ -236,6 +236,10 @@ class Participants {
         session -> forSpectators.stream());
   }
 
+  void tellEveryoneIn(Room room, ServerMessage message) {
+    deliverToEveryoneIn(room, (session, seat) -> Stream.of(message), session -> Stream.of(message));
+  }
+
   private void deliverToEveryoneIn(
       Room room,
       BiFunction<WebSocketSession, Seat, Stream<ServerMessage>> messagesForPlayer,

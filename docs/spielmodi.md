@@ -32,6 +32,7 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Pixel-Schlangen (#110)     | das Feld groß, die Spieler nach Länge                           | das Steuerkreuz, die eigene Farbe und Länge und das ganze Feld klein                   |
 | Versteckspiel (#236)       | ein Fenster je Sucher und die Karte, nie ein Versteck            | die Welt um die eigene Figur, der Steuerknüppel und die Kostüme oder „Erwischt!“       |
 | Alien-Alarm (#237)         | das ganze Feld mit Station, Lasern und Aliens                    | das ganze Feld klein, zum Verteidigen Steuerknüppel und Laser, zum Angreifen die Aliens|
+| Gleiche Welle (#276)       | die Skala, der Hinweis und alle Zeiger, das Ziel erst am Ende    | die Skala mit Regler, für den Hinweisgeber das Ziel, für die Gegner zwei Knöpfe        |
 | Konfetti-Bombe (#273)      | nur die Rückseite mit Uhr, Lampen und Fehlern, nie die Vorderseite | an der Bombe die Vorderseite mit Bedienung, bei allen anderen ihre Seiten der Anleitung |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

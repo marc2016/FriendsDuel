@@ -15,6 +15,7 @@ const FIELD_GAMES = [
   'hideAndSeek',
   'alienAlarm',
   'sockHunt',
+  'sameWavelength',
   'confettiBomb',
 ]
 

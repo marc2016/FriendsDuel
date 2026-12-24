@@ -42,7 +42,7 @@ export function AdminBar({ room, controls, problem, children }: AdminBarProps) {
       aria-label="Bedienleiste Raum-Admin"
       className="flex flex-wrap items-center gap-2 md:gap-3"
     >
-      <h2 className="sr-only">Raum-Admin</h2>
+      {wide && <h2 className="sr-only">Raum-Admin</h2>}
       {/* After a question, "Weiter" stands next to the result instead. */}
       {match.pause && !match.pause.standings && (
         // Once pressed, everyone is on the way back and the game goes on by itself.

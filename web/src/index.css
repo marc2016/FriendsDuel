@@ -4334,6 +4334,11 @@ button:is(.vote-choice, .vote-back):focus-visible {
   padding: 0.75rem 1rem max(1rem, env(safe-area-inset-bottom));
 }
 
+/* The settings opened from the menu cover it. */
+.phone-menu:has(> [aria-expanded='true']) {
+  visibility: hidden;
+}
+
 .phone-menu > button {
   width: 100%;
   height: 3rem;
@@ -4384,7 +4389,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
     [data-fit='8']
   ) {
     .score-sign {
-      padding-block: 0;
+      padding-block: 3px;
       border-width: 2px;
     }
 
@@ -4494,12 +4499,12 @@ button:is(.vote-choice, .vote-back):focus-visible {
     position: relative;
   }
 
+  /* Both buttons stand one above the other beside the code. */
   .phone-invitation > button {
     position: absolute;
     z-index: 1;
-    top: 50%;
-    right: 0.75rem;
-    translate: 0 -50%;
+    right: 1.5rem;
+    bottom: 0.75rem;
   }
 
   .phone-invitation:not([data-unfolded]) :is(.invitation-qr-code, dl > :last-child) {
@@ -4508,8 +4513,10 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
   .phone-invitation:not([data-unfolded]) .room-invitation-text {
     flex-direction: row;
-    justify-content: flex-start;
-    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 4.75rem;
     padding-left: 0.25rem;
   }
 
@@ -4521,9 +4528,16 @@ button:is(.vote-choice, .vote-back):focus-visible {
     font-size: 2.25rem;
   }
 
+  /* The letters of Trickfilm are wider; the button for the link stands beside them. */
+  @media (width < 380px) {
+    [data-look='animated'] .phone-invitation:not([data-unfolded]) .room-invitation-code {
+      font-size: 1.5rem;
+    }
+  }
+
   .phone-invitation[data-unfolded] > button {
     top: 0.5rem;
-    translate: none;
+    bottom: auto;
   }
 
   .own-lobby .programme-crest {

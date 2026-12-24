@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import {
   closeOpenDevices,
   followInvitation,
-  invitationLink,
+  roomCode,
   joinRoom,
   phone,
   playersIn,
@@ -25,7 +25,7 @@ test('a visitor opens a quick game from the library and a friend joins by its li
   await anna.getByRole('textbox', { name: 'Du spielst als' }).fill('Anna')
   await anna.getByRole('button', { name: 'Schnelles Spiel eröffnen' }).click()
 
-  await expect(invitationLink(anna)).toBeVisible()
+  await expect(roomCode(anna)).toBeVisible()
   await expect(playlistOf(anna)).toContainText('Schätzduell')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
@@ -41,14 +41,14 @@ test('a visitor is in a game with bots at once and comes back to the game afterw
   await anna.getByLabel('Anzahl Bots').fill('2')
   await anna.getByRole('button', { name: 'Mit Bots starten' }).click()
 
-  // The example on the page of the game shows „Frage 1 von 5“ as well, only a running game can skip.
-  const skip = anna.getByRole('button', { name: 'Runde überspringen' })
-  await expect(skip).toBeVisible()
+  // The example on the page of the game shows „Frage 1 von 5“ as well, only a running game has the menu.
+  const menu = anna.getByRole('button', { name: 'Admin-Menü' })
+  await expect(menu).toBeVisible()
   await anna.reload()
-  await expect(skip).toBeVisible()
+  await expect(menu).toBeVisible()
   await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()
 
-  await skip.click()
+  await pressInMenu(anna, 'Runde überspringen')
   await anna.getByRole('button', { name: 'Zurück in die Lobby' }).click()
   await pressInMenu(anna, 'Raum verlassen')
   await expect(anna.getByRole('heading', { name: 'Schätzduell' })).toBeVisible()
@@ -82,7 +82,7 @@ test('a visitor plays tower defense against a bot that has a field, builds and a
   await anna.goto('/spiele/towerDefense')
   await anna.getByLabel('Anzahl Bots').fill('1')
   await anna.getByRole('button', { name: 'Mit Bots starten' }).click()
-  await expect(anna.getByRole('button', { name: 'Runde überspringen' })).toBeVisible()
+  await expect(anna.getByRole('button', { name: 'Admin-Menü' })).toBeVisible()
 
   await expect(anna.getByTestId('field-team:BLUE')).toBeVisible()
   await anna.getByRole('button', { name: /^Monster/ }).click()

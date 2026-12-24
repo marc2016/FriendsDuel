@@ -276,6 +276,7 @@ class LanguageModelBotMindsTest {
         QUESTION.showing(
             new BotPicture(
                 "a cat",
+                "image/png",
                 () -> {
                   drawn.incrementAndGet();
                   return new byte[] {1, 2, 3};

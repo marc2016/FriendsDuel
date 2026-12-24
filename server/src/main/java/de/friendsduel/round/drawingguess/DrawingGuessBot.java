@@ -146,7 +146,8 @@ final class DrawingGuessBot {
         """;
     return new BotQuestion(level, GAME, "Du rätst mit.", task)
         .showing(
-            new BotPicture(look + "/" + strokes.hashCode(), () -> SheetPicture.pngOf(strokes)));
+            new BotPicture(
+                look + "/" + strokes.hashCode(), "image/png", () -> SheetPicture.pngOf(strokes)));
   }
 
   private static boolean guessedAlready(DrawingGuess state, String tip) {

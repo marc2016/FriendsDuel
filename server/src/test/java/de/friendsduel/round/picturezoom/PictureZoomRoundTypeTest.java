@@ -96,7 +96,11 @@ class PictureZoomRoundTypeTest {
   private final PictureImageTokens tokens = new PictureImageTokens();
   private final PictureZoomRoundType type =
       new PictureZoomRoundType(
-          catalog, file -> !unloadable.contains(file), tokens, preloaded::addAll);
+          catalog,
+          file -> !unloadable.contains(file),
+          tokens,
+          preloaded::addAll,
+          image -> Optional.empty());
 
   private PictureZoom started(int count) {
     return type.start(
@@ -339,7 +343,8 @@ class PictureZoomRoundTypeTest {
             },
             file -> true,
             tokens,
-            files -> {});
+            files -> {},
+            image -> Optional.empty());
     PictureZoom state = empty.start(empty.defaultSettings(), new RoundStart(TEAMS, START, 1));
     assertThat(empty.pointsOnceOver(state)).contains(Map.of());
     assertThat(empty.offered()).isFalse();

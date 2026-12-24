@@ -18,6 +18,7 @@ import {
   sendOver,
   serverUrl,
 } from '@/connection/socket'
+import { isMovement, tellMovement } from '@/connection/movements'
 import { scoresIn, type PreviousScores } from '@/connection/previousScores'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import { isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
@@ -182,6 +183,11 @@ export function useRoomConnection() {
           if (offset !== undefined) {
             setServerClockOffset(offset)
           }
+          return
+        }
+        // Movements come many times a second and go straight to the picture that shows them.
+        if (isMovement(message)) {
+          tellMovement(message.effect)
           return
         }
         if (resumeUnanswered && (message.type === 'signedIn' || message.type === 'signedOut')) {

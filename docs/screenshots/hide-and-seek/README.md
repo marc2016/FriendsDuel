@@ -1,4 +1,22 @@
-# Mockups: hide-and-seek in a scrolling 2D world
+# Hide-and-seek
+
+## The game
+
+Six players, three in each team, recorded from the running game.
+
+| TV: hiding | TV: seeking | TV: lights on |
+| --- | --- | --- |
+| <img src="game/tv-hiding.png" width="420" alt="TV: the map without figures"> | <img src="game/tv-seeking.png" width="420" alt="TV: one window for each of three seekers and the map"> | <img src="game/tv-reveal.png" width="420" alt="TV: Carla was the barrel and was found"> |
+
+| Phone: hiding | Phone: hidden | Phone: seeking |
+| --- | --- | --- |
+| <img src="game/phone-hiding.png" width="240" alt="Phone: Anna is a bush"> | <img src="game/phone-hidden.png" width="240" alt="Phone: Carla is a barrel, Dennis is very close"> | <img src="game/phone-seeking.png" width="240" alt="Phone: Dennis sees only a barrel in the light"> |
+
+| PC, online: seeking |
+| --- |
+| <img src="game/pc-seeking.png" width="720" alt="PC: Finn seeks behind a tree"> |
+
+## Mockups
 
 Drawn pictures for the game idea, not recordings of a finished game.
 

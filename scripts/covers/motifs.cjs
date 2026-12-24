@@ -326,6 +326,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "alienAlarm",
+    name: "Alien-Alarm",
+    grid: fromRows([
+      "................",
+      "...R........R...",
+      "....G......G....",
+      "....GG....GG....",
+      "...GGGGGGGGGG...",
+      "..GGGGGGGGGGGG..",
+      "..GWWWGGGGWWWG..",
+      "..GWKKGGGGKKWG..",
+      "..GWKKGGGGKKWG..",
+      "..GGGGGGGGGGGG..",
+      "..GGKKKKKKKKGG..",
+      "..GGKWKWWKWKGG..",
+      "...GGGGGGGGGG...",
+      "...GG.GGGG.GG...",
+      "..GG...GG...GG..",
+      "................",
+    ]),
+  },
+  {
     id: "pixelSnakes",
     name: "Pixel-Schlangen",
     grid: fromRows([

@@ -1,0 +1,198 @@
+@reference '../../index.css';
+
+/* The furniture of the studio in Trickfilm (issue 296): what is a block with bulbs in Pixel is a
+   plump, rounded shape with a golden frame here. Its light is all box-shadow, never a gradient under
+   a text, so that the contrast audits can measure every text. */
+[data-look='animated'] {
+  --brass: #ffcf6b;
+  --brass-light: #fff0c4;
+  --brass-dark: #c98a35;
+  --bubble: #fff8ec;
+  --bubble-text: #2a1b4a;
+  --furniture-shadow: 0 14px 26px -8px rgb(40 12 50 / 0.6);
+}
+
+[data-look='animated'] .studio-wall {
+  border: calc(var(--studio-pixel) * 2) solid;
+  border-color: var(--brass-light) var(--brass) var(--brass-dark);
+  border-radius: 1.75rem;
+  background-color: var(--card);
+  box-shadow:
+    inset 0 0 0 var(--studio-pixel) var(--ink),
+    inset 0 2.5rem 3rem -2rem rgb(255 255 255 / 0.16),
+    var(--furniture-shadow);
+}
+
+/* Neither bulbs nor rows of lights. */
+[data-look='animated'] .studio-wall::before,
+[data-look='animated'] .studio-wall::after {
+  content: none;
+}
+
+[data-look='animated']
+  :is(.studio-wall-title, .score-sign-name, .score-sign-points, .break-strip-title, .break-sign) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+[data-look='animated'] .studio-wall-title {
+  text-transform: none;
+}
+
+[data-look='animated'] .score-sign {
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.25),
+    var(--furniture-shadow);
+}
+
+/* The front of a desk below the figures: one soft cushion for each seat. */
+[data-look='animated'] [data-size='desk'] .podium-seat-front {
+  border-top: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow:
+    inset 0 4px 0 rgb(255 255 255 / 0.4),
+    inset 0 -1.25rem 1.5rem -1rem rgb(10 8 50 / 0.35);
+}
+
+[data-look='animated'] [data-size='desk'] .podium-desk {
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+[data-look='animated'] .done-lamp {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-color: var(--brass-light);
+  border-radius: 9999px;
+}
+
+[data-look='animated']
+  :is(.speaking-host-bubble, .break-bubble, .figure-note-bubble, .greeting-bubble) {
+  border: 0;
+  border-radius: 1.5rem;
+  background-color: var(--bubble);
+  color: var(--bubble-text);
+  font-weight: 700;
+  box-shadow: var(--furniture-shadow);
+}
+
+[data-look='animated'] .speaking-host-bubble {
+  padding: 0.5rem 1.25rem;
+}
+
+[data-look='animated'] .speaking-host-bubble::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  border: 0.625rem solid transparent;
+  border-top-color: var(--bubble);
+  translate: -50% 0;
+}
+
+[data-look='animated'] :is(.light-strip-row, .break-strip) {
+  border-color: var(--brass);
+  border-radius: 1.5rem;
+}
+
+/* The time runs down as one smooth bar instead of a row of lights. */
+[data-look='animated'] .light-strip,
+[data-look='animated'] .light-strip-lit {
+  border-radius: 9999px;
+}
+
+[data-look='animated'] .light-strip-lit {
+  width: var(--lit);
+  background: linear-gradient(var(--brass-light), var(--gold) 45%, var(--amber));
+}
+
+[data-look='animated'] .invitation-sign {
+  border-color: var(--brass);
+  border-radius: 1.75rem;
+  box-shadow: var(--furniture-shadow);
+}
+
+[data-look='animated'] :is([data-testid='badge'], .example-clip-label, .announcement-acceptance) {
+  border-radius: 9999px;
+}
+
+[data-look='animated'] :is(.example-clip, .vote-game) {
+  border-radius: 1rem;
+}
+
+[data-look='animated'] .vote-game {
+  overflow: hidden;
+}
+
+/* The name bands of the studio, such as "Neu im Studio". */
+[data-look='animated'] .greeting-name-band {
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+/* The boards the teams stand on at the standings, with round lights at their sides. */
+[data-look='animated'] .platform-base {
+  border-inline-color: var(--brass-light);
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: var(--team-plate);
+  box-shadow: inset 0 -2rem 2rem -1.5rem rgb(10 8 50 / 0.45);
+}
+
+[data-look='animated'] .ceremony-stage {
+  border-top-color: var(--brass-light);
+  border-radius: 1rem 1rem 0.5rem 0.5rem;
+  box-shadow: var(--furniture-shadow);
+}
+
+/* Fredoka is wider than the terminal typeface the result was measured with: the word of a draw
+   stays in one line and inside the wall. */
+[data-look='animated'] .ceremony-winner {
+  overflow-wrap: normal;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look='animated'] .spectator-view .ceremony:not([data-winner]) .ceremony-winner {
+    font-size: clamp(2.5rem, 4vw, 5rem);
+  }
+}
+
+/* A phone gives a long name of a game the size that leaves room for the number of the question. */
+@media (width < theme(--breakpoint-md)) {
+  [data-look='animated'] .own-studio .studio-wall-title {
+    font-size: 1.125rem;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
+
+/* The buzzer as the top of the own desk, like in Pixel. */
+[data-look='animated'] .studio-buzzer .buzzer {
+  width: calc(100% - 20px);
+  height: 5.5rem;
+  margin: 10px 10px 18px;
+  border-radius: 2rem;
+  font-size: 2.5rem;
+  letter-spacing: 0.06em;
+}
+
+[data-look='animated'] .own-studio-close ~ .studio-buzzer .buzzer {
+  height: 4.5rem;
+}
+
+[data-look='animated'] .studio-bar-buzzer .buzzer {
+  width: 14rem;
+  height: 3rem;
+  border-radius: 9999px;
+  font-size: 1.5rem;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.5),
+    0 0 0 3px var(--ink);
+}
+
+/* The way into the room on the phones in the lobby. In the bar at the bottom it has no frame. */
+[data-look='animated'] .own-lobby .room-invitation {
+  border-color: var(--brass);
+  border-radius: 1.5rem;
+}

@@ -275,30 +275,46 @@ Feld, Schlangen mit ihren Farben und Längen, Münzen, wartende Schlangen mit ih
 - **THEN** sieht Anna das Feld mit allen Schlangen, Münzen, ihrer Farbe, ihrer Länge und der Restzeit wie alle anderen
 
 ### Requirement: Sicht auf dem Handy
-Das Handy jedes Spielers SHALL zeigen: die eigene Farbe mit Namen, die eigene Länge, das ganze Feld klein mit allen Schlangen und Münzen, den eigenen Kopf hervorgehoben, und ein Steuerkreuz mit vier großen Knöpfen, das die aktuelle oder zuletzt vorgemerkte Richtung markiert. Feld und Steuerkreuz SHALL auf 390 × 844 Bildpunkte passen, ohne Scrollen, auch beim größten Feld. Im Countdown SHALL es den Countdown zeigen, beim Warten die Zeit bis zum Neustart, nach dem Abpfiff das Ergebnis.
+Das Handy jedes Spielers SHALL zeigen: die eigene Farbe mit Namen, die eigene Länge, das ganze Feld klein mit allen Schlangen und Münzen, die eigene Schlange mit Rahmen und „Du“ hervorgehoben, die anderen mit ihrem Namen, und einen Joystick in der eigenen Farbe. Feld und Joystick SHALL auf 390 × 844 Bildpunkte passen, ohne Scrollen, auch beim größten Feld. Im Countdown SHALL es den Countdown zeigen und die anderen Schlangen blasser, beim Warten die Zeit bis zum Neustart, nach dem Abpfiff das Ergebnis.
 
 #### Scenario: Online ohne Hauptbildschirm
 - **GIVEN** keine Zuschaueransicht ist offen, 12 Spieler spielen, und Annas Handy hat einen Bildschirm von 390 × 844 Bildpunkten
 - **WHEN** die Spielzeit läuft
-- **THEN** sieht Anna ohne Scrollen das ganze Feld mit 32 × 18 Plätzen, ihre Farbe, ihre Länge und das Steuerkreuz
-- **AND** sie kann mit dem Steuerkreuz ihre Schlange lenken
+- **THEN** sieht Anna ohne Scrollen das ganze Feld mit 32 × 18 Plätzen, ihre Farbe, ihre Länge und den Joystick
+- **AND** sie kann mit dem Joystick ihre Schlange lenken
 
 #### Scenario: Nach dem Zusammenstoß
 - **GIVEN** Annas Schlange ist gerade gegen die Wand gefahren
 - **WHEN** Anna auf ihr Handy schaut
 - **THEN** sieht sie „Neustart in 2 Sekunden“, heruntergezählt bis zum Neustart
-- **AND** das Steuerkreuz ist bis dahin nicht bedienbar
+- **AND** eine Richtung, die sie dann mit dem Joystick hält, gilt ab dem Neustart
 
-### Requirement: Schnelle Bedienung
-Ein Knopf des Steuerkreuzes SHALL schon beim Berühren auslösen, nicht erst beim Loslassen. Auf einem Rechner SHALL zusätzlich die Pfeiltasten und W, A, S, D steuern.
+### Requirement: Steuern mit dem Joystick
+Auf Geräten mit Touch SHALL ein Joystick steuern: Die Schlange fährt in die der vier Richtungen, in die er zeigt, solange er gehalten wird; losgelassen fährt sie geradeaus weiter. Nahe einer Diagonalen SHALL die bisherige Richtung bleiben, bis die andere deutlich überwiegt. Zeigt der Joystick genau zurück, SHALL die Schlange erst zur Seite und dann zurück fahren: zu der Seite, zu der der Joystick neigt, sonst zu einer mit freiem Platz.
+
+#### Scenario: Umkehren mit dem Joystick
+- **GIVEN** Annas Schlange fährt nach rechts, über und unter ihr ist frei
+- **WHEN** Anna den Joystick nach links und etwas nach unten hält
+- **THEN** geht ihr Kopf im nächsten Schritt nach unten und im Schritt danach nach links
+
+### Requirement: Steuern am Rechner
+Auf einem Rechner ohne Touch SHALL die Pfeiltasten, W, A, S, D und vier Knöpfe steuern, die schon beim Drücken auslösen und die aktuelle oder zuletzt vorgemerkte Richtung markieren.
 
 #### Scenario: Mit der Tastatur
 - **GIVEN** Carla spielt online an einem Rechner, ihre Schlange fährt nach rechts
 - **WHEN** Carla die Pfeiltaste nach oben drückt
-- **THEN** ist „hoch“ vorgemerkt, und das Steuerkreuz markiert „hoch“
+- **THEN** ist „hoch“ vorgemerkt, und der Knopf „hoch“ ist markiert
+
+### Requirement: Gleichmäßige Bewegung
+Alle Sichten SHALL die Schlangen gleichmäßig von Platz zu Platz gleiten lassen, höchstens etwa einen Schritt hinter dem Server, auch wenn Schritte etwas früher oder später ankommen.
+
+#### Scenario: Zwischen zwei Schritten
+- **GIVEN** Annas Schlange fährt nach rechts
+- **WHEN** die Hälfte der Zeit zwischen zwei gezeigten Schritten vergangen ist
+- **THEN** steht ihr Kopf auf halbem Weg zwischen den beiden Plätzen
 
 ### Requirement: Sicht auf dem Hauptbildschirm
-Eine Zuschaueransicht SHALL das Feld groß zeigen, mit allen Schlangen in ihren Farben und allen Münzen, daneben die Restzeit, die durchschnittliche Länge je Team und die Spieler nach Länge geordnet, jeder mit Figur, Team, Farbe und Länge, ohne Eingabe und ohne Scrollen. Ein Zusammenstoß SHALL dort kurz sichtbar werden. Nach dem Abpfiff SHALL sie das Ergebnis groß über dem stehenden Feld zeigen.
+Eine Zuschaueransicht SHALL das Feld groß zeigen, mit allen Schlangen in ihren Farben, an jeder der Name des Spielers, und allen Münzen, daneben die Restzeit, die durchschnittliche Länge je Team und die Spieler nach Länge geordnet, jeder mit Figur, Team, Farbe und Länge, ohne Eingabe und ohne Scrollen. Ein Zusammenstoß SHALL dort kurz sichtbar werden. Nach dem Abpfiff SHALL sie das Ergebnis groß über dem stehenden Feld zeigen.
 
 #### Scenario: Hauptbildschirm mit vollem Raum
 - **GIVEN** eine Zuschaueransicht ist auf einem Bildschirm mit 1920 × 1080 Bildpunkten geöffnet, und 12 Spieler spielen

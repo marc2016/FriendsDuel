@@ -306,14 +306,14 @@ Ein kurzes Minispiel: Eine heiße Kartoffel wandert zwischen den Teams hin und h
 
 Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange auf einem gemeinsamen Feld. Münzen machen länger, ein Zusammenstoß mit Wand oder Schlange setzt auf Länge 3 zurück.
 
-- Gelenkt wird mit dem Steuerkreuz auf dem Handy, am Rechner auch mit Pfeiltasten oder W, A, S, D.
+- Gelenkt wird mit dem Joystick auf dem Handy, am Rechner auch mit Pfeiltasten oder W, A, S, D.
 - Nach zwei Minuten gewinnt das Team mit den im Schnitt längeren Schlangen; die längste Schlange bringt einen Bonus.
-- Der Fernseher zeigt das Feld groß und alle Spieler nach Länge, das Handy die eigene Farbe, die Länge und das Feld klein.
+- Der Fernseher zeigt das Feld groß und alle Spieler nach Länge, an jeder Schlange steht ihr Name, das Handy zeigt die eigene Farbe, die Länge und das Feld klein.
 
 ![Pixel-Schlangen auf dem Fernseher: das Feld mit zwei Schlangen und Münzen, rechts die Spieler nach Länge](docs/screenshots/pixel-snakes/tv-pixel-snakes.png)
 
 <p>
-  <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes.png" alt="Handy bei den Pixel-Schlangen: eigene Farbe, Länge, das Feld klein und das Steuerkreuz" width="250">
+  <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes.png" alt="Handy bei den Pixel-Schlangen: eigene Farbe, Länge, das Feld klein und der Joystick" width="250">
   <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes-restart.png" alt="Handy nach einem Zusammenstoß: Neustart in 2 Sekunden" width="250">
 </p>
 

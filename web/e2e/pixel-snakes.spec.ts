@@ -17,6 +17,7 @@ import {
 
 test.afterEach(closeOpenDevices)
 
+const COMPUTER = { viewport: { width: 1280, height: 800 } }
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 const SHOTS = process.env.PIXEL_SNAKES_SHOTS
 
@@ -38,26 +39,35 @@ async function addPixelSnakes(page: Page, seconds: number) {
   await closeSettings(page)
 }
 
-test('two players steer with the keyboard, crash into the wall, come back and see the points', async ({
+test('a phone steers with the stick and a computer with the keys, crashed snakes come back, and there are points', async ({
   browser,
 }) => {
   test.setTimeout(180_000)
   const anna = await (await device(browser)).newPage()
-  const ben = await (await device(browser)).newPage()
+  const ben = await (await device(browser, COMPUTER)).newPage()
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await watchOn(screen, anna)
+  const players = await openSettings(anna, 'Spieler')
+  for (let bot = 0; bot < 2; bot += 1) {
+    await players.getByRole('button', { name: 'Bot hinzufügen' }).click()
+    await expect(players.getByText(/^Bot · /)).toHaveCount(bot + 1)
+  }
+  await closeSettings(anna)
   await addPixelSnakes(anna, 60)
   await startEvening(anna)
 
-  const annaPad = anna.getByRole('group', { name: 'Steuerkreuz' })
-  await expect(annaPad.getByRole('button', { name: 'Hoch' })).toBeVisible({ timeout: 15_000 })
+  const stick = anna.getByTestId('stick')
+  await expect(stick).toBeInViewport({ ratio: 1, timeout: 15_000 })
+  await expect(anna.getByRole('button', { name: 'Hoch' })).toBeHidden()
+  await expect(anna.getByTestId('name-Anna')).toHaveText('Du')
+  await shot(anna, 'phone-pixel-snakes-countdown')
   await expect(screen.getByRole('img', { name: /^Spielfeld/ })).toBeVisible()
   const rows = screen.getByRole('list', { name: 'Schlangen nach Länge' }).getByRole('listitem')
-  await expect(rows).toHaveCount(2)
+  await expect(rows).toHaveCount(4)
 
   // Ben turns up and then left with the keys; the pad marks each turn.
   await expect(ben.getByRole('button', { name: 'Links' })).toBeEnabled({ timeout: 10_000 })
@@ -72,14 +82,25 @@ test('two players steer with the keyboard, crash into the wall, come back and se
   await expect(screen.getByText("Gleich geht's los")).toBeHidden({ timeout: 10_000 })
   if (SHOTS) await screen.waitForTimeout(1_500)
   await shot(screen, 'tv-pixel-snakes')
-  await shot(ben, 'phone-pixel-snakes')
+  await shot(ben, 'desktop-pixel-snakes')
 
   // Going straight on, Anna's snake reaches the wall, waits and comes back.
   await expect(anna.getByText(/^Neustart in \d Sekunden?$/)).toBeVisible({ timeout: 20_000 })
-  await expect(annaPad.getByRole('button', { name: 'Hoch' })).toBeDisabled()
   await shot(anna, 'phone-pixel-snakes-restart')
-  await expect(annaPad.getByRole('button', { name: 'Hoch' })).toBeEnabled({ timeout: 10_000 })
-  await expect(anna.getByText('Länge 3')).toBeVisible()
+
+  // She already holds the stick down when it comes back in the top left corner, so it turns down.
+  const { x, y, width, height } = (await stick.boundingBox())!
+  await anna.mouse.move(x + width / 2, y + height / 2)
+  await anna.mouse.down()
+  await anna.mouse.move(x + width / 2, y + height - 10)
+  const annasHead = anna.getByTestId('own-head').locator('rect').first()
+  await expect
+    .poll(async () => Number(await annasHead.getAttribute('y', { timeout: 500 }).catch(() => 0)), {
+      timeout: 10_000,
+    })
+    .toBeGreaterThan(25)
+  await shot(anna, 'phone-pixel-snakes')
+  await anna.mouse.up()
 
   await expect(anna.getByRole('region', { name: 'Ergebnis' })).toBeVisible({ timeout: 90_000 })
   await expect(screen.getByRole('region', { name: 'Ergebnis' })).toContainText(

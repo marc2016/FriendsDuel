@@ -29,7 +29,7 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Stapelturm (#107)          | beide Türme groß mit pendelnden Steinen, wer am Zug ist         | der eigene Turm groß, der andere klein und der Knopf „Fallen lassen“                   |
 | Farbfolge (#108)           | die vier Felder groß mit Leuchten und Ton                       | die vier Felder als Knöpfe zum Nachtippen, auf Wunsch mit Mitleuchten                  |
 | Blind-Stoppuhr (#109)      | Ziel, Countdown und Uhr groß, danach die Rangliste              | Ziel, Uhr und der große STOPP-Knopf, danach die Rangliste                              |
-| Pixel-Schlangen (#110)     | das Feld groß, die Spieler nach Länge                           | das Steuerkreuz, die eigene Farbe und Länge und das ganze Feld klein                   |
+| Pixel-Schlangen (#110)     | das Feld groß, die Spieler nach Länge                           | der Joystick, die eigene Farbe und Länge und das ganze Feld klein                      |
 | Versteckspiel (#236)       | ein Fenster je Sucher und die Karte, nie ein Versteck            | die Welt um die eigene Figur, der Steuerknüppel und die Kostüme oder „Erwischt!“       |
 | Alien-Alarm (#237)         | das ganze Feld mit Station, Lasern und Aliens                    | das ganze Feld klein, zum Verteidigen Steuerknüppel und Laser, zum Angreifen die Aliens|
 | Gleiche Welle (#276)       | die Skala, der Hinweis und alle Zeiger, das Ziel erst am Ende    | die Skala mit Regler, für den Hinweisgeber das Ziel, für die Gegner zwei Knöpfe        |

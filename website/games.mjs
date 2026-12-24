@@ -17,7 +17,7 @@ export const GAMES = [
   ['stackingTower', 'Stapelturm', 'Stein für Stein im richtigen Moment fallen lassen. Der höhere Turm gewinnt.'],
   ['colourSequence', 'Farbfolge', 'Merken und nachtippen. Mit jedem Durchgang kommt eine Farbe dazu.'],
   ['blindStopwatch', 'Blind-Stoppuhr', 'Genau 10 Sekunden treffen, obwohl die Uhr nach 3 Sekunden verschwindet.'],
-  ['pixelSnakes', 'Pixel-Schlangen', 'Alle auf einem Feld, das Handy wird zum Steuerkreuz.'],
+  ['pixelSnakes', 'Pixel-Schlangen', 'Alle auf einem Feld, das Handy wird zum Joystick.'],
   ['hideAndSeek', 'Versteckspiel', 'Als Fass verkleidet im Dunkeln stehen und hoffen, dass die Taschenlampe weiterzieht.'],
   ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
   ['sameWavelength', 'Gleiche Welle', 'Wie peinlich sind Socken in Sandalen? Ein Hinweis, ein Zeiger und viel Streit.'],

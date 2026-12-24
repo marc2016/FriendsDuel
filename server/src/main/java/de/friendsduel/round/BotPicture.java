@@ -7,6 +7,7 @@ import java.util.function.Supplier;
  * question goes out.
  *
  * @param key tells pictures apart: the same key stands for the same picture
- * @param png draws the picture
+ * @param mediaType {@code image/png} or {@code image/jpeg}
+ * @param image draws the picture
  */
-public record BotPicture(String key, Supplier<byte[]> png) {}
+public record BotPicture(String key, String mediaType, Supplier<byte[]> image) {}

@@ -168,7 +168,10 @@ class LanguageModelBotMinds implements BotMinds {
             .text(String.join("\n\n", question.game(), question.situation(), question.task()));
     BotPicture picture = question.picture();
     if (picture != null) {
-      message.media(new Media(MimeTypeUtils.IMAGE_PNG, new ByteArrayResource(picture.png().get())));
+      message.media(
+          new Media(
+              MimeTypeUtils.parseMimeType(picture.mediaType()),
+              new ByteArrayResource(picture.image().get())));
     }
     return message.build();
   }

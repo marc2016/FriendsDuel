@@ -7,6 +7,7 @@ import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -84,26 +85,34 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   private final PictureAvailability availability;
   private final PictureImageTokens tokens;
   private final Preloader preloader;
+  private final Shown shown;
 
   /** Starts loading the originals of a round's pictures in the background. */
   interface Preloader {
     void preload(List<String> files);
   }
 
+  /** The section of a picture as the players see it, for bots that look at it. */
+  interface Shown {
+    Optional<byte[]> jpegOf(PictureImage image);
+  }
+
   @Autowired
   PictureZoomRoundType(PictureCatalog catalog, PictureImages images, PictureImageTokens tokens) {
-    this(catalog, images, tokens, images::preload);
+    this(catalog, images, tokens, images::preload, images::jpegOf);
   }
 
   PictureZoomRoundType(
       PictureCatalog catalog,
       PictureAvailability availability,
       PictureImageTokens tokens,
-      Preloader preloader) {
+      Preloader preloader,
+      Shown shown) {
     this.catalog = catalog;
     this.availability = availability;
     this.tokens = tokens;
     this.preloader = preloader;
+    this.shown = shown;
   }
 
   @Override
@@ -411,6 +420,12 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   }
 
   @Override
+  public Optional<BotMove> thinkingBotMove(
+      PictureZoom state, Nickname bot, BotLevel level, BotMind mind) {
+    return PictureZoomBot.thinkingMoveOf(state, bot, level, mind, shown);
+  }
+
+  @Override
   public Optional<Instant> resultEndsAt(PictureZoom state) {
     return state instanceof Playing playing && playing.phase() instanceof Resolving resolving
         ? Optional.of(resolving.timeLimit().end())
@@ -526,8 +541,10 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   }
 
   private String imageUrlOf(PictureEntry picture, int stage) {
-    return IMAGE_PATH
-        + tokens.tokenFor(
-            new PictureImage(picture.file(), picture.focusX(), picture.focusY(), stage));
+    return IMAGE_PATH + tokens.tokenFor(imageOf(picture, stage));
+  }
+
+  static PictureImage imageOf(PictureEntry picture, int stage) {
+    return new PictureImage(picture.file(), picture.focusX(), picture.focusY(), stage);
   }
 }

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 /** On the phone: every player with their clues of each clue round. */
 export function ClueList({ view }: { view: UndercoverView }) {
   return (
-    <ol aria-label="Hinweise" className="grid gap-[0.375em] md:grid-cols-3">
+    <ol aria-label="Hinweise" className="two-columns-on-phones grid gap-[0.375em] md:grid-cols-3">
       {view.players.map(({ nickname, team }) => {
         const clues = view.clues.map(
           (round) => round.find((clue) => clue.nickname === nickname) ?? null,

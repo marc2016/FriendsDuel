@@ -75,4 +75,4 @@ export function TabooPhoneView({ content, allowedActions, act, problem }: PhoneV
   )
 }
 
-const IN_A_ROW_ON_LARGE_SCREENS = 'md:flex-row md:flex-wrap md:justify-center'
+const IN_A_ROW_ON_LARGE_SCREENS = 'latest-on-phones md:flex-row md:flex-wrap md:justify-center'

@@ -10,6 +10,7 @@ import {
   playersIn,
   rememberedSeat,
   roomCode,
+  pressInMenu,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -41,7 +42,7 @@ test('only the room admin is offered the settings menu, neither the other player
     (await roomCode(ben).textContent())!,
   )
   for (const page of [ben, screen]) {
-    await expect(page.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Admin-Menü' })).toHaveCount(0)
   }
 })
 
@@ -102,15 +103,15 @@ test('when the room admin leaves the lobby, the player longest in the room becom
   await joinRoom(cleo, 'Cleo', 'Rot')
   await expect(playersIn(ben, 'Rot')).toHaveText(['Anna', 'Cleo'])
 
-  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
+  await pressInMenu(anna, 'Raum verlassen')
 
   for (const page of [ben, cleo]) {
     await expect(page.getByRole('listitem').filter({ hasText: 'Raum-Admin' })).toHaveText(/Ben/)
   }
-  await expect(anna.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+  await expect(anna.getByRole('button', { name: 'Admin-Menü' })).toHaveCount(0)
   const menuOfBen = await openSettings(ben, 'Spieler')
   await expect(menuOfBen.getByRole('button', { name: 'Cleo entfernen' })).toBeVisible()
-  await expect(cleo.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+  await expect(cleo.getByRole('button', { name: 'Admin-Menü' })).toHaveCount(0)
 })
 
 test('a player removed while away lands on the start page with the message once the browser returns', async ({

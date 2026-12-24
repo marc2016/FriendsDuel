@@ -7,6 +7,7 @@ import {
   phone,
   playersIn,
   playlistOf,
+  pressInMenu,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -49,7 +50,7 @@ test('a visitor is in a game with bots at once and comes back to the game afterw
 
   await skip.click()
   await anna.getByRole('button', { name: 'Zurück in die Lobby' }).click()
-  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
+  await pressInMenu(anna, 'Raum verlassen')
   await expect(anna.getByRole('heading', { name: 'Schätzduell' })).toBeVisible()
 })
 

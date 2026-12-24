@@ -10,6 +10,7 @@ import {
   playersIn,
   startEvening,
   watchOn,
+  pressInMenu,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -54,7 +55,7 @@ test('when the room admin pauses, every screen shows the talk show corner, and a
   const field = ben.getByPlaceholder('Deine Schätzung')
   await field.fill('42')
 
-  await anna.getByRole('button', { name: 'Anhalten' }).click()
+  await pressInMenu(anna, 'Anhalten')
 
   for (const page of [anna, ben, cleo, television]) {
     await expect(breakOf(page).getByRole('status')).toHaveText('Das Spiel ist angehalten.')
@@ -110,7 +111,7 @@ test('on the phone of the room admin the button to go on is large and in reach',
   await closeSettings(anna)
   await startEvening(anna)
 
-  await anna.getByRole('button', { name: 'Anhalten' }).click()
+  await pressInMenu(anna, 'Anhalten')
 
   const goOn = breakOf(anna).getByRole('button', { name: 'Fortsetzen' })
   await expect(goOn).toBeInViewport({ ratio: 1 })

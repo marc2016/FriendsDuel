@@ -3,6 +3,28 @@ import { cn } from '@/lib/utils'
 // Small icons on a 9×9 pixel grid, drawn in the colour of the text. Each row is one line of the
 // grid, '#' a pixel. Nothing is round: steps instead of curves, as everywhere in the Pixel look.
 const ICONS = {
+  crown: [
+    '.........',
+    '....#....',
+    '#...#...#',
+    '#..###..#',
+    '##.###.##',
+    '#########',
+    '#########',
+    '.........',
+    '#########',
+  ],
+  menu: [
+    '.........',
+    '#########',
+    '#########',
+    '.........',
+    '#########',
+    '.........',
+    '#########',
+    '#########',
+    '.........',
+  ],
   room: [
     '....#....',
     '...###...',

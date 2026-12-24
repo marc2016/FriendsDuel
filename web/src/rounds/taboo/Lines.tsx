@@ -7,7 +7,10 @@ export function Lines({ lines, className }: { lines: TabooLine[]; className?: st
     return null
   }
   return (
-    <ol aria-label="Hinweise und Tipps" className={cn('flex flex-col gap-1', className)}>
+    <ol
+      aria-label="Hinweise und Tipps"
+      className={cn('latest-on-phones flex flex-col gap-1', className)}
+    >
       {lines.map((line, index) => (
         <li
           key={index}

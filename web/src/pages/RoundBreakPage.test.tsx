@@ -10,6 +10,7 @@ import {
   seenBy,
 } from '@/test/rooms'
 import { RoundBreakPage } from './RoundBreakPage'
+import { inMenu } from '@/test/phoneMenu'
 
 const roomInRoundBreak: RoomView = {
   type: 'roomView',
@@ -284,7 +285,7 @@ describe('RoundBreakPage', () => {
     const user = userEvent.setup()
     renderRoundBreak({ room: seenBy(roomInRoundBreak, 'Anna') })
 
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
 
     expect(screen.getByRole('dialog', { name: 'Spielleitung' })).toBeInTheDocument()
   })
@@ -292,7 +293,7 @@ describe('RoundBreakPage', () => {
   it('offers a player without the role room admin no settings menu', () => {
     renderRoundBreak()
 
-    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Admin-Menü' })).toBeNull()
   })
 
   it('shows a player without the role room admin no control bar', () => {

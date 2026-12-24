@@ -12,6 +12,7 @@ import {
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { NO_CONNECTION } from '@/connection/socket'
 import { MatchPage } from './MatchPage'
+import { inMenu } from '@/test/phoneMenu'
 
 vi.mock('@/rounds/roundTypes', async (importOriginal) => {
   const original = await importOriginal<typeof import('@/rounds/roundTypes')>()
@@ -156,14 +157,12 @@ describe('MatchPage', () => {
     expect(roundLine).toHaveTextContent(/^Testrunde\s*Runde 2 von 2$/)
   })
 
-  it('puts the settings menu of the room admin into the control bar', () => {
+  it('puts the settings menu of the room admin into the menu of the control bar', () => {
     renderMatch({ room: seenBy(roomInRound, 'Anna') })
 
-    expect(
-      within(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).getByRole('button', {
-        name: 'Einstellungen',
-      }),
-    ).toBeInTheDocument()
+    const bar = screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })
+    expect(within(bar).getByRole('button', { name: 'Admin-Menü' })).toBeInTheDocument()
+    expect(inMenu('Einstellungen')).toBeInTheDocument()
   })
 
   it('stands on the studio stage together with the control bar of the room admin', () => {
@@ -404,18 +403,18 @@ describe('MatchPage', () => {
     }
   })
 
-  it('shows the rejection of an intervention in the control bar while the room admin may accept answers', async () => {
+  it('shows the rejection of an intervention on the page while the room admin may accept answers', async () => {
     const user = userEvent.setup()
     const room = withAllowedActions(annaMayAnswer(), ['ACCEPT_ANSWER'])
     const page = renderMatch({ room })
-    await user.click(screen.getByRole('button', { name: 'Anhalten' }))
+    await user.click(inMenu('Anhalten'))
 
     page.rerender(matchPage({ room, problem: 'Das Spiel ist schon angehalten.' }))
 
     expect(screen.getAllByRole('alert')).toHaveLength(1)
-    expect(
-      within(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).getByRole('alert'),
-    ).toHaveTextContent('Das Spiel ist schon angehalten.')
+    expect(within(screen.getByRole('main')).getByRole('alert')).toHaveTextContent(
+      'Das Spiel ist schon angehalten.',
+    )
   })
 
   it('shows the rejection of a late buzz at the buzzer although the round type offers its own input', async () => {
@@ -450,7 +449,7 @@ describe('MatchPage', () => {
     await user.click(screen.getByRole('button', { name: 'Abschicken' }))
     const nextView = withAllowedActions(annaMayAnswer(), ['ANSWER'])
     page.rerender(matchPage({ room: nextView }))
-    await user.click(screen.getByRole('button', { name: 'Anhalten' }))
+    await user.click(inMenu('Anhalten'))
 
     page.rerender(matchPage({ room: nextView, problem: 'Das Spiel ist schon angehalten.' }))
 
@@ -459,10 +458,7 @@ describe('MatchPage', () => {
 
   it('shows the rejection of an action of the phone view at the platform once the round no longer offers that action', async () => {
     const user = userEvent.setup()
-    for (const [viewer, placeOfPlatform] of [
-      ['Anna', () => screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })],
-      ['Ben', () => screen.getByRole('main')],
-    ] as const) {
+    for (const viewer of ['Anna', 'Ben']) {
       const page = renderMatch({
         room: seenBy(withAllowedActions(annaMayAnswer(), ['BUZZ', 'SUGGEST']), viewer),
       })
@@ -476,7 +472,7 @@ describe('MatchPage', () => {
 
       expect(screen.getAllByRole('alert')).toHaveLength(1)
       expect(within(screen.getByRole('region', { name: 'Runde' })).queryByRole('alert')).toBeNull()
-      expect(within(placeOfPlatform()).getByRole('alert')).toHaveTextContent(
+      expect(within(screen.getByRole('main')).getByRole('alert')).toHaveTextContent(
         'Das ist gerade nicht erlaubt.',
       )
       page.unmount()
@@ -641,7 +637,7 @@ describe('MatchPage', () => {
     const interventions = ignoredInterventions()
     renderMatch({ room: seenBy(roomInRound, 'Anna'), interventions })
 
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
 
     const menu = screen.getByRole('dialog', { name: 'Spielleitung' })
     expect(
@@ -663,7 +659,7 @@ describe('MatchPage', () => {
   it('offers a player without the role room admin no settings menu', () => {
     renderMatch()
 
-    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Admin-Menü' })).toBeNull()
   })
 
   it('shows a player without the role room admin no control bar', () => {

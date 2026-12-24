@@ -98,8 +98,22 @@ export async function chooseLook(page: Page, look: 'Pixel' | 'Trickfilm') {
 export const SETTINGS_SECTIONS = ['Raum', 'Spieler', 'Playlist', 'Spiele', 'Punkte'] as const
 type SettingsSection = (typeof SETTINGS_SECTIONS)[number]
 
+/**
+ * Presses a button that a large screen shows at once and a phone keeps behind the small button in
+ * the corner (issue 287).
+ */
+export async function pressInMenu(page: Page, name: string) {
+  const button = page.getByRole('button', { name, exact: true })
+  const menu = page.getByRole('button', { name: /^(Admin-)?Menü$/ })
+  await expect(button.or(menu).first()).toBeVisible()
+  if (!(await button.isVisible())) {
+    await menu.click()
+  }
+  await button.click()
+}
+
 export async function openSettings(page: Page, section: SettingsSection) {
-  await page.getByRole('button', { name: 'Einstellungen' }).click()
+  await pressInMenu(page, 'Einstellungen')
   await showSettingsSection(page, section)
   return settingsMenuOf(page)
 }

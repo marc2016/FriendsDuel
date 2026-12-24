@@ -12,6 +12,7 @@ import {
   phone,
   playersIn,
   roomCode,
+  pressInMenu,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -118,7 +119,7 @@ test('a figure built when joining appears on the phone of another player and on 
     expect(await drawingOf(figureOfBen)).toBe(builtFigure)
   }
 
-  await ben.getByRole('button', { name: 'Raum verlassen' }).click()
+  await pressInMenu(ben, 'Raum verlassen')
   const dora = await phone(browser)
   await openRoom(dora, 'Dora', 'Rot')
   const nextEvening = await deviceOfBen.newPage()
@@ -184,13 +185,13 @@ test('a change of team and leaving the room show up in the other browser at once
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
 
-  await ben.getByRole('button', { name: 'Zu Rot wechseln' }).click()
+  await pressInMenu(ben, 'Zu Rot wechseln')
 
   await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Ben'])
   await expect(playersIn(anna, 'Blau')).toHaveCount(0)
   await expect(playersIn(ben, 'Rot')).toHaveText(['Anna', 'Ben'])
 
-  await ben.getByRole('button', { name: 'Raum verlassen' }).click()
+  await pressInMenu(ben, 'Raum verlassen')
 
   await expect(anna.getByTestId('nickname')).toHaveText(['Anna'])
   await expect(ben.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()

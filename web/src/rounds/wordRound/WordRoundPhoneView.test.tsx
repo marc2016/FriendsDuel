@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { CheckStatus, Team, WordRoundCell, WordRoundView } from '@/generated/messages'
 import { wordRound } from './wordRound'
@@ -143,7 +143,11 @@ function seenBy(viewer: string, view: WordRoundView): WordRoundView {
   }
 }
 
+// A phone shows one category at a time.
 function cellsOf(category: string) {
+  while (!screen.queryByRole('list', { name: category })) {
+    fireEvent.click(screen.getByRole('button', { name: 'Nächste Seite' }))
+  }
   return within(screen.getByRole('list', { name: category })).getAllByRole('listitem')
 }
 
@@ -426,8 +430,10 @@ describe('WordRoundPhoneView', () => {
     const act = vi.fn()
     render(<WordRoundPhoneView content={BENS_CHECKING} allowedActions={['SUGGEST']} act={act} />)
 
+    expect(screen.queryByRole('button', { name: 'Anzweifeln' })).toBeNull()
+    const fluss = cellsOf('Fluss')
     expect(screen.getAllByRole('button', { name: 'Anzweifeln' })).toHaveLength(1)
-    await user.click(within(cellsOf('Fluss')[1]).getByRole('button', { name: 'Anzweifeln' }))
+    await user.click(within(fluss[1]).getByRole('button', { name: 'Anzweifeln' }))
 
     expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 9, text: 'nein' })
   })
@@ -437,6 +443,7 @@ describe('WordRoundPhoneView', () => {
       <WordRoundPhoneView content={DIRKS_CHECKING} allowedActions={['SUGGEST']} act={vi.fn()} />,
     )
 
+    expect(cellsOf('Fluss')[1]).toHaveTextContent('Bever')
     expect(screen.queryByRole('button', { name: 'Anzweifeln' })).not.toBeInTheDocument()
   })
 
@@ -606,6 +613,22 @@ describe('WordRoundPhoneView', () => {
     expect(screen.getByText('Fertig: Carla, Dirk')).toBeVisible()
   })
 
+  it('leads a player from another category to the word that still needs their vote', async () => {
+    const user = userEvent.setup()
+    render(
+      <WordRoundPhoneView
+        content={withBever({ status: 'CHALLENGED', invalid: 1 }, BENS_CHECKING)}
+        allowedActions={['SUGGEST']}
+        act={vi.fn()}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Deine Stimme fehlt: Fluss' }))
+
+    expect(screen.getByRole('list', { name: 'Fluss' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: /Deine Stimme fehlt/ })).toBeNull()
+  })
+
   it('offers no challenge, no vote and no „Fertig“ to a player who may not check in this round', () => {
     render(
       <WordRoundPhoneView
@@ -616,7 +639,9 @@ describe('WordRoundPhoneView', () => {
     )
 
     expect(cellsOf('Fluss')[1]).toHaveTextContent('Bever')
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    expect(
+      screen.getAllByRole('button').map((button) => button.getAttribute('aria-label')),
+    ).toEqual(['Vorige Seite', 'Nächste Seite'])
   })
 
   it('shows the points of every player and of both teams once the checking is over', () => {

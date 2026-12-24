@@ -52,13 +52,13 @@ export function OwnTeams({ room, finished, spotlit, notes, host }: OwnTeamsProps
   }
   // The keyboard of a phone leaves room for the question and the field, not for the teams.
   return (
-    <div className={cn('flex flex-col gap-3', typing && 'hidden')}>
+    <div className={cn('own-teams flex flex-col gap-3', typing && 'hidden')}>
       <section aria-label="Punktestand" className="grid grid-cols-2 gap-3">
         {scores.map((score) => (
           <ScoreSign key={score.team} score={score} />
         ))}
       </section>
-      <div>
+      <div className="own-teams-figures">
         {podium(ownTeam)}
         {finished &&
           room.teams
@@ -73,7 +73,7 @@ function TeamProgress({ team, finished }: { team: TeamView; finished: Record<str
   const playing = team.players.filter(({ nickname }) => nickname in finished)
   const done = playing.filter(({ nickname }) => finished[nickname]).length
   return (
-    <p className="mt-2 flex justify-between bg-card px-3 py-1">
+    <p className="own-teams-progress mt-2 flex justify-between bg-card px-3 py-1">
       <span className={TEAM_COLOURS[team.id].name}>Team {team.name}</span>
       <span>
         {done} von {playing.length} fertig

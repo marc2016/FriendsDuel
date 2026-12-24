@@ -155,7 +155,7 @@ export function AnswerField({
 
   return (
     <form onSubmit={submit} className="flex w-full flex-col gap-2">
-      <div className={cn('flex gap-2', large && 'flex-col gap-3 md:flex-row')}>
+      <div className={cn('flex gap-2', large && 'answer-field-large flex-col gap-3 md:flex-row')}>
         <div className="relative min-w-0 flex-1">
           {field}
           {unit && (

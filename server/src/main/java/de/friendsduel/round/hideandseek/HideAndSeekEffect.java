@@ -3,6 +3,7 @@ package de.friendsduel.round.hideandseek;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import de.friendsduel.round.walking.WorldPlace;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 

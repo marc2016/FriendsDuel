@@ -37,6 +37,7 @@ import type {
   CatalogGame,
   ClientMessageUnion,
   LeaderboardView,
+  NoticeFromSiteAdmin,
   ProfileView,
   RoomFound,
   RoomView,
@@ -55,6 +56,8 @@ const PROFILE_ACTIONS: ReadonlySet<ClientMessageUnion['type']> = new Set([
   'changePassword',
   'deleteOwnAccount',
 ])
+
+export type NumberedSiteAdminNotice = NoticeFromSiteAdmin & { id: number }
 
 // The phase and the round of a room; a rejection belongs to the stage in which its action was taken.
 function stageOf(view: RoomView | undefined) {
@@ -77,6 +80,7 @@ export function useRoomConnection() {
   )
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
+  const [siteAdminNotice, setSiteAdminNotice] = useState<NumberedSiteAdminNotice>()
   const [account, setAccount] = useState<SignedInPlayer>()
   const [profile, setProfile] = useState<ProfileView>()
   const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
@@ -90,6 +94,7 @@ export function useRoomConnection() {
   useEffect(() => {
     let givenUp = false
     let showMomentsSoFar = 0
+    let siteAdminNoticesSoFar = 0
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
     let clockSamples: ClockSample[] = []
@@ -174,6 +179,7 @@ export function useRoomConnection() {
         setRoom(null)
         setFoundRoom(undefined)
         setAiProviders(undefined)
+        setSiteAdminNotice(undefined)
       }
       const forgetRoom = () => {
         forgetSessionKey()
@@ -203,6 +209,11 @@ export function useRoomConnection() {
         // The catalog may come unasked, right before the rejection of a game no longer on offer.
         if (message.type === 'gameCatalog') {
           setGames(message.games)
+          return
+        }
+        // Comes from outside the room and answers no action either.
+        if (message.type === 'noticeFromSiteAdmin') {
+          setSiteAdminNotice({ ...message, id: ++siteAdminNoticesSoFar })
           return
         }
         if (resumeUnanswered && (message.type === 'signedIn' || message.type === 'signedOut')) {
@@ -278,7 +289,7 @@ export function useRoomConnection() {
           forgetRoom()
         } else if (message.type === 'removedFromRoom') {
           forgetRoom()
-          setNotice('Der Raum-Admin hat dich aus dem Raum entfernt.')
+          setNotice('Du wurdest aus dem Raum entfernt.')
         } else if (message.type === 'seatMovedAway') {
           forgetRoom()
           setNotice('Dein Platz ist auf ein anderes Gerät umgezogen.')
@@ -342,6 +353,7 @@ export function useRoomConnection() {
   }, [])
 
   const dismissProblem = useCallback(() => setProblem(undefined), [])
+  const dismissSiteAdminNotice = useCallback(() => setSiteAdminNotice(undefined), [])
 
   return {
     room,
@@ -355,6 +367,8 @@ export function useRoomConnection() {
     pendingInvitationCode: invitationPending ? invitedRoomCode() : undefined,
     problem,
     notice,
+    siteAdminNotice,
+    dismissSiteAdminNotice,
     watchedCode,
     account,
     profile,

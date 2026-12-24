@@ -2,8 +2,8 @@ import type { HideAndSeekFigure } from '@/generated/messages'
 import { describe, expect, it } from 'vitest'
 import { figure } from '../fixtures'
 import { OtherWalks } from '@/rounds/moving/otherWalks'
-import { OwnWalk, type Move } from './ownWalk'
-import type { WorldMap } from './worldMap'
+import { OwnWalk, type Move } from '@/rounds/moving/ownWalk'
+import type { WorldMap } from '@/rounds/moving/worldMap'
 
 const map: WorldMap = {
   width: 1000,

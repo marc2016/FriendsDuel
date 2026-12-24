@@ -1,14 +1,18 @@
 import type { RoundEffectOccurred, ServerMessageUnion } from '@/generated/messages'
 import type { RoundEffect } from '@/rounds/roundTypes'
 
-// Effects that only say where things are at the moment. They come twenty times a second, each one
-// replaces the one before, and the picture that shows them runs on its own. As show moments they
-// would render the whole page anew every time.
+// Effects that only say where things are at the moment, or that a peg flies. They come many times a
+// second, and the picture that shows them runs on its own. As show moments they would render the
+// whole page anew every time.
 const MOVEMENTS: ReadonlySet<string> = new Set([
   'litWalks',
   'hiddenWalks',
   'aliensMoved',
+  'aimsMoved',
+  'pegThrown',
   'carsMoved',
+  'museumSeen',
+  'sneakersMoved',
 ])
 
 type Listener = (movement: RoundEffect) => void

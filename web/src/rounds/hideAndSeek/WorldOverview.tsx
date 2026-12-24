@@ -6,7 +6,8 @@ import { COSTUME_ART } from '@/looks/hideAndSeekWorld/costumeArt'
 import { drawGround } from '@/looks/hideAndSeekWorld/ground'
 import { PROP_ART, type Paint } from '@/looks/hideAndSeekWorld/propArt'
 import type { Watch } from './world/Watch'
-import { WORLD, openPart, type Point } from './world/worldMap'
+import type { Point } from '@/rounds/moving/worldMap'
+import { WORLD, openPart } from './world/worldMap'
 
 const DOT_MILLIS = 100
 

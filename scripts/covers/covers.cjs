@@ -37,6 +37,7 @@ const GAMES = {
   sameWavelength: { base: "#101044", ray: "#1a1a62", star: "#ff8a96" },
   confettiBomb: { base: "#24103a", ray: "#361a54", star: "#ff8a96" },
   pixelRace: { base: "#0f2e22", ray: "#16422f", star: "#ff3b4f" },
+  museumNight: { base: "#140c2e", ray: "#221650", star: "#3fffb0" },
   timeline: { base: "#1c1206", ray: "#30200c", star: "#9ad8ff" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };

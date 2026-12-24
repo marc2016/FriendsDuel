@@ -35,6 +35,7 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Gleiche Welle (#276)       | die Skala, der Hinweis und alle Zeiger, das Ziel erst am Ende    | die Skala mit Regler, für den Hinweisgeber das Ziel, für die Gegner zwei Knöpfe        |
 | Konfetti-Bombe (#273)      | nur die Rückseite mit Uhr, Lampen und Fehlern, nie die Vorderseite | an der Bombe die Vorderseite mit Bedienung, bei allen anderen ihre Seiten der Anleitung |
 | Pixel-Rennen (#277)        | die ganze Strecke mit allen Autos, Kisten und Fallen             | der eigene Platz, das Extra und die Knöpfe zum Lenken, am PC die Strecke dazu         |
+| Nacht im Museum (#274)     | das ganze Museum im Dunkeln mit allen Lichtern, nie ein Unentdeckter | die Umgebung der eigenen Figur mit Steuerknüppel oder das Bild der eigenen Kamera |
 | Zeitstrahl (#278)          | die offene Karte, der ganze Strahl und die Tipps des Teams       | der Strahl als Liste mit einem Knopf je Lücke, am Rechner der Strahl zum Anklicken     |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

@@ -6,22 +6,29 @@ type Hold = {
   enabled: boolean
   onHold: () => void
   onLetGo?: () => void
+  /** Repeats `onHold` after so many milliseconds for as long as the button is held. */
+  againAfterMillis?: number
 }
 
 /** What a button needs that counts for as long as a finger, the mouse or a key holds it. */
 export function useHeld(hold: Hold) {
   const now = useRef(hold)
   const held = useRef(false)
+  const again = useRef<ReturnType<typeof setInterval>>(undefined)
 
   const press = useCallback(() => {
     if (now.current.enabled && !held.current) {
       held.current = true
       now.current.onHold()
+      if (now.current.againAfterMillis) {
+        again.current = setInterval(() => now.current.onHold(), now.current.againAfterMillis)
+      }
     }
   }, [])
   const letGo = useCallback(() => {
     if (held.current) {
       held.current = false
+      clearInterval(again.current)
       now.current.onLetGo?.()
     }
   }, [])
@@ -33,6 +40,8 @@ export function useHeld(hold: Hold) {
       letGo()
     }
   })
+
+  useEffect(() => () => clearInterval(again.current), [])
 
   const { key } = hold
   useEffect(() => {

@@ -79,6 +79,22 @@ describe('the night in the museum', () => {
     expect(sent()).toEqual(['hang 1 on', 'hang 1 off', 'hang 1 on', 'hang 1 off'])
   })
 
+  it('asks again while the button is held, because a late step may have stopped it', async () => {
+    vi.useFakeTimers()
+    try {
+      const sent = await onPhone(sneaking({ places: [13] }, IN_FRONT))
+      fireEvent.keyDown(window, { key: ' ' })
+      await actNow(async () => vi.advanceTimersByTime(1_100))
+      expect(sent()).toEqual(['hang 1 on', 'hang 1 on', 'hang 1 on'])
+
+      fireEvent.keyUp(window, { key: ' ' })
+      await actNow(async () => vi.advanceTimersByTime(1_100))
+      expect(sent().slice(3)).toEqual(['hang 1 off'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('has nothing to take down away from the pictures or with a full backpack', async () => {
     await onPhone(sneaking({ places: [13] }))
     expect(screen.getByRole('button', { name: 'Abhängen' })).toBeDisabled()

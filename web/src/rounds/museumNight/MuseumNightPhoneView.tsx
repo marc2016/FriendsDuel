@@ -190,6 +190,9 @@ function SneakerButtons({ view, watch, enabled, ask }: DeskProps) {
     enabled: ready,
     onHold: () => ask('hang on'),
     onLetGo: () => ask('hang off'),
+    // A last step that reaches the server after the button stops the taking down. The finger is
+    // still there, so it starts anew; the server ignores this while the picture is coming down.
+    againAfterMillis: 500,
   })
   return (
     <div className="flex min-w-0 flex-col items-center gap-2 md:flex-row">

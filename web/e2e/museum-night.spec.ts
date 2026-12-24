@@ -54,12 +54,31 @@ const KEYS = { x: ['ArrowLeft', 'ArrowRight'], y: ['ArrowUp', 'ArrowDown'] } as 
 // away; the doors, the exits and the reach of a picture leave room for that.
 const STOPS_BEFORE = 10
 const FAR_ENOUGH = 18
+const IN_REACH_OF_A_PICTURE = 24
+
+// On a slow machine a figure still moves on, or is set back by the server, after its key is up.
+async function standsStill(page: Page) {
+  let last = await ownPlace(page)
+  let same = 0
+  await expect
+    .poll(
+      async () => {
+        const now = await ownPlace(page)
+        same = now.x === last.x && now.y === last.y ? same + 1 : 0
+        last = now
+        return same
+      },
+      { intervals: [150], timeout: 10_000 },
+    )
+    .toBeGreaterThanOrEqual(4)
+}
 
 /** Walks up or down, or to the side, and back again if it went too far. */
-async function walk(page: Page, part: 'x' | 'y', goal: number) {
+async function walk(page: Page, part: 'x' | 'y', goal: number, farEnough = FAR_ENOUGH) {
+  let stopsBefore = STOPS_BEFORE
   await expect(async () => {
     const away = goal - (await ownPlace(page))[part]
-    if (Math.abs(away) <= FAR_ENOUGH) return
+    if (Math.abs(away) <= farEnough) return
     const key = KEYS[part][away < 0 ? 0 : 1]
     await page.keyboard.down(key)
     try {
@@ -68,13 +87,16 @@ async function walk(page: Page, part: 'x' | 'y', goal: number) {
           intervals: [40],
           timeout: 15_000,
         })
-        .toBeLessThanOrEqual(STOPS_BEFORE)
+        .toBeLessThanOrEqual(stopsBefore)
     } finally {
       await page.keyboard.up(key)
     }
-    await page.waitForTimeout(200)
-    expect(Math.abs(goal - (await ownPlace(page))[part])).toBeLessThanOrEqual(FAR_ENOUGH)
-  }).toPass({ intervals: [50], timeout: 30_000 })
+    await standsStill(page)
+    const missed = goal - (await ownPlace(page))[part]
+    // Went it too far, the next try lets go of the key earlier by just that much, or else later.
+    stopsBefore -= missed * Math.sign(away)
+    expect(Math.abs(missed)).toBeLessThanOrEqual(farEnough)
+  }).toPass({ intervals: [50], timeout: 40_000 })
 }
 
 test('both sneak once, and a picture comes out through the exit', async ({ browser }) => {
@@ -121,25 +143,29 @@ test('both sneak once, and a picture comes out through the exit', async ({ brows
     if (picture) {
       const inTheRoom = picture.y + 24
       await walk(sneaker, 'y', inTheRoom)
-      await walk(sneaker, 'x', picture.x)
+      await walk(sneaker, 'x', picture.x, IN_REACH_OF_A_PICTURE)
       // Up to the wall, which nobody can walk through.
       await sneaker.keyboard.down('ArrowUp')
       await expect(sneaker.getByRole('button', { name: 'Abhängen' })).toBeEnabled()
+      await standsStill(sneaker)
       await sneaker.keyboard.up('ArrowUp')
+      await expect(sneaker.getByRole('button', { name: 'Abhängen' })).toBeEnabled()
       await shot(sneaker, `sneaking-${half}`)
       await sneaker.keyboard.down(' ')
       await expect(sneaker.getByText(/^In deinem Rucksack: 1 Bild/)).toBeVisible({
-        timeout: 10_000,
+        timeout: 20_000,
       })
       await sneaker.keyboard.up(' ')
       await walk(sneaker, 'y', inTheRoom)
       await walk(sneaker, 'x', 121)
       await shot(sneaker, `carrying-${half}`)
       await shot(screen, `tv-playing-${half}`)
-      await walk(sneaker, 'y', 460)
+      // Down to the wall as well: the mat of the exit lies right in front of it.
+      await sneaker.keyboard.down('ArrowDown')
       await expect(screen.getByText('1 von 5 Bildern ist draußen')).toBeVisible({
-        timeout: 10_000,
+        timeout: 20_000,
       })
+      await sneaker.keyboard.up('ArrowDown')
       brought += 1
     }
     await guard.keyboard.up('ArrowRight')

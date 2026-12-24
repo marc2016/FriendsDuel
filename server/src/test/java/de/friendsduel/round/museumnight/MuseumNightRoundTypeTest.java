@@ -241,6 +241,15 @@ class MuseumNightRoundTypeTest {
   }
 
   @Test
+  void keepsCountingWhenTheDeviceAsksAgain() {
+    MuseumNight round = hidden();
+    round = does(before(round, ANNA, firstPicture(round)), ANNA, "hang 1 on").state();
+    round = does(ticks(round, 30), ANNA, "hang 1 on").state();
+
+    assertThat(ticks(round, 30).carriedBy(ANNA)).isEqualTo(1);
+  }
+
+  @Test
   void beginsAnewAfterLettingGoOrWalking() {
     MuseumNight round = hidden();
     round = does(before(round, ANNA, firstPicture(round)), ANNA, "hang 1 on").state();

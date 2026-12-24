@@ -10,6 +10,7 @@ const REVEALING: PosterRoundView = {
   imageUrl: '/poster-images/stage-4',
   stage: 4,
   revealMode: 'PIXELS',
+  fromTmdb: true,
   pointsNow: 34,
   answering: null,
   answeringTeam: null,

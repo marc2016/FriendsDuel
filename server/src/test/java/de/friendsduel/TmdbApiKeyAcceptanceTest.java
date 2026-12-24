@@ -2,11 +2,12 @@ package de.friendsduel;
 
 import static de.friendsduel.BrowserConnection.skipViews;
 import static de.friendsduel.RoomViews.contentOfRoundIn;
-import static de.friendsduel.RoomViews.offeredRoundTypesIn;
+import static de.friendsduel.RoomViews.tmdbPostersOfferedIn;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import de.friendsduel.round.posterround.FakeTmdb;
+import de.friendsduel.round.posterround.TmdbSettings;
 import de.friendsduel.round.posterround.tmdb.MovieSelection;
 import java.util.List;
 import org.junit.jupiter.api.AfterAll;
@@ -53,7 +54,7 @@ class TmdbApiKeyAcceptanceTest {
   @LocalServerPort private int port;
 
   @Test
-  void aKeyAcceptedByTmdbIsShownAsSetAndMoviePostersAreOfferedFromNowOn() throws Exception {
+  void aKeyAcceptedByTmdbIsShownAsSetAndTmdbPostersAreOfferedFromNowOn() throws Exception {
     try (var siteAdmin = BrowserConnection.open(port);
         var anna = BrowserConnection.open(port)) {
       siteAdmin.signInAsSiteAdmin(SECRET);
@@ -62,12 +63,12 @@ class TmdbApiKeyAcceptanceTest {
 
       assertThat(settings.get("type").asString()).isEqualTo("siteSettingsView");
       assertThat(settings.get("tmdbApiKeySet").asBoolean()).isTrue();
-      assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna"))).contains("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.openRoomSeeingView("Anna"))).isTrue();
     }
   }
 
   @Test
-  void aKeyRejectedByTmdbIsRejectedWithTheReasonAndNeitherAKeyIsSetNorMoviePostersOffered()
+  void aKeyRejectedByTmdbIsRejectedWithTheReasonAndNeitherAKeyIsSetNorTmdbPostersOffered()
       throws Exception {
     try (var siteAdmin = BrowserConnection.open(port);
         var anna = BrowserConnection.open(port)) {
@@ -79,8 +80,7 @@ class TmdbApiKeyAcceptanceTest {
       assertThat(reply.get("message").asString())
           .isEqualTo("TMDB hat diesen Schlüssel nicht angenommen.");
       assertThat(siteAdmin.showSiteSettings().get("tmdbApiKeySet").asBoolean()).isFalse();
-      assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna")))
-          .doesNotContain("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.openRoomSeeingView("Anna"))).isFalse();
     }
   }
 
@@ -170,7 +170,7 @@ class TmdbApiKeyAcceptanceTest {
       assertThat(reply.get("message").asString())
           .isEqualTo("TMDB hat diesen Schlüssel nicht angenommen.");
       assertThat(siteAdmin.showSiteSettings().get("tmdbApiKeySet").asBoolean()).isTrue();
-      assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna"))).contains("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.openRoomSeeingView("Anna"))).isTrue();
       await().until(() -> TMDB.discoverQueries().size() == firstLoad + FULL_LOAD);
       assertThat(TMDB.discoverQueries().subList(firstLoad, firstLoad + FULL_LOAD))
           .allSatisfy(query -> assertThat(query).containsEntry("api_key", FakeTmdb.ACCEPTED_KEY));
@@ -178,7 +178,7 @@ class TmdbApiKeyAcceptanceTest {
   }
 
   @Test
-  void aRemovedKeyIsShownAsNoneAndMoviePostersAreNoLongerOfferedFromNowOn() throws Exception {
+  void aRemovedKeyIsShownAsNoneAndTmdbPostersAreNoLongerOfferedFromNowOn() throws Exception {
     try (var siteAdmin = BrowserConnection.open(port);
         var anna = BrowserConnection.open(port)) {
       siteAdmin.signInAsSiteAdmin(SECRET);
@@ -188,8 +188,7 @@ class TmdbApiKeyAcceptanceTest {
 
       assertThat(settings.get("type").asString()).isEqualTo("siteSettingsView");
       assertThat(settings.get("tmdbApiKeySet").asBoolean()).isFalse();
-      assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna")))
-          .doesNotContain("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.openRoomSeeingView("Anna"))).isFalse();
     }
   }
 
@@ -204,13 +203,13 @@ class TmdbApiKeyAcceptanceTest {
       await().until(() -> TMDB.discoverQueries().size() == firstLoad + FULL_LOAD);
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
-      anna.addPlaylistEntry("posterRound");
+      anna.addPlaylistEntry("posterRound", TmdbSettings.JSON);
       skipViews(2, anna);
       siteAdmin.skipEverythingSoFar();
 
       siteAdmin.removeTmdbApiKey();
 
-      assertThat(offeredRoundTypesIn(anna.nextView())).doesNotContain("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.nextView())).isFalse();
       anna.startEveningPastTheCard();
       assertThat(contentOfRoundIn(anna.nextViewOfARound()).get("phase").asString())
           .isEqualTo("unavailable");
@@ -233,8 +232,8 @@ class TmdbApiKeyAcceptanceTest {
       siteAdmin.saveTmdbApiKey(FakeTmdb.ACCEPTED_KEY);
       await().until(() -> TMDB.discoverQueries().size() == firstLoad + FULL_LOAD);
 
-      assertThat(offeredRoundTypesIn(anna.nextView())).contains("posterRound");
-      anna.addPlaylistEntry("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.nextView())).isTrue();
+      anna.addPlaylistEntry("posterRound", TmdbSettings.JSON);
       anna.nextView();
       anna.startEveningPastTheCard();
       JsonNode round = contentOfRoundIn(anna.nextViewOfARound());
@@ -244,7 +243,7 @@ class TmdbApiKeyAcceptanceTest {
   }
 
   @Test
-  void afterTheKeyIsRemovedMoviePostersLeaveTheSelectionOfAnOpenLobbyButStayInItsPlaylist()
+  void afterTheKeyIsRemovedTmdbPostersCanNoLongerBeChosenInAnOpenLobbyButStayInItsPlaylist()
       throws Exception {
     try (var siteAdmin = BrowserConnection.open(port);
         var anna = BrowserConnection.open(port);
@@ -254,14 +253,14 @@ class TmdbApiKeyAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextView();
-      anna.addPlaylistEntry("posterRound");
+      anna.addPlaylistEntry("posterRound", TmdbSettings.JSON);
       skipViews(1, anna, ben);
 
       siteAdmin.removeTmdbApiKey();
 
       for (var device : List.of(anna, ben)) {
         JsonNode view = device.nextView();
-        assertThat(offeredRoundTypesIn(view)).doesNotContain("posterRound");
+        assertThat(tmdbPostersOfferedIn(view)).isFalse();
         assertThat(view.get("playlist").findValuesAsString("roundType"))
             .containsExactly("posterRound");
       }

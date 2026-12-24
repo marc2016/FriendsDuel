@@ -19,6 +19,7 @@ const REVEALING: PosterRoundView = {
   imageUrl: '/poster-images/stage-4',
   stage: 4,
   revealMode: 'PIXELS',
+  fromTmdb: true,
   pointsNow: 34,
   answering: null,
   answeringTeam: null,
@@ -71,6 +72,7 @@ const DEFAULTS: PosterRoundSettings = {
   movies: 'POPULAR',
   decade: null,
   genre: null,
+  source: 'TMDB',
 }
 
 describe('posterRound', () => {
@@ -84,7 +86,7 @@ describe('posterRound', () => {
     expect(posterRound.summary(DEFAULTS)).toBe('5 Plakate · verpixelt · populäre Filme')
     expect(
       posterRound.summary({ ...DEFAULTS, reveal: 'TILES', movies: 'DECADE', decade: 1980 }),
-    ).toBe('5 Plakate · Kacheln · 1980er')
+    ).toBe('5 Plakate · Quadrat für Quadrat · 1980er')
   })
 
   it('speaks of a single poster', () => {
@@ -132,7 +134,7 @@ describe('posterRound', () => {
     const user = userEvent.setup()
     const onChange = renderSettings(DEFAULTS)
 
-    await user.selectOptions(screen.getByLabelText('Aufdecken'), 'Kacheln')
+    await user.selectOptions(screen.getByLabelText('Aufdecken'), 'Quadrat für Quadrat')
     await user.click(screen.getByLabelText('Hilfe mit Titeln'))
 
     expect(onChange).toHaveBeenCalledWith({ ...DEFAULTS, reveal: 'TILES' })
@@ -548,7 +550,7 @@ describe('posterRound', () => {
               id: 'posterRound',
               name: 'Filmplakate',
               defaultSettings: DEFAULTS,
-              settingsChoices: null,
+              settingsChoices: { tmdb: true },
               offered: true,
               notOfferedReason: null,
               description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
@@ -585,6 +587,62 @@ describe('posterRound', () => {
     )
   })
 
+  describe('with our own posters', () => {
+    const OWN: PosterRoundSettings = { ...DEFAULTS, reveal: 'TILES', source: 'OWN' }
+
+    it('sums up an entry as posters of our own, revealed square by square', () => {
+      expect(posterRound.summary(OWN)).toBe('5 Plakate · Quadrat für Quadrat · eigene Plakate')
+    })
+
+    it('neither names TMDB nor offers it while there is no key', () => {
+      renderSettings(OWN, vi.fn(), false)
+
+      expect(screen.queryByText(TMDB_NOTE)).toBeNull()
+      expect(screen.queryByLabelText('Plakate')).toBeNull()
+      expect(screen.getByLabelText('Filmauswahl')).toHaveDisplayValue('Alle Filme')
+    })
+
+    it('lets the room admin switch to the posters of TMDB once there is a key', async () => {
+      const onChange = renderSettings(OWN)
+
+      await userEvent.selectOptions(screen.getByLabelText('Plakate'), 'Echte Plakate von TMDB')
+
+      expect(onChange).toHaveBeenCalledWith({ ...OWN, source: 'TMDB' })
+    })
+
+    it('still lets an entry with posters of TMDB switch to our own after the key is gone', async () => {
+      const onChange = renderSettings(DEFAULTS, vi.fn(), false)
+
+      await userEvent.selectOptions(screen.getByLabelText('Plakate'), 'Eigene Pixel-Plakate')
+
+      expect(onChange).toHaveBeenCalledWith({ ...DEFAULTS, source: 'OWN' })
+    })
+
+    it('offers no war movies, since none of our posters shows one', () => {
+      renderSettings({ ...OWN, movies: 'GENRE', genre: 'COMEDY' })
+
+      expect(screen.getByRole('option', { name: 'Western' })).toBeInTheDocument()
+      expect(screen.queryByRole('option', { name: 'Kriegsfilm' })).toBeNull()
+    })
+
+    it('forgets the war movies of an entry that switches to our own posters', async () => {
+      const war: PosterRoundSettings = { ...DEFAULTS, movies: 'GENRE', genre: 'WAR' }
+      const onChange = renderSettings(war)
+
+      await userEvent.selectOptions(screen.getByLabelText('Plakate'), 'Eigene Pixel-Plakate')
+
+      expect(onChange).toHaveBeenCalledWith({ ...war, source: 'OWN', genre: null })
+    })
+
+    it('names TMDB neither on the phone nor on the screen', () => {
+      const own = view({ fromTmdb: false })
+      render(<posterRound.PhoneView content={own} allowedActions={[]} act={vi.fn()} />)
+      render(<posterRound.SpectatorView content={own} />)
+
+      expect(screen.queryByText(TMDB_NOTE)).toBeNull()
+    })
+  })
+
   describe('avatarCues', () => {
     const cuesFor = (effect: PosterRoundEffectUnion) => posterRound.avatarCues?.(effect)
 
@@ -611,13 +669,13 @@ describe('posterRound', () => {
   })
 })
 
-function renderSettings(settings: PosterRoundSettings, onChange = vi.fn()) {
+function renderSettings(settings: PosterRoundSettings, onChange = vi.fn(), tmdb = true) {
   render(
     <posterRound.SettingsFields
       settings={settings}
       onChange={onChange}
       idPrefix="entry-0"
-      choices={null}
+      choices={{ tmdb }}
     />,
   )
   return onChange

@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import de.friendsduel.round.posterround.FakeTmdb;
+import de.friendsduel.round.posterround.TmdbSettings;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -203,7 +204,7 @@ class PosterRoundRevealAcceptanceTest {
     await().until(() -> TMDB.discoverQueries().size() > 3);
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
-    anna.addPlaylistEntry("posterRound");
+    anna.addPlaylistEntry("posterRound", TmdbSettings.JSON);
     return code;
   }
 

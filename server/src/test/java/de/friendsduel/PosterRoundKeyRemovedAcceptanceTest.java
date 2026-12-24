@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import de.friendsduel.round.posterround.FakeTmdb;
+import de.friendsduel.round.posterround.TmdbSettings;
 import de.friendsduel.round.posterround.tmdb.MovieSelection;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -104,7 +105,7 @@ class PosterRoundKeyRemovedAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       screen.watchRoom(code);
-      anna.addPlaylistEntry("posterRound");
+      anna.addPlaylistEntry("posterRound", TmdbSettings.JSON);
       siteAdmin.signInAsSiteAdmin(SECRET);
       siteAdmin.skipEverythingSoFar();
       siteAdmin.removeTmdbApiKey();

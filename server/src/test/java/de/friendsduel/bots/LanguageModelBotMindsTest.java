@@ -3,10 +3,13 @@ package de.friendsduel.bots;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.sun.net.httpserver.HttpServer;
+import de.friendsduel.bots.LanguageModelClient.KeyCheck;
 import de.friendsduel.room.BotLevel;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotQuestion;
 import de.friendsduel.round.BotThoughtArrived;
 import de.friendsduel.siteadmin.InMemorySiteSettingsStore;
+import de.friendsduel.siteadmin.LanguageModel;
 import de.friendsduel.siteadmin.SiteSettings;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -22,7 +25,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class LanguageModelBotMindTest {
+class LanguageModelBotMindsTest {
 
   private static final BotQuestion QUESTION =
       new BotQuestion(BotLevel.QUIZ_ACE, "Wer bin ich?", "Du bist dran.", "Stelle eine Frage.");
@@ -35,6 +38,7 @@ class LanguageModelBotMindTest {
   private final AtomicInteger status = new AtomicInteger(200);
   private HttpServer server;
   private SiteSettings settings;
+  private RoomAiKeys roomKeys;
 
   @BeforeEach
   void startFakeModel() throws IOException {
@@ -88,12 +92,25 @@ class LanguageModelBotMindTest {
     return "http://127.0.0.1:" + server.getAddress().getPort() + "/v1";
   }
 
-  private LanguageModelBotMind mind(int dailyRequests) {
-    return new LanguageModelBotMind(
+  private BotMind mind(int dailyRequests) {
+    return minds(dailyRequests).ofSite();
+  }
+
+  private LanguageModelBotMinds minds(int dailyRequests) {
+    return new LanguageModelBotMinds(
         settings,
+        roomKeys(),
+        new LanguageModelClient(),
         published::add,
         Clock.fixed(Instant.parse("2026-12-19T12:00:00Z"), ZoneOffset.UTC),
         dailyRequests);
+  }
+
+  private RoomAiKeys roomKeys() {
+    if (roomKeys == null) {
+      roomKeys = new RoomAiKeys(new InMemoryRoomAiKeyStore(), url());
+    }
+    return roomKeys;
   }
 
   private void setUpModel(String key) {
@@ -104,11 +121,12 @@ class LanguageModelBotMindTest {
 
   @Test
   void withoutASetUpModelOrWithTheSwitchOffNoBotThinksAndNothingIsAsked() {
-    LanguageModelBotMind mind = mind(10);
+    BotMind mind = mind(10);
     assertThat(mind.available()).isFalse();
     assertThat(mind.thought(QUESTION)).isEmpty();
 
     settings.saveLanguageModel(url(), "kleines-modell", "");
+    mind = mind(10);
     assertThat(mind.available()).isFalse();
     assertThat(mind.thought(QUESTION)).isEmpty();
     assertThat(requests).hasValue(0);
@@ -117,7 +135,7 @@ class LanguageModelBotMindTest {
   @Test
   void aQuestionGoesOutOnceAndItsReplyIsKeptAndAnnounced() {
     setUpModel("geheim");
-    LanguageModelBotMind mind = mind(10);
+    BotMind mind = mind(10);
 
     assertThat(mind.available()).isTrue();
     assertThat(mind.thought(QUESTION)).isEmpty();
@@ -136,19 +154,19 @@ class LanguageModelBotMindTest {
   @Test
   void withoutAKeyAPlaceholderGoesOutForEndpointsThatNeedNone() {
     setUpModel("");
-    LanguageModelBotMind mind = mind(10);
+    BotMind mind = mind(10);
 
     mind.thought(QUESTION);
     waitUntil(() -> requests.get() == 1 && lastBody.get() != null);
 
-    assertThat(lastAuthorization.get()).isEqualTo("Bearer " + LanguageModelBotMind.NO_KEY);
+    assertThat(lastAuthorization.get()).isEqualTo("Bearer " + LanguageModelClient.NO_KEY);
   }
 
   @Test
   void aFailedOrUnsuitableReplyIsDroppedAndNotAnnounced() throws InterruptedException {
     setUpModel("");
     status.set(500);
-    LanguageModelBotMind mind = mind(10);
+    BotMind mind = mind(10);
     mind.thought(QUESTION);
     waitUntil(() -> requests.get() == 1);
 
@@ -167,7 +185,7 @@ class LanguageModelBotMindTest {
   @Test
   void beyondTheDailyLimitNoQuestionGoesOut() {
     setUpModel("");
-    LanguageModelBotMind mind = mind(1);
+    BotMind mind = mind(1);
 
     mind.thought(QUESTION);
     mind.thought(new BotQuestion(BotLevel.JOKER, "a", "b", "c"));
@@ -175,5 +193,76 @@ class LanguageModelBotMindTest {
     waitUntil(() -> requests.get() == 1);
 
     assertThat(requests).hasValue(1);
+  }
+
+  @Test
+  void aRoomWithItsOwnKeyThinksWithItAndSharesNoReplyWithOtherRooms() {
+    setUpModel("site-key");
+    roomKeys().save("ABCDE", AiProvider.MISTRAL, "room-model", "room-key");
+    LanguageModelBotMinds minds = minds(10);
+
+    minds.ofRoom("ABCDE").thought(QUESTION);
+    waitUntil(() -> published.size() == 1);
+    assertThat(lastAuthorization.get()).isEqualTo("Bearer room-key");
+    assertThat(lastBody.get()).contains("room-model").doesNotContain("temperature");
+    assertThat(minds.ofRoom("FGHJK").thought(QUESTION)).isEmpty();
+    waitUntil(() -> published.size() == 2);
+
+    assertThat(lastAuthorization.get()).isEqualTo("Bearer site-key");
+    assertThat(minds.ofRoom("ABCDE").thought(QUESTION)).contains("Bin ich ein Tier?");
+    assertThat(requests).hasValue(2);
+  }
+
+  @Test
+  void aRoomWithItsOwnKeyThinksEvenIfTheSiteHasNoModel() {
+    roomKeys().save("ABCDE", AiProvider.OPENAI, "room-model", "room-key");
+    LanguageModelBotMinds minds = minds(10);
+
+    assertThat(minds.ofRoom("ABCDE").available()).isTrue();
+    assertThat(minds.ofRoom("FGHJK").available()).isFalse();
+    assertThat(minds.ofSite().available()).isFalse();
+  }
+
+  @Test
+  void theDailyLimitCountsEachRoomWithItsOwnKeyByItself() {
+    setUpModel("");
+    roomKeys().save("ABCDE", AiProvider.OPENAI, "room-model", "room-key");
+    LanguageModelBotMinds minds = minds(1);
+
+    minds.ofSite().thought(QUESTION);
+    waitUntil(() -> published.size() == 1);
+    minds.ofRoom("ABCDE").thought(QUESTION);
+
+    waitUntil(() -> published.size() == 2);
+  }
+
+  @Test
+  void theCheckOfAKeyTellsWhyItFailed() {
+    var client = new LanguageModelClient();
+    LanguageModel model = roomKeys().modelOf(AiProvider.OPENAI, "room-model", "room-key");
+
+    assertThat(client.check(model)).isEqualTo(KeyCheck.ACCEPTED);
+    status.set(401);
+    assertThat(client.check(model)).isEqualTo(KeyCheck.KEY_REJECTED);
+    status.set(400);
+    assertThat(client.check(model)).isEqualTo(KeyCheck.KEY_OR_MODEL_REJECTED);
+    status.set(429);
+    assertThat(client.check(model)).isEqualTo(KeyCheck.QUOTA_USED_UP);
+    status.set(500);
+    assertThat(client.check(model)).isEqualTo(KeyCheck.UNREACHABLE);
+    server.stop(0);
+    assertThat(client.check(model)).isEqualTo(KeyCheck.UNREACHABLE);
+  }
+
+  @Test
+  void theNewerNameOfTheTokenLimitGoesOnlyToOpenAi() {
+    assertThat(
+            LanguageModelClient.optionsFor(new LanguageModel(AiProvider.OPENAI.url(), "m", "k"))
+                .getMaxCompletionTokens())
+        .isPositive();
+    assertThat(
+            LanguageModelClient.optionsFor(new LanguageModel(AiProvider.MISTRAL.url(), "m", "k"))
+                .getMaxCompletionTokens())
+        .isNull();
   }
 }

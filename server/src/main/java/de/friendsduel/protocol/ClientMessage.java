@@ -66,10 +66,18 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = RemoveLanguageModel.class, name = "removeLanguageModel"),
   @JsonSubTypes.Type(value = SwitchThinkingBots.class, name = "switchThinkingBots"),
   @JsonSubTypes.Type(value = SwitchMusicQuiz.class, name = "switchMusicQuiz"),
+  @JsonSubTypes.Type(value = ShowAiProviders.class, name = "showAiProviders"),
+  @JsonSubTypes.Type(value = SaveAiKey.class, name = "saveAiKey"),
+  @JsonSubTypes.Type(value = UseAiProvider.class, name = "useAiProvider"),
+  @JsonSubTypes.Type(value = RemoveAiKey.class, name = "removeAiKey"),
   @JsonSubTypes.Type(value = SyncClock.class, name = "syncClock")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
+        ShowAiProviders,
+        SaveAiKey,
+        UseAiProvider,
+        RemoveAiKey,
         ShowGameCatalog,
         OpenQuickGame,
         FindRoom,

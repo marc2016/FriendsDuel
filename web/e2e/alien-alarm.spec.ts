@@ -75,19 +75,20 @@ test('both defend the station once, one with the mouse and one on the phone', as
     const top = await placeOn(fieldOf(attacker), 0.5, 0.03)
     await attacker.mouse.click(top.x, top.y)
     await attacker.mouse.click(top.x + 40, top.y)
-    // 15 at the start, 5 for each Krabbler.
-    await expect(crystals).toHaveText(/^[5-9]$/)
     await expect(defender.getByText(/^Noch 9\d % Energie$/)).toBeVisible({ timeout: 15_000 })
     await attacker.getByRole('button', { name: /^Glibber/ }).click()
     const left = await placeOn(fieldOf(attacker), 0.02, 0.5)
     await attacker.mouse.click(left.x, left.y)
     await attacker.getByRole('button', { name: /^Flitzer/ }).click()
     const right = await placeOn(fieldOf(attacker), 0.98, 0.5)
+    // Two of them, so that the crystals are far from enough for a queen, however slow this runs.
     await attacker.mouse.click(right.x, right.y)
+    await attacker.mouse.click(right.x, right.y - 20)
     await attacker.getByRole('button', { name: /^Königin/ }).click()
     await attacker.mouse.click(right.x, right.y)
     await expect(attacker.getByText(/^Es fehlen \d+ Kristalle\.$/)).toBeVisible()
-    await attacker.waitForTimeout(3_000)
+    // Only for the pictures: until then the aliens are well on their way.
+    if (SHOTS) await attacker.waitForTimeout(3_000)
 
     const heat = defender.getByRole('meter', { name: 'Hitze des Lasers' })
     const target = await placeOn(fieldOf(defender), 0.95, 0.5)

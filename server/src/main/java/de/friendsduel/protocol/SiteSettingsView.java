@@ -1,5 +1,6 @@
 package de.friendsduel.protocol;
 
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -13,5 +14,7 @@ public record SiteSettingsView(
     @Nullable String languageModelUrl,
     @Nullable String languageModelName,
     boolean languageModelKeySet,
-    boolean thinkingBotsEnabled)
+    boolean thinkingBotsEnabled,
+    boolean maintenance,
+    List<SiteGameView> games)
     implements ServerMessage {}

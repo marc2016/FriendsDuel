@@ -1,9 +1,14 @@
 package de.friendsduel.connection;
 
-import de.friendsduel.protocol.ServerMessage;
+import de.friendsduel.account.Accounts;
+import de.friendsduel.protocol.SiteAdminSignedOut;
 import de.friendsduel.room.RejectionException;
+import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomRegistry;
-import java.util.Set;
+import de.friendsduel.siteadmin.SiteAdmin;
+import java.util.Collection;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -21,25 +26,51 @@ class SiteAdmins implements AutoCloseable {
 
   private final RoomRegistry rooms;
   private final Participants participants;
-  private final Set<WebSocketSession> signedIn = ConcurrentHashMap.newKeySet();
+  private final Accounts accounts;
+  private final Map<WebSocketSession, SiteAdmin> signedIn = new ConcurrentHashMap<>();
   private final ExecutorService overviewSender =
       Executors.newSingleThreadExecutor(Thread.ofPlatform().daemon().factory());
   private final AtomicBoolean overviewDue = new AtomicBoolean();
 
-  SiteAdmins(RoomRegistry rooms, Participants participants) {
+  SiteAdmins(RoomRegistry rooms, Participants participants, Accounts accounts) {
     this.rooms = rooms;
     this.participants = participants;
+    this.accounts = accounts;
   }
 
-  void admit(WebSocketSession session) {
-    signedIn.add(session);
+  // Checked once more after signing in: a role taken away meanwhile finds the session here or not
+  // at all.
+  void admit(WebSocketSession session, SiteAdmin admin) {
+    signedIn.put(session, admin);
+    require(session);
     roomsChanged();
   }
 
-  void require(WebSocketSession session) {
-    if (!signedIn.contains(session)) {
+  // The role is looked up for every request, so that it ends the moment it is taken away.
+  SiteAdmin require(WebSocketSession session) {
+    SiteAdmin admin = signedIn.get(session);
+    if (admin != null && admin.account() != null && !accounts.isSuperAdmin(admin.account())) {
+      signedIn.remove(session);
+      admin = null;
+    }
+    if (admin == null) {
       throw new RejectionException("Das darf nur der Hauptadmin.");
     }
+    return admin;
+  }
+
+  void signOut(WebSocketSession session) {
+    dismiss(session);
+    participants.reply(session, new SiteAdminSignedOut());
+  }
+
+  /** Signs out every device on which the account uses the admin area. */
+  void endAccessOf(UUID account) {
+    signedIn.forEach((session, admin) -> {
+      if (account.equals(admin.account())) {
+        signOut(session);
+      }
+    });
   }
 
   void dismiss(WebSocketSession session) {
@@ -61,8 +92,9 @@ class SiteAdmins implements AutoCloseable {
   private void sendOverview() {
     overviewDue.set(false);
     try {
-      ServerMessage overview = RoomProjection.overviewOf(rooms.all());
-      signedIn.forEach(session -> participants.reply(session, overview));
+      Collection<Room> all = rooms.all();
+      signedIn.forEach((session, admin) ->
+          participants.reply(session, RoomProjection.overviewOf(all, admin.username())));
     } catch (RuntimeException failure) {
       LOG.error("The overview for site admins could not be sent", failure);
     }

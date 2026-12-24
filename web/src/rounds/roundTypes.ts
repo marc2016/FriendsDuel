@@ -39,6 +39,7 @@ import { museumNight } from '@/rounds/museumNight/museumNight'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
 import { pictureWhispers } from '@/rounds/pictureWhispers/pictureWhispers'
+import { timeline } from '@/rounds/timeline/timeline'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
@@ -204,6 +205,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   pixelRace,
   museumNight,
   pictureWhispers,
+  timeline,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

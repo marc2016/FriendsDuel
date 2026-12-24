@@ -34,6 +34,7 @@ const GAMES = {
   stackingTower: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
   hideAndSeek: { base: "#0c1030", ray: "#161c4a", star: "#ffd23f" },
   alienAlarm: { base: "#0b0a1e", ray: "#17163a", star: "#3fdc7a" },
+  sockHunt: { base: "#123a5e", ray: "#1a4c78", star: "#ffd23f" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 

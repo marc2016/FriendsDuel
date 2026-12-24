@@ -348,6 +348,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "sockHunt",
+    name: "Sockenjagd",
+    grid: fromRows([
+      "................",
+      "........NO......",
+      "WW......NO......",
+      "WWW..pppNOppp...",
+      ".WWW.pppNOppp...",
+      ".WWWWRRRRRRR....",
+      "..LWWRWWRWWR....",
+      "...LWRWKRWKR....",
+      ".....RRRRRRR....",
+      ".....RRRRRRRRR..",
+      ".....RRpRRpRRpp.",
+      ".....ppRRpRRppp.",
+      ".....ppRRpRRppp.",
+      "......RRRRRRRRR.",
+      "................",
+      "................",
+    ]),
+  },
+  {
     id: "pixelSnakes",
     name: "Pixel-Schlangen",
     grid: fromRows([

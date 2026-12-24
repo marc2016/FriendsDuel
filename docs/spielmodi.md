@@ -32,5 +32,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Pixel-Schlangen (#110)     | das Feld groß, die Spieler nach Länge                           | das Steuerkreuz, die eigene Farbe und Länge und das ganze Feld klein                   |
 | Versteckspiel (#236)       | ein Fenster je Sucher und die Karte, nie ein Versteck            | die Welt um die eigene Figur, der Steuerknüppel und die Kostüme oder „Erwischt!“       |
 | Alien-Alarm (#237)         | das ganze Feld mit Station, Lasern und Aliens                    | das ganze Feld klein, zum Verteidigen Steuerknüppel und Laser, zum Angreifen die Aliens|
+| Sockenjagd (#279)          | der ganze Hof mit allen Socken und Fadenkreuzen                  | der Hof um das eigene Fadenkreuz, Steuerknüppel, Wurfknopf und Klammern; Antippen wirft auch |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

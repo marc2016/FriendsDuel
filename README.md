@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Einundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Zweiundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -363,6 +363,23 @@ Einer sieht ein Ziel auf einer Skala, etwa zwischen „peinlich“ und „cool�
   <img src="docs/screenshots/same-wavelength/game/phone-hint.jpg" alt="Handy des Hinweisgebers: das Ziel auf der Skala und das Feld für den Hinweis" width="250">
   <img src="docs/screenshots/same-wavelength/game/phone-guess.jpg" alt="Handy eines Ratenden: die Skala, der eigene Zeiger als Regler und der Knopf Hier einloggen" width="250">
 </p>
+
+### Konfetti-Bombe
+
+Das einzige Spiel, bei dem beide Teams zusammenspielen: Einer sieht die Bombe, alle anderen haben die Anleitung. Entschärfen klappt nur, wenn ihr miteinander redet.
+
+- Vier Module in vier Minuten: Drähte, Zeichen, Knopf und Lichtfolge, jede Runde neu. Nach jedem Modul geht ein anderer an die Bombe.
+- Jeder Fehler kostet 20 Sekunden, beim dritten regnet es Konfetti.
+- Für jedes gelöste Modul bekommen beide Teams gleich viele Punkte. Online braucht ihr einen Anruf, damit ihr euch hört.
+
+![Konfetti-Bombe auf dem Fernseher: die Rückseite der Bombe mit Uhr, vier Lampen und den Fehlern](docs/screenshots/confetti-bomb/tv-defusing.png)
+
+<p>
+  <img src="docs/screenshots/confetti-bomb/phone-wires.png" alt="Handy an der Bombe: fünf Drähte und eine Nummer" width="250">
+  <img src="docs/screenshots/confetti-bomb/phone-manual-symbols.png" alt="Handy mit der Anleitung: zu jedem Zeichen eine Zahl" width="250">
+</p>
+
+![Die Bombe ist hochgegangen: Konfetti, dazu Vorderseite, Anleitung und Lösung](docs/screenshots/confetti-bomb/tv-confetti.png)
 
 ### Reaktionsrunde
 

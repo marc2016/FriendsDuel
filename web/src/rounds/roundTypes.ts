@@ -34,6 +34,7 @@ import { hideAndSeek } from '@/rounds/hideAndSeek/hideAndSeek'
 import { alienAlarm } from '@/rounds/alienAlarm/alienAlarm'
 import { sameWavelength } from '@/rounds/sameWavelength/sameWavelength'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
+import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
@@ -194,6 +195,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   hideAndSeek,
   alienAlarm,
   sameWavelength,
+  confettiBomb,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

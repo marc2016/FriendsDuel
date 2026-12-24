@@ -404,11 +404,11 @@ Ein Ort wird genannt, etwa eine Stadt, ein Berg oder ein Schloss, und alle steck
 - Wer höchstens 10 Kilometer entfernt ist, holt für sein Team einen Volltreffer-Bonus.
 - 743 Orte in sechs Paketen, von großen Städten über Berge und Seen bis zu lustigen Ortsnamen wie Elend und Lederhose und „Wo kommt das her?“.
 
-![Wo liegt das? auf dem Fernseher: die Deutschlandkarte mit allen Nadeln, der Flagge am gesuchten Ort und der Rangliste nach Kilometern](docs/screenshots/map-pin/tv-reveal.png)
+![Wo liegt das? auf dem Fernseher: die Deutschlandkarte mit allen Nadeln, der Flagge am gesuchten Ort und der Rangliste nach Kilometern](docs/screenshots/map-pin/tv-reveal.jpg)
 
 <p>
-  <img src="docs/screenshots/map-pin/phone-pinning.png" alt="Handy bei Wo liegt das?: der gesuchte Ort, die Karte mit der eigenen Nadel und der Knopf Hier liegt’s" width="250">
-  <img src="docs/screenshots/map-pin/phone-reveal.png" alt="Handy bei der Auflösung: die Karte mit allen Nadeln und die Rangliste nach Kilometern" width="250">
+  <img src="docs/screenshots/map-pin/phone-pinning.jpg" alt="Handy bei Wo liegt das?: der gesuchte Ort, die Karte mit der eigenen Nadel und der Knopf Hier liegt’s" width="250">
+  <img src="docs/screenshots/map-pin/phone-reveal.jpg" alt="Handy bei der Auflösung: die Karte mit allen Nadeln und die Rangliste nach Kilometern" width="250">
 </p>
 
 ### Reaktionsrunde

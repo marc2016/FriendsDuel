@@ -11,6 +11,7 @@ import de.friendsduel.protocol.AdminLogEntryView;
 import de.friendsduel.protocol.AdminLogView;
 import de.friendsduel.protocol.AnnouncementSent;
 import de.friendsduel.protocol.AppointRoomAdmin;
+import de.friendsduel.protocol.BeginReport;
 import de.friendsduel.protocol.BlockAccount;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.CancelVote;
@@ -46,6 +47,7 @@ import de.friendsduel.protocol.RemovePlayerFrom;
 import de.friendsduel.protocol.RemovePlaylistEntry;
 import de.friendsduel.protocol.RemoveTmdbApiKey;
 import de.friendsduel.protocol.RemovedFromRoom;
+import de.friendsduel.protocol.ReportReceived;
 import de.friendsduel.protocol.ResetPassword;
 import de.friendsduel.protocol.ResumeAccount;
 import de.friendsduel.protocol.ResumeMatch;
@@ -65,6 +67,7 @@ import de.friendsduel.protocol.SearchContent;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.SeatMovedAway;
 import de.friendsduel.protocol.SendAnnouncement;
+import de.friendsduel.protocol.SendReport;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetEveningOrder;
 import de.friendsduel.protocol.SetEveningPreview;
@@ -75,6 +78,7 @@ import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.SetShowAdvance;
 import de.friendsduel.protocol.SetSuperAdmin;
+import de.friendsduel.protocol.SettleReport;
 import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowAdminLog;
 import de.friendsduel.protocol.ShowAiProviders;
@@ -82,6 +86,7 @@ import de.friendsduel.protocol.ShowContentCatalogs;
 import de.friendsduel.protocol.ShowGameCatalog;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
+import de.friendsduel.protocol.ShowReports;
 import de.friendsduel.protocol.ShowServerStatus;
 import de.friendsduel.protocol.ShowSiteSettings;
 import de.friendsduel.protocol.ShowUsageStatistics;
@@ -189,6 +194,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final AdminLog adminLog;
   private final Usage usage;
   private final ServerStatus serverStatus;
+  private final ReportDesk reportDesk;
   private final ContentDesk contentDesk;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
@@ -216,6 +222,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       AdminLog adminLog,
       Usage usage,
       ServerStatus serverStatus,
+      ReportDesk reportDesk,
       ContentDesk contentDesk,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
@@ -242,6 +249,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.adminLog = adminLog;
     this.usage = usage;
     this.serverStatus = serverStatus;
+    this.reportDesk = reportDesk;
     this.contentDesk = contentDesk;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
@@ -326,6 +334,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       participants.vacateSeatStillHeldBy(session);
       participants.stopWatching(session);
       siteAdmins.dismiss(session);
+      reportDesk.forget(session);
       accountSessions.forget(session);
       participants.discardWriterOf(session);
     }
@@ -642,6 +651,33 @@ class RoomSocketHandler extends TextWebSocketHandler {
                             entry.at().toEpochMilli(), entry.actor(), entry.text()))
                     .toList()));
       }
+      case BeginReport beginReport ->
+          participants.reply(session, reportDesk.begin(session, participants.seatOf(session)));
+      case SendReport sendReport -> {
+        reportDesk.receive(session, participants.seatOf(session), sendReport);
+        participants.reply(session, new ReportReceived());
+      }
+      case ShowReports showReports -> {
+        siteAdmins.require(session);
+        participants.reply(session, reportDesk.view());
+      }
+      case SettleReport settleReport -> {
+        SiteAdmin admin = siteAdmins.require(session);
+        reportDesk.settle(settleReport.id(), settleReport.done(), admin);
+        adminLog.add(
+            admin,
+            "Meldung %d %s"
+                .formatted(
+                    settleReport.id(), settleReport.done() ? "erledigt" : "wieder geöffnet"));
+        participants.reply(session, reportDesk.view());
+      }
+      case ShowUsageStatistics showUsageStatistics -> {
+        siteAdmins.require(session);
+        participants.reply(
+            session,
+            StatsProjection.usageViewOf(
+                usage.ofTheLastDays(showUsageStatistics.days()), roundTypes));
+      }
       case ShowContentCatalogs showContentCatalogs -> {
         siteAdmins.require(session);
         participants.reply(session, contentDesk.catalogs());
@@ -662,13 +698,6 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case SaveContentEntry saveContentEntry -> {
         SiteAdmin admin = siteAdmins.require(session);
         participants.reply(session, contentDesk.save(admin, saveContentEntry));
-      }
-      case ShowUsageStatistics showUsageStatistics -> {
-        siteAdmins.require(session);
-        participants.reply(
-            session,
-            StatsProjection.usageViewOf(
-                usage.ofTheLastDays(showUsageStatistics.days()), roundTypes));
       }
       case SetSuperAdmin setSuperAdmin -> {
         SiteAdmin admin = siteAdmins.require(session);

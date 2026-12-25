@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { ReportFlag } from '@/components/ReportProblem'
 import { invitationLink } from '@/lib/invitation'
 import { cn } from '@/lib/utils'
 
@@ -102,15 +103,18 @@ export function useTypingInAField() {
   return typing
 }
 
-/** The right end of the bar: link and code of the room, so that latecomers can still join. */
+/** The right end of the bar: link and code of the room for latecomers, and the way to report a problem. */
 export function FooterInvitation({ code }: { code: string }) {
   return (
-    <section aria-label="Mitspieler einladen" className="flex items-center gap-4">
-      <p className="flex flex-col items-end text-sm leading-tight">
-        <span>Mitspieler einladen</span>
-        <span className="invitation-link select-all">{invitationLink(code)}</span>
-      </p>
-      <p className="show-number font-display text-3xl tracking-widest text-gold">{code}</p>
-    </section>
+    <div className="flex items-center gap-4">
+      <ReportFlag />
+      <section aria-label="Mitspieler einladen" className="flex items-center gap-4">
+        <p className="flex flex-col items-end text-sm leading-tight">
+          <span>Mitspieler einladen</span>
+          <span className="invitation-link select-all">{invitationLink(code)}</span>
+        </p>
+        <p className="show-number font-display text-3xl tracking-widest text-gold">{code}</p>
+      </section>
+    </div>
   )
 }

@@ -65,7 +65,9 @@ test('when the room admin pauses, every screen shows the talk show corner, and a
   }
   await shot(television, 'tv-break-walk-over')
   await expect(breakOf(ben).getByText('Anna macht gleich weiter.')).toBeVisible()
-  await expect(breakOf(ben).getByRole('button')).toHaveCount(0)
+  // Reporting a problem is all that he can do (issue 343).
+  await expect(breakOf(ben).getByRole('button')).toHaveCount(1)
+  await expect(breakOf(ben).getByRole('button', { name: /^(Menü|Problem melden)$/ })).toBeVisible()
   await expect(field).toBeHidden()
   const seats = (page: Page) => page.getByRole('list', { name: 'Auf den Sofas' })
   await expect(seats(television).getByRole('listitem')).toHaveText(['Anna', 'Ben', 'Cleo'])

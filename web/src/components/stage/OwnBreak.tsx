@@ -1,6 +1,7 @@
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { FooterInvitation } from '@/components/FooterBar'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
+import { ReportMenu } from '@/components/ReportProblem'
 import { BreakScene } from '@/components/stage/BreakScene'
 import type { PauseView, RoomView } from '@/generated/messages'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
@@ -30,10 +31,14 @@ export function OwnBreak({
       ownTeam={ownTeamIn(room)}
       bar={
         <div className="footer-bar break-bar" data-admin={admin || undefined}>
-          {admin && (
+          {admin ? (
             <AdminBar room={room} controls={interventions} problem={problem}>
               <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
             </AdminBar>
+          ) : (
+            <div className="md:hidden">
+              <ReportMenu />
+            </div>
           )}
           <div className="ml-auto hidden md:block">
             <FooterInvitation code={room.code} />

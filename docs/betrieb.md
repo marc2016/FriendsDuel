@@ -269,6 +269,8 @@ Vor einem Neustart oder Update:
 2. Eine Durchsage an alle Räume schicken, etwa „Um 23 Uhr startet der Server kurz neu.“ Auf Handys bleibt sie, bis jemand sie schließt, auf Fernsehern eine halbe Minute.
 3. Neu starten und den Wartungsmodus wieder ausschalten. Er übersteht den Neustart und schaltet sich nicht von selbst aus.
 
+Der Abschnitt „Meldungen“ sammelt, was Spieler über „Problem melden“ schicken: Art, Text, Spiel, die Frage mit ihrer Nummer im Katalog, Spitzname, Raum, Gerät und Version. Am Menüpunkt steht die Zahl der offenen Meldungen. Die Frage einer laufenden Runde bleibt bis zu ihrem Ende verdeckt. „Eintrag bearbeiten“ öffnet die Frage unter „Inhalte“. „Als erledigt markieren“ räumt eine Meldung weg, „Wieder öffnen“ holt sie zurück; erledigte Meldungen löscht der Server nach 90 Tagen, sobald die nächste Meldung kommt oder jemand den Admin-Bereich öffnet, offene nie. Gezeigt werden je die neuesten 200. Je Raum nimmt er höchstens 20 Meldungen in einer Stunde an.
+
 Der Abschnitt „Statistik“ zeigt für die letzten 7, 30 oder 90 Tage, wie viele Räume und Spieler es je Tag gab und wie oft jedes Spiel zu Ende gespielt, übersprungen oder abgebrochen wurde. Tage gelten nach deutscher Zeit. Gezählt wird ab dem Update, das die Statistik mitbringt; Räume und Spiele von davor fehlen. Die Tabellen `usage_rooms` und `usage_games` enthalten keine Spitznamen, Konten oder Raum-Codes und werden nicht automatisch geleert.
 
 Der Abschnitt „Protokoll“ zeigt alle Eingriffe der letzten 90 Tage mit Zeitpunkt und Benutzername, bei einer Anmeldung mit dem Geheimnis steht dort „Geheimnis“. Passwörter und Schlüssel stehen nie darin.

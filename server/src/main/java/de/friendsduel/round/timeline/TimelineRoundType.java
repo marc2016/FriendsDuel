@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -300,6 +301,15 @@ class TimelineRoundType implements RoundType<TimelineSettings, Timeline> {
     return state.phase() instanceof Revealing revealing
         ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(Timeline state, Nickname player) {
+    return CatalogEntry.at(
+        state.deck(),
+        state.current(),
+        card ->
+            new CatalogEntry(card.id(), card.title() + " " + card.event() + ": " + card.year()));
   }
 
   @Override

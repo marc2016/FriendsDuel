@@ -1,6 +1,7 @@
 import { EveningLead } from '@/components/wheel/EveningLead'
 import { useCallback, useEffect, useState } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
+import { ReportDialog } from '@/components/ReportDialog'
 import { RoomAccountField } from '@/components/RoomAccountField'
 import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { OwnBreak } from '@/components/stage/OwnBreak'
@@ -11,6 +12,7 @@ import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { RedCarpetIntro } from '@/looks/redCarpet/RedCarpetIntro'
 import { EntrancesContext } from '@/connection/entrances'
 import { RoomPlayersContext, roomPlayersOf } from '@/connection/roomPlayers'
+import { ReportProblemContext } from '@/connection/problemReports'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
@@ -58,8 +60,8 @@ function AdminArea() {
         siteSettings={admin.siteSettings}
         serverStatus={admin.serverStatus}
         adminLog={admin.adminLog}
-        content={admin.content}
         usage={admin.usage}
+        content={admin.content}
         announcedTo={admin.announcedTo}
         onDismissProblem={admin.dismissProblem}
         onSignIn={admin.signIn}
@@ -88,6 +90,9 @@ function AdminArea() {
         onRemoveLanguageModel={admin.removeLanguageModel}
         onSwitchThinkingBots={admin.switchThinkingBots}
         onShowAdminLog={admin.showAdminLog}
+        reports={admin.reports}
+        onShowReports={admin.showReports}
+        onSettleReport={admin.settleReport}
         onShowUsage={admin.showUsage}
       />
     </LookOfTheScreen>
@@ -183,6 +188,8 @@ function PlayerAndSpectatorScreens({
     games,
     aiProviders,
     checkingAiKey,
+    report,
+    closeReport,
     showGameCatalog,
     dismissProblem,
     send,
@@ -191,6 +198,7 @@ function PlayerAndSpectatorScreens({
   const library = useLibraryPlace()
   const [libraryFilter, setLibraryFilter] = useState(NO_FILTER)
   const showAiProviders = useCallback(() => send({ type: 'showAiProviders' }), [send])
+  const reportProblem = useCallback(() => send({ type: 'beginReport' }), [send])
   const phase = room?.phase
   useFullGameAreaWhile(phase === 'ROUND' || phase === 'ROUND_BREAK')
   const standings = useStandings(room ?? undefined)
@@ -253,7 +261,7 @@ function PlayerAndSpectatorScreens({
                   standings={standings}
                 />
               ) : (
-                <>
+                <ReportProblemContext value={reportProblem}>
                   {/* The page of the game stays below the break, so that no input is lost. */}
                   <div inert={pause !== undefined} className={pause && 'invisible'}>
                     {pageRoom.phase === 'LOBBY' && (
@@ -331,7 +339,18 @@ function PlayerAndSpectatorScreens({
                       problem={problem}
                     />
                   )}
-                </>
+                  {report && (
+                    <ReportDialog
+                      aboutContent={report.aboutContent}
+                      received={report.received}
+                      problem={report.problem ?? problem}
+                      onSend={(kind, text, device) =>
+                        send({ type: 'sendReport', kind, text, device })
+                      }
+                      onClose={closeReport}
+                    />
+                  )}
+                </ReportProblemContext>
               )}
               <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
               {siteAdminNotice && (

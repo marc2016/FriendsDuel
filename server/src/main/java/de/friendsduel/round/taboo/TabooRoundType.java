@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -33,6 +34,7 @@ import de.friendsduel.round.taboo.TabooPhase.Closing;
 import de.friendsduel.round.taboo.TabooPhase.Explaining;
 import de.friendsduel.round.taboo.TabooPhase.Over;
 import de.friendsduel.round.taboo.TabooPhase.Ready;
+import de.friendsduel.taboo.ForbiddenWord;
 import de.friendsduel.taboo.TabooCard;
 import de.friendsduel.taboo.TabooCatalog;
 import de.friendsduel.taboo.TabooPack;
@@ -457,6 +459,28 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
     return state.phase() instanceof Closing closing
         ? Optional.of(closing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(Taboo state, Nickname player) {
+    // Cards change within seconds, so the one meant may be gone: all cards of the turn, latest
+    // first.
+    TabooPreviousTurn previous = state.previousTurn();
+    int done =
+        state.phase() instanceof TabooPhase.Explaining || previous == null
+            ? state.doneCards().size()
+            : previous.cards().size();
+    int from = Math.max(0, state.nextCard() - done - 1);
+    return state.deck().subList(from, state.nextCard()).reversed().stream()
+        .map(card ->
+            new CatalogEntry(
+                card.id(),
+                card.term()
+                    + " Verboten: "
+                    + card.forbidden().stream()
+                        .map(ForbiddenWord::word)
+                        .collect(Collectors.joining(", "))))
+        .toList();
   }
 
   @Override

@@ -12,6 +12,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -276,10 +277,7 @@ class MoviePoolTest {
     MoviePool pool = loadedPool();
 
     assertThat(pool.pick(POPULAR, 5, 1)).hasSize(5);
-    // The pool loads on the thread of the test; others may still be writing for an earlier test.
-    String ownThread = " " + Thread.currentThread().getName() + "]";
-    assertThat(log.getAll().lines().filter(line -> line.contains(ownThread)))
-        .noneMatch(line -> line.contains("TMDB failed"));
+    assertThat(linesOfThisTest(log)).noneMatch(line -> line.contains("TMDB failed"));
   }
 
   @Test
@@ -386,7 +384,7 @@ class MoviePoolTest {
 
     assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
     assertThat(tmdb.discoverQueries()).isEmpty();
-    assertThat(log).doesNotContain("TMDB");
+    assertThat(linesOfThisTest(log)).noneMatch(line -> line.contains("TMDB"));
   }
 
   @Test
@@ -419,7 +417,7 @@ class MoviePoolTest {
     time.advanceBy(Duration.ofHours(25));
     assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
     assertThat(tmdb.discoverQueries()).hasSize(requestsBefore);
-    assertThat(log).doesNotContain("no movies loaded");
+    assertThat(linesOfThisTest(log)).noneMatch(line -> line.contains("no movies loaded"));
   }
 
   @Test
@@ -500,5 +498,11 @@ class MoviePoolTest {
 
   private MoviePool loadedPool() {
     return MoviePools.loadedFrom(tmdb, time);
+  }
+
+  // The pool loads on the thread of the test; others may still be writing for an earlier test.
+  private static Stream<String> linesOfThisTest(CapturedOutput log) {
+    String ownThread = " " + Thread.currentThread().getName() + "]";
+    return log.getAll().lines().filter(line -> line.contains(ownThread));
   }
 }

@@ -11,6 +11,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -469,6 +470,15 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
     return state.phase() instanceof Revealing revealing
         ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(DrawingGuess state, Nickname player) {
+    return CatalogEntry.at(
+        state.pictures(),
+        // Once the round is over, the index stands behind the last picture.
+        Math.min(state.pictureIndex(), state.pictures().size() - 1),
+        picture -> new CatalogEntry(picture.term().id(), picture.term().term()));
   }
 
   @Override

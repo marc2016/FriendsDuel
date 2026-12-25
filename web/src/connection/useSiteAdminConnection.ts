@@ -11,6 +11,7 @@ import type {
   AccountSummaryView,
   AdminLogEntryView,
   ClientMessageUnion,
+  ReportsView,
   RoomSummaryView,
   ServerMessageUnion,
   ServerStatusView,
@@ -32,6 +33,7 @@ export function useSiteAdminConnection() {
   const [signedInAs, setSignedInAs] = useState<string>()
   const [serverStatus, setServerStatus] = useState<ServerStatusView>()
   const [adminLog, setAdminLog] = useState<AdminLogEntryView[]>()
+  const [reports, setReports] = useState<ReportsView>()
   const [usage, setUsage] = useState<UsageStatisticsView>()
   const [announcedTo, setAnnouncedTo] = useState<number>()
   const [accounts, setAccounts] = useState<AccountSummaryView[]>()
@@ -58,6 +60,7 @@ export function useSiteAdminConnection() {
       setSiteSettings(undefined)
       setServerStatus(undefined)
       setAdminLog(undefined)
+      setReports(undefined)
       setUsage(undefined)
       setAnnouncedTo(undefined)
       forgetContent()
@@ -107,6 +110,8 @@ export function useSiteAdminConnection() {
           setServerStatus(message)
         } else if (message.type === 'adminLogView') {
           setAdminLog(message.entries)
+        } else if (message.type === 'reportsView') {
+          setReports(message)
         } else if (message.type === 'usageStatisticsView') {
           setUsage(message)
         } else if (message.type === 'announcementSent') {
@@ -174,6 +179,11 @@ export function useSiteAdminConnection() {
   }, [send])
   const showServerStatus = useCallback(() => refresh({ type: 'showServerStatus' }), [refresh])
   const showAdminLog = useCallback(() => refresh({ type: 'showAdminLog' }), [refresh])
+  const showReports = useCallback(() => refresh({ type: 'showReports' }), [refresh])
+  const settleReport = useCallback(
+    (id: number, done: boolean) => send({ type: 'settleReport', id, done }),
+    [send],
+  )
   const showUsage = useCallback(
     (days: number) => refresh({ type: 'showUsageStatistics', days }),
     [refresh],
@@ -280,6 +290,9 @@ export function useSiteAdminConnection() {
     showServerStatus,
     adminLog,
     showAdminLog,
+    reports,
+    showReports,
+    settleReport,
     usage,
     showUsage,
     announcedTo,

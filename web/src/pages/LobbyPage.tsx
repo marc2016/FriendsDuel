@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { FooterBar } from '@/components/FooterBar'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
+import { ReportFlag, ReportMenuButton } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { CopyLink, ShareLink } from '@/components/ShareLink'
@@ -101,6 +102,7 @@ export function LobbyPage({
                   kind={viewerIsAdmin ? 'admin' : 'player'}
                 >
                   {others}
+                  <ReportMenuButton />
                 </PhoneMenu>
               </div>
             )
@@ -135,7 +137,14 @@ export function LobbyPage({
             start
           )
         }
-        end={wide && <Invitation code={room.code} wide />}
+        end={
+          wide && (
+            <>
+              <ReportFlag />
+              <Invitation code={room.code} wide />
+            </>
+          )
+        }
       />
     </Stage>
   )

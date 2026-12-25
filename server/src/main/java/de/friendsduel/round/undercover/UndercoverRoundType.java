@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -485,6 +486,16 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
     return state.phase() instanceof UndercoverPhase.Revealing revealing
         ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(UndercoverRound state, Nickname player) {
+    Pass pass = state.pass();
+    return pass == null
+        ? List.of()
+        : List.of(
+            new CatalogEntry(
+                pass.pair().id(), pass.pair().civilian() + " / " + pass.pair().undercover()));
   }
 
   @Override

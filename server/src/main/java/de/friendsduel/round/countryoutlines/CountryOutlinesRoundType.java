@@ -10,6 +10,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -287,6 +288,12 @@ class CountryOutlinesRoundType implements RoundType<CountryOutlinesSettings, Cou
     return state.phase() instanceof Revealed revealed
         ? Optional.of(revealed.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(CountryOutlines state, Nickname player) {
+    return CatalogEntry.at(
+        state.entries(), state.current(), entry -> new CatalogEntry(entry.id(), entry.name()));
   }
 
   @Override

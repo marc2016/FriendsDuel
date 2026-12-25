@@ -95,7 +95,13 @@ sealed interface MusicQuiz {
   }
 
   @JsonTypeName("over")
-  record Over(Map<Team, Integer> points, boolean withoutSongs) implements MusicQuiz {}
+  record Over(Map<Team, Integer> points, boolean withoutSongs, @Nullable QuizSong last)
+      implements MusicQuiz {
+
+    Over(Map<Team, Integer> points, boolean withoutSongs) {
+      this(points, withoutSongs, null);
+    }
+  }
 
   @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
   @JsonSubTypes({

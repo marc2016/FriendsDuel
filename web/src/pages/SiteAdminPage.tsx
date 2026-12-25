@@ -5,12 +5,13 @@ import { Button } from '@/components/ui/button'
 import type {
   AccountSummaryView,
   AdminLogEntryView,
+  ReportsView,
   RoomSummaryView,
   ServerStatusView,
   SiteSettingsView,
   UsageStatisticsView,
 } from '@/generated/messages'
-import type { ContentDesk } from '@/connection/useContentDesk'
+import type { ContentAddress, ContentDesk } from '@/connection/useContentDesk'
 import { cn } from '@/lib/utils'
 import { Accounts, type AccountControls } from '@/pages/siteAdmin/Accounts'
 import { AdminLog } from '@/pages/siteAdmin/AdminLog'
@@ -18,13 +19,17 @@ import { Contents } from '@/pages/siteAdmin/Contents'
 import { Games, type GameControls } from '@/pages/siteAdmin/Games'
 import { Overview, type RoomControls } from '@/pages/siteAdmin/Overview'
 import { Notice } from '@/pages/siteAdmin/parts'
+import { Reports, type ReportControls } from '@/pages/siteAdmin/Reports'
 import { Server, type ServerControls } from '@/pages/siteAdmin/Server'
 import { Settings, type SettingsControls } from '@/pages/siteAdmin/Settings'
 import { SignIn } from '@/pages/siteAdmin/SignIn'
 import { Statistics } from '@/pages/siteAdmin/Statistics'
 
+const REPORTS_REFRESH_MILLIS = 15_000
+
 const AREAS = [
   'Übersicht',
+  'Meldungen',
   'Statistik',
   'Konten',
   'Spiele',
@@ -41,6 +46,7 @@ type SignedInProps = RoomControls &
   AccountControls &
   GameControls &
   ServerControls &
+  ReportControls &
   SettingsControls & {
     rooms: RoomSummaryView[]
     signedInAs?: string
@@ -58,9 +64,11 @@ type SignedInProps = RoomControls &
     announcedTo?: number
     adminLog?: AdminLogEntryView[]
     onShowAdminLog: () => void
-    content: ContentDesk
+    reports?: ReportsView
+    onShowReports: () => void
     usage?: UsageStatisticsView
     onShowUsage: (days: number) => void
+    content: ContentDesk
   }
 
 type SiteAdminPageProps = Omit<SignedInProps, 'rooms' | 'overviewCurrent'> & {
@@ -112,12 +120,15 @@ function SignedIn({
   announcedTo,
   adminLog,
   onShowAdminLog,
-  content,
+  reports,
+  onShowReports,
   usage,
   onShowUsage,
+  content,
   ...controls
 }: SignedInProps) {
   const [area, setArea] = useState<Area>('Übersicht')
+  const [openedEntry, setOpenedEntry] = useState<ContentAddress>()
   const [askedAbout, setAskedAbout] = useState<AskedAbout>()
   const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
   const [answeredSettings, setAnsweredSettings] = useState(siteSettings)
@@ -146,6 +157,13 @@ function SignedIn({
   useEffect(() => {
     if (overviewCurrent) onShowSiteSettings()
   }, [overviewCurrent, onShowSiteSettings])
+  // In every area, because the button of the reports tells how many are open.
+  useEffect(() => {
+    if (!overviewCurrent) return
+    onShowReports()
+    const refreshing = setInterval(onShowReports, REPORTS_REFRESH_MILLIS)
+    return () => clearInterval(refreshing)
+  }, [overviewCurrent, onShowReports])
 
   function askingAbout<Input extends unknown[]>(
     subject: AskedAbout | undefined,
@@ -181,6 +199,7 @@ function SignedIn({
               onClick={() => {
                 onDismissProblem()
                 setAskedAbout(undefined)
+                setOpenedEntry(undefined)
                 setArea(name)
               }}
               className={cn(
@@ -190,7 +209,7 @@ function SignedIn({
                   : 'bg-card text-card-foreground',
               )}
             >
-              {name}
+              {name === 'Meldungen' && reports?.open ? `${name} (${reports.open})` : name}
             </button>
           ))}
         </nav>
@@ -227,6 +246,18 @@ function SignedIn({
             onResumeRoom={controls.onResumeRoom}
           />
         )}
+        {area === 'Meldungen' && (
+          <Reports
+            reports={reports}
+            connected={overviewCurrent}
+            onSettleReport={controls.onSettleReport}
+            onEditEntry={(address) => {
+              onDismissProblem()
+              setOpenedEntry(address)
+              setArea('Inhalte')
+            }}
+          />
+        )}
         {area === 'Statistik' && (
           <Statistics usage={usage} connected={overviewCurrent} onShowUsage={onShowUsage} />
         )}
@@ -254,6 +285,7 @@ function SignedIn({
         {area === 'Inhalte' && (
           <Contents
             desk={content}
+            opened={openedEntry}
             connected={overviewCurrent}
             problem={problem}
             onDismissProblem={onDismissProblem}

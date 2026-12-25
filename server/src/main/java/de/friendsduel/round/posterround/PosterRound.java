@@ -171,5 +171,11 @@ sealed interface PosterRound {
   record Solved(Nickname player, Team team, int points) {}
 
   @JsonTypeName("over")
-  record Over(Map<Team, Integer> points, boolean withoutPosters) implements PosterRound {}
+  record Over(Map<Team, Integer> points, boolean withoutPosters, @Nullable Poster last)
+      implements PosterRound {
+
+    Over(Map<Team, Integer> points, boolean withoutPosters) {
+      this(points, withoutPosters, null);
+    }
+  }
 }

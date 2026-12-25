@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -348,6 +349,17 @@ class SameWavelengthRoundType implements RoundType<SameWavelengthSettings, SameW
     return state.phase() instanceof Revealed revealed
         ? Optional.of(revealed.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(SameWavelength state, Nickname player) {
+    WavelengthTurn turn = state.turn();
+    return turn == null
+        ? List.of()
+        : CatalogEntry.at(
+            state.scales(),
+            turn.slot(),
+            scale -> new CatalogEntry(scale.id(), scale.left() + " / " + scale.right()));
   }
 
   @Override

@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -451,6 +452,17 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
     return state.phase() instanceof Revealing revealing
         ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(WhoAmI state, Nickname player) {
+    return state.players().stream()
+        .filter(holder -> holder.termId() != null)
+        .map(holder ->
+            new CatalogEntry(
+                Objects.requireNonNull(holder.termId()),
+                holder.nickname().value() + ": " + holder.term()))
+        .toList();
   }
 
   @Override

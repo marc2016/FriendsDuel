@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
+import { ReportMenu, ReportMenuButton } from '@/components/ReportProblem'
 import { PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
@@ -31,15 +32,21 @@ export function ResultPage({
   const settings = viewerIsAdmin && (
     <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
   )
-  const corner =
-    wide || !settings ? (
-      accountField
-    ) : (
-      <div className="flex items-center justify-end gap-2">
-        {accountField}
-        <PhoneMenu kind="admin">{settings}</PhoneMenu>
-      </div>
-    )
+  const corner = wide ? (
+    accountField
+  ) : (
+    <div className="flex items-center justify-end gap-2">
+      {accountField}
+      {settings ? (
+        <PhoneMenu kind="admin">
+          {settings}
+          <ReportMenuButton />
+        </PhoneMenu>
+      ) : (
+        <ReportMenu />
+      )}
+    </div>
+  )
   return (
     <Stage backdrop={<StudioBackdrop room={room} calm shot="game" />}>
       <main

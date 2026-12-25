@@ -187,7 +187,10 @@ test('the site admin helps a stuck room: makes someone else room admin, pauses t
   await seatOfAnna.getByRole('button', { name: 'Entfernen' }).click()
   await seatOfAnna.getByRole('button', { name: 'Ja, entfernen' }).click()
 
-  await expect(anna.getByRole('status')).toHaveText('Du wurdest aus dem Raum entfernt.')
+  // The lobby and the note about Ben are status lines too, until the removal reaches her phone.
+  await expect(
+    anna.getByRole('status').filter({ hasText: 'Du wurdest aus dem Raum entfernt.' }),
+  ).toBeVisible({ timeout: 20_000 })
   await expect(seatOfAnna).toHaveCount(0)
   await openArea(siteAdmin, 'Protokoll')
   await expect(siteAdmin.getByRole('list', { name: 'Einträge' })).toContainText(

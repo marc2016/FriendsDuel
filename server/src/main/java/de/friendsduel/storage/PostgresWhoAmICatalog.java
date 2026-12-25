@@ -10,6 +10,7 @@ import de.friendsduel.whoami.WhoAmITerm;
 import de.friendsduel.whoami.WhoAmITermRules;
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -24,6 +25,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -41,19 +43,27 @@ class PostgresWhoAmICatalog implements WhoAmICatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final KeptForAWhile<List<WhoAmIPack>> packsKept;
   private final Map<StoredTerm, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
-  PostgresWhoAmICatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
-    this(jdbc, json, clock, new Random());
+  PostgresWhoAmICatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, @Value(KeptForAWhile.TIME) Duration kept) {
+    this(jdbc, json, clock, new Random(), kept);
   }
 
   PostgresWhoAmICatalog(JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random) {
+    this(jdbc, json, clock, random, Duration.ZERO);
+  }
+
+  private PostgresWhoAmICatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random, Duration kept) {
     this.jdbc = jdbc;
     this.json =
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+    this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
   }
 
   @Override
@@ -63,6 +73,10 @@ class PostgresWhoAmICatalog implements WhoAmICatalog {
 
   @Override
   public List<WhoAmIPack> allPacks() {
+    return packsKept.value();
+  }
+
+  private List<WhoAmIPack> readPacks() {
     Map<String, Long> selectableByPack =
         jdbc
             .sql(

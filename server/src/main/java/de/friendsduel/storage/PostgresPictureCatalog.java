@@ -8,6 +8,7 @@ import de.friendsduel.picture.PicturePack;
 import de.friendsduel.picture.PictureRules;
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -24,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -40,20 +42,28 @@ class PostgresPictureCatalog implements PictureCatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final KeptForAWhile<List<PicturePack>> packsKept;
   private final Map<StoredPicture, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
-  PostgresPictureCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
-    this(jdbc, json, clock, new Random());
+  PostgresPictureCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, @Value(KeptForAWhile.TIME) Duration kept) {
+    this(jdbc, json, clock, new Random(), kept);
   }
 
   PostgresPictureCatalog(JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random) {
+    this(jdbc, json, clock, random, Duration.ZERO);
+  }
+
+  private PostgresPictureCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random, Duration kept) {
     this.jdbc = jdbc;
     // Optional fields such as the author may be missing; required ones read as empty and then
     // fail the rules, so that a broken picture stays in the catalog but is never picked.
     this.json = json;
     this.clock = clock;
     this.random = random;
+    this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
   }
 
   @Override
@@ -63,6 +73,10 @@ class PostgresPictureCatalog implements PictureCatalog {
 
   @Override
   public List<PicturePack> allPacks() {
+    return packsKept.value();
+  }
+
+  private List<PicturePack> readPacks() {
     Map<String, Long> selectableByPack =
         jdbc
             .sql(

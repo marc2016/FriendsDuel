@@ -69,7 +69,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
         className="studio-field flex flex-col-reverse items-center gap-2 md:flex-row md:items-start"
         style={
           {
-            ...fieldSize((own.width * 1.5) / own.rows, others.length > 0 ? 11 : 3),
+            ...fieldSize((own.width * 1.5) / own.rows, others.length > 0 ? 13 : 5),
             '--own-ratio': own.width / own.rows,
           } as CSSProperties
         }

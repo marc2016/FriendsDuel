@@ -3,7 +3,7 @@ import { InBar } from '@/components/InBar'
 import { Button } from '@/components/ui/button'
 import { Problem } from '@/components/Problem'
 import type { DrawingGuessView } from '@/generated/messages'
-import { playersOf, roomAboveHeads } from '@/lib/roomAboveHeads'
+import { playersOf, roomAboveHeads, useFiguresShown } from '@/lib/roomAboveHeads'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
 import { fieldSize } from '@/rounds/fieldSize'
@@ -29,7 +29,8 @@ export function DrawingGuessPhoneView({
   teams = [],
 }: PhoneViewProps) {
   const wide = useWideScreen()
-  const guessesAboveHeads = wide && roomAboveHeads(playersOf(teams))
+  const figuresShown = useFiguresShown()
+  const guessesAboveHeads = figuresShown && roomAboveHeads(playersOf(teams))
   const view = content as DrawingGuessView
   // One line on a phone, so that the sheet keeps its size while guesses come in.
   const guesses = !guessesAboveHeads && (

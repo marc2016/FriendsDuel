@@ -19,17 +19,17 @@ type FooterBarProps = {
 export function FooterBar({ start, end }: FooterBarProps) {
   const bar = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState(0)
+  const shown = Boolean(start || end)
   const typing = useTypingInAField()
 
   useLayoutEffect(() => {
     const element = bar.current
-    if (!element) return
-    const measure = () => setHeight(element.offsetHeight)
+    const measure = () => setHeight(element?.offsetHeight ?? 0)
     measure()
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
-    observer?.observe(element)
+    if (element) observer?.observe(element)
     return () => observer?.disconnect()
-  }, [])
+  }, [shown])
 
   useLayoutEffect(() => {
     const root = document.documentElement
@@ -39,7 +39,7 @@ export function FooterBar({ start, end }: FooterBarProps) {
     }
   }, [height])
 
-  if (!start && !end) return null
+  if (!shown) return null
   return (
     <>
       <div aria-hidden="true" style={{ height }} />
@@ -55,11 +55,15 @@ export function FooterBar({ start, end }: FooterBarProps) {
         {/* The bar spans the window, its content the same width as the page above it (issue 208). */}
         <div className="mx-auto flex w-full max-w-md flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 md:max-w-7xl md:flex-nowrap md:px-8 md:py-3">
           {start && (
-            <div className="flex flex-wrap items-center gap-2 max-md:w-full md:min-w-0 md:gap-3">
+            <div className="footer-bar-start flex flex-wrap items-center gap-2 max-md:w-full md:min-w-0 md:gap-3">
               {start}
             </div>
           )}
-          {end && <div className="ml-auto hidden shrink-0 items-center gap-4 md:flex">{end}</div>}
+          {end && (
+            <div className="footer-bar-end ml-auto hidden shrink-0 items-center gap-4 md:flex">
+              {end}
+            </div>
+          )}
         </div>
       </div>
     </>

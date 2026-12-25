@@ -12,9 +12,14 @@ const LOOSEN_AFTER_MS = 300
  * playing (issue 287). It sets `data-fit` on the element to the loosest step that fits: at 0
  * everything is shown, each further step makes the decoration smaller or leaves it out. While the
  * keyboard is open, only what it leaves of the screen counts. The height that counts is published
- * as `--screen-height`.
+ * as `--screen-height`. A question on the full screen of a PC uses the same steps for the size of its
+ * text (issue 338). `layout` names what else decides on the room, so that a change measures anew.
  */
-export function useFitOnPhone(page: RefObject<HTMLElement | null>, active: boolean) {
+export function useFitOnPhone(
+  page: RefObject<HTMLElement | null>,
+  active: boolean,
+  layout?: unknown,
+) {
   useLayoutEffect(() => {
     const element = page.current
     if (!active || !element) return
@@ -27,7 +32,7 @@ export function useFitOnPhone(page: RefObject<HTMLElement | null>, active: boole
       step = next
       element.dataset.fit = String(next)
     }
-    const fits = () => element.offsetHeight <= Math.ceil(screenHeight())
+    const fits = () => element.offsetHeight + footerHeight() <= Math.ceil(screenHeight())
     const tighten = () => {
       while (!fits() && step < TIGHTEST_FIT) take(step + 1)
     }
@@ -68,7 +73,12 @@ export function useFitOnPhone(page: RefObject<HTMLElement | null>, active: boole
       element.style.removeProperty('--screen-height')
       delete element.dataset.fit
     }
-  }, [page, active])
+  }, [page, active, layout])
+}
+
+/** The height of the bar at the bottom of a large screen, see FooterBar. */
+function footerHeight() {
+  return parseFloat(document.documentElement.style.getPropertyValue('--footer-height')) || 0
 }
 
 /** The height a page has on this screen, without the keyboard and whatever a zoom hides. */

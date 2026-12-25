@@ -18,6 +18,12 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 - Geheimes (verdeckte Antworten, Vorschläge eines Teams) gehört nie auf den Hauptbildschirm.
 - **Am Handy wird im Spiel nie gescrollt** (#287), auch nicht bei Abstimmungen und Auflösungen, mit zehn Spielern und mit offener Tastatur. Geprüft wird ab 360 × 640. Nur Erklärungen, Lobby und Listen außerhalb des Spiels dürfen scrollen, wenn es nicht anders geht; der wichtigste Knopf bleibt dort immer sichtbar.
 
+### Vollbild (#338)
+
+- Der Knopf „Vollbild“ steht an der Studiowand (`StudioWall`), also in jedem Spiel und auf jedem Gerät. Teams, Studio und Raum-Code weichen dann, `main` trägt `data-full`. Ein iPhone bietet Webseiten keinen Vollbildmodus an, dort füllt die Wand das Fenster.
+- Spielfelder nehmen den Platz von selbst über `--field-room` ein; Fragen vergrößert `useFitOnPhone` am PC, so weit sie passen.
+- Was ein Spiel am großen Schirm nur über den Köpfen der Figuren zeigt, fehlt im Vollbild. Die Ansicht des Spielers fragt deshalb `useFiguresShown()` und zeigt es sonst auf der Wand.
+
 ### Damit ein Spiel ohne Scrollen auf das Handy passt
 
 - `TaskPanelMain` passt die Seite des Spielers von selbst an: Ist sie zu lang, setzt `useFitOnPhone` am `main` Schritt für Schritt `data-fit` von 1 bis 8, und die Regeln in `web/src/index.css` („Phones (issue 287)“) nehmen zuerst Schmuck, dann Punktestände weg und machen zuletzt alles kleiner. Was in einem neuen Spiel zuerst weichen soll, bekommt dort eine eigene Regel.

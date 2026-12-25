@@ -20,6 +20,7 @@ import { useRoundStarted } from '@/connection/entrances'
 import { ControlsSlot } from '@/components/InBar'
 import { NO_CONNECTION } from '@/connection/socket'
 import type { RoomView, RoundAction } from '@/generated/messages'
+import { useFullGameArea } from '@/lib/fullGameArea'
 import { spotlitIn, whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
@@ -56,6 +57,8 @@ export function MatchPage({
   const round = match.round!
   const roundStarted = useRoundStarted()
   const wide = useWideScreen()
+  // The wall fills the screen: the menu of the admin stands in its corner, the bar is for playing.
+  const full = useFullGameArea()
   const ownTeam = ownTeamIn(room)
   const viewerIsAdmin = viewerIn(room).admin
   const mayAnswer = round.allowedActions.includes('ANSWER')
@@ -63,7 +66,8 @@ export function MatchPage({
   const [sender, setSender] = useState<Sender>()
   const placeOfProblem = placeOf(sender, problem, round.allowedActions, viewerIsAdmin)
   const problemAt = (place: Place) => (placeOfProblem === place ? problem : undefined)
-  const platformProblem = problemAt('platform') ?? (wide ? undefined : problemAt('controls'))
+  const platformProblem =
+    problemAt('platform') ?? (wide && !full ? undefined : problemAt('controls'))
   const actInRoundView: Act = (action, input) => {
     // A figure sends twenty steps a second; the page needs to render anew only for a new sender.
     setSender((now) =>
@@ -165,7 +169,8 @@ export function MatchPage({
     <AdminBar
       room={room}
       controls={controlsSending(interventions)}
-      problem={wide ? problemAt('controls') : undefined}
+      problem={wide && !full ? problemAt('controls') : undefined}
+      compact={full}
     >
       <RoomSettingsMenu
         room={room}
@@ -177,15 +182,15 @@ export function MatchPage({
   const footer = (
     <FooterBar
       start={
-        wide && (taskInput || choices || adminBar) ? (
+        wide && (taskInput || choices || (adminBar && !full)) ? (
           <>
             {taskInput}
             {choices}
-            {adminBar}
+            {!full && adminBar}
           </>
         ) : undefined
       }
-      end={<FooterInvitation code={room.code} />}
+      end={!full && <FooterInvitation code={room.code} />}
     />
   )
 
@@ -200,7 +205,7 @@ export function MatchPage({
           timer={timer}
           atTurn={atTurn}
           input={!wide && taskInput}
-          corner={!wide && adminBar}
+          corner={(!wide || full) && adminBar}
         >
           <ControlsSlot value={controlsSlot}>
             <RoundPhoneView

@@ -2177,6 +2177,22 @@ describe('App', () => {
     expect(screen.getByTestId('round-start-band')).toHaveTextContent('RUNDE 1 von 1')
   })
 
+  it('shows the wave of a buzz even when the next view arrives before a slow device has drawn it', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    act(() => {
+      FakeWebSocket.latest.receive({
+        type: 'roundEffect',
+        roundType: 'testRound',
+        effect: { type: 'buzzed', player: 'Ben' },
+      })
+      FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN)
+    })
+
+    expect(screen.getByTestId('shockwave')).toBeInTheDocument()
+  })
+
   it('shows no band of the round start when the page is loaded again during the round', () => {
     render(<App />)
 

@@ -23,9 +23,13 @@ export function isShowMoment(message: ServerMessageUnion): message is ShowMoment
   return SHOW_MOMENT_TYPES.has(message.type)
 }
 
-/** Whether the moment belongs to the course of the evening, not to the type of the round. */
-export function isMomentOfTheShow(moment: ShowMoment) {
-  return moment.type !== 'roundEffect'
+// Effects of light steps that come many times a second and only add to the view: the next view
+// contains what they told.
+const CONTAINED_IN_THE_NEXT_VIEW: ReadonlySet<string> = new Set(['stroke', 'pointerMoved'])
+
+/** Whether something is lost if the next view empties the moment before the device has drawn it. */
+export function mustBeDrawn(moment: ShowMoment) {
+  return moment.type !== 'roundEffect' || !CONTAINED_IN_THE_NEXT_VIEW.has(moment.effect.type)
 }
 
 export type NumberedShowMoment = { id: number; moment: ShowMoment }

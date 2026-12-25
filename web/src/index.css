@@ -4,6 +4,8 @@
 @custom-variant wide-wall (@container round-view (min-aspect-ratio: 2/1));
 /* The wall of a television with 4:3, for example a tablet. */
 @custom-variant narrow-wall (@container round-view (max-aspect-ratio: 32/25));
+/* The wall beside up to four figures at the desks, too narrow for three columns with a square field. */
+@custom-variant tall-wall (@container round-view (max-aspect-ratio: 8/5));
 
 /* A window with little height, such as that of a small laptop. */
 @custom-variant low-window (@media (height < 50rem));

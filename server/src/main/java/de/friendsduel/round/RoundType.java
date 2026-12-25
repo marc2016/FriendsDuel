@@ -20,6 +20,9 @@ public interface RoundType<S extends Record, R> {
    */
   RoundTypePresentation presentation();
 
+  /** How hard the game is to get into; players filter the games by it. Required like the above. */
+  GameLevel level();
+
   default boolean offered() {
     return true;
   }

@@ -7,6 +7,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomStore;
 import de.friendsduel.room.SavedRoom;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -78,6 +79,11 @@ class LiveDrawingContractAcceptanceTest {
         @Override
         public String name() {
           return "Skizzenrunde";
+        }
+
+        @Override
+        public GameLevel level() {
+          return GameLevel.BEGINNER;
         }
 
         @Override

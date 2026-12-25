@@ -22,7 +22,7 @@ import {
 import { isMovement, tellMovement } from '@/connection/movements'
 import { scoresIn, type PreviousScores } from '@/connection/previousScores'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
-import { isMomentOfTheShow, isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
+import { isShowMoment, mustBeDrawn, type NumberedShowMoment } from '@/connection/showMoments'
 import {
   invitedRoomCode,
   leaveInvitationAddress,
@@ -104,7 +104,7 @@ export function useRoomConnection() {
   useEffect(() => {
     let givenUp = false
     let showMomentsSoFar = 0
-    let lastMomentOfTheShow = 0
+    let lastMomentToDraw = 0
     let siteAdminNoticesSoFar = 0
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
@@ -262,9 +262,9 @@ export function useRoomConnection() {
           leaveInvitationAddress()
           setInvitationPending(false)
         } else if (message.type === 'roomView') {
-          // A slow device may not have drawn yet what this view is about to empty. Only for the
-          // rare moments of the show: a round may send effects faster than such a device draws.
-          if (lastMomentOfTheShow > lastDrawnShowMoment.current) {
+          // A slow device may not have drawn yet what this view is about to empty. Effects that
+          // come faster than such a device draws are left out, or it would fall further behind.
+          if (lastMomentToDraw > lastDrawnShowMoment.current) {
             flushSync(() => setShowMoments((undrawn) => [...undrawn]))
           }
           watchUnanswered.current = false
@@ -285,8 +285,8 @@ export function useRoomConnection() {
           shownStage.current = stageOf(message)
         } else if (isShowMoment(message)) {
           const numbered = { id: ++showMomentsSoFar, moment: message }
-          if (isMomentOfTheShow(message)) {
-            lastMomentOfTheShow = numbered.id
+          if (mustBeDrawn(message)) {
+            lastMomentToDraw = numbered.id
           }
           setShowMoments((earlier) => [...earlier, numbered])
         } else if (message.type === 'waved') {

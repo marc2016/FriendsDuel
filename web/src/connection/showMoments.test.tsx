@@ -2,6 +2,7 @@ import { renderHook } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 import {
+  mustBeDrawn,
   ShowMomentsContext,
   useShowMomentsSinceView,
   type NumberedShowMoment,
@@ -32,5 +33,20 @@ describe('useShowMomentsSinceView', () => {
     const { result } = renderHook(() => useShowMomentsSinceView(isSketch), { wrapper })
 
     expect(result.current.map(({ id }) => id)).toEqual([1, 3])
+  })
+})
+
+describe('mustBeDrawn', () => {
+  const effect = (roundType: string, type: string) =>
+    ({ type: 'roundEffect', roundType, effect: { type } }) as ShowMoment
+
+  it('leaves out the effects that come many times a second and stand in the next view', () => {
+    expect(mustBeDrawn(effect('drawingGuess', 'stroke'))).toBe(false)
+    expect(mustBeDrawn(effect('sameWavelength', 'pointerMoved'))).toBe(false)
+  })
+
+  it('takes in every other effect and the moments of the show', () => {
+    expect(mustBeDrawn(effect('surveyBoard', 'struck'))).toBe(true)
+    expect(mustBeDrawn({ type: 'roundStarted', number: 1, count: 1 })).toBe(true)
   })
 })

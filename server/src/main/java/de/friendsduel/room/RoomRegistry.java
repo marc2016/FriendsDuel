@@ -23,28 +23,28 @@ public class RoomRegistry implements AutoCloseable {
   private final Supplier<String> codeSource;
   private final RoomStore store;
   private final Clock clock;
-  private final BeforeSaving beforeSaving;
+  private final List<RoomListener> listeners;
   private volatile boolean closed;
 
   public RoomRegistry(RoomStore store, Clock clock) {
-    this(store, clock, BeforeSaving.NOTHING);
+    this(store, clock, List.of());
   }
 
   @Autowired
-  public RoomRegistry(RoomStore store, Clock clock, BeforeSaving beforeSaving) {
-    this(RoomCode::random, store, clock, beforeSaving);
+  public RoomRegistry(RoomStore store, Clock clock, List<RoomListener> listeners) {
+    this(RoomCode::random, store, clock, listeners);
   }
 
   RoomRegistry(Supplier<String> codeSource, RoomStore store, Clock clock) {
-    this(codeSource, store, clock, BeforeSaving.NOTHING);
+    this(codeSource, store, clock, List.of());
   }
 
   private RoomRegistry(
-      Supplier<String> codeSource, RoomStore store, Clock clock, BeforeSaving beforeSaving) {
+      Supplier<String> codeSource, RoomStore store, Clock clock, List<RoomListener> listeners) {
     this.codeSource = codeSource;
     this.store = store;
     this.clock = clock;
-    this.beforeSaving = beforeSaving;
+    this.listeners = List.copyOf(listeners);
     for (SavedRoom saved : store.all()) {
       Room restored = saved.room().restartedAt(saved.savedAt(), clock.instant());
       roomsByCode.put(restored.code(), withTimesOfOldSaves(restored, saved.savedAt()));
@@ -84,6 +84,7 @@ public class RoomRegistry implements AutoCloseable {
                   .withShowAdvance(advance)
                   .withOpenedAndLastActiveAt(clock.instant()));
       if (!store.holds(room.code()) && roomsByCode.putIfAbsent(room.code(), room) == null) {
+        listeners.forEach(listener -> listener.opened(room));
         return saved(room);
       }
     }
@@ -116,7 +117,7 @@ public class RoomRegistry implements AutoCloseable {
     Room after =
         roomsByCode.compute(
             before.code(), (key, room) -> withActivityIfChanged(room, change.apply(room), now));
-    beforeSaving.changing(before, after);
+    listeners.forEach(listener -> listener.changing(before, after));
     return saved(after);
   }
 
@@ -129,7 +130,7 @@ public class RoomRegistry implements AutoCloseable {
     Room after =
         roomsByCode.compute(
             before.code(), (key, room) -> withActivityIfChanged(room, change.apply(room), now));
-    beforeSaving.changing(before, after);
+    listeners.forEach(listener -> listener.changing(before, after));
     return !closed && unsavedCodes.add(after.code());
   }
 
@@ -145,7 +146,10 @@ public class RoomRegistry implements AutoCloseable {
   }
 
   public void delete(String code) {
-    roomsByCode.remove(code);
+    Room deleted = roomsByCode.remove(code);
+    if (deleted != null) {
+      listeners.forEach(listener -> listener.deleted(deleted));
+    }
     unsavedCodes.remove(code);
     store.delete(code);
   }

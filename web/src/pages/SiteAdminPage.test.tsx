@@ -9,6 +9,7 @@ import type {
   ServerStatusView,
   SiteGameView,
   SiteSettingsView,
+  UsageStatisticsView,
 } from '@/generated/messages'
 import { SiteAdminPage } from './SiteAdminPage'
 
@@ -78,6 +79,7 @@ const ACCOUNT_CONTROLS = {
   onSignInWithAccount: vi.fn(),
   onShowServerStatus: vi.fn(),
   onShowAdminLog: vi.fn(),
+  onShowUsage: vi.fn(),
   onAppointRoomAdmin: vi.fn(),
   onRemovePlayer: vi.fn(),
   onPauseRoom: vi.fn(),
@@ -1378,6 +1380,92 @@ describe('SiteAdminPage', () => {
 
     expect(onShowAdminLog).toHaveBeenCalledOnce()
     expect(screen.getByRole('listitem')).toHaveTextContent('28.11.26, 21:05annaAngemeldet')
+  })
+
+  describe('statistics', () => {
+    const LAST_DAYS = Array.from({ length: 30 }, (_, index) => ({
+      day: `2026-11-${String(index + 1).padStart(2, '0')}`,
+      rooms: index === 27 ? 2 : index === 29 ? 1 : 0,
+      players: index === 27 ? 9 : index === 29 ? 4 : 0,
+    }))
+    const USAGE: UsageStatisticsView = {
+      type: 'usageStatisticsView',
+      days: 30,
+      countedSince: '2026-11-20',
+      perDay: LAST_DAYS,
+      games: [
+        { id: 'estimation', name: 'Schätzduell', finished: 5, skipped: 2, abandoned: 1 },
+        { id: 'bluff', name: 'Bluff', finished: 1, skipped: 0, abandoned: 0 },
+      ],
+      unplayedGames: ['Tabu', 'Zeitstrahl'],
+    }
+
+    it('shows rooms, players and how the games ended', () => {
+      renderSignedIn({ usage: USAGE })
+      openArea('Statistik')
+
+      expect(screen.getByRole('figure', { name: 'Räume pro Tag' })).toHaveTextContent(
+        'Räume3Höchster Tag Sa., 28.11.: 2',
+      )
+      expect(screen.getByRole('figure', { name: 'Spieler pro Tag' })).toHaveTextContent(
+        'Spieler13Höchster Tag Sa., 28.11.: 9',
+      )
+      expect(screen.getByText(/Gezählt seit 20\.11\.26/)).toBeInTheDocument()
+      const games = screen.getByRole('table', { name: 'Gespielte Spiele' })
+      expect(
+        within(games)
+          .getAllByRole('row')
+          .slice(1)
+          .map((row) => [...row.children].map((cell) => cell.textContent)),
+      ).toEqual([
+        ['Schätzduell', '5', '2', '1'],
+        ['Bluff', '1', '0', '0'],
+      ])
+      expect(screen.getByText('Tabu, Zeitstrahl')).toBeInTheDocument()
+    })
+
+    it('names the day the pointer is on', () => {
+      renderSignedIn({ usage: USAGE })
+      openArea('Statistik')
+      const bars = screen.getByTestId('rooms-bars')
+      vi.spyOn(bars, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 300, 100))
+      const rooms = screen.getByRole('figure', { name: 'Räume pro Tag' })
+
+      fireEvent.pointerMove(bars, { clientX: 295 })
+      expect(rooms).toHaveTextContent('Mo., 30.11.: 1')
+
+      fireEvent.pointerLeave(bars)
+      expect(rooms).toHaveTextContent('Höchster Tag')
+    })
+
+    it('asks for another period and shows nothing of the one before', () => {
+      const { onShowUsage } = renderSignedIn({ usage: USAGE })
+      expect(onShowUsage).not.toHaveBeenCalled()
+      openArea('Statistik')
+      expect(onShowUsage).toHaveBeenLastCalledWith(30)
+
+      openArea('7 Tage')
+
+      expect(onShowUsage).toHaveBeenLastCalledWith(7)
+      expect(screen.getByRole('button', { name: '7 Tage' })).toHaveAttribute('aria-pressed', 'true')
+      expect(screen.queryByRole('figure')).not.toBeInTheDocument()
+    })
+
+    it('says so while nothing has been counted', () => {
+      renderSignedIn({
+        usage: {
+          ...USAGE,
+          countedSince: null,
+          perDay: LAST_DAYS.map((day) => ({ ...day, rooms: 0, players: 0 })),
+          games: [],
+        },
+      })
+      openArea('Statistik')
+
+      expect(screen.getByText(/Noch wurde nichts gezählt/)).toBeInTheDocument()
+      expect(screen.getByText('In diesem Zeitraum wurde noch kein Spiel beendet.')).toBeVisible()
+      expect(screen.queryByRole('figure')).not.toBeInTheDocument()
+    })
   })
 
   it('leaves a problem behind when another area is opened', () => {

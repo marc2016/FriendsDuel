@@ -84,15 +84,18 @@ describe('the greeting scene', () => {
     expect(seats.getByText('Anna')).not.toHaveAttribute('data-highlighted')
   })
 
-  it('keeps its own stage in Trickfilm, which has no studio yet', () => {
+  it('greets on the sofas of its own studio in Trickfilm, with a waving guest and a clapping audience', () => {
     render(
       <LookContext value="animated">
-        <GreetingScene greeting={{ nickname: 'Ben', sentence: 4 }} teams={teams} />
+        <GreetingScene greeting={{ nickname: 'Ben', sentence: 4 }} teams={teams} waving />
       </LookContext>,
     )
 
-    expect(screen.getByTestId('greeting-scene')).not.toHaveAttribute('data-place')
-    expect(screen.queryByRole('list', { name: 'Auf den Sofas' })).not.toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+    expect(screen.getByTestId('greeting-scene')).toHaveAttribute('data-place', 'sofas')
+    expect(screen.getByRole('img', { name: 'Ben' })).toHaveAttribute('data-mood', 'happy')
+    expect(screen.queryByTestId('greeting-canvas')).not.toBeInTheDocument()
+    const studio = screen.getByTestId('soft-studio')
+    expect(studio).toHaveAttribute('data-applause')
+    expect(within(studio).getAllByTestId('avatar-motion')).toHaveLength(3)
   })
 })

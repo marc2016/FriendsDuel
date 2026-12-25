@@ -404,8 +404,10 @@ describe('SpectatorPage', () => {
   it('offers neither buzzer nor input field nor admin functions while a round runs', () => {
     render(<SpectatorPage room={roundSeenByAScreen} serverClockOffset={0} />)
 
-    // The switch of the CRT filter is the only one.
-    expect(screen.getByRole('button')).toHaveAccessibleName('CRT-Filter ausschalten')
+    // Only the full screen and the CRT filter are left.
+    expect(
+      screen.getAllByRole('button').map((button) => button.getAttribute('aria-label')),
+    ).toEqual(['Vollbild', 'CRT-Filter ausschalten'])
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
     expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
     expect(
@@ -939,8 +941,10 @@ describe('SpectatorPage sound', () => {
     renderWatching(roundSeenByAScreen, [BEN_BUZZED])
 
     expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
-    // The switch of the CRT filter is the only one.
-    expect(screen.getByRole('button')).toHaveAccessibleName('CRT-Filter ausschalten')
+    // Only the full screen and the CRT filter are left.
+    expect(
+      screen.getAllByRole('button').map((button) => button.getAttribute('aria-label')),
+    ).toEqual(['Vollbild', 'CRT-Filter ausschalten'])
   })
 
   it('leaves no audio open once the spectator view is left, also when React mounts it twice', () => {

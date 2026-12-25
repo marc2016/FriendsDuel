@@ -46,9 +46,9 @@ test('the game area fills every screen on its own, and only there', async ({ bro
   await expect(wallOf(pc)).toBeVisible()
 
   await enter(pc)
-  expect(await browserIsFull(pc)).toBe(true)
+  await expect.poll(() => browserIsFull(pc)).toBe(true)
   await expect(wallOf(ben)).toBeVisible()
-  expect(await browserIsFull(ben)).toBe(false)
+  await expect.poll(() => browserIsFull(ben)).toBe(false)
   await enter(ben)
   await enter(television)
 
@@ -68,7 +68,7 @@ test('the game area fills every screen on its own, and only there', async ({ bro
   await expect(television.getByText('Frage 2 von 5')).toBeVisible({ timeout: 20_000 })
 
   await leave(pc)
-  expect(await browserIsFull(pc)).toBe(false)
+  await expect.poll(() => browserIsFull(pc)).toBe(false)
   await expect.poll(() => widthTaken(pc)).toBeLessThan(1)
   await expect(pc.getByRole('region', { name: 'Punktestand' })).toBeVisible()
   await expect.poll(() => widthTaken(television)).toBe(1)
@@ -82,9 +82,9 @@ test('the full screen stays for the next game and ends with the evening', async 
   await enter(pc)
 
   await skipRound(pc)
-  await expect(wallOf(pc).getByText('Farbfolge').first()).toBeVisible({ timeout: 30_000 })
+  await pc.getByRole('button', { name: 'Nächste Runde starten' }).click({ timeout: 30_000 })
   await expect(pc.getByRole('button', { name: 'Vollbild beenden' })).toBeVisible()
-  expect(await browserIsFull(pc)).toBe(true)
+  await expect.poll(() => browserIsFull(pc)).toBe(true)
   await expect.poll(() => widthTaken(pc)).toBe(1)
 
   await skipRound(pc)

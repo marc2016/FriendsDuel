@@ -4662,6 +4662,11 @@ button:is(.vote-choice, .vote-back):focus-visible {
     gap: 0.5rem;
   }
 
+  /* Large enough for a thumb, yet the head stays as low as without the button. */
+  .own-game .full-screen-button {
+    margin-block: -0.25rem;
+  }
+
   .own-game .studio-wall-head .studio-wall-title {
     font-size: 1.125rem;
     letter-spacing: 0;

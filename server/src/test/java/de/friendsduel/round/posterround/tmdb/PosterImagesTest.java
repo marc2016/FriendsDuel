@@ -4,10 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.round.posterround.FakeTmdb;
 import de.friendsduel.round.posterround.PosterReveal;
+import de.friendsduel.round.posterround.own.OwnPosters;
 import de.friendsduel.siteadmin.TestSiteSettings;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.time.Clock;
 import java.util.List;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.AfterEach;
@@ -27,6 +29,7 @@ class PosterImagesTest {
       new PosterImages(
           new TmdbClient(
               TestSiteSettings.withTmdbApiKey("test-key"), tmdb.apiUrl(), tmdb.imageUrl()),
+          new OwnPosters(Clock.systemUTC()),
           Runnable::run);
 
   @AfterEach
@@ -101,5 +104,13 @@ class PosterImagesTest {
     images.jpegOf(STAGE_TWO);
 
     assertThat(tmdb.imageRequests()).hasSize(2);
+  }
+
+  @Test
+  void drawsOneOfOurOwnPostersWithoutAskingTmdb() {
+    assertThat(images.jpegOf(new PosterImage(1, "own:001", PosterReveal.TILES, 5, 42))).isPresent();
+
+    assertThat(tmdb.imagesQueries()).isEmpty();
+    assertThat(tmdb.imageRequests()).isEmpty();
   }
 }

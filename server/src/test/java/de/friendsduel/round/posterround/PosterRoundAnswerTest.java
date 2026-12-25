@@ -24,6 +24,7 @@ import de.friendsduel.round.posterround.PosterRoundEffect.PosterBuzzed;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterSolved;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterTitleWrong;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterUnsolved;
+import de.friendsduel.round.posterround.own.OwnPosters;
 import de.friendsduel.round.posterround.tmdb.MoviePools;
 import de.friendsduel.round.posterround.tmdb.PosterImageTokens;
 import de.friendsduel.round.posterround.tmdb.PosterImages;
@@ -59,9 +60,10 @@ class PosterRoundAnswerTest {
     type =
         new PosterRoundType(
             settings,
+            new OwnPosters(time),
             MoviePools.loadedFrom(tmdb, settings, time),
             new PosterImageTokens(),
-            new PosterImages(client, preload -> {}));
+            new PosterImages(client, new OwnPosters(time), preload -> {}));
   }
 
   @AfterEach
@@ -73,7 +75,7 @@ class PosterRoundAnswerTest {
   void
       theFirstToBuzzIsTheOnlyOneWhoMayTypeATitleEveryoneSeesThatAndTheTimeForItAndThePosterStands() {
     PosterRound atStageFour =
-        atSecond(12, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+        atSecond(12, type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE));
 
     RoundStep<PosterRound> buzzed = type.handle(atStageFour, acted(ANNA, BUZZ, 12));
 
@@ -96,7 +98,7 @@ class PosterRoundAnswerTest {
   @Test
   void everyoneSeesTheTeamOfTheAnswererSoTheScreenCanShowItInItsColour() {
     PosterRound atStageFour =
-        atSecond(12, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+        atSecond(12, type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE));
     assertThat(type.viewFor(atStageFour, new Viewer.Spectator()).answeringTeam()).isNull();
 
     PosterRound benAnswers = type.handle(atStageFour, acted(BEN, BUZZ, 12)).state();
@@ -147,7 +149,16 @@ class PosterRoundAnswerTest {
       int buzzedAt, int points) {
     var withoutHelp =
         new PosterRoundSettings(
-            5, PosterReveal.PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+            5,
+            PosterReveal.PIXELS,
+            30,
+            false,
+            20,
+            4,
+            PosterMovies.POPULAR,
+            null,
+            null,
+            PosterSource.TMDB);
     PosterRound revealed = atSecond(buzzedAt, type.start(withoutHelp, ANNA_IN_RED_AND_BEN_IN_BLUE));
     PosterRound answering = type.handle(revealed, acted(BEN, BUZZ, buzzedAt)).state();
     assertThat(type.viewFor(answering, new Viewer.Spectator()).pointsNow()).isEqualTo(points);
@@ -163,7 +174,16 @@ class PosterRoundAnswerTest {
   void afterTheResolutionOfTheLastPosterEachTeamGetsTheSumOfItsPointsFromAllPosters() {
     var twoPosters =
         new PosterRoundSettings(
-            2, PosterReveal.PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+            2,
+            PosterReveal.PIXELS,
+            30,
+            false,
+            20,
+            4,
+            PosterMovies.POPULAR,
+            null,
+            null,
+            PosterSource.TMDB);
     PosterRound first = type.start(twoPosters, ANNA_IN_RED_AND_BEN_IN_BLUE);
     first = type.handle(first, acted(ANNA, BUZZ, 0)).state();
     first = type.handle(first, typed(ANNA, posterOf(first).title(), 1)).state();
@@ -299,7 +319,7 @@ class PosterRoundAnswerTest {
 
   @Test
   void aNewcomerWhoIsNotInTheTeamsOfTheRoundMayNotBuzz() {
-    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound round = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     assertThat(type.allows(round, new Nickname("Zoe"), BUZZ)).isFalse();
   }
@@ -341,7 +361,7 @@ class PosterRoundAnswerTest {
 
   private PosterRound answeringAnna() {
     return type.handle(
-            atSecond(12, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE)),
+            atSecond(12, type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE)),
             acted(ANNA, BUZZ, 12))
         .state();
   }

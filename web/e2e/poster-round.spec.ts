@@ -2,11 +2,14 @@ import { expect, test, type Page } from '@playwright/test'
 import { FAKE_MOVIES, FAKE_WESTERN, POSTER_APP_PORT } from './fakeTmdb'
 import {
   addPosterRound,
+  closeSettings,
   closeOpenDevices,
   device,
+  entrySettingsOf,
   followInvitation,
   joinRoom,
   openRoom,
+  openSettings,
   phone,
   playersIn,
   playOnlyWesternsWithHelpFromTheStart,
@@ -174,4 +177,37 @@ test('the answerer taps the right title of the help and the team gets five point
     })
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*5.*Blau\s*0/)
   }
+})
+
+test.describe('without a TMDB key', () => {
+  test.use({ baseURL: 'http://localhost:5173' })
+
+  test('one of our own posters appears square by square, without naming TMDB', async ({
+    browser,
+  }) => {
+    const anna = await phone(browser)
+    const ben = await phone(browser)
+    const screen = await (await device(browser, TELEVISION)).newPage()
+    await openRoom(anna, 'Anna', 'Rot')
+    await followInvitation(ben, anna)
+    await joinRoom(ben, 'Ben', 'Blau')
+    await watchOn(screen, anna)
+    const menu = await openSettings(anna, 'Playlist')
+    await menu.getByRole('button', { name: 'Filmplakate hinzufügen' }).click()
+    const round = await entrySettingsOf(anna, 0)
+    await expect(round.getByLabel('Aufdecken')).toHaveValue('TILES')
+    await expect(round.getByLabel('Plakate', { exact: true })).toHaveCount(0)
+    await closeSettings(anna)
+
+    await startEvening(anna)
+
+    const poster = { name: 'Plakat 1 von 5' }
+    for (const page of [anna, ben, screen]) {
+      await expect(page.getByRole('img', poster)).toBeVisible()
+      await expect(page.getByText(TMDB_NOTE)).toHaveCount(0)
+    }
+    await expectNoScrolling(screen)
+    const firstSquare = await screen.getByRole('img', poster).getAttribute('src')
+    await expect(screen.getByRole('img', poster)).not.toHaveAttribute('src', firstSquare!)
+  })
 })

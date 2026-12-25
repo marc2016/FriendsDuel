@@ -1,0 +1,1060 @@
+{
+  "id": "woher",
+  "name": "Woher kommt das?",
+  "reviewed": true,
+  "places": [
+    {
+      "id": "map-woher-0001",
+      "question": "Hier wurde Haribo gegründet",
+      "answer": "Bonn",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.734,
+      "longitude": 7.0998,
+      "source": "Wikipedia: Bonn"
+    },
+    {
+      "id": "map-woher-0002",
+      "question": "Hier sitzt der Sportartikelhersteller Adidas",
+      "answer": "Herzogenaurach",
+      "region": "Bayern",
+      "latitude": 49.5687,
+      "longitude": 10.8833,
+      "source": "Wikipedia: Herzogenaurach"
+    },
+    {
+      "id": "map-woher-0003",
+      "question": "Hier kommt Ritter Sport her",
+      "answer": "Waldenbuch",
+      "region": "Baden-Württemberg",
+      "latitude": 48.6372,
+      "longitude": 9.1317,
+      "source": "Wikipedia: Waldenbuch"
+    },
+    {
+      "id": "map-woher-0004",
+      "question": "Hier sitzt Dr. Oetker",
+      "answer": "Bielefeld",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 52.0218,
+      "longitude": 8.5351,
+      "source": "Wikipedia: Bielefeld"
+    },
+    {
+      "id": "map-woher-0005",
+      "question": "Hier sitzt Miele, bekannt für Waschmaschinen",
+      "answer": "Gütersloh",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.9061,
+      "longitude": 8.3786,
+      "source": "Wikipedia: Gütersloh"
+    },
+    {
+      "id": "map-woher-0006",
+      "question": "Hier wird Jägermeister hergestellt",
+      "answer": "Wolfenbüttel",
+      "region": "Niedersachsen",
+      "latitude": 52.1622,
+      "longitude": 10.5369,
+      "source": "Wikipedia: Wolfenbüttel"
+    },
+    {
+      "id": "map-woher-0007",
+      "question": "Hier kommt Playmobil her",
+      "answer": "Zirndorf",
+      "region": "Bayern",
+      "latitude": 49.4414,
+      "longitude": 10.9572,
+      "source": "Wikipedia: Zirndorf"
+    },
+    {
+      "id": "map-woher-0008",
+      "question": "Hier entstand der Teddybär von Steiff",
+      "answer": "Giengen an der Brenz",
+      "region": "Baden-Württemberg",
+      "latitude": 48.6217,
+      "longitude": 10.245,
+      "source": "Wikipedia: Giengen an der Brenz"
+    },
+    {
+      "id": "map-woher-0009",
+      "question": "Hier kommen die Spiele und Puzzles von Ravensburger her",
+      "answer": "Ravensburg",
+      "region": "Baden-Württemberg",
+      "latitude": 47.7819,
+      "longitude": 9.6136,
+      "source": "Wikipedia: Ravensburg"
+    },
+    {
+      "id": "map-woher-0010",
+      "question": "Hier steht das Stammwerk von Volkswagen",
+      "answer": "Wolfsburg",
+      "region": "Niedersachsen",
+      "latitude": 52.4231,
+      "longitude": 10.7872,
+      "source": "Wikipedia: Wolfsburg"
+    },
+    {
+      "id": "map-woher-0011",
+      "question": "Hier sitzt Audi",
+      "answer": "Ingolstadt",
+      "region": "Bayern",
+      "latitude": 48.7642,
+      "longitude": 11.4243,
+      "source": "Wikipedia: Ingolstadt"
+    },
+    {
+      "id": "map-woher-0012",
+      "question": "Hier sitzt Opel",
+      "answer": "Rüsselsheim am Main",
+      "region": "Hessen",
+      "latitude": 49.995,
+      "longitude": 8.4119,
+      "source": "Wikipedia: Rüsselsheim am Main"
+    },
+    {
+      "id": "map-woher-0013",
+      "question": "Hier sitzt BMW",
+      "answer": "München",
+      "region": "Bayern",
+      "latitude": 48.1397,
+      "longitude": 11.5744,
+      "source": "Wikipedia: München"
+    },
+    {
+      "id": "map-woher-0014",
+      "question": "Hier sitzt der Softwarekonzern SAP",
+      "answer": "Walldorf",
+      "region": "Baden-Württemberg",
+      "latitude": 49.305,
+      "longitude": 8.6467,
+      "source": "Wikipedia: Walldorf"
+    },
+    {
+      "id": "map-woher-0015",
+      "question": "Hier sitzt Carl Zeiss",
+      "answer": "Oberkochen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7839,
+      "longitude": 10.1053,
+      "source": "Wikipedia: Oberkochen"
+    },
+    {
+      "id": "map-woher-0016",
+      "question": "Hier findet die Kunstausstellung documenta statt",
+      "answer": "Kassel",
+      "region": "Hessen",
+      "latitude": 51.3167,
+      "longitude": 9.5,
+      "source": "Wikipedia: Kassel"
+    },
+    {
+      "id": "map-woher-0017",
+      "question": "Hier kommen die Kekse von Bahlsen her",
+      "answer": "Hannover",
+      "region": "Niedersachsen",
+      "latitude": 52.3744,
+      "longitude": 9.7386,
+      "source": "Wikipedia: Hannover"
+    },
+    {
+      "id": "map-woher-0018",
+      "question": "Hier werden die Halloren-Kugeln gemacht",
+      "answer": "Halle",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.4828,
+      "longitude": 11.97,
+      "source": "Wikipedia: Halle (Saale)"
+    },
+    {
+      "id": "map-woher-0019",
+      "question": "Hier wird Radeberger Pilsner gebraut",
+      "answer": "Radeberg",
+      "region": "Sachsen",
+      "latitude": 51.1167,
+      "longitude": 13.9167,
+      "source": "Wikipedia: Radeberg"
+    },
+    {
+      "id": "map-woher-0020",
+      "question": "Hier wird Warsteiner gebraut",
+      "answer": "Warstein",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4417,
+      "longitude": 8.3531,
+      "source": "Wikipedia: Warstein"
+    },
+    {
+      "id": "map-woher-0021",
+      "question": "Hier wird Bitburger gebraut",
+      "answer": "Bitburg",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.9747,
+      "longitude": 6.5256,
+      "source": "Wikipedia: Bitburg"
+    },
+    {
+      "id": "map-woher-0022",
+      "question": "Hier wird Krombacher gebraut",
+      "answer": "Kreuztal",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.9617,
+      "longitude": 7.9881,
+      "source": "Wikipedia: Kreuztal"
+    },
+    {
+      "id": "map-woher-0023",
+      "question": "Hier wird Beck’s gebraut",
+      "answer": "Bremen",
+      "region": "Bremen",
+      "latitude": 53.0759,
+      "longitude": 8.8073,
+      "source": "Wikipedia: Bremen"
+    },
+    {
+      "id": "map-woher-0024",
+      "question": "Hier wird das Bier mit dem Plopp gebraut",
+      "answer": "Flensburg",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.7828,
+      "longitude": 9.4363,
+      "source": "Wikipedia: Flensburg"
+    },
+    {
+      "id": "map-woher-0025",
+      "question": "Hier wird Köstritzer Schwarzbier gebraut",
+      "answer": "Bad Köstritz",
+      "region": "Thüringen",
+      "latitude": 50.9306,
+      "longitude": 12.0097,
+      "source": "Wikipedia: Bad Köstritz"
+    },
+    {
+      "id": "map-woher-0026",
+      "question": "Hier wird Erdinger Weißbier gebraut",
+      "answer": "Erding",
+      "region": "Bayern",
+      "latitude": 48.3064,
+      "longitude": 11.9076,
+      "source": "Wikipedia: Erding"
+    },
+    {
+      "id": "map-woher-0027",
+      "question": "Hier wird Jever gebraut",
+      "answer": "Jever",
+      "region": "Niedersachsen",
+      "latitude": 53.5738,
+      "longitude": 7.9,
+      "source": "Wikipedia: Jever"
+    },
+    {
+      "id": "map-woher-0028",
+      "question": "Hier kommt Rotkäppchen-Sekt her",
+      "answer": "Freyburg",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.2125,
+      "longitude": 11.77,
+      "source": "Wikipedia: Freyburg (Unstrut)"
+    },
+    {
+      "id": "map-woher-0029",
+      "question": "Hier kommt das Porzellan mit den gekreuzten Schwertern her",
+      "answer": "Meißen",
+      "region": "Sachsen",
+      "latitude": 51.1636,
+      "longitude": 13.4775,
+      "source": "Wikipedia: Meißen"
+    },
+    {
+      "id": "map-woher-0030",
+      "question": "Hier kommen die Bleistifte von Faber-Castell her",
+      "answer": "Stein",
+      "region": "Bayern",
+      "latitude": 49.4142,
+      "longitude": 11.0156,
+      "source": "Wikipedia: Stein (Mittelfranken)"
+    },
+    {
+      "id": "map-woher-0031",
+      "question": "Hier sitzt tesa, bekannt für Klebeband",
+      "answer": "Norderstedt",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.7084,
+      "longitude": 9.991,
+      "source": "Wikipedia: Norderstedt"
+    },
+    {
+      "id": "map-woher-0032",
+      "question": "Hier kommen Mundharmonikas von Hohner her",
+      "answer": "Trossingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0756,
+      "longitude": 8.6361,
+      "source": "Wikipedia: Trossingen"
+    },
+    {
+      "id": "map-woher-0033",
+      "question": "Hier sitzt Stihl, bekannt für Motorsägen",
+      "answer": "Waiblingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.8303,
+      "longitude": 9.3169,
+      "source": "Wikipedia: Waiblingen"
+    },
+    {
+      "id": "map-woher-0034",
+      "question": "Hier sitzt Hugo Boss",
+      "answer": "Metzingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.5367,
+      "longitude": 9.2858,
+      "source": "Wikipedia: Metzingen"
+    },
+    {
+      "id": "map-woher-0035",
+      "question": "Hier lässt Trigema T-Shirts nähen",
+      "answer": "Burladingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.2903,
+      "longitude": 9.1094,
+      "source": "Wikipedia: Burladingen"
+    },
+    {
+      "id": "map-woher-0036",
+      "question": "Hier sitzt WMF, bekannt für Besteck und Töpfe",
+      "answer": "Geislingen an der Steige",
+      "region": "Baden-Württemberg",
+      "latitude": 48.6244,
+      "longitude": 9.8306,
+      "source": "Wikipedia: Geislingen an der Steige"
+    },
+    {
+      "id": "map-woher-0037",
+      "question": "Hier sitzt Villeroy & Boch",
+      "answer": "Mettlach",
+      "region": "Saarland",
+      "latitude": 49.4939,
+      "longitude": 6.6,
+      "source": "Wikipedia: Mettlach"
+    },
+    {
+      "id": "map-woher-0038",
+      "question": "Hier sitzt Zwilling, bekannt für Messer",
+      "answer": "Solingen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1714,
+      "longitude": 7.0833,
+      "source": "Wikipedia: Solingen"
+    },
+    {
+      "id": "map-woher-0039",
+      "question": "Hier sitzt Vorwerk, die Firma hinter dem Thermomix",
+      "answer": "Wuppertal",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.2562,
+      "longitude": 7.1508,
+      "source": "Wikipedia: Wuppertal"
+    },
+    {
+      "id": "map-woher-0040",
+      "question": "Hier sitzt Bayer, bekannt für Aspirin",
+      "answer": "Leverkusen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.0333,
+      "longitude": 6.9833,
+      "source": "Wikipedia: Leverkusen"
+    },
+    {
+      "id": "map-woher-0041",
+      "question": "Hier sitzt der Chemiekonzern BASF",
+      "answer": "Ludwigshafen am Rhein",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.4831,
+      "longitude": 8.4478,
+      "source": "Wikipedia: Ludwigshafen am Rhein"
+    },
+    {
+      "id": "map-woher-0042",
+      "question": "Hier sitzt Katjes",
+      "answer": "Emmerich am Rhein",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.8303,
+      "longitude": 6.2425,
+      "source": "Wikipedia: Emmerich am Rhein"
+    },
+    {
+      "id": "map-woher-0043",
+      "question": "Hier wird die deutsche Milka hergestellt",
+      "answer": "Lörrach",
+      "region": "Baden-Württemberg",
+      "latitude": 47.6156,
+      "longitude": 7.6614,
+      "source": "Wikipedia: Lörrach"
+    },
+    {
+      "id": "map-woher-0044",
+      "question": "Hier kommt das berühmteste Marzipan her",
+      "answer": "Lübeck",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.8677,
+      "longitude": 10.6851,
+      "source": "Wikipedia: Lübeck"
+    },
+    {
+      "id": "map-woher-0045",
+      "question": "Hier kommen die Printen her",
+      "answer": "Aachen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.7753,
+      "longitude": 6.0839,
+      "source": "Wikipedia: Aachen"
+    },
+    {
+      "id": "map-woher-0046",
+      "question": "Hier kommt das Tischfußballspiel Tipp-Kick her",
+      "answer": "Villingen-Schwenningen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0632,
+      "longitude": 8.493,
+      "source": "Wikipedia: Villingen-Schwenningen"
+    },
+    {
+      "id": "map-woher-0047",
+      "question": "Hier kommen Modelleisenbahnen von Märklin her",
+      "answer": "Göppingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7025,
+      "longitude": 9.6528,
+      "source": "Wikipedia: Göppingen"
+    },
+    {
+      "id": "map-woher-0048",
+      "question": "Hier wurde der Trabant gebaut",
+      "answer": "Zwickau",
+      "region": "Sachsen",
+      "latitude": 50.7189,
+      "longitude": 12.4922,
+      "source": "Wikipedia: Zwickau"
+    },
+    {
+      "id": "map-woher-0049",
+      "question": "Hier wurden MZ-Motorräder gebaut",
+      "answer": "Zschopau",
+      "region": "Sachsen",
+      "latitude": 50.75,
+      "longitude": 13.0667,
+      "source": "Wikipedia: Zschopau"
+    },
+    {
+      "id": "map-woher-0050",
+      "question": "Hier steht eine Statue von Bernd das Brot",
+      "answer": "Erfurt",
+      "region": "Thüringen",
+      "latitude": 50.9781,
+      "longitude": 11.0292,
+      "source": "Wikipedia: Erfurt"
+    },
+    {
+      "id": "map-woher-0051",
+      "question": "Hier wird Nutella für Deutschland hergestellt",
+      "answer": "Stadtallendorf",
+      "region": "Hessen",
+      "latitude": 50.8268,
+      "longitude": 9.0176,
+      "source": "Wikipedia: Stadtallendorf"
+    },
+    {
+      "id": "map-woher-0052",
+      "question": "Hier wurde Johann Sebastian Bach geboren",
+      "answer": "Eisenach",
+      "region": "Thüringen",
+      "latitude": 50.9832,
+      "longitude": 10.3159,
+      "source": "Wikipedia: Eisenach"
+    },
+    {
+      "id": "map-woher-0053",
+      "question": "Hier wurde Ludwig van Beethoven geboren",
+      "answer": "Bonn",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.734,
+      "longitude": 7.0998,
+      "source": "Wikipedia: Bonn"
+    },
+    {
+      "id": "map-woher-0054",
+      "question": "Hier wurde Johann Wolfgang von Goethe geboren",
+      "answer": "Frankfurt am Main",
+      "region": "Hessen",
+      "latitude": 50.1106,
+      "longitude": 8.6822,
+      "source": "Wikipedia: Frankfurt am Main"
+    },
+    {
+      "id": "map-woher-0055",
+      "question": "Hier wurde Friedrich Schiller geboren",
+      "answer": "Marbach am Neckar",
+      "region": "Baden-Württemberg",
+      "latitude": 48.9406,
+      "longitude": 9.2647,
+      "source": "Wikipedia: Marbach am Neckar"
+    },
+    {
+      "id": "map-woher-0056",
+      "question": "Hier wurde Martin Luther geboren",
+      "answer": "Lutherstadt Eisleben",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.5281,
+      "longitude": 11.5458,
+      "source": "Wikipedia: Lutherstadt Eisleben"
+    },
+    {
+      "id": "map-woher-0057",
+      "question": "Hier wurde Albert Einstein geboren",
+      "answer": "Ulm",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4008,
+      "longitude": 9.9872,
+      "source": "Wikipedia: Ulm"
+    },
+    {
+      "id": "map-woher-0058",
+      "question": "Hier wurde Johannes Gutenberg geboren",
+      "answer": "Mainz",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50,
+      "longitude": 8.2711,
+      "source": "Wikipedia: Mainz"
+    },
+    {
+      "id": "map-woher-0059",
+      "question": "Hier wurde Robert Schumann geboren",
+      "answer": "Zwickau",
+      "region": "Sachsen",
+      "latitude": 50.7189,
+      "longitude": 12.4922,
+      "source": "Wikipedia: Zwickau"
+    },
+    {
+      "id": "map-woher-0060",
+      "question": "Hier wurde Georg Friedrich Händel geboren",
+      "answer": "Halle",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.4828,
+      "longitude": 11.97,
+      "source": "Wikipedia: Halle (Saale)"
+    },
+    {
+      "id": "map-woher-0061",
+      "question": "Hier wurde Albrecht Dürer geboren",
+      "answer": "Nürnberg",
+      "region": "Bayern",
+      "latitude": 49.4556,
+      "longitude": 11.0786,
+      "source": "Wikipedia: Nürnberg"
+    },
+    {
+      "id": "map-woher-0062",
+      "question": "Hier wurde Carl Friedrich Gauß geboren",
+      "answer": "Braunschweig",
+      "region": "Niedersachsen",
+      "latitude": 52.2692,
+      "longitude": 10.5211,
+      "source": "Wikipedia: Braunschweig"
+    },
+    {
+      "id": "map-woher-0063",
+      "question": "Hier wurde Caspar David Friedrich geboren",
+      "answer": "Greifswald",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.0958,
+      "longitude": 13.3811,
+      "source": "Wikipedia: Greifswald"
+    },
+    {
+      "id": "map-woher-0064",
+      "question": "Hier wurde Thomas Mann geboren",
+      "answer": "Lübeck",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.8677,
+      "longitude": 10.6851,
+      "source": "Wikipedia: Lübeck"
+    },
+    {
+      "id": "map-woher-0065",
+      "question": "Hier wurde Karl May geboren",
+      "answer": "Hohenstein-Ernstthal",
+      "region": "Sachsen",
+      "latitude": 50.8,
+      "longitude": 12.7167,
+      "source": "Wikipedia: Hohenstein-Ernstthal"
+    },
+    {
+      "id": "map-woher-0066",
+      "question": "Hier wurden die Brüder Grimm geboren",
+      "answer": "Hanau",
+      "region": "Hessen",
+      "latitude": 50.1333,
+      "longitude": 8.9167,
+      "source": "Wikipedia: Hanau"
+    },
+    {
+      "id": "map-woher-0067",
+      "question": "Hier wurde Boris Becker geboren",
+      "answer": "Leimen",
+      "region": "Baden-Württemberg",
+      "latitude": 49.3481,
+      "longitude": 8.6911,
+      "source": "Wikipedia: Leimen (Baden)"
+    },
+    {
+      "id": "map-woher-0068",
+      "question": "Hier wurde Steffi Graf geboren",
+      "answer": "Mannheim",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4878,
+      "longitude": 8.4662,
+      "source": "Wikipedia: Mannheim"
+    },
+    {
+      "id": "map-woher-0069",
+      "question": "Hier wuchs Michael Schumacher auf",
+      "answer": "Kerpen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.8719,
+      "longitude": 6.6961,
+      "source": "Wikipedia: Kerpen"
+    },
+    {
+      "id": "map-woher-0070",
+      "question": "Hier wurde Sebastian Vettel geboren",
+      "answer": "Heppenheim",
+      "region": "Hessen",
+      "latitude": 49.6415,
+      "longitude": 8.645,
+      "source": "Wikipedia: Heppenheim (Bergstraße)"
+    },
+    {
+      "id": "map-woher-0071",
+      "question": "Hier wurde Toni Kroos geboren",
+      "answer": "Greifswald",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.0958,
+      "longitude": 13.3811,
+      "source": "Wikipedia: Greifswald"
+    },
+    {
+      "id": "map-woher-0072",
+      "question": "Hier wurde Dirk Nowitzki geboren",
+      "answer": "Würzburg",
+      "region": "Bayern",
+      "latitude": 49.7944,
+      "longitude": 9.9294,
+      "source": "Wikipedia: Würzburg"
+    },
+    {
+      "id": "map-woher-0073",
+      "question": "Hier wurde Thomas Müller geboren",
+      "answer": "Weilheim in Oberbayern",
+      "region": "Bayern",
+      "latitude": 47.8333,
+      "longitude": 11.1333,
+      "source": "Wikipedia: Weilheim in Oberbayern"
+    },
+    {
+      "id": "map-woher-0074",
+      "question": "Hier wurde Heidi Klum geboren",
+      "answer": "Bergisch Gladbach",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.9917,
+      "longitude": 7.1361,
+      "source": "Wikipedia: Bergisch Gladbach"
+    },
+    {
+      "id": "map-woher-0075",
+      "question": "Hier wurde Levi Strauss geboren, der Erfinder der Jeans",
+      "answer": "Buttenheim",
+      "region": "Bayern",
+      "latitude": 49.8036,
+      "longitude": 11.0317,
+      "source": "Wikipedia: Buttenheim"
+    },
+    {
+      "id": "map-woher-0076",
+      "question": "Hier wurde Otto Waalkes geboren",
+      "answer": "Emden",
+      "region": "Niedersachsen",
+      "latitude": 53.3669,
+      "longitude": 7.2056,
+      "source": "Wikipedia: Emden"
+    },
+    {
+      "id": "map-woher-0077",
+      "question": "Hier wurde Loriot geboren",
+      "answer": "Brandenburg an der Havel",
+      "region": "Brandenburg",
+      "latitude": 52.4142,
+      "longitude": 12.5542,
+      "source": "Wikipedia: Brandenburg an der Havel"
+    },
+    {
+      "id": "map-woher-0078",
+      "question": "Hier wurde Udo Lindenberg geboren",
+      "answer": "Gronau",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 52.2132,
+      "longitude": 7.0251,
+      "source": "Wikipedia: Gronau (Westf.)"
+    },
+    {
+      "id": "map-woher-0079",
+      "question": "Hier wurde Nena geboren",
+      "answer": "Hagen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.3594,
+      "longitude": 7.475,
+      "source": "Wikipedia: Hagen"
+    },
+    {
+      "id": "map-woher-0080",
+      "question": "Hier wurde Herbert Grönemeyer geboren",
+      "answer": "Göttingen",
+      "region": "Niedersachsen",
+      "latitude": 51.5339,
+      "longitude": 9.9356,
+      "source": "Wikipedia: Göttingen"
+    },
+    {
+      "id": "map-woher-0081",
+      "question": "Hier lebte der Baron von Münchhausen",
+      "answer": "Bodenwerder",
+      "region": "Niedersachsen",
+      "latitude": 51.9772,
+      "longitude": 9.5155,
+      "source": "Wikipedia: Bodenwerder"
+    },
+    {
+      "id": "map-woher-0082",
+      "question": "Hier soll Till Eulenspiegel begraben sein",
+      "answer": "Mölln",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.6302,
+      "longitude": 10.6917,
+      "source": "Wikipedia: Mölln"
+    },
+    {
+      "id": "map-woher-0083",
+      "question": "Hierher wollten Esel, Hund, Katze und Hahn",
+      "answer": "Bremen",
+      "region": "Bremen",
+      "latitude": 53.0759,
+      "longitude": 8.8073,
+      "source": "Wikipedia: Bremen"
+    },
+    {
+      "id": "map-woher-0084",
+      "question": "Hier lockte der Rattenfänger die Ratten an",
+      "answer": "Hameln",
+      "region": "Niedersachsen",
+      "latitude": 52.1045,
+      "longitude": 9.3566,
+      "source": "Wikipedia: Hameln"
+    },
+    {
+      "id": "map-woher-0085",
+      "question": "Hier kommen Tokio Hotel her",
+      "answer": "Magdeburg",
+      "region": "Sachsen-Anhalt",
+      "latitude": 52.1333,
+      "longitude": 11.6167,
+      "source": "Wikipedia: Magdeburg"
+    },
+    {
+      "id": "map-woher-0086",
+      "question": "Hier kommen die Scorpions her",
+      "answer": "Hannover",
+      "region": "Niedersachsen",
+      "latitude": 52.3744,
+      "longitude": 9.7386,
+      "source": "Wikipedia: Hannover"
+    },
+    {
+      "id": "map-woher-0087",
+      "question": "Hier kommen Die Toten Hosen her",
+      "answer": "Düsseldorf",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.2256,
+      "longitude": 6.7828,
+      "source": "Wikipedia: Düsseldorf"
+    },
+    {
+      "id": "map-woher-0088",
+      "question": "Hier findet jeden Sommer ein riesiges Metal-Festival statt",
+      "answer": "Wacken",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.0199,
+      "longitude": 9.3776,
+      "source": "Wikipedia: Wacken"
+    },
+    {
+      "id": "map-woher-0089",
+      "question": "Hier findet das Hurricane Festival statt",
+      "answer": "Scheeßel",
+      "region": "Niedersachsen",
+      "latitude": 53.1706,
+      "longitude": 9.4831,
+      "source": "Wikipedia: Scheeßel"
+    },
+    {
+      "id": "map-woher-0090",
+      "question": "Hier reitet jeden Sommer Winnetou",
+      "answer": "Bad Segeberg",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.9359,
+      "longitude": 10.3097,
+      "source": "Wikipedia: Bad Segeberg"
+    },
+    {
+      "id": "map-woher-0091",
+      "question": "Hier gibt es alle zehn Jahre die Passionsspiele",
+      "answer": "Oberammergau",
+      "region": "Bayern",
+      "latitude": 47.5986,
+      "longitude": 11.0643,
+      "source": "Wikipedia: Oberammergau"
+    },
+    {
+      "id": "map-woher-0092",
+      "question": "Hier finden die Richard-Wagner-Festspiele statt",
+      "answer": "Bayreuth",
+      "region": "Bayern",
+      "latitude": 49.9475,
+      "longitude": 11.5775,
+      "source": "Wikipedia: Bayreuth"
+    },
+    {
+      "id": "map-woher-0093",
+      "question": "Hier spielt man jeden Sommer Störtebeker",
+      "answer": "Ralswiek",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.4667,
+      "longitude": 13.45,
+      "source": "Wikipedia: Ralswiek"
+    },
+    {
+      "id": "map-woher-0094",
+      "question": "Hier beginnt die Vierschanzentournee",
+      "answer": "Oberstdorf",
+      "region": "Bayern",
+      "latitude": 47.4097,
+      "longitude": 10.2792,
+      "source": "Wikipedia: Oberstdorf"
+    },
+    {
+      "id": "map-woher-0095",
+      "question": "Hier steht die Biathlon-Arena am Rennsteig",
+      "answer": "Oberhof",
+      "region": "Thüringen",
+      "latitude": 50.7056,
+      "longitude": 10.725,
+      "source": "Wikipedia: Oberhof"
+    },
+    {
+      "id": "map-woher-0096",
+      "question": "Hier findet im Chiemgau der Biathlon-Weltcup statt",
+      "answer": "Ruhpolding",
+      "region": "Bayern",
+      "latitude": 47.7633,
+      "longitude": 12.6544,
+      "source": "Wikipedia: Ruhpolding"
+    },
+    {
+      "id": "map-woher-0097",
+      "question": "Hier werden die Verkehrspunkte gezählt",
+      "answer": "Flensburg",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.7828,
+      "longitude": 9.4363,
+      "source": "Wikipedia: Flensburg"
+    },
+    {
+      "id": "map-woher-0098",
+      "question": "Hier sitzt das Bundesverfassungsgericht",
+      "answer": "Karlsruhe",
+      "region": "Baden-Württemberg",
+      "latitude": 49.014,
+      "longitude": 8.4043,
+      "source": "Wikipedia: Karlsruhe"
+    },
+    {
+      "id": "map-woher-0099",
+      "question": "Hier stiegen die ersten Zeppeline auf",
+      "answer": "Friedrichshafen",
+      "region": "Baden-Württemberg",
+      "latitude": 47.6542,
+      "longitude": 9.4792,
+      "source": "Wikipedia: Friedrichshafen"
+    },
+    {
+      "id": "map-woher-0100",
+      "question": "Hier entdeckte Röntgen die Röntgenstrahlen",
+      "answer": "Würzburg",
+      "region": "Bayern",
+      "latitude": 49.7944,
+      "longitude": 9.9294,
+      "source": "Wikipedia: Würzburg"
+    },
+    {
+      "id": "map-woher-0101",
+      "question": "Hier baute Carl Benz sein erstes Auto",
+      "answer": "Mannheim",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4878,
+      "longitude": 8.4662,
+      "source": "Wikipedia: Mannheim"
+    },
+    {
+      "id": "map-woher-0102",
+      "question": "Hier steht das Konrad-Zuse-Museum",
+      "answer": "Hünfeld",
+      "region": "Hessen",
+      "latitude": 50.6735,
+      "longitude": 9.7661,
+      "source": "Wikipedia: Hünfeld"
+    },
+    {
+      "id": "map-woher-0103",
+      "question": "Hier steht das Deutsche Uhrenmuseum mit vielen Kuckucksuhren",
+      "answer": "Furtwangen im Schwarzwald",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0503,
+      "longitude": 8.2014,
+      "source": "Wikipedia: Furtwangen im Schwarzwald"
+    },
+    {
+      "id": "map-woher-0104",
+      "question": "Hier starten die meisten Kahnfahrten durch den Spreewald",
+      "answer": "Lübbenau",
+      "region": "Brandenburg",
+      "latitude": 51.8679,
+      "longitude": 13.9688,
+      "source": "Wikipedia: Lübbenau/Spreewald"
+    },
+    {
+      "id": "map-woher-0105",
+      "question": "Hier sitzt Lidl",
+      "answer": "Neckarsulm",
+      "region": "Baden-Württemberg",
+      "latitude": 49.1917,
+      "longitude": 9.2246,
+      "source": "Wikipedia: Neckarsulm"
+    },
+    {
+      "id": "map-woher-0106",
+      "question": "Hier sitzt Rossmann",
+      "answer": "Burgwedel",
+      "region": "Niedersachsen",
+      "latitude": 52.5,
+      "longitude": 9.8667,
+      "source": "Wikipedia: Burgwedel"
+    },
+    {
+      "id": "map-woher-0107",
+      "question": "Hier wurde Aldi gegründet",
+      "answer": "Essen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4581,
+      "longitude": 7.0148,
+      "source": "Wikipedia: Essen"
+    },
+    {
+      "id": "map-woher-0108",
+      "question": "Hier sitzt der Versandhändler Otto",
+      "answer": "Hamburg",
+      "region": "Hamburg",
+      "latitude": 53.5506,
+      "longitude": 9.9933,
+      "source": "Wikipedia: Hamburg"
+    },
+    {
+      "id": "map-woher-0109",
+      "question": "Hier ist das Dorf der Holzspielzeugmacher im Erzgebirge",
+      "answer": "Seiffen",
+      "region": "Sachsen",
+      "latitude": 50.6483,
+      "longitude": 13.4522,
+      "source": "Wikipedia: Seiffen/Erzgeb."
+    },
+    {
+      "id": "map-woher-0110",
+      "question": "Hier steht das Deutsche Spielzeugmuseum",
+      "answer": "Sonneberg",
+      "region": "Thüringen",
+      "latitude": 50.3575,
+      "longitude": 11.1756,
+      "source": "Wikipedia: Sonneberg"
+    },
+    {
+      "id": "map-woher-0111",
+      "question": "Hier werden Uhren von A. Lange & Söhne gebaut",
+      "answer": "Glashütte",
+      "region": "Sachsen",
+      "latitude": 50.85,
+      "longitude": 13.7833,
+      "source": "Wikipedia: Glashütte (Sachsen)"
+    },
+    {
+      "id": "map-woher-0112",
+      "question": "Hier steht das Dinosaurier-Museum Altmühltal",
+      "answer": "Denkendorf",
+      "region": "Bayern",
+      "latitude": 48.9272,
+      "longitude": 11.4622,
+      "source": "Wikipedia: Denkendorf (Oberbayern)"
+    },
+    {
+      "id": "map-woher-0113",
+      "question": "Hier steht die älteste noch bestehende Universität Deutschlands",
+      "answer": "Heidelberg",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4103,
+      "longitude": 8.6971,
+      "source": "Wikipedia: Heidelberg"
+    },
+    {
+      "id": "map-woher-0114",
+      "question": "Hier steht das Auswandererhaus",
+      "answer": "Bremerhaven",
+      "region": "Bremen",
+      "latitude": 53.5419,
+      "longitude": 8.578,
+      "source": "Wikipedia: Bremerhaven"
+    },
+    {
+      "id": "map-woher-0115",
+      "question": "Hier liegt das Ozeaneum",
+      "answer": "Stralsund",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.3139,
+      "longitude": 13.0897,
+      "source": "Wikipedia: Stralsund"
+    },
+    {
+      "id": "map-woher-0116",
+      "question": "Hier wird das Oktoberfest gefeiert",
+      "answer": "München",
+      "region": "Bayern",
+      "latitude": 48.1397,
+      "longitude": 11.5744,
+      "source": "Wikipedia: München"
+    },
+    {
+      "id": "map-woher-0117",
+      "question": "Hier wird der Cannstatter Wasen gefeiert",
+      "answer": "Stuttgart",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7756,
+      "longitude": 9.1828,
+      "source": "Wikipedia: Stuttgart"
+    }
+  ]
+}

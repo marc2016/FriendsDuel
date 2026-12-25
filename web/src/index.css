@@ -90,6 +90,7 @@
     inset 0 1px 0 var(--gloss-light-soft), inset 0 0.75rem 0.6rem -0.5rem var(--gloss-faint),
     inset 0 -3px 0 var(--gloss-shade), var(--button-depth-danger), var(--drop-shadow);
   --animate-pop: pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  --animate-map-lines: map-lines 300ms steps(3, jump-none) backwards;
   --animate-brick-fall: brick-fall 700ms ease-in both;
   --animate-potato-hop: potato-hop 600ms ease-out;
   --animate-equalizer: equalizer 900ms steps(4, jump-none) var(--equalizer-delay, 0s) infinite
@@ -369,6 +370,13 @@
     }
     100% {
       transform: translateY(0) rotate(360deg);
+    }
+  }
+
+  /* The dashed lines from the pins to the place in "Wo liegt das?". */
+  @keyframes map-lines {
+    0% {
+      opacity: 0;
     }
   }
 

@@ -303,7 +303,8 @@ class SuperAdminAcceptanceTest {
       JsonNode settings = ask(siteAdmin, switchGame("estimationDuel", false), "siteSettingsView");
 
       assertThat(gameIn(settings, "estimationDuel").get("switchedOn").asBoolean()).isFalse();
-      assertThat(gameIn(settings, "posterRound").get("obstacle").isNull()).isFalse();
+      assertThat(gameIn(settings, "musicQuiz").get("obstacle").isNull()).isFalse();
+      assertThat(gameIn(settings, "posterRound").get("obstacle").isNull()).isTrue();
       assertThat(offeredRoundTypesIn(anna.nextView())).doesNotContain("estimationDuel");
       anna.addPlaylistEntry("estimationDuel");
       assertThat(messageOf(anna.nextRejection()))

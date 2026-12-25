@@ -11,10 +11,12 @@ import type {
   PosterGenre,
   PosterMovies,
   PosterReveal,
+  PosterRoundChoices,
   PosterRoundEffectUnion,
   PosterRoundSettings,
   PosterRoundView,
   PosterSolution,
+  PosterSource,
   Team,
 } from '@/generated/messages'
 import { cn } from '@/lib/utils'
@@ -38,21 +40,26 @@ const OVER_NOTICE = 'Alle Plakate gespielt'
 
 const REVEAL_NAMES: Record<PosterReveal, string> = {
   PIXELS: 'verpixelt',
-  TILES: 'Kacheln',
-  BOTH: 'verpixelte Kacheln',
+  TILES: 'Quadrat für Quadrat',
+  BOTH: 'verpixelte Quadrate',
 }
 
 const REVEAL_CHOICES: Record<PosterReveal, string> = {
   PIXELS: 'verpixelt',
-  TILES: 'Kacheln',
+  TILES: 'Quadrat für Quadrat',
   BOTH: 'beides',
 }
 
-const MOVIES_CHOICES: Record<PosterMovies, string> = {
-  POPULAR: 'Populäre Filme',
+const SOURCE_CHOICES: Record<PosterSource, string> = {
+  OWN: 'Eigene Pixel-Plakate',
+  TMDB: 'Echte Plakate von TMDB',
+}
+
+const moviesChoicesOf = (source: PosterSource): Record<PosterMovies, string> => ({
+  POPULAR: source === 'OWN' ? 'Alle Filme' : 'Populäre Filme',
   DECADE: 'Ein Jahrzehnt',
   GENRE: 'Ein Genre',
-}
+})
 
 const decadeName = (decade: number) => `${decade}er`
 
@@ -80,10 +87,16 @@ const GENRE_NAMES: Record<PosterGenre, string> = {
   MUSIC: 'Musik',
 }
 
-function choiceOfMovies({ movies, decade, genre }: PosterRoundSettings) {
+// None of our own posters shows a war movie.
+const GENRES_OF_OWN_POSTERS: Partial<Record<PosterGenre, string>> = {
+  ...GENRE_NAMES,
+}
+delete GENRES_OF_OWN_POSTERS.WAR
+
+function choiceOfMovies({ movies, decade, genre, source }: PosterRoundSettings) {
   switch (movies) {
     case 'POPULAR':
-      return 'populäre Filme'
+      return source === 'OWN' ? 'eigene Plakate' : 'populäre Filme'
     case 'DECADE':
       return decade === null ? null : decadeName(decade)
     case 'GENRE':
@@ -105,7 +118,7 @@ type SelectFieldProps<T extends string> = {
   id: string
   label: string
   value: T | null
-  choices: Record<T, string>
+  choices: Partial<Record<T, string>>
   onChange: (value: T) => void
 }
 
@@ -137,11 +150,25 @@ function SelectField<T extends string>({
   )
 }
 
-function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFieldsProps) {
+function PosterRoundSettingsFields({ settings, choices, onChange, idPrefix }: SettingsFieldsProps) {
   const poster = settings as PosterRoundSettings
   const change = (changed: Partial<PosterRoundSettings>) => onChange({ ...poster, ...changed })
+  const { tmdb } = choices as PosterRoundChoices
   return (
     <SettingsGroups>
+      {(tmdb || poster.source === 'TMDB') && (
+        <SelectField
+          id={`${idPrefix}-source`}
+          label="Plakate"
+          value={poster.source}
+          choices={SOURCE_CHOICES}
+          onChange={(source) =>
+            change(
+              source === 'OWN' && poster.genre === 'WAR' ? { source, genre: null } : { source },
+            )
+          }
+        />
+      )}
       <NumberSetting
         id={`${idPrefix}-poster-count`}
         label="Plakate pro Runde"
@@ -191,7 +218,7 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
         id={`${idPrefix}-movies`}
         label="Filmauswahl"
         value={poster.movies}
-        choices={MOVIES_CHOICES}
+        choices={moviesChoicesOf(poster.source)}
         onChange={(movies) => change({ movies })}
       />
       {poster.movies === 'DECADE' && (
@@ -208,11 +235,11 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
           id={`${idPrefix}-genre`}
           label="Genre"
           value={poster.genre}
-          choices={GENRE_NAMES}
+          choices={poster.source === 'OWN' ? GENRES_OF_OWN_POSTERS : GENRE_NAMES}
           onChange={(genre) => change({ genre })}
         />
       )}
-      <TmdbAttribution />
+      {poster.source === 'TMDB' && <TmdbAttribution />}
     </SettingsGroups>
   )
 }
@@ -332,7 +359,9 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
               <span>{posterName(poster)}</span> · <span>{roundScores(poster)}</span>
             </p>
             {!poster.solution && (
-              <p className="text-xl font-extrabold">{poster.pointsNow} Punkte</p>
+              <p className="shrink-0 text-xl font-extrabold whitespace-nowrap">
+                {poster.pointsNow} Punkte
+              </p>
             )}
           </div>
           {poster.imageUrl && (
@@ -359,13 +388,14 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
         </>
       )}
       {/* On a phone the note stands below the buzzer, which needs its place more. */}
-      {wide ? (
-        <TmdbAttribution className="text-center" />
-      ) : (
-        <InBar>
+      {poster.fromTmdb &&
+        (wide ? (
           <TmdbAttribution className="text-center" />
-        </InBar>
-      )}
+        ) : (
+          <InBar>
+            <TmdbAttribution className="text-center" />
+          </InBar>
+        ))}
     </div>
   )
 }
@@ -388,9 +418,11 @@ function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
         </div>
       )}
       {showsPoster(poster) && <PosterStudio view={poster} />}
-      <footer className="flex shrink-0 justify-center">
-        <TmdbAttribution className="text-round-source" />
-      </footer>
+      {poster.fromTmdb && (
+        <footer className="flex shrink-0 justify-center">
+          <TmdbAttribution className="text-round-source" />
+        </footer>
+      )}
     </div>
   )
 }

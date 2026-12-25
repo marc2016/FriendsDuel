@@ -1,18 +1,19 @@
 import type { PosterRoundView } from '@/generated/messages'
 import { ExampleClipLoop } from '@/rounds/ExampleClipLoop'
 import { PosterStudio } from '@/rounds/poster/PosterStudio'
-import coarsePoster from '@/rounds/posterRound/example/poster-coarse.svg'
-import mediumPoster from '@/rounds/posterRound/example/poster-medium.svg'
+import fewSquares from '@/rounds/posterRound/example/poster-few-squares.svg'
+import moreSquares from '@/rounds/posterRound/example/poster-more-squares.svg'
 import sharpPoster from '@/rounds/posterRound/example/poster.svg'
 
-const COARSE: PosterRoundView = {
+const FEW_SQUARES: PosterRoundView = {
   phase: 'revealing',
   posterNumber: 1,
   posterCount: 5,
-  imageUrl: coarsePoster,
-  stage: 1,
-  revealMode: 'PIXELS',
-  pointsNow: 50,
+  imageUrl: fewSquares,
+  stage: 2,
+  revealMode: 'TILES',
+  fromTmdb: false,
+  pointsNow: 47,
   answering: null,
   answeringTeam: null,
   lockedOut: [],
@@ -22,17 +23,17 @@ const COARSE: PosterRoundView = {
   scores: { RED: 0, BLUE: 0 },
 }
 
-const MEDIUM: PosterRoundView = {
-  ...COARSE,
-  imageUrl: mediumPoster,
-  stage: 2,
-  pointsNow: 35,
+const MORE_SQUARES: PosterRoundView = {
+  ...FEW_SQUARES,
+  imageUrl: moreSquares,
+  stage: 10,
+  pointsNow: 33,
   lockedOut: ['Ben'],
   wrongTitles: [{ player: 'Ben', text: 'Tiefsee' }],
 }
 
 const ANSWERING: PosterRoundView = {
-  ...MEDIUM,
+  ...MORE_SQUARES,
   phase: 'answering',
   answering: 'Carla',
   answeringTeam: 'BLUE',
@@ -49,16 +50,15 @@ const RESOLVED: PosterRoundView = {
     originalTitle: 'Kleiner Fisch, großes Meer',
     solvedBy: 'Carla',
     team: 'BLUE',
-    points: 35,
+    points: 33,
   },
-  scores: { RED: 0, BLUE: 35 },
+  scores: { RED: 0, BLUE: 33 },
 }
 
-// Without the frame of the real view, which credits TMDB for posters the example does not use.
 export function ExampleClip() {
   return (
     <ExampleClipLoop
-      frames={[COARSE, MEDIUM, ANSWERING, RESOLVED].map((view) => (
+      frames={[FEW_SQUARES, MORE_SQUARES, ANSWERING, RESOLVED].map((view) => (
         <div
           key={view.phase + view.stage}
           className="flex h-full w-full flex-col overflow-hidden [container-type:size]"

@@ -83,7 +83,19 @@ sealed interface PosterRound {
       String originalTitle,
       String posterPath,
       List<String> helpTitles,
-      long tileSeed) {}
+      long tileSeed,
+      List<String> alsoAccepted) {
+
+    public Poster {
+      // A round saved before there were posters of our own has none.
+      alsoAccepted = alsoAccepted == null ? List.of() : alsoAccepted;
+    }
+
+    boolean isCalled(String typed) {
+      return TitleMatcher.matchesAny(
+          typed, Stream.concat(Stream.of(title, originalTitle), alsoAccepted.stream()).toList());
+    }
+  }
 
   @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
   @JsonSubTypes({
@@ -105,7 +117,7 @@ sealed interface PosterRound {
       Duration revealed = Duration.between(revealStartedAt, moment);
       return new Revealing(
           revealStartedAt,
-          Reveal.stageAfter(revealed, settings.secondsUntilSharp()),
+          Reveal.stageAfter(settings.reveal(), revealed, settings.secondsUntilSharp()),
           helpShown || helpAt(settings).filter(not(moment::isBefore)).isPresent(),
           guesses);
     }

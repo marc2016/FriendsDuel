@@ -25,8 +25,8 @@ class QuickGameAcceptanceTest {
 
       assertThat(games)
           .extracting(game -> game.get("roundType").get("id").asString())
-          .contains("estimationDuel", "tapRace", "taboo")
-          .doesNotContain("testRound", "posterRound");
+          .contains("estimationDuel", "tapRace", "taboo", "posterRound")
+          .doesNotContain("testRound");
       assertThat(soloPlayOf("estimationDuel", games)).isEqualTo("AGAINST_BOTS");
       assertThat(soloPlayOf("towerDefense", games)).isEqualTo("AGAINST_BOTS");
       assertThat(soloPlayOf("bluffGame", games)).isEqualTo("ALONE");

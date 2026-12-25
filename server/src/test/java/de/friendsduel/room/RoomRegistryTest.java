@@ -106,26 +106,54 @@ class RoomRegistryTest {
   }
 
   @Test
-  void showsEveryChangeOfARoomBeforeAndAfterToTheHookBeforeTheRoomIsSaved() {
+  void tellsListenersOfOpeningsChangesAndDeletionsBeforeTheyAreSaved() {
     var store = new InMemoryRoomStore();
-    var seenByTheHook = new ArrayList<String>();
+    var seen = new ArrayList<String>();
     var registry =
         new RoomRegistry(
             store,
             Clock.systemUTC(),
-            (before, after) ->
-                seenByTheHook.add(
-                    before.players().size()
-                        + " -> "
-                        + after.players().size()
-                        + ", saved with "
-                        + store.all().getFirst().room().players().size()));
+            List.of(
+                new RoomListener() {
+                  @Override
+                  public void opened(Room room) {
+                    note("opened", room);
+                  }
+
+                  @Override
+                  public void changing(Room before, Room after) {
+                    note(before.players().size() + " before, changed", after);
+                  }
+
+                  @Override
+                  public void deleted(Room room) {
+                    note("deleted", room);
+                  }
+
+                  private void note(String event, Room room) {
+                    seen.add(
+                        "%s with %d, saved %s"
+                            .formatted(
+                                event,
+                                room.players().size(),
+                                store.all().stream()
+                                    .map(saved -> saved.room().players().size())
+                                    .toList()));
+                  }
+                }));
     String code = registry.open(new Nickname("Anna"), Team.RED, null).code();
 
     registry.change(code, room -> room.joinedBy(new Nickname("Ben"), Team.BLUE));
 
-    assertThat(seenByTheHook).containsExactly("1 -> 2, saved with 1");
     assertThat(store.all().getFirst().room().players()).hasSize(2);
+    registry.delete(code);
+    registry.delete(code);
+
+    assertThat(seen)
+        .containsExactly(
+            "opened with 1, saved []",
+            "1 before, changed with 2, saved [1]",
+            "deleted with 2, saved [2]");
   }
 
   @Test

@@ -58,6 +58,7 @@ function AdminArea() {
         siteSettings={admin.siteSettings}
         serverStatus={admin.serverStatus}
         adminLog={admin.adminLog}
+        usage={admin.usage}
         announcedTo={admin.announcedTo}
         onDismissProblem={admin.dismissProblem}
         onSignIn={admin.signIn}
@@ -86,6 +87,7 @@ function AdminArea() {
         onRemoveLanguageModel={admin.removeLanguageModel}
         onSwitchThinkingBots={admin.switchThinkingBots}
         onShowAdminLog={admin.showAdminLog}
+        onShowUsage={admin.showUsage}
       />
     </LookOfTheScreen>
   )

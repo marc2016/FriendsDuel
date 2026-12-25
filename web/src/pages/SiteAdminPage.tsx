@@ -8,6 +8,7 @@ import type {
   RoomSummaryView,
   ServerStatusView,
   SiteSettingsView,
+  UsageStatisticsView,
 } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import { Accounts, type AccountControls } from '@/pages/siteAdmin/Accounts'
@@ -18,8 +19,17 @@ import { Notice } from '@/pages/siteAdmin/parts'
 import { Server, type ServerControls } from '@/pages/siteAdmin/Server'
 import { Settings, type SettingsControls } from '@/pages/siteAdmin/Settings'
 import { SignIn } from '@/pages/siteAdmin/SignIn'
+import { Statistics } from '@/pages/siteAdmin/Statistics'
 
-const AREAS = ['Übersicht', 'Konten', 'Spiele', 'Server', 'Einstellungen', 'Protokoll'] as const
+const AREAS = [
+  'Übersicht',
+  'Statistik',
+  'Konten',
+  'Spiele',
+  'Server',
+  'Einstellungen',
+  'Protokoll',
+] as const
 type Area = (typeof AREAS)[number]
 
 type AskedAbout = { account: string } | 'tmdbApiKeySave' | 'tmdbApiKeyRemoval' | 'languageModel'
@@ -45,6 +55,8 @@ type SignedInProps = RoomControls &
     announcedTo?: number
     adminLog?: AdminLogEntryView[]
     onShowAdminLog: () => void
+    usage?: UsageStatisticsView
+    onShowUsage: (days: number) => void
   }
 
 type SiteAdminPageProps = Omit<SignedInProps, 'rooms' | 'overviewCurrent'> & {
@@ -96,6 +108,8 @@ function SignedIn({
   announcedTo,
   adminLog,
   onShowAdminLog,
+  usage,
+  onShowUsage,
   ...controls
 }: SignedInProps) {
   const [area, setArea] = useState<Area>('Übersicht')
@@ -207,6 +221,9 @@ function SignedIn({
             onPauseRoom={controls.onPauseRoom}
             onResumeRoom={controls.onResumeRoom}
           />
+        )}
+        {area === 'Statistik' && (
+          <Statistics usage={usage} connected={overviewCurrent} onShowUsage={onShowUsage} />
         )}
         {area === 'Konten' && (
           <Accounts

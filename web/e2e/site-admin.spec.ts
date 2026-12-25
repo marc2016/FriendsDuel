@@ -200,6 +200,33 @@ test('the site admin helps a stuck room: makes someone else room admin, pauses t
   await expectTextContrastOfAtLeast4_5(siteAdmin)
 })
 
+test('the site admin reads in the statistics that rooms were opened, on a phone and on a PC', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await expect(roomCode(anna)).toBeVisible()
+
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 1440, height: 900 },
+  ]) {
+    const siteAdmin = await phone(browser, { viewport })
+    await signInAsSiteAdmin(siteAdmin)
+    await openArea(siteAdmin, 'Statistik')
+    await openArea(siteAdmin, '90 Tage')
+
+    // Other tests open rooms too, so only that there are some is certain.
+    await expect(siteAdmin.getByRole('figure', { name: 'Räume pro Tag' })).toContainText(
+      /Räume[1-9]/,
+    )
+    await siteAdmin.getByText('Zahlen je Tag').click()
+    await expect(siteAdmin.getByRole('columnheader', { name: 'Spieler' })).toBeVisible()
+    await expectNoHorizontalScrolling(siteAdmin)
+    await expectTextContrastOfAtLeast4_5(siteAdmin)
+  }
+})
+
 test('a super admin signs in with the own account and is signed out once the role is taken away', async ({
   browser,
 }) => {

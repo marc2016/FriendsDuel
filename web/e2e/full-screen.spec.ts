@@ -39,6 +39,8 @@ async function evening(admin: Page, ben: Page, games: string[], television?: Pag
 }
 
 test('the game area fills every screen on its own, and only there', async ({ browser }) => {
+  // Three screens and a whole question take most of the usual 30 seconds even on a quiet runner.
+  test.slow()
   const pc = await phone(browser, { viewport: { width: 1440, height: 900 } })
   const ben = await phone(browser)
   const television = await phone(browser, { viewport: { width: 1920, height: 1080 } })

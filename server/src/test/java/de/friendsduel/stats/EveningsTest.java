@@ -85,7 +85,7 @@ class EveningsTest {
             },
             time);
     var roomStore = new InMemoryRoomStore();
-    var rooms = new RoomRegistry(roomStore, time, failing);
+    var rooms = new RoomRegistry(roomStore, time, List.of(failing));
     String code = rooms.open(ANNA, Team.RED, null).code();
     rooms.change(
         code,

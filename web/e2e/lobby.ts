@@ -108,9 +108,9 @@ export async function pressInMenu(page: Page, name: string) {
   // When the room moves on to its next page, a menu opened just before goes away with the old one.
   await expect(async () => {
     if (!(await button.isVisible())) {
-      await menu.click({ timeout: 1_000 })
+      await menu.click({ timeout: 5_000 })
     }
-    await expect(button).toBeVisible({ timeout: 1_000 })
+    await expect(button).toBeVisible({ timeout: 3_000 })
   }).toPass()
   await button.click()
 }

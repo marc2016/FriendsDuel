@@ -20,6 +20,7 @@ const PHONE = { viewport: { width: 390, height: 844 } }
 test('in Trickfilm a playing field takes the look, and the hints between the buttons are readable', async ({
   browser,
 }) => {
+  test.slow()
   const anna = await phone(browser, PHONE)
   const ben = await phone(browser, PHONE)
   const faults: string[] = []

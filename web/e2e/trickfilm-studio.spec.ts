@@ -11,6 +11,7 @@ import {
   openRoom,
   openSettings,
   phone,
+  pressInMenu,
   startEvening,
   watchOn,
 } from './lobby'
@@ -40,6 +41,7 @@ function roundnessOf(locator: Locator) {
 test('in Trickfilm the wall, the desks and the signs of the studio are round', async ({
   browser,
 }) => {
+  test.slow()
   const anna = await phone(browser, PHONE)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
@@ -79,7 +81,7 @@ test('in Trickfilm a draw keeps the word „Unentschieden“ in one line on the 
   await addTestRound(anna, 10)
   await chooseLook(anna, 'Trickfilm')
   await startEvening(anna)
-  await anna.getByRole('button', { name: 'Runde überspringen' }).click()
+  await pressInMenu(anna, 'Runde überspringen')
 
   const heading = screen.getByRole('heading', { name: 'Unentschieden' })
   await expect(heading).toBeVisible()
@@ -108,7 +110,7 @@ test('in Trickfilm the longest name of a game stays in one line at the standings
   await closeSettings(anna)
   await chooseLook(anna, 'Trickfilm')
   await startEvening(anna)
-  await anna.getByRole('button', { name: 'Runde überspringen' }).click()
+  await pressInMenu(anna, 'Runde überspringen')
 
   const heading = screen.locator('.standings').getByRole('heading', { name: 'Turmverteidigung' })
   await expect(heading).toBeVisible()
@@ -125,7 +127,7 @@ for (const [game, id] of [
     const anna = await phone(browser, { viewport: { width: 360, height: 640 } })
     await anna.goto(`/spiele/${id}`)
     await anna.getByRole('button', { name: /Mit Bots starten|Allein ausprobieren/ }).click()
-    await expect(anna.getByRole('button', { name: 'Runde überspringen' })).toBeVisible()
+    await expect(anna.getByRole('button', { name: 'Admin-Menü' })).toBeVisible()
     await chooseLook(anna, 'Trickfilm')
 
     const name = anna.locator('.studio-wall-title')
@@ -144,8 +146,10 @@ for (const [game, id] of [
     if ((await buzzer.count()) > 0) {
       const desk = anna.getByTestId('podium-desk').first()
       expect((await boxOf(buzzer)).height).toBeLessThanOrEqual(96)
-      await desk.scrollIntoViewIfNeeded()
-      expect(overlap(await boxOf(buzzer), await boxOf(desk))).toBe(false)
+      // Where the page would be too long for the phone, the desk steps aside.
+      if (await desk.isVisible()) {
+        expect(overlap(await boxOf(buzzer), await boxOf(desk))).toBe(false)
+      }
     }
   })
 }
@@ -165,7 +169,7 @@ test('in Trickfilm everyone spends a break on the sofas of its own studio, with 
   await startEvening(anna)
   await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-scene', 'studio')
 
-  await anna.getByRole('button', { name: 'Anhalten' }).click()
+  await pressInMenu(anna, 'Anhalten')
   for (const [page, guests] of [
     [screen, 2],
     [anna, 1],

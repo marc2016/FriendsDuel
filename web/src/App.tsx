@@ -5,6 +5,7 @@ import { RoomAccountField } from '@/components/RoomAccountField'
 import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { OwnBreak } from '@/components/stage/OwnBreak'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
+import { SiteAdminNotice } from '@/components/SiteAdminNotice'
 import { viewerIn } from '@/lib/viewer'
 import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { RedCarpetIntro } from '@/looks/redCarpet/RedCarpetIntro'
@@ -42,49 +43,47 @@ export function App() {
 }
 
 function AdminArea() {
-  const {
-    rooms,
-    overviewCurrent,
-    problem,
-    signIn,
-    closeRoom,
-    accounts,
-    accountNotice,
-    showAccounts,
-    resetPassword,
-    deleteAccount,
-    siteSettings,
-    showSiteSettings,
-    saveTmdbApiKey,
-    removeTmdbApiKey,
-    switchTestRound,
-    switchMusicQuiz,
-    saveLanguageModel,
-    removeLanguageModel,
-    switchThinkingBots,
-  } = useSiteAdminConnection()
+  const admin = useSiteAdminConnection()
   return (
     <LookOfTheScreen look={DEFAULT_LOOK}>
       <SiteAdminPage
-        rooms={rooms}
-        overviewCurrent={overviewCurrent}
-        problem={problem}
-        onSignIn={signIn}
-        onCloseRoom={closeRoom}
-        accounts={accounts}
-        accountNotice={accountNotice}
-        onShowAccounts={showAccounts}
-        onResetPassword={resetPassword}
-        onDeleteAccount={deleteAccount}
-        siteSettings={siteSettings}
-        onShowSiteSettings={showSiteSettings}
-        onSaveTmdbApiKey={saveTmdbApiKey}
-        onRemoveTmdbApiKey={removeTmdbApiKey}
-        onSwitchTestRound={switchTestRound}
-        onSwitchMusicQuiz={switchMusicQuiz}
-        onSaveLanguageModel={saveLanguageModel}
-        onRemoveLanguageModel={removeLanguageModel}
-        onSwitchThinkingBots={switchThinkingBots}
+        rooms={admin.rooms}
+        overviewCurrent={admin.overviewCurrent}
+        problem={admin.problem}
+        signedInAs={admin.signedInAs}
+        accounts={admin.accounts}
+        accountNotice={admin.accountNotice}
+        siteSettings={admin.siteSettings}
+        serverStatus={admin.serverStatus}
+        adminLog={admin.adminLog}
+        announcedTo={admin.announcedTo}
+        onDismissProblem={admin.dismissProblem}
+        onSignIn={admin.signIn}
+        onSignInWithAccount={admin.signInWithAccount}
+        onSignOut={admin.signOut}
+        onCloseRoom={admin.closeRoom}
+        onAppointRoomAdmin={admin.appointRoomAdmin}
+        onRemovePlayer={admin.removePlayer}
+        onPauseRoom={admin.pauseRoom}
+        onResumeRoom={admin.resumeRoom}
+        onShowServerStatus={admin.showServerStatus}
+        onShowAccounts={admin.showAccounts}
+        onResetPassword={admin.resetPassword}
+        onDeleteAccount={admin.deleteAccount}
+        onSetSuperAdmin={admin.setSuperAdmin}
+        onBlockAccount={admin.blockAccount}
+        onShowSiteSettings={admin.showSiteSettings}
+        onSaveTmdbApiKey={admin.saveTmdbApiKey}
+        onRemoveTmdbApiKey={admin.removeTmdbApiKey}
+        onSwitchGame={admin.switchGame}
+        onSwitchTestRound={admin.switchTestRound}
+        onSwitchMusicQuiz={admin.switchMusicQuiz}
+        onSwitchMaintenance={admin.switchMaintenance}
+        onSendAnnouncement={admin.sendAnnouncement}
+        onSaveLanguageModel={admin.saveLanguageModel}
+        onRemoveLanguageModel={admin.removeLanguageModel}
+        onSwitchThinkingBots={admin.switchThinkingBots}
+        onShowAdminLog={admin.showAdminLog}
       />
     </LookOfTheScreen>
   )
@@ -172,6 +171,8 @@ function PlayerAndSpectatorScreens({
     pendingInvitationCode,
     problem,
     notice,
+    siteAdminNotice,
+    dismissSiteAdminNotice,
     watchedCode,
     account,
     games,
@@ -326,6 +327,14 @@ function PlayerAndSpectatorScreens({
                 </>
               )}
               <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
+              {siteAdminNotice && (
+                <SiteAdminNotice
+                  key={siteAdminNotice.id}
+                  notice={siteAdminNotice}
+                  large={Boolean(watchedCode)}
+                  onDone={dismissSiteAdminNotice}
+                />
+              )}
               <EveningLead
                 room={room}
                 serverClockOffset={serverClockOffset}

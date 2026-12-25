@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import java.time.Clock;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -55,6 +56,9 @@ public class Accounts {
       throw new RejectionException("Benutzername oder Passwort stimmt nicht.");
     }
     guard.succeeded(origin);
+    if (account.get().blocked()) {
+      throw new RejectionException("Dieses Konto ist gesperrt.");
+    }
     return account.get();
   }
 
@@ -98,6 +102,34 @@ public class Accounts {
     if (!encoder.matches(password, account.passwordHash())) {
       throw new RejectionException(rejection);
     }
+  }
+
+  public Account setSuperAdmin(String username, boolean superAdmin) {
+    Account account = withUsername(username);
+    if (superAdmin && account.blocked()) {
+      throw new RejectionException("Ein gesperrtes Konto kann kein Super-Admin werden.");
+    }
+    return withStandingSaved(account.withStanding(superAdmin, account.blocked()));
+  }
+
+  /** Blocks the account, which also takes the role super admin from it, or lets it in again. */
+  public Account block(String username, boolean blocked) {
+    Account account = withUsername(username);
+    return withStandingSaved(account.withStanding(!blocked && account.superAdmin(), blocked));
+  }
+
+  private Account withStandingSaved(Account changed) {
+    store.saveStanding(changed);
+    return changed;
+  }
+
+  /** Whether the account still exists, has the role and is not blocked, at this moment. */
+  public boolean isSuperAdmin(UUID accountId) {
+    return store.isSuperAdmin(accountId);
+  }
+
+  public int count() {
+    return store.count();
   }
 
   public void delete(Account account) {

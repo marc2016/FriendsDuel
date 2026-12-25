@@ -3,6 +3,8 @@ package de.friendsduel.round.drawingguess;
 import de.friendsduel.drawing.DrawingCatalog;
 import de.friendsduel.drawing.DrawingPack;
 import de.friendsduel.drawing.DrawingTerm;
+import de.friendsduel.drawing.Sheet;
+import de.friendsduel.drawing.StrokePiece;
 import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;

@@ -14,9 +14,13 @@ const FIELD_GAMES = [
   'reactionRound',
   'hideAndSeek',
   'alienAlarm',
+  'sockHunt',
   'sameWavelength',
   'confettiBomb',
   'pixelRace',
+  'museumNight',
+  'pictureWhispers',
+  'timeline',
 ]
 
 describe('the games with a playing field or a picture in the studio', () => {

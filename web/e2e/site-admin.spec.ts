@@ -16,10 +16,14 @@ import { SITE_ADMIN_SECRET } from './siteAdminSecret'
 
 test.afterEach(closeOpenDevices)
 
+async function openArea(page: Page, name: string) {
+  await page.getByRole('button', { name, exact: true }).click()
+}
+
 async function signInAsSiteAdmin(page: Page) {
   await page.goto('/admin')
   await page.getByLabel('Geheimnis').fill(SITE_ADMIN_SECRET)
-  await page.getByRole('button', { name: 'Anmelden' }).click()
+  await page.getByRole('button', { name: 'Anmelden', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Räume' })).toBeVisible()
 }
 
@@ -90,8 +94,11 @@ test('the admin area fits a 360 × 640 phone with readable text', async ({ page,
   await page
     .getByRole('region', { name: /^Raum / })
     .first()
-    .getByRole('button')
+    .getByRole('button', { name: 'Ansehen' })
     .click()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+  await openArea(page, 'Konten')
   const account = page.getByRole('region', { name: `Konto ${username}` })
   await account.getByRole('button', { name: 'Passwort zurücksetzen' }).click()
   await account.getByRole('button', { name: 'Festlegen' }).click()
@@ -114,6 +121,7 @@ test('the site admin sets a new password for an account, which signs out its lap
   await expectSignedInAs(phoneOfSpammer, spammer)
   const siteAdmin = await phone(browser)
   await signInAsSiteAdmin(siteAdmin)
+  await openArea(siteAdmin, 'Konten')
   const accountOfMarc = siteAdmin.getByRole('region', { name: `Konto ${marc}` })
   await expect(accountOfMarc.locator('dt:text-is("Abende") + dd')).toHaveText('0')
 
@@ -148,4 +156,110 @@ test('the site admin sets a new password for an account, which signs out its lap
   await expect(phoneOfSpammer.getByRole('form', { name: 'Konto' }).getByRole('alert')).toHaveText(
     'Benutzername oder Passwort stimmt nicht.',
   )
+})
+
+test('the site admin helps a stuck room: makes someone else room admin, pauses the evening and removes a player', async ({
+  browser,
+}) => {
+  const siteAdmin = await phone(browser)
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  await signInAsSiteAdmin(siteAdmin)
+  await openRoom(anna, 'Anna', 'Rot')
+  const code = (await roomCode(anna).textContent())!
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  const room = siteAdmin.getByRole('region', { name: `Raum ${code}` })
+  await room.getByRole('button', { name: 'Ansehen' }).click()
+  await expect(room.getByRole('button', { name: 'Abend anhalten' })).toHaveCount(0)
+
+  const seatOfBen = room.getByRole('listitem', { name: 'Ben' })
+  await seatOfBen.getByRole('button', { name: 'Zum Raum-Admin' }).click()
+
+  await expect(seatOfBen).toContainText('Raum-Admin · verbunden')
+  for (const device of [anna, ben]) {
+    await expect(device.getByRole('status', { name: 'Hinweis' })).toHaveText(
+      'Der Super-Admin hat Ben zum Raum-Admin gemacht.',
+    )
+  }
+
+  const seatOfAnna = room.getByRole('listitem', { name: 'Anna' })
+  await seatOfAnna.getByRole('button', { name: 'Entfernen' }).click()
+  await seatOfAnna.getByRole('button', { name: 'Ja, entfernen' }).click()
+
+  await expect(anna.getByRole('status')).toHaveText('Du wurdest aus dem Raum entfernt.')
+  await expect(seatOfAnna).toHaveCount(0)
+  await openArea(siteAdmin, 'Protokoll')
+  await expect(siteAdmin.getByRole('list', { name: 'Einträge' })).toContainText(
+    `Raum ${code}: Anna entfernt`,
+  )
+  await expectNoHorizontalScrolling(siteAdmin)
+  await expectTextContrastOfAtLeast4_5(siteAdmin)
+})
+
+test('a super admin signs in with the own account and is signed out once the role is taken away', async ({
+  browser,
+}) => {
+  const lena = uniqueUsername()
+  const phoneOfLena = await phone(browser)
+  await register(phoneOfLena, lena)
+  await expectSignedInAs(phoneOfLena, lena)
+  const siteAdmin = await phone(browser)
+  await signInAsSiteAdmin(siteAdmin)
+  await openArea(siteAdmin, 'Konten')
+  const account = siteAdmin.getByRole('region', { name: `Konto ${lena}` })
+  await account.getByRole('button', { name: 'Zum Super-Admin' }).click()
+  await account.getByRole('button', { name: 'Ja, zum Super-Admin' }).click()
+  await expect(account).toContainText('Super-Admin')
+
+  const laptopOfLena = await phone(browser, { viewport: { width: 1440, height: 900 } })
+  await laptopOfLena.goto('/admin')
+  await laptopOfLena.getByLabel('Benutzername').fill(lena)
+  await laptopOfLena.getByLabel('Passwort').fill('geheim12')
+  await laptopOfLena.getByRole('button', { name: 'Mit Konto anmelden' }).click()
+  await expect(laptopOfLena.getByText(`Angemeldet als ${lena}`)).toBeVisible()
+  const menu = (await laptopOfLena.getByRole('navigation', { name: 'Bereiche' }).boundingBox())!
+  const rooms = (await laptopOfLena.getByRole('heading', { name: 'Räume' }).boundingBox())!
+  expect(menu.x + menu.width).toBeLessThan(rooms.x)
+  await expectNoHorizontalScrolling(laptopOfLena)
+  await expectTextContrastOfAtLeast4_5(laptopOfLena)
+
+  await account.getByRole('button', { name: 'Rolle entziehen' }).click()
+
+  await expect(laptopOfLena.getByLabel('Geheimnis')).toBeVisible()
+  await expect(laptopOfLena.getByRole('alert')).toContainText(
+    'Zugang zum Admin-Bereich ist beendet',
+  )
+})
+
+test('a blocked account is signed out and cannot sign in until it is unblocked', async ({
+  browser,
+}) => {
+  const spammer = uniqueUsername()
+  const phoneOfSpammer = await phone(browser)
+  await register(phoneOfSpammer, spammer)
+  await expectSignedInAs(phoneOfSpammer, spammer)
+  const siteAdmin = await phone(browser)
+  await signInAsSiteAdmin(siteAdmin)
+  await openArea(siteAdmin, 'Konten')
+  const account = siteAdmin.getByRole('region', { name: `Konto ${spammer}` })
+
+  await account.getByRole('button', { name: 'Sperren' }).click()
+  await account.getByRole('button', { name: 'Ja, sperren' }).click()
+
+  await expect(phoneOfSpammer.getByRole('button', { name: 'Registrieren' })).toBeVisible()
+  const signIn = async () => {
+    await phoneOfSpammer.getByLabel('Benutzername').fill(spammer)
+    await phoneOfSpammer.getByLabel('Passwort').fill('geheim12')
+    await phoneOfSpammer.getByRole('button', { name: 'Anmelden' }).click()
+  }
+  await signIn()
+  await expect(
+    phoneOfSpammer.getByRole('form', { name: 'Konto' }).getByRole('alert'),
+  ).toContainText('gesperrt')
+
+  await account.getByRole('button', { name: 'Entsperren' }).click()
+  await expect(account.getByRole('button', { name: 'Sperren', exact: true })).toBeVisible()
+  await signIn()
+  await expectSignedInAs(phoneOfSpammer, spammer)
 })

@@ -2277,7 +2277,7 @@
 
 /* The arena of the snakes shows more or less of itself, so it fills whatever room there is. */
 .snake-arena {
-  height: clamp(14rem, 100svh - 26rem, 34rem);
+  height: clamp(14rem, 100svh - 23.5rem, 34rem);
 }
 
 @media (width >= theme(--breakpoint-md)) {

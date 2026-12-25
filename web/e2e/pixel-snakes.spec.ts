@@ -39,7 +39,7 @@ async function addPixelSnakes(page: Page, seconds: number) {
   await closeSettings(page)
 }
 
-test('a phone steers with the stick and a computer with the keys, crashed snakes come back, and there are points', async ({
+test('a phone steers with the stick and a computer with the keys through the arena, and there are points', async ({
   browser,
 }) => {
   test.setTimeout(180_000)
@@ -62,45 +62,52 @@ test('a phone steers with the stick and a computer with the keys, crashed snakes
 
   const stick = anna.getByTestId('stick')
   await expect(stick).toBeInViewport({ ratio: 1, timeout: 15_000 })
-  await expect(anna.getByRole('button', { name: 'Hoch' })).toBeHidden()
-  await expect(anna.getByTestId('name-Anna')).toHaveText('Du')
-  await shot(anna, 'phone-pixel-snakes-start')
-  await expect(screen.getByRole('img', { name: /^Spielfeld/ })).toBeVisible()
+  await expect(anna.getByRole('img', { name: 'Die Arena um deine Schlange' })).toBeVisible()
+  await expect(anna.locator('[data-testid="snake-arena"] canvas')).toBeVisible()
+  await expect(ben.getByRole('img', { name: 'Die Arena um deine Schlange' })).toBeVisible()
+  await expect(ben.getByText('Pfeiltasten oder W, A, S, D: lenken')).toBeVisible()
+  await expect(screen.getByRole('img', { name: 'Die ganze Arena' })).toBeVisible()
   const rows = screen.getByRole('list', { name: 'Schlangen nach Länge' }).getByRole('listitem')
   await expect(rows).toHaveCount(4)
-
-  // Ben turns up and then left with the keys; the pad marks each turn.
-  await expect(ben.getByRole('button', { name: 'Links' })).toBeEnabled({ timeout: 10_000 })
-  await ben.keyboard.press('w')
-  await expect(
-    ben.getByRole('group', { name: 'Steuerkreuz' }).getByRole('button', { pressed: true }),
-  ).toHaveAccessibleName('Hoch')
-  await ben.keyboard.press('ArrowLeft')
-  await expect(
-    ben.getByRole('group', { name: 'Steuerkreuz' }).getByRole('button', { pressed: true }),
-  ).toHaveAccessibleName('Links')
+  await shot(anna, 'phone-pixel-snakes-start')
   await expect(screen.getByText("Gleich geht's los")).toBeHidden({ timeout: 10_000 })
-  if (SHOTS) await screen.waitForTimeout(1_500)
-  await shot(screen, 'tv-pixel-snakes')
-  await shot(ben, 'desktop-pixel-snakes')
+  // A canvas that stays empty is a tiny picture.
+  const picture = await anna.locator('[data-testid="snake-arena"] canvas').screenshot()
+  expect(picture.length).toBeGreaterThan(3_000)
 
-  // Going straight on, Anna's snake reaches the wall, waits and comes back.
-  await expect(anna.getByText(/^Neustart in \d Sekunden?$/)).toBeVisible({ timeout: 20_000 })
-  await shot(anna, 'phone-pixel-snakes-restart')
-
-  // She already holds the stick down when it comes back in the top left corner, so it turns down.
-  const { x, y, width, height } = (await stick.boundingBox())!
-  await anna.mouse.move(x + width / 2, y + height / 2)
+  // Going straight on, Ben's snake reaches the wall, waits and comes back. Anna goes in circles
+  // with the stick meanwhile, so she never comes near a wall.
+  const { x, y, width } = (await stick.boundingBox())!
+  const middle = { x: x + width / 2, y: y + width / 2 }
+  await anna.mouse.move(middle.x, middle.y)
   await anna.mouse.down()
-  await anna.mouse.move(x + width / 2, y + height - 10)
-  const annasHead = anna.getByTestId('own-head').locator('rect').first()
-  await expect
-    .poll(async () => Number(await annasHead.getAttribute('y', { timeout: 500 }).catch(() => 0)), {
-      timeout: 10_000,
-    })
-    .toBeGreaterThan(25)
-  await shot(anna, 'phone-pixel-snakes')
+  const restart = ben.getByText(/^Neustart in \d Sekunden?$/)
+  let turn = 0
+  await expect(async () => {
+    turn += 0.7
+    await anna.mouse.move(middle.x + Math.cos(turn) * 40, middle.y + Math.sin(turn) * 40)
+    if (Math.round(turn * 10) === 35) {
+      await shot(anna, 'phone-pixel-snakes')
+      await shot(ben, 'desktop-pixel-snakes')
+      await shot(screen, 'tv-pixel-snakes')
+    }
+    await expect(restart).toBeVisible({ timeout: 100 })
+  }).toPass({ timeout: 30_000, intervals: [100] })
+  await expect(rows.filter({ hasText: 'Ben' })).toContainText('Neustart')
+  await expect(restart).toBeHidden({ timeout: 5_000 })
   await anna.mouse.up()
+
+  // With the keys Ben can go in circles as well.
+  await expect(async () => {
+    for (const key of ['w', 'a', 's', 'd']) {
+      await ben.keyboard.down(key)
+      await ben.waitForTimeout(350)
+      await ben.keyboard.up(key)
+    }
+    await expect(restart).toBeHidden({ timeout: 100 })
+  }).toPass({ timeout: 10_000 })
+  await shot(anna, 'phone-pixel-snakes-later')
+  await shot(screen, 'tv-pixel-snakes-later')
 
   await expect(anna.getByRole('region', { name: 'Ergebnis' })).toBeVisible({ timeout: 90_000 })
   await expect(screen.getByRole('region', { name: 'Ergebnis' })).toContainText(

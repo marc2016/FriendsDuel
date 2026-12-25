@@ -226,11 +226,11 @@ Für den Inhalt eines Effekts gelten dieselben Regeln wie für Sichten: Was verd
 
 Die Oberfläche holt alle Effekte seit der letzten Sicht über `useShowMomentsSinceView` aus `web/src/connection/showMoments.ts`, in der Reihenfolge ihres Eintreffens und auch auf Geräten, die Animationen abgeschaltet haben; ein Rundentyp mit leichten Schritten zeigt Sicht plus diese Effekte.
 
-Effekte, die nur sagen, wo gerade etwas ist, und vielmals je Sekunde kommen, wie die Schritte beim Versteckspiel und in der Nacht im Museum, die Aliens beim Alien-Alarm, die Autos beim Pixel-Rennen und die Fadenkreuze und Würfe der Sockenjagd, stehen in `web/src/connection/movements.ts`. Sie werden keine Show-Momente, sondern gehen über `onMovement` direkt an das Bild, ohne dass die Seite neu gerechnet wird.
+Effekte, die nur sagen, wo gerade etwas ist, und vielmals je Sekunde kommen, wie die Schritte beim Versteckspiel und in der Nacht im Museum, die Aliens beim Alien-Alarm, die Autos beim Pixel-Rennen, die Schlangen der Pixel-Schlangen und die Fadenkreuze und Würfe der Sockenjagd, stehen in `web/src/connection/movements.ts`. Sie werden keine Show-Momente, sondern gehen über `onMovement` direkt an das Bild, ohne dass die Seite neu gerechnet wird.
 
 ### Zustellung der Effekte
 
-Eine Sicht, die sich für ein Gerät bis auf die Serverzeit nicht von der zuletzt an dieses Gerät geschickten unterscheidet, schickt die Plattform nicht noch einmal; Effekte schickt sie immer. Eine Eingabe, die nur die Sicht des eigenen Spielers ändert, etwa ein vorgemerkter Richtungswechsel der Pixel-Schlangen, geht so nur an ihn, eine Eingabe ohne Wirkung an niemanden. Das hält Echtzeit-Runden mit vielen Eingaben leicht.
+Eine Sicht, die sich für ein Gerät bis auf die Serverzeit nicht von der zuletzt an dieses Gerät geschickten unterscheidet, schickt die Plattform nicht noch einmal; Effekte schickt sie immer. Eine Eingabe, die nur die Sicht des eigenen Spielers ändert, geht so nur an ihn, eine Eingabe ohne Wirkung an niemanden. Das hält Echtzeit-Runden mit vielen Eingaben leicht.
 
 Die Plattform schickt jeden Effekt als eigene Nachricht `roundEffect` mit der `id` des Rundentyps, und zwar im selben Zug wie die Sicht, zu der er gehört, und nach ihr. Eigene Effekte erzeugt die Plattform dort, wo ihr der Moment gehört: Ändert sich der Punktestand eines Teams, folgt nach den Effekten der Runde die Nachricht `scoreChanged` mit Team und neuem Stand.
 

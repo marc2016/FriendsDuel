@@ -84,6 +84,42 @@ describe('what a device knows about the arena', () => {
     expect(shown(watch, 'Ben')!.heading).toBe(0)
   })
 
+  it('moves the own snake evenly in a curve although the pictures come unevenly', () => {
+    const { watch, sent, says, pass } = watching()
+    let server = seenSnake('Anna', 400, 300)
+    let steered: { tick: number; angle: number }[] = []
+    let tick = 100
+    says()
+    const steps: number[] = []
+    let last = shown(watch)!.line[0]
+    for (let frame = 1; frame <= 240; frame += 1) {
+      pass(1000 / 60)
+      // The way to the device takes up to 30 ms longer for some pictures.
+      const late = (tick % 3) * 15
+      if (frame * (1000 / 60) >= (tick - 99) * 50 + late) {
+        tick += 1
+        const now = steered.filter((each) => each.tick <= tick).at(-1)
+        server = { ...moved({ ...server, wanted: now?.angle ?? server.wanted }) }
+        says({ tick, time: 10_000 + (tick - 100) * 50, snakes: [server] })
+      }
+      const angle = (frame * 2) % 360
+      const turn = (angle * Math.PI) / 180
+      watch.steer({ x: Math.cos(turn) * 100, y: Math.sin(turn) * 100 })
+      steered = sent.map((command) => {
+        const [, from, to] = command.split(' ').map(Number)
+        return { tick: from, angle: to }
+      })
+      const [head] = shown(watch)!.line
+      steps.push(Math.hypot(head.x - last.x, head.y - last.y))
+      last = head
+    }
+
+    // 54 units a second are 0.9 in each of 60 pictures.
+    const settled = steps.slice(30)
+    expect(Math.min(...settled)).toBeGreaterThan(0.6)
+    expect(Math.max(...settled)).toBeLessThan(1.2)
+  })
+
   it('sends a direction only when it changed, and not too often', () => {
     const { watch, sent, says, pass } = watching()
     says()

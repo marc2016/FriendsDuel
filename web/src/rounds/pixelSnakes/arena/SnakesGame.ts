@@ -6,8 +6,12 @@ import { edgeArrow } from './edgeArrow'
 import { TICKS_PER_LENGTH, WIDTH, type Point } from './moves'
 import type { Direction, ShownSnake, SnakesWatch } from './SnakesWatch'
 
-/** The view of a player covers as much of the arena as a square with sides of this length. */
-const CLOSE_SIDE = 280
+/**
+ * The view of a player covers as much of the arena as a square with sides of this length: more on
+ * a large screen, where a unit is up to so many CSS pixels long.
+ */
+const LEAST_CLOSE_SIDE = 280
+const MOST_PIXELS_PER_UNIT = 1.6
 const WALL = 8
 
 /** A tile of the floor has two by two fields. */
@@ -24,12 +28,14 @@ const CRASH_MILLIS = 600
 
 // Sizes on the page in CSS pixels, however large the arena is shown.
 const NAME_PIXELS = 15
-const ARROW_PIXELS = 13
+const ARROW_PIXELS = 14
 const ARROW_FROM_EDGE = 20
 const ARROW_FROM_TOP = 52
 const ARROW_NAME_AWAY = 24
-/** With more arrows than this, their names would cover each other. */
-const MOST_ARROW_NAMES = 5
+/** Only the nearest have their names at the arrow, or the names would cover each other. */
+const MOST_ARROW_NAMES = 4
+/** The arrow to a snake at the other end of the arena is so much smaller. */
+const LEAST_ARROW = 0.75
 
 const ON_THE_FLOOR = 1
 const ARROWS = 3
@@ -112,9 +118,11 @@ class SnakesScene extends Phaser.Scene {
     const { width, height } = this.scale
     const arena = this.watch.arena()
     camera.setViewport(0, 0, width, height)
+    const side = Math.sqrt(width * height)
+    const density = globalThis.devicePixelRatio || 1
     camera.setZoom(
       this.close
-        ? Math.sqrt(width * height) / CLOSE_SIDE
+        ? Math.min(side / LEAST_CLOSE_SIDE, density * MOST_PIXELS_PER_UNIT)
         : Math.min(width / (arena.width + 2 * WALL), height / (arena.height + 2 * WALL)),
     )
   }
@@ -259,19 +267,26 @@ class SnakesScene extends Phaser.Scene {
       top: top + ARROW_FROM_TOP * pixel,
       bottom: bottom - edge,
     }
-    const away = this.close ? snakes.filter(({ line }) => !this.isSeen(line[0], 0)) : []
+    const { centerX, centerY } = this.cameras.main.worldView
+    const far = ({ line: [head] }: ShownSnake) => Math.hypot(head.x - centerX, head.y - centerY)
+    // The arrows to the nearest snakes come last and lie on top.
+    const farFirst = [...snakes].sort((one, other) => far(other) - far(one))
+    const away = this.close ? farFirst.filter(({ line }) => !this.isSeen(line[0], 0)) : []
+    const named = away.slice(-MOST_ARROW_NAMES)
     const present = new Set(snakes.map(({ nickname }) => nickname))
     this.names.forEach((name, nickname) => name.setVisible(present.has(nickname)))
-    for (const snake of snakes) {
+    for (const snake of farFirst) {
       const [head] = snake.line
       const name = this.nameOf(snake).setScale((NAME_PIXELS * pixel) / 16)
       const arrow = away.includes(snake) ? edgeArrow(box, head) : null
       if (arrow) {
-        this.showArrow(arrow, snakeColour(snake.colour), pixel)
+        const near = 1 - far(snake) / this.watch.arena().width
+        const size = ARROW_PIXELS * pixel * Math.max(LEAST_ARROW, near)
+        this.showArrow(arrow, snakeColour(snake.colour), size, pixel)
         const inwards = ARROW_NAME_AWAY * pixel
         const x = arrow.x - Math.cos(arrow.angle) * (inwards + name.displayWidth / 2)
         const y = arrow.y - Math.sin(arrow.angle) * inwards
-        name.setVisible(away.length <= MOST_ARROW_NAMES).setPosition(x, y)
+        name.setVisible(named.includes(snake)).setPosition(x, y)
       } else {
         const above = head.y - NAME_AWAY - name.displayHeight / 2
         const fits = above - name.displayHeight / 2 > top
@@ -284,12 +299,14 @@ class SnakesScene extends Phaser.Scene {
     }
   }
 
-  private showArrow(at: Point & { angle: number }, colour: string, pixel: number) {
-    const size = ARROW_PIXELS * pixel
-    const corners = [0, 2.4, -2.4].map((turn) => ({
-      x: at.x + Math.cos(at.angle + turn) * size,
-      y: at.y + Math.sin(at.angle + turn) * size,
-    }))
+  private showArrow(at: Point & { angle: number }, colour: string, size: number, pixel: number) {
+    const corners = [0, 2.4, -2.4].map((turn) => {
+      const reach = turn === 0 ? size * 1.2 : size
+      return {
+        x: at.x + Math.cos(at.angle + turn) * reach,
+        y: at.y + Math.sin(at.angle + turn) * reach,
+      }
+    })
     const [front, one, other] = corners
     for (const [rim, tint] of [
       [4 * pixel, colourOf(P.eye)],

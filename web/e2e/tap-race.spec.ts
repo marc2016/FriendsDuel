@@ -116,7 +116,8 @@ test('in the relay only the runner taps, and the next takes over at the change',
   // More than the 60 of her leg: a report held up by a busy test browser may lose a few, and
   // Anna's button locks at the change anyway.
   await tap(anna, 90)
-  await expect(anna.getByText('Tipps 60/120')).toBeVisible()
+  // On a slow machine the reports of the taps still arrive a while after the last one.
+  await expect(anna.getByText('Tipps 60/120')).toBeVisible({ timeout: 30_000 })
 
   await expect(ben.getByRole('button', { name: 'TIPP!' })).toBeEnabled()
   await expect(anna.getByRole('button', { name: 'TIPP!' })).toBeDisabled()

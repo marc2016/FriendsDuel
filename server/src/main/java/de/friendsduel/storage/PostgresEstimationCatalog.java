@@ -9,6 +9,7 @@ import de.friendsduel.estimation.EstimationQuestionRules;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -40,19 +42,27 @@ class PostgresEstimationCatalog implements EstimationCatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final KeptForAWhile<List<EstimationPack>> packsKept;
   private final Map<StoredQuestion, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
-  PostgresEstimationCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
-    this(jdbc, json, clock, new Random());
+  PostgresEstimationCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, @Value(KeptForAWhile.TIME) Duration kept) {
+    this(jdbc, json, clock, new Random(), kept);
   }
 
   PostgresEstimationCatalog(JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random) {
+    this(jdbc, json, clock, random, Duration.ZERO);
+  }
+
+  private PostgresEstimationCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random, Duration kept) {
     this.jdbc = jdbc;
     this.json =
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+    this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
   }
 
   @Override
@@ -62,6 +72,10 @@ class PostgresEstimationCatalog implements EstimationCatalog {
 
   @Override
   public List<EstimationPack> allPacks() {
+    return packsKept.value();
+  }
+
+  private List<EstimationPack> readPacks() {
     Map<String, Long> selectableByPack =
         jdbc
             .sql(

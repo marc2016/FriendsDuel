@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -22,6 +23,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class SurveyBoardAcceptanceTest {
@@ -578,11 +580,22 @@ class SurveyBoardAcceptanceTest {
         .asInt();
   }
 
+  /** An answer can also be the name of a game, such as "Tabu", which every room view lists. */
+  private static String withoutTheListOfGames(String message) {
+    JsonNode read = JSON.readTree(message);
+    return read instanceof ObjectNode view && view.has("roundTypes")
+        ? view.without("roundTypes").toString()
+        : message;
+  }
+
   private static void assertNothingHiddenIn(
       List<String> received, JsonNode current, JsonNode later) {
     // The questions are drawn at random, and an answer can be the name of a team, such as "Blau".
     String everything =
-        String.join("\n", received).replaceAll("\"(name|nickname|player)\":\"[^\"]*\"", "");
+        received.stream()
+            .map(SurveyBoardAcceptanceTest::withoutTheListOfGames)
+            .collect(Collectors.joining("\n"))
+            .replaceAll("\"(name|nickname|player)\":\"[^\"]*\"", "");
     assertThat(everything).doesNotContain(later.get("question").asString());
     List<JsonNode> answers = sortedAnswers(current);
     // An answer can also be the name of a field, such as "admin", so only values count.

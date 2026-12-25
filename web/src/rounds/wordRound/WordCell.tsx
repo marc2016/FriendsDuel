@@ -11,7 +11,9 @@ const STATUS_COLOURS: Record<CheckStatus, string> = {
   REJECTED: 'text-team-red-soft',
 }
 
-export function WordCell({ row, nickname }: { row: WordRoundRow; nickname: string }) {
+type WordCellProps = { row: WordRoundRow; nickname: string; size?: string }
+
+export function WordCell({ row, nickname, size }: WordCellProps) {
   const challenged = useLatestEffect('challenged')
   const decided = useLatestEffect('decided')
   const cell = row.cells.find((candidate) => candidate.nickname === nickname)
@@ -32,6 +34,7 @@ export function WordCell({ row, nickname }: { row: WordRoundRow; nickname: strin
         'flex min-h-0 flex-wrap content-between items-baseline justify-between gap-x-[0.6cqmin] overflow-hidden px-[0.5cqmin] py-[0.3cqmin] wide-wall:pt-0 wide-wall:pb-[0.8cqmin] wide-wall:leading-none narrow-wall:leading-none',
         'bg-secondary text-secondary-foreground shadow-[inset_0_2px_0_var(--frame-quiet-top)]',
         same && 'shadow-[inset_0_0_0_2px_var(--gold)]',
+        size,
         moment && 'motion-safe:animate-pop',
       )}
     >

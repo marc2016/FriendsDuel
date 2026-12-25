@@ -70,6 +70,8 @@ test('once the evening has started, the settings menu only shows the playlist an
 
   await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+  // Settings opened before the round has reached Anna as well would close with the page below them.
+  await expect(anna.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   await openSettings(anna, 'Playlist')
 
   const section = menu.getByRole('tabpanel', { name: 'Playlist' })

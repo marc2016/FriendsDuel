@@ -371,7 +371,7 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
 
   @Override
   public void checkInput(PictureZoom state, Nickname player, RoundAction action, RoundInput input) {
-    if (input.text() != null && input.text().length() > MAX_ANSWER_LENGTH) {
+    if (action == RoundAction.ANSWER && input.requireText().length() > MAX_ANSWER_LENGTH) {
       throw new RejectionException("Die Antwort ist zu lang.");
     }
   }

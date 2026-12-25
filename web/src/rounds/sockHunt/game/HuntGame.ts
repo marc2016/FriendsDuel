@@ -15,6 +15,7 @@ import {
   type SockPose,
 } from '@/looks/sockHunt/sockArt'
 import { BASKET, LINES, drawBasket, drawYard, lineAt } from '@/looks/sockHunt/yardArt'
+import { liftedNames } from '@/rounds/moving/names'
 import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
 import type { HuntWatch, Landed, Thrown } from './HuntWatch'
 import { CAT, SCALE, YARD, closeUp, placeOf, wholeYard, type Part, type Point } from './yard'
@@ -360,6 +361,27 @@ class HuntScene extends Phaser.Scene {
           image.y > YARD.height - 30 ? image.y - 22 : image.y + 22,
         )
       }
+    }
+    this.spreadNames()
+  }
+
+  /** Names of players who aim at the same place go below each other, at the lower edge above. */
+  private spreadNames() {
+    const shown = [...this.crosshairs.values()]
+    for (const down of [true, false]) {
+      const names = shown.flatMap(({ image, name }) =>
+        name && name.y > image.y === down ? [name] : [],
+      )
+      const side = down ? -1 : 1
+      const lifts = liftedNames(
+        names.map(({ x, y, displayWidth, displayHeight }) => ({
+          x,
+          y: y * side,
+          width: displayWidth,
+          height: displayHeight,
+        })),
+      )
+      names.forEach((name, index) => name.setY(name.y - side * lifts[index]))
     }
   }
 

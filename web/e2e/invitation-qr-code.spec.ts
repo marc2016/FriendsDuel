@@ -43,6 +43,8 @@ for (const look of ['Pixel', 'Trickfilm'] as const) {
   test(`in the look ${look} the QR code reads as the invitation link on phone, PC and television and in the settings`, async ({
     browser,
   }) => {
+    // Seven scans on two devices, up to 4K, take most of the usual 30 seconds on a slow machine.
+    test.setTimeout(60_000)
     const anna = await phone(browser)
     await openRoom(anna, 'Anna', 'Rot')
     const link = (await invitationLink(anna).textContent())!

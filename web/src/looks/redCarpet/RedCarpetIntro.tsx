@@ -72,7 +72,11 @@ function GreetingPart({
     return null
   }
   return (
-    <section aria-label="Begrüßung der Gäste" className="fixed inset-0 z-50 bg-background">
+    <section
+      aria-label="Begrüßung der Gäste"
+      data-waiting={waitsForTheRoomAdmin || undefined}
+      className="fixed inset-0 z-50 bg-background"
+    >
       <GreetingScene
         greeting={greeting}
         teams={teams}
@@ -83,7 +87,8 @@ function GreetingPart({
       {waitsForTheRoomAdmin && (
         <p
           role="status"
-          className="absolute inset-x-4 top-4 mx-auto w-fit rounded-lg border border-gold bg-card px-4 py-3 text-center font-semibold text-gold"
+          // In the place of the name band, which is no longer needed, and above the button on a phone.
+          className="absolute inset-x-4 bottom-20 mx-auto md:bottom-6 w-fit rounded-lg border border-gold bg-card px-4 py-3 text-center font-semibold text-gold"
         >
           {waitingForTheRoomAdmin(teams)}
         </p>

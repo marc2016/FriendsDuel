@@ -79,9 +79,8 @@ test('three phones without a main screen answer a question of majority wins, see
   await answer(anna, 'Zzzz Eins')
   await expect(anna.getByText('Deine Antwort: Zzzz Eins')).toBeVisible()
   await expect(anna.getByPlaceholder('Deine Antwort')).toBeHidden()
-  await expect(
-    ben.getByRole('region', { name: 'Team Rot' }).getByTestId('done-lamp').first(),
-  ).toHaveAttribute('data-done', 'true')
+  // Under a long question the figures step aside on a phone, and their lamps with them.
+  await expect(ben.getByTestId('done-lamp').first()).toHaveAttribute('data-done', 'true')
   await expect(carla.getByText('1 von 2 fertig')).toBeVisible()
   await answer(ben, 'zzzz eins!')
   await answer(carla, 'Zzzz Zwei')

@@ -30,6 +30,6 @@ export const GAMES = [
   ['museumNight', 'Nacht im Museum', 'Im Dunkeln an Kameras vorbeischleichen und Bilder hinaustragen.'],
   ['mapPin', 'Wo liegt das?', 'Eine Deutschlandkarte ohne Namen und eine Nadel. Wer steckt sie am nächsten dran?'],
   ['towerDefense', 'Turmverteidigung', 'Baut ein Labyrinth aus Kanonen und schickt den anderen eure Monster.'],
-  ['posterRound', 'Filmplakate', 'Ein verpixeltes Plakat wird langsam scharf. Welcher Film ist es?', 'Mit kostenlosem TMDB-Schlüssel'],
+  ['posterRound', 'Filmplakate', 'Ein Plakat erscheint Quadrat für Quadrat. Welcher Film ist es?'],
   ['musicQuiz', 'Musikquiz', 'Zwei Sekunden Musik, dann fünf, dann zehn. Wer erkennt das Lied?', 'Schaltet der Betreiber ein'],
 ].map(([id, name, line, note]) => ({ id, name, line, note }))

@@ -13,6 +13,7 @@ function fakeContext() {
     loop: boolean
     start: ReturnType<typeof vi.fn>
     stop: ReturnType<typeof vi.fn>
+    onended: () => void
   }[] = []
   const node = () => ({ connect: (target: unknown) => target })
   const context = {
@@ -23,7 +24,14 @@ function fakeContext() {
     close: vi.fn(async () => {}),
     createGain: () => ({ ...node(), gain: new FakeParam() }),
     createBufferSource: () => {
-      const source = { ...node(), buffer: null, loop: false, start: vi.fn(), stop: vi.fn() }
+      const source = {
+        ...node(),
+        buffer: null,
+        loop: false,
+        start: vi.fn(),
+        stop: vi.fn(),
+        onended: () => {},
+      }
       sources.push(source)
       return source
     },
@@ -70,6 +78,37 @@ describe('SoundBoard recordings', () => {
     const { board, fetch } = boardWith()
     await Promise.all([board.load(), board.load()])
     expect(fetch).toHaveBeenCalledTimes(3)
+  })
+
+  it('lets the host say a line, loaded only when it is due', async () => {
+    const { board, sources, fetch } = boardWith()
+    await board.speak('game-taboo')
+    expect(fetch).toHaveBeenCalledExactlyOnceWith('/sounds/host/game-taboo.mp3')
+    expect(sources[0].start).toHaveBeenCalled()
+    expect(board.hostIsSpeaking).toBe(true)
+    sources[0].onended()
+    expect(board.hostIsSpeaking).toBe(false)
+
+    await board.speak('game-taboo')
+    expect(fetch).toHaveBeenCalledOnce()
+    expect(sources).toHaveLength(2)
+  })
+
+  it('lets the host say only the newest line', async () => {
+    const { board, sources } = boardWith()
+    await Promise.all([board.speak('game-taboo'), board.speak('game-timeline')])
+    expect(sources).toHaveLength(1)
+
+    await board.speak('farewell-tie')
+    expect(sources[0].stop).toHaveBeenCalled()
+    expect(sources).toHaveLength(2)
+  })
+
+  it('goes on without a voice when a line is missing', async () => {
+    const { board, sources } = boardWith(false)
+    await board.speak('game-taboo')
+    expect(sources).toHaveLength(0)
+    expect(board.hostIsSpeaking).toBe(false)
   })
 
   it('keeps its tones when a recording is missing', async () => {

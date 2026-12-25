@@ -205,6 +205,11 @@ Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien liegen fertig unter
 | `applause.mp3`        | erzeugt mit Google Lyria, auf 3,5 Sekunden gekürzt                               |
 | `camera-move.mp3`     | selbst synthetisiert mit `docs/ui-vorschlaege/studio-raum/klang.py`              |
 
+Die Stimme des Moderators liegt als rund 75 kurze Dateien unter `web/public/sounds/host/`, erzeugt mit
+der Sprachausgabe von Google Gemini (KI-Stimme, Wasserzeichen SynthID). Ihre Texte stehen in
+`web/src/sound/hostLines.ts`; `scripts/host-voice/generate.mjs` erzeugt fehlende Aufnahmen neu und
+hört jede gegen. Nur dafür braucht es einen Gemini-Schlüssel.
+
 Der Fernseher lädt sie erst, wenn der Ton an ist. Fehlt eine Datei, bleibt es bei den einfachen
 Tönen.
 

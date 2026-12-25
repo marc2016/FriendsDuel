@@ -24,10 +24,14 @@ const SLOW_WAY_MILLIS = 300
 declare global {
   interface Window {
     signalShownAt?: number
+    measuredMillis?: number
   }
 }
 
-/** A device that notes the moment its signal turns on, on the clock all devices here share. */
+/**
+ * A device that notes the moment its signal turns on, on the clock all devices here share, and the
+ * time its button shows after the press, because the ranking soon takes the place of the button.
+ */
 async function deviceNotingTheSignal(browser: Browser, options = {}) {
   const context = await device(browser, options)
   await context.addInitScript(() => {
@@ -37,8 +41,14 @@ async function deviceNotingTheSignal(browser: Browser, options = {}) {
         if (element.dataset.signal === 'on' && window.signalShownAt === undefined) {
           window.signalShownAt = performance.timeOrigin + performance.now()
         }
+        const measured = element.getAttribute('aria-label')?.match(/^Reaktionsknopf.* (\d+) ms/)
+        if (measured) window.measuredMillis = Number(measured[1])
       }
-    }).observe(document, { attributes: true, attributeFilter: ['data-signal'], subtree: true })
+    }).observe(document, {
+      attributes: true,
+      attributeFilter: ['data-signal', 'aria-label'],
+      subtree: true,
+    })
   })
   return context.newPage()
 }
@@ -110,8 +120,10 @@ test('two phones without a main screen show the signal together, and the slower 
     [anna, ben].map((page) => page.evaluate(() => window.signalShownAt!)),
   )
   expect(Math.abs(shownAt[0] - shownAt[1])).toBeLessThanOrEqual(50)
-  const bensTime = Number((await button(ben).getAttribute('aria-label'))!.match(/(\d+) ms/)![1])
-  const annasTime = Number((await button(anna).getAttribute('aria-label'))!.match(/(\d+) ms/)![1])
+  const measuredOn = async (page: Page) =>
+    (await page.waitForFunction(() => window.measuredMillis)).jsonValue()
+  const bensTime = (await measuredOn(ben))!
+  const annasTime = (await measuredOn(anna))!
   expect(bensTime).toBeLessThan(annasTime)
 
   for (const page of [anna, ben]) {

@@ -52,8 +52,10 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 10 })
   await switchHelpOff(anna, 0)
 
+  // The band stands for two seconds only, so the television is watched before the round starts.
+  const bandPlayed = roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen }, 30_000)
   await startEvening(anna)
-  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
+  await bandPlayed
 
   for (const page of [anna, ben, screen]) {
     await expect(page.getByRole('img', POSTER)).toBeVisible()

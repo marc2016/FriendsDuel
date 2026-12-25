@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.whisper.WhisperCatalog;
 import de.friendsduel.whisper.WhisperPack;
 import de.friendsduel.whisper.WhisperSentence;
@@ -20,9 +21,12 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresWhisperCatalog implements WhisperCatalog {
+class PostgresWhisperCatalog implements WhisperCatalog, ContentRules {
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
 
   private final JdbcClient jdbc;
   private final Clock clock;
@@ -37,6 +41,17 @@ class PostgresWhisperCatalog implements WhisperCatalog {
     this.jdbc = jdbc;
     this.clock = clock;
     this.random = random;
+  }
+
+  @Override
+  public String game() {
+    return "pictureWhispers";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    String sentence = JSON.readTree(content).path("sentence").asString("");
+    return WhisperSentenceRules.violationsOf(new WhisperSentence(id, pack, sentence));
   }
 
   @Override

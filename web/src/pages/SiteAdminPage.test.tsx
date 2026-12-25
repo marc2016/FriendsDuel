@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react'
 import type { Mock } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ContentDesk } from '@/connection/useContentDesk'
 import type {
   AccountSummaryView,
   RoomSeatView,
@@ -89,7 +90,18 @@ const ACCOUNT_CONTROLS = {
   onSendAnnouncement: vi.fn(),
 }
 
+const CONTENT: ContentDesk = {
+  entries: {},
+  onShowCatalogs: vi.fn(),
+  onSearch: vi.fn(),
+  onOpen: vi.fn(),
+  onSwitch: vi.fn(),
+  onSave: vi.fn(),
+  onDismissProblems: vi.fn(),
+}
+
 const SETTINGS_CONTROLS = {
+  content: CONTENT,
   onShowSiteSettings: vi.fn(),
   onSaveTmdbApiKey: vi.fn(),
   onRemoveTmdbApiKey: vi.fn(),

@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.estimation.EstimationCatalog;
 import de.friendsduel.estimation.EstimationPack;
 import de.friendsduel.estimation.EstimationQuestion;
@@ -30,10 +31,11 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.DatabindException;
 import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresEstimationCatalog implements EstimationCatalog {
+class PostgresEstimationCatalog implements EstimationCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresEstimationCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -63,6 +65,25 @@ class PostgresEstimationCatalog implements EstimationCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "estimationDuel";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    JsonNode answer = json.readTree(content).path("answer");
+    if (answer.isNumber()) {
+      List<String> violations = EstimationQuestionRules.violationsOfAnswer(answer.decimalValue());
+      if (!violations.isEmpty()) {
+        return violations;
+      }
+    }
+    return readable(id, pack, content)
+        .map(EstimationQuestionRules::violationsOf)
+        .orElse(UNREADABLE);
   }
 
   @Override

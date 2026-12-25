@@ -13,6 +13,7 @@ import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.TimeLimit;
+import de.friendsduel.storage.ContentStore;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -21,9 +22,11 @@ import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.jdbc.core.simple.JdbcClient;
 
-/** A report about a round names rows of the catalog, during the whole round and right after it. */
+/**
+ * A report about a round names entries that the admin area can open, during the whole round and
+ * right after it.
+ */
 @SpringBootTest
 class ReportableEntriesAcceptanceTest {
 
@@ -38,40 +41,38 @@ class ReportableEntriesAcceptanceTest {
   private static final int MOST_STEPS = 5_000;
 
   // The songs of the music quiz need Deezer, so its round is over at once here.
-  private static final Map<String, String> TABLES =
-      Map.ofEntries(
-          Map.entry("surveyBoard", "questions"),
-          Map.entry("majorityGame", "majority_questions"),
-          Map.entry("whoAmI", "whoami_terms"),
-          Map.entry("estimationDuel", "estimation_questions"),
-          Map.entry("undercover", "undercover_pairs"),
-          Map.entry("wordRound", "word_categories"),
-          Map.entry("taboo", "taboo_cards"),
-          Map.entry("pictureZoom", "pictures"),
-          Map.entry("bluffGame", "bluff_questions"),
-          Map.entry("drawingGuess", "drawing_terms"),
-          Map.entry("sameWavelength", "wavelength_scales"),
-          Map.entry("pictureWhispers", "whisper_sentences"),
-          Map.entry("timeline", "timeline_cards"),
-          Map.entry("mapPin", "map_places"),
-          Map.entry("countryOutlines", "outline_entries"));
+  private static final List<String> GAMES =
+      List.of(
+          "surveyBoard",
+          "majorityGame",
+          "whoAmI",
+          "estimationDuel",
+          "undercover",
+          "wordRound",
+          "taboo",
+          "pictureZoom",
+          "bluffGame",
+          "drawingGuess",
+          "sameWavelength",
+          "pictureWhispers",
+          "timeline",
+          "mapPin",
+          "countryOutlines");
 
   @Autowired private RoundTypes roundTypes;
-  @Autowired private JdbcClient jdbc;
+  @Autowired private ContentStore contents;
 
   @TestFactory
   Stream<DynamicTest> everyGameWithACatalogNamesItsEntriesUntilAfterTheRound() {
-    return TABLES.entrySet().stream()
-        .map(game ->
-            DynamicTest.dynamicTest(game.getKey(), () -> playIdly(game.getKey(), game.getValue())));
+    return GAMES.stream().map(game -> DynamicTest.dynamicTest(game, () -> playIdly(game)));
   }
 
-  private void playIdly(String game, String table) {
+  private void playIdly(String game) {
     Round<?> round =
         roundTypes.start(
             new PlaylistEntry(game, roundTypes.defaultSettingsOf(roundTypes.roundType(game)), 1),
             new RoundStart(TEAMS, START, 7));
-    List<String> rows = jdbc.sql("SELECT id FROM " + table).query(String.class).list();
+    List<String> rows = contents.entries(game).stream().map(ContentStore.Entry::id).toList();
     for (int step = 0; step < MOST_STEPS; step++) {
       List<CatalogEntry> entries = round.entriesInPlay(ANNA);
       if (!mayBeBetweenEntries(game)) {

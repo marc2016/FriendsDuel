@@ -11,11 +11,12 @@ Stimmt eine Frage nicht oder klemmt ein Spiel, erfährt der Betreiber das heute 
 - **Problem melden:** Jeder Spieler meldet aus dem Raum heraus, dass eine Frage oder Antwort nicht stimmt, etwas nicht funktioniert oder etwas anderes stört. Das Spiel läuft dabei weiter.
 - **Die Frage hängt von selbst an:** Niemand muss sie abschreiben. Zur Meldung gehören auch Spiel, Raum, Spitzname, Gerät und Version.
 - **Gesammelt beim Super-Admin:** ein Bereich „Meldungen“ mit der Zahl der offenen, in dem Meldungen als erledigt gelten und wieder geöffnet werden können.
+- **Direkt zur Korrektur:** Von einer Meldung geht es mit einem Knopf zum gemeldeten Eintrag unter „Inhalte“.
 - **Kein Schummeln über Meldungen:** Die gemeldete Frage bleibt verdeckt, solange ihre Runde läuft.
 
 Nicht Teil dieser Änderung:
 
-- Fragen und Begriffe bearbeiten. Das ist eine eigene Änderung, die von der Meldung aus erreichbar wird.
+- Fragen und Begriffe bearbeiten. Das ist eine eigene Änderung (#345); eine Meldung führt nur dorthin.
 - Benachrichtigungen, etwa per E-Mail, und Antworten an den Spieler.
 - Meldungen von der Startseite, aus dem Profil oder von der Zuschaueransicht.
 - Bilder und Bildschirmfotos an einer Meldung.

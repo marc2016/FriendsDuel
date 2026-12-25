@@ -14,4 +14,5 @@
 
 - [x] 3.1 Bereich „Meldungen“ mit Zahl der offenen, getrennt nach offen und erledigt, auf PC und Handy bedienbar.
 - [x] 3.2 Erledigen und wieder öffnen mit Eintrag im Protokoll; Erledigtes verschwindet nach 90 Tagen.
-- [x] 3.3 Einträge einer laufenden Runde bleiben verdeckt.
+- [x] 3.3 Von der Meldung zum Eintrag unter „Inhalte“.
+- [x] 3.4 Einträge einer laufenden Runde bleiben verdeckt.

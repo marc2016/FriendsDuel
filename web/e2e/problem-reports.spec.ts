@@ -73,6 +73,9 @@ test('a player reports the question on the phone, and the super admin finds it a
   await expect(report).toHaveCount(0)
   await superAdmin.getByRole('button', { name: 'Erledigt', exact: true }).click()
   await expect(report.getByRole('button', { name: 'Wieder öffnen' })).toBeVisible()
+
+  await report.getByRole('button', { name: 'Eintrag bearbeiten' }).click()
+  await expect(superAdmin.getByLabel('Frage', { exact: true })).not.toHaveValue('')
 })
 
 test('on a large screen the flag in the bar opens the form, without a question in the lobby', async ({

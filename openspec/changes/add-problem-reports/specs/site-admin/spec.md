@@ -27,6 +27,18 @@ Der Admin-Bereich MUST NOT die Einträge einer Meldung zeigen, solange die Runde
 - **WHEN** der Hauptadmin die Meldung ansieht
 - **THEN** sieht er die Frage und ihre Nummer im Katalog
 
+### Requirement: Von der Meldung zum Eintrag
+Zu jedem gezeigten Eintrag, der im Katalog des Servers steht, SHALL der Hauptadmin aus der Meldung heraus die Bearbeitung öffnen können.
+
+#### Scenario: Frage korrigieren
+- **GIVEN** Ben hat eine Frage gemeldet, und ihre Runde ist vorbei
+- **WHEN** der Hauptadmin bei der Meldung „Eintrag bearbeiten“ drückt
+- **THEN** öffnet sich genau diese Frage unter „Inhalte“
+
+#### Scenario: Film von TMDB
+- **GIVEN** eine Meldung nennt einen Film aus der Runde „Filmplakate“
+- **THEN** gibt es dort kein „Eintrag bearbeiten“
+
 ### Requirement: Meldung erledigen
 Der Hauptadmin SHALL eine Meldung als erledigt markieren und wieder öffnen können. Beides SHALL im Protokoll stehen. Erledigte Meldungen SHALL nach 90 Tagen gelöscht werden, sobald die nächste Meldung ankommt oder ein Hauptadmin die Meldungen ansieht; offene bleiben.
 
@@ -49,7 +61,7 @@ Der Hauptadmin SHALL eine Meldung als erledigt markieren und wieder öffnen kön
 ## MODIFIED Requirements
 
 ### Requirement: Bereiche des Admin-Bereichs
-Das System SHALL den Admin-Bereich in Übersicht, Meldungen, Konten, Spiele, Server, Einstellungen und Protokoll aufteilen. Auf einem großen Bildschirm SHALL er ein Menü am linken Rand haben und die Breite nutzen, auf einem Handy mit 360 Pixeln Breite ohne seitliches Scrollen bedienbar sein.
+Das System SHALL den Admin-Bereich in Übersicht, Meldungen, Statistik, Konten, Spiele, Inhalte, Server, Einstellungen und Protokoll aufteilen. Auf einem großen Bildschirm SHALL er ein Menü am linken Rand haben und die Breite nutzen, auf einem Handy mit 360 Pixeln Breite ohne seitliches Scrollen bedienbar sein.
 
 #### Scenario: PC
 - **WHEN** der Hauptadmin den Admin-Bereich in einem 1440 Pixel breiten Fenster öffnet

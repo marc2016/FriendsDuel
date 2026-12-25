@@ -1432,6 +1432,31 @@ describe('SiteAdminPage', () => {
     expect(onSettleReport).toHaveBeenCalledExactlyOnceWith(7, true)
   })
 
+  it('leads from a report to its entry, unless the entry is a film from TMDB', () => {
+    renderSignedIn({
+      content: CONTENT,
+      reports: {
+        type: 'reportsView',
+        open: 2,
+        reports: [
+          REPORT_OF_BEN,
+          {
+            ...REPORT_OF_BEN,
+            id: 8,
+            game: 'posterRound',
+            entries: [{ id: '603', text: 'Matrix' }],
+          },
+        ],
+      },
+    })
+    openArea('Meldungen (2)')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Eintrag bearbeiten' }))
+
+    expect(screen.getByRole('button', { name: 'Inhalte' })).toHaveAttribute('aria-current', 'page')
+    expect(CONTENT.onOpen).toHaveBeenCalledExactlyOnceWith({ game: 'estimationDuel', entry: '12' })
+  })
+
   it('keeps the question of a running round to itself', () => {
     renderSignedIn({
       reports: {

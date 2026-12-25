@@ -96,6 +96,7 @@ function Field({
           {...input}
           value={value}
           rows={Math.min(MOST_ROWS, Math.max(2, value.split('\n').length))}
+          className="max-h-64"
           onChange={(event) => onChange(event.target.value)}
         />
       )}

@@ -266,3 +266,55 @@ test('a blocked account is signed out and cannot sign in until it is unblocked',
   await signIn()
   await expectSignedInAs(phoneOfSpammer, spammer)
 })
+
+test('the site admin adds a sentence, corrects it and switches it off, on a phone and on a PC', async ({
+  browser,
+}) => {
+  const name = uniqueUsername()
+  const siteAdmin = await phone(browser)
+  await signInAsSiteAdmin(siteAdmin)
+  await openArea(siteAdmin, 'Inhalte')
+  await siteAdmin.getByRole('combobox', { name: 'Spiel' }).selectOption('Stille Post')
+  await siteAdmin.getByRole('button', { name: 'Neuer Eintrag' }).click()
+  const form = siteAdmin.getByRole('form')
+
+  await form.getByLabel('Satz').fill('')
+  await form.getByRole('button', { name: 'Eintrag anlegen' }).click()
+  await expect(form.getByRole('alert')).toBeVisible()
+  await expectNoHorizontalScrolling(siteAdmin)
+  await expectTextContrastOfAtLeast4_5(siteAdmin)
+  await form.getByLabel('Satz').fill(`Otter ${name} tanzt`)
+  await form.getByRole('button', { name: 'Eintrag anlegen' }).click()
+
+  await expect(siteAdmin.getByRole('status')).toContainText('Gespeichert.')
+  await form.getByLabel('Satz').fill(`Otter ${name} backt`)
+  await form.getByRole('button', { name: 'Speichern' }).click()
+  await expect(form.getByRole('button', { name: 'Speichern' })).toBeVisible()
+  await expect(siteAdmin.getByRole('status')).toContainText('Gespeichert.')
+  await siteAdmin.getByRole('button', { name: 'Zurück zur Liste' }).click()
+  await siteAdmin.getByRole('searchbox', { name: 'Suche' }).fill(name)
+  await expect(siteAdmin.getByRole('status')).toHaveText('1 Eintrag gefunden')
+  await expectNoHorizontalScrolling(siteAdmin)
+  await expectTextContrastOfAtLeast4_5(siteAdmin)
+
+  const deskOfAdmin = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const pc = await deskOfAdmin.newPage()
+  await signInAsSiteAdmin(pc)
+  await openArea(pc, 'Inhalte')
+  await pc.getByRole('searchbox', { name: 'Suche' }).fill(name)
+  const listed = pc.getByRole('switch', { name: `Otter ${name} backt` })
+  await expect(listed).toBeChecked()
+  await pc.getByRole('button', { name: `Otter ${name} backt` }).click()
+  await expect(pc.getByRole('form').getByLabel('Satz')).toHaveValue(`Otter ${name} backt`)
+  await listed.click()
+
+  await expect(listed).not.toBeChecked()
+  await expect(pc.getByRole('form').getByRole('button', { name: 'Einschalten' })).toBeVisible()
+  await expectNoHorizontalScrolling(pc)
+  await expectTextContrastOfAtLeast4_5(pc)
+  await openArea(pc, 'Protokoll')
+  await expect(
+    pc.getByText(`Inhalt ausgeschaltet: Stille Post, „Otter ${name} backt“`),
+  ).toBeVisible()
+  await deskOfAdmin.close()
+})

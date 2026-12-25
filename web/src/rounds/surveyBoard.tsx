@@ -119,6 +119,10 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
 }
 
 const taskPanel: TaskPanel = {
+  onTelevision: (content) => {
+    const { phase, questionCount } = content as SurveyBoardView
+    return questionCount > 0 && phase !== 'REVEAL' && phase !== 'DONE'
+  },
   progress: (content) => {
     const { questionNumber, questionCount } = content as SurveyBoardView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`

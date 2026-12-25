@@ -1,4 +1,5 @@
 import { InBar } from '@/components/InBar'
+import { useOnTelevision } from '@/lib/television'
 import { useWideScreen } from '@/lib/useWideScreen'
 import {
   NumberSetting,
@@ -340,6 +341,7 @@ const showsPoster = ({ phase }: PosterRoundView) => phase !== 'unavailable' && p
 
 function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) {
   const wide = useWideScreen()
+  const onTelevision = useOnTelevision()
   const poster = content as PosterRoundView
   return (
     <div className="flex flex-col items-center gap-2">
@@ -364,7 +366,7 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
               </p>
             )}
           </div>
-          {poster.imageUrl && (
+          {poster.imageUrl && !onTelevision && (
             <PosterImage
               url={poster.imageUrl}
               name={posterName(poster)}
@@ -445,7 +447,13 @@ export const posterRound: RoundTypeBlocks = {
   PhoneView: PosterRoundPhoneView,
   SpectatorView: PosterRoundSpectatorView,
   ExampleClip,
-  taskPanel: { camera: 'close' },
+  taskPanel: {
+    camera: 'close',
+    onTelevision: (content) => {
+      const poster = content as PosterRoundView
+      return showsPoster(poster) && !poster.solution
+    },
+  },
   answerField: { placeholder: 'Titel eingeben', maxLength: 100 },
   avatarCues,
 }

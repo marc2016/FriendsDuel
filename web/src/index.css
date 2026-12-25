@@ -2486,6 +2486,21 @@
   }
 }
 
+/* While a television shows the question, the wall on a phone is only as tall as what is left on it,
+   and the desk with the figures, the buzzer and the field has the rest. */
+.own-studio[data-at-the-desk] :is(.studio-wall, .own-studio-centre, .own-studio-close) {
+  flex: none;
+}
+
+.on-television {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding-block: 0.25rem;
+}
+
 /* The camera moves closer when a game with a playing field starts, and back for the announcement
    of the next one. */
 @media (prefers-reduced-motion: no-preference) {
@@ -3669,6 +3684,24 @@ button:is(.vote-choice, .vote-back):focus-visible {
 /* The picture of the close camera needs the room more. */
 [data-look='pixel'] .own-studio-close ~ .studio-buzzer .buzzer {
   height: 4.5rem;
+}
+
+/* At the desk below a television the input stands within reach of the thumb, and the buzzer takes
+   the room of the wall. */
+.own-studio[data-at-the-desk] > [aria-label='Eingabe'] {
+  margin-top: auto;
+}
+
+[data-look='pixel'] .own-studio[data-at-the-desk] > .studio-buzzer {
+  display: flex;
+  max-height: 18rem;
+  flex: 1 0 auto;
+  margin-top: 0;
+}
+
+[data-look='pixel'] .own-studio[data-at-the-desk] > .studio-buzzer .buzzer {
+  height: auto;
+  min-height: 4.5rem;
 }
 
 [data-look='pixel'] .studio-bar-buzzer .buzzer {

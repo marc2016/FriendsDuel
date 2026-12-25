@@ -43,6 +43,10 @@ const taskPanel: TaskPanel = {
     const { questionNumber, questionCount } = content as EstimationDuelView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
   },
+  onTelevision: (content) => {
+    const { questionCount, reveal } = content as EstimationDuelView
+    return questionCount > 0 && !reveal
+  },
   unit: (content) => (content as EstimationDuelView).unit ?? undefined,
   finished: (content) => {
     const { reveal, players, estimated } = content as EstimationDuelView

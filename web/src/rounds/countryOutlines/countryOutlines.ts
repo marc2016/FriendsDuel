@@ -76,6 +76,10 @@ export const countryOutlines: RoundTypeBlocks = {
   answerField: { placeholder: 'Dein Tipp', maxLength: 60 },
   taskPanel: {
     camera: 'close',
+    onTelevision: (content) => {
+      const { phase, solution } = content as CountryOutlinesView
+      return phase === 'GUESSING' && !solution
+    },
     figures: (content, players) => figures(content as CountryOutlinesView, players),
   },
   avatarCues,

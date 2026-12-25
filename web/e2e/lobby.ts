@@ -303,6 +303,13 @@ export async function watchOn(screen: Page, memberOfRoom: Page) {
   await expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
 }
 
+/** Shows the question or the picture on the phones too, although a television shows it. */
+export async function showOnPhonesToo(...phones: Page[]) {
+  for (const page of phones) {
+    await page.getByRole('button', { name: 'Auch hier zeigen' }).click()
+  }
+}
+
 export async function playOnlyWesternsWithoutHelp(page: Page, position: number) {
   await openSettings(page, 'Playlist')
   const round = await entrySettingsOf(page, position)

@@ -4878,8 +4878,8 @@ button:is(.vote-choice, .vote-back):focus-visible {
   padding: 0.125rem 0.875rem;
   border: 3px solid var(--gold);
   border-top: 0;
-  background: #7a1830;
-  color: #fff4c0;
+  background: var(--display);
+  color: var(--gold);
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -4919,7 +4919,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
 @keyframes applause-sign-blink {
   50% {
-    background: #d81f3e;
-    color: #ffffff;
+    background: var(--gold);
+    color: var(--ink);
   }
 }

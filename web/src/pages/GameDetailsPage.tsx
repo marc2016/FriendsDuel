@@ -8,6 +8,7 @@ import { LevelBadge } from '@/components/LevelBadge'
 import { LibraryLink } from '@/components/LibraryLink'
 import { Problem } from '@/components/Problem'
 import { NumberSetting } from '@/components/settings/fields'
+import { MusicSwitch } from '@/components/MusicSwitch'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -55,7 +56,8 @@ export function GameDetailsPage({
 
   return (
     <Stage>
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-4 px-4 py-6 md:max-w-6xl md:px-8">
+      <MusicSwitch className="absolute top-3 right-3 z-10" />
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-4 px-4 py-6 max-xl:pt-16 md:max-w-6xl md:px-8">
         {notice && (
           <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
             {notice}

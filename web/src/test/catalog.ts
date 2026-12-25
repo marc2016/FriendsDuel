@@ -1,7 +1,12 @@
-import type { CatalogGame, SoloPlay } from '@/generated/messages'
+import type { CatalogGame, GameLevel, SoloPlay } from '@/generated/messages'
 
 /** A game of the library as the server describes it. */
-export function catalogGame(id: string, name: string, soloPlay: SoloPlay): CatalogGame {
+export function catalogGame(
+  id: string,
+  name: string,
+  soloPlay: SoloPlay,
+  level: GameLevel = 'BEGINNER',
+): CatalogGame {
   return {
     soloPlay,
     roundType: {
@@ -10,6 +15,7 @@ export function catalogGame(id: string, name: string, soloPlay: SoloPlay): Catal
       description: `Worum es bei ${name} geht.`,
       steps: ['Erst das eine.', 'Dann das andere.'],
       lineup: 'EVERYONE',
+      level,
       minutes: 5,
       defaultSettings: {},
       settingsChoices: null,

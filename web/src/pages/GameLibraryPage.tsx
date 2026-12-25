@@ -1,15 +1,20 @@
 import { useEffect } from 'react'
 import { GameCover } from '@/components/GameCover'
+import { GameFilterBar } from '@/components/GameFilterBar'
+import { LevelBadge } from '@/components/LevelBadge'
 import { LibraryLink } from '@/components/LibraryLink'
 import { Stage } from '@/components/Stage'
 import type { CatalogGame, SoloPlay } from '@/generated/messages'
 import { FOOTER_LINK } from '@/lib/footerLink'
 import { addressOfGame } from '@/lib/libraryAddress'
+import { matchesFilter, type GameFilter } from '@/rounds/gameFilter'
 import { factsLine } from '@/rounds/presentation'
 
 type GameLibraryPageProps = {
   /** Undefined until the server has answered. */
   games?: CatalogGame[]
+  filter: GameFilter
+  onFilter: (filter: GameFilter) => void
   onShowCatalog: () => void
   onGo: (address: string) => void
   notice?: string
@@ -22,8 +27,16 @@ const SOLO_PLAY: Record<SoloPlay, string> = {
 }
 
 /** Every game on offer as a card that leads to its details (issue 248). */
-export function GameLibraryPage({ games, onShowCatalog, onGo, notice }: GameLibraryPageProps) {
+export function GameLibraryPage({
+  games,
+  filter,
+  onFilter,
+  onShowCatalog,
+  onGo,
+  notice,
+}: GameLibraryPageProps) {
   useEffect(onShowCatalog, [onShowCatalog])
+  const found = games?.filter(({ roundType }) => matchesFilter(roundType, filter)) ?? []
 
   return (
     <Stage>
@@ -43,11 +56,19 @@ export function GameLibraryPage({ games, onShowCatalog, onGo, notice }: GameLibr
         )}
         {games === undefined && <p className="text-center">Spiele werden geladen …</p>}
         {games?.length === 0 && <p className="text-center">Gerade ist kein Spiel verfügbar.</p>}
+        {games && games.length > 0 && (
+          <GameFilterBar
+            filter={filter}
+            onFilter={onFilter}
+            found={found.length}
+            className="mx-auto w-full max-w-xl"
+          />
+        )}
         <ul
           aria-label="Spiele"
           className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
         >
-          {games?.map(({ roundType, soloPlay }) => (
+          {found.map(({ roundType, soloPlay }) => (
             <li key={roundType.id} className="grid">
               <LibraryLink
                 href={addressOfGame(roundType.id)}
@@ -56,6 +77,7 @@ export function GameLibraryPage({ games, onShowCatalog, onGo, notice }: GameLibr
               >
                 <GameCover roundType={roundType.id} name={roundType.name} form="card" decorative />
                 <span className="font-display text-lg leading-tight">{roundType.name}</span>
+                <LevelBadge level={roundType.level} />
                 <span className="text-sm text-muted-foreground">{factsLine(roundType)}</span>
                 <span className="mt-auto text-sm text-gold">{SOLO_PLAY[soloPlay]}</span>
               </LibraryLink>

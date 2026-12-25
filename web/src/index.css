@@ -29,6 +29,9 @@
   --color-ring: var(--ring);
   --color-ink: var(--ink);
   --color-gold: var(--gold);
+  --color-level-beginner: var(--level-beginner);
+  --color-level-intermediate: var(--level-intermediate);
+  --color-level-expert: var(--level-expert);
   --color-bot: var(--bot);
   --color-pad-red: var(--pad-red);
   --color-pad-red-lit: var(--pad-red-lit);
@@ -496,6 +499,9 @@
   --wall-strip: #120830;
   --display: #05030c;
   --desk-shadow: rgb(0 0 0 / 0.5);
+  --level-beginner: #3fdc7a;
+  --level-intermediate: #ffd23f;
+  --level-expert: #ff7ab8;
   --pad-red: #9e1a2c;
   --pad-red-lit: #ff6b7d;
   --pad-blue: #1f4fc0;
@@ -3994,6 +4000,9 @@ button:is(.vote-choice, .vote-back):focus-visible {
   --wall-caption: #e6e4ff;
   --wall-wire: #3a46b8;
   --wall-strip: #15174a;
+  --level-beginner: #6fe39a;
+  --level-intermediate: #ffd45c;
+  --level-expert: #ff9acb;
   --pad-red: #c42a40;
   --pad-red-lit: #ff8a8e;
   --pad-blue: #1f6fc8;

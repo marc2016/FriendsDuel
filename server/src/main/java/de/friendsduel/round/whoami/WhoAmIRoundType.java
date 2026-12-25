@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -81,6 +82,11 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   @Override
   public String name() {
     return "Wer bin ich?";
+  }
+
+  @Override
+  public GameLevel level() {
+    return GameLevel.BEGINNER;
   }
 
   @Override

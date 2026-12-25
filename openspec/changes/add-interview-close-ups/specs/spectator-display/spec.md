@@ -61,3 +61,4 @@ Auf breiten Bildschirmen SHALL der Moderator neben der Ankündigung eines Spiels
 - **GIVEN** ein Fernseher im Raum
 - **WHEN** die Ankündigung des nächsten Spiels erscheint
 - **THEN** kommt der Moderator von links zu seinem Platz zwischen den Pulten
+- **BUT** er verdeckt dabei weder Namen noch Punkte

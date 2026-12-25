@@ -2801,26 +2801,30 @@
 }
 
 /* Beside the card of the next game the host does not only stand (issue 198): he comes over from the
-   sofas, which are to the left, and now and then takes a few steps under his bubble. */
+   sofas, which are to the left, and now and then takes a few steps. His bubble stays, and he never
+   walks in front of a desk, so that names and points can always be read. */
 @media (prefers-reduced-motion: no-preference) and (width >= theme(--breakpoint-md)) {
-  :is(.studio-host, .own-studio-teams) > .speaking-host {
-    animation: host-comes-over 2.5s linear;
+  :is(.studio-host, .own-studio-teams) .speaking-host-figure {
+    --host-way: -5vw;
+    animation:
+      host-comes-over 2s linear,
+      host-strolls 24s 2s linear infinite;
   }
 
-  :is(.studio-host, .own-studio-teams) .speaking-host-figure {
-    animation: host-strolls 24s 2.5s linear infinite;
+  .studio-host .speaking-host-figure {
+    --host-way: -11vw;
   }
 
   :is(.studio-host, .own-studio-teams) .speaking-host-figure > * {
     animation:
-      host-steps 0.4s ease-in-out 6,
-      host-steps-while-strolling 24s 2.5s linear infinite;
+      host-steps 0.4s ease-in-out 5,
+      host-steps-while-strolling 24s 2s linear infinite;
   }
 }
 
 @keyframes host-comes-over {
   from {
-    transform: translateX(-18vw);
+    transform: translateX(var(--host-way));
   }
 }
 

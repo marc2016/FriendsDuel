@@ -70,6 +70,12 @@ Im Look Trickfilm SHALL das System die Spielfelder mit runden Formen, weichem Li
 - **WHEN** ein Spiel sein Feld aus Pixeln zeichnet
 - **THEN** haben alle Flächen runde Ecken, und Treppen werden zu Kurven
 
+#### Scenario: Pixel-Schlangen
+
+- **GIVEN** ein Raum hat den Look Trickfilm
+- **WHEN** Pixel-Schlangen läuft
+- **THEN** sind Schlangen, Augen und Münzen rund, und jede Schlange nimmt Kurven als Bogen
+
 #### Scenario: Zeichen ohne Farbe
 
 - **GIVEN** ein Raum hat den Look Trickfilm

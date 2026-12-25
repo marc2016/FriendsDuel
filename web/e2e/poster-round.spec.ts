@@ -53,7 +53,7 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
   await switchHelpOff(anna, 0)
 
   // The band stands for two seconds only, so the television is watched before the round starts.
-  const bandPlayed = roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
+  const bandPlayed = roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen }, 30_000)
   await startEvening(anna)
   await bandPlayed
 

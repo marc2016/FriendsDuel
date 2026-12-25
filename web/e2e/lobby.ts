@@ -186,6 +186,8 @@ const ROUND_START_BAND_TIMEOUT = 10_000
 export async function roundStartBandPlayed(
   round: { number: number; count: number },
   devices: Record<string, Page>,
+  /** Longer for whoever watches from before the start of the evening on. */
+  timeout = ROUND_START_BAND_TIMEOUT,
 ) {
   const title = `RUNDE ${round.number} von ${round.count}`
   const pages = Object.entries(devices)
@@ -194,7 +196,7 @@ export async function roundStartBandPlayed(
       expect(
         roundStartBandOf(page).getByText(title, { exact: true }),
         `Startband „${title}“ ist auf ${name} nicht erschienen`,
-      ).toBeVisible({ timeout: ROUND_START_BAND_TIMEOUT }),
+      ).toBeVisible({ timeout }),
     ),
   )
   await Promise.all(

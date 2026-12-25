@@ -16,7 +16,7 @@
 ## 3. Vorstellung
 
 - [x] 3.1 Cover, Icon, Kurzbeschreibung, Beispiel und Einstellungen.
-- [ ] 3.2 Stufe, sobald #80 auf `main` ist.
+- [x] 3.2 Stufe „Mittel“ (#80).
 
 ## 4. Testspiel
 

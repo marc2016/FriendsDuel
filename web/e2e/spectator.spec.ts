@@ -126,10 +126,15 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   // Watched from the click on, so that measuring the band cannot make the wait miss its two seconds.
   const bandPlayed = roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
-  const band = (await roundStartBandOf(screen).boundingBox())!
-  expect(band.y + band.height).toBeLessThanOrEqual(
-    (await screen.getByTestId('round-view').boundingBox())!.y,
-  )
+  // The camera still moves closer, so both are measured in the same frame.
+  await expect
+    .poll(() =>
+      roundStartBandOf(screen).evaluate((band) => {
+        const roundView = document.querySelector('[data-testid="round-view"]')!
+        return band.getBoundingClientRect().bottom - roundView.getBoundingClientRect().top
+      }),
+    )
+    .toBeLessThanOrEqual(0)
   await bandPlayed
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')

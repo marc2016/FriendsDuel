@@ -394,15 +394,18 @@ for (const look of LOOKS) {
           await screen.setViewportSize(viewport)
           const where = `${phase} auf ${viewport.width} × ${viewport.height}`
           for (const area of roundAndFooterOf(screen)) {
-            expect(await textsSmallerThan(area, 16), where).toEqual([])
-            expect(await textsCutShort(area), where).toEqual([])
+            // The layout may need a moment to settle after the change of the size.
+            await expect.poll(() => textsSmallerThan(area, 16), where).toEqual([])
+            await expect.poll(() => textsCutShort(area), where).toEqual([])
           }
           if (viewport.width > viewport.height) {
-            expect(await overflowOf(screen), where).toEqual({ down: 0, across: 0 })
+            await expect.poll(() => overflowOf(screen), where).toEqual({ down: 0, across: 0 })
           }
         }
         await screen.setViewportSize(TELEVISION.viewport)
-        expect(await textsSmallerThan(screen.getByTestId('round-view'), 13), phase).toEqual([])
+        await expect
+          .poll(() => textsSmallerThan(screen.getByTestId('round-view'), 13), phase)
+          .toEqual([])
       })
     })
 

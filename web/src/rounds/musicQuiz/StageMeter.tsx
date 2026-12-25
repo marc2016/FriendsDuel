@@ -22,7 +22,7 @@ export function StageMeter({ stage, className }: { stage: number; className?: st
             )}
           >
             <span className="font-display">{seconds} s</span>
-            <span className="text-[0.75em]">{STAGE_POINTS[index]} P</span>
+            <span className="text-[0.9em]">{STAGE_POINTS[index]} P</span>
           </li>
         )
       })}

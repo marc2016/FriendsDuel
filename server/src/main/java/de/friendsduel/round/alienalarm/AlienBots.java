@@ -20,6 +20,9 @@ final class AlienBots {
   /** How far a bot that misses aims beside the alien, in degrees. */
   private static final double MISS = 22;
 
+  /** So much more often than it knows an answer a bot aims right. */
+  private static final double AIMS_BETTER = 0.28;
+
   private static final List<AlienKind> LIKED =
       List.of(
           AlienKind.KRABBLER,
@@ -56,7 +59,9 @@ final class AlienBots {
                         Math.atan2(
                             alien.bodyY() - bot.y() + AlienAlarmRules.LASER_HEIGHT,
                             alien.placeX() - bot.x()))
-                    + (dice.hits() ? 0 : dice.chance(0.5) ? MISS : -MISS))
+                    + (dice.chance(level.hitChance() + AIMS_BETTER)
+                        ? 0
+                        : dice.chance(0.5) ? MISS : -MISS))
             .map(degrees -> Math.floorMod(Math.round(degrees), 360))
             .orElse(bot.angle());
     boolean fires = target.isPresent() && !bot.hot() && bot.heat() < TOO_HOT;

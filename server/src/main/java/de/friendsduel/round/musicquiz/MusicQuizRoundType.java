@@ -393,9 +393,7 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
 
   @Override
   public void checkInput(MusicQuiz state, Nickname player, RoundAction action, RoundInput input) {
-    if (action == RoundAction.ANSWER
-        && input.text() != null
-        && input.text().length() > MAX_ANSWER_LENGTH) {
+    if (action == RoundAction.ANSWER && input.requireText().length() > MAX_ANSWER_LENGTH) {
       throw new RejectionException("Die Antwort ist zu lang.");
     }
     if (action == RoundAction.ACCEPT_ANSWER) {

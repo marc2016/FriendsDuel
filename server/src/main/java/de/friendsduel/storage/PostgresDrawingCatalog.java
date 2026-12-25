@@ -10,6 +10,7 @@ import de.friendsduel.drawing.DrawingTerm;
 import de.friendsduel.drawing.DrawingTermRules;
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -44,19 +46,27 @@ class PostgresDrawingCatalog implements DrawingCatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final KeptForAWhile<List<DrawingPack>> packsKept;
   private final Map<StoredTerm, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
-  PostgresDrawingCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
-    this(jdbc, json, clock, new Random());
+  PostgresDrawingCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, @Value(KeptForAWhile.TIME) Duration kept) {
+    this(jdbc, json, clock, new Random(), kept);
   }
 
   PostgresDrawingCatalog(JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random) {
+    this(jdbc, json, clock, random, Duration.ZERO);
+  }
+
+  private PostgresDrawingCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random, Duration kept) {
     this.jdbc = jdbc;
     this.json =
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+    this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
   }
 
   @Override
@@ -66,6 +76,10 @@ class PostgresDrawingCatalog implements DrawingCatalog {
 
   @Override
   public List<DrawingPack> allPacks() {
+    return packsKept.value();
+  }
+
+  private List<DrawingPack> readPacks() {
     Map<String, Long> selectableByPack =
         jdbc
             .sql(

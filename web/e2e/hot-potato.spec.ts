@@ -99,7 +99,11 @@ test('a player alone throws the potato back and forth with bots', async ({ brows
   await anna.getByLabel('Anzahl Bots').fill('3')
   await anna.getByRole('button', { name: 'Mit Bots starten' }).click()
 
-  // Without a move of Anna the potato leaves her after 10 seconds; the bots throw it themselves.
-  await expect(anna.getByText('Byte hat sie gerade')).toBeVisible({ timeout: 60_000 })
-  await expect(anna.getByText('Chip hat sie gerade')).toBeVisible({ timeout: 60_000 })
+  // Without a move of Anna the potato leaves her after 10 seconds; which bot gets it is chance.
+  const holder = anna.getByText(/hat sie gerade$/)
+  await expect(holder).toBeVisible({ timeout: 60_000 })
+  const first = await holder.innerText()
+  // That bot throws it on, to another bot or to Anna.
+  await expect(anna.getByText(first, { exact: true })).toHaveCount(0, { timeout: 30_000 })
+  await expect(holder.or(anna.getByText('Du hast die Kartoffel!'))).toBeVisible({ timeout: 30_000 })
 })

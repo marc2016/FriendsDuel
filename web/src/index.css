@@ -2261,6 +2261,84 @@
   }
 }
 
+/* An upright tablet is too narrow for teams beside the wall: they stand side by side below it, and
+   the controls of the game have a row of their own in the bar. */
+@media (width >= theme(--breakpoint-md)) and (orientation: portrait) {
+  .own-studio-close {
+    --field-room: calc(100dvh - var(--footer-height, 0px) - var(--teams-below));
+    --teams-below: 25rem;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .own-studio-centre {
+    grid-area: 1 / 1 / auto / span 2;
+  }
+
+  .own-studio-side[data-team='RED'] {
+    grid-area: 2 / 1;
+  }
+
+  .own-studio-side[data-team='BLUE'] {
+    grid-area: 2 / 2;
+  }
+
+  .own-studio-close:has(.own-studio-side li:nth-child(6)) {
+    --teams-below: 33rem;
+  }
+
+  .own-studio-side {
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  /* The sign with the points already names the team. */
+  .own-studio-side [data-size='tv'] > :last-child {
+    display: none;
+  }
+
+  .own-studio-side .score-sign {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-block: 0.25rem;
+  }
+
+  .own-studio-side .score-sign::before {
+    content: none;
+  }
+
+  .own-studio-side .score-sign-name {
+    font-size: 1.25rem;
+  }
+
+  .own-studio-side .score-sign-points {
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+
+  .own-studio-side [data-stacked] > li {
+    flex: 1 1 4.5rem;
+    width: auto;
+  }
+
+  .own-studio-side [data-stacked] .podium-figure {
+    max-width: 4.25rem;
+  }
+
+  .footer-bar > :has(.studio-bar-controls:not(:empty)) {
+    flex-wrap: wrap;
+  }
+
+  .footer-bar > * > :has(> .studio-bar-controls:not(:empty)) {
+    flex: 1 0 100%;
+  }
+
+  .studio-bar-controls {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 /* The pointer of "Gleiche Welle" as a wide pixel slider that a thumb can hold. */
 .wavelength-slider {
   width: 100%;
@@ -3786,6 +3864,11 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
 .sofa-greeting-band {
   padding-inline: 1rem;
+}
+
+/* The last guest has been greeted; the notice that the show waits takes this place. */
+[data-waiting] .greeting-name-band {
+  visibility: hidden;
 }
 
 .sofa-greeting-turn {

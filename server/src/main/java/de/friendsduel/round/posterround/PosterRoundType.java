@@ -326,7 +326,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   @Override
   public void checkInput(PosterRound state, Nickname player, RoundAction action, RoundInput input) {
-    if (input.text() != null && input.text().length() > MAX_TITLE_LENGTH) {
+    if (action == RoundAction.ANSWER && input.requireText().length() > MAX_TITLE_LENGTH) {
       throw new RejectionException("Die Antwort ist zu lang.");
     }
   }

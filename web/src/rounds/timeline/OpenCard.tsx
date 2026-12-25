@@ -100,7 +100,7 @@ export function RevealText({ view, size }: OpenCardProps) {
       <p
         className={cn(
           'text-muted-foreground',
-          large ? cn('text-[max(0.8125rem,2.2cqmin)]', LOW_WALL_HIDES) : 'text-sm',
+          large ? cn('text-[max(0.8125rem,2.2cqmin)]', LOW_WALL_HIDES) : 'spare-on-phones text-sm',
         )}
       >
         Quelle: {reveal.source}

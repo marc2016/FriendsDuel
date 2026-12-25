@@ -11,7 +11,7 @@ export function PreviousTurn({ turn }: { turn: TabooPreviousTurn }) {
       <DoneCards
         label="Karten des vorigen Zugs"
         cards={turn.cards}
-        className="md:flex-row md:flex-wrap md:justify-center"
+        className="two-columns-on-phones md:flex-row md:flex-wrap md:justify-center"
       />
     </section>
   )

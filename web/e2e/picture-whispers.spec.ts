@@ -114,6 +114,16 @@ async function seated(browser: Browser, screens: Record<string, typeof PC>) {
   return seats
 }
 
+async function chooseFirstSentence(page: Page) {
+  const question = page.getByRole('heading', { name: 'Mit welchem Satz fängst du an?' })
+  await question.locator('xpath=following-sibling::button').first().click()
+}
+
+async function expectNoScrolling(page: Page) {
+  const over = () => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
+  await expect.poll(over).toBeLessThanOrEqual(0)
+}
+
 async function chooseSentences(seats: Seat[]) {
   for (const { page } of seats) {
     await expect(page.getByText('Mit welchem Satz fängst du an?')).toBeVisible()
@@ -121,7 +131,7 @@ async function chooseSentences(seats: Seat[]) {
   await shoot(seats[0].page, 'phone-choose')
   await shoot(seats[1].page, 'pc-choose')
   for (const { page } of seats) {
-    await page.getByRole('main').getByRole('button').first().click()
+    await chooseFirstSentence(page)
   }
 }
 
@@ -266,7 +276,7 @@ test('with six players five steps with long descriptions stand on the television
   await watchOn(screen, seats[0].page)
   await startEvening(seats[0].page)
   for (const { page } of seats) {
-    await page.getByRole('main').getByRole('button').first().click()
+    await chooseFirstSentence(page)
   }
   for (const pass of [1, 2, 3, 4]) {
     await passOn(seats, pass, screen)
@@ -283,5 +293,11 @@ test('with six players five steps with long descriptions stand on the television
   await shoot(seats[0].page, 'phone-five-steps')
   await expectNothingCutOff(screen, true)
   await expectNothingCutOff(seats[1].page, true)
+  await expectNothingCutOff(seats[0].page, false)
+  // Also on a small phone, and with the buttons of the vote (issue 287).
+  await expect(seats[0].page.getByRole('button', { name: /wählen$/ })).not.toHaveCount(0)
+  await seats[0].page.setViewportSize({ width: 360, height: 640 })
+  await expectNoScrolling(seats[0].page)
+  await shoot(seats[0].page, 'small-phone-five-steps')
   await expectNothingCutOff(seats[0].page, false)
 })

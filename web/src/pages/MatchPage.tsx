@@ -63,7 +63,7 @@ export function MatchPage({
   const [sender, setSender] = useState<Sender>()
   const placeOfProblem = placeOf(sender, problem, round.allowedActions, viewerIsAdmin)
   const problemAt = (place: Place) => (placeOfProblem === place ? problem : undefined)
-  const platformProblem = problemAt('platform')
+  const platformProblem = problemAt('platform') ?? (wide ? undefined : problemAt('controls'))
   const actInRoundView: Act = (action, input) => {
     // A figure sends twenty steps a second; the page needs to render anew only for a new sender.
     setSender((now) =>
@@ -162,7 +162,11 @@ export function MatchPage({
     }
   }
   const adminBar = viewerIsAdmin && (
-    <AdminBar room={room} controls={controlsSending(interventions)} problem={problemAt('controls')}>
+    <AdminBar
+      room={room}
+      controls={controlsSending(interventions)}
+      problem={wide ? problemAt('controls') : undefined}
+    >
       <RoomSettingsMenu
         room={room}
         controls={settingsControlsSending(settingsControls)}
@@ -173,9 +177,9 @@ export function MatchPage({
   const footer = (
     <FooterBar
       start={
-        (wide && taskInput) || choices || adminBar ? (
+        wide && (taskInput || choices || adminBar) ? (
           <>
-            {wide && taskInput}
+            {taskInput}
             {choices}
             {adminBar}
           </>
@@ -196,6 +200,7 @@ export function MatchPage({
           timer={timer}
           atTurn={atTurn}
           input={!wide && taskInput}
+          corner={!wide && adminBar}
         >
           <ControlsSlot value={controlsSlot}>
             <RoundPhoneView
@@ -233,7 +238,10 @@ export function MatchPage({
             </span>
           </span>
           <HowOftenItCounts multiplier={round.multiplier} />
-          {accountField}
+          <span className="flex items-center gap-2">
+            {accountField}
+            {!wide && adminBar}
+          </span>
         </p>
         {match.pause && (
           <div className="match-pause md:col-start-1 md:row-start-2">{pauseNotice}</div>

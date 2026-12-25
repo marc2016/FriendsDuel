@@ -13,6 +13,7 @@ import {
   roundStartBandPlayed,
   watchOn,
   startEvening,
+  pressInMenu,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -82,7 +83,7 @@ async function playTheEvening(browser: Browser) {
     .getByRole('button', { name: 'Platz 1' })
     .click()
   await expect(screen.getByText(/vom Raum-Admin anerkannt: Platz 1/)).toBeVisible()
-  await anna.getByRole('button', { name: 'Runde überspringen' }).click()
+  await pressInMenu(anna, 'Runde überspringen')
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
   await roundStartBandPlayed({ number: 2, count: 2 }, { Fernseher: screen })
   await ben.getByRole('button', { name: 'Buzzer' }).click()

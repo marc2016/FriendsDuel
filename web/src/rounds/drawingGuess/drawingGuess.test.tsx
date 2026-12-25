@@ -67,12 +67,12 @@ describe('drawing and guessing', () => {
     ).toEqual([])
   })
 
-  it('shows a guesser of the other team the drawing, the history and when stealing starts', () => {
+  it('shows a guesser of the other team the drawing, the latest guess and when stealing starts', () => {
     render(<DrawingGuessPhoneView content={DRAWING} allowedActions={[]} act={vi.fn()} />)
 
     expect(screen.getByText('Anna zeichnet')).toBeInTheDocument()
     expect(screen.getByTestId('drawing-board')).toHaveAttribute('data-points', '2')
-    expect(screen.getByText('Haus')).toBeInTheDocument()
+    expect(screen.queryByText('Haus')).toBeNull()
     expect(screen.getByText('ist nah dran')).toBeInTheDocument()
     expect(screen.getByText('Stehlen ab 50 s Restzeit')).toBeInTheDocument()
   })

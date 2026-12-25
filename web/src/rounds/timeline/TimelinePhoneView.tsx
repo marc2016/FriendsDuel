@@ -52,7 +52,7 @@ export function TimelinePhoneView({ content, allowedActions, act, problem }: Pho
             <div className="flex flex-col gap-2">
               <OpenCard view={view} size="small" />
               <RevealText view={view} size="small" />
-              <RoundPoints view={view} className="text-center text-sm" />
+              <RoundPoints view={view} className="spare-on-phones text-center text-sm" />
             </div>
           )
         }
@@ -78,7 +78,7 @@ export function TimelinePhoneView({ content, allowedActions, act, problem }: Pho
                     ? 'Dein Tipp ist eingeloggt.'
                     : taskLine(view)}
               </p>
-              <p className="text-sm text-muted-foreground">{stakeLine(view)}</p>
+              <p className="spare-on-phones text-sm text-muted-foreground">{stakeLine(view)}</p>
             </div>
             <GapList view={view} onChoose={choose} />
             {choosing && (

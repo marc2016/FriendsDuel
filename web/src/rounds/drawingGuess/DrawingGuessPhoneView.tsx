@@ -28,8 +28,13 @@ export function DrawingGuessPhoneView({
   problem,
   teams = [],
 }: PhoneViewProps) {
-  const guessesAboveHeads = useWideScreen() && roomAboveHeads(playersOf(teams))
+  const wide = useWideScreen()
+  const guessesAboveHeads = wide && roomAboveHeads(playersOf(teams))
   const view = content as DrawingGuessView
+  // One line on a phone, so that the sheet keeps its size while guesses come in.
+  const guesses = !guessesAboveHeads && (
+    <GuessHistory view={view} latest={wide ? 3 : 1} className="guesses-beside-sheet" />
+  )
   const pieces = useStrokePiecesSinceView(view.pictureNumber)
   const fromServer = strokesOf([...view.strokes, ...pieces])
   const canDraw = allowedActions.includes('DRAW')
@@ -70,7 +75,7 @@ export function DrawingGuessPhoneView({
       {view.phase === 'DRAWING' && canDraw && (
         <>
           <TermCard label="Du zeichnest" term={view.term} />
-          <SheetWithGuesses guesses={!guessesAboveHeads && <GuessHistory view={view} latest={3} />}>
+          <SheetWithGuesses guesses={guesses}>
             <DrawingPad
               pictureNumber={view.pictureNumber}
               fromServer={fromServer}
@@ -84,7 +89,7 @@ export function DrawingGuessPhoneView({
       {view.phase === 'DRAWING' && !canDraw && (
         <>
           <p className="font-semibold">{view.drawer} zeichnet</p>
-          <SheetWithGuesses guesses={!guessesAboveHeads && <GuessHistory view={view} latest={3} />}>
+          <SheetWithGuesses guesses={guesses}>
             <DrawingBoard strokes={fromServer} />
           </SheetWithGuesses>
           {view.ownNearGuesses.length > 0 && (

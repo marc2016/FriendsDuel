@@ -34,6 +34,7 @@ export function Ballot({
         'grid gap-[0.5em]',
         columns === 2 && 'grid-cols-2',
         columns === 3 && 'grid-cols-3',
+        ownScreen && 'two-columns-on-phones',
         ownScreen && (view.ballot.length > 6 ? 'md:grid-cols-3' : 'md:grid-cols-2'),
         className,
       )}
@@ -45,14 +46,16 @@ export function Ballot({
         const isTruth = revealed?.kind === 'truth'
         const card = (
           <>
-            <span className="flex items-baseline gap-[0.5em]">
+            <span className="flex items-baseline gap-[0.5em] max-md:flex-wrap">
               <span
                 aria-hidden
                 className="show-number shrink-0 font-display text-[1.1em] leading-none text-gold"
               >
                 {answer.number}
               </span>
-              <span className="min-w-0 flex-1 font-semibold wrap-anywhere">{answer.text}</span>
+              <span className="min-w-0 flex-1 font-semibold wrap-anywhere max-md:min-w-[70%]">
+                {answer.text}
+              </span>
               {answer.own && (
                 <span className="shrink-0 text-[0.75em] opacity-80">Deine Antwort</span>
               )}

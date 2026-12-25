@@ -13,6 +13,7 @@ import { Standings } from '@/components/stage/Standings'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
+import { useWideScreen } from '@/lib/useWideScreen'
 import { viewerIn } from '@/lib/viewer'
 import { announcementSentence } from '@/looks/host/announcements'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
@@ -46,6 +47,21 @@ export function RoundBreakPage({
   const self = viewerIn(room)
   const accepted = match.accepted.includes(self.nickname)
 
+  const wide = useWideScreen()
+  const adminBar = self.admin && (
+    <AdminBar room={room} controls={interventions} problem={wide ? problem : undefined}>
+      <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+    </AdminBar>
+  )
+  const corner = wide ? (
+    accountField
+  ) : (
+    <div className="flex items-center justify-end gap-2">
+      {accountField}
+      {adminBar}
+    </div>
+  )
+
   const input = (
     <section
       aria-label="Eingabe"
@@ -77,11 +93,11 @@ export function RoundBreakPage({
       >
         {match.roundSkipped && <RoundSkippedNotice />}
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
-        {problem && !self.admin && <Problem>{problem}</Problem>}
+        {problem && !(wide && self.admin) && <Problem>{problem}</Problem>}
         {standings ? (
-          <Standings room={room} corner={accountField} />
+          <Standings room={room} corner={corner} />
         ) : announced ? (
-          <AnnouncementCard room={room} announced={announced} corner={accountField} />
+          <AnnouncementCard room={room} announced={announced} corner={corner} />
         ) : (
           <section
             aria-label="Als Nächstes"
@@ -89,7 +105,7 @@ export function RoundBreakPage({
             className="studio-wall items-center justify-center gap-2 text-center"
           >
             <NextUp room={room} />
-            {accountField && <div className="programme-corner">{accountField}</div>}
+            {corner && <div className="programme-corner">{corner}</div>}
           </section>
         )}
         {!standings && (
@@ -116,11 +132,7 @@ export function RoundBreakPage({
         start={
           <>
             {input}
-            {self.admin && (
-              <AdminBar room={room} controls={interventions} problem={problem}>
-                <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
-              </AdminBar>
-            )}
+            {wide && adminBar}
           </>
         }
         end={<FooterInvitation code={room.code} />}

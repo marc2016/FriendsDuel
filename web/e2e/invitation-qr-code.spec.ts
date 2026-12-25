@@ -50,6 +50,7 @@ for (const look of ['Pixel', 'Trickfilm'] as const) {
     const link = (await invitationLink(anna).textContent())!
     await chooseLook(anna, look)
 
+    await anna.getByRole('button', { name: 'QR-Code' }).click()
     expect(await scanned(qrCodeIn(anna))).toBe(link)
     await anna.setViewportSize({ width: 1280, height: 720 })
     expect(await scanned(qrCodeIn(anna.getByTestId('footer-bar')))).toBe(link)

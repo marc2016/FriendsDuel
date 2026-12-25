@@ -5,6 +5,7 @@ import { ShowMomentsContext } from '@/connection/showMoments'
 import type { MatchView, RoomView } from '@/generated/messages'
 import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { ResultPage } from './ResultPage'
+import { inMenu } from '@/test/phoneMenu'
 
 const finalMatch: MatchView = {
   scores: [
@@ -314,7 +315,7 @@ describe('ResultPage', () => {
       />,
     )
 
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
 
     expect(screen.getByRole('dialog', { name: 'Spielleitung' })).toBeInTheDocument()
   })
@@ -328,7 +329,7 @@ describe('ResultPage', () => {
       />,
     )
 
-    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Admin-Menü' })).toBeNull()
   })
 
   it('offers a player without the role room admin no way back into the lobby', () => {

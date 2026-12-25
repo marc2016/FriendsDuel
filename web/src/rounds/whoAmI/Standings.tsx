@@ -73,7 +73,10 @@ export function Standings({ players }: { players: WhoAmIPlayerView[] }) {
       </h3>
       <ul
         aria-label="Spieler"
-        className={cn('flex flex-col gap-1', many && 'md:grid md:grid-cols-2')}
+        className={cn(
+          'two-columns-on-phones flex flex-col gap-1',
+          many && 'md:grid md:grid-cols-2',
+        )}
       >
         {players.map((player) => (
           <li

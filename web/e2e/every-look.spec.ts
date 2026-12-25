@@ -29,6 +29,7 @@ import {
   showSettingsSection,
   watchOn,
   startEvening,
+  pressInMenu,
 } from './lobby'
 import {
   cutTextsUnderFigures,
@@ -119,7 +120,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await boardRevealPlayed(1, { Fernseher: screen })
   await checkIn('Umfragebrett mit Antwort')
 
-  await anna.getByRole('button', { name: 'Runde überspringen' }).click()
+  await pressInMenu(anna, 'Runde überspringen')
   await expect(anna.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
   await checkIn('Pause')
 
@@ -230,7 +231,7 @@ async function playTwoRoundsCheckingTheTextsBelowTheFigures(
   }
   await checkIn('Runde')
 
-  await annabell.getByRole('button', { name: 'Runde überspringen' }).click()
+  await pressInMenu(annabell, 'Runde überspringen')
   await expect(annabell.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
   await checkIn('Pause')
 }

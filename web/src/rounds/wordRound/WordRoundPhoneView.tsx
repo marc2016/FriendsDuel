@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import type { WordRoundView } from '@/generated/messages'
+import type { WordRoundRow, WordRoundView } from '@/generated/messages'
+import { PhonePages } from '@/components/PhonePages'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
-import { CheckTable } from '@/rounds/wordRound/CheckTable'
+import { CheckRow, CheckTable } from '@/rounds/wordRound/CheckTable'
 import { TurnResult } from '@/rounds/wordRound/TurnResult'
 import { WordRoundControls } from '@/rounds/wordRound/WordRoundControls'
 import { WritingSheet } from '@/rounds/wordRound/WritingSheet'
@@ -30,6 +31,7 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
       problem={problemAt('controls')}
     />
   )
+  const checks = { checking: mayAct, ownVotes: view.ownVotes, send, problemAt }
   const pointsNote = view.phase === 'showing' && (
     <p className="text-center text-sm text-muted-foreground">
       Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
@@ -49,13 +51,15 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
             {view.letter}
           </p>
         </div>
-        {view.phase === 'showing' ? (
+        {view.phase === 'showing' && wide ? (
           <TurnResult view={view} />
         ) : (
           <p className="text-lg leading-tight font-semibold md:text-2xl">
             {view.phase === 'writing'
               ? `Alle Wörter beginnen mit ${view.letter}.`
-              : 'Gelten alle Wörter?'}
+              : view.phase === 'showing'
+                ? 'So ging der Durchgang aus.'
+                : 'Gelten alle Wörter?'}
           </p>
         )}
         {wide && doneNote}
@@ -72,18 +76,38 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
         </WritingSheet>
       ) : (
         <>
-          <CheckTable
-            table={view.table}
-            checking={mayAct}
-            ownVotes={view.ownVotes}
-            send={send}
-            problemAt={problemAt}
-          />
+          {wide ? (
+            <CheckTable table={view.table} {...checks} />
+          ) : (
+            <PhonePages
+              key={`${view.turnNumber}-${view.phase}`}
+              label="Wörter"
+              pages={[
+                ...(view.phase === 'showing'
+                  ? [{ title: 'Zwischenstand', content: <TurnResult view={view} /> }]
+                  : []),
+                ...view.table.map((row) => ({
+                  title: row.category,
+                  waiting: mayAct && voteIsMissing(row, view) ? 'Deine Stimme fehlt' : undefined,
+                  content: <CheckRow row={row} {...checks} />,
+                })),
+              ]}
+            />
+          )}
           {controls}
           {!wide && doneNote}
         </>
       )}
       {!wide && pointsNote}
     </div>
+  )
+}
+
+function voteIsMissing(row: WordRoundRow, { ownVotes }: WordRoundView) {
+  return row.cells.some(
+    (cell) =>
+      cell.status === 'CHALLENGED' &&
+      !cell.own &&
+      !ownVotes.some((vote) => vote.cell === cell.number),
   )
 }

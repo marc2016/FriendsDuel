@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
+import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
+import { useWideScreen } from '@/lib/useWideScreen'
 
 export type InterventionControls = {
   onPause: () => void
@@ -17,32 +19,38 @@ type AdminBarProps = {
   children?: ReactNode
 }
 
+/**
+ * The controls of the room admin during the evening: a row of buttons on a large screen, behind one
+ * small button on a phone, where the game needs the room (issue 287). Only "Fortsetzen" stands
+ * there on its own, because nothing goes on without it.
+ */
 export function AdminBar({ room, controls, problem, children }: AdminBarProps) {
   const match = room.match!
+  const wide = useWideScreen()
+  const others = (
+    <>
+      {!match.pause && <MenuButton onClick={controls.onPause}>Anhalten</MenuButton>}
+      {room.phase === 'ROUND' && (
+        <MenuButton onClick={controls.onSkipRound}>Runde überspringen</MenuButton>
+      )}
+      {children}
+    </>
+  )
 
   return (
     <section
       aria-label="Bedienleiste Raum-Admin"
       className="flex flex-wrap items-center gap-2 md:gap-3"
     >
-      <h2 className="sr-only">Raum-Admin</h2>
+      {wide && <h2 className="sr-only">Raum-Admin</h2>}
       {/* After a question, "Weiter" stands next to the result instead. */}
-      {match.pause?.standings ? null : match.pause ? (
+      {match.pause && !match.pause.standings && (
         // Once pressed, everyone is on the way back and the game goes on by itself.
         <Button onClick={controls.onResume} disabled={match.pause.endsAt !== null}>
           Fortsetzen
         </Button>
-      ) : (
-        <Button variant="secondary" onClick={controls.onPause}>
-          Anhalten
-        </Button>
       )}
-      {room.phase === 'ROUND' && (
-        <Button variant="secondary" onClick={controls.onSkipRound}>
-          Runde überspringen
-        </Button>
-      )}
-      {children}
+      {wide ? others : <PhoneMenu kind="admin">{others}</PhoneMenu>}
       {problem && <Problem>{problem}</Problem>}
     </section>
   )

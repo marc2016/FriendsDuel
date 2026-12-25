@@ -65,9 +65,14 @@ jobs:
           npm run build
 
   browser:
-    name: Browser tests
+    name: Browser tests (${{ matrix.part }} of 2)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      # The other part still says what else has failed.
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@v5
 
@@ -88,7 +93,7 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
-          npm run e2e
+          npm run e2e -- --shard=${{ matrix.part }}/2
 
   compose:
     name: Compose stack

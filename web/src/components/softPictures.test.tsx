@@ -42,7 +42,7 @@ describe('the pictures of the games in Trickfilm', () => {
 
     const icon = screen.getByTestId('game-icon')
     expect(sourceOf(icon)).toContain('viewBox="-3 -3 70 70"')
-    expect(icon).not.toHaveClass('[image-rendering:pixelated]')
+    expect(icon).not.toHaveClass('pixel-picture')
   })
 
   it('melt the pixels of a game that has no soft drawing', () => {

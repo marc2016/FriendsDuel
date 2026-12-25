@@ -46,12 +46,7 @@ export function GameIcon({ roundType, size = 32, className }: GameIconProps) {
       aria-hidden="true"
       data-testid="game-icon"
       data-round-type={roundType}
-      className={cn(
-        'inline-block shrink-0',
-        !soft && '[image-rendering:pixelated]',
-        SIZES[size],
-        className,
-      )}
+      className={cn('inline-block shrink-0', !soft && 'pixel-picture', SIZES[size], className)}
     />
   )
 }

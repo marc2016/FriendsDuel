@@ -21,7 +21,7 @@ export function Cover({ reveal, className }: { reveal: Reveal; className?: strin
       src={reveal.coverUrl}
       alt={`Cover von „${reveal.title}“`}
       className={cn(
-        'aspect-square border-[0.2em] border-gold object-cover [image-rendering:pixelated]',
+        'aspect-square border-[0.2em] border-gold object-cover pixel-picture',
         className,
       )}
     />

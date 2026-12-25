@@ -19,7 +19,9 @@ export function TowerDefenseSpectatorView({ content }: SpectatorViewProps) {
       <TeamSide view={view} team="RED" />
       <div className="flex min-h-0 flex-col items-stretch gap-[1.6cqmin]">
         <div className="panel-lit frame rounded-[1.4cqmin] p-[1.4cqmin] text-center">
-          <p className="text-round-label tracking-[0.2em] uppercase">Durchbrüche</p>
+          <p className="text-round-label tracking-[0.2em] uppercase in-data-[look=animated]:tracking-normal">
+            Durchbrüche
+          </p>
           <Breakthroughs view={view} className="text-[9cqmin] leading-none" />
           <p className="flex justify-between text-round-label uppercase">
             <span className="text-team-red-soft">Rot</span>

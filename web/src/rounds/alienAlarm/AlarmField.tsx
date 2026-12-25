@@ -6,6 +6,7 @@ import { fieldPoint, type AlarmWatch } from './game/AlarmWatch'
 import type { AlarmGame } from './game/AlarmGame'
 import type { Point } from './game/field'
 import { loadAlarmGame } from './loadAlarmGame'
+import { useLook } from '@/looks/lookContext'
 
 type AlarmFieldProps = {
   watch: AlarmWatch
@@ -18,6 +19,7 @@ type AlarmFieldProps = {
 
 /** The moon with the station. Phaser draws it and is loaded only for this. */
 export function AlarmField({ watch, label, className, onPoint, onLetGo }: AlarmFieldProps) {
+  const look = useLook()
   const place = useRef<HTMLDivElement>(null)
   const game = useRef<AlarmGame | null>(null)
   const players = useContext(RoomPlayersContext)
@@ -47,7 +49,7 @@ export function AlarmField({ watch, label, className, onPoint, onLetGo }: AlarmF
       game.current?.stop()
       game.current = null
     }
-  }, [watch])
+  }, [look, watch])
 
   const waveId = wave?.id
   useEffect(() => {

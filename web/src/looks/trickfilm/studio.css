@@ -223,3 +223,12 @@
 [data-look='animated'] .settings-menu [data-count] {
   padding-inline: 0.45rem;
 }
+
+/* The letters of Trickfilm are wider, so a long name like „Turmverteidigung“ needs a smaller size to
+   stay in one line on the wall between the boards. */
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look='animated'] .standings-game {
+    font-size: clamp(1.5rem, 2.6vw, 4rem);
+    letter-spacing: 0;
+  }
+}

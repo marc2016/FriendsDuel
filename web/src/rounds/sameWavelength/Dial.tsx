@@ -1,11 +1,14 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
 import { WAVELENGTH_PALETTE } from '@/looks/wavelengthPalette'
+import { useLook } from '@/looks/lookContext'
 import { cn } from '@/lib/utils'
 import {
   DIAL_HEIGHT,
   DIAL_WIDTH,
   drawDial,
+  drawSoftDial,
   positionAt,
+  SOFT_FINENESS,
   type DialPicture,
 } from '@/rounds/sameWavelength/dialArt'
 
@@ -21,6 +24,17 @@ type DialProps = Omit<DialPicture, 'open'> & {
   className?: string
 }
 
+function show(
+  canvas: HTMLCanvasElement | null,
+  { soft, ...picture }: DialPicture & { soft: boolean },
+  open: number,
+) {
+  const context = canvas?.getContext('2d')
+  if (!context) return
+  if (soft) drawSoftDial(context, { ...picture, open })
+  else drawDial(context, { ...picture, open })
+}
+
 /** The scale between its two ends; with `onPoint` the pointer can be dragged right on it. */
 export function Dial({
   left,
@@ -32,18 +46,15 @@ export function Dial({
   onPoint,
   className,
 }: DialProps) {
+  const look = useLook()
+  const soft = look === 'animated'
   const canvas = useRef<HTMLCanvasElement>(null)
-  const picture = useRef<DialPicture>({ needle, dots, target })
+  const picture = useRef({ needle, dots, target, soft })
   const open = useRef(1)
 
-  const draw = () => {
-    const context = canvas.current?.getContext('2d')
-    if (context) drawDial(context, { ...picture.current, open: open.current })
-  }
-
   useEffect(() => {
-    picture.current = { needle, dots, target }
-    draw()
+    picture.current = { needle, dots, target, soft }
+    show(canvas.current, picture.current, open.current)
   })
 
   useEffect(() => {
@@ -54,7 +65,7 @@ export function Dial({
     let frame = 0
     const step = (now: number) => {
       open.current = Math.min(1, Math.max(0, (now - from) / OPENING_MILLIS))
-      draw()
+      show(canvas.current, picture.current, open.current)
       if (open.current < 1) frame = requestAnimationFrame(step)
     }
     step(from)
@@ -77,13 +88,13 @@ export function Dial({
   return (
     <canvas
       ref={canvas}
-      width={DIAL_WIDTH}
-      height={DIAL_HEIGHT}
+      width={DIAL_WIDTH * (soft ? SOFT_FINENESS : 1)}
+      height={DIAL_HEIGHT * (soft ? SOFT_FINENESS : 1)}
       role="img"
       aria-label={describe({ left, right, needle, target })}
       data-testid="wavelength-dial"
       className={cn(
-        'block w-full select-none [image-rendering:pixelated]',
+        'block w-full select-none pixel-picture',
         onPoint && 'cursor-pointer touch-none',
         className,
       )}
@@ -130,13 +141,13 @@ export function DialEnds({
   return (
     <p className={cn('flex justify-between gap-2 font-display leading-tight', className)}>
       <span
-        className="max-w-1/2 bg-(--ink) px-1 text-left wrap-anywhere hyphens-auto md:px-2"
+        className="max-w-1/2 in-data-[look=animated]:rounded-xl bg-(--ink) px-1 text-left wrap-anywhere hyphens-auto md:px-2"
         style={{ color: WAVELENGTH_PALETTE.left }}
       >
         {left}
       </span>
       <span
-        className="max-w-1/2 bg-(--ink) px-1 text-right wrap-anywhere hyphens-auto md:px-2"
+        className="max-w-1/2 in-data-[look=animated]:rounded-xl bg-(--ink) px-1 text-right wrap-anywhere hyphens-auto md:px-2"
         style={{ color: WAVELENGTH_PALETTE.right }}
       >
         {right}

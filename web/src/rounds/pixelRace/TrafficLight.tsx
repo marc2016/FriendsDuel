@@ -46,18 +46,21 @@ export function TrafficLight({ signalAt, driving }: TrafficLightProps) {
   const count = left ?? LAMPS.length + 1
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
-      <div className="flex gap-2 border-4 p-2" style={{ backgroundColor: ink, borderColor: off }}>
+      <div
+        className="flex gap-2 border-4 p-2 in-data-[look=animated]:rounded-full"
+        style={{ backgroundColor: ink, borderColor: off }}
+      >
         {LAMPS.map((lamp) => (
           <span
             key={lamp}
-            className="size-8 md:size-14"
+            className="size-8 in-data-[look=animated]:rounded-full md:size-14"
             style={{ backgroundColor: green ? go : count <= lamp ? red : off }}
           />
         ))}
       </div>
       <p
         role="status"
-        className="px-3 font-display text-4xl text-gold md:text-6xl"
+        className="px-3 in-data-[look=animated]:rounded-full font-display text-4xl text-gold md:text-6xl"
         style={{ backgroundColor: ink }}
       >
         {green ? 'Los!' : count <= LAMPS.length && count > 0 ? count : 'Bereit?'}

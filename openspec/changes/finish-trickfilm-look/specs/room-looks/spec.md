@@ -59,3 +59,25 @@ Im Look Trickfilm SHALL das System Spielsymbole, Cover, Menüsymbole, verdeckte 
 - **GIVEN** ein Raum hat den Look Trickfilm
 - **WHEN** ein Spiel keine weiche Zeichnung hat
 - **THEN** zeigt es sein Pixel-Symbol mit weichen Kanten
+
+### Requirement: Spielfelder folgen dem Look
+
+Im Look Trickfilm SHALL das System die Spielfelder mit runden Formen, weichem Licht und der Schrift des Looks zeigen. Regeln, Maße, Farben der Teams und Steuerung SHALL in beiden Looks gleich sein. Wechselt der Raum den Look, SHALL ein laufendes Spielfeld ihn übernehmen.
+
+#### Scenario: Spielfeld aus Pixeln
+
+- **GIVEN** ein Raum hat den Look Trickfilm
+- **WHEN** ein Spiel sein Feld aus Pixeln zeichnet
+- **THEN** haben alle Flächen runde Ecken, und Treppen werden zu Kurven
+
+#### Scenario: Zeichen ohne Farbe
+
+- **GIVEN** ein Raum hat den Look Trickfilm
+- **WHEN** Farbfolge oder Konfetti-Bombe ein Zeichen zeigt
+- **THEN** besteht es aus einer runden Form und bleibt ohne Farbe erkennbar
+
+#### Scenario: Hinweis zwischen den Knöpfen
+
+- **GIVEN** ein Raum hat den Look Trickfilm
+- **WHEN** ein Handy zwischen den Knöpfen einen Hinweis zeigt
+- **THEN** hebt sich der Hinweis lesbar vom hellen Boden ab

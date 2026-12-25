@@ -1,6 +1,11 @@
 import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ShowMomentsContext, type ShowMoment } from '@/connection/showMoments'
+import {
+  ShowMomentsContext,
+  useShowMomentKeptAcrossViews,
+  type ShowMoment,
+} from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
+import { celebrationDelay } from '@/looks/trophy/handover'
 import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { SoundBoard, type Sound, type Tone } from './SoundBoard'
 import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMuted'
@@ -16,6 +21,7 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   const [muted, setMuted] = useState(rememberedSpectatorMuted)
   const showMoments = useContext(ShowMomentsContext)
   const lastHandled = useRef(0)
+  const lastApplauded = useRef(0)
   const asksToUnlock = unlocked === false && !muted
 
   useEffect(() => {
@@ -73,6 +79,23 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
       }
     }
   }, [board, muted, showMoments])
+
+  // The audience claps when the winners lift the trophy, a moment after the fanfare.
+  const finish = useShowMomentKeptAcrossViews(({ type }) => type === 'eveningFinished')
+  const showsResult = phase === 'RESULT'
+  useEffect(() => {
+    if (!board || !audible || !showsResult || finish?.moment.type !== 'eveningFinished') {
+      return
+    }
+    if (finish.id <= lastApplauded.current) {
+      return
+    }
+    const applause = setTimeout(() => {
+      lastApplauded.current = finish.id
+      board.playRecording('applause')
+    }, celebrationDelay(finish.moment))
+    return () => clearTimeout(applause)
+  }, [board, audible, showsResult, finish])
 
   useEffect(() => {
     if (!board || unlocked !== false) {

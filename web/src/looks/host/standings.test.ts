@@ -1,5 +1,5 @@
 import type { TeamScoreView } from '@/generated/messages'
-import { farewellSentence, platformHeights, standingsSentence } from './standings'
+import { farewellSentence, platformHeights, standingsSentence, trophySentence } from './standings'
 
 const scores = (red: number, blue: number): TeamScoreView[] => [
   { team: 'RED', name: 'Rot', points: red },
@@ -16,6 +16,10 @@ describe('the host on the standings', () => {
     [0, -10, 'Rot zieht davon!'],
   ])('says for %i to %i: %s', (red, blue, sentence) => {
     expect(standingsSentence(scores(red, blue))).toBe(sentence)
+  })
+
+  it('names the team the trophy is for', () => {
+    expect(trophySentence('Blau')).toBe('Der Pokal für Blau!')
   })
 
   it('congratulates the winner, or both teams on a tie', () => {

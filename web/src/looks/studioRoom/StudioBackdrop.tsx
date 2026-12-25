@@ -8,6 +8,7 @@ import type { RoomView, Team } from '@/generated/messages'
 import { useLook } from '@/looks/lookContext'
 import { SoftStudioBackdrop } from '@/looks/softStudio/SoftStudioBackdrop'
 import { prefersStillness } from '@/looks/studioRoom/stillness'
+import { celebrationDelay } from '@/looks/trophy/handover'
 import {
   APPLAUSE_SECONDS,
   FINAL_APPLAUSE_SECONDS,
@@ -109,7 +110,7 @@ function PixelStudioBackdrop({ room, calm, shot }: { room: RoomView; calm: boole
   const applauded = useLatestShowMoment(
     (moment) => moment.type === 'scoreChanged' || moment.type === 'eveningFinished',
   )
-  const scene = useRef({ seated, applauseUntil: 0 })
+  const scene = useRef({ seated, applauseFrom: 0, applauseUntil: 0 })
   useEffect(() => {
     scene.current.seated = seated
   }, [seated])
@@ -121,9 +122,11 @@ function PixelStudioBackdrop({ room, calm, shot }: { room: RoomView; calm: boole
 
   useEffect(() => {
     if (!applauded) return
-    const seconds =
-      applauded.moment.type === 'eveningFinished' ? FINAL_APPLAUSE_SECONDS : APPLAUSE_SECONDS
-    scene.current.applauseUntil = performance.now() / 1000 + seconds
+    const { moment } = applauded
+    const finished = moment.type === 'eveningFinished'
+    const from = performance.now() / 1000 + (finished ? celebrationDelay(moment) / 1000 : 0)
+    scene.current.applauseFrom = from
+    scene.current.applauseUntil = from + (finished ? FINAL_APPLAUSE_SECONDS : APPLAUSE_SECONDS)
   }, [applauded])
 
   useEffect(() => {
@@ -148,7 +151,8 @@ function PixelStudioBackdrop({ room, calm, shot }: { room: RoomView; calm: boole
     let painted = -1
     const paint = (millis: number) => {
       const now = millis / 1000
-      const applause = !still && now < scene.current.applauseUntil
+      const { applauseFrom, applauseUntil } = scene.current
+      const applause = !still && now >= applauseFrom && now < applauseUntil
       const pause = calm && !applause ? CALM_FRAME_SECONDS : FRAME_SECONDS
       if (now - painted >= pause && !document.hidden) {
         painted = now

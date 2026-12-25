@@ -165,8 +165,8 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   // The winners stand in the middle below the wall, the other team on its own side.
   expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(podiumOfBlue.x)
   expect(result.y + result.height).toBeLessThanOrEqual(podiumOfBlue.y)
-  // Confetti falls over the text for four seconds after the result.
-  await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
+  // Confetti falls over the text for four seconds after the winners got the trophy.
+  await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 9_000 })
   await expectTextContrastOfAtLeast4_5(screen)
 })
 
@@ -447,6 +447,11 @@ test('the win lets confetti rain over the whole television and puts the winner u
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
 
+  // Without animations Ben has the trophy at once, otherwise the host brings it first.
+  const trophyOf = (page: Page) => figureIn(page, 'Blau', 'Ben').getByTestId('trophy')
+  await expect(screen.getByTestId('farewell')).toContainText('Der Pokal für Blau!')
+  await expect(trophyOf(screen)).toHaveCount(0)
+  await expect(trophyOf(stillScreen)).toBeVisible()
   const confetti = screen.getByTestId('confetti')
   await expect(confetti).toBeVisible()
   expect(await confetti.boundingBox()).toEqual({ x: 0, y: 0, width: 1920, height: 1080 })
@@ -461,9 +466,12 @@ test('the win lets confetti rain over the whole television and puts the winner u
     await expect(blau.getByRole('img', { name: 'Pokal' })).toBeVisible()
   }
   await expect(stillScreen.getByTestId('confetti')).toBeHidden()
-  await expect(confetti).toHaveCount(0, { timeout: 6_000 })
+  await expect(trophyOf(screen)).toBeVisible()
+  await expect(confetti).toHaveCount(0, { timeout: 9_000 })
 
   await screen.reload()
+
+  await expect(trophyOf(screen)).toBeVisible()
 
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(

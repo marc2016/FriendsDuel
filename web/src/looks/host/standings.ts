@@ -14,6 +14,11 @@ export function farewellSentence(winner: string | undefined) {
   return winner ? `Glückwunsch, ${winner}!` : 'Zwei Sieger! Was für ein Abend.'
 }
 
+/** What the host says while he brings the trophy. */
+export function trophySentence(winner: string) {
+  return `Der Pokal für ${winner}!`
+}
+
 /** How high each platform stands, from 0 to 1: the leading team at the top, nobody below the floor. */
 export function platformHeights(scores: TeamScoreView[]): Record<string, number> {
   const most = Math.max(...scores.map(({ points }) => points), 1)

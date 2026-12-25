@@ -38,7 +38,7 @@ describe('Confetti', () => {
     )
   })
 
-  it('ends after about four seconds even when the next view of the room arrives meanwhile', () => {
+  it('falls once the winners have the trophy and ends after about four seconds, even when the next view of the room arrives meanwhile', () => {
     vi.useFakeTimers()
     try {
       const confetti = renderConfetti([RED_WON])
@@ -48,8 +48,10 @@ describe('Confetti', () => {
           <Confetti />
         </ShowMomentsContext>,
       )
-      act(() => vi.advanceTimersByTime(3_900))
-      expect(screen.getAllByTestId('confetti-piece')).toHaveLength(80)
+      act(() => vi.advanceTimersByTime(6_900))
+      const pieces = screen.getAllByTestId('confetti-piece')
+      expect(pieces).toHaveLength(80)
+      expect(Math.min(...pieces.map((piece) => parseInt(piece.style.animationDelay)))).toBe(3_000)
       act(() => vi.advanceTimersByTime(100))
 
       expect(screen.queryByTestId('confetti-piece')).not.toBeInTheDocument()

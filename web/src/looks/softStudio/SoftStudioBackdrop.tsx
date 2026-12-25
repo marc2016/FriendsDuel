@@ -8,6 +8,7 @@ import {
   VIEW,
   type Shot,
 } from '@/looks/studioRoom/studioRoom'
+import { HANDOVER_MILLIS, celebrationDelay } from '@/looks/trophy/handover'
 import { MovedGuest, guestsOnSofas } from './SoftGuests'
 import { SoftStudio } from './SoftStudio'
 
@@ -27,7 +28,11 @@ export function SoftStudioBackdrop({ room, shot }: { room: RoomView; shot: Shot 
   )
   const finished = usePlayingShowMoment(
     ({ type }) => type === 'eveningFinished',
-    FINAL_APPLAUSE_SECONDS * 1000,
+    HANDOVER_MILLIS + FINAL_APPLAUSE_SECONDS * 1000,
+  )
+  const handingOver = usePlayingShowMoment(
+    (moment) => moment.type === 'eveningFinished' && celebrationDelay(moment) > 0,
+    HANDOVER_MILLIS,
   )
   return (
     <div
@@ -43,7 +48,7 @@ export function SoftStudioBackdrop({ room, shot }: { room: RoomView; shot: Shot 
           camera={SHOTS[shot]}
           view={VIEW}
           seated={guests}
-          applause={(scored ?? finished) !== undefined}
+          applause={(scored ?? (handingOver ? undefined : finished)) !== undefined}
           pace="pan"
         />
       </div>

@@ -12,6 +12,7 @@ import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
 import { buildFigure, openFigureDialog } from './test/figureDialog'
 import { ANY_AVATAR, seenBy } from './test/rooms'
+import { inMenu } from '@/test/phoneMenu'
 
 const SESSION_KEY_STORAGE_NAME = 'friendsduel.sessionKey'
 const SIGN_IN_KEY_STORAGE_NAME = 'friendsduel.signInKey'
@@ -670,7 +671,7 @@ describe('App', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
-    await user.click(screen.getByRole('button', { name: 'Zu Rot wechseln' }))
+    await user.click(inMenu('Zu Rot wechseln'))
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'changeTeam', team: 'RED' }])
     act(() =>
       FakeWebSocket.latest.receive({
@@ -713,7 +714,7 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'pixel' }))
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
-    await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
+    await user.click(inMenu('Raum verlassen'))
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'leaveRoom' }])
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
 
@@ -1192,7 +1193,7 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
-    expect(screen.getByRole('button', { name: 'Raum verlassen' })).toBeInTheDocument()
+    expect(inMenu('Raum verlassen')).toBeInTheDocument()
     firstVisit.unmount()
     render(<App />)
     act(() => FakeWebSocket.latest.open())
@@ -1337,7 +1338,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
     await user.click(screen.getByRole('tab', { name: 'Spieler' }))
 
     await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
@@ -1354,7 +1355,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Anna')))
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
     await user.click(screen.getByRole('tab', { name: 'Spieler' }))
     const provider = {
       provider: 'MISTRAL' as const,
@@ -1414,7 +1415,7 @@ describe('App', () => {
         ],
       }),
     )
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
 
     await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
@@ -1442,7 +1443,7 @@ describe('App', () => {
         ],
       }),
     )
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
     await user.click(screen.getByRole('tab', { name: 'Spiele' }))
     const section = screen.getByRole('tabpanel', { name: 'Spiele' })
 
@@ -1473,7 +1474,7 @@ describe('App', () => {
       }),
     )
 
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
     await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
     await user.click(screen.getByRole('button', { name: 'Runde 1 entfernen' }))
@@ -1529,7 +1530,7 @@ describe('App', () => {
       FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das darf nur der Raum-Admin.' }),
     )
 
-    await user.click(screen.getByRole('button', { name: 'Zu Rot wechseln' }))
+    await user.click(inMenu('Zu Rot wechseln'))
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
@@ -1541,7 +1542,7 @@ describe('App', () => {
       const lostConnection = FakeWebSocket.latest
       act(() => lostConnection.receive(LOBBY_OF_ANNA_AND_BEN))
       act(() => lostConnection.fail())
-      fireEvent.click(screen.getByRole('button', { name: 'Zu Rot wechseln' }))
+      fireEvent.click(inMenu('Zu Rot wechseln'))
       expect(screen.getByRole('alert')).toHaveTextContent('Keine Verbindung zum Server.')
 
       act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
@@ -1795,9 +1796,9 @@ describe('App', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Anna')))
 
-    await user.click(screen.getByRole('button', { name: 'Anhalten' }))
-    await user.click(screen.getByRole('button', { name: 'Runde überspringen' }))
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Anhalten'))
+    await user.click(inMenu('Runde überspringen'))
+    await user.click(inMenu('Einstellungen'))
     await user.click(screen.getByRole('tab', { name: 'Punkte' }))
     await user.selectOptions(screen.getByLabelText('Team'), 'Blau')
     await user.type(screen.getByLabelText('Punkte dazu (+) oder ab (−)'), '-25')
@@ -1860,7 +1861,7 @@ describe('App', () => {
 
     const pause = within(screen.getByRole('region', { name: 'Pause' }))
     await user.click(pause.getByRole('button', { name: 'Fortsetzen' }))
-    await user.click(pause.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen', screen.getByRole('region', { name: 'Pause' })))
     await user.click(screen.getByRole('tab', { name: 'Spieler' }))
     await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
 
@@ -2844,7 +2845,7 @@ describe('look of the screens', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'pixel' }))
     act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'pixel' }))
 
-    await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
+    await user.click(inMenu('Raum verlassen'))
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
 
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
@@ -2890,7 +2891,7 @@ describe('look of the screens', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
 
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
     await user.click(screen.getByRole('radio', { name: 'Trickfilm' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'setRoomLook', look: 'animated' }])
@@ -2910,7 +2911,7 @@ describe('look of the screens', () => {
 
     act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))
 
-    expect(screen.queryByRole('button', { name: 'Einstellungen' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Admin-Menü' })).not.toBeInTheDocument()
     expect(screen.queryByRole('radio', { name: 'Pixel' })).not.toBeInTheDocument()
     expect(shownLook()).toBe('animated')
   })

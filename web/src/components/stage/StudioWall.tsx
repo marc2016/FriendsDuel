@@ -9,11 +9,13 @@ type StudioWallProps = {
   roundTypes: RoundTypeView[]
   /** Stands beside the number of the round, such as "Frage 2 von 5". */
   progress?: string
+  /** Stands in the upper right corner of the wall. */
+  corner?: ReactNode
   children: ReactNode
 }
 
 /** The LED wall of the studio: a frame with bulbs, a head with round and game, and the game itself. */
-export function StudioWall({ round, roundTypes, progress, children }: StudioWallProps) {
+export function StudioWall({ round, roundTypes, progress, corner, children }: StudioWallProps) {
   const roundType = roundTypeOf(roundTypes, round.roundType)
   return (
     <div data-testid="studio-wall" className="studio-wall">
@@ -27,9 +29,10 @@ export function StudioWall({ round, roundTypes, progress, children }: StudioWall
           {progress && <span>{progress}</span>}
         </p>
         {roundType && <p className="studio-wall-title">{roundType.name}</p>}
-        <p className="studio-wall-counts">
+        <div className="studio-wall-counts">
           <HowOftenItCounts multiplier={round.multiplier} />
-        </p>
+          {corner}
+        </div>
         <RoundStartBand large />
       </header>
       {children}

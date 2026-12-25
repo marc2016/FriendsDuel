@@ -54,8 +54,8 @@ test('when the room admin hands the role to Ben, the menu closes for Anna and is
   await menu.getByRole('button', { name: 'Ben zum Raum-Admin machen' }).click()
 
   await expect(settingsMenuOf(anna)).toHaveCount(0)
-  await expect(anna.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
-  await expect(ben.getByRole('button', { name: 'Einstellungen' })).toBeVisible()
+  await expect(anna.getByRole('button', { name: 'Admin-Menü' })).toHaveCount(0)
+  await expect(ben.getByRole('button', { name: 'Admin-Menü' })).toBeVisible()
   await openSettings(ben, 'Spieler')
   await expect(
     settingsMenuOf(ben).getByRole('button', { name: 'Anna zum Raum-Admin machen' }),

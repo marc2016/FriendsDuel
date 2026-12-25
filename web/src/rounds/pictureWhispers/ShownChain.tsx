@@ -26,7 +26,7 @@ export function ShownChain({ view, chain, onVote, problem }: ShownChainProps) {
           size === 'large' ? (
             <ChainOnTheWall chain={chain} onVote={onVote} />
           ) : (
-            <ChainList chain={chain} growing={view.phase === 'SHOWING'} onVote={onVote} />
+            <ChainList chain={chain} onVote={onVote} />
           )
         }
       </OnTheWall>

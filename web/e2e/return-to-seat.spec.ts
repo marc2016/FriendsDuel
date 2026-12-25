@@ -8,6 +8,7 @@ import {
   playersIn,
   rememberedSeat,
   roomCode,
+  pressInMenu,
 } from './lobby'
 import { connectionSwitchOf } from './helpers'
 
@@ -34,7 +35,7 @@ test('a player who loses the connection stays in the team as absent and is back 
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await expect(seatOf(anna, 'Ben')).toContainText('Abwesend')
 
-  await anna.getByRole('button', { name: 'Zu Blau wechseln' }).click()
+  await pressInMenu(anna, 'Zu Blau wechseln')
   connectionOfBen.restore()
 
   await expect(seatOf(anna, 'Ben')).not.toContainText('Abwesend')

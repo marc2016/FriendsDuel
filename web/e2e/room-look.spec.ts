@@ -99,6 +99,6 @@ test('a player without the role room admin finds no choice of look', async ({ br
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(ben, 'Blau')).toHaveText(['Ben'])
 
-  await expect(ben.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+  await expect(ben.getByRole('button', { name: 'Admin-Menü' })).toHaveCount(0)
   await expect(ben.getByRole('radio', { name: 'Trickfilm' })).toHaveCount(0)
 })

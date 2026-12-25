@@ -152,7 +152,7 @@ test('a room admin who joins the room from a second phone with the same account 
   await joinRoom(secondPhone, 'Marc', 'Blau')
 
   await expect(playersIn(secondPhone, 'Rot')).toHaveText(['Marc'])
-  await expect(secondPhone.getByRole('button', { name: 'Einstellungen' })).toBeVisible()
+  await expect(secondPhone.getByRole('button', { name: 'Admin-Menü' })).toBeVisible()
   await expect(firstPhone.getByRole('status')).toHaveText(
     'Dein Platz ist auf ein anderes Gerät umgezogen.',
   )

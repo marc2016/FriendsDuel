@@ -387,6 +387,63 @@ class SuperAdminAcceptanceTest {
   }
 
   @Test
+  void theStatisticsCountRoomsPeopleAndHowTheirGamesEnded() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var siteAdmin = BrowserConnection.open(port)) {
+      siteAdmin.signInAsSiteAdmin(SECRET);
+      JsonNode nothingYet = usageOfTheLastDays(siteAdmin, 7);
+      assertThat(nothingYet.get("countedSince").isNull()).isTrue();
+      assertThat(nothingYet.get("games").isEmpty()).isTrue();
+      assertThat(nothingYet.get("unplayedGames").toString()).contains("\"Schätzduell\"");
+
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addBot("EASY", "RED");
+      anna.addTestRound(10);
+      anna.addTestRound(10);
+      anna.addTestRound(10);
+      anna.startEveningPastTheCard();
+      ben.nextViewOfARound();
+      ben.buzz();
+      ben.nextViewIn("ROUND_BREAK");
+      anna.startNextRound();
+      ben.nextViewIn("ROUND");
+      anna.skipRound();
+      ben.nextViewIn("ROUND_BREAK");
+      anna.startNextRound();
+      ben.nextViewIn("ROUND");
+      siteAdmin.closeRoom(code);
+      ben.nextMessageOfType("roomClosed");
+
+      JsonNode usage = usageOfTheLastDays(siteAdmin, 7);
+
+      assertThat(usage.get("countedSince").asString()).isEqualTo("2026-11-28");
+      assertThat(usage.get("perDay").size()).isEqualTo(7);
+      assertThat(usage.get("perDay").get(6).toString())
+          .isEqualTo("{\"day\":\"2026-11-28\",\"rooms\":1,\"players\":2}");
+      assertThat(usage.get("games").size()).isEqualTo(1);
+      JsonNode game = usage.get("games").get(0);
+      assertThat(game.get("name").asString()).isEqualTo("Testrunde");
+      assertThat(game.get("finished").asInt()).isEqualTo(1);
+      assertThat(game.get("skipped").asInt()).isEqualTo(1);
+      assertThat(game.get("abandoned").asInt()).isEqualTo(1);
+      assertThat(usage.get("unplayedGames").toString()).doesNotContain("Testrunde");
+      assertThat(messageOf(ask(siteAdmin, usageRequest(8), "rejected")))
+          .isEqualTo("Diesen Zeitraum gibt es nicht.");
+    }
+  }
+
+  private static JsonNode usageOfTheLastDays(BrowserConnection siteAdmin, int days)
+      throws Exception {
+    return ask(siteAdmin, usageRequest(days), "usageStatisticsView");
+  }
+
+  private static String usageRequest(int days) {
+    return message("showUsageStatistics", "\"days\":" + days);
+  }
+
+  @Test
   void withoutTheRoleEveryRequestToTheAdminAreaIsRejectedAndChangesNothing() throws Exception {
     try (var lena = BrowserConnection.open(port);
         var tom = BrowserConnection.open(port)) {
@@ -407,7 +464,8 @@ class SuperAdminAcceptanceTest {
                 announce("Hallo"),
                 message("switchMaintenance", "\"enabled\":true"),
                 switchGame("estimationDuel", false),
-                message("showAdminLog"))) {
+                message("showAdminLog"),
+                message("showUsageStatistics", "\"days\":7"))) {
           assertThat(messageOf(ask(visitor, request, "rejected")))
               .as(request)
               .isEqualTo(ONLY_THE_SITE_ADMIN);

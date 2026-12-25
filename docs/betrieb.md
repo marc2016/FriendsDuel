@@ -269,6 +269,8 @@ Vor einem Neustart oder Update:
 2. Eine Durchsage an alle Räume schicken, etwa „Um 23 Uhr startet der Server kurz neu.“ Auf Handys bleibt sie, bis jemand sie schließt, auf Fernsehern eine halbe Minute.
 3. Neu starten und den Wartungsmodus wieder ausschalten. Er übersteht den Neustart und schaltet sich nicht von selbst aus.
 
+Der Abschnitt „Statistik“ zeigt für die letzten 7, 30 oder 90 Tage, wie viele Räume und Spieler es je Tag gab und wie oft jedes Spiel zu Ende gespielt, übersprungen oder abgebrochen wurde. Tage gelten nach deutscher Zeit. Gezählt wird ab dem Update, das die Statistik mitbringt; Räume und Spiele von davor fehlen. Die Tabellen `usage_rooms` und `usage_games` enthalten keine Spitznamen, Konten oder Raum-Codes und werden nicht automatisch geleert.
+
 Der Abschnitt „Protokoll“ zeigt alle Eingriffe der letzten 90 Tage mit Zeitpunkt und Benutzername, bei einer Anmeldung mit dem Geheimnis steht dort „Geheimnis“. Passwörter und Schlüssel stehen nie darin.
 
 Im Abschnitt „Inhalte“ lassen sich Fragen, Begriffe und Karten der Spiele suchen, korrigieren, ausschalten und ergänzen. Änderungen gelten ab der nächsten Runde; laufende Runden spielen mit dem alten Stand zu Ende. Löschen gibt es nicht, ein ausgeschalteter Eintrag lässt sich jederzeit wieder einschalten. Neue Umrisse für „Ländersache“ und die Plakate von „Filmplakate“ gehören nicht dazu. Alles liegt in der Datenbank und damit auch in der Sicherung. Ein Update kann einen mitgelieferten Eintrag verbessern und überschreibt dann die eigene Korrektur daran; selbst angelegte Einträge bleiben unberührt.

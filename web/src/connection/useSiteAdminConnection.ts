@@ -15,6 +15,7 @@ import type {
   ServerMessageUnion,
   ServerStatusView,
   SiteSettingsView,
+  UsageStatisticsView,
 } from '@/generated/messages'
 
 const ACCESS_ENDED = 'Dein Zugang zum Admin-Bereich ist beendet. Melde dich neu an.'
@@ -31,6 +32,7 @@ export function useSiteAdminConnection() {
   const [signedInAs, setSignedInAs] = useState<string>()
   const [serverStatus, setServerStatus] = useState<ServerStatusView>()
   const [adminLog, setAdminLog] = useState<AdminLogEntryView[]>()
+  const [usage, setUsage] = useState<UsageStatisticsView>()
   const [announcedTo, setAnnouncedTo] = useState<number>()
   const [accounts, setAccounts] = useState<AccountSummaryView[]>()
   const [accountNotice, setAccountNotice] = useState<string>()
@@ -56,6 +58,7 @@ export function useSiteAdminConnection() {
       setSiteSettings(undefined)
       setServerStatus(undefined)
       setAdminLog(undefined)
+      setUsage(undefined)
       setAnnouncedTo(undefined)
       forgetContent()
     }
@@ -104,6 +107,8 @@ export function useSiteAdminConnection() {
           setServerStatus(message)
         } else if (message.type === 'adminLogView') {
           setAdminLog(message.entries)
+        } else if (message.type === 'usageStatisticsView') {
+          setUsage(message)
         } else if (message.type === 'announcementSent') {
           setAnnouncedTo(message.rooms)
         } else {
@@ -169,6 +174,10 @@ export function useSiteAdminConnection() {
   }, [send])
   const showServerStatus = useCallback(() => refresh({ type: 'showServerStatus' }), [refresh])
   const showAdminLog = useCallback(() => refresh({ type: 'showAdminLog' }), [refresh])
+  const showUsage = useCallback(
+    (days: number) => refresh({ type: 'showUsageStatistics', days }),
+    [refresh],
+  )
   const appointRoomAdmin = useCallback(
     (code: string, nickname: string) => send({ type: 'appointRoomAdmin', code, nickname }),
     [send],
@@ -271,6 +280,8 @@ export function useSiteAdminConnection() {
     showServerStatus,
     adminLog,
     showAdminLog,
+    usage,
+    showUsage,
     announcedTo,
     sendAnnouncement,
     switchMaintenance,

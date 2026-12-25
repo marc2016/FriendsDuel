@@ -8,6 +8,7 @@ import type {
   RoomSummaryView,
   ServerStatusView,
   SiteSettingsView,
+  UsageStatisticsView,
 } from '@/generated/messages'
 import type { ContentDesk } from '@/connection/useContentDesk'
 import { cn } from '@/lib/utils'
@@ -20,9 +21,11 @@ import { Notice } from '@/pages/siteAdmin/parts'
 import { Server, type ServerControls } from '@/pages/siteAdmin/Server'
 import { Settings, type SettingsControls } from '@/pages/siteAdmin/Settings'
 import { SignIn } from '@/pages/siteAdmin/SignIn'
+import { Statistics } from '@/pages/siteAdmin/Statistics'
 
 const AREAS = [
   'Übersicht',
+  'Statistik',
   'Konten',
   'Spiele',
   'Inhalte',
@@ -56,6 +59,8 @@ type SignedInProps = RoomControls &
     adminLog?: AdminLogEntryView[]
     onShowAdminLog: () => void
     content: ContentDesk
+    usage?: UsageStatisticsView
+    onShowUsage: (days: number) => void
   }
 
 type SiteAdminPageProps = Omit<SignedInProps, 'rooms' | 'overviewCurrent'> & {
@@ -108,6 +113,8 @@ function SignedIn({
   adminLog,
   onShowAdminLog,
   content,
+  usage,
+  onShowUsage,
   ...controls
 }: SignedInProps) {
   const [area, setArea] = useState<Area>('Übersicht')
@@ -219,6 +226,9 @@ function SignedIn({
             onPauseRoom={controls.onPauseRoom}
             onResumeRoom={controls.onResumeRoom}
           />
+        )}
+        {area === 'Statistik' && (
+          <Statistics usage={usage} connected={overviewCurrent} onShowUsage={onShowUsage} />
         )}
         {area === 'Konten' && (
           <Accounts

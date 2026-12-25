@@ -22,6 +22,7 @@ import {
 } from '@/looks/alienAlarm/palette'
 import type { Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { FIGURE, drawWalker } from '@/looks/hideAndSeekWorld/walkerArt'
+import { liftedNames } from '@/rounds/moving/names'
 import {
   paintTexture,
   phaserPicture,
@@ -35,6 +36,7 @@ import {
   MIDDLE,
   edgePlace,
   laserEnd,
+  sideNamePlace,
   type LaserEnd,
   type Point,
 } from './field'
@@ -47,6 +49,8 @@ const SIDE_STEP = 8
 const FLAT = -10
 const LASERS_DEPTH = 1000
 const TEXT_DEPTH = 1100
+/** How far the name of a defender stands above the feet. */
+const NAME_ABOVE = 52
 const GUN_LENGTH = 24
 const LEAST_TEXT = 13
 
@@ -133,6 +137,7 @@ class AlarmScene extends Phaser.Scene {
     this.showGates(now)
     this.showEnergy()
     this.showDefenders(defenders, millis)
+    this.spreadNames()
     this.front.clear()
     const lasers = defenders.map((defender) => this.showLaser(defender, aliens, now))
     this.showJams(now)
@@ -230,9 +235,7 @@ class AlarmScene extends Phaser.Scene {
       }
       crystal.setScale(text.scale * 0.75)
       const width = text.displayWidth + crystal.displayWidth
-      const halfWidth = width / 2 + 12
-      const x = Math.min(FIELD.width - halfWidth, Math.max(halfWidth, place.x))
-      const y = Math.min(FIELD.height - 18, Math.max(18, place.y))
+      const { x, y } = sideNamePlace(place, width)
       text.setPosition(x - crystal.displayWidth / 2, y)
       crystal.setPosition(x + text.displayWidth / 2, y)
     }
@@ -306,6 +309,27 @@ class AlarmScene extends Phaser.Scene {
     }
   }
 
+  /** Names that would cover each other, on the station or at the edge, go above each other. */
+  private spreadNames() {
+    this.defenders.forEach(({ name, image }) => name.setY(image.y - NAME_ABOVE))
+    const names = [
+      ...[...this.defenders.values()].map(({ name }) => ({ name, crystal: undefined })),
+      ...this.sideNames.map(({ text, crystal }) => ({ name: text, crystal })),
+    ]
+    const lifts = liftedNames(
+      names.map(({ name, crystal }) => ({
+        x: name.x + (crystal?.displayWidth ?? 0) / 2,
+        y: name.y,
+        width: name.displayWidth + (crystal?.displayWidth ?? 0),
+        height: name.displayHeight,
+      })),
+    )
+    names.forEach(({ name, crystal }, index) => {
+      name.setY(name.y - lifts[index])
+      crystal?.setY(name.y)
+    })
+  }
+
   private newDefender({ nickname, x, y, angle }: SeenDefender, mine: boolean) {
     const player = this.players().get(nickname)
     if (!player) {
@@ -325,7 +349,7 @@ class AlarmScene extends Phaser.Scene {
     )
     const name = this.text(mine ? 'Du' : nickname, mine ? P.selected : P.text).setPosition(
       x,
-      y - 52,
+      y - NAME_ABOVE,
     )
     const shown: ShownDefender = {
       image: this.add.image(x, y, `figure ${nickname}`).setOrigin(0.5, 1),

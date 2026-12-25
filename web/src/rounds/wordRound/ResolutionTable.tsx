@@ -5,7 +5,9 @@ import { cn } from '@/lib/utils'
 import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 import { WordCell } from '@/rounds/wordRound/WordCell'
 import {
+  answerSizeFor,
   categorySizeFor,
+  letterSizeFor,
   letterSpacingFor,
   likelyAnswersShownFor,
   textSizeFor,
@@ -48,7 +50,10 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
           <span role="columnheader" lang="de" aria-label="Kategorie" className={HEADER}>
             <span
               aria-hidden
-              className="grid size-[6cqmin] place-items-center wide-wall:size-[9cqmin] bg-ink font-display text-round-answer leading-none text-gold"
+              className={cn(
+                'grid size-[6cqmin] place-items-center bg-ink font-display text-round-answer leading-none text-gold',
+                letterSizeFor(view.table.length),
+              )}
             >
               {view.letter}
             </span>
@@ -78,7 +83,12 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
               {row.category}
             </span>
             {view.players.map(({ nickname }) => (
-              <WordCell key={nickname} row={row} nickname={nickname} />
+              <WordCell
+                key={nickname}
+                row={row}
+                nickname={nickname}
+                size={answerSizeFor(view.table.length)}
+              />
             ))}
             <span
               role="cell"

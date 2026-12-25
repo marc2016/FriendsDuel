@@ -12,6 +12,9 @@ export const VIEW = { width: 240, height: 135, scale: 2 }
 export const SHOTS = { talk: { x: 30, y: 42 }, game: { x: 340, y: 12 } } as const
 export type Shot = keyof typeof SHOTS
 export const CAMERA_MOVE_SECONDS = 2.5
+export const APPLAUSE_SECONDS = 3.5
+// The audience claps longer for the winners of the evening.
+export const FINAL_APPLAUSE_SECONDS = 12
 
 const HORIZON = 112
 export const SOFA = { red: { left: 40, width: 96 }, blue: { left: 164, width: 96 } } as const

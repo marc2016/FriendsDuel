@@ -7,6 +7,8 @@ import { drawTrack } from '@/looks/pixelRace/trackArt'
 import { ExampleClipLoop } from '@/rounds/ExampleClipLoop'
 import { FIELD } from './race/car'
 import { roadOf } from './race/road'
+import { useLook } from '@/looks/lookContext'
+import { drawPicture } from '@/looks/softPixels'
 
 type Shown = [number: number, progress: number, beside: number]
 type SceneProps = { text: string; cars: Shown[]; trap?: [Extra, number]; boxes?: boolean }
@@ -22,51 +24,56 @@ function painter(context: CanvasRenderingContext2D, left = 0, top = 0): Paint {
 
 /** A still picture of the race, without the engine that the game itself needs. */
 function Scene({ text, cars, trap, boxes }: SceneProps) {
+  const look = useLook()
   const canvas = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const context = canvas.current?.getContext('2d')
+    const soft = look === 'animated'
+    const road = roadOf(TRACK)
+    const context = drawPicture(canvas.current, FIELD, soft, (ground) => {
+      drawTrack(
+        painter(ground),
+        TRACK,
+        FIELD,
+        (x, y) => {
+          const { progress, distance } = road.nearestOfAll(x, y)
+          return { along: progress, distance }
+        },
+        road.lap,
+      )
+      if (boxes) {
+        for (const { x, y } of road.boxSpots()) {
+          drawBox(painter(ground, x - BOX.width / 2, y - BOX.height / 2))
+        }
+      }
+      if (trap) {
+        const [kind, progress] = trap
+        const { x, y } = road.at(progress)
+        const { width, height } = extraSize(kind)
+        drawExtra(painter(ground, x - width / 2, y - height / 2), kind)
+      }
+    })
     if (!context) {
       return
     }
-    const road = roadOf(TRACK)
-    drawTrack(
-      painter(context),
-      TRACK,
-      FIELD,
-      (x, y) => {
-        const { progress, distance } = road.nearestOfAll(x, y)
-        return { along: progress, distance }
-      },
-      road.lap,
-    )
-    if (boxes) {
-      for (const { x, y } of road.boxSpots()) {
-        drawBox(painter(context, x - BOX.width / 2, y - BOX.height / 2))
-      }
-    }
-    if (trap) {
-      const [kind, progress] = trap
-      const { x, y } = road.at(progress)
-      const { width, height } = extraSize(kind)
-      drawExtra(painter(context, x - width / 2, y - height / 2), kind)
-    }
     for (const [number, progress, beside] of cars) {
+      const car = document.createElement('canvas')
+      drawPicture(car, CAR, soft, (alone) => drawCar(painter(alone), carColour(number)))
       const { x, y } = road.beside(progress, beside)
       context.save()
       context.translate(x, y)
       context.rotate(road.headingAt(progress))
-      drawCar(painter(context, -CAR.width / 2, -CAR.height / 2), carColour(number))
+      context.drawImage(car, -CAR.width / 2, -CAR.height / 2, CAR.width, CAR.height)
       context.restore()
     }
-  }, [cars, trap, boxes])
+  }, [look, cars, trap, boxes])
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-[1cqmin]">
       <canvas
         ref={canvas}
         {...FIELD}
-        className="min-h-0 w-full flex-1 object-contain [image-rendering:pixelated]"
+        className="min-h-0 w-full flex-1 object-contain pixel-picture"
       />
       <p className="font-display text-round-line text-gold">{text}</p>
     </div>

@@ -120,7 +120,7 @@ function Wire({
   onSelect?: () => void
 }) {
   const classes = cn(
-    'grid w-full grid-cols-[1.2em_minmax(0,1fr)_3em] items-center gap-[0.5em] border-2 bg-ink px-[0.4em] py-[0.15em] text-left',
+    'grid w-full grid-cols-[1.2em_minmax(0,1fr)_3em] items-center gap-[0.5em] in-data-[look=animated]:rounded-xl border-2 bg-ink px-[0.4em] py-[0.15em] text-left',
     selected ? 'border-gold' : 'border-transparent',
   )
   const content = (
@@ -151,7 +151,7 @@ export function Lamp({ colour }: { colour: BombColour | null }) {
     <p
       data-testid="bomb-lamp"
       className={cn(
-        'mx-auto flex h-[2.4em] w-[9em] items-center justify-center border-2 border-ink font-display',
+        'mx-auto flex h-[2.4em] w-[9em] items-center justify-center in-data-[look=animated]:rounded-xl border-2 border-ink font-display',
         colour ? COLOUR_BACKGROUNDS[colour] : 'bg-ink',
         colour ? 'text-ink' : 'text-muted-foreground',
       )}
@@ -188,7 +188,7 @@ export function BlinkingLights({ lights }: { lights: BombColour[] }) {
       <p
         data-testid="blinking-light"
         className={cn(
-          'flex h-[3.4em] w-[10em] items-center justify-center border-2 border-ink font-display text-[1.2em] text-ink',
+          'flex h-[3.4em] w-[10em] items-center justify-center in-data-[look=animated]:rounded-xl border-2 border-ink font-display text-[1.2em] text-ink',
           colour ? COLOUR_BACKGROUNDS[colour] : 'bg-ink',
         )}
       >

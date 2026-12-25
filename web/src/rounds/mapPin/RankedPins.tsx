@@ -21,7 +21,7 @@ export function RankedPins({
           data-team={pin.team}
           data-closest={pin.closest}
           className={cn(
-            'flex min-w-0 items-baseline gap-x-[0.4em] border-l-6 border-(--team) px-[0.4em] leading-snug',
+            'flex min-w-0 items-baseline gap-x-[0.4em] border-l-6 in-data-[look=animated]:rounded-lg border-(--team) px-[0.4em] leading-snug',
             TEAM_COLOURS[pin.team].team,
             pin.nickname === self ? 'bg-secondary' : 'bg-muted',
             pin.closest && 'outline-3 -outline-offset-3 outline-gold',

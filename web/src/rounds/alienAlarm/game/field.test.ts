@@ -1,6 +1,6 @@
 import { alien, defender } from '../fixtures'
 import { fieldPoint } from './AlarmWatch'
-import { angleTo, edgePlace, helpedAngle, laserEnd, nearestEdge } from './field'
+import { angleTo, edgePlace, helpedAngle, laserEnd, nearestEdge, sideNamePlace } from './field'
 
 const ANNA = defender('Anna', { x: 240, y: 217 })
 
@@ -18,6 +18,12 @@ describe('the field of the alien alarm', () => {
   it('finds the nearest place only within the own section', () => {
     expect(nearestEdge({ x: 200, y: 20 }, { from: 0, to: 840 })).toBe(200)
     expect(nearestEdge({ x: 0, y: 340 }, { from: 0, to: 840 })).toBe(0)
+  })
+
+  it('keeps a name at the edge inside the field and off the station', () => {
+    expect(sideNamePlace({ x: 480, y: 180 }, 60)).toEqual({ x: 438, y: 180 })
+    expect(sideNamePlace({ x: 480, y: 180 }, 190)).toEqual({ x: 373, y: 108 })
+    expect(sideNamePlace({ x: 240, y: 0 }, 190)).toEqual({ x: 240, y: 18 })
   })
 
   it('counts on past the corner where the edge begins', () => {

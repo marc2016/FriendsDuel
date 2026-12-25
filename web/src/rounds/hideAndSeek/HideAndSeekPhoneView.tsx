@@ -83,7 +83,7 @@ export function HideAndSeekPhoneView({ content, allowedActions, act, problem }: 
           watch={watch}
           me={view.me}
           label="Kleine Karte"
-          className="absolute right-2 bottom-2 w-24 border-2 border-ink opacity-85 md:w-40"
+          className="absolute right-2 bottom-2 w-24 border-2 border-ink opacity-85 in-data-[look=animated]:rounded-xl md:w-40"
         />
       </div>
       {problem && <Problem>{problem}</Problem>}

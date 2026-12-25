@@ -1,9 +1,16 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { LookContext } from '@/looks/lookContext'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import type { MapPinSettings, MapPinView, TeamView } from '@/generated/messages'
 import { PINNING, REVEALED } from '@/rounds/mapPin/fixtures'
-import { asText, mapPaths, placeOnMap, positionOnMap } from '@/rounds/mapPin/germanyMap'
+import {
+  asText,
+  mapPaths,
+  placeOnMap,
+  positionOnMap,
+  softMapPaths,
+} from '@/rounds/mapPin/germanyMap'
 import { avatarCues, mapPin, sounds, summary } from '@/rounds/mapPin/mapPin'
 import { MapPinPhoneView } from '@/rounds/mapPin/MapPinPhoneView'
 import { MapPinSettingsFields } from '@/rounds/mapPin/MapPinSettingsFields'
@@ -71,6 +78,26 @@ describe('the map', () => {
     expect(layers).toEqual(
       expect.arrayContaining(['shore', 'abroad', 'frontier', 'water', 'border', 'state-0']),
     )
+  })
+})
+
+describe('the map in Trickfilm', () => {
+  it('has the same layers with round outlines', () => {
+    const soft = softMapPaths()
+    expect([...soft.keys()].sort()).toEqual([...mapPaths().keys()].sort())
+    expect([...soft.values()].every((path) => path.includes('Q'))).toBe(true)
+  })
+
+  it.each([
+    ['animated', 0],
+    ['pixel', 6],
+  ] as const)('draws the map, the pins and the flag to suit %s', (look, square) => {
+    const { container } = render(
+      <LookContext value={look}>
+        <MapPinSpectatorView content={REVEALED} />
+      </LookContext>,
+    )
+    expect(container.querySelectorAll('[shape-rendering="crispEdges"]')).toHaveLength(square)
   })
 })
 

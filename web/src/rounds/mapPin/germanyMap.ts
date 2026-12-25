@@ -1,3 +1,5 @@
+import { pathAround } from '@/looks/softPath'
+import { outlinesOf } from '@/looks/softPixels'
 import grid from '@/rounds/mapPin/germanyGrid.json'
 
 export type MapPosition = { latitude: number; longitude: number }
@@ -71,4 +73,28 @@ export function mapPaths() {
     }
   }
   return paths
+}
+
+/** From the lowest layer to the one on top, so that lines run over the land they cross. */
+const SOFT_ORDER = ['shore', 'abroad', 'state-', 'border', 'frontier', 'water']
+
+/** The same layers with round outlines, for Trickfilm. */
+export function softMapPaths() {
+  const layers: (MapLayer | null)[] = [null]
+  const data: number[] = []
+  for (let row = 0; row < ROWS; row++) {
+    for (let column = 0; column < COLUMNS; column++) {
+      const layer = layerOf(column, row)
+      if (!layers.includes(layer)) layers.push(layer)
+      data.push(layers.indexOf(layer))
+    }
+  }
+  const outlines = outlinesOf({ data, width: COLUMNS, height: ROWS })
+  const heightOf = (layer: MapLayer) => SOFT_ORDER.findIndex((name) => layer.startsWith(name))
+  return new Map(
+    layers
+      .filter((layer) => layer !== null)
+      .sort((one, other) => heightOf(one) - heightOf(other))
+      .map((layer) => [layer, pathAround(outlines.get(layers.indexOf(layer)) ?? [])]),
+  )
 }

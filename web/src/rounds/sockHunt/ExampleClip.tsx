@@ -12,40 +12,41 @@ import {
 import { drawBasket, drawYard } from '@/looks/sockHunt/yardArt'
 import { ExampleClipLoop } from '@/rounds/ExampleClipLoop'
 import { CAT, YARD } from './game/yard'
+import { useLook } from '@/looks/lookContext'
+import { drawPicture } from '@/looks/softPixels'
 
 type Shown = { look: SockLook; pose: SockPose; x: number; y: number; scale: number }
 type SceneProps = { text: string; socks: Shown[]; aim: { x: number; y: number }; awake?: boolean }
 
 /** A still picture of the yard, without the engine that the game itself needs. */
 function Scene({ text, socks, aim, awake = false }: SceneProps) {
+  const look = useLook()
   const canvas = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const context = canvas.current?.getContext('2d')
-    if (!context) {
-      return
-    }
-    const at =
-      (left: number, top: number, scale = 1): Paint =>
-      (x, y, width, height, colour) => {
-        context.fillStyle = colour
-        context.fillRect(left + x * scale, top + y * scale, width * scale, height * scale)
+    drawPicture(canvas.current, YARD, look === 'animated', (context) => {
+      const at =
+        (left: number, top: number, scale = 1): Paint =>
+        (x, y, width, height, colour) => {
+          context.fillStyle = colour
+          context.fillRect(left + x * scale, top + y * scale, width * scale, height * scale)
+        }
+      drawYard(at(0, 0))
+      drawCat(at(CAT.x, CAT.y), awake)
+      drawBasket(at(CAT.x, CAT.y + 6))
+      for (const { look, pose, x, y, scale } of socks) {
+        drawSock(at(x - (SOCK.width / 2) * scale, y - (SOCK.height / 2) * scale, scale), look, pose)
       }
-    drawYard(at(0, 0))
-    drawCat(at(CAT.x, CAT.y), awake)
-    drawBasket(at(CAT.x, CAT.y + 6))
-    for (const { look, pose, x, y, scale } of socks) {
-      drawSock(at(x - (SOCK.width / 2) * scale, y - (SOCK.height / 2) * scale, scale), look, pose)
-    }
-    drawCrosshair(at(aim.x, aim.y), attackerColour(4))
-  }, [socks, aim, awake])
+      drawCrosshair(at(aim.x, aim.y), attackerColour(4))
+    })
+  }, [look, socks, aim, awake])
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-[1cqmin]">
       <canvas
         ref={canvas}
         {...YARD}
-        className="min-h-0 w-full flex-1 object-contain [image-rendering:pixelated]"
+        className="min-h-0 w-full flex-1 object-contain pixel-picture"
       />
       <p className="font-display text-round-line text-gold">{text}</p>
     </div>

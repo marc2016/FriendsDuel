@@ -15,7 +15,13 @@ import {
   type SockPose,
 } from '@/looks/sockHunt/sockArt'
 import { BASKET, LINES, drawBasket, drawYard, lineAt } from '@/looks/sockHunt/yardArt'
-import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
+import { liftedNames } from '@/rounds/moving/names'
+import {
+  paintTexture,
+  phaserPicture,
+  pictureGraphics,
+  pictureWriting,
+} from '@/rounds/moving/phaserPicture'
 import type { HuntWatch, Landed, Thrown } from './HuntWatch'
 import { CAT, SCALE, YARD, closeUp, placeOf, wholeYard, type Part, type Point } from './yard'
 
@@ -86,7 +92,7 @@ class HuntScene extends Phaser.Scene {
       .image(CAT.x, CAT.y + 6, 'basket')
       .setOrigin(0.5, 0)
       .setDepth(CAT_DEPTH + 1)
-    this.front = this.add.graphics().setDepth(FRONT_DEPTH)
+    this.front = pictureGraphics(this).setDepth(FRONT_DEPTH)
     this.onReady()
   }
 
@@ -156,18 +162,10 @@ class HuntScene extends Phaser.Scene {
 
   private texture(
     name: string,
-    { width, height }: { width: number; height: number },
+    size: { width: number; height: number },
     draw: (paint: Paint) => void,
   ) {
-    if (!this.textures.exists(name)) {
-      const texture = this.textures.createCanvas(name, width, height)!
-      const { context } = texture
-      draw((x, y, wide, high, colour) => {
-        context.fillStyle = colour
-        context.fillRect(x, y, wide, high)
-      })
-      texture.refresh()
-    }
+    paintTexture(this, name, size, draw)
   }
 
   /** A texture of something drawn around its middle. */
@@ -191,7 +189,7 @@ class HuntScene extends Phaser.Scene {
     const density = globalThis.devicePixelRatio || 1
     const shown = size * (this.cameras.main.zoom / density)
     return this.add
-      .text(0, 0, content, { fontFamily: PICTURE_FONT, fontSize: `${size}px`, color: colour })
+      .text(0, 0, content, { ...pictureWriting(size), color: colour })
       .setResolution(4)
       .setStroke(P.textEdge, 4)
       .setOrigin(0.5)
@@ -360,6 +358,27 @@ class HuntScene extends Phaser.Scene {
           image.y > YARD.height - 30 ? image.y - 22 : image.y + 22,
         )
       }
+    }
+    this.spreadNames()
+  }
+
+  /** Names of players who aim at the same place go below each other, at the lower edge above. */
+  private spreadNames() {
+    const shown = [...this.crosshairs.values()]
+    for (const down of [true, false]) {
+      const names = shown.flatMap(({ image, name }) =>
+        name && name.y > image.y === down ? [name] : [],
+      )
+      const side = down ? -1 : 1
+      const lifts = liftedNames(
+        names.map(({ x, y, displayWidth, displayHeight }) => ({
+          x,
+          y: y * side,
+          width: displayWidth,
+          height: displayHeight,
+        })),
+      )
+      names.forEach((name, index) => name.setY(name.y - side * lifts[index]))
     }
   }
 

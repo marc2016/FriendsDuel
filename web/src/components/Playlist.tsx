@@ -5,6 +5,7 @@ import { GameIcon } from '@/components/GameIcon'
 import type { PlaylistEntryView, RoomView } from '@/generated/messages'
 import { thinks } from '@/lib/botLevels'
 import { viewerIn } from '@/lib/viewer'
+import { useLook } from '@/looks/lookContext'
 import { eveningLine } from '@/rounds/evening'
 import { voteLine } from '@/rounds/gameChoice'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
@@ -159,6 +160,7 @@ export function EntryLabel({ room, entry, position }: EntryLabelProps) {
 
 /** The back of a game card: a game that stays a surprise until it starts. */
 export function FaceDownCard({ className }: { className?: string }) {
+  if (useLook() === 'animated') return <SoftCardBack className={className} />
   return (
     <svg
       viewBox="0 0 600 800"
@@ -177,6 +179,34 @@ export function FaceDownCard({ className }: { className?: string }) {
         fill="var(--cover-lettering)"
         d="M220 240h160v40h40v120h-40v40h-40v40h-80v-80h40v-40h40v-80h-80v40h-80v-80h40zm40 320h80v80h-80z"
       />
+    </svg>
+  )
+}
+
+function SoftCardBack({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 600 800" aria-hidden data-face-down className={className}>
+      <rect width="600" height="800" rx="64" fill="var(--cover-frame)" />
+      <rect x="30" y="30" width="540" height="740" rx="44" fill="var(--cover-empty)" />
+      <rect
+        x="62"
+        y="62"
+        width="476"
+        height="676"
+        rx="28"
+        fill="none"
+        stroke="var(--cover-frame-light)"
+        strokeWidth="12"
+      />
+      <path
+        d="M215 320q0-95 88-95t88 88q0 62-88 100v55"
+        fill="none"
+        stroke="var(--cover-lettering)"
+        strokeWidth="58"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="303" cy="575" r="38" fill="var(--cover-lettering)" />
     </svg>
   )
 }

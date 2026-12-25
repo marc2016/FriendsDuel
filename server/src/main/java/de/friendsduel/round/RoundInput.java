@@ -1,5 +1,6 @@
 package de.friendsduel.round;
 
+import de.friendsduel.room.RejectionException;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -11,6 +12,14 @@ public record RoundInput(
 
   public RoundInput(@Nullable String text, @Nullable Integer choice) {
     this(text, choice, null);
+  }
+
+  /** The typed text, for actions that make no sense without one. */
+  public String requireText() {
+    if (text == null) {
+      throw new RejectionException("Bitte gib eine Antwort ein.");
+    }
+    return text;
   }
 
   public static RoundInput none() {

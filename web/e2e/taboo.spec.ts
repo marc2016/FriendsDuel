@@ -29,12 +29,14 @@ const TEAM_OF: Record<string, 'Rot' | 'Blau'> = {
 type Received = { strings: Set<string> }
 
 // Everything a device receives over its socket, so that a test can look for a term in the data
-// itself and not only on the screen.
+// itself and not only on the screen. The list of all games stays out: a term can be the name of one.
 function receivedBy(page: Page): Received {
   const received: Received = { strings: new Set() }
   page.on('websocket', (socket) =>
     socket.on('framereceived', ({ payload }) => {
-      collectStrings(JSON.parse(String(payload)), received.strings)
+      const message = JSON.parse(String(payload)) as Record<string, unknown>
+      delete message.roundTypes
+      collectStrings(message, received.strings)
     }),
   )
   return received

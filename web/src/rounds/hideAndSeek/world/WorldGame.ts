@@ -8,7 +8,13 @@ import { drawGround } from '@/looks/hideAndSeekWorld/ground'
 import { PROP_ART, type Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { liftedNames } from '@/rounds/moving/names'
 import type { Watch } from './Watch'
-import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
+import {
+  lightPicture,
+  type LightPicture,
+  paintTexture,
+  phaserPicture,
+  pictureWriting,
+} from '@/rounds/moving/phaserPicture'
 import { FIGURE, drawWalker } from '@/looks/hideAndSeekWorld/walkerArt'
 import type { Point } from '@/rounds/moving/worldMap'
 import { WORLD, openPart } from './worldMap'
@@ -53,19 +59,11 @@ type ShownFigure = {
   walkedMillis: number
 }
 
-function painter(context: CanvasRenderingContext2D, left = 0, top = 0): Paint {
-  return (x, y, width, height, colour) => {
-    context.fillStyle = colour
-    context.fillRect(x + left, y + top, width, height)
-  }
-}
-
 class WorldScene extends Phaser.Scene {
   private readonly shown = new Map<string, ShownFigure>()
   private readonly things = new Map<string, Phaser.GameObjects.Image>()
   private readonly rustles: Phaser.GameObjects.Text[] = []
-  private darkness!: Phaser.Textures.CanvasTexture
-  private darkPicture!: ImageData
+  private darkness!: LightPicture
   private darkImage!: Phaser.GameObjects.Image
   private closed!: Phaser.GameObjects.Graphics
   private closedFor = ''
@@ -95,12 +93,11 @@ class WorldScene extends Phaser.Scene {
     this.closed = this.add.graphics().setDepth(ABOVE_THE_DARKNESS)
     const columns = Math.ceil(WORLD.width / CELL)
     const rows = Math.ceil(WORLD.height / CELL)
-    this.darkness = this.textures.createCanvas('darkness', columns, rows)!
-    this.darkPicture = this.darkness.context.createImageData(columns, rows)
+    this.darkness = lightPicture(this, 'darkness', columns, rows)
     this.darkImage = this.add
       .image(0, 0, 'darkness')
       .setOrigin(0)
-      .setScale(CELL)
+      .setScale(CELL * this.darkness.part)
       .setDepth(DARKNESS_DEPTH)
     this.onReady()
   }
@@ -196,7 +193,7 @@ class WorldScene extends Phaser.Scene {
 
   private text(content: string, colour: string) {
     return this.add
-      .text(0, 0, content, { fontFamily: PICTURE_FONT, fontSize: '16px', color: colour })
+      .text(0, 0, content, { ...pictureWriting(), color: colour })
       .setResolution(4)
       .setStroke(HIDE_AND_SEEK_PALETTE.textEdge, 4)
       .setOrigin(0.5, 1)
@@ -210,11 +207,9 @@ class WorldScene extends Phaser.Scene {
     draw: (paint: Paint) => void,
     middle = { left: 0, top: 0 },
   ) {
-    if (!this.textures.exists(name)) {
-      const texture = this.textures.createCanvas(name, width, height)!
-      draw(painter(texture.context, middle.left, middle.top))
-      texture.refresh()
-    }
+    paintTexture(this, name, { width, height }, (paint) =>
+      draw((x, y, ...rest) => paint(x + middle.left, y + middle.top, ...rest)),
+    )
   }
 
   /** A texture of something drawn around the middle of its lower edge. */
@@ -415,8 +410,7 @@ class WorldScene extends Phaser.Scene {
         ? [{ x: shown.at.x, y: shown.at.y - TORCH_HEIGHT, angle: shown.angle }]
         : []
     })
-    paintDarkness(this.darkPicture, torches, this.watch.isInsider() ? SHADES.dusk : SHADES.night)
-    this.darkness.context.putImageData(this.darkPicture, 0, 0)
+    paintDarkness(this.darkness.image, torches, this.watch.isInsider() ? SHADES.dusk : SHADES.night)
     this.darkness.refresh()
   }
 }

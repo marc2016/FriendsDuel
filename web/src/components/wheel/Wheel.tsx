@@ -1,11 +1,12 @@
 import type { RoundTypeView, WheelFieldView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
+import { useLook } from '@/looks/lookContext'
 import { nameOfRoundType } from '@/rounds/roundTypes'
 
 const SIZE = 600
 const CENTRE = SIZE / 2
 const RADIUS = 280
-// The rim is drawn with straight steps, like everything in the Pixel look.
+// The rim is drawn with straight steps, like everything in the Pixel look; Trickfilm bends it.
 const STEPS_PER_FIELD = 6
 
 const FIELD_FILLS = [
@@ -42,13 +43,14 @@ function labelOf(field: WheelFieldView, roundTypes: RoundTypeView[]): string {
 export function Wheel({ fields, roundTypes, rotation, landedPosition, className }: WheelProps) {
   const count = Math.max(fields.length, 1)
   const span = 360 / count
+  const soft = useLook() === 'animated'
   return (
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE + 40}`}
       role="img"
       aria-label={`Glücksrad mit ${fields.length} ${fields.length === 1 ? 'Feld' : 'Feldern'}`}
       className={cn('block h-auto w-full', className)}
-      shapeRendering="crispEdges"
+      shapeRendering={soft ? undefined : 'crispEdges'}
       data-testid="wheel"
     >
       <g
@@ -60,9 +62,14 @@ export function Wheel({ fields, roundTypes, rotation, landedPosition, className 
           const rim = Array.from({ length: STEPS_PER_FIELD + 1 }, (_, step) =>
             pointAt(start + (span * step) / STEPS_PER_FIELD, RADIUS),
           )
-          const d = `M${CENTRE} ${CENTRE}${rim.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join('')}Z`
+          const steps = rim.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`)
+          const arc =
+            count === 1
+              ? `A${RADIUS} ${RADIUS} 0 1 1 ${CENTRE - 0.1} ${CENTRE - RADIUS}`
+              : `A${RADIUS} ${RADIUS} 0 0 1 ${steps[STEPS_PER_FIELD].slice(1)}`
+          const d = `M${CENTRE} ${CENTRE}${soft ? steps[0] + arc : steps.join('')}Z`
           const middle = start + span / 2
-          const [labelX, labelY] = pointAt(middle, RADIUS * 0.62)
+          const [labelX, labelY] = pointAt(middle, RADIUS * (soft ? 0.57 : 0.62))
           const landed = field.position === landedPosition
           return (
             <g key={field.position} data-field={field.position} data-landed={landed || undefined}>
@@ -101,16 +108,49 @@ export function Wheel({ fields, roundTypes, rotation, landedPosition, className 
             </g>
           )
         })}
-        <rect x={CENTRE - 36} y={CENTRE - 36} width={72} height={72} fill="var(--ink)" />
-        <rect x={CENTRE - 24} y={CENTRE - 24} width={48} height={48} fill="var(--gold)" />
+        {soft ? (
+          <SoftRimAndHub />
+        ) : (
+          <>
+            <rect x={CENTRE - 36} y={CENTRE - 36} width={72} height={72} fill="var(--ink)" />
+            <rect x={CENTRE - 24} y={CENTRE - 24} width={48} height={48} fill="var(--gold)" />
+          </>
+        )}
       </g>
-      {/* The pointer at the top, a stepped arrow. */}
+      {/* The pointer at the top, a stepped arrow in Pixel and a drop in Trickfilm. */}
       <path
-        d={`M${CENTRE - 30} 0h60v20h-10v20h-10v20h-20v-20h-10v-20h-10z`}
+        d={
+          soft
+            ? `M${CENTRE - 28} 28a28 26 0 0156 0q0 16-28 46q-28-30-28-46z`
+            : `M${CENTRE - 30} 0h60v20h-10v20h-10v20h-20v-20h-10v-20h-10z`
+        }
         fill="var(--foreground)"
         stroke="var(--ink)"
         strokeWidth={4}
       />
     </svg>
+  )
+}
+
+const BULBS = 16
+
+function SoftRimAndHub() {
+  return (
+    <>
+      <circle
+        cx={CENTRE}
+        cy={CENTRE}
+        r={RADIUS}
+        fill="none"
+        stroke="var(--gold)"
+        strokeWidth={18}
+      />
+      {Array.from({ length: BULBS }, (_, bulb) => {
+        const [x, y] = pointAt((bulb * 360) / BULBS, RADIUS)
+        return <circle key={bulb} cx={x} cy={y} r={6} fill="var(--foreground)" />
+      })}
+      <circle cx={CENTRE} cy={CENTRE} r={44} fill="var(--ink)" />
+      <circle cx={CENTRE} cy={CENTRE} r={32} fill="var(--gold)" />
+    </>
   )
 }

@@ -11,4 +11,4 @@
 Im Trickfilm:
 
 <img src="tv-pixel-snakes-trickfilm.png" width="720" alt="Fernseher im Trickfilm: die ganze Arena mit runden Schlangen">
-<img src="phone-pixel-snakes-trickfilm.png" width="250" alt="Handy im Trickfilm">
+<img src="phone-soft-snakes.png" width="250" alt="Handy im Trickfilm">

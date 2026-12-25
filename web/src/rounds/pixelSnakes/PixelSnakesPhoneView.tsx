@@ -5,6 +5,7 @@ import { snakeColour } from '@/looks/pixelSnakesPalette'
 import { DirectionPad } from '@/rounds/pixelSnakes/DirectionPad'
 import { PixelSnakesResult } from '@/rounds/pixelSnakes/PixelSnakesResult'
 import { SnakeField } from '@/rounds/pixelSnakes/SnakeField'
+import { SnakeStick } from '@/rounds/pixelSnakes/SnakeStick'
 import { restartLine, restartSeconds } from '@/rounds/pixelSnakes/pixelSnakesText'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
@@ -20,13 +21,24 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
     <div className="flex flex-col gap-3">
       {own && (
         <p className="flex justify-between gap-2 font-display text-2xl">
-          <span>
-            Deine Farbe:{' '}
-            <span style={{ color: snakeColour(own.colour) }} data-testid="own-colour">
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0">Du bist</span>
+            <span
+              aria-hidden="true"
+              className="block size-5 shrink-0"
+              style={{ backgroundColor: snakeColour(own.colour) }}
+            />
+            <span
+              className="truncate"
+              style={{ color: snakeColour(own.colour) }}
+              data-testid="own-colour"
+            >
               {own.nickname}
             </span>
           </span>
-          <span aria-live="polite">Länge {own.length}</span>
+          <span aria-live="polite" className="shrink-0">
+            Länge {own.length}
+          </span>
         </p>
       )}
       <div className="studio-field relative" style={fieldSize(view.width / view.height, 3.5)}>
@@ -54,7 +66,19 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
         <PixelSnakesResult result={view.result} />
       ) : (
         <InBar>
-          <DirectionPad enabled={enabled} act={act} heading={heading} />
+          <div className="flex w-full justify-center">
+            {own && (
+              <div className="hidden max-md:block pointer-coarse:block">
+                <SnakeStick
+                  enabled={enabled && view.phase === 'playing'}
+                  act={act}
+                  view={view}
+                  own={own}
+                />
+              </div>
+            )}
+            <DirectionPad enabled={enabled} act={act} heading={heading} />
+          </div>
         </InBar>
       )}
     </div>

@@ -27,7 +27,7 @@ Nach `docs/spielmodi.md` muss das Spiel online und am Tisch spielbar sein. Das I
 Nicht Teil dieser Änderung:
 
 - Ein eigenständiges Spiel außerhalb eines FriendsDuel-Abends. Pixel-Schlangen ist ein Rundentyp der Playlist.
-- Vorausberechnung der Bewegung auf den Geräten und weiches Gleiten zwischen zwei Schritten. Die Geräte zeigen, was der Server schickt.
+- Vorausberechnung der Bewegung auf den Geräten. Die Geräte zeigen, was der Server schickt.
 - Ein eigener, schlanker Übertragungsweg neben den bestehenden Sichten. Er kommt nur, falls die Messung zeigt, dass die bestehenden Sichten nicht reichen, und dann als eigene Änderung.
 - Wischgesten als Steuerung, Vibration und Töne.
 - Sonderregeln wie Hindernisse, Tempo-Münzen, Durchfahren der Wand, Schutzzeit nach dem Neustart oder Münzen aus dem Körper einer verunglückten Schlange.

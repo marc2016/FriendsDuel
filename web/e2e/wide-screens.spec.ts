@@ -89,9 +89,12 @@ test('an upright tablet gives a playing field the full width, with both teams an
       await page.setViewportSize(size)
       await expect.poll(() => verticalOverflowOf(page), where).toBeLessThanOrEqual(0)
       await expect.poll(() => overlappingPiecesOn(page), where).toEqual([])
+      // The wall may still be growing to its size as the round begins.
+      await expect
+        .poll(async () => (await boxOf(page, 'region', 'Runde'))!.width, where)
+        .toBeGreaterThan(size.width * 0.8)
       const wall = (await boxOf(page, 'region', 'Runde'))!
       const teams = (await page.getByRole('region', { name: 'Team Rot' }).boundingBox())!
-      expect(wall.width, where).toBeGreaterThan(size.width * 0.8)
       expect(teams.y, where).toBeGreaterThanOrEqual(wall.y + wall.height)
     }
   }

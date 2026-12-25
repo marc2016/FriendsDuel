@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.drawing.DrawingCatalog;
 import de.friendsduel.drawing.DrawingPack;
 import de.friendsduel.drawing.DrawingTerm;
@@ -37,7 +38,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresDrawingCatalog implements DrawingCatalog {
+class PostgresDrawingCatalog implements DrawingCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresDrawingCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -67,6 +68,19 @@ class PostgresDrawingCatalog implements DrawingCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "drawingGuess";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    String difficulty = json.readTree(content).path("difficulty").asString("");
+    return readable(id, pack, difficulty, content)
+        .map(DrawingTermRules::violationsOf)
+        .orElse(UNREADABLE);
   }
 
   @Override

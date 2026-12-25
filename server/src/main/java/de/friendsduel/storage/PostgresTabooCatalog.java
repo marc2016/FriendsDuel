@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.taboo.ForbiddenWord;
 import de.friendsduel.taboo.TabooCard;
 import de.friendsduel.taboo.TabooCardRules;
@@ -35,7 +36,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresTabooCatalog implements TabooCatalog {
+class PostgresTabooCatalog implements TabooCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresTabooCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -65,6 +66,16 @@ class PostgresTabooCatalog implements TabooCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "taboo";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(TabooCardRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

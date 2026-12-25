@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.timeline.TimelineCard;
 import de.friendsduel.timeline.TimelineCardRules;
 import de.friendsduel.timeline.TimelineCatalog;
@@ -31,7 +32,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresTimelineCatalog implements TimelineCatalog {
+class PostgresTimelineCatalog implements TimelineCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresTimelineCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -53,6 +54,16 @@ class PostgresTimelineCatalog implements TimelineCatalog {
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+  }
+
+  @Override
+  public String game() {
+    return "timeline";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(TimelineCardRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

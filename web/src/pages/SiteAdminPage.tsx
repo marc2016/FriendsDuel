@@ -9,9 +9,11 @@ import type {
   ServerStatusView,
   SiteSettingsView,
 } from '@/generated/messages'
+import type { ContentDesk } from '@/connection/useContentDesk'
 import { cn } from '@/lib/utils'
 import { Accounts, type AccountControls } from '@/pages/siteAdmin/Accounts'
 import { AdminLog } from '@/pages/siteAdmin/AdminLog'
+import { Contents } from '@/pages/siteAdmin/Contents'
 import { Games, type GameControls } from '@/pages/siteAdmin/Games'
 import { Overview, type RoomControls } from '@/pages/siteAdmin/Overview'
 import { Notice } from '@/pages/siteAdmin/parts'
@@ -19,7 +21,15 @@ import { Server, type ServerControls } from '@/pages/siteAdmin/Server'
 import { Settings, type SettingsControls } from '@/pages/siteAdmin/Settings'
 import { SignIn } from '@/pages/siteAdmin/SignIn'
 
-const AREAS = ['Übersicht', 'Konten', 'Spiele', 'Server', 'Einstellungen', 'Protokoll'] as const
+const AREAS = [
+  'Übersicht',
+  'Konten',
+  'Spiele',
+  'Inhalte',
+  'Server',
+  'Einstellungen',
+  'Protokoll',
+] as const
 type Area = (typeof AREAS)[number]
 
 type AskedAbout = { account: string } | 'tmdbApiKeySave' | 'tmdbApiKeyRemoval' | 'languageModel'
@@ -45,6 +55,7 @@ type SignedInProps = RoomControls &
     announcedTo?: number
     adminLog?: AdminLogEntryView[]
     onShowAdminLog: () => void
+    content: ContentDesk
   }
 
 type SiteAdminPageProps = Omit<SignedInProps, 'rooms' | 'overviewCurrent'> & {
@@ -96,6 +107,7 @@ function SignedIn({
   announcedTo,
   adminLog,
   onShowAdminLog,
+  content,
   ...controls
 }: SignedInProps) {
   const [area, setArea] = useState<Area>('Übersicht')
@@ -193,7 +205,7 @@ function SignedIn({
             Der Wartungsmodus ist an. Niemand kann neue Räume öffnen.
           </p>
         )}
-        {askedAbout === undefined && problem && <Problem>{problem}</Problem>}
+        {askedAbout === undefined && area !== 'Inhalte' && problem && <Problem>{problem}</Problem>}
         {area === 'Übersicht' && (
           <Overview
             rooms={rooms}
@@ -227,6 +239,14 @@ function SignedIn({
             onSwitchGame={controls.onSwitchGame}
             onSwitchTestRound={controls.onSwitchTestRound}
             onSwitchMusicQuiz={controls.onSwitchMusicQuiz}
+          />
+        )}
+        {area === 'Inhalte' && (
+          <Contents
+            desk={content}
+            connected={overviewCurrent}
+            problem={problem}
+            onDismissProblem={onDismissProblem}
           />
         )}
         {area === 'Server' && (

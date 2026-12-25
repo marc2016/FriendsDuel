@@ -103,6 +103,7 @@ class RoomSocketHandlerTest {
           mock(RoomAiKeySettings.class),
           mock(AdminLog.class),
           mock(ServerStatus.class),
+          mock(ContentDesk.class),
           false,
           Duration.ZERO,
           ShowAdvance.AUTOMATIC);
@@ -562,6 +563,7 @@ class RoomSocketHandlerTest {
         mock(RoomAiKeySettings.class),
         mock(AdminLog.class),
         mock(ServerStatus.class),
+        mock(ContentDesk.class),
         false,
         Duration.ZERO,
         ShowAdvance.AUTOMATIC);

@@ -32,6 +32,7 @@ import de.friendsduel.protocol.LeaveRoom;
 import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.MovePlaylistEntry;
 import de.friendsduel.protocol.NoticeFromSiteAdmin;
+import de.friendsduel.protocol.OpenContentEntry;
 import de.friendsduel.protocol.OpenQuickGame;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
@@ -56,9 +57,11 @@ import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SaveAiKey;
+import de.friendsduel.protocol.SaveContentEntry;
 import de.friendsduel.protocol.SaveLanguageModel;
 import de.friendsduel.protocol.SaveProfile;
 import de.friendsduel.protocol.SaveTmdbApiKey;
+import de.friendsduel.protocol.SearchContent;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.SeatMovedAway;
 import de.friendsduel.protocol.SendAnnouncement;
@@ -75,6 +78,7 @@ import de.friendsduel.protocol.SetSuperAdmin;
 import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowAdminLog;
 import de.friendsduel.protocol.ShowAiProviders;
+import de.friendsduel.protocol.ShowContentCatalogs;
 import de.friendsduel.protocol.ShowGameCatalog;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
@@ -92,6 +96,7 @@ import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.SwitchContentEntry;
 import de.friendsduel.protocol.SwitchGame;
 import de.friendsduel.protocol.SwitchMaintenance;
 import de.friendsduel.protocol.SwitchMusicQuiz;
@@ -181,6 +186,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final RoomAiKeySettings aiKeySettings;
   private final AdminLog adminLog;
   private final ServerStatus serverStatus;
+  private final ContentDesk contentDesk;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
   private final ShowAdvance showAdvance;
@@ -206,6 +212,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       RoomAiKeySettings aiKeySettings,
       AdminLog adminLog,
       ServerStatus serverStatus,
+      ContentDesk contentDesk,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
@@ -230,6 +237,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.aiKeySettings = aiKeySettings;
     this.adminLog = adminLog;
     this.serverStatus = serverStatus;
+    this.contentDesk = contentDesk;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
     this.showAdvance = showAdvance;
@@ -628,6 +636,27 @@ class RoomSocketHandler extends TextWebSocketHandler {
                         new AdminLogEntryView(
                             entry.at().toEpochMilli(), entry.actor(), entry.text()))
                     .toList()));
+      }
+      case ShowContentCatalogs showContentCatalogs -> {
+        siteAdmins.require(session);
+        participants.reply(session, contentDesk.catalogs());
+      }
+      case SearchContent searchContent -> {
+        siteAdmins.require(session);
+        participants.reply(session, contentDesk.search(searchContent));
+      }
+      case OpenContentEntry openContentEntry -> {
+        siteAdmins.require(session);
+        participants.reply(
+            session, contentDesk.open(openContentEntry.game(), openContentEntry.entry()));
+      }
+      case SwitchContentEntry switchContentEntry -> {
+        SiteAdmin admin = siteAdmins.require(session);
+        participants.reply(session, contentDesk.switchEntry(admin, switchContentEntry));
+      }
+      case SaveContentEntry saveContentEntry -> {
+        SiteAdmin admin = siteAdmins.require(session);
+        participants.reply(session, contentDesk.save(admin, saveContentEntry));
       }
       case SetSuperAdmin setSuperAdmin -> {
         SiteAdmin admin = siteAdmins.require(session);

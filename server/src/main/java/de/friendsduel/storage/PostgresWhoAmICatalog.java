@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.whoami.WhoAmICatalog;
 import de.friendsduel.whoami.WhoAmIPack;
 import de.friendsduel.whoami.WhoAmITerm;
@@ -34,7 +35,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresWhoAmICatalog implements WhoAmICatalog {
+class PostgresWhoAmICatalog implements WhoAmICatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresWhoAmICatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -64,6 +65,16 @@ class PostgresWhoAmICatalog implements WhoAmICatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "whoAmI";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(WhoAmITermRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

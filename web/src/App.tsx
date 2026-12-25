@@ -58,6 +58,7 @@ function AdminArea() {
         siteSettings={admin.siteSettings}
         serverStatus={admin.serverStatus}
         adminLog={admin.adminLog}
+        content={admin.content}
         announcedTo={admin.announcedTo}
         onDismissProblem={admin.dismissProblem}
         onSignIn={admin.signIn}

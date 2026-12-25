@@ -6,6 +6,7 @@ import de.friendsduel.bluff.BluffQuestion;
 import de.friendsduel.bluff.BluffQuestionRules;
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import java.sql.SQLException;
 import java.time.Clock;
 import java.time.Duration;
@@ -32,7 +33,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresBluffCatalog implements BluffCatalog {
+class PostgresBluffCatalog implements BluffCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresBluffCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -62,6 +63,16 @@ class PostgresBluffCatalog implements BluffCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "bluffGame";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(BluffQuestionRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ReportFlag } from '@/components/ReportProblem'
+import { SpectatorCount } from '@/components/SpectatorCount'
 import { invitationLink } from '@/lib/invitation'
 import { cn } from '@/lib/utils'
 
@@ -107,6 +108,7 @@ export function useTypingInAField() {
 export function FooterInvitation({ code }: { code: string }) {
   return (
     <div className="flex items-center gap-4">
+      <SpectatorCount />
       <ReportFlag />
       <section aria-label="Mitspieler einladen" className="flex items-center gap-4">
         <p className="flex flex-col items-end text-sm leading-tight">

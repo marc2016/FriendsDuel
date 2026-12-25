@@ -3,6 +3,7 @@ package de.friendsduel.connection;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.ServerMessage;
+import de.friendsduel.protocol.SpectatorCount;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -11,6 +12,7 @@ import java.io.IOException;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -43,6 +45,8 @@ class Participants {
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
   // The last view of the room each connection got, without the server time.
   private final Map<WebSocketSession, RoomView> lastShown = new ConcurrentHashMap<>();
+  // How many devices watching each player was told of last; none if there never were any.
+  private final Map<WebSocketSession, Integer> spectatorsTold = new ConcurrentHashMap<>();
   private final Map<String, String> roomCodesBySessionKeyOfRemovedPlayer =
       new ConcurrentHashMap<>();
 
@@ -83,6 +87,7 @@ class Participants {
   void moveSeatTo(WebSocketSession session, Seat seat) {
     seats.values().removeIf(seat::equals);
     seats.put(session, seat);
+    spectatorsTold.remove(session);
   }
 
   Optional<Seat> seatIfAny(WebSocketSession session) {
@@ -178,8 +183,9 @@ class Participants {
     });
   }
 
-  void stopWatching(WebSocketSession session) {
-    roomCodesOfSpectators.remove(session);
+  /** The code of the room the connection watched until now, if any. */
+  Optional<String> stopWatching(WebSocketSession session) {
+    return Optional.ofNullable(roomCodesOfSpectators.remove(session));
   }
 
   // Closing a connection makes the server report it as closed at once, which shows the room with
@@ -192,10 +198,15 @@ class Participants {
     Instant now = clock.instant();
     List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes, room.code());
     RoomView spectatorView = RoomProjection.spectatorViewFor(room, offered, now);
+    int spectators = Collections.frequency(roomCodesOfSpectators.values(), room.code());
     deliverToEveryoneIn(
         room,
         (session, seat) ->
-            unlessShown(session, RoomProjection.viewFor(room, seat.nickname(), offered, now)),
+            Stream.concat(
+                unlessShown(session, RoomProjection.viewFor(room, seat.nickname(), offered, now)),
+                spectatorsTold.getOrDefault(session, 0) == spectators
+                    ? Stream.empty()
+                    : Stream.of(new SpectatorCount(spectators))),
         session -> unlessShown(session, spectatorView));
   }
 
@@ -322,11 +333,14 @@ class Participants {
         .sendMessage(new TextMessage(json.writeValueAsString(message)));
     if (message instanceof RoomView view) {
       lastShown.put(session, withoutTime(view));
+    } else if (message instanceof SpectatorCount count) {
+      spectatorsTold.put(session, count.devices());
     }
   }
 
   void discardWriterOf(WebSocketSession session) {
     writers.remove(session);
     lastShown.remove(session);
+    spectatorsTold.remove(session);
   }
 }

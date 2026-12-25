@@ -22,6 +22,27 @@ class SpectatorAcceptanceTest {
   @LocalServerPort private int port;
 
   @Test
+  void thePlayersAreToldHowManyDevicesWatchTheirRoom() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var television = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+
+      television.watchRoom(code);
+      assertThat(anna.nextSpectatorCount()).isEqualTo(1);
+      try (var secondScreen = BrowserConnection.open(port);
+          var ben = BrowserConnection.open(port)) {
+        secondScreen.watchRoom(code);
+        assertThat(anna.nextSpectatorCount()).isEqualTo(2);
+
+        ben.joinRoom(code, "Ben", "BLUE");
+        assertThat(ben.nextSpectatorCount()).isEqualTo(2);
+      }
+
+      assertThat(anna.nextSpectatorCount()).isEqualTo(1);
+    }
+  }
+
+  @Test
   void aScreenWatchingARoomOfFourPlayersShowsTheRoomAndTheRoomStillHasFourPlayers()
       throws Exception {
     List<BrowserConnection> players = new ArrayList<>();

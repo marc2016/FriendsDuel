@@ -82,6 +82,14 @@ class RoomSocketHandlerTest {
   private final RoomRegistry rooms = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
   private final Participants participants =
       new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore());
+  private static final DeviceOrigins ORIGIN_OF_EVERY_DEVICE =
+      new DeviceOrigins("localhost", 0) {
+        @Override
+        String of(WebSocketSession session) {
+          return "203.0.113.1";
+        }
+      };
+
   private final List<Runnable> scheduled = new CopyOnWriteArrayList<>();
   private final AccountSessions accountSessions = mock(AccountSessions.class);
   private final RoomSocketHandler handler =
@@ -96,7 +104,7 @@ class RoomSocketHandlerTest {
           new SiteAdmins(rooms, participants, mock(Accounts.class)),
           mock(SiteSettings.class),
           mock(TmdbClient.class),
-          new DeviceOrigins("localhost", 0),
+          ORIGIN_OF_EVERY_DEVICE,
           mock(Accounts.class),
           accountSessions,
           mock(Evenings.class),
@@ -107,6 +115,7 @@ class RoomSocketHandlerTest {
           mock(ServerStatus.class),
           mock(ReportDesk.class),
           mock(ContentDesk.class),
+          new RoomCodeAttempts(Clock.systemUTC()),
           false,
           Duration.ZERO,
           ShowAdvance.AUTOMATIC);
@@ -558,7 +567,7 @@ class RoomSocketHandlerTest {
         new SiteAdmins(rooms, participantsWithKey, mock(Accounts.class)),
         mock(SiteSettings.class),
         mock(TmdbClient.class),
-        new DeviceOrigins("localhost", 0),
+        ORIGIN_OF_EVERY_DEVICE,
         mock(Accounts.class),
         mock(AccountSessions.class),
         mock(Evenings.class),
@@ -569,6 +578,7 @@ class RoomSocketHandlerTest {
         mock(ServerStatus.class),
         mock(ReportDesk.class),
         mock(ContentDesk.class),
+        new RoomCodeAttempts(Clock.systemUTC()),
         false,
         Duration.ZERO,
         ShowAdvance.AUTOMATIC);
@@ -648,6 +658,11 @@ class RoomSocketHandlerTest {
   private static JsonNode lastMessageTo(WebSocketSession participant) throws Exception {
     var sent = ArgumentCaptor.forClass(TextMessage.class);
     verify(participant, atLeastOnce()).sendMessage(sent.capture());
-    return JSON.readTree(sent.getValue().getPayload());
+    // How many devices watch is told in addition, after any other message.
+    return sent.getAllValues().reversed().stream()
+        .map(message -> JSON.readTree(message.getPayload()))
+        .filter(message -> !message.get("type").asString().equals("spectatorCount"))
+        .findFirst()
+        .orElseThrow();
   }
 }

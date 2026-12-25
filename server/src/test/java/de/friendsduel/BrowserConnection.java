@@ -34,11 +34,16 @@ final class BrowserConnection implements AutoCloseable {
       """;
 
   private final BlockingQueue<String> received;
+  private final BlockingQueue<String> spectatorCounts;
   private final List<String> everythingReceived = new ArrayList<>();
   private final WebSocketSession session;
   private String sessionKey;
 
-  private BrowserConnection(WebSocketSession session, BlockingQueue<String> received) {
+  private BrowserConnection(
+      WebSocketSession session,
+      BlockingQueue<String> received,
+      BlockingQueue<String> spectatorCounts) {
+    this.spectatorCounts = spectatorCounts;
     this.session = session;
     this.received = received;
   }
@@ -55,19 +60,25 @@ final class BrowserConnection implements AutoCloseable {
 
   private static BrowserConnection open(int port, WebSocketHttpHeaders headers) throws Exception {
     var received = new LinkedBlockingQueue<String>();
+    var spectatorCounts = new LinkedBlockingQueue<String>();
     var session =
         new StandardWebSocketClient(containerForLargeViews())
             .execute(
                 new TextWebSocketHandler() {
                   @Override
                   protected void handleTextMessage(WebSocketSession session, TextMessage message) {
-                    received.add(message.getPayload());
+                    // May come between any two answers, so it is kept apart from them.
+                    if (message.getPayload().contains("\"type\":\"spectatorCount\"")) {
+                      spectatorCounts.add(message.getPayload());
+                    } else {
+                      received.add(message.getPayload());
+                    }
                   }
                 },
                 headers,
                 URI.create("ws://localhost:" + port + "/ws"))
             .get(5, TimeUnit.SECONDS);
-    return new BrowserConnection(session, received);
+    return new BrowserConnection(session, received, spectatorCounts);
   }
 
   // A browser takes a view of any size, while the client container stops at 8 KiB by default.
@@ -79,6 +90,12 @@ final class BrowserConnection implements AutoCloseable {
 
   void send(String json) throws Exception {
     session.sendMessage(new TextMessage(json));
+  }
+
+  int nextSpectatorCount() throws Exception {
+    String message = spectatorCounts.poll(5, TimeUnit.SECONDS);
+    assertThat(message).as("the number of spectators").isNotNull();
+    return JSON.readTree(message).get("devices").asInt();
   }
 
   String openRoom(String nickname) throws Exception {

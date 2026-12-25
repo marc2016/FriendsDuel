@@ -8,6 +8,7 @@ import de.friendsduel.undercover.WordPairCatalog;
 import de.friendsduel.undercover.WordPairRules;
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -38,18 +40,26 @@ class PostgresWordPairCatalog implements WordPairCatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final KeptForAWhile<List<UndercoverPack>> packsKept;
 
   @Autowired
-  PostgresWordPairCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
-    this(jdbc, json, clock, new Random());
+  PostgresWordPairCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, @Value(KeptForAWhile.TIME) Duration kept) {
+    this(jdbc, json, clock, new Random(), kept);
   }
 
   PostgresWordPairCatalog(JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random) {
+    this(jdbc, json, clock, random, Duration.ZERO);
+  }
+
+  private PostgresWordPairCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random, Duration kept) {
     this.jdbc = jdbc;
     this.json =
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+    this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
   }
 
   @Override
@@ -59,6 +69,10 @@ class PostgresWordPairCatalog implements WordPairCatalog {
 
   @Override
   public List<UndercoverPack> allPacks() {
+    return packsKept.value();
+  }
+
+  private List<UndercoverPack> readPacks() {
     Map<String, Long> selectableByPack =
         selectableCandidates().stream()
             .collect(Collectors.groupingBy(Candidate::group, Collectors.counting()));

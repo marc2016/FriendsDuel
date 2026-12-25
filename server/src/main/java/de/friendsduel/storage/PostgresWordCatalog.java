@@ -9,6 +9,7 @@ import de.friendsduel.words.WordCategoryRules;
 import de.friendsduel.words.WordPack;
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -40,19 +42,27 @@ class PostgresWordCatalog implements WordCatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final KeptForAWhile<List<WordPack>> packsKept;
   private final Map<StoredCategory, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
-  PostgresWordCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
-    this(jdbc, json, clock, new Random());
+  PostgresWordCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, @Value(KeptForAWhile.TIME) Duration kept) {
+    this(jdbc, json, clock, new Random(), kept);
   }
 
   PostgresWordCatalog(JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random) {
+    this(jdbc, json, clock, random, Duration.ZERO);
+  }
+
+  private PostgresWordCatalog(
+      JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random, Duration kept) {
     this.jdbc = jdbc;
     this.json =
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+    this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
   }
 
   @Override
@@ -62,6 +72,10 @@ class PostgresWordCatalog implements WordCatalog {
 
   @Override
   public List<WordPack> allPacks() {
+    return packsKept.value();
+  }
+
+  private List<WordPack> readPacks() {
     Map<String, Long> selectableByPack =
         jdbc
             .sql(

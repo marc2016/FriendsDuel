@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { FullScreenButton } from '@/components/FullScreenButton'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { RoundStartBand } from '@/components/RoundStartBand'
 import type { RoundTypeView, RoundView } from '@/generated/messages'
@@ -9,7 +10,7 @@ type StudioWallProps = {
   roundTypes: RoundTypeView[]
   /** Stands beside the number of the round, such as "Frage 2 von 5". */
   progress?: string
-  /** Stands in the upper right corner of the wall. */
+  /** Stands in the upper right corner of the wall, beside the button for the full screen. */
   corner?: ReactNode
   children: ReactNode
 }
@@ -32,6 +33,7 @@ export function StudioWall({ round, roundTypes, progress, corner, children }: St
         <div className="studio-wall-counts">
           <HowOftenItCounts multiplier={round.multiplier} />
           {corner}
+          <FullScreenButton />
         </div>
         <RoundStartBand large />
       </header>

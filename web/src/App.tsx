@@ -17,6 +17,7 @@ import { useRoomConnection } from '@/connection/useRoomConnection'
 import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
 import { isAdminAreaAddress } from '@/lib/adminArea'
 import { useLibraryPlace } from '@/lib/libraryAddress'
+import { useFullGameAreaWhile } from '@/lib/fullGameArea'
 import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
 import type { ClientMessageUnion } from '@/generated/messages'
@@ -188,6 +189,7 @@ function PlayerAndSpectatorScreens({
   const [libraryFilter, setLibraryFilter] = useState(NO_FILTER)
   const showAiProviders = useCallback(() => send({ type: 'showAiProviders' }), [send])
   const phase = room?.phase
+  useFullGameAreaWhile(phase === 'ROUND' || phase === 'ROUND_BREAK')
   const standings = useStandings(room ?? undefined)
   const pageRoom = useRoomBeforeBreak(room ?? undefined)
 

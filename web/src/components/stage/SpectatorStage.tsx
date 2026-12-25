@@ -8,6 +8,7 @@ import { Standings } from '@/components/stage/Standings'
 import { StudioAnnouncement } from '@/components/stage/StudioAnnouncement'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import type { RoomView, RoundView, Team, TeamView } from '@/generated/messages'
+import { useFullGameArea } from '@/lib/fullGameArea'
 import { spotlitIn } from '@/lib/atTurn'
 import { useMediaQuery } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
@@ -86,7 +87,8 @@ export function SpectatorStage({
 }
 
 // A round in the studio, seen by one of two cameras: from afar with a broad wall above both teams at
-// their desks, or from close by with a tall wall between the teams and their scores on signs.
+// their desks, or from close by with a tall wall between the teams and their scores on signs. In full
+// screen the wall stands there alone (issue 338).
 function StudioRound({
   room,
   round,
@@ -103,6 +105,14 @@ function StudioRound({
   const camera = roomForTheWideCamera ? (chosen ?? 'close') : 'close'
   const finished = blocks?.taskPanel?.finished?.(round.content) ?? undefined
   const spotlit = spotlitIn(room)
+  const full = useFullGameArea()
+  if (full) {
+    return (
+      <div data-testid="studio-round" data-full className="studio-round">
+        <div className="studio-middle">{children}</div>
+      </div>
+    )
+  }
   return (
     <>
       <BroadcastBar code={room.code} besideTheWall />

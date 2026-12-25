@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { announcedIn } from '@/components/AnnouncementCard'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { NextUp } from '@/components/NextUp'
@@ -13,6 +14,7 @@ import { StudioWall } from '@/components/stage/StudioWall'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
+import { useFullGameArea } from '@/lib/fullGameArea'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { switchCrtFilter, useCrtFilter } from '@/looks/crtFilter'
@@ -43,10 +45,15 @@ export function SpectatorPage({
   const pause = breakIn(room.match)
   // In the break the guests sit in the talk show corner, with its music.
   const sound = useSpectatorSound(pause ? 'ROUND_BREAK' : room.phase)
+  const full = useFullGameArea() && room.phase === 'ROUND'
+  const muteSwitch = sound.available && (
+    <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} onTheWall={full && !pause} />
+  )
   return (
     <Stage backdrop={<StudioBackdrop room={room} shot={standings ? 'game' : undefined} />}>
       <main
         aria-label="Zuschaueransicht"
+        data-full={full || undefined}
         inert={pause !== undefined}
         className={cn(
           'spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32',
@@ -64,6 +71,7 @@ export function SpectatorPage({
                 room={room}
                 serverClockOffset={serverClockOffset}
                 standings={standings}
+                corner={full && !pause && muteSwitch}
               />
             </PlaySoundContext>
           </SpectatorStage>
@@ -78,8 +86,12 @@ export function SpectatorPage({
         />
       )}
       {sound.asksToUnlock && <SoundUnlockBand />}
-      <CrtFilterSwitch besideUnlockBand={sound.asksToUnlock} />
-      {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
+      {(!full || pause) && (
+        <>
+          <CrtFilterSwitch besideUnlockBand={sound.asksToUnlock} />
+          {muteSwitch}
+        </>
+      )}
     </Stage>
   )
 }
@@ -107,13 +119,26 @@ function SoundUnlockBand() {
   )
 }
 
-function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void }) {
+function MuteSwitch({
+  muted,
+  onToggle,
+  onTheWall,
+}: {
+  muted: boolean
+  onToggle: () => void
+  /** In the corner of the wall, which fills the screen, instead of the corner of the page. */
+  onTheWall: boolean
+}) {
   return (
     <Button
       variant="secondary"
       aria-label={muted ? 'Ton einschalten' : 'Ton stumm schalten'}
       onClick={onToggle}
-      className="fixed right-4 bottom-4 z-40 size-12 text-xl lg:right-8 lg:bottom-8 lg:size-20 lg:text-4xl"
+      className={
+        onTheWall
+          ? 'full-screen-button size-11 px-0 text-xl'
+          : 'fixed right-4 bottom-4 z-40 size-12 text-xl lg:right-8 lg:bottom-8 lg:size-20 lg:text-4xl'
+      }
     >
       <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
     </Button>
@@ -197,7 +222,8 @@ function SpectatorMatch({
   room,
   serverClockOffset,
   standings,
-}: SpectatorPageProps & { standings: boolean }) {
+  corner,
+}: SpectatorPageProps & { standings: boolean; corner: ReactNode }) {
   const match = room.match!
   return (
     <>
@@ -207,21 +233,25 @@ function SpectatorMatch({
         </div>
       )}
       {room.phase === 'ROUND' && (
-        <SpectatorRound room={room} serverClockOffset={serverClockOffset} />
+        <SpectatorRound room={room} serverClockOffset={serverClockOffset} corner={corner} />
       )}
       {room.phase === 'ROUND_BREAK' && !standings && <SpectatorRoundBreak room={room} />}
     </>
   )
 }
 
-function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
+function SpectatorRound({
+  room,
+  serverClockOffset,
+  corner,
+}: SpectatorPageProps & { corner: ReactNode }) {
   const match = room.match!
   const round = match.round!
   const atTurn = match.pause ? null : whoIsAtTurn(room)
   const timeRuns = round.timeLimitStart !== null && round.deadline !== null
   return (
     <>
-      <StudioWall round={round} roundTypes={room.roundTypes}>
+      <StudioWall round={round} roundTypes={room.roundTypes} corner={corner}>
         <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
           <RoundSpectatorView round={round} serverClockOffset={serverClockOffset} />
         </section>

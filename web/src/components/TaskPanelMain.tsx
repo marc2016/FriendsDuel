@@ -8,6 +8,7 @@ import type { RoomView } from '@/generated/messages'
 import { HostFigure } from '@/looks/host/HostFigure'
 import { playersOf } from '@/lib/roomAboveHeads'
 import { spotlitIn } from '@/lib/atTurn'
+import { useFullGameArea } from '@/lib/fullGameArea'
 import { useFitOnPhone } from '@/lib/useFitOnPhone'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
@@ -34,7 +35,8 @@ type TaskPanelMainProps = {
  * studio. The task is on the big wall, the teams stand at their desks with their points, and a lamp
  * beside each figure tells who is done. A large screen shows both teams, a phone the own one, in one
  * line how far the other one is, and the answer field below them. Around a playing field the camera is
- * closer (issue 215): the teams stand left and right of the wall, on a phone only their points.
+ * closer (issue 215): the teams stand left and right of the wall, on a phone only their points. In
+ * full screen the wall takes the room of the teams as well (issue 338).
  */
 export function TaskPanelMain({
   room,
@@ -48,8 +50,8 @@ export function TaskPanelMain({
   children,
 }: TaskPanelMainProps) {
   const wide = useWideScreen()
+  const full = useFullGameArea()
   const page = useRef<HTMLElement>(null)
-  useFitOnPhone(page, !wide)
   const match = room.match!
   const round = match.round!
   const finished = taskPanel.finished?.(round.content)
@@ -57,10 +59,11 @@ export function TaskPanelMain({
   const spotlit = finished ? [] : spotlitIn(room)
   const notes = taskPanel.figures?.(round.content, playersOf(room.teams))
   const close = taskPanel.camera === 'close'
+  useFitOnPhone(page, !wide || (full && !close), full)
   // That everybody plays at once needs no words, and beside the lit figures of a large screen the
   // names are for screen readers alone.
   const turn = finished || round.everyoneAtTurn ? null : atTurn
-  const seen = turn !== null && turn !== undefined && !(wide && spotlit.length > 0)
+  const seen = turn !== null && turn !== undefined && !(wide && !full && spotlit.length > 0)
   const lights = (timer || turn) && (
     <div
       className={cn(
@@ -92,6 +95,7 @@ export function TaskPanelMain({
     <main
       ref={page}
       data-testid="own-studio"
+      data-full={full || undefined}
       className="own-studio own-game mx-auto flex min-h-[calc(var(--screen-height,100dvh)-var(--footer-height,0px))] w-full max-w-md flex-col gap-2 px-4 py-2 md:max-w-7xl md:gap-3 md:px-8 md:py-4"
     >
       {pauseNotice}
@@ -102,18 +106,20 @@ export function TaskPanelMain({
             {wall}
             {lights}
           </div>
-          <CloseTeams
-            room={room}
-            finished={finished ?? undefined}
-            spotlit={spotlit}
-            notes={notes}
-          />
+          {!full && (
+            <CloseTeams
+              room={room}
+              finished={finished ?? undefined}
+              spotlit={spotlit}
+              notes={notes}
+            />
+          )}
         </div>
       ) : (
         <>
           {wall}
           {lights}
-          {teamsShown && (
+          {!full && teamsShown && (
             <OwnTeams
               room={room}
               finished={finished}
@@ -126,7 +132,7 @@ export function TaskPanelMain({
               }
             />
           )}
-          {!teamsShown && <Scoreboard scores={match.scores} />}
+          {!full && !teamsShown && <Scoreboard scores={match.scores} />}
         </>
       )}
       {input}

@@ -1,6 +1,6 @@
 import type { UndercoverView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
-import { roomAboveHeads } from '@/lib/roomAboveHeads'
+import { roomAboveHeads, useFiguresShown } from '@/lib/roomAboveHeads'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { ClueList } from '@/rounds/undercover/ClueList'
 import { Reveal } from '@/rounds/undercover/Reveal'
@@ -11,10 +11,11 @@ import { WordCard } from '@/rounds/undercover/WordCard'
 export function UndercoverPhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as UndercoverView
   const wide = useWideScreen()
+  const figuresShown = useFiguresShown()
   if (view.passCount === 0) {
     return <p>Undercover braucht mindestens 4 Spieler und Wortpaare im Katalog.</p>
   }
-  const cluesAboveHeads = wide && roomAboveHeads(view.players)
+  const cluesAboveHeads = figuresShown && roomAboveHeads(view.players)
   const self = view.players.find((player) => player.number === view.ownNumber)?.nickname
   const instruction = instructionFor(view, self, allowedActions.includes('SUGGEST'))
   return (

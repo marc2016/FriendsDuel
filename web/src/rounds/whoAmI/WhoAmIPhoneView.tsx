@@ -1,7 +1,7 @@
 import type { WhoAmIView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
-import { roomAboveHeads } from '@/lib/roomAboveHeads'
+import { roomAboveHeads, useFiguresShown } from '@/lib/roomAboveHeads'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { CaptionedHistory } from '@/rounds/whoAmI/History'
 import { Reveal } from '@/rounds/whoAmI/Reveal'
@@ -12,10 +12,11 @@ import { WhoAmIControls } from '@/rounds/whoAmI/WhoAmIControls'
 export function WhoAmIPhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as WhoAmIView
   const wide = useWideScreen()
+  const figuresShown = useFiguresShown()
   if (view.reveal) {
     return <Reveal reveal={view.reveal} />
   }
-  const termsAboveHeads = wide && roomAboveHeads(view.players)
+  const termsAboveHeads = figuresShown && roomAboveHeads(view.players)
   const own = view.players.find((player) => player.nickname === view.you)
   const atTurn = view.players.find((player) => player.nickname === view.turn?.player)
   const othersHistory = atTurn && atTurn !== own ? view.histories[atTurn.nickname] : undefined

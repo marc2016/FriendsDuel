@@ -129,6 +129,7 @@ const taskPanel: TaskPanel = {
 export const surveyBoard: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SurveyBoardSettings),
   SettingsFields: SurveyBoardSettingsFields,
+  spokenAnswers: true,
   PhoneView: SurveyBoardPhoneView,
   answerField: { placeholder: 'Antwort eingeben', maxLength: 80 },
   taskPanel,

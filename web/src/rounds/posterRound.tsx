@@ -442,6 +442,7 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
 export const posterRound: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PosterRoundSettings),
   SettingsFields: PosterRoundSettingsFields,
+  spokenAnswers: true,
   PhoneView: PosterRoundPhoneView,
   SpectatorView: PosterRoundSpectatorView,
   ExampleClip,

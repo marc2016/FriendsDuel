@@ -38,6 +38,7 @@ const taskPanel: TaskPanel = {
 export const musicQuiz: RoundTypeBlocks = {
   summary: (settings) => summary(settings as MusicQuizSettings),
   SettingsFields: MusicQuizSettingsFields,
+  spokenAnswers: true,
   PhoneView: MusicQuizPhoneView,
   taskPanel,
   camera: 'wide',

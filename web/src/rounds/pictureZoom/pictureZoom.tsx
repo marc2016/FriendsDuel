@@ -28,6 +28,7 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
 export const pictureZoom: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PictureZoomSettings),
   SettingsFields: PictureZoomSettingsFields,
+  spokenAnswers: true,
   PhoneView: PictureZoomPhoneView,
   SpectatorView: PictureZoomSpectatorView,
   ExampleClip,

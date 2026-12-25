@@ -109,18 +109,23 @@ export function SoftCover({
           <stop offset="0.5" stopColor="#ffcf6b" />
           <stop offset="1" stopColor="#c98a35" />
         </linearGradient>
+        {/* The rays reach beyond the card. As a pattern they end at its edge, also for the contrast
+            audit, which would otherwise find them over the texts around the card. */}
+        <pattern id={`${id}-rays`} width={width} height={height} patternUnits="userSpaceOnUse">
+          <g transform={`translate(${icon.x} ${icon.y})`} fill="#fffbe0" opacity={0.1}>
+            {Array.from({ length: 10 }, (_, ray) => (
+              <path key={ray} d={`M0 0L-110 -${width}H110Z`} transform={`rotate(${ray * 36})`} />
+            ))}
+          </g>
+          <circle cx={icon.x} cy={icon.y} r={icon.size * 0.8} fill={`url(#${id}-light)`} />
+        </pattern>
         <clipPath id={`${id}-card`}>
           <rect width={width} height={height} rx={64} />
         </clipPath>
       </defs>
       <g clipPath={`url(#${id}-card)`}>
         <rect width={width} height={height} fill={`url(#${id}-sky)`} />
-        <g transform={`translate(${icon.x} ${icon.y})`} fill="#fffbe0" opacity={0.1}>
-          {Array.from({ length: 10 }, (_, ray) => (
-            <path key={ray} d={`M0 0L-110 -${width}H110Z`} transform={`rotate(${ray * 36})`} />
-          ))}
-        </g>
-        <circle cx={icon.x} cy={icon.y} r={icon.size * 0.8} fill={`url(#${id}-light)`} />
+        <rect width={width} height={height} fill={`url(#${id}-rays)`} />
         {motif && (
           <image
             href={motif}

@@ -105,6 +105,7 @@ class RoomSocketHandlerTest {
           mock(AdminLog.class),
           mock(Usage.class),
           mock(ServerStatus.class),
+          mock(ContentDesk.class),
           false,
           Duration.ZERO,
           ShowAdvance.AUTOMATIC);
@@ -565,6 +566,7 @@ class RoomSocketHandlerTest {
         mock(AdminLog.class),
         mock(Usage.class),
         mock(ServerStatus.class),
+        mock(ContentDesk.class),
         false,
         Duration.ZERO,
         ShowAdvance.AUTOMATIC);

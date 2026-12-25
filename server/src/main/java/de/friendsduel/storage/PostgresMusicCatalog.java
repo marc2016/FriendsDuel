@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.music.MusicCatalog;
 import de.friendsduel.music.MusicPack;
 import de.friendsduel.music.Song;
@@ -30,10 +31,11 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.DatabindException;
 import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresMusicCatalog implements MusicCatalog {
+class PostgresMusicCatalog implements MusicCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresMusicCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -59,6 +61,20 @@ class PostgresMusicCatalog implements MusicCatalog {
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+  }
+
+  @Override
+  public String game() {
+    return "musicQuiz";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    JsonNode trackId = json.readTree(content).path("deezerTrackId");
+    int currentYear = clock.instant().atOffset(ZoneOffset.UTC).getYear();
+    return readable(id, pack, trackId.isNumber() ? trackId.longValue() : null, content)
+        .map(song -> SongRules.violationsOf(song, currentYear))
+        .orElse(UNREADABLE);
   }
 
   @Override

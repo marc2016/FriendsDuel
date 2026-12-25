@@ -10,9 +10,11 @@ import type {
   SiteSettingsView,
   UsageStatisticsView,
 } from '@/generated/messages'
+import type { ContentDesk } from '@/connection/useContentDesk'
 import { cn } from '@/lib/utils'
 import { Accounts, type AccountControls } from '@/pages/siteAdmin/Accounts'
 import { AdminLog } from '@/pages/siteAdmin/AdminLog'
+import { Contents } from '@/pages/siteAdmin/Contents'
 import { Games, type GameControls } from '@/pages/siteAdmin/Games'
 import { Overview, type RoomControls } from '@/pages/siteAdmin/Overview'
 import { Notice } from '@/pages/siteAdmin/parts'
@@ -26,6 +28,7 @@ const AREAS = [
   'Statistik',
   'Konten',
   'Spiele',
+  'Inhalte',
   'Server',
   'Einstellungen',
   'Protokoll',
@@ -55,6 +58,7 @@ type SignedInProps = RoomControls &
     announcedTo?: number
     adminLog?: AdminLogEntryView[]
     onShowAdminLog: () => void
+    content: ContentDesk
     usage?: UsageStatisticsView
     onShowUsage: (days: number) => void
   }
@@ -108,6 +112,7 @@ function SignedIn({
   announcedTo,
   adminLog,
   onShowAdminLog,
+  content,
   usage,
   onShowUsage,
   ...controls
@@ -207,7 +212,7 @@ function SignedIn({
             Der Wartungsmodus ist an. Niemand kann neue Räume öffnen.
           </p>
         )}
-        {askedAbout === undefined && problem && <Problem>{problem}</Problem>}
+        {askedAbout === undefined && area !== 'Inhalte' && problem && <Problem>{problem}</Problem>}
         {area === 'Übersicht' && (
           <Overview
             rooms={rooms}
@@ -244,6 +249,14 @@ function SignedIn({
             onSwitchGame={controls.onSwitchGame}
             onSwitchTestRound={controls.onSwitchTestRound}
             onSwitchMusicQuiz={controls.onSwitchMusicQuiz}
+          />
+        )}
+        {area === 'Inhalte' && (
+          <Contents
+            desk={content}
+            connected={overviewCurrent}
+            problem={problem}
+            onDismissProblem={onDismissProblem}
           />
         )}
         {area === 'Server' && (

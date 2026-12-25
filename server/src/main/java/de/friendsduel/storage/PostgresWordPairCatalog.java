@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.undercover.UndercoverPack;
 import de.friendsduel.undercover.WordPair;
 import de.friendsduel.undercover.WordPairCatalog;
@@ -31,7 +32,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresWordPairCatalog implements WordPairCatalog {
+class PostgresWordPairCatalog implements WordPairCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresWordPairCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -60,6 +61,16 @@ class PostgresWordPairCatalog implements WordPairCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "undercover";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(WordPairRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

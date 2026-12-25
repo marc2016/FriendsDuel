@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { rememberAccountFrom, resumeAccountMessage, type SignedInPlayer } from '@/account/account'
 import {
   bestOffset,
@@ -21,7 +22,7 @@ import {
 import { isMovement, tellMovement } from '@/connection/movements'
 import { scoresIn, type PreviousScores } from '@/connection/previousScores'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
-import { isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
+import { isMomentOfTheShow, isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
 import {
   invitedRoomCode,
   leaveInvitationAddress,
@@ -74,6 +75,7 @@ export function useRoomConnection() {
   const [room, setRoom] = useState<RoomView | null>(null)
   const [serverClockOffset, setServerClockOffset] = useState(0)
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
+  const lastDrawnShowMoment = useRef(0)
   const [entrances, setEntrances] = useState<Entrances>(NO_ENTRANCES)
   const [previousScores, setPreviousScores] = useState<PreviousScores>({})
   const [wave, setWave] = useState<Waved>()
@@ -96,8 +98,13 @@ export function useRoomConnection() {
   const unansweredAction = useRef<ClientMessageUnion['type']>(undefined)
 
   useEffect(() => {
+    lastDrawnShowMoment.current = showMoments.at(-1)?.id ?? lastDrawnShowMoment.current
+  }, [showMoments])
+
+  useEffect(() => {
     let givenUp = false
     let showMomentsSoFar = 0
+    let lastMomentOfTheShow = 0
     let siteAdminNoticesSoFar = 0
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
@@ -255,6 +262,11 @@ export function useRoomConnection() {
           leaveInvitationAddress()
           setInvitationPending(false)
         } else if (message.type === 'roomView') {
+          // A slow device may not have drawn yet what this view is about to empty. Only for the
+          // rare moments of the show: a round may send effects faster than such a device draws.
+          if (lastMomentOfTheShow > lastDrawnShowMoment.current) {
+            flushSync(() => setShowMoments((undrawn) => [...undrawn]))
+          }
           watchUnanswered.current = false
           setInvitationPending(false)
           setNotice(undefined)
@@ -273,6 +285,9 @@ export function useRoomConnection() {
           shownStage.current = stageOf(message)
         } else if (isShowMoment(message)) {
           const numbered = { id: ++showMomentsSoFar, moment: message }
+          if (isMomentOfTheShow(message)) {
+            lastMomentOfTheShow = numbered.id
+          }
           setShowMoments((earlier) => [...earlier, numbered])
         } else if (message.type === 'waved') {
           setWave(message)

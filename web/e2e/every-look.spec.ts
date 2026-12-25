@@ -24,7 +24,7 @@ import {
   playersIn,
   playOnlyWesternsWithHelpFromTheStart,
   roundStartBandOf,
-  roundStartBandPlayed,
+  startRoundAndWatchBand,
   SETTINGS_SECTIONS,
   showSettingsSection,
   watchOn,
@@ -104,8 +104,11 @@ async function playEveningOfSurveyBoardAndPosters(
   }
   await checkIn('Lobby')
 
-  await startEvening(anna)
-  await roundStartBandPlayed({ number: 1, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => startEvening(anna),
+    { number: 1, count: 2 },
+    { Anna: anna, Ben: ben, Fernseher: screen },
+  )
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
@@ -124,8 +127,11 @@ async function playEveningOfSurveyBoardAndPosters(
   await expect(anna.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
   await checkIn('Pause')
 
-  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  await roundStartBandPlayed({ number: 2, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => anna.getByRole('button', { name: 'Nächste Runde starten' }).click(),
+    { number: 2, count: 2 },
+    { Anna: anna, Ben: ben, Fernseher: screen },
+  )
   const help = screen.getByRole('list', { name: 'Hilfe' })
   await expect(help.getByRole('listitem')).toHaveCount(4)
   await checkIn('Filmplakate')
@@ -222,10 +228,13 @@ async function playTwoRoundsCheckingTheTextsBelowTheFigures(
     })
   await checkIn('Lobby')
 
-  await startEvening(annabell)
   // Only the screens must show the band: with a dozen phones open, a busy phone may draw the
   // two seconds of the band too late to be seen. The texts below the figures do not depend on it.
-  await roundStartBandPlayed({ number: 1, count: 2 }, { Tablet: screens[0], Fernseher: screens[1] })
+  await startRoundAndWatchBand(
+    () => startEvening(annabell),
+    { number: 1, count: 2 },
+    { Tablet: screens[0], Fernseher: screens[1] },
+  )
   for (const page of [annabell, ben]) {
     await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
   }
@@ -300,8 +309,11 @@ async function surveyBoardOnATablet(browser: Browser, look: Look, red: string[],
     await chooseLook(opener, look.name)
   }
   await expect(screen.locator('html')).toHaveAttribute('data-look', look.id)
-  await startEvening(opener)
-  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => startEvening(opener),
+    { number: 1, count: 1 },
+    { Fernseher: screen },
+  )
   return { screen, players }
 }
 

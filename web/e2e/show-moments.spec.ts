@@ -10,7 +10,7 @@ import {
   openRoom,
   phone,
   playersIn,
-  roundStartBandPlayed,
+  startRoundAndWatchBand,
   watchOn,
   startEvening,
   pressInMenu,
@@ -70,8 +70,11 @@ async function playTheEvening(browser: Browser) {
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await addTestRound(anna, 30)
 
-  await startEvening(anna)
-  await roundStartBandPlayed({ number: 1, count: 2 }, { Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => startEvening(anna),
+    { number: 1, count: 2 },
+    { Fernseher: screen },
+  )
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
@@ -84,8 +87,11 @@ async function playTheEvening(browser: Browser) {
     .click()
   await expect(screen.getByText(/vom Raum-Admin anerkannt: Platz 1/)).toBeVisible()
   await pressInMenu(anna, 'Runde überspringen')
-  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  await roundStartBandPlayed({ number: 2, count: 2 }, { Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => anna.getByRole('button', { name: 'Nächste Runde starten' }).click(),
+    { number: 2, count: 2 },
+    { Fernseher: screen },
+  )
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(screen.getByTestId('confetti')).toBeVisible()

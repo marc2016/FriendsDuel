@@ -18,7 +18,7 @@ import {
   playersIn,
   roomCode,
   roundStartBandOf,
-  roundStartBandPlayed,
+  startRoundAndWatchBand,
   scoreboardOf,
   startEvening,
 } from './lobby'
@@ -392,8 +392,9 @@ test('the settings menu during a round fits a 360 × 640 phone with readable tex
   page,
   browser,
 }) => {
-  await startEveningOfAnnaAndBen(page, browser, [30])
-  await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page })
+  await seatAnnaAndBen(page, browser)
+  await addTestRound(page, 30)
+  await startRoundAndWatchBand(() => startEvening(page), { number: 1, count: 1 }, { Anna: page })
   await expect(page.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 
   const menu = await openSettings(page, 'Spieler')
@@ -410,8 +411,9 @@ test('game page shows the points in a pixel typeface and fits a 360 × 640 phone
   page,
   browser,
 }) => {
-  await startEveningOfAnnaAndBen(page, browser, [30])
-  await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page })
+  await seatAnnaAndBen(page, browser)
+  await addTestRound(page, 30)
+  await startRoundAndWatchBand(() => startEvening(page), { number: 1, count: 1 }, { Anna: page })
 
   await expect(page.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
 
@@ -436,8 +438,11 @@ test('with eleven players in one team and one in the other the game page keeps t
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
   await addTestRound(page, 30)
 
-  await startEvening(page)
-  await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page, Ben: ben, Cleo: cleo })
+  await startRoundAndWatchBand(
+    () => startEvening(page),
+    { number: 1, count: 1 },
+    { Anna: page, Ben: ben, Cleo: cleo },
+  )
 
   await expect(cleo.getByRole('region', { name: 'Team Rot' }).getByRole('img')).toHaveCount(11)
   await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
@@ -451,10 +456,26 @@ test('the band of the round start covers neither the content of the round nor an
   page,
   browser,
 }) => {
-  await startEveningOfAnnaAndBen(page, browser, [30])
+  await seatAnnaAndBen(page, browser)
+  await addTestRound(page, 30)
 
-  const band = (await roundStartBandOf(page).boundingBox())!
-  await expect(roundStartBandOf(page)).toHaveCSS('pointer-events', 'none')
+  // Measured from before the start on, because the band stands for two seconds only.
+  const [{ band, pointerEvents }] = await Promise.all([
+    roundStartBandOf(page).evaluate(
+      async (element) => {
+        await Promise.all(element.getAnimations().map((popping) => popping.finished))
+        const { x, y, width, height } = element.getBoundingClientRect()
+        return {
+          band: { x, y, width, height },
+          pointerEvents: getComputedStyle(element).pointerEvents,
+        }
+      },
+      undefined,
+      { timeout: 30_000 },
+    ),
+    startEvening(page),
+  ])
+  expect(pointerEvents).toBe('none')
   for (const covered of [
     page.getByText('Wer buzzert zuerst?'),
     page.getByRole('button', { name: 'Buzzer' }),

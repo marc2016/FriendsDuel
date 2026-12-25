@@ -18,6 +18,7 @@ import {
   playersIn,
   roundStartBandOf,
   roundStartBandPlayed,
+  startRoundAndWatchBand,
   watchOn,
   startEvening,
 } from './lobby'
@@ -112,7 +113,7 @@ test('the check for cut texts below figures names texts cut with an ellipsis, cl
   ])
 })
 
-async function startEveningOnPhoneAndTelevision(browser: Browser, rounds: number) {
+async function eveningOnPhoneAndTelevision(browser: Browser, rounds: number) {
   const anna = await phone(browser)
   const ben = await phone(browser)
   const television = await (
@@ -126,16 +127,16 @@ async function startEveningOnPhoneAndTelevision(browser: Browser, rounds: number
   for (let round = 1; round <= rounds; round++) {
     await addTestRound(anna, 30)
   }
-  await startEvening(anna)
   return { anna, ben, television }
 }
 
 test('waiting for the round start band lasts until it has come and gone on the phones and the television', async ({
   browser,
 }) => {
-  const { anna, ben, television } = await startEveningOnPhoneAndTelevision(browser, 1)
+  const { anna, ben, television } = await eveningOnPhoneAndTelevision(browser, 1)
 
-  await roundStartBandPlayed(
+  await startRoundAndWatchBand(
+    () => startEvening(anna),
     { number: 1, count: 1 },
     { Anna: anna, Ben: ben, Fernseher: television },
   )
@@ -149,8 +150,11 @@ test('waiting for the round start band lasts until it has come and gone on the p
 test('waiting for the round start band of another round fails and names the device', async ({
   browser,
 }) => {
-  const { anna, television } = await startEveningOnPhoneAndTelevision(browser, 2)
-  await expect(roundStartBandOf(television)).toContainText('RUNDE 1 von 2')
+  const { anna, television } = await eveningOnPhoneAndTelevision(browser, 2)
+  await Promise.all([
+    expect(roundStartBandOf(television)).toContainText('RUNDE 1 von 2', { timeout: 30_000 }),
+    startEvening(anna),
+  ])
 
   await expect(
     roundStartBandPlayed({ number: 2, count: 2 }, { Fernseher: television, Anna: anna }),
@@ -160,12 +164,19 @@ test('waiting for the round start band of another round fails and names the devi
 test('the contrast check reports a round start band that is still shown instead of its contrast', async ({
   browser,
 }) => {
-  const { anna } = await startEveningOnPhoneAndTelevision(browser, 1)
-  await expect(roundStartBandOf(anna)).toContainText('RUNDE 1 von 1')
+  const { anna } = await eveningOnPhoneAndTelevision(browser, 1)
+  // The check looks as soon as the band stands, which is for two seconds only.
+  const checkOnceTheBandStands = async () => {
+    await expect(roundStartBandOf(anna)).toContainText('RUNDE 1 von 1', { timeout: 30_000 })
+    await expectTextContrastOfAtLeast4_5(anna)
+  }
 
-  await expect(expectTextContrastOfAtLeast4_5(anna)).rejects.toThrow(
-    'Startband der Runde ist noch sichtbar; vorher auf das Ende des Startbands warten',
-  )
+  await Promise.all([
+    expect(checkOnceTheBandStands()).rejects.toThrow(
+      'Startband der Runde ist noch sichtbar; vorher auf das Ende des Startbands warten',
+    ),
+    startEvening(anna),
+  ])
 })
 
 // A studio board as the television draws it, with slot 1 found; the flip of the show moment comes

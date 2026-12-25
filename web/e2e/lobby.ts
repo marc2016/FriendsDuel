@@ -179,6 +179,8 @@ export function roundStartBandOf(page: Page) {
 }
 
 const ROUND_START_BAND_TIMEOUT = 10_000
+// Counts from before the start on, which on a busy runner takes a while itself.
+const ROUND_START_TIMEOUT = 30_000
 
 // The band follows a show moment of its own, apart from the state of the room, and stands for two
 // seconds only: "no band" also holds before it arrives, so every device is watched at once until
@@ -186,7 +188,6 @@ const ROUND_START_BAND_TIMEOUT = 10_000
 export async function roundStartBandPlayed(
   round: { number: number; count: number },
   devices: Record<string, Page>,
-  /** Longer for whoever watches from before the start of the evening on. */
   timeout = ROUND_START_BAND_TIMEOUT,
 ) {
   const title = `RUNDE ${round.number} von ${round.count}`
@@ -207,6 +208,18 @@ export async function roundStartBandPlayed(
       ).toHaveCount(0, { timeout: ROUND_START_BAND_TIMEOUT }),
     ),
   )
+}
+
+/**
+ * Starts the round and waits until its band has come and gone. The devices are watched from before
+ * the start on: whoever looks only after it may find the two seconds of the band already over.
+ */
+export async function startRoundAndWatchBand(
+  start: () => Promise<unknown>,
+  round: { number: number; count: number },
+  devices: Record<string, Page>,
+) {
+  await Promise.all([roundStartBandPlayed(round, devices, ROUND_START_TIMEOUT), start()])
 }
 
 const BOARD_REVEAL_TIMEOUT = 10_000

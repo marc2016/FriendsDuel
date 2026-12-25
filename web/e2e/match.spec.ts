@@ -177,16 +177,23 @@ test('a new round is announced by a band with a countdown while the buzzer stays
   await addTestRound(anna, 10)
   await addTestRound(anna, 20)
 
-  await startEvening(anna)
-
-  for (const page of [anna, ben]) {
-    await expect(roundStartBandOf(page)).toHaveText(/RUNDE 1 von 2/)
-    await expect(page.getByTestId('countdown')).toBeVisible()
-  }
+  // Watched from before the start on, because the band stands for two seconds only.
+  await Promise.all([
+    ...[anna, ben].map((page) =>
+      expect(
+        roundStartBandOf(page)
+          .filter({ hasText: 'RUNDE 1 von 2' })
+          .filter({ has: page.getByTestId('countdown') }),
+      ).toBeVisible({ timeout: 30_000 }),
+    ),
+    startEvening(anna),
+  ])
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(anna.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
-  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  await expect(roundStartBandOf(anna)).toHaveText(/RUNDE 2 von 2/)
+  await Promise.all([
+    expect(roundStartBandOf(anna)).toHaveText(/RUNDE 2 von 2/, { timeout: 30_000 }),
+    anna.getByRole('button', { name: 'Nächste Runde starten' }).click(),
+  ])
 
   await anna.reload()
 

@@ -18,6 +18,7 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
+import de.friendsduel.round.posterround.own.OwnPosters;
 import de.friendsduel.round.posterround.tmdb.MoviePools;
 import de.friendsduel.round.posterround.tmdb.PosterImage;
 import de.friendsduel.round.posterround.tmdb.PosterImageTokens;
@@ -55,7 +56,7 @@ class PosterRoundTypeTest {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
 
-    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound round = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     PosterRoundView view = type.viewFor(round, new Viewer.Spectator());
     assertThat(view.phase()).isEqualTo(PosterPhase.REVEALING);
@@ -67,7 +68,7 @@ class PosterRoundTypeTest {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
 
-    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound round = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     PosterRoundView view = type.viewFor(round, new Viewer.Spectator());
     assertThat(view.phase()).isEqualTo(PosterPhase.REVEALING);
@@ -86,7 +87,8 @@ class PosterRoundTypeTest {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
     var withoutHelp =
-        new PosterRoundSettings(5, PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+        new PosterRoundSettings(
+            5, PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null, PosterSource.TMDB);
     PosterRound round = type.start(withoutHelp, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     for (int stage = 1; stage <= 10; stage++) {
@@ -105,7 +107,8 @@ class PosterRoundTypeTest {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
     var withoutHelp =
-        new PosterRoundSettings(5, PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+        new PosterRoundSettings(
+            5, PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null, PosterSource.TMDB);
     PosterRound round = type.start(withoutHelp, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     RoundStep<PosterRound> stageOne = type.handle(round, new WakeUp(Instant.EPOCH.plusSeconds(3)));
@@ -122,7 +125,7 @@ class PosterRoundTypeTest {
   void thePosterRunsUntilTenSecondsAfterItIsSharpWithoutATimeLimitOfItsOwnForEachStage() {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
-    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound round = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
     var wholePoster = new TimeLimit(Instant.EPOCH, Instant.EPOCH.plusSeconds(40));
 
     assertThat(type.timeLimit(round)).contains(wholePoster);
@@ -135,7 +138,7 @@ class PosterRoundTypeTest {
       tenSecondsAfterThePosterIsSharpEveryoneSeesTheSharpPosterWithItsGermanTitleAndNobodyScores() {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
-    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound round = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
     PosterRound.Poster first = ((PosterRound.Playing) round).posters().getFirst();
 
     RoundStep<PosterRound> unsolved = type.handle(round, new TimeUp(Instant.EPOCH.plusSeconds(40)));
@@ -154,7 +157,7 @@ class PosterRoundTypeTest {
   void fiveSecondsAfterTheResolutionTheNextPosterBeginsAtStageZero() {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
-    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound round = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
     PosterRound resolved = type.handle(round, new TimeUp(Instant.EPOCH.plusSeconds(40))).state();
     assertThat(type.timeLimit(resolved))
         .contains(new TimeLimit(Instant.EPOCH.plusSeconds(40), Instant.EPOCH.plusSeconds(45)));
@@ -175,7 +178,8 @@ class PosterRoundTypeTest {
     var type = loadedType();
     PosterRound round =
         type.start(
-            new PosterRoundSettings(1, PIXELS, 30, true, 20, 4, PosterMovies.POPULAR, null, null),
+            new PosterRoundSettings(
+                1, PIXELS, 30, true, 20, 4, PosterMovies.POPULAR, null, null, PosterSource.TMDB),
             ANNA_IN_RED_AND_BEN_IN_BLUE);
     PosterRound resolved = type.handle(round, new TimeUp(Instant.EPOCH.plusSeconds(40))).state();
 
@@ -192,11 +196,12 @@ class PosterRoundTypeTest {
     var type =
         new PosterRoundType(
             settings,
+            new OwnPosters(time),
             MoviePools.loadedFrom(tmdb, settings, time),
             tokens,
-            new PosterImages(client, Runnable::run));
+            new PosterImages(client, new OwnPosters(time), Runnable::run));
 
-    type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     assertThat(tmdb.imageRequests())
         .containsExactlyInAnyOrder(
@@ -212,11 +217,13 @@ class PosterRoundTypeTest {
 
     PosterRound eighties =
         type.start(
-            new PosterRoundSettings(5, PIXELS, 30, true, 20, 4, DECADE, 1980, null),
+            new PosterRoundSettings(
+                5, PIXELS, 30, true, 20, 4, DECADE, 1980, null, PosterSource.TMDB),
             ANNA_IN_RED_AND_BEN_IN_BLUE);
     PosterRound horror =
         type.start(
-            new PosterRoundSettings(5, PIXELS, 30, true, 20, 4, GENRE, null, PosterGenre.HORROR),
+            new PosterRoundSettings(
+                5, PIXELS, 30, true, 20, 4, GENRE, null, PosterGenre.HORROR, PosterSource.TMDB),
             ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     assertThat(movieIdsOf(eighties)).hasSize(5).allMatch(id -> id > 100 && id <= 110);
@@ -224,22 +231,88 @@ class PosterRoundTypeTest {
   }
 
   @Test
-  void isOfferedExactlyWhileATmdbKeyIsSet() {
+  void isAlwaysOfferedAndLetsChooseTmdbExactlyWhileATmdbKeyIsSet() {
     SiteSettings settings = TestSiteSettings.withTmdbApiKey("");
     var client = new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl());
     var type =
         new PosterRoundType(
             settings,
+            new OwnPosters(time),
             MoviePools.loadedFrom(tmdb, settings, time),
             tokens,
-            new PosterImages(client, preload -> {}));
-    assertThat(type.offered()).isFalse();
+            new PosterImages(client, new OwnPosters(time), preload -> {}));
+    assertThat(type.offered()).isTrue();
+    assertThat(type.settingsChoices()).contains(new PosterRoundChoices(false));
 
     settings.saveTmdbApiKey("test-key");
     assertThat(type.offered()).isTrue();
+    assertThat(type.settingsChoices()).contains(new PosterRoundChoices(true));
 
     settings.removeTmdbApiKey();
-    assertThat(type.offered()).isFalse();
+    assertThat(type.offered()).isTrue();
+    assertThat(type.settingsChoices()).contains(new PosterRoundChoices(false));
+  }
+
+  @Test
+  void byDefaultARoundPlaysFiveOfOurOwnPostersWithoutAnyRequestToTmdb() {
+    var type = loadedType();
+    int requests = tmdb.discoverQueries().size();
+
+    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+
+    PosterRoundView view = type.viewFor(round, new Viewer.Spectator());
+    assertThat(view.phase()).isEqualTo(PosterPhase.REVEALING);
+    assertThat(view.posterCount()).isEqualTo(5);
+    assertThat(view.revealMode()).isEqualTo(PosterReveal.TILES);
+    assertThat(view.fromTmdb()).isFalse();
+    assertThat(imageOf(view).posterPath()).startsWith("own:");
+    assertThat(movieIdsOf(round)).doesNotHaveDuplicates();
+    assertThat(tmdb.discoverQueries()).hasSize(requests);
+    assertThat(tmdb.imageRequests()).isEmpty();
+  }
+
+  @Test
+  void ourOwnPostersShowOneMoreSquareWithEachStageAndAllOfThemAfterThirtySeconds() {
+    var type = loadedType();
+    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+
+    for (int stage = 1; stage <= 23; stage++) {
+      round = type.handle(round, new WakeUp(type.wakeUpAt(round).orElseThrow())).state();
+      while (type.viewFor(round, new Viewer.Spectator()).stage() < stage) {
+        round = type.handle(round, new WakeUp(type.wakeUpAt(round).orElseThrow())).state();
+      }
+      PosterImage image = imageOf(type.viewFor(round, new Viewer.Spectator()));
+      assertThat(image.stage()).isEqualTo(stage);
+      assertThat(Reveal.visibleTiles(image.stage(), image.tileSeed())).hasSize(stage + 1);
+    }
+
+    assertThat(type.wakeUpAt(round)).isEmpty();
+  }
+
+  @Test
+  void aPosterFromTmdbSaysSoForTheAttribution() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 3));
+    var type = loadedType();
+
+    PosterRound round = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
+
+    assertThat(type.viewFor(round, new Viewer.Spectator()).fromTmdb()).isTrue();
+  }
+
+  @Test
+  void aPosterSavedBeforeThereWereFurtherNamesComesBackWithoutThem() {
+    var json = JsonMapper.builder().build();
+
+    var poster =
+        json.readValue(
+            """
+            {"tmdbId":1,"title":"Der Pate","originalTitle":"The Godfather",
+             "posterPath":"/a.jpg","helpTitles":[],"tileSeed":7}
+            """,
+            PosterRound.Poster.class);
+
+    assertThat(poster.alsoAccepted()).isEmpty();
+    assertThat(poster.isCalled("the godfather")).isTrue();
   }
 
   private PosterRoundType loadedType() {
@@ -247,9 +320,10 @@ class PosterRoundTypeTest {
     var client = new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl());
     return new PosterRoundType(
         settings,
+        new OwnPosters(time),
         MoviePools.loadedFrom(tmdb, settings, time),
         tokens,
-        new PosterImages(client, preload -> {}));
+        new PosterImages(client, new OwnPosters(time), preload -> {}));
   }
 
   private PosterImage imageOf(PosterRoundView view) {
@@ -267,7 +341,7 @@ class PosterRoundTypeTest {
     tmdb.switchTo(FakeTmdb.Mode.UNREACHABLE);
     var type = loadedType();
 
-    PosterRound unavailable = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound unavailable = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     assertThat(type.timeLimit(unavailable))
         .contains(new TimeLimit(Instant.EPOCH, Instant.EPOCH.plusSeconds(5)));
@@ -281,7 +355,7 @@ class PosterRoundTypeTest {
   void aRoundEndedWithoutMoviesKeepsShowingThatNoMoviePostersCouldBeLoaded() {
     tmdb.switchTo(FakeTmdb.Mode.UNREACHABLE);
     var type = loadedType();
-    PosterRound unavailable = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound unavailable = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     PosterRound over = type.handle(unavailable, new TimeUp(Instant.EPOCH.plusSeconds(5))).state();
 
@@ -294,7 +368,7 @@ class PosterRoundTypeTest {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
     var type = loadedType();
     var json = JsonMapper.builder().build();
-    PosterRound playing = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    PosterRound playing = type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE);
     PosterRound atStageFour =
         type.handle(playing, new WakeUp(Instant.EPOCH.plusSeconds(12))).state();
     PosterRound withHelp =

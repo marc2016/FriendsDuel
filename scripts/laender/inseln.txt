@@ -1,0 +1,48 @@
+# Kürzel | Name / weitere Schreibweisen | Größter Ort | Satz | Artikel | Stichwort | Länge | Breite (ein Punkt auf der Insel)
+I-SYLT|Sylt|Westerland|Mit dem Festland verbindet die Insel nur ein Damm für die Bahn.|Sylt|Hindenburgdamm|8.33|54.91
+I-RUEGEN|Rügen|Bergen auf Rügen|Die größte Insel Deutschlands, bekannt für ihre Kreidefelsen.|Rügen|größte|13.43|54.45
+I-FEHMARN|Fehmarn|Burg auf Fehmarn|Die Brücke zum Festland wird wegen ihrer Form „Kleiderbügel“ genannt.|Fehmarnsundbrücke|Kleiderbügel|11.12|54.46
+I-MALLORCA|Mallorca|Palma|Die größte Insel der Balearen.|Mallorca|größte|2.95|39.6
+I-MENORCA|Menorca|Ciutadella|Mayonnaise soll nach der Stadt Maó auf dieser Insel benannt sein.|Mayonnaise|Mahón|4.05|39.97
+I-IBIZA|Ibiza/Eivissa|Ibiza-Stadt|Die Insel ist auf der ganzen Welt für ihre Diskotheken bekannt.|Ibiza|Diskothek|1.42|38.98
+I-TENERIFFA|Teneriffa/Tenerife|Santa Cruz de Tenerife|In der Mitte steht der Teide, der höchste Berg Spaniens.|Teneriffa|Teide|-16.6|28.27
+I-GRANCANARIA|Gran Canaria|Las Palmas|Im Süden liegen die Dünen von Maspalomas.|Gran Canaria|Maspalomas|-15.6|27.95
+I-FUERTEVENTURA|Fuerteventura|Puerto del Rosario|Die Insel liegt nur rund 100 Kilometer vor Afrika.|Fuerteventura|Afrika|-14.0|28.4
+I-LANZAROTE|Lanzarote|Arrecife|Im Timanfaya-Nationalpark grillt man über der Hitze eines Vulkans.|Nationalpark Timanfaya|Grill|-13.65|29.03
+I-MADEIRA|Madeira|Funchal|Hier wurde Cristiano Ronaldo geboren.|Cristiano Ronaldo|Funchal|-16.95|32.75
+I-KRETA|Kreta|Iraklio|In der Sage lebte hier der Minotauros in einem Labyrinth.|Minotauros|Kreta|24.9|35.24
+I-RHODOS|Rhodos|Rhodos|Hier stand der Koloss, eines der sieben Weltwunder.|Koloss von Rhodos|Weltwunder|27.95|36.2
+I-KORFU|Korfu/Kerkyra|Korfu|Kaiserin Elisabeth, genannt Sisi, baute hier einen Palast.|Achilleion (Korfu)|Elisabeth|19.8|39.6
+I-KOS|Kos|Kos|Von hier stammt der berühmte Arzt Hippokrates.|Hippokrates von Kos|Kos|27.1|36.8
+I-EUBOEA|Euböa/Evia/Evvia|Chalkida|Unter der Brücke zum Festland wechselt die Strömung mehrmals am Tag die Richtung.|Euripos|Strömung|23.9|38.6
+I-LESBOS|Lesbos|Mytilini|Die antike Dichterin Sappho lebte auf dieser Insel.|Sappho|Lesbos|26.3|39.2
+I-SARDINIEN|Sardinien|Cagliari|Tausende steinerne Türme, die Nuraghen, stehen hier.|Nuraghe|Sardinien|9.0|40.1
+I-SIZILIEN|Sizilien|Palermo|Die größte Insel im Mittelmeer.|Sizilien|größte|14.2|37.6
+I-KORSIKA|Korsika|Ajaccio|Der Wanderweg GR 20 führt quer über die bergige Insel.|GR 20|Korsika|9.15|42.2
+I-ELBA|Elba|Portoferraio|Die drittgrößte Insel Italiens.|Elba|drittgrößte|10.25|42.77
+I-GROSSBRITANNIEN|Großbritannien/Britannien|London|Die größte Insel Europas.|Großbritannien (Insel)|größte|-1.5|52.5
+I-IRLAND|Irland|Dublin|Auf dieser Insel gibt es von Natur aus keine Schlangen.|Irland (Insel)|Schlangen|-8.0|53.3
+I-GROENLAND|Grönland|Nuuk|Die größte Insel der Erde, der Name heißt „grünes Land“.|Grönland|größte|-42.0|72.0
+I-SPITZBERGEN|Spitzbergen/Svalbard|Longyearbyen|Hier lagert ein Tresor Samen von Nutzpflanzen aus der ganzen Welt.|Svalbard Global Seed Vault|Spitzbergen|17.0|78.0
+I-GOTLAND|Gotland|Visby|Hier steht das Haus, das im Film die Villa Kunterbunt war.|Gotland|Kunterbunt|18.5|57.45
+I-OELAND|Öland|Borgholm|Die lange, schmale Insel ist für ihre vielen Windmühlen bekannt.|Öland|Windmühle|16.7|56.8
+I-BORNHOLM|Bornholm|Rønne|Hier stehen vier berühmte Rundkirchen.|Bornholm|Rundkirche|14.95|55.12
+I-SEELAND|Seeland/Sjælland|Kopenhagen|Auf dieser Insel liegt die Hauptstadt Dänemarks.|Seeland (Dänemark)|Kopenhagen|11.8|55.5
+I-TASMANIEN|Tasmanien|Hobart|Hier lebt der Beutelteufel.|Beutelteufel|Tasmanien|146.6|-42.0
+I-NEUGUINEA|Neuguinea|Jayapura|Nach Grönland die zweitgrößte Insel der Erde.|Neuguinea|zweitgrößte|141.5|-5.5
+I-BORNEO|Borneo|Samarinda|Auf diese Insel verteilen sich drei Staaten.|Borneo|drei|114.5|1.0
+I-SUMATRA|Sumatra|Medan|Hier wächst die Rafflesie, die größte Blüte der Welt.|Rafflesia arnoldii|Sumatra|102.0|-1.0
+I-JAVA|Java|Jakarta|Auf keiner Insel der Erde leben mehr Menschen.|Java (Insel)|Einwohner|110.0|-7.2
+I-BALI|Bali|Denpasar|Zum Neujahrsfest Nyepi steht hier einen Tag lang alles still.|Nyepi|Stille|115.15|-8.4
+I-SULAWESI|Sulawesi/Celebes|Makassar|Die Insel hat vier lange Arme.|Sulawesi|Halbinsel|121.0|-2.0
+I-HONSHU|Honshū/Honshu|Tokio|Auf der größten Insel Japans steht der Fuji.|Honshū|Fuji|138.0|36.2
+I-HOKKAIDO|Hokkaidō/Hokkaido|Sapporo|Sapporo richtete 1972 die Olympischen Winterspiele aus.|Sapporo|1972|143.0|43.4
+I-LONGISLAND|Long Island|New York City|Zwei Stadtbezirke von New York liegen auf dieser Insel.|Long Island|Brooklyn|-73.0|40.85
+I-NEUFUNDLAND|Neufundland|St. John’s|Hier siedelten vor rund tausend Jahren Wikinger.|L’Anse aux Meadows|Neufundland|-56.0|48.8
+I-VANCOUVER|Vancouver Island|Victoria|Vor der Küste ziehen Orcas und Grauwale vorbei.|Vancouver Island|Wal|-125.5|49.6
+I-BIGISLAND|Hawaii/Big Island/Hawaiʻi|Hilo|Vom Meeresgrund gemessen steht hier der höchste Berg der Erde, der Mauna Kea.|Mauna Kea|Meeresboden|-155.5|19.6
+I-HISPANIOLA|Hispaniola|Santo Domingo|Zwei Staaten teilen sich diese Insel in der Karibik.|Hispaniola|Dominikanische Republik|-71.0|19.0
+I-SUEDINSEL|Südinsel/Neuseeland Südinsel|Christchurch|Hier steht der höchste Berg Neuseelands, der Aoraki.|Südinsel (Neuseeland)|Mount Cook|170.5|-43.8
+I-NORDINSEL|Nordinsel/Neuseeland Nordinsel|Auckland|Die größte Stadt hier heißt wegen ihrer vielen Boote „City of Sails“.|Auckland|City of Sails|175.8|-38.8
+I-REUNION|Réunion/La Réunion|Saint-Denis|Eine Insel im Indischen Ozean, auf der man mit Euro bezahlt.|Réunion|Euro|55.53|-21.12
+I-SANSIBAR|Sansibar/Unguja/Zanzibar|Sansibar-Stadt|Hier wurde der Sänger Freddie Mercury geboren.|Freddie Mercury|Sansibar|39.35|-6.15

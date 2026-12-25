@@ -40,5 +40,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Nacht im Museum (#274)     | das ganze Museum im Dunkeln mit allen Lichtern, nie ein Unentdeckter | die Umgebung der eigenen Figur mit Steuerknüppel oder das Bild der eigenen Kamera |
 | Zeitstrahl (#278)          | die offene Karte, der ganze Strahl und die Tipps des Teams       | der Strahl als Liste mit einem Knopf je Lücke, am Rechner der Strahl zum Anklicken     |
 | Wo liegt das? (#291)       | der Ort, die Karte ohne Nadeln und wer schon fertig ist, danach alle Nadeln | die Karte zum Stecken der eigenen Nadel, danach alle Nadeln und die Rangliste |
+| Ländersache (#290)         | der Umriss groß mit den Hinweisen, am Ende Name und Flagge       | der Umriss, das Feld für den Tipp und die eigenen falschen Tipps                       |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

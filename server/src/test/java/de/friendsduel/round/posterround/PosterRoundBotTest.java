@@ -26,11 +26,21 @@ class PosterRoundBotTest {
   private static final Instant START = Instant.parse("2026-12-18T20:00:00Z");
   private static final PosterRoundSettings SETTINGS =
       new PosterRoundSettings(
-          2, PosterReveal.PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+          2,
+          PosterReveal.PIXELS,
+          30,
+          false,
+          20,
+          4,
+          PosterMovies.POPULAR,
+          null,
+          null,
+          PosterSource.TMDB);
   private static final List<Poster> POSTERS =
       List.of(
-          new Poster(1, "Der Pate", "The Godfather", "/a.jpg", List.of(), 1),
-          new Poster(2, "Zurück in die Zukunft", "Back to the Future", "/b.jpg", List.of(), 2));
+          new Poster(1, "Der Pate", "The Godfather", "/a.jpg", List.of(), 1, List.of()),
+          new Poster(
+              2, "Zurück in die Zukunft", "Back to the Future", "/b.jpg", List.of(), 2, List.of()));
 
   @Test
   void aHardBotBuzzesEarlierThanAnEasyOne() {

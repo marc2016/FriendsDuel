@@ -12,7 +12,8 @@ public record PosterRoundSettings(
     int helpOptions,
     PosterMovies movies,
     @Nullable Integer decade,
-    @Nullable PosterGenre genre) {
+    @Nullable PosterGenre genre,
+    PosterSource source) {
 
   public PosterRoundSettings {
     if (posterCount < 1 || posterCount > 10) {
@@ -45,6 +46,13 @@ public record PosterRoundSettings(
     }
     if (movies == PosterMovies.GENRE && genre == null) {
       throw new RejectionException("Bitte wähle ein Genre.");
+    }
+    if (source == null) {
+      // An entry saved before there were posters of our own.
+      source = PosterSource.TMDB;
+    }
+    if (source == PosterSource.OWN && movies == PosterMovies.GENRE && genre == PosterGenre.WAR) {
+      throw new RejectionException("Zu diesem Genre gibt es keine eigenen Plakate.");
     }
   }
 }

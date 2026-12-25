@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Achtundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Zeitstrahl, Wo liegt das? und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Dreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -380,6 +380,22 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
   <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
 </p>
 
+### Ländersache
+
+Ein Umriss leuchtet auf, und alle raten gleichzeitig: Welches Land ist das? Wer nur die Form braucht, holt die meisten Punkte.
+
+- Alle zehn Sekunden kommt ein Hinweis dazu: Nachbarn und Meer, die Hauptstadt, der erste Buchstabe. Aus 4 Punkten werden 3, 2 und 1.
+- Jeder hat einen Versuch je Hinweis. Die erste richtige Antwort zählt fürs Team, das andere rät weiter.
+- Kleine Tippfehler sind erlaubt. Am Ende gibt es Flagge, Hauptstadt und einen Satz zum Staunen.
+- 265 Umrisse in sechs Paketen: Länder in drei Stufen, Bundesländer, US-Staaten und Inseln.
+
+![Ländersache auf dem Fernseher: der aufgelöste Umriss mit Nachbarländern, Flagge und Hauptstadt](docs/screenshots/country-outlines/tv-reveal.jpg)
+
+<p>
+  <img src="docs/screenshots/country-outlines/phone-guess.jpg" alt="Handy beim Raten: der Umriss mit Nachbarn und Meer und das Feld für den Tipp" width="250">
+  <img src="docs/screenshots/country-outlines/phone-solved.jpg" alt="Handy, nachdem das Team das Land erkannt hat: Flagge, Name und Hauptstadt" width="250">
+</p>
+
 ### Sockenjagd
 
 Die Waschmaschine steht offen, und alle Socken sind mit kleinen Flügeln ausgebüxt. Alle werfen gleichzeitig mit Wäscheklammern danach, 90 Sekunden lang.
@@ -523,7 +539,7 @@ Der Fernseher spielt eine Folge aus vier Farbfeldern vor, mit Ton. Alle tippen s
 
 ### Filmplakate
 
-Ein Filmplakat erscheint erst verpixelt oder in Kacheln und wird nach und nach deutlicher. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Filme und Plakate kommen von [TMDB](https://www.themoviedb.org), deshalb braucht dieses Spiel einen kostenlosen TMDB-Schlüssel (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
+Ein Filmplakat deckt sich Quadrat für Quadrat auf. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Das Spiel bringt 100 eigene Pixel-Plakate zu bekannten Filmen mit. Mit einem kostenlosen Schlüssel von [TMDB](https://www.themoviedb.org) gibt es auf Wunsch auch echte Plakate (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
 
 ### Musikquiz
 
@@ -564,7 +580,7 @@ Am einfachsten läuft FriendsDuel mit Docker, auf jedem Rechner mit Docker und d
    ```
 3. <http://localhost:8000> öffnen, oder die Adresse des Rechners mit Port 8000. Alle Handys und der Fernseher nutzen diese eine Adresse.
 
-Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten, hilft, wenn ein Abend hängt, und richtet den TMDB-Schlüssel für Filmplakate ein. Mitbetreiber bekommen mit ihrem Konto als Super-Admin denselben Zugang. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
+Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten, hilft, wenn ein Abend hängt, und richtet auf Wunsch einen TMDB-Schlüssel für echte Filmplakate ein. Mitbetreiber bekommen mit ihrem Konto als Super-Admin denselben Zugang. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
 
 ## Lokal ausprobieren und entwickeln
 

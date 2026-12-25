@@ -38,6 +38,7 @@ import { pixelRace } from '@/rounds/pixelRace/pixelRace'
 import { museumNight } from '@/rounds/museumNight/museumNight'
 import { mapPin } from '@/rounds/mapPin/mapPin'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
+import { countryOutlines } from '@/rounds/countryOutlines/countryOutlines'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
 import { pictureWhispers } from '@/rounds/pictureWhispers/pictureWhispers'
 import { timeline } from '@/rounds/timeline/timeline'
@@ -208,6 +209,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   pictureWhispers,
   timeline,
   mapPin,
+  countryOutlines,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

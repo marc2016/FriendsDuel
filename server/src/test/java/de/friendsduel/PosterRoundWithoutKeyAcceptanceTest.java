@@ -1,9 +1,15 @@
 package de.friendsduel;
 
+import static de.friendsduel.RoomViews.contentOfRoundIn;
 import static de.friendsduel.RoomViews.offeredRoundTypesIn;
+import static de.friendsduel.RoomViews.tmdbPostersOfferedIn;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.round.posterround.FakeTmdb;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -32,31 +38,39 @@ class PosterRoundWithoutKeyAcceptanceTest {
   @LocalServerPort private int port;
 
   @Test
-  void withoutATmdbKeyMoviePostersAreMissingFromTheSelectionAndTheServerNeverCallsTmdb()
-      throws Exception {
+  void withoutATmdbKeyTmdbPostersCannotBeChosenAndTheServerNeverCallsTmdb() throws Exception {
     try (var anna = BrowserConnection.open(port)) {
-      assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna")))
-          .doesNotContain("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.openRoomSeeingView("Anna"))).isFalse();
       assertThat(TMDB.discoverQueries()).isEmpty();
     }
   }
 
   @Test
-  void withoutATmdbKeyMoviePostersStayInTheViewWithTheReasonWhyTheyAreNotOffered()
+  void withoutATmdbKeyMoviePostersPlayWithOurOwnPostersAndTheServerNeverCallsTmdb()
       throws Exception {
-    try (var anna = BrowserConnection.open(port)) {
-      JsonNode posterRound =
-          anna.openRoomSeeingView("Anna")
-              .get("roundTypes")
-              .valueStream()
-              .filter(roundType -> roundType.get("id").asString().equals("posterRound"))
-              .findFirst()
-              .orElseThrow();
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      JsonNode lobby = anna.openRoomSeeingView("Anna");
+      assertThat(offeredRoundTypesIn(lobby)).contains("posterRound");
+      ben.joinRoom(lobby.get("code").asString(), "Ben", "BLUE");
+      anna.addPlaylistEntry("posterRound");
 
-      assertThat(posterRound.get("name").asString()).isEqualTo("Filmplakate");
-      assertThat(posterRound.get("offered").asBoolean()).isFalse();
-      assertThat(posterRound.get("notOfferedReason").asString())
-          .isEqualTo("Braucht einen TMDB-Schlüssel im Admin-Bereich.");
+      anna.startEveningPastTheCard();
+
+      JsonNode round = contentOfRoundIn(anna.nextViewOfARound());
+      assertThat(round.get("phase").asString()).isEqualTo("revealing");
+      assertThat(round.get("posterCount").asInt()).isEqualTo(5);
+      assertThat(round.get("fromTmdb").asBoolean()).isFalse();
+      HttpResponse<byte[]> image =
+          HttpClient.newHttpClient()
+              .send(
+                  HttpRequest.newBuilder(
+                          URI.create("http://localhost:" + port + round.get("imageUrl").asString()))
+                      .build(),
+                  HttpResponse.BodyHandlers.ofByteArray());
+      assertThat(image.statusCode()).isEqualTo(200);
+      assertThat(TMDB.discoverQueries()).isEmpty();
+      assertThat(TMDB.imageRequests()).isEmpty();
     }
   }
 }

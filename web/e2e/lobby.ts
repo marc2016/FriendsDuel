@@ -255,6 +255,7 @@ export async function addPosterRound(
   await menu.getByRole('button', { name: 'Filmplakate hinzufügen' }).click()
   await expect(entries).toHaveCount(position + 1)
   const round = await entrySettingsOf(page, position)
+  await round.getByLabel('Plakate', { exact: true }).selectOption('Echte Plakate von TMDB')
   await round.getByLabel('Plakate pro Runde').fill(String(posterCount))
   await round.getByLabel('Sekunden bis scharf').fill(String(secondsUntilSharp))
   await round.getByLabel('Hilfe ab Sekunde').fill('0')

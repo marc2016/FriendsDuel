@@ -24,9 +24,9 @@ final class PosterRenderer {
 
   static BufferedImage draw(BufferedImage original, PosterReveal reveal, int stage, long tileSeed) {
     BufferedImage poster = resized(original);
-    if (reveal != PosterReveal.TILES && stage < Reveal.SHARP) {
-      pixelate(poster, Reveal.blocksAcross(stage).getAsInt(), Reveal.blocksDown(stage).getAsInt());
-    }
+    Reveal.blocksAcross(reveal, stage)
+        .ifPresent(
+            across -> pixelate(poster, across, Reveal.blocksDown(reveal, stage).orElseThrow()));
     if (reveal != PosterReveal.PIXELS) {
       hideTilesExcept(poster, Reveal.visibleTiles(stage, tileSeed));
     }
@@ -65,8 +65,13 @@ final class PosterRenderer {
   private static BufferedImage resized(BufferedImage original) {
     var poster = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
     var graphics = poster.createGraphics();
+    // Our own posters are pixel art that fits a whole number of times: their edges stay crisp.
+    boolean pixelArt = original.getWidth() < WIDTH && WIDTH % original.getWidth() == 0;
     graphics.setRenderingHint(
-        RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        RenderingHints.KEY_INTERPOLATION,
+        pixelArt
+            ? RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR
+            : RenderingHints.VALUE_INTERPOLATION_BILINEAR);
     graphics.drawImage(original, 0, 0, WIDTH, HEIGHT, null);
     graphics.dispose();
     return poster;

@@ -37,6 +37,7 @@ import de.friendsduel.round.posterround.PosterRoundEffect.PosterPointsDropped;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterSolved;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterTitleWrong;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterUnsolved;
+import de.friendsduel.round.posterround.own.OwnPosters;
 import de.friendsduel.round.posterround.tmdb.Movie;
 import de.friendsduel.round.posterround.tmdb.MoviePool;
 import de.friendsduel.round.posterround.tmdb.MovieSelection;
@@ -63,9 +64,9 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
-          "Ein Filmplakat wird Stück für Stück aufgedeckt. Wer zuerst buzzert und den richtigen Titel nennt, holt die Punkte für sein Team.",
+          "Ein Filmplakat wird Quadrat für Quadrat aufgedeckt. Wer zuerst buzzert und den richtigen Titel nennt, holt die Punkte für sein Team.",
           List.of(
-              "Ein Filmplakat deckt sich Stück für Stück auf.",
+              "Ein Filmplakat deckt sich Quadrat für Quadrat auf.",
               "Wer den Film erkennt, buzzert und tippt den Titel.",
               "Je früher der richtige Titel kommt, desto mehr Punkte."),
           Lineup.EVERYONE,
@@ -79,13 +80,19 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   private static final String IMAGE_PATH = "/poster-images/";
 
   private final SiteSettings settings;
+  private final OwnPosters ownPosters;
   private final MoviePool movies;
   private final PosterImageTokens tokens;
   private final PosterImages images;
 
   PosterRoundType(
-      SiteSettings settings, MoviePool movies, PosterImageTokens tokens, PosterImages images) {
+      SiteSettings settings,
+      OwnPosters ownPosters,
+      MoviePool movies,
+      PosterImageTokens tokens,
+      PosterImages images) {
     this.settings = settings;
+    this.ownPosters = ownPosters;
     this.movies = movies;
     this.tokens = tokens;
     this.images = images;
@@ -112,19 +119,14 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   }
 
   @Override
-  public boolean offered() {
-    return settings.tmdbApiKey().isPresent();
-  }
-
-  @Override
-  public String notOfferedReason() {
-    return "Braucht einen TMDB-Schlüssel im Admin-Bereich.";
+  public Optional<Record> settingsChoices() {
+    return Optional.of(new PosterRoundChoices(settings.tmdbApiKey().isPresent()));
   }
 
   @Override
   public PosterRoundSettings defaultSettings() {
     return new PosterRoundSettings(
-        5, PosterReveal.PIXELS, 30, true, 20, 4, PosterMovies.POPULAR, null, null);
+        5, PosterReveal.TILES, 30, true, 20, 4, PosterMovies.POPULAR, null, null, PosterSource.OWN);
   }
 
   @Override
@@ -139,7 +141,11 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   @Override
   public PosterRound start(PosterRoundSettings settings, RoundStart start) {
-    List<Movie> picked = movies.pick(selectionOf(settings), settings.posterCount(), start.seed());
+    List<Movie> picked =
+        switch (settings.source()) {
+          case OWN -> ownPosters.pick(selectionOf(settings), settings.posterCount(), start.seed());
+          case TMDB -> movies.pick(selectionOf(settings), settings.posterCount(), start.seed());
+        };
     if (picked.isEmpty()) {
       return new Unavailable(new TimeLimit(start.at(), start.at().plus(UNAVAILABLE_NOTICE)));
     }
@@ -153,7 +159,8 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
                     movie.originalTitle(),
                     movie.posterPath(),
                     helpTitlesOf(movie, picked, settings, random),
-                    random.nextLong()))
+                    random.nextLong(),
+                    movie.alsoAccepted()))
             .toList();
     images.preload(posters.stream().map(poster -> imageOf(poster, settings.reveal(), 0)).toList());
     return new Playing(
@@ -167,10 +174,14 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
     }
     var titles = new ArrayList<String>();
     titles.add(movie.title());
-    movies
-        .distractorsFor(
-            movie, round, selectionOf(settings), settings.helpOptions() - 1, random.nextLong())
-        .forEach(distractor -> titles.add(distractor.title()));
+    MovieSelection selection = selectionOf(settings);
+    int others = settings.helpOptions() - 1;
+    List<Movie> distractors =
+        switch (settings.source()) {
+          case OWN -> ownPosters.distractorsFor(movie, round, selection, others, random.nextLong());
+          case TMDB -> movies.distractorsFor(movie, round, selection, others, random.nextLong());
+        };
+    distractors.forEach(distractor -> titles.add(distractor.title()));
     Collections.shuffle(titles, random);
     return List.copyOf(titles);
   }
@@ -217,8 +228,8 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   private static RoundStep<PosterRound> revealedFurther(
       Playing playing, Revealing revealing, Instant at) {
     Revealing later = revealing.at(at, playing.settings());
-    int pointsBefore = Reveal.pointsAt(revealing.stage(), revealing.helpShown());
-    int pointsNow = Reveal.pointsAt(later.stage(), later.helpShown());
+    int pointsBefore = pointsAt(playing, revealing.stage(), revealing.helpShown());
+    int pointsNow = pointsAt(playing, later.stage(), later.helpShown());
     List<RoundEffect> effects;
     if (later.helpShown() && !revealing.helpShown()) {
       effects = List.of(new ForEveryone(new PosterHelpShown()));
@@ -228,6 +239,10 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
       effects = List.of();
     }
     return new RoundStep<>(playing.in(later), effects);
+  }
+
+  private static int pointsAt(Playing playing, int stage, boolean helpShown) {
+    return Reveal.pointsAt(playing.settings().reveal(), stage, helpShown);
   }
 
   private static RoundStep<PosterRound> buzzed(
@@ -249,13 +264,13 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   private static RoundStep<PosterRound> answered(
       Playing playing, Answering answering, String title, Instant at) {
     Poster poster = playing.poster();
-    return TitleMatcher.matches(title, poster.title(), poster.originalTitle())
+    return poster.isCalled(title)
         ? solved(playing, answering, at)
         : wrong(playing, answering, title, at);
   }
 
   private static RoundStep<PosterRound> solved(Playing playing, Answering answering, Instant at) {
-    int points = Reveal.pointsAt(answering.stage(), answering.helpShown());
+    int points = pointsAt(playing, answering.stage(), answering.helpShown());
     return new RoundStep<>(
         playing
             .scoring(answering.team(), points)
@@ -377,7 +392,10 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
       return Optional.empty();
     }
     Optional<Instant> nextStage =
-        Reveal.nextStageAfter(revealing.stage(), playing.settings().secondsUntilSharp())
+        Reveal.nextStageAfter(
+                playing.settings().reveal(),
+                revealing.stage(),
+                playing.settings().secondsUntilSharp())
             .map(revealing.revealStartedAt()::plus);
     return Stream.of(nextStage, revealing.helpAt(playing.settings()))
         .flatMap(Optional::stream)
@@ -411,8 +429,23 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   }
 
   private static PosterRoundView withoutPoster(PosterPhase phase, Map<Team, Integer> scores) {
+    // Only posters from TMDB can be unavailable.
     return new PosterRoundView(
-        phase, 0, 0, null, 0, null, 0, null, null, List.of(), List.of(), null, null, scores);
+        phase,
+        0,
+        0,
+        null,
+        0,
+        null,
+        phase == PosterPhase.UNAVAILABLE,
+        0,
+        null,
+        null,
+        List.of(),
+        List.of(),
+        null,
+        null,
+        scores);
   }
 
   private PosterRoundView viewOf(Playing playing) {
@@ -422,7 +455,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               playing,
               PosterPhase.REVEALING,
               revealing.stage(),
-              Reveal.pointsAt(revealing.stage(), revealing.helpShown()),
+              pointsAt(playing, revealing.stage(), revealing.helpShown()),
               null,
               null,
               revealing.guesses(),
@@ -433,7 +466,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               playing,
               PosterPhase.ANSWERING,
               answering.stage(),
-              Reveal.pointsAt(answering.stage(), answering.helpShown()),
+              pointsAt(playing, answering.stage(), answering.helpShown()),
               answering.answerer().value(),
               answering.team(),
               answering.guesses(),
@@ -443,7 +476,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
           viewOf(
               playing,
               PosterPhase.RESOLVED,
-              Reveal.SHARP,
+              Reveal.sharpStageOf(playing.settings().reveal()),
               0,
               null,
               null,
@@ -471,6 +504,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
         imageUrlOf(playing.poster(), reveal, stage),
         stage,
         reveal,
+        playing.settings().source() == PosterSource.TMDB,
         pointsNow,
         answering,
         answeringTeam,

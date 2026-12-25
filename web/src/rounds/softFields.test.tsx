@@ -4,6 +4,9 @@ import { LookContext } from '@/looks/lookContext'
 import type { LookId } from '@/looks/looks'
 import { PadSymbol } from './colourSequence/PadSymbol'
 import { BombGlyphSign } from './confettiBomb/BombGlyphSign'
+import { CountryMap } from './countryOutlines/CountryMap'
+import { outlineView } from './countryOutlines/fixtures'
+import { MAP_COLUMNS, SOFT_FINENESS as SOFT_MAP } from './countryOutlines/mapArt'
 import { BombWire } from './confettiBomb/BombWire'
 import { Potato, Puff } from './hotPotato/Potato'
 import { Dial } from './sameWavelength/Dial'
@@ -55,5 +58,13 @@ describe('the pictures of the playing fields', () => {
 
     expect(shown('animated', dial).querySelector('canvas')!.width).toBe(DIAL_WIDTH * SOFT_FINENESS)
     expect(shown('pixel', dial).querySelector('canvas')!.width).toBe(DIAL_WIDTH)
+  })
+
+  it('draws the map of an outline finer in Trickfilm, so that its coasts are smooth', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    const map = <CountryMap view={outlineView(1)} />
+
+    expect(shown('animated', map).querySelector('canvas')!.width).toBe(MAP_COLUMNS * SOFT_MAP)
+    expect(shown('pixel', map).querySelector('canvas')!.width).toBe(MAP_COLUMNS)
   })
 })

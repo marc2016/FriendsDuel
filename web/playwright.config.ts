@@ -19,6 +19,12 @@ import { SITE_ADMIN_SECRET } from './e2e/siteAdminSecret'
 const DATABASE = fileURLToPath(new URL('./e2e/compose.db.yaml', import.meta.url))
 const POSTER_DATABASE = fileURLToPath(new URL('./e2e/compose.poster-db.yaml', import.meta.url))
 
+// For the server all browsers of a run are one device, which opens far more rooms than an evening.
+const ALL_TESTS_FROM_ONE_DEVICE = {
+  FRIENDSDUEL_LIMITS_ROOMS_PER_HOUR: '100000',
+  FRIENDSDUEL_LIMITS_REGISTRATIONS_PER_HOUR: '100000',
+}
+
 const SPRING_BOOT_RUN =
   './mvnw -q spring-boot:run ' +
   '-Dmaven.resources.skip=true -Dmaven.main.skip=true -Dmaven.test.skip=true'
@@ -52,6 +58,7 @@ export default defineConfig({
         SPRING_DOCKER_COMPOSE_ENABLED: 'true',
         SPRING_DOCKER_COMPOSE_FILE: DATABASE,
         FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
+        ...ALL_TESTS_FROM_ONE_DEVICE,
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_SHOW_ADVANCE: 'AUTOMATIC',
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
@@ -76,6 +83,7 @@ export default defineConfig({
         SPRING_DOCKER_COMPOSE_FILE: POSTER_DATABASE,
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
         FRIENDSDUEL_TMDB_API_KEY: 'fake-tmdb-key',
+        ...ALL_TESTS_FROM_ONE_DEVICE,
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_SHOW_ADVANCE: 'AUTOMATIC',
         FRIENDSDUEL_TMDB_API_URL: `http://localhost:${FAKE_TMDB_PORT}/3`,

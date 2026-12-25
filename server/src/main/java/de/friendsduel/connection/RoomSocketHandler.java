@@ -198,6 +198,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final ReportDesk reportDesk;
   private final ContentDesk contentDesk;
   private final RoomCodeAttempts roomCodeAttempts;
+  private final ServerLimits limits;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
   private final ShowAdvance showAdvance;
@@ -227,6 +228,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       ReportDesk reportDesk,
       ContentDesk contentDesk,
       RoomCodeAttempts roomCodeAttempts,
+      ServerLimits limits,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
@@ -255,6 +257,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.reportDesk = reportDesk;
     this.contentDesk = contentDesk;
     this.roomCodeAttempts = roomCodeAttempts;
+    this.limits = limits;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
     this.showAdvance = showAdvance;
@@ -292,7 +295,20 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   @Override
-  protected void handleTextMessage(WebSocketSession session, TextMessage message) {
+  public void afterConnectionEstablished(WebSocketSession session) throws Exception {
+    if (!limits.admit(session, deviceOrigins.of(session))) {
+      session.close(CloseStatus.POLICY_VIOLATION);
+    }
+  }
+
+  // Closing a connection that floods the server also gives back the seat, to which the browser
+  // returns by itself.
+  @Override
+  protected void handleTextMessage(WebSocketSession session, TextMessage message) throws Exception {
+    if (!limits.allowsMessageOf(session)) {
+      session.close(CloseStatus.POLICY_VIOLATION);
+      return;
+    }
     try {
       handle(session, readable(message));
     } catch (RejectionException rejection) {
@@ -329,6 +345,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   @Override
   public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
+    limits.release(session);
     try {
       participants
           .seatIfAny(session)
@@ -353,6 +370,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         requireNoMaintenance();
         var nickname = new Nickname(openRoom.nickname());
         Optional<Account> account = accountSessions.signedInAccount(session);
+        requireOneMoreRoomFor(session);
         Room room =
             rooms.open(nickname, openRoom.team(), openRoom.avatar(), idOf(account), showAdvance);
         inTurnOf(
@@ -740,8 +758,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case CloseOwnRoom closeOwnRoom ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> closeOwnRoom(session));
-      case Register register ->
-          signIn(session, accounts.register(register.username(), register.password()));
+      case Register register -> {
+        limits.requireOneMoreRegistration(deviceOrigins.of(session));
+        signIn(session, accounts.register(register.username(), register.password()));
+      }
       case SignIn signInWithPassword ->
           signIn(
               session,
@@ -868,6 +888,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
     }
   }
 
+  private void requireOneMoreRoomFor(WebSocketSession session) {
+    limits.requireOneMoreRoom(deviceOrigins.of(session), rooms.count());
+  }
+
   private Room roomWithCodeTriedBy(WebSocketSession session, @Nullable String code) {
     String origin = deviceOrigins.of(session);
     roomCodeAttempts.requireNoWait(origin);
@@ -906,6 +930,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       throw new RejectionException("Bots können dieses Spiel noch nicht spielen.");
     }
     Optional<Account> account = accountSessions.signedInAccount(session);
+    requireOneMoreRoomFor(session);
     Room opened =
         rooms.open(
             nickname,

@@ -116,6 +116,7 @@ class RoomSocketHandlerTest {
           mock(ReportDesk.class),
           mock(ContentDesk.class),
           new RoomCodeAttempts(Clock.systemUTC()),
+          new ServerLimits(Clock.systemUTC(), 5000, 60, 40, 200),
           false,
           Duration.ZERO,
           ShowAdvance.AUTOMATIC);
@@ -579,6 +580,7 @@ class RoomSocketHandlerTest {
         mock(ReportDesk.class),
         mock(ContentDesk.class),
         new RoomCodeAttempts(Clock.systemUTC()),
+        new ServerLimits(Clock.systemUTC(), 5000, 60, 40, 200),
         false,
         Duration.ZERO,
         ShowAdvance.AUTOMATIC);

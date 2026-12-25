@@ -9,8 +9,7 @@ import { outlineView } from './countryOutlines/fixtures'
 import { MAP_COLUMNS, SOFT_FINENESS as SOFT_MAP } from './countryOutlines/mapArt'
 import { BombWire } from './confettiBomb/BombWire'
 import { Potato, Puff } from './hotPotato/Potato'
-import { snakesView } from './pixelSnakes/fixtures'
-import { SnakeField } from './pixelSnakes/SnakeField'
+import { ExampleClip as SnakesClip } from './pixelSnakes/ExampleClip'
 import { Dial } from './sameWavelength/Dial'
 import { DIAL_WIDTH, SOFT_FINENESS } from './sameWavelength/dialArt'
 import { BarrierIcon, CannonIcon, MonsterIcon } from './towerDefense/MonsterIcon'
@@ -71,19 +70,16 @@ describe('the pictures of the playing fields', () => {
   })
 
   it('draws snakes, coins and floor round in Trickfilm', () => {
-    const field = <SnakeField view={snakesView()} own="Anna" />
-    const container = shown('animated', field)
+    const container = shown('animated', <SnakesClip />)
 
-    expect(container.querySelector('[shape-rendering]')).toBeNull()
-    expect(container.querySelector('rect:not([rx])')).toBeNull()
-    expect(container.querySelectorAll('[data-testid="coin"] circle')).not.toHaveLength(0)
+    expect(container.querySelector('svg rect:not([rx])')).toBeNull()
+    expect(container.querySelector('circle')).not.toBeNull()
     expect(container.querySelector('path')).toHaveAttribute('stroke-linecap', 'round')
   })
 
   it('keeps snakes, coins and floor square in Pixel', () => {
-    const container = shown('pixel', <SnakeField view={snakesView()} own="Anna" />)
+    const container = shown('pixel', <SnakesClip />)
 
-    expect(container.querySelector('svg')).toHaveAttribute('shape-rendering', 'crispEdges')
     expect(container.querySelector('circle, rect[rx]')).toBeNull()
     expect(container.querySelector('path')).toHaveAttribute('stroke-linecap', 'square')
   })

@@ -7,20 +7,23 @@ import de.friendsduel.room.Team;
 import java.util.List;
 import java.util.Map;
 
-/** Show moments of pixel snakes. Eaten coins are none: they come too often. */
+/** The picture of the arena, twenty times a second, and the show moments of pixel snakes. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
+  @JsonSubTypes.Type(PixelSnakesEffect.SnakesMoved.class),
   @JsonSubTypes.Type(PixelSnakesEffect.SnakeCrashed.class),
   @JsonSubTypes.Type(PixelSnakesEffect.SnakesWhistled.class)
 })
 public sealed interface PixelSnakesEffect {
 
+  @JsonTypeName("snakesMoved")
+  record SnakesMoved(SnakesPicture picture) implements PixelSnakesEffect {}
+
   /**
    * @param cause {@code wall}, {@code snake} or {@code head}
-   * @param place where the head hit, -1 outside the field
    */
   @JsonTypeName("snakeCrash")
-  record SnakeCrashed(String player, String cause, int place) implements PixelSnakesEffect {}
+  record SnakeCrashed(String player, String cause) implements PixelSnakesEffect {}
 
   @JsonTypeName("finalWhistle")
   record SnakesWhistled(List<Team> winners, Map<Team, Double> averages, List<String> longest)

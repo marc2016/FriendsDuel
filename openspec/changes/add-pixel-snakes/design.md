@@ -1,5 +1,16 @@
 # Design
 
+## Neufassung mit freier Arena (#337)
+
+Marc wollte eine größere Arena mit Phaser, freie statt gerasterter Bewegung, etwas weniger Tempo und Pfeile zu den anderen. Das ersetzt die Entscheidungen unten zu Raster, Schritten, vorgemerkten Richtungswechseln, Gleiten und Darstellung als SVG. Es gilt:
+
+- **Freie Bewegung auf dem Server:** 20 Takte je Sekunde als leichte Schritte, wie beim Pixel-Rennen. Der Körper ist der gefahrene Weg des Kopfes, ein Punkt je Takt. Werte stehen in `PixelSnakesRules`.
+- **Bilder statt Sichten:** `snakesMoved` nennt nur Köpfe und geänderte Münzen; die Geräte setzen die Körper selbst fort. Die Sicht enthält die ganzen Körper, für den Einstieg mitten in der Runde.
+- **Vorausberechnung:** Die Geräte rechnen mit denselben Regeln weiter (`Snake.moved` und `arena/moves.ts` müssen gleich rechnen), das eigene ein wenig voraus.
+- **Eigener Körper zählt nicht als Hindernis:** Beim freien Lenken wäre der enge Bogen sonst ständig ein Unfall.
+- **Fernseher zeigt die ganze Arena:** Er gehört allen, eine Kamera könnte nur einer Schlange folgen. Den nahen Blick mit Pfeilen hat jeder auf dem eigenen Gerät.
+- **Wendekreis kleiner als Reichweite zur Münze:** 12,9 gegen 14 Einheiten, damit niemand endlos um eine Münze kreist.
+
 ## Context
 
 Siehe proposal.md – Why und die Spec `pixel-snakes-round` für das verlangte Verhalten. Ausgangslage:

@@ -4783,6 +4783,21 @@ button:is(.vote-choice, .vote-back):focus-visible {
     display: flex;
   }
 
+  /* These fields go over the whole width (issue 344): a window onto a world shows more of it... */
+  .own-game[data-full] :is(.field-wide, .field-spread) {
+    height: calc(var(--field-room) - var(--field-rest));
+    aspect-ratio: auto;
+  }
+
+  .own-game[data-full] .field-wide {
+    max-width: none;
+  }
+
+  /* ...and a whole field is spread, up to 1.8 times its width (see rounds/moving/spread.ts). */
+  .own-game[data-full] .field-spread {
+    max-width: calc((var(--field-room) - var(--field-rest)) * var(--field-ratio) * 1.8);
+  }
+
   /* A question is as large as the wall allows; fields already take the room by themselves. */
   .own-game[data-full][data-fit='0'] [aria-label='Runde'] {
     zoom: 1.75;
@@ -4803,6 +4818,11 @@ button:is(.vote-choice, .vote-back):focus-visible {
   .own-game[data-full][data-fit='4'] [aria-label='Runde'] {
     zoom: 1.15;
   }
+}
+
+/* The yard of the socks between the edges of the wall, at most as wide as it can be spread. */
+.spread-on-tv {
+  max-width: calc(100cqh * 4 / 3 * 1.8);
 }
 
 .spectator-view[data-full] {

@@ -9,6 +9,7 @@ import type {
   SeenDefender,
 } from '@/generated/messages'
 import { OtherWalks } from '@/rounds/moving/otherWalks'
+import { spreadIn } from '@/rounds/moving/spread'
 import type { RoundEffect } from '@/rounds/roundTypes'
 import { FIELD, angleTo, helpedAngle, nearestEdge, type Point } from './field'
 
@@ -33,6 +34,7 @@ export class AlarmWatch {
   private sent = ''
   private sentAt = -Infinity
   private mayAct = false
+  private spread = 1
 
   constructor(
     view: AlienAlarmView,
@@ -168,11 +170,16 @@ export class AlarmWatch {
     }
   }
 
+  /** The field is so much wider on this screen, so the stick points elsewhere than in the rules. */
+  isSpread(spread: number) {
+    this.spread = spread
+  }
+
   /** Aims with the stick, which is less exact than a finger or a mouse and gets a little help. */
   steer({ x, y }: Point) {
     const mine = this.mine()
     if (mine && (x !== 0 || y !== 0)) {
-      const wanted = (Math.round((Math.atan2(y, x) * 180) / Math.PI) + 360) % 360
+      const wanted = (Math.round((Math.atan2(y, x / this.spread) * 180) / Math.PI) + 360) % 360
       this.aimTo(helpedAngle(mine, wanted, this.aliens()))
     }
   }
@@ -236,9 +243,10 @@ export function fieldPoint(
   clientX: number,
   clientY: number,
 ): Point {
-  const scale = Math.min(width / FIELD.width, height / FIELD.height) || 1
+  const spread = spreadIn({ width, height }, FIELD)
+  const scale = Math.min(width / (FIELD.width * spread), height / FIELD.height) || 1
   return {
-    x: (clientX - left - width / 2) / scale + FIELD.width / 2,
+    x: (clientX - left - width / 2) / scale / spread + FIELD.width / 2,
     y: (clientY - top - height / 2) / scale + FIELD.height / 2,
   }
 }

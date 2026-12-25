@@ -19,6 +19,8 @@ const ROOFS: [number, number, number, string][] = [
 ]
 const FAR_FOOT = 200
 const HEDGE_FOOT = 280
+/** How wide the houses on both sides are; the washing lines hang between them. */
+const HOUSE = 88
 const LINE_FROM = 88
 const LINE_TO = 392
 
@@ -35,22 +37,25 @@ export function lineAt({ y, sag }: { y: number; sag: number }, x: number) {
   return y + Math.round(Math.sin(((x - LINE_FROM) / (LINE_TO - LINE_FROM)) * Math.PI) * sag)
 }
 
-function drawSky(paint: Paint) {
+function drawSky(paint: Paint, spread: number) {
   const bands = ['#4fa8e8', '#66b6ee', '#7dc4f2', '#96d1f5', '#b0ddf6', '#cbe8f4']
-  bands.forEach((colour, band) => paint(0, band * 32, 480, 33, colour))
-  for (const [x, y, width] of [
+  bands.forEach((colour, band) => paint(0, band * 32, 480 * spread, 33, colour))
+  for (const [ruledX, y, width] of [
     [40, 40, 64],
     [214, 24, 52],
     [376, 46, 70],
   ]) {
+    const x = Math.round(ruledX * spread)
     paint(x, y, width, 8, '#ffffff')
     paint(x + 8, y - 6, width - 22, 8, '#ffffff')
     paint(x + 4, y + 6, width - 4, 3, '#d4e8f8')
   }
 }
 
-function drawRoofs(paint: Paint) {
-  for (const [x, width, height, colour] of ROOFS) {
+function drawRoofs(paint: Paint, spread: number) {
+  for (const [ruledX, ruledWidth, height, colour] of ROOFS) {
+    const x = Math.round(ruledX * spread)
+    const width = Math.round((ruledX + ruledWidth) * spread) - x
     paint(x, FAR_FOOT - height, width, height + 64, colour)
     paint(x, FAR_FOOT - height, width, 3, shade(colour, 0.3))
     for (let column = 8; column < width - 8; column += 12) {
@@ -77,7 +82,7 @@ function drawWindow(paint: Paint, x: number, y: number) {
 }
 
 function drawHouse(paint: Paint, x: number, colour: string, right: boolean) {
-  const width = 88
+  const width = HOUSE
   const eaves = right ? 6 : 0
   paint(x, 92, width, 190, INK)
   paint(x + (right ? 2 : 0), 94, width - 2, 188, colour)
@@ -95,12 +100,19 @@ function drawHouse(paint: Paint, x: number, colour: string, right: boolean) {
   }
 }
 
-function drawLine(paint: Paint, line: { y: number; sag: number }, laundry: Laundry[]) {
-  for (let x = LINE_FROM; x < LINE_TO; x += 2) {
-    paint(x, lineAt(line, x), 2, 2, ROPE)
+function drawLine(
+  paint: Paint,
+  line: { y: number; sag: number },
+  laundry: Laundry[],
+  spread: number,
+) {
+  // Around the middle, so that the lines reach the houses on both sides.
+  for (let x = HOUSE; x < 480 * spread - HOUSE; x += 2) {
+    paint(x, lineAt(line, x / spread), 2, 2, ROPE)
   }
-  for (const [x, colour, width, height] of laundry) {
-    const y = lineAt(line, x) + 1
+  for (const [ruledX, colour, width, height] of laundry) {
+    const x = Math.round(ruledX * spread)
+    const y = lineAt(line, ruledX) + 1
     paint(x, y, width, height, INK)
     paint(x + 1, y, width - 2, height - 1, colour)
     paint(x + 1, y, width - 2, 3, shade(colour, 0.4))
@@ -109,18 +121,18 @@ function drawLine(paint: Paint, line: { y: number; sag: number }, laundry: Laund
   }
 }
 
-function drawGarden(paint: Paint) {
-  for (let x = 0; x < 480; x += 20) {
+function drawGarden(paint: Paint, spread: number) {
+  for (let x = 0; x < 480 * spread; x += 20) {
     const higher = (x * 7) % 13
     const top = 246 - higher
     paint(x, top, 21, HEDGE_FOOT - top, INK)
     paint(x + 1, top + 2, 19, HEDGE_FOOT - top, '#1f7a44')
     paint(x + 3, top + 4, 9, 4, '#3faa5a')
   }
-  paint(0, 272, 480, 88, '#4fae52')
-  for (let blade = 0; blade < 90; blade += 1) {
+  paint(0, 272, 480 * spread, 88, '#4fae52')
+  for (let blade = 0; blade < 90 * spread; blade += 1) {
     const colour = blade % 3 ? '#3f9a46' : '#7ad06a'
-    paint((blade * 97) % 480, 276 + ((blade * 41) % 82), 3, 2, colour)
+    paint((blade * 97) % (480 * spread), 276 + ((blade * 41) % 82), 3, 2, colour)
   }
 }
 
@@ -163,12 +175,16 @@ export function drawBasket(paint: Paint) {
   paint(-26, 1, 52, 4, WOOD)
 }
 
-/** Everything in the yard that does not move, with or without the laundry on the lines. */
-export function drawYard(paint: Paint, emptyLines = false) {
-  drawSky(paint)
-  drawRoofs(paint)
+/**
+ * Everything in the yard that does not move, with or without the laundry on the lines.
+ *
+ * @param spread how much wider than in the rules it is painted, with everything in its own shape
+ */
+export function drawYard(paint: Paint, emptyLines = false, spread = 1) {
+  drawSky(paint, spread)
+  drawRoofs(paint, spread)
   drawHouse(paint, 0, '#d88a5a', false)
-  drawHouse(paint, 392, '#d8b05a', true)
+  drawHouse(paint, 480 * spread - HOUSE, '#d8b05a', true)
   const [upper, lower] = LINES
   drawLine(
     paint,
@@ -180,6 +196,7 @@ export function drawYard(paint: Paint, emptyLines = false) {
           [196, '#ffb84a', 26, 28],
           [232, '#7ad0c0', 26, 28],
         ],
+    spread,
   )
   drawLine(
     paint,
@@ -190,7 +207,8 @@ export function drawYard(paint: Paint, emptyLines = false) {
           [150, '#c89aff', 30, 30],
           [286, '#ff9aaa', 44, 26],
         ],
+    spread,
   )
-  drawGarden(paint)
+  drawGarden(paint, spread)
   drawWashingMachine(paint)
 }

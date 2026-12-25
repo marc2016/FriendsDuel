@@ -93,6 +93,45 @@ test('the full screen stays for the next game and ends with the evening', async 
   await expect.poll(() => browserIsFull(pc), { timeout: 30_000 }).toBe(false)
 })
 
+// The box of a field of play and how much of the wall it takes from side to side (issue 344).
+const fieldTaken = (page: Page, field: string) =>
+  page
+    .locator(field)
+    .first()
+    .evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect()
+      return { ratio: width / height, part: width / window.innerWidth }
+    })
+
+for (const { game, field } of [
+  { game: 'Versteckspiel', field: '.field-wide' },
+  { game: 'Nacht im Museum', field: '.field-wide' },
+  { game: 'Turmverteidigung', field: '.studio-field' },
+  { game: 'Alien-Alarm', field: '.field-spread' },
+  { game: 'Sockenjagd', field: '.field-spread' },
+  { game: 'Pixel-Schlangen', field: '.snake-arena' },
+]) {
+  test(`${game} goes over the width of a PC in full screen`, async ({ browser }) => {
+    test.slow()
+    const screen = { viewport: { width: 1440, height: 810 } }
+    const anna = await phone(browser, screen)
+    const ben = await phone(browser, screen)
+    await evening(anna, ben, [game])
+    await expect(wallOf(anna)).toBeVisible()
+    await expect(wallOf(ben)).toBeVisible()
+    // Who seeks in Versteckspiel sees only a map at first, so the screen with the field counts.
+    await expect
+      .poll(async () => (await anna.locator(field).count()) + (await ben.locator(field).count()))
+      .toBeGreaterThan(0)
+    const pc = (await anna.locator(field).count()) > 0 ? anna : ben
+    await enter(pc)
+
+    await expect.poll(async () => (await fieldTaken(pc, field)).part).toBeGreaterThan(0.75)
+    await expect.poll(async () => (await fieldTaken(pc, field)).ratio).toBeGreaterThan(2)
+    await expect.poll(() => tooLong(pc)).toBeLessThanOrEqual(0)
+  })
+}
+
 async function skipRound(admin: Page) {
   await admin.getByRole('button', { name: 'Admin-Menü' }).click()
   await admin.getByRole('button', { name: 'Runde überspringen' }).click()

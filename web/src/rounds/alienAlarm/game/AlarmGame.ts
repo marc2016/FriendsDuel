@@ -23,6 +23,7 @@ import {
 import type { Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { FIGURE, drawWalker } from '@/looks/hideAndSeekWorld/walkerArt'
 import { liftedNames } from '@/rounds/moving/names'
+import { spreadIn, spreadOut } from '@/rounds/moving/spread'
 import {
   paintTexture,
   phaserPicture,
@@ -76,6 +77,8 @@ type ShownDefender = {
 }
 
 class AlarmScene extends Phaser.Scene {
+  private spread = 1
+  private moon!: Phaser.GameObjects.Image
   private readonly aliens = new Map<number, ShownAlien>()
   private readonly defenders = new Map<string, ShownDefender>()
   private readonly gates: Phaser.GameObjects.Image[] = []
@@ -98,10 +101,9 @@ class AlarmScene extends Phaser.Scene {
   }
 
   create() {
-    this.texture('moon', FIELD.width, FIELD.height, 0, 0, (paint) => drawMoon(paint, FIELD, MIDDLE))
-    this.add
-      .image(0, 0, 'moon')
-      .setOrigin(0)
+    this.moon = this.add
+      .image(MIDDLE.x, 0, this.moonTexture())
+      .setOrigin(0.5, 0)
       .setDepth(FLAT - 1)
     this.standing('reactor', REACTOR, drawReactor)
     this.standing('crystal', CRYSTAL, (paint) => CRYSTAL.draw(paint, P.full, 0))
@@ -120,9 +122,31 @@ class AlarmScene extends Phaser.Scene {
     const camera = this.cameras.main
     const { width, height } = this.scale
     camera.setViewport(0, 0, width, height)
-    camera.setZoom(Math.min(width / FIELD.width, height / FIELD.height))
+    const spread = spreadIn({ width, height }, FIELD)
+    camera.setZoom(Math.min(width / (FIELD.width * spread), height / FIELD.height))
     camera.centerOn(FIELD.width / 2, FIELD.height / 2)
     this.sidesFor = ''
+    this.watch.isSpread(spread)
+    if (spread !== this.spread) {
+      const before = this.moon.texture.key
+      this.spread = spread
+      this.moon.setTexture(this.moonTexture())
+      this.textures.remove(before)
+    }
+  }
+
+  /** From left to right on the spread field; from top to bottom it is as in the rules. */
+  private across(x: number) {
+    return spreadOut(x, this.spread, FIELD)
+  }
+
+  private moonTexture() {
+    const { spread } = this
+    const name = `moon ${spread}`
+    this.texture(name, Math.round(FIELD.width * spread), FIELD.height, 0, 0, (paint) =>
+      drawMoon(paint, FIELD, MIDDLE, spread),
+    )
+    return name
   }
 
   update() {
@@ -206,12 +230,13 @@ class AlarmScene extends Phaser.Scene {
       for (let edge = section.from + 4; edge < section.to - 4; edge += SIDE_STEP) {
         const { x, y } = edgePlace(edge)
         const upright = x === 0 || x === FIELD.width
-        const left = x === FIELD.width ? x - thick : x
+        const wide = 6 * this.spread
+        const left = this.across(x) - (x === FIELD.width ? thick : 0)
         const top = y === FIELD.height ? y - thick : y
         if (upright) {
           this.sides.fillRect(left, y - 3, thick, 6)
         } else {
-          this.sides.fillRect(x - 3, top, 6, thick)
+          this.sides.fillRect(this.across(x) - wide / 2, top, wide, thick)
         }
       }
       const middle = edgePlace(Math.round((section.from + section.to) / 2))
@@ -235,7 +260,7 @@ class AlarmScene extends Phaser.Scene {
       }
       crystal.setScale(text.scale * 0.75)
       const width = text.displayWidth + crystal.displayWidth
-      const { x, y } = sideNamePlace(place, width)
+      const { x, y } = sideNamePlace(place, width, this.spread)
       text.setPosition(x - crystal.displayWidth / 2, y)
       crystal.setPosition(x + text.displayWidth / 2, y)
     }
@@ -258,7 +283,10 @@ class AlarmScene extends Phaser.Scene {
         const upper = Math.min(FIELD.height - 4, Math.max(GATE.height + 4, y + GATE.height / 2))
         image
           .setTexture(name)
-          .setPosition(Math.min(FIELD.width - 16, Math.max(16, x)), upper)
+          .setPosition(
+            Math.min(this.across(FIELD.width) - 16, Math.max(this.across(0) + 16, this.across(x))),
+            upper,
+          )
           .setDepth(FLAT + 1)
       }
     })
@@ -287,7 +315,8 @@ class AlarmScene extends Phaser.Scene {
       }
     }
     for (const defender of defenders) {
-      const { nickname, x, y } = defender
+      const { nickname, y } = defender
+      const x = this.across(defender.x)
       const mine = nickname === this.watch.me()
       const shown = this.defenders.get(nickname) ?? this.newDefender(defender, mine)
       if (!shown) {
@@ -296,10 +325,12 @@ class AlarmScene extends Phaser.Scene {
       const wanted = (defender.angle * Math.PI) / 180
       const turn = Math.atan2(Math.sin(wanted - shown.angle), Math.cos(wanted - shown.angle))
       shown.angle += turn * (mine ? 1 : Math.min(1, millis / TURN_MILLIS))
-      const upwards = Math.sin(shown.angle) < -0.5
+      const pointed = this.pointed(shown.angle)
+      const upwards = Math.sin(pointed) < -0.5
       shown.gun
-        .setRotation(shown.angle)
-        .setFlipY(Math.cos(shown.angle) < 0)
+        .setPosition(x, y - LASER_HEIGHT)
+        .setRotation(pointed)
+        .setFlipY(Math.cos(pointed) < 0)
         .setDepth(y + (upwards ? -0.5 : 0.5))
         .setTint(numberOf(defender.jammed ? P.night : defender.hot ? P.empty : P.white))
       shown.image.setPosition(x, y).setDepth(y)
@@ -309,9 +340,14 @@ class AlarmScene extends Phaser.Scene {
     }
   }
 
+  /** Which way an angle of the rules points on the spread field. */
+  private pointed(angle: number) {
+    return Math.atan2(Math.sin(angle), Math.cos(angle) * this.spread)
+  }
+
   /** Names that would cover each other, on the station or at the edge, go above each other. */
   private spreadNames() {
-    this.defenders.forEach(({ name, image }) => name.setY(image.y - NAME_ABOVE))
+    this.defenders.forEach(({ name, image }) => name.setPosition(image.x, image.y - NAME_ABOVE))
     const names = [
       ...[...this.defenders.values()].map(({ name }) => ({ name, crystal: undefined })),
       ...this.sideNames.map(({ text, crystal }) => ({ name: text, crystal })),
@@ -372,9 +408,11 @@ class AlarmScene extends Phaser.Scene {
     if (!defender.shoots || !shown || !this.watch.isPlayed()) {
       return undefined
     }
-    const end = laserEnd(defender, (shown.angle * 180) / Math.PI, aliens)
-    const fromX = defender.x + Math.cos(shown.angle) * GUN_LENGTH
-    const fromY = defender.y - LASER_HEIGHT + Math.sin(shown.angle) * GUN_LENGTH
+    const ruled = laserEnd(defender, (shown.angle * 180) / Math.PI, aliens)
+    const end = { ...ruled, x: this.across(ruled.x) }
+    const pointed = this.pointed(shown.angle)
+    const fromX = this.across(defender.x) + Math.cos(pointed) * GUN_LENGTH
+    const fromY = defender.y - LASER_HEIGHT + Math.sin(pointed) * GUN_LENGTH
     const colour = numberOf(LASERS[this.watch.defendingTeam()])
     const flicker = Math.floor(now / 50) % 2
     this.front.lineStyle(8, colour, 0.25 + flicker * 0.1).lineBetween(fromX, fromY, end.x, end.y)
@@ -407,7 +445,7 @@ class AlarmScene extends Phaser.Scene {
         this.front
           .fillStyle(numberOf(spark % 2 ? P.spark : P.white), 1)
           .fillRect(
-            x + Math.cos(angle) * far - 2,
+            this.across(x) + Math.cos(angle) * far - 2,
             y - LASER_HEIGHT + Math.sin(angle) * far - 2,
             4,
             4,
@@ -427,7 +465,8 @@ class AlarmScene extends Phaser.Scene {
     }
     const fast = this.watch.fastColours()
     const seesGhosts = this.watch.seesGhosts()
-    for (const { id, kind, colour, x, y, health, hidden } of aliens) {
+    for (const { id, kind, colour, x: ruled, y, health, hidden } of aliens) {
+      const x = this.across(ruled)
       const plain = attackerColour(colour)
       const picture = Math.floor(now / WALK_MILLIS + id / 2) % 2 === 0 ? 0 : 1
       const texture = this.alienTexture(kind, plain, picture)
@@ -500,7 +539,7 @@ class AlarmScene extends Phaser.Scene {
         this.front
           .fillStyle(numberOf(arrived ? P.empty : spark % 2 ? attackerColour(colour) : P.white), 1)
           .fillRect(
-            x + Math.cos(angle) * far - size / 2,
+            this.across(x) + Math.cos(angle) * far - size / 2,
             y + Math.sin(angle) * far - size / 2,
             size,
             size,
@@ -511,7 +550,7 @@ class AlarmScene extends Phaser.Scene {
     if (wave < 1) {
       this.front
         .lineStyle(10 * (1 - wave) + 2, numberOf(P.full), 1 - wave)
-        .strokeEllipse(MIDDLE.x, MIDDLE.y, 180 + wave * 460, 130 + wave * 340)
+        .strokeEllipse(MIDDLE.x, MIDDLE.y, (180 + wave * 460) * this.spread, 130 + wave * 340)
     }
   }
 }

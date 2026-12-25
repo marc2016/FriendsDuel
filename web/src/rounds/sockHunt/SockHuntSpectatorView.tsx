@@ -45,8 +45,8 @@ export function SockHuntSpectatorView({ content, signalAt }: SpectatorViewProps)
         )}
         {over && resultText(view.roundPoints ?? {})}
       </h2>
-      <div className="min-h-0 w-full flex-1">
-        <SockField watch={watch} className="mx-auto aspect-4/3 h-full max-w-full" />
+      <div className="min-h-0 w-full flex-1 [container-type:size]">
+        <SockField watch={watch} className="spread-on-tv mx-auto h-full" />
       </div>
       {over && <HuntResults view={view} large />}
     </div>

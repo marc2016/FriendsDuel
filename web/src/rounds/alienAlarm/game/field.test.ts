@@ -24,6 +24,7 @@ describe('the field of the alien alarm', () => {
     expect(sideNamePlace({ x: 480, y: 180 }, 60)).toEqual({ x: 438, y: 180 })
     expect(sideNamePlace({ x: 480, y: 180 }, 190)).toEqual({ x: 373, y: 108 })
     expect(sideNamePlace({ x: 240, y: 0 }, 190)).toEqual({ x: 240, y: 18 })
+    expect(sideNamePlace({ x: 480, y: 180 }, 60, 1.5)).toEqual({ x: 558, y: 180 })
   })
 
   it('counts on past the corner where the edge begins', () => {
@@ -66,5 +67,12 @@ describe('the field of the alien alarm', () => {
 
     expect(fieldPoint(element, 10, 120)).toEqual({ x: 0, y: 0 })
     expect(fieldPoint(element, 490, 480)).toEqual({ x: 240, y: 180 })
+  })
+
+  it('finds the place of the rules under a finger on a field that is spread over the width', () => {
+    const element = { left: 0, top: 0, width: 1440, height: 720 }
+
+    expect(fieldPoint(element, 0, 0)).toEqual({ x: 0, y: 0 })
+    expect(fieldPoint(element, 1080, 360)).toEqual({ x: 360, y: 180 })
   })
 })

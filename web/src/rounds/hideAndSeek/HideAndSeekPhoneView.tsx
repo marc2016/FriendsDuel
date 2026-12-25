@@ -68,7 +68,7 @@ export function HideAndSeekPhoneView({ content, allowedActions, act, problem }: 
     <div className="flex flex-col gap-2">
       <Headline view={view} watch={watch} found={mine?.found ?? false} />
       <div
-        className="studio-field relative max-md:h-[clamp(11rem,100svh-31rem,25rem)] md:aspect-video"
+        className="studio-field field-wide relative max-md:h-[clamp(11rem,100svh-31rem,25rem)] md:aspect-video"
         style={fieldSize(16 / 9, 5)}
       >
         <WorldWindows
@@ -273,7 +273,7 @@ function Reveal({ view, watch }: { view: HideAndSeekView; watch: Watch }) {
     <>
       <Line strong>{revealText(view) || 'Licht an!'}</Line>
       <div
-        className="studio-field relative aspect-square md:aspect-video"
+        className="studio-field field-wide relative aspect-square md:aspect-video"
         style={fieldSize(16 / 9, 10)}
       >
         <WorldWindows

@@ -66,7 +66,7 @@ export function AlienAlarmPhoneView({ content, allowedActions, act, problem }: P
         hasSent={hasSent}
         watch={watch}
       />
-      <div className="studio-field aspect-4/3" style={fieldSize(4 / 3, 5)}>
+      <div className="studio-field field-spread aspect-4/3" style={fieldSize(4 / 3, 5)}>
         <AlarmField
           watch={watch}
           label="Die Raumstation auf dem Mond"

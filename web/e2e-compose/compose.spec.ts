@@ -129,6 +129,27 @@ test('after a restart of only the web container the phones are back in the same 
   }
 })
 
+test('the app is delivered with headers that lock out foreign content, and needs none itself', async ({
+  page,
+  request,
+}) => {
+  for (const address of ['/', '/r/ABCDE', '/favicon.svg']) {
+    const headers = (await request.get(address)).headers()
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'")
+    expect(headers['x-content-type-options']).toBe('nosniff')
+    expect(headers['referrer-policy']).toBe('same-origin')
+  }
+  const refused: string[] = []
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy')) refused.push(message.text())
+  })
+
+  await openRoom(page, 'Anna', 'Rot')
+
+  await expect(playersIn(page, 'Rot')).toHaveText(['Anna'])
+  expect(refused).toEqual([])
+})
+
 test('two browsers play a poster over the one address until it resolves unsolved, with the poster images coming from the web container', async ({
   browser,
   request,

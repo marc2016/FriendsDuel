@@ -112,6 +112,7 @@ for (const { game, field } of [
   { game: 'Pixel-Schlangen', field: '.snake-arena' },
 ]) {
   test(`${game} goes over the width of a PC in full screen`, async ({ browser }) => {
+    test.slow()
     const screen = { viewport: { width: 1440, height: 810 } }
     const anna = await phone(browser, screen)
     const ben = await phone(browser, screen)

@@ -54,9 +54,15 @@ function standingsOn(page: Page) {
   return page.getByRole('list', { name: 'Spieler' })
 }
 
+// By the exact name, because a term can hold it too, like Iris Berben for Ben.
+function rowOf(page: Page, nickname: string) {
+  return standingsOn(page)
+    .getByRole('listitem')
+    .filter({ has: page.getByText(nickname, { exact: true }) })
+}
+
 async function termOf(page: Page, nickname: string) {
-  const row = standingsOn(page).getByRole('listitem').filter({ hasText: nickname })
-  return (await row.getByTestId('term').textContent())!
+  return (await rowOf(page, nickname).getByTestId('term').textContent())!
 }
 
 function itemsOf(page: Page, list: string) {
@@ -157,9 +163,7 @@ test('three phones without a main screen ask, vote and guess in a round of Who a
   expect(received.ben.strings).not.toContain(terms.ben)
   await guess(ben, terms.ben)
   for (const page of [anna, ben, carla]) {
-    await expect(standingsOn(page).getByRole('listitem').filter({ hasText: 'Ben' })).toContainText(
-      `${terms.ben}erraten · 20 Punkte`,
-    )
+    await expect(rowOf(page, 'Ben')).toContainText(`${terms.ben}erraten · 20 Punkte`)
   }
 
   await expect(anna.getByRole('heading', { name: 'Anna ist am Zug' })).toBeVisible()

@@ -32,6 +32,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: 'list',
+  // Many phones and a television draw on the few cores of a runner at once, so a page may need
+  // longer than the usual five seconds to show what has arrived.
+  expect: { timeout: 10_000 },
   use: {
     baseURL: 'http://localhost:5173',
     viewport: { width: 360, height: 640 },

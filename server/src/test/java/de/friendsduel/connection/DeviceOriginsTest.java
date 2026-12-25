@@ -9,6 +9,9 @@ import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.socket.WebSocketSession;
 
@@ -54,6 +57,18 @@ class DeviceOriginsTest {
     assertThat(origins.of(connectionForwarding("192.0.2.66, " + DEVICE + ", 172.20.0.1", web)))
         .isEqualTo(DEVICE);
     assertThat(origins.of(connectionForwarding(DEVICE, web))).isEqualTo(DEVICE);
+  }
+
+  @Test
+  @ExtendWith(OutputCaptureExtension.class)
+  void aProxyInFrontThatIsNotConfiguredIsWarnedAboutOnce(CapturedOutput log) throws Exception {
+    InetAddress web = InetAddress.getByName("172.20.0.3");
+    var origins = new DeviceOrigins("web", 0, name -> new InetAddress[] {web});
+
+    origins.of(connectionForwarding(DEVICE + ", 172.20.0.1", web));
+    origins.of(connectionForwarding(DEVICE + ", 172.20.0.1", web));
+
+    assertThat(log.getOut()).containsOnlyOnce("FRIENDSDUEL_PROXIES_IN_FRONT");
   }
 
   @Test

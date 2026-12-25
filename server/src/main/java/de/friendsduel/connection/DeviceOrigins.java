@@ -6,7 +6,10 @@ import java.net.UnknownHostException;
 import java.util.Arrays;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -19,11 +22,15 @@ class DeviceOrigins {
     InetAddress[] addressesOf(String host) throws UnknownHostException;
   }
 
+  private static final Logger LOG = LoggerFactory.getLogger(DeviceOrigins.class);
   private static final Pattern IPV6 = Pattern.compile("[0-9a-fA-F.]*:[0-9a-fA-F:.]*");
+  private static final Pattern PRIVATE_IPV4 =
+      Pattern.compile("127\\.|10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.");
   private static final int BYTES_OF_IPV6_NETWORK = 8;
 
   private final String trustedProxy;
   private final int proxiesInFront;
+  private final AtomicBoolean warned = new AtomicBoolean();
   private final HostResolver resolver;
 
   @Autowired
@@ -49,10 +56,19 @@ class DeviceOrigins {
   String of(WebSocketSession session) {
     InetSocketAddress peer = session.getRemoteAddress();
     List<String> forwarded = session.getHandshakeHeaders().getValuesAsList("X-Forwarded-For");
-    return networkOf(
-        forwarded.isEmpty() || !isTrustedProxy(peer.getAddress())
-            ? peer.getHostString()
-            : forwarded.get(Math.max(0, forwarded.size() - 1 - proxiesInFront)));
+    if (forwarded.isEmpty() || !isTrustedProxy(peer.getAddress())) {
+      return networkOf(peer.getHostString());
+    }
+    String device = forwarded.get(Math.max(0, forwarded.size() - 1 - proxiesInFront));
+    if (forwarded.size() > 1 + proxiesInFront
+        && PRIVATE_IPV4.matcher(device).lookingAt()
+        && !warned.getAndSet(true)) {
+      LOG.warn(
+          "Visitors seem to come through a further proxy at {}, so they all count as one device."
+              + " Set FRIENDSDUEL_PROXIES_IN_FRONT to the number of proxies in front.",
+          device);
+    }
+    return networkOf(device);
   }
 
   // A connection to the internet usually comes with a whole /64 network of IPv6 addresses, so

@@ -23,6 +23,7 @@ import {
   roomCode,
   roundStartBandOf,
   roundStartBandPlayed,
+  startRoundAndWatchBand,
   scoreboardOf,
   startEvening,
 } from './lobby'
@@ -122,20 +123,26 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expectTextContrastOfAtLeast4_5(screen)
 
   await addTestRound(anna, 30)
-  await startEvening(anna)
-  // Watched from the click on, so that measuring the band cannot make the wait miss its two seconds.
-  const bandPlayed = roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
-  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
-  // The camera still moves closer, so both are measured in the same frame.
-  await expect
-    .poll(() =>
-      roundStartBandOf(screen).evaluate((band) => {
+  // Measured from before the start on, because the band stands for two seconds only. The camera
+  // still moves closer, so both are measured in the same frame.
+  const [bandReachesIntoRound] = await Promise.all([
+    roundStartBandOf(screen).evaluate(
+      async (band) => {
+        await Promise.all(band.getAnimations().map((popping) => popping.finished))
         const roundView = document.querySelector('[data-testid="round-view"]')!
         return band.getBoundingClientRect().bottom - roundView.getBoundingClientRect().top
-      }),
-    )
-    .toBeLessThanOrEqual(0)
-  await bandPlayed
+      },
+      undefined,
+      { timeout: 30_000 },
+    ),
+    startRoundAndWatchBand(
+      () => startEvening(anna),
+      { number: 1, count: 1 },
+      { Fernseher: screen },
+    ),
+  ])
+  expect(bandReachesIntoRound).toBeLessThanOrEqual(0)
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
   const roundView = (await screen.getByTestId('round-view').boundingBox())!
@@ -191,8 +198,11 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
   await watch(screen, anna)
   await addTestRound(anna, 30)
 
-  await startEvening(anna)
-  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => startEvening(anna),
+    { number: 1, count: 1 },
+    { Fernseher: screen },
+  )
 
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(playersIn(screen, 'Rot')).toHaveText(red)
@@ -859,8 +869,11 @@ test('the wall of a 1920 × 1080 television shows the second of five rounds and 
   }
   await startEvening(anna)
   await ben.getByRole('button', { name: 'Buzzer' }).click()
-  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  await roundStartBandPlayed({ number: 2, count: 5 }, { Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => anna.getByRole('button', { name: 'Nächste Runde starten' }).click(),
+    { number: 2, count: 5 },
+    { Fernseher: screen },
+  )
 
   const bar = screen.getByTestId('broadcast-bar')
   const head = screen.getByTestId('round-head')
@@ -891,8 +904,11 @@ test('the head bar of a 1920 × 1080 television with twelve players, eight of th
   await watch(screen, anna)
   await addTestRound(anna, 30)
 
-  await startEvening(anna)
-  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
+  await startRoundAndWatchBand(
+    () => startEvening(anna),
+    { number: 1, count: 1 },
+    { Fernseher: screen },
+  )
 
   const bar = screen.getByTestId('broadcast-bar')
   await expect(

@@ -23,6 +23,11 @@ export function isShowMoment(message: ServerMessageUnion): message is ShowMoment
   return SHOW_MOMENT_TYPES.has(message.type)
 }
 
+/** Whether the moment belongs to the course of the evening, not to the type of the round. */
+export function isMomentOfTheShow(moment: ShowMoment) {
+  return moment.type !== 'roundEffect'
+}
+
 export type NumberedShowMoment = { id: number; moment: ShowMoment }
 
 export const ShowMomentsContext = createContext<NumberedShowMoment[]>([])

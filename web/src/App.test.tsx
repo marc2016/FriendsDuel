@@ -2164,6 +2164,19 @@ describe('App', () => {
     expect(screen.getByTestId('round-start-band')).toHaveTextContent('RUNDE 1 von 1')
   })
 
+  it('announces the round with a band even when the next view arrives before a slow device has drawn the start', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    act(() => {
+      FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN)
+      FakeWebSocket.latest.receive({ type: 'roundStarted', number: 1, count: 1 })
+      FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN)
+    })
+
+    expect(screen.getByTestId('round-start-band')).toHaveTextContent('RUNDE 1 von 1')
+  })
+
   it('shows no band of the round start when the page is loaded again during the round', () => {
     render(<App />)
 

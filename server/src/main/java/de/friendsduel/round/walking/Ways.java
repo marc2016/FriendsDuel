@@ -18,12 +18,18 @@ public final class Ways {
   private static final int STRAIGHT = 10;
   private static final int DIAGONAL = 14;
   private static final int UNREACHABLE = Integer.MAX_VALUE;
+  private static final int BETWEEN_CHECKS = 2;
   private static final int CELLS_AHEAD = 6;
   private static final int MOST_GOALS_KEPT = 200;
+
+  // A walker stands up to a rounding error beside the middle of a cell. Without this gap to the
+  // blocks it would catch on their corners.
+  private static final int GAP = 1;
 
   private final int columns;
   private final int rows;
   private final boolean[] free;
+  private final WorldMap map;
   private final Map<Integer, int[]> distancesByGoal =
       Collections.synchronizedMap(
           new LinkedHashMap<>(16, 0.75f, true) {
@@ -34,26 +40,31 @@ public final class Ways {
           });
 
   public Ways(WorldMap map) {
+    this.map = map;
     columns = map.width() / CELL;
     rows = map.height() / CELL;
     free = new boolean[columns * rows];
     for (int cell = 0; cell < free.length; cell++) {
-      free[cell] = canStandAt(middleX(cell), middleY(cell), map);
+      free[cell] = canStandAt(middleX(cell), middleY(cell), GAP);
     }
   }
 
-  private static boolean canStandAt(int x, int y, WorldMap map) {
+  private boolean canStandAt(double x, double y, int gap) {
     WorldEdge edge = map.edge();
+    double left = x - Walker.HALF_WIDTH - gap;
+    double right = x + Walker.HALF_WIDTH + gap;
+    double top = y - Walker.DEPTH - gap;
+    double bottom = y + gap;
     return x - Walker.HALF_WIDTH >= edge.left()
         && x + Walker.HALF_WIDTH <= map.width() - edge.right()
         && y - Walker.DEPTH >= edge.top()
         && y <= map.height() - edge.bottom()
         && map.blocks().stream()
             .noneMatch(block ->
-                x + Walker.HALF_WIDTH > block.x()
-                    && x - Walker.HALF_WIDTH < block.x() + block.width()
-                    && y > block.y()
-                    && y - Walker.DEPTH < block.y() + block.height());
+                right > block.x()
+                    && left < block.x() + block.width()
+                    && bottom > block.y()
+                    && top < block.y() + block.height());
   }
 
   /** The middle of the cell around this place, if a figure can stand there. */
@@ -72,9 +83,10 @@ public final class Ways {
     if (cell == goalCell || distances[cell] == UNREACHABLE) {
       return goal;
     }
-    int ahead = closerThan(cell, distances);
-    int best = ahead;
-    for (int count = 1; count < CELLS_AHEAD && ahead != goalCell; count++) {
+    // From the middle of its own cell a walker reaches every cell next to it.
+    int best = cell;
+    int ahead = cell;
+    for (int count = 0; count < CELLS_AHEAD && ahead != goalCell; count++) {
       ahead = closerThan(ahead, distances);
       if (!isStraightWayFree(from, ahead)) {
         break;
@@ -159,9 +171,9 @@ public final class Ways {
   private boolean isStraightWayFree(Walker from, int cell) {
     double byX = middleX(cell) - from.x();
     double byY = middleY(cell) - from.y();
-    int parts = (int) Math.ceil(Math.hypot(byX, byY) / (CELL / 2.0));
+    int parts = (int) Math.ceil(Math.hypot(byX, byY) / BETWEEN_CHECKS);
     for (int part = 1; part < parts; part++) {
-      if (!free[cellAt(from.x() + byX * part / parts, from.y() + byY * part / parts)]) {
+      if (!canStandAt(from.x() + byX * part / parts, from.y() + byY * part / parts, 0)) {
         return false;
       }
     }

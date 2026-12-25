@@ -69,6 +69,8 @@ class ShowPaceAcceptanceTest {
           .isEqualTo(seconds(30));
 
       anna.actInRound("ANSWER", "100", null);
+      // The answers are uncovered in the order in which they arrived.
+      viewWhere(anna, view -> !contentIn(view).path("estimated").isEmpty());
       carla.actInRound("ANSWER", "200", null);
       JsonNode suspense = viewWhere(anna, view -> !contentIn(view).path("suspense").isNull());
       JsonNode uncovered = contentIn(suspense).get("suspense");

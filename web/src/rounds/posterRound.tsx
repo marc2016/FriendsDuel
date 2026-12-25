@@ -359,7 +359,9 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
               <span>{posterName(poster)}</span> · <span>{roundScores(poster)}</span>
             </p>
             {!poster.solution && (
-              <p className="text-xl font-extrabold">{poster.pointsNow} Punkte</p>
+              <p className="shrink-0 text-xl font-extrabold whitespace-nowrap">
+                {poster.pointsNow} Punkte
+              </p>
             )}
           </div>
           {poster.imageUrl && (

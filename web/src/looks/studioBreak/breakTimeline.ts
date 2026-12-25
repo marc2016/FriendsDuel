@@ -14,6 +14,9 @@ export function breakIn(match: MatchView | null | undefined): PauseView | undefi
   return pause && !pause.intro && !pause.standings && !match.lead ? pause : undefined
 }
 
+/** What the picture of a break has to know about its pause. */
+export type BreakPause = Pick<PauseView, 'since' | 'endsAt' | 'missingTeams'>
+
 type Times = Pick<PauseView, 'since' | 'endsAt'>
 
 function between0And1(share: number) {

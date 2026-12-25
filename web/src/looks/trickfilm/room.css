@@ -26,10 +26,6 @@
   overflow: hidden;
 }
 
-.break-picture:has(.soft-studio) {
-  overflow: hidden;
-}
-
 .soft-studio-layer {
   position: absolute;
   inset: 0;

@@ -2800,6 +2800,89 @@
   text-wrap: balance;
 }
 
+/* Beside the card of the next game the host does not only stand (issue 198): he comes over from the
+   sofas, which are to the left, and now and then takes a few steps under his bubble. */
+@media (prefers-reduced-motion: no-preference) and (width >= theme(--breakpoint-md)) {
+  :is(.studio-host, .own-studio-teams) > .speaking-host {
+    animation: host-comes-over 2.5s linear;
+  }
+
+  :is(.studio-host, .own-studio-teams) .speaking-host-figure {
+    animation: host-strolls 24s 2.5s linear infinite;
+  }
+
+  :is(.studio-host, .own-studio-teams) .speaking-host-figure > * {
+    animation:
+      host-steps 0.4s ease-in-out 6,
+      host-steps-while-strolling 24s 2.5s linear infinite;
+  }
+}
+
+@keyframes host-comes-over {
+  from {
+    transform: translateX(-18vw);
+  }
+}
+
+@keyframes host-steps {
+  50% {
+    transform: translateY(-5%);
+  }
+}
+
+/* One step takes 2.5 % of the 24 seconds; the steps match the ways of host-strolls. */
+@keyframes host-steps-while-strolling {
+  0%,
+  30%,
+  32.5%,
+  35%,
+  55%,
+  57.5%,
+  60%,
+  62.5%,
+  65%,
+  85%,
+  87.5%,
+  90%,
+  100% {
+    transform: none;
+  }
+
+  31.25%,
+  33.75%,
+  56.25%,
+  58.75%,
+  61.25%,
+  63.75%,
+  86.25%,
+  88.75% {
+    transform: translateY(-5%);
+  }
+}
+
+/* To the left, to the right and back to the middle, with a rest at each place. */
+@keyframes host-strolls {
+  0%,
+  30% {
+    transform: none;
+  }
+
+  35%,
+  55% {
+    transform: translateX(-60%);
+  }
+
+  65%,
+  85% {
+    transform: translateX(60%);
+  }
+
+  90%,
+  100% {
+    transform: none;
+  }
+}
+
 .own-studio-teams > .speaking-host {
   grid-area: 1 / 2;
   padding-inline: 0.75rem;
@@ -3718,7 +3801,30 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
 .break-picture {
   position: relative;
+  overflow: hidden;
   aspect-ratio: var(--view-width) / var(--view-height);
+}
+
+/* Goes close to a guest during an interview (issue 198): BreakScene moves and enlarges it. */
+.break-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .break-camera {
+    transition: transform 2s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+}
+
+.break-name-band {
+  align-self: flex-start;
+  margin-inline: 2rem;
+}
+
+.break-name-band[data-end] {
+  align-self: flex-end;
 }
 
 .break-canvas {
@@ -3866,16 +3972,20 @@ button:is(.vote-choice, .vote-back):focus-visible {
     translate: -50% 0;
   }
 
-  /* To the right of the host, who stands at 29 % of the picture. */
+  /* Beside the host, who walks from guest to guest; BreakScene knows the side. */
   .break-bubble {
     position: absolute;
     top: 60%;
-    left: 33.5%;
-    max-width: 62%;
+    max-width: 44%;
     margin: 0;
     padding: 0.8cqw 1.4cqw;
     font-size: max(1.25rem, 2.5cqw);
     line-height: 1.1;
+  }
+
+  /* Above the name band. */
+  .break-scene[data-close-up] .break-bubble {
+    top: 56%;
   }
 
   /* Above the heads while everyone walks past. */

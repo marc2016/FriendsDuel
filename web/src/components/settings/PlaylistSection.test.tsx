@@ -26,6 +26,7 @@ const guessingRound = {
   description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
   steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
   lineup: 'EVERYONE' as const,
+  level: 'BEGINNER' as const,
   minutes: 5,
   botsCanPlay: false,
   thinkingBotsCanPlay: false,
@@ -57,6 +58,7 @@ const lobbyWithPlaylist: RoomView = {
       description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
       steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
       lineup: 'EVERYONE' as const,
+      level: 'BEGINNER' as const,
       minutes: 5,
     },
   ],
@@ -232,6 +234,7 @@ describe('PlaylistSection', () => {
             description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
             steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
             lineup: 'EVERYONE' as const,
+            level: 'BEGINNER' as const,
             minutes: 5,
           },
         ],
@@ -258,6 +261,7 @@ describe('PlaylistSection', () => {
             description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
             steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
             lineup: 'EVERYONE' as const,
+            level: 'BEGINNER' as const,
             minutes: 5,
           },
         ],
@@ -301,6 +305,7 @@ describe('PlaylistSection', () => {
             description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
             steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
             lineup: 'EVERYONE' as const,
+            level: 'BEGINNER' as const,
             minutes: 5,
           },
           ...lobbyWithPlaylist.roundTypes,
@@ -308,6 +313,25 @@ describe('PlaylistSection', () => {
       },
     )
 
+    expect(offeredGames()).toEqual(['Testrunde'])
+  })
+
+  it('narrows the games to add down to one level and to a searched word', async () => {
+    const user = userEvent.setup()
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        roundTypes: [...lobbyWithPlaylist.roundTypes, { ...guessingRound, level: 'EXPERT' }],
+      },
+    )
+    expect(offeredGames()).toEqual(['Testrunde', 'Schätzrunde'])
+
+    await user.click(screen.getByRole('button', { name: 'Experte' }))
+    expect(offeredGames()).toEqual(['Schätzrunde'])
+
+    await user.click(screen.getByRole('button', { name: 'Alle' }))
+    await user.type(screen.getByRole('searchbox', { name: 'Spiel suchen' }), 'testr')
     expect(offeredGames()).toEqual(['Testrunde'])
   })
 

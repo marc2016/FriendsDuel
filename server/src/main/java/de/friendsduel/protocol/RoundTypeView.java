@@ -1,5 +1,6 @@
 package de.friendsduel.protocol;
 
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ public record RoundTypeView(
     List<String> steps,
     Lineup lineup,
     int minutes,
+    GameLevel level,
     Map<String, Object> defaultSettings,
     @Nullable Map<String, Object> settingsChoices,
     boolean offered,

@@ -2,6 +2,7 @@ import { useState, type DragEvent } from 'react'
 import { Badge } from '@/components/Badge'
 import { GameCard } from '@/components/GameCard'
 import { GameCover } from '@/components/GameCover'
+import { GameFilterBar } from '@/components/GameFilterBar'
 import { EntryLabel } from '@/components/Playlist'
 import { Button } from '@/components/ui/button'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -19,6 +20,7 @@ import {
   PREVIEW_EXPLANATIONS,
   PREVIEW_LABELS,
 } from '@/rounds/evening'
+import { matchesFilter, NO_FILTER } from '@/rounds/gameFilter'
 import { ROUND_TYPE_BLOCKS, type RoundSettings } from '@/rounds/roundTypes'
 import { Choice } from './Choice'
 import { GameChoiceSettings } from './GameChoiceSettings'
@@ -305,22 +307,27 @@ type GameLibraryProps = {
 }
 
 function GameLibrary({ roundTypes, onAdd }: GameLibraryProps) {
+  const [filter, setFilter] = useState(NO_FILTER)
+  const found = roundTypes.filter((roundType) => matchesFilter(roundType, filter))
   return (
-    <div role="group" aria-label="Spiele" className="grid grid-cols-1 gap-2">
-      {roundTypes.map((roundType) => (
-        <div
-          key={roundType.id}
-          draggable
-          onDragStart={(event) => {
-            event.dataTransfer.setData(GAME, roundType.id)
-            event.dataTransfer.effectAllowed = 'copy'
-          }}
-          className="cursor-grab"
-        >
-          <GameCard roundType={roundType} onAdd={() => onAdd(roundType.id)} className="h-full" />
-        </div>
-      ))}
-    </div>
+    <>
+      <GameFilterBar filter={filter} onFilter={setFilter} found={found.length} />
+      <div role="group" aria-label="Spiele" className="grid grid-cols-1 gap-2">
+        {found.map((roundType) => (
+          <div
+            key={roundType.id}
+            draggable
+            onDragStart={(event) => {
+              event.dataTransfer.setData(GAME, roundType.id)
+              event.dataTransfer.effectAllowed = 'copy'
+            }}
+            className="cursor-grab"
+          >
+            <GameCard roundType={roundType} onAdd={() => onAdd(roundType.id)} className="h-full" />
+          </div>
+        ))}
+      </div>
+    </>
   )
 }
 

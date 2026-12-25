@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { GameCover } from '@/components/GameCover'
 import { GameIcon } from '@/components/GameIcon'
+import { LevelBadge } from '@/components/LevelBadge'
 import { Button } from '@/components/ui/button'
 import type { RoundTypeView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
@@ -15,7 +16,7 @@ type GameCardProps = {
   className?: string
 }
 
-/** A game as a card: small cover, name, short description and facts line. */
+/** A game as a card: small cover, name, short description, facts line and level. */
 export function GameCard({ roundType, onAdd, children, className }: GameCardProps) {
   return (
     <article
@@ -36,6 +37,7 @@ export function GameCard({ roundType, onAdd, children, className }: GameCardProp
         </h3>
         <p className="text-sm">{roundType.description}</p>
         <p className="text-sm text-muted-foreground">{factsLine(roundType)}</p>
+        <LevelBadge level={roundType.level} />
         {children}
         {onAdd && (
           <Button

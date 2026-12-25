@@ -1,3 +1,4 @@
+import { spreadIn } from '../../moving/spread'
 import type { Sock, SockDistance } from '../../../generated/messages'
 
 export type Point = { x: number; y: number }
@@ -53,9 +54,10 @@ export function within({ x, y }: Point): Point {
 /** What part of the yard a picture shows, and how many of its pixels one of the yard takes. */
 export type Part = { left: number; top: number; scale: number }
 
-/** The whole yard in the middle of the picture. */
+/** The whole yard, spread over a wide picture as far as it may be, in the middle of it. */
 export function wholeYard({ width, height }: Size): Part {
-  const scale = Math.min(width / YARD.width, height / YARD.height) || 1
+  const spread = spreadIn({ width, height }, YARD)
+  const scale = Math.min(width / (YARD.width * spread), height / YARD.height) || 1
   return {
     left: (YARD.width - width / scale) / 2,
     top: (YARD.height - height / scale) / 2,

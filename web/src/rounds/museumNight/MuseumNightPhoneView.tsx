@@ -62,7 +62,7 @@ export function MuseumNightPhoneView({ content, allowedActions, act, problem }: 
     <div className="flex flex-col gap-2">
       <Headline view={view} watch={watch} />
       <div
-        className="studio-field relative max-md:h-[clamp(11rem,100svh-33rem,25rem)] md:aspect-video"
+        className="studio-field field-wide relative max-md:h-[clamp(11rem,100svh-33rem,25rem)] md:aspect-video"
         style={fieldSize(16 / 9, 7)}
       >
         <MuseumWindow

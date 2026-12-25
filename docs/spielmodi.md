@@ -22,6 +22,11 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 
 - Der Knopf „Vollbild“ steht an der Studiowand (`StudioWall`), also in jedem Spiel und auf jedem Gerät. Teams, Studio und Raum-Code weichen dann, `main` trägt `data-full`. Ein iPhone bietet Webseiten keinen Vollbildmodus an, dort füllt die Wand das Fenster.
 - Spielfelder nehmen den Platz von selbst über `--field-room` ein; Fragen vergrößert `useFitOnPhone` am PC, so weit sie passen.
+- In die Breite (#344): Wo ein Spiel davon etwas hat, füllt das Feld im Vollbild auch die Seiten. Es gibt drei Wege:
+  - Ein Fenster in eine größere Welt bekommt die Klasse `field-wide` und zeigt seitlich mehr davon (Versteckspiel, Nacht im Museum; `rounds/moving/zoom.ts`). Pixel-Schlangen füllt den Platz ohnehin.
+  - Ein ganzes Feld bekommt die Klasse `field-spread` und wird bis 1,8-mal so breit (Alien-Alarm, Sockenjagd; `rounds/moving/spread.ts`). Nur die Orte rücken auseinander, Figuren behalten ihre Form, und der Server rechnet weiter mit dem Feld der Regeln.
+  - Turmverteidigung zeichnet breitere Plätze (`towerDefense/wideFields.ts`).
+  - Bilder mit fester Form bleiben, wie sie sind: Poster, Zeichnungen, Karten, Umrisse, die Rennstrecke und der Plan des ganzen Museums.
 - Was ein Spiel am großen Schirm nur über den Köpfen der Figuren zeigt, fehlt im Vollbild. Die Ansicht des Spielers fragt deshalb `useFiguresShown()` und zeigt es sonst auf der Wand.
 
 ### Damit ein Spiel ohne Scrollen auf das Handy passt
@@ -33,27 +38,27 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 
 ## Beispiele
 
-| Spiel                      | Hauptbildschirm                                                 | Handy                                                                                  |
-| -------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist                       | Buzzer und Feld zum Eintippen der Antwort                                              |
-| Filmplakate                | das Plakat, Punktestand, Restzeit                               | Buzzer und Feld zum Eintippen des Filmtitels                                           |
-| Tower Defense (#4)         | alle Spielfelder nebeneinander                                  | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
-| Tipp-Rennen (#105)         | alle Bahnen mit den Figuren der Spieler                         | der große Knopf „TIPP!“, die eigene Tippzahl, der Platz und alle Bahnen klein          |
-| Heiße Kartoffel (#106)     | alle Figuren in einer Reihe, die Kartoffel im Flug und der Puff | der Tippknopf zum Abkühlen und je Gegner ein Wurfknopf, die Reihe klein                |
-| Stapelturm (#107)          | beide Türme groß mit pendelnden Steinen, wer am Zug ist         | der eigene Turm groß, der andere klein und der Knopf „Fallen lassen“                   |
-| Farbfolge (#108)           | die vier Felder groß mit Leuchten und Ton                       | die vier Felder als Knöpfe zum Nachtippen, auf Wunsch mit Mitleuchten                  |
-| Blind-Stoppuhr (#109)      | Ziel, Countdown und Uhr groß, danach die Rangliste              | Ziel, Uhr und der große STOPP-Knopf, danach die Rangliste                              |
-| Pixel-Schlangen (#110)     | die ganze Arena groß, die Spieler nach Länge                    | der Joystick, der Teil der Arena um die eigene Schlange und Pfeile zu den anderen      |
-| Stille Post (#275)         | wer fertig ist, danach jede Kette groß mit Pfeilen und Stimmen  | die Zeichenfläche oder das Textfeld, danach jede Kette und die Knöpfe zum Abstimmen    |
-| Versteckspiel (#236)       | ein Fenster je Sucher und die Karte, nie ein Versteck            | die Welt um die eigene Figur, der Steuerknüppel und die Kostüme oder „Erwischt!“       |
-| Alien-Alarm (#237)         | das ganze Feld mit Station, Lasern und Aliens                    | das ganze Feld klein, zum Verteidigen Steuerknüppel und Laser, zum Angreifen die Aliens|
-| Sockenjagd (#279)          | der ganze Hof mit allen Socken und Fadenkreuzen                  | der Hof um das eigene Fadenkreuz, Steuerknüppel, Wurfknopf und Klammern; Antippen wirft auch |
-| Gleiche Welle (#276)       | die Skala, der Hinweis und alle Zeiger, das Ziel erst am Ende    | die Skala mit Regler, für den Hinweisgeber das Ziel, für die Gegner zwei Knöpfe        |
-| Konfetti-Bombe (#273)      | nur die Rückseite mit Uhr, Lampen und Fehlern, nie die Vorderseite | an der Bombe die Vorderseite mit Bedienung, bei allen anderen ihre Seiten der Anleitung |
-| Pixel-Rennen (#277)        | die ganze Strecke mit allen Autos, Kisten und Fallen             | der eigene Platz, das Extra und die Knöpfe zum Lenken, am PC die Strecke dazu         |
-| Nacht im Museum (#274)     | das ganze Museum im Dunkeln mit allen Lichtern, nie ein Unentdeckter | die Umgebung der eigenen Figur mit Steuerknüppel oder das Bild der eigenen Kamera |
-| Zeitstrahl (#278)          | die offene Karte, der ganze Strahl und die Tipps des Teams       | der Strahl als Liste mit einem Knopf je Lücke, am Rechner der Strahl zum Anklicken     |
-| Wo liegt das? (#291)       | der Ort, die Karte ohne Nadeln und wer schon fertig ist, danach alle Nadeln | die Karte zum Stecken der eigenen Nadel, danach alle Nadeln und die Rangliste |
-| Ländersache (#290)         | der Umriss groß mit den Hinweisen, am Ende Name und Flagge       | der Umriss, das Feld für den Tipp und die eigenen falschen Tipps                       |
+| Spiel                      | Hauptbildschirm                                                             | Handy                                                                                        |
+| -------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist                                   | Buzzer und Feld zum Eintippen der Antwort                                                    |
+| Filmplakate                | das Plakat, Punktestand, Restzeit                                           | Buzzer und Feld zum Eintippen des Filmtitels                                                 |
+| Tower Defense (#4)         | alle Spielfelder nebeneinander                                              | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen       |
+| Tipp-Rennen (#105)         | alle Bahnen mit den Figuren der Spieler                                     | der große Knopf „TIPP!“, die eigene Tippzahl, der Platz und alle Bahnen klein                |
+| Heiße Kartoffel (#106)     | alle Figuren in einer Reihe, die Kartoffel im Flug und der Puff             | der Tippknopf zum Abkühlen und je Gegner ein Wurfknopf, die Reihe klein                      |
+| Stapelturm (#107)          | beide Türme groß mit pendelnden Steinen, wer am Zug ist                     | der eigene Turm groß, der andere klein und der Knopf „Fallen lassen“                         |
+| Farbfolge (#108)           | die vier Felder groß mit Leuchten und Ton                                   | die vier Felder als Knöpfe zum Nachtippen, auf Wunsch mit Mitleuchten                        |
+| Blind-Stoppuhr (#109)      | Ziel, Countdown und Uhr groß, danach die Rangliste                          | Ziel, Uhr und der große STOPP-Knopf, danach die Rangliste                                    |
+| Pixel-Schlangen (#110)     | die ganze Arena groß, die Spieler nach Länge                                | der Joystick, der Teil der Arena um die eigene Schlange und Pfeile zu den anderen            |
+| Stille Post (#275)         | wer fertig ist, danach jede Kette groß mit Pfeilen und Stimmen              | die Zeichenfläche oder das Textfeld, danach jede Kette und die Knöpfe zum Abstimmen          |
+| Versteckspiel (#236)       | ein Fenster je Sucher und die Karte, nie ein Versteck                       | die Welt um die eigene Figur, der Steuerknüppel und die Kostüme oder „Erwischt!“             |
+| Alien-Alarm (#237)         | das ganze Feld mit Station, Lasern und Aliens                               | das ganze Feld klein, zum Verteidigen Steuerknüppel und Laser, zum Angreifen die Aliens      |
+| Sockenjagd (#279)          | der ganze Hof mit allen Socken und Fadenkreuzen                             | der Hof um das eigene Fadenkreuz, Steuerknüppel, Wurfknopf und Klammern; Antippen wirft auch |
+| Gleiche Welle (#276)       | die Skala, der Hinweis und alle Zeiger, das Ziel erst am Ende               | die Skala mit Regler, für den Hinweisgeber das Ziel, für die Gegner zwei Knöpfe              |
+| Konfetti-Bombe (#273)      | nur die Rückseite mit Uhr, Lampen und Fehlern, nie die Vorderseite          | an der Bombe die Vorderseite mit Bedienung, bei allen anderen ihre Seiten der Anleitung      |
+| Pixel-Rennen (#277)        | die ganze Strecke mit allen Autos, Kisten und Fallen                        | der eigene Platz, das Extra und die Knöpfe zum Lenken, am PC die Strecke dazu                |
+| Nacht im Museum (#274)     | das ganze Museum im Dunkeln mit allen Lichtern, nie ein Unentdeckter        | die Umgebung der eigenen Figur mit Steuerknüppel oder das Bild der eigenen Kamera            |
+| Zeitstrahl (#278)          | die offene Karte, der ganze Strahl und die Tipps des Teams                  | der Strahl als Liste mit einem Knopf je Lücke, am Rechner der Strahl zum Anklicken           |
+| Wo liegt das? (#291)       | der Ort, die Karte ohne Nadeln und wer schon fertig ist, danach alle Nadeln | die Karte zum Stecken der eigenen Nadel, danach alle Nadeln und die Rangliste                |
+| Ländersache (#290)         | der Umriss groß mit den Hinweisen, am Ende Name und Flagge                  | der Umriss, das Feld für den Tipp und die eigenen falschen Tipps                             |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

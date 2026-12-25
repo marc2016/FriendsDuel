@@ -15,6 +15,7 @@ import {
 } from '@/looks/museumNight/museumArt'
 import { MUSEUM_PALETTE, SNEAKING, WATCHING } from '@/looks/museumNight/palette'
 import { liftedNames } from '@/rounds/moving/names'
+import { windowZoom } from '@/rounds/moving/zoom'
 import {
   lightPicture,
   type LightPicture,
@@ -159,7 +160,7 @@ class MuseumScene extends Phaser.Scene {
           ? Math.min(width / MUSEUM.width, height / MUSEUM.height)
           : this.view === 'camera' && width / density < 460
             ? Math.max(1, Math.floor(width / WIDEST_ROOM))
-            : Math.max(1, Math.round(width / seenWidth(width / density))),
+            : windowZoom({ width, height }, density, seenWidth, MUSEUM.width),
       )
       .setRoundPixels(false)
       .setBackgroundColor(MUSEUM_PALETTE.dark)

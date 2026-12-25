@@ -49,7 +49,7 @@ export function SockHuntPhoneView({
   return (
     <div className="flex flex-col gap-2">
       <Headline view={view} watch={watch} />
-      <div className="studio-field aspect-4/3" style={fieldSize(4 / 3, 5)}>
+      <div className="studio-field field-spread aspect-4/3" style={fieldSize(4 / 3, 5)}>
         <SockField watch={watch} className="h-full w-full" closeUp={!wide && hunts} plays={hunts} />
       </div>
       {problem && <Problem>{problem}</Problem>}

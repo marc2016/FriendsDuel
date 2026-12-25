@@ -89,6 +89,7 @@ class ReportDesk {
       throw new RejectionException(
           "Aus diesem Raum kamen gerade schon viele Meldungen. Versuch es später noch einmal.");
     }
+    deleteWhatIsLongDone();
     String device = sent.device() == null ? "" : sent.device().strip();
     store.add(
         new ProblemReport(
@@ -115,9 +116,13 @@ class ReportDesk {
   }
 
   ReportsView view() {
-    store.deleteDoneBefore(clock.instant().minus(DONE_KEPT_FOR));
+    deleteWhatIsLongDone();
     List<ReportView> reports = store.newest(SHOWN_REPORTS).stream().map(this::viewOf).toList();
     return new ReportsView(store.open(), reports);
+  }
+
+  private void deleteWhatIsLongDone() {
+    store.deleteDoneBefore(clock.instant().minus(DONE_KEPT_FOR));
   }
 
   private ReportedMoment momentOf(Seat seat) {

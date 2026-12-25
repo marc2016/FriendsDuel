@@ -5,6 +5,7 @@ import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
+import { ReportMenu } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
@@ -205,7 +206,7 @@ export function MatchPage({
           timer={timer}
           atTurn={atTurn}
           input={!wide && taskInput}
-          corner={(!wide || full) && adminBar}
+          corner={(!wide || full) && (adminBar || <ReportMenu />)}
         >
           <ControlsSlot value={controlsSlot}>
             <RoundPhoneView
@@ -245,7 +246,7 @@ export function MatchPage({
           <HowOftenItCounts multiplier={round.multiplier} />
           <span className="flex items-center gap-2">
             {accountField}
-            {!wide && adminBar}
+            {!wide && (adminBar || <ReportMenu />)}
           </span>
         </p>
         {match.pause && (

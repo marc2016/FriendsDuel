@@ -7,6 +7,7 @@ import type {
   RoomOverview,
   RoomSummaryView,
   RoomView,
+  ServerMessageUnion,
 } from '@/generated/messages'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
@@ -381,6 +382,57 @@ describe('App', () => {
 
     expect(screen.getByText('K7PQM')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Raum eröffnen' })).not.toBeInTheDocument()
+  })
+
+  it('reports a problem from the room and shows why the server refuses it', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Ben')))
+    const receive = (message: ServerMessageUnion) =>
+      act(() => FakeWebSocket.latest.receive(message))
+
+    await user.click(screen.getAllByRole('button', { name: 'Problem melden' })[0])
+    expect(FakeWebSocket.latest.sent.at(-1)).toEqual({ type: 'beginReport' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    receive({ type: 'reportBegun', aboutContent: false })
+
+    const form = within(screen.getByRole('dialog', { name: 'Problem melden' }))
+    expect(form.queryByRole('radio', { name: /Frage/ })).toBeNull()
+    expect(form.getByRole('button', { name: 'Meldung senden' })).toBeDisabled()
+    await user.type(form.getByLabelText('Was ist passiert?'), 'Der Buzzer klemmt')
+    await user.click(form.getByRole('button', { name: 'Meldung senden' }))
+    expect(FakeWebSocket.latest.sent.at(-1)).toEqual({
+      type: 'sendReport',
+      kind: 'NOT_WORKING',
+      text: 'Der Buzzer klemmt',
+      device: expect.stringContaining(navigator.userAgent),
+    })
+
+    receive({ type: 'rejected', message: 'Versuch es später noch einmal.' })
+    receive(seenBy({ ...ROUND_OF_ANNA_AND_BEN, phase: 'RESULT' }, 'Ben'))
+    expect(form.getByRole('alert')).toHaveTextContent('Versuch es später noch einmal.')
+    expect(form.getByLabelText('Was ist passiert?')).toHaveValue('Der Buzzer klemmt')
+
+    receive({ type: 'reportReceived' })
+    expect(form.getByRole('status')).toHaveTextContent('Danke, deine Meldung ist angekommen.')
+    await user.click(form.getByRole('button', { name: 'Weiterspielen' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('needs no words for a report about the question in play', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Ben')))
+    act(() => FakeWebSocket.latest.receive({ type: 'reportBegun', aboutContent: true }))
+
+    expect(
+      screen.getByRole('radio', { name: 'Eine Frage oder Antwort stimmt nicht' }),
+    ).toBeChecked()
+    await user.click(screen.getByRole('button', { name: 'Meldung senden' }))
+
+    expect(FakeWebSocket.latest.sent.at(-1)).toMatchObject({ kind: 'WRONG_CONTENT', text: '' })
   })
 
   it('stays on the start page and shows the reason when the server rejects the attempt', async () => {
@@ -2333,6 +2385,7 @@ describe('App', () => {
       { type: 'showServerStatus' },
       { type: 'showAccounts' },
       { type: 'showSiteSettings' },
+      { type: 'showReports' },
       { type: 'closeRoom', code: 'K7PQM' },
     ])
   })
@@ -2346,6 +2399,7 @@ describe('App', () => {
       { type: 'showServerStatus' },
       { type: 'showAccounts' },
       { type: 'showSiteSettings' },
+      { type: 'showReports' },
     ])
 
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))

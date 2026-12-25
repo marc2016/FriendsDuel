@@ -10,6 +10,7 @@ import type {
   AccountSummaryView,
   AdminLogEntryView,
   ClientMessageUnion,
+  ReportsView,
   RoomSummaryView,
   ServerMessageUnion,
   ServerStatusView,
@@ -30,6 +31,7 @@ export function useSiteAdminConnection() {
   const [signedInAs, setSignedInAs] = useState<string>()
   const [serverStatus, setServerStatus] = useState<ServerStatusView>()
   const [adminLog, setAdminLog] = useState<AdminLogEntryView[]>()
+  const [reports, setReports] = useState<ReportsView>()
   const [announcedTo, setAnnouncedTo] = useState<number>()
   const [accounts, setAccounts] = useState<AccountSummaryView[]>()
   const [accountNotice, setAccountNotice] = useState<string>()
@@ -53,6 +55,7 @@ export function useSiteAdminConnection() {
       setSiteSettings(undefined)
       setServerStatus(undefined)
       setAdminLog(undefined)
+      setReports(undefined)
       setAnnouncedTo(undefined)
     }
 
@@ -100,6 +103,8 @@ export function useSiteAdminConnection() {
           setServerStatus(message)
         } else if (message.type === 'adminLogView') {
           setAdminLog(message.entries)
+        } else if (message.type === 'reportsView') {
+          setReports(message)
         } else if (message.type === 'announcementSent') {
           setAnnouncedTo(message.rooms)
         }
@@ -161,6 +166,11 @@ export function useSiteAdminConnection() {
   }, [send])
   const showServerStatus = useCallback(() => refresh({ type: 'showServerStatus' }), [refresh])
   const showAdminLog = useCallback(() => refresh({ type: 'showAdminLog' }), [refresh])
+  const showReports = useCallback(() => refresh({ type: 'showReports' }), [refresh])
+  const settleReport = useCallback(
+    (id: number, done: boolean) => send({ type: 'settleReport', id, done }),
+    [send],
+  )
   const appointRoomAdmin = useCallback(
     (code: string, nickname: string) => send({ type: 'appointRoomAdmin', code, nickname }),
     [send],
@@ -263,6 +273,9 @@ export function useSiteAdminConnection() {
     showServerStatus,
     adminLog,
     showAdminLog,
+    reports,
+    showReports,
+    settleReport,
     announcedTo,
     sendAnnouncement,
     switchMaintenance,

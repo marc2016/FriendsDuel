@@ -11,8 +11,8 @@ public interface ProblemReportStore {
 
   void add(ProblemReport report);
 
-  /** Open reports first, then the ones that are done, each with the newest first. */
-  List<Stored> newest(int limit);
+  /** Open reports first, then the ones that are done, each up to the limit, newest first. */
+  List<Stored> newest(int limitOfEach);
 
   int open();
 

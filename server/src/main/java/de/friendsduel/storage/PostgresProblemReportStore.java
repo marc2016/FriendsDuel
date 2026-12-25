@@ -54,14 +54,18 @@ class PostgresProblemReportStore implements ProblemReportStore {
   }
 
   @Override
-  public List<Stored> newest(int limit) {
+  public List<Stored> newest(int limitOfEach) {
     return jdbc.sql(
             """
             SELECT id, at, kind, room_code, nickname, evening, round_index, game, entries::text,
               message, device, version, done_at, done_by
-            FROM problem_reports ORDER BY done_at IS NOT NULL, at DESC, id DESC LIMIT ?
+            FROM (
+              SELECT *, row_number()
+                OVER (PARTITION BY done_at IS NULL ORDER BY at DESC, id DESC) AS place
+              FROM problem_reports) AS numbered
+            WHERE place <= ? ORDER BY done_at IS NOT NULL, at DESC, id DESC
             """)
-        .param(limit)
+        .param(limitOfEach)
         .query((row, number) -> new Stored(row.getLong("id"), reportIn(row)))
         .list();
   }

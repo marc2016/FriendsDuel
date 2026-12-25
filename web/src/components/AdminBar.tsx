@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
+import { ReportMenuButton } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
@@ -52,7 +53,14 @@ export function AdminBar({ room, controls, problem, compact = false, children }:
           Fortsetzen
         </Button>
       )}
-      {wide ? others : <PhoneMenu kind="admin">{others}</PhoneMenu>}
+      {wide ? (
+        others
+      ) : (
+        <PhoneMenu kind="admin">
+          {others}
+          <ReportMenuButton />
+        </PhoneMenu>
+      )}
       {problem && <Problem>{problem}</Problem>}
     </section>
   )

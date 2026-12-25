@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type {
   AccountSummaryView,
+  ReportView,
   RoomSeatView,
   RoomSummaryView,
   ServerStatusView,
@@ -67,6 +68,23 @@ const ANNA: AccountSummaryView = {
   blocked: false,
 }
 
+const REPORT_OF_BEN: ReportView = {
+  id: 7,
+  at: new Date(2026, 10, 28, 21, 5).getTime(),
+  kind: 'WRONG_CONTENT',
+  room: 'K7PQM',
+  nickname: 'Ben',
+  game: 'estimationDuel',
+  gameName: 'Schätzduell',
+  entries: [{ id: '12', text: 'Wie hoch ist der Kölner Dom?' }],
+  entriesHidden: false,
+  message: 'Es sind 157 Meter.',
+  device: '390 × 844, Safari',
+  version: '1.2.3',
+  doneAt: null,
+  doneBy: null,
+}
+
 const ACCOUNT_CONTROLS = {
   onShowAccounts: vi.fn(),
   onResetPassword: vi.fn(),
@@ -78,6 +96,8 @@ const ACCOUNT_CONTROLS = {
   onSignInWithAccount: vi.fn(),
   onShowServerStatus: vi.fn(),
   onShowAdminLog: vi.fn(),
+  onShowReports: vi.fn(),
+  onSettleReport: vi.fn(),
   onAppointRoomAdmin: vi.fn(),
   onRemovePlayer: vi.fn(),
   onPauseRoom: vi.fn(),
@@ -1378,6 +1398,56 @@ describe('SiteAdminPage', () => {
 
     expect(onShowAdminLog).toHaveBeenCalledOnce()
     expect(screen.getByRole('listitem')).toHaveTextContent('28.11.26, 21:05annaAngemeldet')
+  })
+
+  it('counts the open reports beside their area and marks one as done', () => {
+    const { onShowReports, onSettleReport } = renderSignedIn({
+      reports: { type: 'reportsView', open: 1, reports: [REPORT_OF_BEN] },
+    })
+    expect(onShowReports).toHaveBeenCalled()
+
+    openArea('Meldungen (1)')
+
+    const report = within(screen.getByRole('list', { name: 'Meldungen' }))
+    expect(report.getByRole('heading')).toHaveTextContent('Falsche Frage oder Antwort')
+    expect(report.getByText('Es sind 157 Meter.')).toBeInTheDocument()
+    expect(report.getByText('Wie hoch ist der Kölner Dom?')).toHaveTextContent('(12)')
+    expect(report.getByText('Ben in Raum K7PQM')).toBeInTheDocument()
+
+    fireEvent.click(report.getByRole('button', { name: 'Als erledigt markieren' }))
+    expect(onSettleReport).toHaveBeenCalledExactlyOnceWith(7, true)
+  })
+
+  it('keeps the question of a running round to itself', () => {
+    renderSignedIn({
+      reports: {
+        type: 'reportsView',
+        open: 1,
+        reports: [{ ...REPORT_OF_BEN, entries: [], entriesHidden: true }],
+      },
+    })
+
+    openArea('Meldungen (1)')
+
+    expect(screen.getByText('Wird gezeigt, sobald die Runde vorbei ist.')).toBeInTheDocument()
+  })
+
+  it('shows settled reports apart and opens one again', () => {
+    const { onSettleReport } = renderSignedIn({
+      reports: {
+        type: 'reportsView',
+        open: 0,
+        reports: [{ ...REPORT_OF_BEN, doneAt: REPORT_OF_BEN.at, doneBy: 'anna' }],
+      },
+    })
+    openArea('Meldungen')
+    expect(screen.getByText('Gerade ist nichts offen.')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Erledigt' }))
+    expect(screen.getByText('28.11.26, 21:05 von anna')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Wieder öffnen' }))
+
+    expect(onSettleReport).toHaveBeenCalledExactlyOnceWith(7, false)
   })
 
   it('leaves a problem behind when another area is opened', () => {

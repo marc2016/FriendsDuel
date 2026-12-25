@@ -57,6 +57,9 @@ const PROFILE_ACTIONS: ReadonlySet<ClientMessageUnion['type']> = new Set([
   'deleteOwnAccount',
 ])
 
+/** The report the player is writing, or has just sent. */
+export type OpenReport = { aboutContent: boolean; received: boolean; problem?: string }
+
 export type NumberedSiteAdminNotice = NoticeFromSiteAdmin & { id: number }
 
 // The phase and the round of a room; a rejection belongs to the stage in which its action was taken.
@@ -87,6 +90,7 @@ export function useRoomConnection() {
   const [games, setGames] = useState<CatalogGame[]>()
   const [aiProviders, setAiProviders] = useState<AiProvidersView>()
   const [checkingAiKey, setCheckingAiKey] = useState(false)
+  const [report, setReport] = useState<OpenReport>()
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
   const unansweredAction = useRef<ClientMessageUnion['type']>(undefined)
@@ -180,6 +184,7 @@ export function useRoomConnection() {
         setFoundRoom(undefined)
         setAiProviders(undefined)
         setSiteAdminNotice(undefined)
+        setReport(undefined)
       }
       const forgetRoom = () => {
         forgetSessionKey()
@@ -232,6 +237,12 @@ export function useRoomConnection() {
           answeredAction = unansweredAction.current
           unansweredAction.current = undefined
         }
+        // The form outlives the change to the next round, and so does the reason shown in it.
+        if (message.type === 'rejected' && answeredAction === 'sendReport') {
+          setProblem(undefined)
+          setReport((sent) => sent && { ...sent, problem: message.message })
+          return
+        }
         const answersTheReturn = returnUnanswered
         returnUnanswered = false
         if (message.type === 'rejected' && watchUnanswered.current) {
@@ -279,6 +290,10 @@ export function useRoomConnection() {
           }
         } else if (message.type === 'aiProvidersView') {
           setAiProviders(message)
+        } else if (message.type === 'reportBegun') {
+          setReport({ aboutContent: message.aboutContent, received: false })
+        } else if (message.type === 'reportReceived') {
+          setReport((sent) => sent && { ...sent, received: true })
         } else if (message.type === 'leaderboardView') {
           setLeaderboard(message)
         } else if (message.type === 'roomFound') {
@@ -329,6 +344,9 @@ export function useRoomConnection() {
     unansweredAction.current = message.type
     stageOfOwnAction.current = shownStage.current
     setCheckingAiKey(message.type === 'saveAiKey')
+    if (message.type === 'sendReport') {
+      setReport((written) => written && { ...written, problem: undefined })
+    }
     sendOver(socket.current, message, () => {
       setCheckingAiKey(false)
       setProblem(NO_CONNECTION)
@@ -353,6 +371,10 @@ export function useRoomConnection() {
   }, [])
 
   const dismissProblem = useCallback(() => setProblem(undefined), [])
+  const closeReport = useCallback(() => {
+    setReport(undefined)
+    setProblem(undefined)
+  }, [])
   const dismissSiteAdminNotice = useCallback(() => setSiteAdminNotice(undefined), [])
 
   return {
@@ -376,6 +398,8 @@ export function useRoomConnection() {
     games,
     aiProviders,
     checkingAiKey,
+    report,
+    closeReport,
     showGameCatalog,
     dismissProblem,
     send,

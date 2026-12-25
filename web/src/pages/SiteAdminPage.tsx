@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import type {
   AccountSummaryView,
   AdminLogEntryView,
+  ReportsView,
   RoomSummaryView,
   ServerStatusView,
   SiteSettingsView,
@@ -15,11 +16,22 @@ import { AdminLog } from '@/pages/siteAdmin/AdminLog'
 import { Games, type GameControls } from '@/pages/siteAdmin/Games'
 import { Overview, type RoomControls } from '@/pages/siteAdmin/Overview'
 import { Notice } from '@/pages/siteAdmin/parts'
+import { Reports, type ReportControls } from '@/pages/siteAdmin/Reports'
 import { Server, type ServerControls } from '@/pages/siteAdmin/Server'
 import { Settings, type SettingsControls } from '@/pages/siteAdmin/Settings'
 import { SignIn } from '@/pages/siteAdmin/SignIn'
 
-const AREAS = ['Übersicht', 'Konten', 'Spiele', 'Server', 'Einstellungen', 'Protokoll'] as const
+const REPORTS_REFRESH_MILLIS = 15_000
+
+const AREAS = [
+  'Übersicht',
+  'Meldungen',
+  'Konten',
+  'Spiele',
+  'Server',
+  'Einstellungen',
+  'Protokoll',
+] as const
 type Area = (typeof AREAS)[number]
 
 type AskedAbout = { account: string } | 'tmdbApiKeySave' | 'tmdbApiKeyRemoval' | 'languageModel'
@@ -28,6 +40,7 @@ type SignedInProps = RoomControls &
   AccountControls &
   GameControls &
   ServerControls &
+  ReportControls &
   SettingsControls & {
     rooms: RoomSummaryView[]
     signedInAs?: string
@@ -45,6 +58,8 @@ type SignedInProps = RoomControls &
     announcedTo?: number
     adminLog?: AdminLogEntryView[]
     onShowAdminLog: () => void
+    reports?: ReportsView
+    onShowReports: () => void
   }
 
 type SiteAdminPageProps = Omit<SignedInProps, 'rooms' | 'overviewCurrent'> & {
@@ -96,6 +111,8 @@ function SignedIn({
   announcedTo,
   adminLog,
   onShowAdminLog,
+  reports,
+  onShowReports,
   ...controls
 }: SignedInProps) {
   const [area, setArea] = useState<Area>('Übersicht')
@@ -127,6 +144,13 @@ function SignedIn({
   useEffect(() => {
     if (overviewCurrent) onShowSiteSettings()
   }, [overviewCurrent, onShowSiteSettings])
+  // In every area, because the button of the reports tells how many are open.
+  useEffect(() => {
+    if (!overviewCurrent) return
+    onShowReports()
+    const refreshing = setInterval(onShowReports, REPORTS_REFRESH_MILLIS)
+    return () => clearInterval(refreshing)
+  }, [overviewCurrent, onShowReports])
 
   function askingAbout<Input extends unknown[]>(
     subject: AskedAbout | undefined,
@@ -171,7 +195,7 @@ function SignedIn({
                   : 'bg-card text-card-foreground',
               )}
             >
-              {name}
+              {name === 'Meldungen' && reports?.open ? `${name} (${reports.open})` : name}
             </button>
           ))}
         </nav>
@@ -206,6 +230,13 @@ function SignedIn({
             onRemovePlayer={controls.onRemovePlayer}
             onPauseRoom={controls.onPauseRoom}
             onResumeRoom={controls.onResumeRoom}
+          />
+        )}
+        {area === 'Meldungen' && (
+          <Reports
+            reports={reports}
+            connected={overviewCurrent}
+            onSettleReport={controls.onSettleReport}
           />
         )}
         {area === 'Konten' && (

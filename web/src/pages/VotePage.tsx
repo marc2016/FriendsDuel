@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { FooterBar } from '@/components/FooterBar'
+import { ReportFlag, ReportMenu } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
 import { SpeakingHost } from '@/components/stage/SpeakingHost'
@@ -108,7 +109,20 @@ export function VotePage({
         data-testid="own-studio"
         className="own-studio own-vote mx-auto flex w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
       >
-        <VoteWall room={room} votes={vote.closed ? undefined : votes} corner={accountField} />
+        <VoteWall
+          room={room}
+          votes={vote.closed ? undefined : votes}
+          corner={
+            wide ? (
+              accountField
+            ) : (
+              <div className="flex items-center gap-2">
+                {accountField}
+                <ReportMenu />
+              </div>
+            )
+          }
+        />
         {!vote.closed && (
           <div className="light-strip-row own-vote-time px-4 py-1">
             <RemainingTime
@@ -136,7 +150,7 @@ export function VotePage({
           </div>
         )}
       </main>
-      <FooterBar start={start} />
+      <FooterBar start={start} end={<ReportFlag />} />
     </Stage>
   )
 }

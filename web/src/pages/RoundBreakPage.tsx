@@ -4,6 +4,7 @@ import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { AnnouncementCard, announcedIn, readinessIn } from '@/components/AnnouncementCard'
 import { NextUp } from '@/components/NextUp'
 import { PauseNotice } from '@/components/PauseNotice'
+import { ReportMenu } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
@@ -58,7 +59,7 @@ export function RoundBreakPage({
   ) : (
     <div className="flex items-center justify-end gap-2">
       {accountField}
-      {adminBar}
+      {adminBar || <ReportMenu />}
     </div>
   )
 

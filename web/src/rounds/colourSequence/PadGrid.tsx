@@ -43,7 +43,7 @@ export function PadGrid({ lit, size, enabled = false, pressed = null, onTap }: P
         const shine = lit === pad || pressed === pad
         const content = <PadSymbol pad={pad} className={size === 'large' ? 'w-[40%]' : 'w-1/2'} />
         const classes = cn(
-          'flex items-center justify-center border-4',
+          'flex items-center justify-center border-4 in-data-[look=animated]:rounded-[18%]',
           padClasses(pad, shine),
           size === 'large' && 'shadow-gloss',
         )

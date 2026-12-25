@@ -53,6 +53,28 @@ test('a visitor is in a game with bots at once and comes back to the game afterw
   await expect(anna.getByRole('heading', { name: 'Schätzduell' })).toBeVisible()
 })
 
+test('a visitor finds games by level and name, also after a look at one of them', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const cards = anna.getByRole('list', { name: 'Spiele' }).getByRole('listitem')
+
+  await anna.goto('/spiele')
+  await anna.getByRole('button', { name: 'Experte' }).click()
+  await expect(cards).toHaveCount(1)
+  await expect(cards).toContainText('Turmverteidigung')
+
+  await cards.getByRole('link').click()
+  await expect(anna.getByRole('region', { name: 'Über das Spiel' })).toContainText('Experte')
+  await anna.getByRole('link', { name: 'Alle Spiele' }).click()
+  await expect(cards).toHaveCount(1)
+
+  await anna.getByRole('button', { name: 'Alle', exact: true }).click()
+  await anna.getByRole('searchbox', { name: 'Spiel suchen' }).fill('schatz')
+  await expect(cards).toHaveCount(1)
+  await expect(cards).toContainText('Schätzduell')
+})
+
 for (const [screen, viewport] of Object.entries({
   PC: { width: 1440, height: 900 },
   tablet: { width: 820, height: 1180 },

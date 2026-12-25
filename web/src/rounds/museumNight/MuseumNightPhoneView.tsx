@@ -76,7 +76,7 @@ export function MuseumNightPhoneView({ content, allowedActions, act, problem }: 
           watch={watch}
           me={view.me}
           className={cn(
-            'absolute bottom-1 w-20 border-2 border-ink opacity-85 md:w-44',
+            'absolute bottom-1 w-20 border-2 border-ink opacity-85 in-data-[look=animated]:rounded-xl md:w-44',
             planOnTheLeft ? 'left-1' : 'right-1',
           )}
         />

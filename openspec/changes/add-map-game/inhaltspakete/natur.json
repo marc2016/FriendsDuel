@@ -1,0 +1,1042 @@
+{
+  "id": "natur",
+  "name": "Berge, Seen und Inseln",
+  "reviewed": true,
+  "places": [
+    {
+      "id": "map-natur-0001",
+      "question": "Zugspitze",
+      "answer": "Zugspitze",
+      "region": "Bayern",
+      "latitude": 47.4212,
+      "longitude": 10.9863,
+      "source": "Wikipedia: Zugspitze"
+    },
+    {
+      "id": "map-natur-0002",
+      "question": "Watzmann",
+      "answer": "Watzmann",
+      "region": "Bayern",
+      "latitude": 47.5545,
+      "longitude": 12.9221,
+      "source": "Wikipedia: Watzmann"
+    },
+    {
+      "id": "map-natur-0003",
+      "question": "Brocken",
+      "answer": "Brocken",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.7991,
+      "longitude": 10.6156,
+      "source": "Wikipedia: Brocken"
+    },
+    {
+      "id": "map-natur-0004",
+      "question": "Feldberg im Schwarzwald",
+      "answer": "Feldberg im Schwarzwald",
+      "region": "Baden-Württemberg",
+      "latitude": 47.8736,
+      "longitude": 8.0039,
+      "source": "Wikipedia: Feldberg (Berg im Schwarzwald)"
+    },
+    {
+      "id": "map-natur-0005",
+      "question": "Großer Feldberg im Taunus",
+      "answer": "Großer Feldberg im Taunus",
+      "region": "Hessen",
+      "latitude": 50.232,
+      "longitude": 8.4573,
+      "source": "Wikipedia: Großer Feldberg"
+    },
+    {
+      "id": "map-natur-0006",
+      "question": "Fichtelberg im Erzgebirge",
+      "answer": "Fichtelberg im Erzgebirge",
+      "region": "Sachsen",
+      "latitude": 50.4294,
+      "longitude": 12.9542,
+      "source": "Wikipedia: Fichtelberg (Erzgebirge)"
+    },
+    {
+      "id": "map-natur-0007",
+      "question": "Großer Arber",
+      "answer": "Großer Arber",
+      "region": "Bayern",
+      "latitude": 49.1125,
+      "longitude": 13.1359,
+      "source": "Wikipedia: Großer Arber"
+    },
+    {
+      "id": "map-natur-0008",
+      "question": "Wasserkuppe",
+      "answer": "Wasserkuppe",
+      "region": "Hessen",
+      "latitude": 50.4981,
+      "longitude": 9.9378,
+      "source": "Wikipedia: Wasserkuppe"
+    },
+    {
+      "id": "map-natur-0009",
+      "question": "Großer Inselsberg",
+      "answer": "Großer Inselsberg",
+      "region": "Thüringen",
+      "latitude": 50.8511,
+      "longitude": 10.4658,
+      "source": "Wikipedia: Großer Inselsberg"
+    },
+    {
+      "id": "map-natur-0010",
+      "question": "Großer Beerberg",
+      "answer": "Großer Beerberg",
+      "region": "Thüringen",
+      "latitude": 50.6594,
+      "longitude": 10.745,
+      "source": "Wikipedia: Großer Beerberg"
+    },
+    {
+      "id": "map-natur-0011",
+      "question": "Kahler Asten",
+      "answer": "Kahler Asten",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1794,
+      "longitude": 8.4889,
+      "source": "Wikipedia: Kahler Asten"
+    },
+    {
+      "id": "map-natur-0012",
+      "question": "Langenberg im Rothaargebirge",
+      "answer": "Langenberg im Rothaargebirge",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.2763,
+      "longitude": 8.5584,
+      "source": "Wikipedia: Langenberg (Rothaargebirge)"
+    },
+    {
+      "id": "map-natur-0013",
+      "question": "Erbeskopf",
+      "answer": "Erbeskopf",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.7304,
+      "longitude": 7.0906,
+      "source": "Wikipedia: Erbeskopf"
+    },
+    {
+      "id": "map-natur-0014",
+      "question": "Hohe Acht",
+      "answer": "Hohe Acht",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.3861,
+      "longitude": 7.011,
+      "source": "Wikipedia: Hohe Acht"
+    },
+    {
+      "id": "map-natur-0015",
+      "question": "Donnersberg",
+      "answer": "Donnersberg",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.6245,
+      "longitude": 7.9188,
+      "source": "Wikipedia: Donnersberg"
+    },
+    {
+      "id": "map-natur-0016",
+      "question": "Drachenfels im Siebengebirge",
+      "answer": "Drachenfels im Siebengebirge",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.6653,
+      "longitude": 7.2097,
+      "source": "Wikipedia: Drachenfels (Siebengebirge)"
+    },
+    {
+      "id": "map-natur-0017",
+      "question": "Kandel im Schwarzwald",
+      "answer": "Kandel im Schwarzwald",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0622,
+      "longitude": 8.0119,
+      "source": "Wikipedia: Kandel (Berg)"
+    },
+    {
+      "id": "map-natur-0018",
+      "question": "Belchen im Schwarzwald",
+      "answer": "Belchen im Schwarzwald",
+      "region": "Baden-Württemberg",
+      "latitude": 47.8225,
+      "longitude": 7.8336,
+      "source": "Wikipedia: Belchen (Schwarzwald)"
+    },
+    {
+      "id": "map-natur-0019",
+      "question": "Hornisgrinde",
+      "answer": "Hornisgrinde",
+      "region": "Baden-Württemberg",
+      "latitude": 48.6069,
+      "longitude": 8.2025,
+      "source": "Wikipedia: Hornisgrinde"
+    },
+    {
+      "id": "map-natur-0020",
+      "question": "Lemberg auf der Schwäbischen Alb",
+      "answer": "Lemberg auf der Schwäbischen Alb",
+      "region": "Baden-Württemberg",
+      "latitude": 48.1509,
+      "longitude": 8.7489,
+      "source": "Wikipedia: Lemberg (Schwäbische Alb)"
+    },
+    {
+      "id": "map-natur-0021",
+      "question": "Hesselberg",
+      "answer": "Hesselberg",
+      "region": "Bayern",
+      "latitude": 49.07,
+      "longitude": 10.5269,
+      "source": "Wikipedia: Hesselberg"
+    },
+    {
+      "id": "map-natur-0022",
+      "question": "Ochsenkopf im Fichtelgebirge",
+      "answer": "Ochsenkopf im Fichtelgebirge",
+      "region": "Bayern",
+      "latitude": 50.0306,
+      "longitude": 11.8081,
+      "source": "Wikipedia: Ochsenkopf (Fichtelgebirge)"
+    },
+    {
+      "id": "map-natur-0023",
+      "question": "Schneeberg im Fichtelgebirge",
+      "answer": "Schneeberg im Fichtelgebirge",
+      "region": "Bayern",
+      "latitude": 50.0517,
+      "longitude": 11.8536,
+      "source": "Wikipedia: Schneeberg (Fichtelgebirge)"
+    },
+    {
+      "id": "map-natur-0024",
+      "question": "Kreuzberg in der Rhön",
+      "answer": "Kreuzberg in der Rhön",
+      "region": "Bayern",
+      "latitude": 50.3701,
+      "longitude": 9.9801,
+      "source": "Wikipedia: Kreuzberg (Rhön)"
+    },
+    {
+      "id": "map-natur-0025",
+      "question": "Wendelstein",
+      "answer": "Wendelstein",
+      "region": "Bayern",
+      "latitude": 47.7028,
+      "longitude": 12.0122,
+      "source": "Wikipedia: Wendelstein (Berg)"
+    },
+    {
+      "id": "map-natur-0026",
+      "question": "Nebelhorn",
+      "answer": "Nebelhorn",
+      "region": "Bayern",
+      "latitude": 47.4217,
+      "longitude": 10.3425,
+      "source": "Wikipedia: Nebelhorn (Allgäuer Alpen)"
+    },
+    {
+      "id": "map-natur-0027",
+      "question": "Wank",
+      "answer": "Wank",
+      "region": "Bayern",
+      "latitude": 47.5108,
+      "longitude": 11.1407,
+      "source": "Wikipedia: Wank (Berg)"
+    },
+    {
+      "id": "map-natur-0028",
+      "question": "Hoher Meißner",
+      "answer": "Hoher Meißner",
+      "region": "Hessen",
+      "latitude": 51.2282,
+      "longitude": 9.8633,
+      "source": "Wikipedia: Hoher Meißner"
+    },
+    {
+      "id": "map-natur-0029",
+      "question": "Wurmberg im Harz",
+      "answer": "Wurmberg im Harz",
+      "region": "Niedersachsen",
+      "latitude": 51.7566,
+      "longitude": 10.6183,
+      "source": "Wikipedia: Wurmberg (Harz)"
+    },
+    {
+      "id": "map-natur-0030",
+      "question": "Melibokus",
+      "answer": "Melibokus",
+      "region": "Hessen",
+      "latitude": 49.725,
+      "longitude": 8.6369,
+      "source": "Wikipedia: Melibokus"
+    },
+    {
+      "id": "map-natur-0031",
+      "question": "Katzenbuckel",
+      "answer": "Katzenbuckel",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4708,
+      "longitude": 9.0411,
+      "source": "Wikipedia: Katzenbuckel"
+    },
+    {
+      "id": "map-natur-0032",
+      "question": "Kaiserstuhl",
+      "answer": "Kaiserstuhl",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0808,
+      "longitude": 7.6706,
+      "source": "Wikipedia: Kaiserstuhl (Gebirge)"
+    },
+    {
+      "id": "map-natur-0033",
+      "question": "Lilienstein",
+      "answer": "Lilienstein",
+      "region": "Sachsen",
+      "latitude": 50.9311,
+      "longitude": 14.0847,
+      "source": "Wikipedia: Lilienstein"
+    },
+    {
+      "id": "map-natur-0034",
+      "question": "Lausche",
+      "answer": "Lausche",
+      "region": "Sachsen",
+      "latitude": 50.849,
+      "longitude": 14.6469,
+      "source": "Wikipedia: Lausche"
+    },
+    {
+      "id": "map-natur-0035",
+      "question": "Wilseder Berg",
+      "answer": "Wilseder Berg",
+      "region": "Niedersachsen",
+      "latitude": 53.1676,
+      "longitude": 9.9398,
+      "source": "Wikipedia: Wilseder Berg"
+    },
+    {
+      "id": "map-natur-0036",
+      "question": "Bungsberg",
+      "answer": "Bungsberg",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.211,
+      "longitude": 10.7238,
+      "source": "Wikipedia: Bungsberg"
+    },
+    {
+      "id": "map-natur-0037",
+      "question": "Petersberg bei Halle",
+      "answer": "Petersberg bei Halle",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.6,
+      "longitude": 11.9667,
+      "source": "Wikipedia: Petersberg (Saalekreis)"
+    },
+    {
+      "id": "map-natur-0038",
+      "question": "Königsstuhl auf Rügen",
+      "answer": "Königsstuhl auf Rügen",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.5731,
+      "longitude": 13.6625,
+      "source": "Wikipedia: Königsstuhl (Rügen)"
+    },
+    {
+      "id": "map-natur-0039",
+      "question": "Teufelsmauer im Harz",
+      "answer": "Teufelsmauer im Harz",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.7575,
+      "longitude": 11.0831,
+      "source": "Wikipedia: Teufelsmauer (Harz)"
+    },
+    {
+      "id": "map-natur-0040",
+      "question": "Chiemsee",
+      "answer": "Chiemsee",
+      "region": "Bayern",
+      "latitude": 47.8619,
+      "longitude": 12.4011,
+      "source": "Wikipedia: Chiemsee"
+    },
+    {
+      "id": "map-natur-0041",
+      "question": "Königssee",
+      "answer": "Königssee",
+      "region": "Bayern",
+      "latitude": 47.5539,
+      "longitude": 12.9778,
+      "source": "Wikipedia: Königssee"
+    },
+    {
+      "id": "map-natur-0042",
+      "question": "Tegernsee",
+      "answer": "Tegernsee",
+      "region": "Bayern",
+      "latitude": 47.7283,
+      "longitude": 11.7325,
+      "source": "Wikipedia: Tegernsee"
+    },
+    {
+      "id": "map-natur-0043",
+      "question": "Starnberger See",
+      "answer": "Starnberger See",
+      "region": "Bayern",
+      "latitude": 47.9167,
+      "longitude": 11.3167,
+      "source": "Wikipedia: Starnberger See"
+    },
+    {
+      "id": "map-natur-0044",
+      "question": "Ammersee",
+      "answer": "Ammersee",
+      "region": "Bayern",
+      "latitude": 48,
+      "longitude": 11.1167,
+      "source": "Wikipedia: Ammersee"
+    },
+    {
+      "id": "map-natur-0045",
+      "question": "Walchensee",
+      "answer": "Walchensee",
+      "region": "Bayern",
+      "latitude": 47.6,
+      "longitude": 11.35,
+      "source": "Wikipedia: Walchensee"
+    },
+    {
+      "id": "map-natur-0046",
+      "question": "Eibsee",
+      "answer": "Eibsee",
+      "region": "Bayern",
+      "latitude": 47.4578,
+      "longitude": 10.9731,
+      "source": "Wikipedia: Eibsee"
+    },
+    {
+      "id": "map-natur-0047",
+      "question": "Schliersee",
+      "answer": "Schliersee",
+      "region": "Bayern",
+      "latitude": 47.7247,
+      "longitude": 11.8622,
+      "source": "Wikipedia: Schliersee"
+    },
+    {
+      "id": "map-natur-0048",
+      "question": "Forggensee",
+      "answer": "Forggensee",
+      "region": "Bayern",
+      "latitude": 47.6166,
+      "longitude": 10.7425,
+      "source": "Wikipedia: Forggensee"
+    },
+    {
+      "id": "map-natur-0049",
+      "question": "Großer Alpsee",
+      "answer": "Großer Alpsee",
+      "region": "Bayern",
+      "latitude": 47.5722,
+      "longitude": 10.175,
+      "source": "Wikipedia: Großer Alpsee"
+    },
+    {
+      "id": "map-natur-0050",
+      "question": "Bodensee",
+      "answer": "Bodensee",
+      "region": "Baden-Württemberg",
+      "latitude": 47.6333,
+      "longitude": 9.3667,
+      "source": "Wikipedia: Bodensee"
+    },
+    {
+      "id": "map-natur-0051",
+      "question": "Titisee",
+      "answer": "Titisee",
+      "region": "Baden-Württemberg",
+      "latitude": 47.8933,
+      "longitude": 8.1461,
+      "source": "Wikipedia: Titisee"
+    },
+    {
+      "id": "map-natur-0052",
+      "question": "Schluchsee",
+      "answer": "Schluchsee",
+      "region": "Baden-Württemberg",
+      "latitude": 47.8214,
+      "longitude": 8.1528,
+      "source": "Wikipedia: Schluchsee"
+    },
+    {
+      "id": "map-natur-0053",
+      "question": "Mummelsee",
+      "answer": "Mummelsee",
+      "region": "Baden-Württemberg",
+      "latitude": 48.5975,
+      "longitude": 8.2011,
+      "source": "Wikipedia: Mummelsee"
+    },
+    {
+      "id": "map-natur-0054",
+      "question": "Federsee",
+      "answer": "Federsee",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0839,
+      "longitude": 9.6303,
+      "source": "Wikipedia: Federsee"
+    },
+    {
+      "id": "map-natur-0055",
+      "question": "Großer Brombachsee",
+      "answer": "Großer Brombachsee",
+      "region": "Bayern",
+      "latitude": 49.1308,
+      "longitude": 10.9352,
+      "source": "Wikipedia: Großer Brombachsee"
+    },
+    {
+      "id": "map-natur-0056",
+      "question": "Laacher See",
+      "answer": "Laacher See",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.4103,
+      "longitude": 7.2697,
+      "source": "Wikipedia: Laacher See"
+    },
+    {
+      "id": "map-natur-0057",
+      "question": "Steinhuder Meer",
+      "answer": "Steinhuder Meer",
+      "region": "Niedersachsen",
+      "latitude": 52.4722,
+      "longitude": 9.33,
+      "source": "Wikipedia: Steinhuder Meer"
+    },
+    {
+      "id": "map-natur-0058",
+      "question": "Dümmer",
+      "answer": "Dümmer",
+      "region": "Niedersachsen",
+      "latitude": 52.5131,
+      "longitude": 8.3396,
+      "source": "Wikipedia: Dümmer"
+    },
+    {
+      "id": "map-natur-0059",
+      "question": "Zwischenahner Meer",
+      "answer": "Zwischenahner Meer",
+      "region": "Niedersachsen",
+      "latitude": 53.1976,
+      "longitude": 8.016,
+      "source": "Wikipedia: Zwischenahner Meer"
+    },
+    {
+      "id": "map-natur-0060",
+      "question": "Großer Plöner See",
+      "answer": "Großer Plöner See",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.1303,
+      "longitude": 10.4142,
+      "source": "Wikipedia: Großer Plöner See"
+    },
+    {
+      "id": "map-natur-0061",
+      "question": "Schaalsee",
+      "answer": "Schaalsee",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.5903,
+      "longitude": 10.9144,
+      "source": "Wikipedia: Schaalsee"
+    },
+    {
+      "id": "map-natur-0062",
+      "question": "Müritz",
+      "answer": "Müritz",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.4167,
+      "longitude": 12.6833,
+      "source": "Wikipedia: Müritz"
+    },
+    {
+      "id": "map-natur-0063",
+      "question": "Schweriner See",
+      "answer": "Schweriner See",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.6775,
+      "longitude": 11.4617,
+      "source": "Wikipedia: Schweriner See"
+    },
+    {
+      "id": "map-natur-0064",
+      "question": "Plauer See",
+      "answer": "Plauer See",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.4658,
+      "longitude": 12.3075,
+      "source": "Wikipedia: Plauer See (Mecklenburg)"
+    },
+    {
+      "id": "map-natur-0065",
+      "question": "Kummerower See",
+      "answer": "Kummerower See",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.8083,
+      "longitude": 12.8594,
+      "source": "Wikipedia: Kummerower See"
+    },
+    {
+      "id": "map-natur-0066",
+      "question": "Tollensesee",
+      "answer": "Tollensesee",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.5072,
+      "longitude": 13.2114,
+      "source": "Wikipedia: Tollensesee"
+    },
+    {
+      "id": "map-natur-0067",
+      "question": "Scharmützelsee",
+      "answer": "Scharmützelsee",
+      "region": "Brandenburg",
+      "latitude": 52.2487,
+      "longitude": 14.0572,
+      "source": "Wikipedia: Scharmützelsee"
+    },
+    {
+      "id": "map-natur-0068",
+      "question": "Stechlinsee",
+      "answer": "Stechlinsee",
+      "region": "Brandenburg",
+      "latitude": 53.1516,
+      "longitude": 13.0262,
+      "source": "Wikipedia: Großer Stechlinsee"
+    },
+    {
+      "id": "map-natur-0069",
+      "question": "Großer Müggelsee",
+      "answer": "Großer Müggelsee",
+      "region": "Berlin",
+      "latitude": 52.4333,
+      "longitude": 13.65,
+      "source": "Wikipedia: Müggelsee"
+    },
+    {
+      "id": "map-natur-0070",
+      "question": "Cospudener See",
+      "answer": "Cospudener See",
+      "region": "Sachsen",
+      "latitude": 51.2694,
+      "longitude": 12.3353,
+      "source": "Wikipedia: Cospudener See"
+    },
+    {
+      "id": "map-natur-0071",
+      "question": "Bleilochtalsperre",
+      "answer": "Bleilochtalsperre",
+      "region": "Thüringen",
+      "latitude": 50.5167,
+      "longitude": 11.72,
+      "source": "Wikipedia: Bleilochtalsperre"
+    },
+    {
+      "id": "map-natur-0072",
+      "question": "Rappbodetalsperre",
+      "answer": "Rappbodetalsperre",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.74,
+      "longitude": 10.8934,
+      "source": "Wikipedia: Rappbodetalsperre"
+    },
+    {
+      "id": "map-natur-0073",
+      "question": "Möhnesee",
+      "answer": "Möhnesee",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4897,
+      "longitude": 8.0593,
+      "source": "Wikipedia: Möhnetalsperre"
+    },
+    {
+      "id": "map-natur-0074",
+      "question": "Biggesee",
+      "answer": "Biggesee",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1103,
+      "longitude": 7.8958,
+      "source": "Wikipedia: Biggetalsperre"
+    },
+    {
+      "id": "map-natur-0075",
+      "question": "Sylt",
+      "answer": "Sylt",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.9158,
+      "longitude": 8.3308,
+      "source": "Wikipedia: Sylt"
+    },
+    {
+      "id": "map-natur-0076",
+      "question": "Amrum",
+      "answer": "Amrum",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.6517,
+      "longitude": 8.3364,
+      "source": "Wikipedia: Amrum"
+    },
+    {
+      "id": "map-natur-0077",
+      "question": "Föhr",
+      "answer": "Föhr",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.7172,
+      "longitude": 8.4989,
+      "source": "Wikipedia: Föhr"
+    },
+    {
+      "id": "map-natur-0078",
+      "question": "Pellworm",
+      "answer": "Pellworm",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.5223,
+      "longitude": 8.6413,
+      "source": "Wikipedia: Pellworm"
+    },
+    {
+      "id": "map-natur-0079",
+      "question": "Hallig Hooge",
+      "answer": "Hallig Hooge",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.5657,
+      "longitude": 8.5474,
+      "source": "Wikipedia: Hooge"
+    },
+    {
+      "id": "map-natur-0080",
+      "question": "Hallig Langeneß",
+      "answer": "Hallig Langeneß",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.6372,
+      "longitude": 8.6131,
+      "source": "Wikipedia: Langeneß"
+    },
+    {
+      "id": "map-natur-0081",
+      "question": "Helgoland",
+      "answer": "Helgoland",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.1825,
+      "longitude": 7.8853,
+      "source": "Wikipedia: Helgoland"
+    },
+    {
+      "id": "map-natur-0082",
+      "question": "Borkum",
+      "answer": "Borkum",
+      "region": "Niedersachsen",
+      "latitude": 53.5928,
+      "longitude": 6.7047,
+      "source": "Wikipedia: Borkum"
+    },
+    {
+      "id": "map-natur-0083",
+      "question": "Juist",
+      "answer": "Juist",
+      "region": "Niedersachsen",
+      "latitude": 53.6783,
+      "longitude": 6.9953,
+      "source": "Wikipedia: Juist"
+    },
+    {
+      "id": "map-natur-0084",
+      "question": "Norderney",
+      "answer": "Norderney",
+      "region": "Niedersachsen",
+      "latitude": 53.7072,
+      "longitude": 7.1469,
+      "source": "Wikipedia: Norderney"
+    },
+    {
+      "id": "map-natur-0085",
+      "question": "Baltrum",
+      "answer": "Baltrum",
+      "region": "Niedersachsen",
+      "latitude": 53.7289,
+      "longitude": 7.3683,
+      "source": "Wikipedia: Baltrum"
+    },
+    {
+      "id": "map-natur-0086",
+      "question": "Langeoog",
+      "answer": "Langeoog",
+      "region": "Niedersachsen",
+      "latitude": 53.7483,
+      "longitude": 7.4797,
+      "source": "Wikipedia: Langeoog"
+    },
+    {
+      "id": "map-natur-0087",
+      "question": "Spiekeroog",
+      "answer": "Spiekeroog",
+      "region": "Niedersachsen",
+      "latitude": 53.7719,
+      "longitude": 7.6969,
+      "source": "Wikipedia: Spiekeroog"
+    },
+    {
+      "id": "map-natur-0088",
+      "question": "Wangerooge",
+      "answer": "Wangerooge",
+      "region": "Niedersachsen",
+      "latitude": 53.7914,
+      "longitude": 7.8997,
+      "source": "Wikipedia: Wangerooge"
+    },
+    {
+      "id": "map-natur-0089",
+      "question": "Neuwerk",
+      "answer": "Neuwerk",
+      "region": "Hamburg",
+      "latitude": 53.9204,
+      "longitude": 8.5003,
+      "source": "Wikipedia: Neuwerk"
+    },
+    {
+      "id": "map-natur-0090",
+      "question": "Fehmarn",
+      "answer": "Fehmarn",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.4368,
+      "longitude": 11.1975,
+      "source": "Wikipedia: Fehmarn"
+    },
+    {
+      "id": "map-natur-0091",
+      "question": "Poel",
+      "answer": "Poel",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.9961,
+      "longitude": 11.4372,
+      "source": "Wikipedia: Poel"
+    },
+    {
+      "id": "map-natur-0092",
+      "question": "Hiddensee",
+      "answer": "Hiddensee",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.5264,
+      "longitude": 13.0869,
+      "source": "Wikipedia: Hiddensee"
+    },
+    {
+      "id": "map-natur-0093",
+      "question": "Rügen",
+      "answer": "Rügen",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.413,
+      "longitude": 13.359,
+      "source": "Wikipedia: Rügen"
+    },
+    {
+      "id": "map-natur-0094",
+      "question": "Usedom",
+      "answer": "Usedom",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.9397,
+      "longitude": 14.0867,
+      "source": "Wikipedia: Usedom"
+    },
+    {
+      "id": "map-natur-0095",
+      "question": "Insel Mainau",
+      "answer": "Insel Mainau",
+      "region": "Baden-Württemberg",
+      "latitude": 47.705,
+      "longitude": 9.1953,
+      "source": "Wikipedia: Mainau"
+    },
+    {
+      "id": "map-natur-0096",
+      "question": "Insel Reichenau",
+      "answer": "Insel Reichenau",
+      "region": "Baden-Württemberg",
+      "latitude": 47.6931,
+      "longitude": 9.0631,
+      "source": "Wikipedia: Reichenau (Insel)"
+    },
+    {
+      "id": "map-natur-0097",
+      "question": "Lüneburger Heide",
+      "answer": "Lüneburger Heide",
+      "region": "Niedersachsen",
+      "latitude": 53.1686,
+      "longitude": 9.9397,
+      "source": "Wikipedia: Lüneburger Heide"
+    },
+    {
+      "id": "map-natur-0098",
+      "question": "Spreewald",
+      "answer": "Spreewald",
+      "region": "Brandenburg",
+      "latitude": 51.9139,
+      "longitude": 13.9264,
+      "source": "Wikipedia: Spreewald"
+    },
+    {
+      "id": "map-natur-0099",
+      "question": "Schorfheide",
+      "answer": "Schorfheide",
+      "region": "Brandenburg",
+      "latitude": 52.9833,
+      "longitude": 13.6167,
+      "source": "Wikipedia: Schorfheide"
+    },
+    {
+      "id": "map-natur-0100",
+      "question": "Breitachklamm",
+      "answer": "Breitachklamm",
+      "region": "Bayern",
+      "latitude": 47.3869,
+      "longitude": 10.229,
+      "source": "Wikipedia: Breitachklamm"
+    },
+    {
+      "id": "map-natur-0101",
+      "question": "Partnachklamm",
+      "answer": "Partnachklamm",
+      "region": "Bayern",
+      "latitude": 47.4692,
+      "longitude": 11.1186,
+      "source": "Wikipedia: Partnachklamm"
+    },
+    {
+      "id": "map-natur-0102",
+      "question": "Höllentalklamm",
+      "answer": "Höllentalklamm",
+      "region": "Bayern",
+      "latitude": 47.441,
+      "longitude": 11.0339,
+      "source": "Wikipedia: Höllental (Wetterstein)"
+    },
+    {
+      "id": "map-natur-0103",
+      "question": "Triberger Wasserfälle",
+      "answer": "Triberger Wasserfälle",
+      "region": "Baden-Württemberg",
+      "latitude": 48.1261,
+      "longitude": 8.2271,
+      "source": "Wikipedia: Triberger Wasserfälle"
+    },
+    {
+      "id": "map-natur-0104",
+      "question": "Uracher Wasserfall",
+      "answer": "Uracher Wasserfall",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4822,
+      "longitude": 9.3678,
+      "source": "Wikipedia: Uracher Wasserfall"
+    },
+    {
+      "id": "map-natur-0105",
+      "question": "Geroldsauer Wasserfall",
+      "answer": "Geroldsauer Wasserfall",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7128,
+      "longitude": 8.2496,
+      "source": "Wikipedia: Geroldsauer Wasserfall"
+    },
+    {
+      "id": "map-natur-0106",
+      "question": "Trusetaler Wasserfall",
+      "answer": "Trusetaler Wasserfall",
+      "region": "Thüringen",
+      "latitude": 50.7953,
+      "longitude": 10.4176,
+      "source": "Wikipedia: Trusetaler Wasserfall"
+    },
+    {
+      "id": "map-natur-0107",
+      "question": "Atta-Höhle",
+      "answer": "Atta-Höhle",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1254,
+      "longitude": 7.915,
+      "source": "Wikipedia: Atta-Höhle"
+    },
+    {
+      "id": "map-natur-0108",
+      "question": "Baumannshöhle im Harz",
+      "answer": "Baumannshöhle im Harz",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.755,
+      "longitude": 10.8433,
+      "source": "Wikipedia: Baumannshöhle"
+    },
+    {
+      "id": "map-natur-0109",
+      "question": "Barbarossahöhle",
+      "answer": "Barbarossahöhle",
+      "region": "Thüringen",
+      "latitude": 51.3753,
+      "longitude": 11.0367,
+      "source": "Wikipedia: Barbarossahöhle"
+    },
+    {
+      "id": "map-natur-0110",
+      "question": "Aachtopf",
+      "answer": "Aachtopf",
+      "region": "Baden-Württemberg",
+      "latitude": 47.8464,
+      "longitude": 8.8579,
+      "source": "Wikipedia: Aachtopf"
+    },
+    {
+      "id": "map-natur-0111",
+      "question": "Donaudurchbruch bei Weltenburg",
+      "answer": "Donaudurchbruch bei Weltenburg",
+      "region": "Bayern",
+      "latitude": 48.9003,
+      "longitude": 11.8303,
+      "source": "Wikipedia: Donaudurchbruch bei Weltenburg"
+    },
+    {
+      "id": "map-natur-0112",
+      "question": "Saarschleife",
+      "answer": "Saarschleife",
+      "region": "Saarland",
+      "latitude": 49.5011,
+      "longitude": 6.5494,
+      "source": "Wikipedia: Saarschleife"
+    },
+    {
+      "id": "map-natur-0113",
+      "question": "Moselschleife bei Bremm",
+      "answer": "Moselschleife bei Bremm",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.1014,
+      "longitude": 7.1178,
+      "source": "Wikipedia: Bremm"
+    },
+    {
+      "id": "map-natur-0114",
+      "question": "Wutachschlucht",
+      "answer": "Wutachschlucht",
+      "region": "Baden-Württemberg",
+      "latitude": 47.8447,
+      "longitude": 8.3119,
+      "source": "Wikipedia: Wutachschlucht"
+    },
+    {
+      "id": "map-natur-0115",
+      "question": "Fischland-Darß-Zingst",
+      "answer": "Fischland-Darß-Zingst",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.4117,
+      "longitude": 12.5411,
+      "source": "Wikipedia: Fischland-Darß-Zingst"
+    }
+  ]
+}

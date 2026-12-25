@@ -17,3 +17,12 @@ export const COLOUR_FILLS: Record<BombColour, string> = {
   WHITE: 'fill-bomb-snow',
   PURPLE: 'fill-bomb-purple',
 }
+
+export const COLOUR_STROKES: Record<BombColour, string> = {
+  RED: 'stroke-bomb-red',
+  BLUE: 'stroke-bomb-blue',
+  YELLOW: 'stroke-bomb-yellow',
+  GREEN: 'stroke-bomb-green',
+  WHITE: 'stroke-bomb-snow',
+  PURPLE: 'stroke-bomb-purple',
+}

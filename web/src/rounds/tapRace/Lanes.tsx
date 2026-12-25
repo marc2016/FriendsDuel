@@ -107,7 +107,7 @@ function LaneRow({
         <span
           aria-hidden="true"
           className={cn(
-            'absolute bottom-0 left-0 h-1',
+            'absolute bottom-0 left-0 h-1 in-data-[look=animated]:rounded-full',
             lane.team === 'RED' ? 'bg-team-red/60' : 'bg-team-blue/60',
           )}
           style={{ width: `${share * 100}%` }}
@@ -129,6 +129,7 @@ function LaneRow({
               className={cn(
                 'block',
                 large ? 'aspect-[3/4] h-full' : 'size-3',
+                'in-data-[look=animated]:rounded-full',
                 lane.team === 'RED' ? 'bg-team-red' : 'bg-team-blue',
               )}
             />

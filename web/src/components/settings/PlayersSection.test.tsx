@@ -167,6 +167,7 @@ describe('PlayersSection with bots', () => {
         description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
         steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
         lineup: 'EVERYONE' as const,
+        level: 'BEGINNER' as const,
         minutes: 5,
       },
       {
@@ -181,6 +182,7 @@ describe('PlayersSection with bots', () => {
         description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
         steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
         lineup: 'EVERYONE' as const,
+        level: 'BEGINNER' as const,
         minutes: 5,
       },
     ],

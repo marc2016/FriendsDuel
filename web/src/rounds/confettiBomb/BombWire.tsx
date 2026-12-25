@@ -1,5 +1,6 @@
 import type { BombColour } from '@/generated/messages'
-import { COLOUR_FILLS } from '@/rounds/confettiBomb/bombColours'
+import { useLook } from '@/looks/lookContext'
+import { COLOUR_FILLS, COLOUR_STROKES } from '@/rounds/confettiBomb/bombColours'
 
 const PARTS = 40
 const PART_WIDTH = 5
@@ -26,6 +27,50 @@ function isMarked(colour: BombColour, part: number) {
   }
 }
 
+const MIDDLE_PART = PARTS / 2
+const SOFT_MARKS: Partial<Record<BombColour, { dash: string; width: number; className: string }>> =
+  {
+    BLUE: { dash: '4 21', width: 2.5, className: 'stroke-bomb-snow' },
+    YELLOW: { dash: '10 10', width: THICKNESS, className: 'stroke-ink/60' },
+    GREEN: { dash: '5 45', width: THICKNESS, className: 'stroke-ink/60' },
+  }
+
+/** The same wire as one swinging line with round ends. */
+function SoftWire({ colour, place, cut }: { colour: BombColour; place: number; cut: boolean }) {
+  const line = (from: number, to: number) =>
+    Array.from({ length: to - from + 1 }, (_, step) => {
+      const part = from + step
+      const swing = Math.sin((part / PARTS) * Math.PI * 2 + place * 1.7)
+      return `${step ? 'L' : 'M'}${part * PART_WIDTH} ${(HEIGHT / 2 + swing * 4).toFixed(2)}`
+    }).join('')
+  const path = cut ? line(0, MIDDLE_PART - 3) + line(MIDDLE_PART + 3, PARTS) : line(0, PARTS)
+  const marks = SOFT_MARKS[colour]
+  return (
+    <svg
+      viewBox={`0 0 ${PARTS * PART_WIDTH} ${HEIGHT}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="h-[1.6em] w-full fill-none"
+    >
+      <path d={path} strokeWidth={THICKNESS + 4} strokeLinecap="round" className="stroke-ink" />
+      <path
+        d={path}
+        strokeWidth={THICKNESS}
+        strokeLinecap="round"
+        className={COLOUR_STROKES[colour]}
+      />
+      {marks && (
+        <path
+          d={path}
+          strokeWidth={marks.width}
+          strokeDasharray={marks.dash}
+          className={marks.className}
+        />
+      )}
+    </svg>
+  )
+}
+
 export function BombWire({
   colour,
   place,
@@ -35,6 +80,7 @@ export function BombWire({
   place: number
   cut?: boolean
 }) {
+  if (useLook() === 'animated') return <SoftWire colour={colour} place={place} cut={cut} />
   return (
     <svg
       viewBox={`0 0 ${PARTS * PART_WIDTH} ${HEIGHT}`}

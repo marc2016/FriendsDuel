@@ -7,6 +7,7 @@ import { loadWorldGame } from './loadWorldGame'
 import type { Arrow, WorldPicture, WorldWindow } from './world/WorldGame'
 import type { Watch } from './world/Watch'
 import type { Point } from '@/rounds/moving/worldMap'
+import { useLook } from '@/looks/lookContext'
 
 const ARROW_MILLIS = 2000
 const STILL = () => ({ x: 0, y: 0 })
@@ -27,6 +28,7 @@ export function WorldWindows({
   label,
   className,
 }: WorldWindowsProps) {
+  const look = useLook()
   const place = useRef<HTMLDivElement>(null)
   const picture = useRef<WorldPicture | null>(null)
   const players = useContext(RoomPlayersContext)
@@ -71,7 +73,7 @@ export function WorldWindows({
       picture.current?.stop()
       picture.current = null
     }
-  }, [watch, direction])
+  }, [look, watch, direction])
 
   useEffect(() => {
     if (giggled?.moment.type !== 'roundEffect' || heard.current === giggled.id) {

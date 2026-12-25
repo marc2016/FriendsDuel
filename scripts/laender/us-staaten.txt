@@ -1,0 +1,51 @@
+# Kürzel | Name / weitere Schreibweisen | Hauptstadt | Satz | Artikel | Stichwort
+US-AL|Alabama|Montgomery|In Huntsville entwickelt die NASA ihre großen Raketen.|Huntsville (Alabama)|Marshall Space Flight Center
+US-AK|Alaska|Juneau|Der Denali ist der höchste Berg Nordamerikas.|Denali|höchste
+US-AZ|Arizona|Phoenix|Hier hat der Colorado den Grand Canyon gegraben.|Grand Canyon|Arizona
+US-AR|Arkansas|Little Rock|Im Crater of Diamonds State Park darf jeder nach Diamanten suchen.|Crater of Diamonds State Park|Diamant
+US-CA|Kalifornien/California|Sacramento|Hier stehen die höchsten Bäume der Welt, die Küstenmammutbäume.|Küstenmammutbaum|Kalifornien
+US-CO|Colorado|Denver|Im Mesa-Verde-Nationalpark kleben alte Dörfer unter Felsüberhängen.|Mesa-Verde-Nationalpark|Colorado
+US-CT|Connecticut|Hartford|In Hartford schrieb Mark Twain „Die Abenteuer des Tom Sawyer“.|Mark Twain|Hartford
+US-DE|Delaware|Dover|Der erste Staat, der die Verfassung der USA annahm.|Delaware|erste
+US-FL|Florida|Tallahassee|Von Cape Canaveral starteten die Flüge zum Mond.|Cape Canaveral|Florida
+US-GA|Georgia|Atlanta|In Atlanta wurde Coca-Cola erfunden.|Coca-Cola|Atlanta
+US-HI|Hawaii|Honolulu|Der einzige Bundesstaat, der nur aus Inseln besteht.|Hawaii|Insel
+US-ID|Idaho|Boise|Berühmt für seine Kartoffeln.|Idaho|Kartoffel
+US-IL|Illinois|Springfield|In Chicago steht das „Cloud Gate“, eine riesige spiegelnde Bohne.|Cloud Gate|Bohne
+US-IN|Indiana|Indianapolis|Hier wird jedes Jahr das Autorennen Indianapolis 500 gefahren.|Indianapolis 500|Indianapolis
+US-IA|Iowa|Des Moines|Kein Bundesstaat baut mehr Mais an.|Iowa|Mais
+US-KS|Kansas|Topeka|Von hier wird Dorothy ins Land Oz geweht.|Der Zauberer von Oz (1939)|Kansas
+US-KY|Kentucky|Frankfort|Hier läuft jedes Jahr das berühmte Pferderennen Kentucky Derby.|Kentucky Derby|Louisville
+US-LA|Louisiana|Baton Rouge|New Orleans gilt als Geburtsort des Jazz.|New Orleans|Jazz
+US-ME|Maine|Augusta|Der meiste amerikanische Hummer wird hier gefangen.|Maine|Hummer
+US-MD|Maryland|Annapolis|Der Staat liegt rund um die lange Chesapeake Bay.|Chesapeake Bay|Maryland
+US-MA|Massachusetts|Boston|In Springfield wurde 1891 Basketball erfunden.|Basketball|Springfield
+US-MI|Michigan|Lansing|Der Staat besteht aus zwei großen Halbinseln.|Michigan|Halbinsel
+US-MN|Minnesota|Saint Paul|Wird „Land der 10.000 Seen“ genannt.|Minnesota|10.000
+US-MS|Mississippi|Jackson|Im Delta zwischen den Flüssen entstand der Delta Blues.|Delta Blues|Mississippi
+US-MO|Missouri|Jefferson City|In St. Louis steht der Gateway Arch, ein 192 Meter hoher Bogen.|Gateway Arch|192
+US-MT|Montana|Helena|Im Glacier-Nationalpark liegen über hundert Bergseen.|Glacier-Nationalpark (Vereinigte Staaten)|Montana
+US-NE|Nebraska|Lincoln|Eine Felsnadel, der Chimney Rock, zeigte Siedlern den Weg nach Westen.|Chimney Rock|Nebraska
+US-NV|Nevada|Carson City|In der Wüste dieses Staates liegt Las Vegas.|Las Vegas|Nevada
+US-NH|New Hampshire|Concord|Auf dem Mount Washington wurden Winde mit über 370 km/h gemessen.|Mount Washington (New Hampshire)|372
+US-NJ|New Jersey|Trenton|Die Straßen von Atlantic City stehen auf dem amerikanischen Monopoly-Brett.|Monopoly|Atlantic City
+US-NM|New Mexico|Santa Fe|Im White-Sands-Nationalpark sind die Dünen schneeweiß, sie bestehen aus Gips.|White-Sands-Nationalpark|Gips
+US-NY|New York|Albany|Die Niagarafälle liegen halb hier und halb in Kanada.|Niagarafälle|New York
+US-NC|North Carolina|Raleigh|Hier gelang den Brüdern Wright 1903 der erste Motorflug.|Brüder Wright|North Carolina
+US-ND|North Dakota|Bismarck|Hier liegt der Ort Rugby, der als Mittelpunkt Nordamerikas gilt.|Rugby (North Dakota)|Mittelpunkt
+US-OH|Ohio|Columbus|Neil Armstrong, der erste Mensch auf dem Mond, wurde hier geboren.|Neil Armstrong|Ohio
+US-OK|Oklahoma|Oklahoma City|Durch den ganzen Staat zieht sich ein langer Abschnitt der Route 66.|Route 66|Oklahoma
+US-OR|Oregon|Salem|Der Crater Lake ist der tiefste See der USA.|Crater Lake|tiefste
+US-PA|Pennsylvania|Harrisburg|Das Murmeltier Phil sagt hier jedes Jahr das Wetter voraus.|Murmeltiertag|Punxsutawney
+US-RI|Rhode Island|Providence|Der kleinste Bundesstaat der USA, trotz des Namens keine Insel.|Rhode Island|kleinste
+US-SC|South Carolina|Columbia|Der Spitzname „Palmetto State“ kommt von einer Palme.|South Carolina|Palmetto
+US-SD|South Dakota|Pierre|Vom Mount Rushmore blicken vier Präsidenten aus dem Fels.|Mount Rushmore National Memorial|South Dakota
+US-TN|Tennessee|Nashville|Nashville ist die Hauptstadt der Country-Musik.|Nashville|Country
+US-TX|Texas|Austin|Wird wegen seiner Flagge „Lone Star State“ genannt.|Texas|Lone Star
+US-UT|Utah|Salt Lake City|Auf den Salzebenen von Bonneville werden Temporekorde gefahren.|Bonneville Salt Flats|Utah
+US-VT|Vermont|Montpelier|Kein Bundesstaat macht mehr Ahornsirup.|Vermont|Ahornsirup
+US-VA|Virginia|Richmond|Mehr US-Präsidenten als hier wurden in keinem anderen Staat geboren.|Virginia|Präsident
+US-WA|Washington|Olympia|Die Space Needle in Seattle ist das Wahrzeichen des Staates.|Space Needle|Seattle
+US-WV|West Virginia|Charleston|John Denvers „Country Roads“ besingt diesen Staat.|Take Me Home, Country Roads|West Virginia
+US-WI|Wisconsin|Madison|Football-Fans tragen hier Hüte in Form einer Käseecke.|Green Bay Packers|Cheesehead
+US-WY|Wyoming|Cheyenne|Der Yellowstone war der erste Nationalpark der Welt.|Yellowstone-Nationalpark|Wyoming

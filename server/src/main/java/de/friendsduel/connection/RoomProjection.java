@@ -166,6 +166,7 @@ final class RoomProjection {
         presentation.steps(),
         presentation.lineup(),
         presentation.minutes(),
+        roundType.level(),
         roundTypes.defaultSettingsOf(roundType),
         roundTypes.settingsChoicesOf(roundType),
         offered,

@@ -5,6 +5,7 @@ import { loadRaceGame } from './loadRaceGame'
 import type { RaceGame } from './race/RaceGame'
 import type { RaceWatch } from './race/RaceWatch'
 import { TrafficLight } from './TrafficLight'
+import { useLook } from '@/looks/lookContext'
 
 type RaceFieldProps = {
   watch: RaceWatch
@@ -17,6 +18,7 @@ type RaceFieldProps = {
 
 /** The track with the cars. Phaser draws it and is loaded only for this. */
 export function RaceField({ watch, signalAt, driving, close = false, className }: RaceFieldProps) {
+  const look = useLook()
   const place = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'loading' | 'shown' | 'failed'>('loading')
 
@@ -36,7 +38,7 @@ export function RaceField({ watch, signalAt, driving, close = false, className }
       left = true
       game?.stop()
     }
-  }, [watch, close])
+  }, [look, watch, close])
 
   return (
     <div

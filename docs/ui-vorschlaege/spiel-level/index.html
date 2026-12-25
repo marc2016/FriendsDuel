@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Spiel-Level</title>
+<link rel="stylesheet" href="../pixel/pixel.css">
+<style>
+body{background:#000}
+.ph{width:390px;height:844px;--u:3px;background:linear-gradient(#1a0f3d,#0b0716);padding:28px 18px;display:flex;flex-direction:column;gap:14px}
+h1{font-family:var(--display);font-size:16px;color:var(--yellow);margin:6px 0 4px;text-shadow:3px 3px 0 var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font-family:var(--hud);font-size:22px;padding:4px 10px;--bg:var(--panel);color:var(--grey)}
+.tab.on{--bg:var(--yellow);--hi:#fff0a0;--lo:var(--yellow-lo);color:var(--ink)}
+.card{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px;align-items:center}
+.cov{width:64px;height:84px;background:var(--tile);box-shadow:inset 3px 3px 0 var(--tile-hi),inset -3px -3px 0 var(--tile-lo);display:grid;place-items:center;font-family:var(--display);font-size:22px;color:var(--white)}
+.nm{font-family:var(--text);font-weight:700;font-size:20px}
+.ds{font-size:14px;color:var(--grey);margin:2px 0 8px}
+.lv{display:inline-flex;align-items:flex-end;gap:3px;font-family:var(--hud);font-size:20px;letter-spacing:2px}
+.lv i{display:block;width:6px;background:#3a2f66}
+.lv i:nth-child(1){height:8px}.lv i:nth-child(2){height:13px}.lv i:nth-child(3){height:18px}
+.lv span{margin-left:6px}
+.l1 i:nth-child(-n+1){background:var(--green)}.l1 span{color:var(--green)}
+.l2 i:nth-child(-n+2){background:var(--yellow)}.l2 span{color:var(--yellow)}
+.l3 i:nth-child(-n+3){background:var(--pink)}.l3 span{color:var(--pink)}
+.tv-row{display:flex;gap:8px;justify-content:space-between}
+</style></head>
+<body data-look="pixel">
+<div class="ph">
+  <h1>SPIELE</h1>
+  <div class="tabs"><div class="tab px on">ALLE</div><div class="tab px">ANFÄNGER</div><div class="tab px">MITTEL</div><div class="tab px">EXPERTE</div></div>
+  <div class="card px"><div class="cov">?</div><div><div class="nm">Wer bin ich?</div><div class="ds">Frag dich mit Ja/Nein-Fragen zu deinem Begriff.</div><div class="lv l1"><i></i><i></i><i></i><span>ANFÄNGER</span></div></div></div>
+  <div class="card px"><div class="cov">%</div><div><div class="nm">Mehrheit gewinnt</div><div class="ds">Antworte wie die meisten anderen.</div><div class="lv l1"><i></i><i></i><i></i><span>ANFÄNGER</span></div></div></div>
+  <div class="card px"><div class="cov">#</div><div><div class="nm">Schätzduell</div><div class="ds">Wer am nächsten dran ist, holt den Punkt.</div><div class="lv l2"><i></i><i></i><i></i><span>MITTEL</span></div></div></div>
+  <div class="card px"><div class="cov">!</div><div><div class="nm">Undercover</div><div class="ds">Finde den Spion mit dem anderen Wort.</div><div class="lv l2"><i></i><i></i><i></i><span>MITTEL</span></div></div></div>
+  <div class="card px"><div class="cov">T</div><div><div class="nm">Tower Defense</div><div class="ds">Verteidige deine Bahn, bau Türme vom Handy.</div><div class="lv l3"><i></i><i></i><i></i><span>EXPERTE</span></div></div></div>
+</div>
+</body></html>

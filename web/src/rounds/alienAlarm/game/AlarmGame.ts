@@ -23,7 +23,12 @@ import {
 import type { Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { FIGURE, drawWalker } from '@/looks/hideAndSeekWorld/walkerArt'
 import { liftedNames } from '@/rounds/moving/names'
-import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
+import {
+  paintTexture,
+  phaserPicture,
+  pictureGraphics,
+  pictureWriting,
+} from '@/rounds/moving/phaserPicture'
 import type { AlarmWatch } from './AlarmWatch'
 import {
   FIELD,
@@ -105,9 +110,9 @@ class AlarmScene extends Phaser.Scene {
       .image(MIDDLE.x, MIDDLE.y + 8, 'reactor')
       .setOrigin(0.5, 1)
       .setDepth(MIDDLE.y + 8)
-    this.energy = this.add.graphics().setDepth(MIDDLE.y + 8.5)
-    this.sides = this.add.graphics().setDepth(FLAT)
-    this.front = this.add.graphics().setDepth(LASERS_DEPTH)
+    this.energy = pictureGraphics(this).setDepth(MIDDLE.y + 8.5)
+    this.sides = pictureGraphics(this).setDepth(FLAT)
+    this.front = pictureGraphics(this).setDepth(LASERS_DEPTH)
     this.onReady()
   }
 
@@ -153,15 +158,9 @@ class AlarmScene extends Phaser.Scene {
     top: number,
     draw: (paint: Paint) => void,
   ) {
-    if (!this.textures.exists(name)) {
-      const texture = this.textures.createCanvas(name, width, height)!
-      const { context } = texture
-      draw((x, y, wide, high, colour) => {
-        context.fillStyle = colour
-        context.fillRect(x + left, y + top, wide, high)
-      })
-      texture.refresh()
-    }
+    paintTexture(this, name, { width, height }, (paint) =>
+      draw((x, y, ...rest) => paint(x + left, y + top, ...rest)),
+    )
   }
 
   /** A texture of something drawn around the middle of its lower edge. */
@@ -177,7 +176,7 @@ class AlarmScene extends Phaser.Scene {
     const density = globalThis.devicePixelRatio || 1
     const size = 16 * (this.cameras.main.zoom / density)
     return this.add
-      .text(0, 0, content, { fontFamily: PICTURE_FONT, fontSize: '16px', color: colour })
+      .text(0, 0, content, { ...pictureWriting(), color: colour })
       .setResolution(4)
       .setStroke(P.textEdge, 4)
       .setOrigin(0.5)

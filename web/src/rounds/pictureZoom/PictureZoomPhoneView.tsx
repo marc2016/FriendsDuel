@@ -38,7 +38,13 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
       {showsPicture(view) && (
         <ZoomImage
           view={view}
-          className="h-[clamp(6rem,calc(100dvh-var(--footer-height,0px)-29rem),50vh)] md:h-[calc(var(--field-room,60vh)-11rem)]"
+          className={cn(
+            'h-[clamp(6rem,calc(100dvh-var(--footer-height,0px)-29rem),50vh)]',
+            // The solution and the wrong answers need several lines below the picture.
+            solution
+              ? 'md:h-[max(10rem,calc(var(--field-room,60vh)-19rem))]'
+              : 'md:h-[calc(var(--field-room,60vh)-11rem)]',
+          )}
           frameClassName="panel rounded-lg"
         />
       )}

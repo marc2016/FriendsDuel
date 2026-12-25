@@ -69,6 +69,11 @@ test('two phones and the main screen play a picture: countdown, zoom, buzz, wron
 
   await expect(screen.getByText('Nicht erkannt')).toBeVisible()
   await expect(screen.getByText('Niemand hat das Bild erkannt.')).toBeVisible()
+  // On a PC the picture makes room for the solution and the wrong answers.
+  await ben.setViewportSize({ width: 1440, height: 900 })
+  await expect
+    .poll(() => ben.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
+    .toBeLessThanOrEqual(0)
   const licence = ben.getByRole('link', { name: 'Wikimedia Commons' })
   await expect(licence).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
   const answer = await ben.getByRole('heading').first().textContent()

@@ -20,15 +20,15 @@ class PostgresSeatKeyStore implements SeatKeyStore {
   public void save(SeatKey seatKey) {
     jdbc.sql(
             """
-            INSERT INTO seat_keys (session_key, room_code, nickname, of_removed_player)
+            INSERT INTO seat_keys (session_key_hash, room_code, nickname, of_removed_player)
             VALUES (?, ?, ?, ?)
-            ON CONFLICT (session_key) DO UPDATE SET
+            ON CONFLICT (session_key_hash) DO UPDATE SET
               room_code = excluded.room_code,
               nickname = excluded.nickname,
               of_removed_player = excluded.of_removed_player
             """)
         .params(
-            seatKey.sessionKey(),
+            seatKey.sessionKeyHash(),
             seatKey.roomCode(),
             seatKey.nickname().value(),
             seatKey.ofRemovedPlayer())
@@ -36,8 +36,8 @@ class PostgresSeatKeyStore implements SeatKeyStore {
   }
 
   @Override
-  public void delete(String sessionKey) {
-    jdbc.sql("DELETE FROM seat_keys WHERE session_key = ?").param(sessionKey).update();
+  public void delete(String sessionKeyHash) {
+    jdbc.sql("DELETE FROM seat_keys WHERE session_key_hash = ?").param(sessionKeyHash).update();
   }
 
   @Override
@@ -47,10 +47,11 @@ class PostgresSeatKeyStore implements SeatKeyStore {
 
   @Override
   public List<SeatKey> all() {
-    return jdbc.sql("SELECT session_key, room_code, nickname, of_removed_player FROM seat_keys")
+    return jdbc.sql(
+            "SELECT session_key_hash, room_code, nickname, of_removed_player FROM seat_keys")
         .query((row, number) ->
             new SeatKey(
-                row.getString("session_key"),
+                row.getString("session_key_hash"),
                 row.getString("room_code"),
                 new Nickname(row.getString("nickname")),
                 row.getBoolean("of_removed_player")))

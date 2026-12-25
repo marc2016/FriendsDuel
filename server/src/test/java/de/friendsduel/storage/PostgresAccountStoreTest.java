@@ -22,6 +22,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 class PostgresAccountStoreTest {
 
+  private static final Instant NOW = Instant.parse("2026-12-06T20:00:00Z");
+
   private final JdbcClient jdbc =
       JdbcClient.create(TestDatabase.createFresh().migratedDataSource());
   private final PostgresAccountStore store =
@@ -69,20 +71,20 @@ class PostgresAccountStoreTest {
     Account marc = account("marc_l");
     store.addIfUsernameFree(marc);
 
-    store.addSignInKey("hash-of-the-key", marc.id());
+    store.addSignInKey("hash-of-the-key", marc.id(), NOW.plusSeconds(1));
 
-    assertThat(store.withSignInKey("hash-of-the-key")).contains(marc);
+    assertThat(store.withSignInKey("hash-of-the-key", NOW)).contains(marc);
   }
 
   @Test
   void aDeletedSignInKeyLeadsToNoAccount() {
     Account marc = account("marc_l");
     store.addIfUsernameFree(marc);
-    store.addSignInKey("hash-of-the-key", marc.id());
+    store.addSignInKey("hash-of-the-key", marc.id(), NOW.plusSeconds(1));
 
     store.deleteSignInKey("hash-of-the-key");
 
-    assertThat(store.withSignInKey("hash-of-the-key")).isEmpty();
+    assertThat(store.withSignInKey("hash-of-the-key", NOW)).isEmpty();
   }
 
   @Test
@@ -91,28 +93,28 @@ class PostgresAccountStoreTest {
     Account anna = account("anna");
     store.addIfUsernameFree(marc);
     store.addIfUsernameFree(anna);
-    store.addSignInKey("key-of-the-phone", marc.id());
-    store.addSignInKey("key-of-the-laptop", marc.id());
-    store.addSignInKey("key-of-anna", anna.id());
+    store.addSignInKey("key-of-the-phone", marc.id(), NOW.plusSeconds(1));
+    store.addSignInKey("key-of-the-laptop", marc.id(), NOW.plusSeconds(1));
+    store.addSignInKey("key-of-anna", anna.id(), NOW.plusSeconds(1));
 
     List<String> deleted = store.deleteSignInKeysOf(marc.id(), "key-of-the-phone");
 
     assertThat(deleted).containsExactly("key-of-the-laptop");
-    assertThat(store.withSignInKey("key-of-the-laptop")).isEmpty();
-    assertThat(store.withSignInKey("key-of-the-phone")).contains(marc);
-    assertThat(store.withSignInKey("key-of-anna")).contains(anna);
+    assertThat(store.withSignInKey("key-of-the-laptop", NOW)).isEmpty();
+    assertThat(store.withSignInKey("key-of-the-phone", NOW)).contains(marc);
+    assertThat(store.withSignInKey("key-of-anna", NOW)).contains(anna);
   }
 
   @Test
   void aDeletedAccountIsGoneWithItsSignInKeysAndItsUsernameIsFreeAgain() {
     Account marc = account("marc_l");
     store.addIfUsernameFree(marc);
-    store.addSignInKey("key-of-the-phone", marc.id());
+    store.addSignInKey("key-of-the-phone", marc.id(), NOW.plusSeconds(1));
 
     store.delete(marc.id());
 
     assertThat(store.withUsername("marc_l")).isEmpty();
-    assertThat(store.withSignInKey("key-of-the-phone")).isEmpty();
+    assertThat(store.withSignInKey("key-of-the-phone", NOW)).isEmpty();
     assertThat(store.addIfUsernameFree(account("marc_l"))).isTrue();
   }
 
@@ -185,5 +187,19 @@ class PostgresAccountStoreTest {
         Instant.parse("2026-12-06T20:00:00Z"),
         false,
         false);
+  }
+
+  @Test
+  void anExpiredSignInKeySignsInNobodyUnlessItWasRenewed() {
+    Account marc = account("marc_l");
+    store.addIfUsernameFree(marc);
+    store.addSignInKey("expired", marc.id(), NOW);
+    store.addSignInKey("renewed", marc.id(), NOW);
+    store.renewSignInKey("renewed", NOW.plusSeconds(1));
+
+    assertThat(store.withSignInKey("expired", NOW)).isEmpty();
+    assertThat(store.withSignInKey("renewed", NOW)).contains(marc);
+    store.deleteExpiredSignInKeys(NOW);
+    assertThat(store.deleteSignInKeysOf(marc.id(), null)).containsExactly("renewed");
   }
 }

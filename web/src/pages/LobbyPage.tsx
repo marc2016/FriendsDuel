@@ -140,8 +140,8 @@ export function LobbyPage({
         end={
           wide && (
             <>
-              <Invitation code={room.code} wide />
               <ReportFlag />
+              <Invitation code={room.code} wide />
             </>
           )
         }

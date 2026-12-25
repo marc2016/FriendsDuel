@@ -107,6 +107,7 @@ export function useTypingInAField() {
 export function FooterInvitation({ code }: { code: string }) {
   return (
     <div className="flex items-center gap-4">
+      <ReportFlag />
       <section aria-label="Mitspieler einladen" className="flex items-center gap-4">
         <p className="flex flex-col items-end text-sm leading-tight">
           <span>Mitspieler einladen</span>
@@ -114,7 +115,6 @@ export function FooterInvitation({ code }: { code: string }) {
         </p>
         <p className="show-number font-display text-3xl tracking-widest text-gold">{code}</p>
       </section>
-      <ReportFlag />
     </div>
   )
 }

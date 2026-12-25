@@ -9,6 +9,7 @@ import type {
   RoomSummaryView,
   ServerStatusView,
   SiteSettingsView,
+  UsageStatisticsView,
 } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import { Accounts, type AccountControls } from '@/pages/siteAdmin/Accounts'
@@ -20,12 +21,14 @@ import { Reports, type ReportControls } from '@/pages/siteAdmin/Reports'
 import { Server, type ServerControls } from '@/pages/siteAdmin/Server'
 import { Settings, type SettingsControls } from '@/pages/siteAdmin/Settings'
 import { SignIn } from '@/pages/siteAdmin/SignIn'
+import { Statistics } from '@/pages/siteAdmin/Statistics'
 
 const REPORTS_REFRESH_MILLIS = 15_000
 
 const AREAS = [
   'Übersicht',
   'Meldungen',
+  'Statistik',
   'Konten',
   'Spiele',
   'Server',
@@ -60,6 +63,8 @@ type SignedInProps = RoomControls &
     onShowAdminLog: () => void
     reports?: ReportsView
     onShowReports: () => void
+    usage?: UsageStatisticsView
+    onShowUsage: (days: number) => void
   }
 
 type SiteAdminPageProps = Omit<SignedInProps, 'rooms' | 'overviewCurrent'> & {
@@ -113,6 +118,8 @@ function SignedIn({
   onShowAdminLog,
   reports,
   onShowReports,
+  usage,
+  onShowUsage,
   ...controls
 }: SignedInProps) {
   const [area, setArea] = useState<Area>('Übersicht')
@@ -238,6 +245,9 @@ function SignedIn({
             connected={overviewCurrent}
             onSettleReport={controls.onSettleReport}
           />
+        )}
+        {area === 'Statistik' && (
+          <Statistics usage={usage} connected={overviewCurrent} onShowUsage={onShowUsage} />
         )}
         {area === 'Konten' && (
           <Accounts

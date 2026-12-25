@@ -15,6 +15,7 @@ import type {
   ServerMessageUnion,
   ServerStatusView,
   SiteSettingsView,
+  UsageStatisticsView,
 } from '@/generated/messages'
 
 const ACCESS_ENDED = 'Dein Zugang zum Admin-Bereich ist beendet. Melde dich neu an.'
@@ -32,6 +33,7 @@ export function useSiteAdminConnection() {
   const [serverStatus, setServerStatus] = useState<ServerStatusView>()
   const [adminLog, setAdminLog] = useState<AdminLogEntryView[]>()
   const [reports, setReports] = useState<ReportsView>()
+  const [usage, setUsage] = useState<UsageStatisticsView>()
   const [announcedTo, setAnnouncedTo] = useState<number>()
   const [accounts, setAccounts] = useState<AccountSummaryView[]>()
   const [accountNotice, setAccountNotice] = useState<string>()
@@ -56,6 +58,7 @@ export function useSiteAdminConnection() {
       setServerStatus(undefined)
       setAdminLog(undefined)
       setReports(undefined)
+      setUsage(undefined)
       setAnnouncedTo(undefined)
     }
 
@@ -105,6 +108,8 @@ export function useSiteAdminConnection() {
           setAdminLog(message.entries)
         } else if (message.type === 'reportsView') {
           setReports(message)
+        } else if (message.type === 'usageStatisticsView') {
+          setUsage(message)
         } else if (message.type === 'announcementSent') {
           setAnnouncedTo(message.rooms)
         }
@@ -170,6 +175,10 @@ export function useSiteAdminConnection() {
   const settleReport = useCallback(
     (id: number, done: boolean) => send({ type: 'settleReport', id, done }),
     [send],
+  )
+  const showUsage = useCallback(
+    (days: number) => refresh({ type: 'showUsageStatistics', days }),
+    [refresh],
   )
   const appointRoomAdmin = useCallback(
     (code: string, nickname: string) => send({ type: 'appointRoomAdmin', code, nickname }),
@@ -276,6 +285,8 @@ export function useSiteAdminConnection() {
     reports,
     showReports,
     settleReport,
+    usage,
+    showUsage,
     announcedTo,
     sendAnnouncement,
     switchMaintenance,

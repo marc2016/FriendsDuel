@@ -1,8 +1,8 @@
 package de.friendsduel.stats;
 
-import de.friendsduel.room.BeforeSaving;
 import de.friendsduel.room.Player;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoomListener;
 import de.friendsduel.room.RoomPhase;
 import java.time.Clock;
 import java.util.List;
@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
-public class Evenings implements BeforeSaving {
+public class Evenings implements RoomListener {
 
   private static final Logger LOG = LoggerFactory.getLogger(Evenings.class);
 

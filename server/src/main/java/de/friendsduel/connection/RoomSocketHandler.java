@@ -85,6 +85,7 @@ import de.friendsduel.protocol.ShowProfile;
 import de.friendsduel.protocol.ShowReports;
 import de.friendsduel.protocol.ShowServerStatus;
 import de.friendsduel.protocol.ShowSiteSettings;
+import de.friendsduel.protocol.ShowUsageStatistics;
 import de.friendsduel.protocol.SignIn;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
 import de.friendsduel.protocol.SignInAsSuperAdmin;
@@ -129,6 +130,7 @@ import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.siteadmin.SiteSettingsChanged;
 import de.friendsduel.stats.Evenings;
+import de.friendsduel.stats.Usage;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -185,6 +187,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final BotMinds botMinds;
   private final RoomAiKeySettings aiKeySettings;
   private final AdminLog adminLog;
+  private final Usage usage;
   private final ServerStatus serverStatus;
   private final ReportDesk reportDesk;
   private final boolean introEnabled;
@@ -211,6 +214,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       BotMinds botMinds,
       RoomAiKeySettings aiKeySettings,
       AdminLog adminLog,
+      Usage usage,
       ServerStatus serverStatus,
       ReportDesk reportDesk,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
@@ -236,6 +240,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.botMinds = botMinds;
     this.aiKeySettings = aiKeySettings;
     this.adminLog = adminLog;
+    this.usage = usage;
     this.serverStatus = serverStatus;
     this.reportDesk = reportDesk;
     this.introEnabled = introEnabled;
@@ -657,6 +662,13 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 .formatted(
                     settleReport.id(), settleReport.done() ? "erledigt" : "wieder geöffnet"));
         participants.reply(session, reportDesk.view());
+      }
+      case ShowUsageStatistics showUsageStatistics -> {
+        siteAdmins.require(session);
+        participants.reply(
+            session,
+            StatsProjection.usageViewOf(
+                usage.ofTheLastDays(showUsageStatistics.days()), roundTypes));
       }
       case SetSuperAdmin setSuperAdmin -> {
         SiteAdmin admin = siteAdmins.require(session);

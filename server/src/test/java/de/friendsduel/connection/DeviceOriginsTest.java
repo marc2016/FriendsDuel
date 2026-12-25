@@ -22,7 +22,7 @@ class DeviceOriginsTest {
     InetAddress oldWeb = InetAddress.getByName("172.20.0.3");
     InetAddress newWeb = InetAddress.getByName("172.20.0.5");
     var webResolvesTo = new AtomicReference<>(oldWeb);
-    var origins = new DeviceOrigins("web", name -> new InetAddress[] {webResolvesTo.get()});
+    var origins = new DeviceOrigins("web", 0, name -> new InetAddress[] {webResolvesTo.get()});
     assertThat(origins.of(connectionForwardingFrom(oldWeb))).isEqualTo(DEVICE);
 
     webResolvesTo.set(newWeb);
@@ -38,6 +38,7 @@ class DeviceOriginsTest {
     var origins =
         new DeviceOrigins(
             "web",
+            0,
             name -> {
               throw new UnknownHostException(name);
             });
@@ -45,10 +46,36 @@ class DeviceOriginsTest {
     assertThat(origins.of(connectionForwardingFrom(web))).isEqualTo("172.20.0.3");
   }
 
+  @Test
+  void withAProxyInFrontTheAddressBeforeTheOneOfThatProxyCounts() throws Exception {
+    InetAddress web = InetAddress.getByName("172.20.0.3");
+    var origins = new DeviceOrigins("web", 1, name -> new InetAddress[] {web});
+
+    assertThat(origins.of(connectionForwarding("192.0.2.66, " + DEVICE + ", 172.20.0.1", web)))
+        .isEqualTo(DEVICE);
+    assertThat(origins.of(connectionForwarding(DEVICE, web))).isEqualTo(DEVICE);
+  }
+
+  @Test
+  void theAddressesOfOneIpv6NetworkCountAsOne() throws Exception {
+    InetAddress web = InetAddress.getByName("172.20.0.3");
+    var origins = new DeviceOrigins("web", 0, name -> new InetAddress[] {web});
+
+    String device = origins.of(connectionForwarding("2001:db8:1:2::1", web));
+
+    assertThat(origins.of(connectionForwarding("2001:DB8:1:2:ffff::9", web))).isEqualTo(device);
+    assertThat(origins.of(connectionForwarding("2001:db8:1:3::1", web))).isNotEqualTo(device);
+    assertThat(origins.of(connectionForwarding("::ffff:" + DEVICE, web))).isEqualTo(DEVICE);
+  }
+
   private static WebSocketSession connectionForwardingFrom(InetAddress peer) {
+    return connectionForwarding(DEVICE, peer);
+  }
+
+  private static WebSocketSession connectionForwarding(String addresses, InetAddress peer) {
     WebSocketSession connection = mock(WebSocketSession.class);
     var headers = new HttpHeaders();
-    headers.add("X-Forwarded-For", DEVICE);
+    headers.add("X-Forwarded-For", addresses);
     when(connection.getHandshakeHeaders()).thenReturn(headers);
     when(connection.getRemoteAddress()).thenReturn(new InetSocketAddress(peer, 50_000));
     return connection;

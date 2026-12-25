@@ -4,6 +4,7 @@ import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -78,6 +79,15 @@ public interface RoundType<S extends Record, R> {
   }
 
   Optional<Map<Team, Integer>> pointsOnceOver(R state);
+
+  /**
+   * The entries of the content catalog this player is dealing with right now, or was last once the
+   * round is over, so that a report of a wrong question names it. They hold the answers: they go
+   * into the report only, never to a device in the room. Required for every type with a catalog.
+   */
+  default List<CatalogEntry> entriesInPlay(R state, Nickname player) {
+    return List.of();
+  }
 
   /**
    * Whether bots take part in rounds of this type. Without, the platform leaves them out of the

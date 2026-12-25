@@ -1,5 +1,6 @@
 package de.friendsduel.round.surveyboard;
 
+import de.friendsduel.catalog.CatalogAnswer;
 import de.friendsduel.catalog.CatalogCategory;
 import de.friendsduel.catalog.QuestionCatalog;
 import de.friendsduel.room.BotLevel;
@@ -8,6 +9,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -27,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 
@@ -199,6 +202,21 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   @Override
   public Optional<Instant> resultEndsAt(SurveyBoard state) {
     return state.resultEndsAt();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(SurveyBoard state, Nickname player) {
+    return CatalogEntry.at(
+        state.questions(),
+        state.questionIndex(),
+        question ->
+            new CatalogEntry(
+                question.id(),
+                question.question()
+                    + " Antworten: "
+                    + question.answers().stream()
+                        .map(CatalogAnswer::text)
+                        .collect(Collectors.joining(", "))));
   }
 
   @Override

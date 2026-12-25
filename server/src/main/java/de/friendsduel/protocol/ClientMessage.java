@@ -5,6 +5,10 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
+  @JsonSubTypes.Type(value = BeginReport.class, name = "beginReport"),
+  @JsonSubTypes.Type(value = SendReport.class, name = "sendReport"),
+  @JsonSubTypes.Type(value = ShowReports.class, name = "showReports"),
+  @JsonSubTypes.Type(value = SettleReport.class, name = "settleReport"),
   @JsonSubTypes.Type(value = SignInAsSuperAdmin.class, name = "signInAsSuperAdmin"),
   @JsonSubTypes.Type(value = SignOutAsSiteAdmin.class, name = "signOutAsSiteAdmin"),
   @JsonSubTypes.Type(value = SetSuperAdmin.class, name = "setSuperAdmin"),
@@ -87,6 +91,10 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 })
 public sealed interface ClientMessage
     permits OpenRoom,
+        BeginReport,
+        SendReport,
+        ShowReports,
+        SettleReport,
         SignInAsSuperAdmin,
         SignOutAsSiteAdmin,
         SetSuperAdmin,

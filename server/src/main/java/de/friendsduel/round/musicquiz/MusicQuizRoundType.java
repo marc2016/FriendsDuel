@@ -8,6 +8,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -255,7 +256,7 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
       case TimeUp timeUp when phase instanceof Revealing ->
           RoundStep.withoutEffects(
               running.isLastSong()
-                  ? new Over(running.scores(), false)
+                  ? new Over(running.scores(), false, running.song())
                   : running.nextSong(
                       new Loading(Stage.FIRST, 1, from(timeUp.at(), SONG_LEAD_IN), Guesses.NONE)));
       case PlayerLeft left -> left(running.without(left.player()), left);
@@ -606,6 +607,19 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
     return state instanceof Running running && running.phase() instanceof Revealing revealing
         ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(MusicQuiz state, Nickname player) {
+    return switch (state) {
+      case Unavailable unavailable -> List.of();
+      case Running running -> List.of(entryOf(running.song()));
+      case Over over -> over.last() == null ? List.of() : List.of(entryOf(over.last()));
+    };
+  }
+
+  private static CatalogEntry entryOf(QuizSong song) {
+    return new CatalogEntry(song.id(), song.title() + " von " + song.artist() + ", " + song.year());
   }
 
   @Override

@@ -6,6 +6,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -459,6 +460,17 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
     return state.phase() instanceof Showing showing
         ? Optional.of(showing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(WordRound state, Nickname player) {
+    if (state.letters().isEmpty()) {
+      return List.of();
+    }
+    return state.categories().stream()
+        .map(
+            category -> new CatalogEntry(category.id(), category.name() + " mit " + state.letter()))
+        .toList();
   }
 
   @Override

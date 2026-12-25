@@ -9,6 +9,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -268,14 +269,14 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
     Playing allSkipped = playing.at(playing.current(), List.copyOf(skipped), playing.phase());
     return allSkipped.pictureCount() == 0
         ? new Unavailable(new TimeLimit(at, at.plus(UNAVAILABLE_NOTICE)))
-        : new Over(playing.scores(), false);
+        : new Over(playing.scores(), false, playing.picture());
   }
 
   private static PictureZoom nextPicture(Playing playing, Instant at) {
     int next = playing.current() + 1;
     return next < playing.pictures().size()
         ? playing.at(next, playing.skipped(), countdownFrom(at))
-        : new Over(playing.scores(), false);
+        : new Over(playing.scores(), false, playing.picture());
   }
 
   private static RoundStep<PictureZoom> buzzed(
@@ -436,6 +437,19 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
     return state instanceof Playing playing && playing.phase() instanceof Resolving resolving
         ? Optional.of(resolving.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(PictureZoom state, Nickname player) {
+    return switch (state) {
+      case Unavailable unavailable -> List.of();
+      case Playing playing -> List.of(entryOf(playing.picture()));
+      case Over over -> over.last() == null ? List.of() : List.of(entryOf(over.last()));
+    };
+  }
+
+  private static CatalogEntry entryOf(PictureEntry picture) {
+    return new CatalogEntry(picture.id(), picture.answer());
   }
 
   @Override

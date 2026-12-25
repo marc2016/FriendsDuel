@@ -3,6 +3,7 @@ package de.friendsduel.round.picturewhispers;
 import de.friendsduel.drawing.Sheet;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.picturewhispers.WhisperStep.Drawing;
 import de.friendsduel.round.picturewhispers.WhisperStep.Text;
 import java.util.ArrayList;
@@ -12,7 +13,11 @@ import java.util.stream.IntStream;
 import org.jspecify.annotations.Nullable;
 
 /** A start sentence and what became of it, step by step; it belongs to who chose the sentence. */
-record WhisperChain(List<WhisperStep> steps) {
+record WhisperChain(
+    List<WhisperStep> steps,
+    // The id of the start sentence in the catalog; chains saved before there were reports have
+    // none.
+    @Nullable String sentenceId) {
 
   WhisperChain {
     steps = List.copyOf(steps);
@@ -25,7 +30,13 @@ record WhisperChain(List<WhisperStep> steps) {
     }
     List<WhisperStep> more = new ArrayList<>(steps);
     more.add(step);
-    return new WhisperChain(more);
+    return new WhisperChain(more, sentenceId);
+  }
+
+  List<CatalogEntry> start() {
+    return sentenceId != null && steps.getFirst() instanceof WhisperStep.Text sentence
+        ? List.of(new CatalogEntry(sentenceId, sentence.text()))
+        : List.of();
   }
 
   Nickname owner() {

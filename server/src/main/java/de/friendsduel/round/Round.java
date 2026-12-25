@@ -4,6 +4,7 @@ import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -49,6 +50,10 @@ public record Round<R>(RoundType<?, R> type, R state) {
           : Optional.empty();
     }
     return type.botsCanPlay() ? type.botMove(state, bot, level) : Optional.empty();
+  }
+
+  public List<CatalogEntry> entriesInPlay(Nickname player) {
+    return type.entriesInPlay(state, player);
   }
 
   public Optional<Map<Team, Integer>> pointsOnceOver() {

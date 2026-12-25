@@ -5,6 +5,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -215,7 +216,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
       case TimeUp timeUp when playing.phase() instanceof Resolved ->
           RoundStep.withoutEffects(
               playing.isLastPoster()
-                  ? new Over(playing.scores(), false)
+                  ? new Over(playing.scores(), false, playing.poster())
                   : playing.next(timeUp.at()));
       case PlayerLeft left when playing.phase() instanceof Revealing revealing ->
           revealingOnUnlessAllLockedOut(
@@ -417,6 +418,19 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
     return state instanceof Playing playing && playing.phase() instanceof Resolved resolved
         ? Optional.of(resolved.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(PosterRound state, Nickname player) {
+    return switch (state) {
+      case Unavailable unavailable -> List.of();
+      case Playing playing -> List.of(entryOf(playing.poster()));
+      case Over over -> over.last() == null ? List.of() : List.of(entryOf(over.last()));
+    };
+  }
+
+  private static CatalogEntry entryOf(Poster poster) {
+    return new CatalogEntry(String.valueOf(poster.tmdbId()), poster.title());
   }
 
   @Override

@@ -9,6 +9,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -275,6 +276,17 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
     return state.phase() instanceof Revealing revealing
         ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(EstimationDuel state, Nickname player) {
+    return CatalogEntry.at(
+        state.questions(),
+        state.current(),
+        question ->
+            new CatalogEntry(
+                question.id(),
+                question.question() + " Antwort: " + question.answer() + " " + question.unit()));
   }
 
   @Override

@@ -162,5 +162,11 @@ sealed interface PictureZoom {
   record Solved(Nickname player, Team team, int points) {}
 
   @JsonTypeName("over")
-  record Over(Map<Team, Integer> points, boolean withoutPictures) implements PictureZoom {}
+  record Over(Map<Team, Integer> points, boolean withoutPictures, @Nullable PictureEntry last)
+      implements PictureZoom {
+
+    Over(Map<Team, Integer> points, boolean withoutPictures) {
+      this(points, withoutPictures, null);
+    }
+  }
 }

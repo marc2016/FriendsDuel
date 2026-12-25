@@ -5,6 +5,7 @@ import de.friendsduel.drawing.StrokePiece;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.CatalogEntry;
 import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -167,14 +168,19 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
     sentences.forEach(sentence -> catalog.markOffered(sentence.id()));
     List<WhisperOffer> offers = new ArrayList<>();
     for (int place = 0; place < circle.size(); place++) {
-      List<String> offered = new ArrayList<>();
+      List<WhisperSentence> offered = new ArrayList<>();
       for (int index = place; index < sentences.size(); index += circle.size()) {
-        offered.add(sentences.get(index).sentence());
+        offered.add(sentences.get(index));
       }
       if (offered.isEmpty()) {
-        offered.add(sentences.get(place % sentences.size()).sentence());
+        offered.add(sentences.get(place % sentences.size()));
       }
-      offers.add(new WhisperOffer(circle.get(place), offered, null));
+      offers.add(
+          new WhisperOffer(
+              circle.get(place),
+              offered.stream().map(WhisperSentence::sentence).toList(),
+              null,
+              offered.stream().map(WhisperSentence::id).toList()));
     }
     return new Choosing(new TimeLimit(at, at.plus(TIME_TO_CHOOSE)), offers);
   }
@@ -363,6 +369,26 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
     return state.phase() instanceof Result result
         ? Optional.of(result.timeLimit().end())
         : Optional.empty();
+  }
+
+  @Override
+  public List<CatalogEntry> entriesInPlay(PictureWhispers state, Nickname player) {
+    return switch (state.phase()) {
+      case Choosing choosing ->
+          choosing.offerOf(player).stream().flatMap(offer -> offer.entries().stream()).toList();
+      case Passing passing ->
+          passing.taskOf(player).map(task -> startOf(state, task.chain())).orElse(List.of());
+      case Showing showing -> startOf(state, showing.chain());
+      case Voting voting -> startOf(state, voting.chain());
+      case Result result -> startOf(state, result.chain());
+      case Over over -> startOf(state, state.chains().size() - 1);
+    };
+  }
+
+  private static List<CatalogEntry> startOf(PictureWhispers state, int chain) {
+    return chain >= 0 && chain < state.chains().size()
+        ? state.chains().get(chain).start()
+        : List.of();
   }
 
   @Override

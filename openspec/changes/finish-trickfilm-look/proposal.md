@@ -13,7 +13,7 @@ Im Look Trickfilm waren Figuren, Wappen, roter Teppich, Knöpfe und Flächen wei
 - **Möbel des Studios (#296):** Wand mit goldenem, rundem Rahmen, Pulte wie Polster, runde Punkteschilder, Lampen und Sprechblasen, Zeit als glatter Balken. Dazu drei Layoutfehler: „Unentschieden“ bleibt in einer Zeile, lange Spielnamen lassen auf dem Handy Platz für den Zähler, der Buzzer liegt nicht über dem Pult.
 - **Studio (#234):** ein warmer Raum mit Bogenfenstern zum Tal, runder Holzbühne, Sofa-Ecke und Publikum. Kamera, Sitzplätze und Wege kommen aus denselben Zahlen wie in Pixel. Pause und Begrüßung finden dort auf den Sofas statt.
 - **Symbole und Cover (#297):** weiche Spielsymbole, Cover, Menüsymbole und Glücksrad.
-- **Spielfelder (#298):** weiche Zeichnungen der Felder; Pixel-Schlangen folgt nach dem Umbau in #294.
+- **Spielfelder (#298):** weiche Zeichnungen der Felder; Pixel-Schlangen kam nach dem Umbau in #294 mit #332 dazu.
 
 Pixel bleibt unverändert; Startseite und Admin-Bereich bleiben Pixel.
 

@@ -90,7 +90,7 @@ function SnakeRow({ snake, crashed }: { snake: SnakeView; crashed: boolean }) {
       </span>
       <span
         aria-hidden="true"
-        className="block size-[2cqmin] shrink-0"
+        className="block size-[2cqmin] shrink-0 in-data-[look=animated]:rounded-full"
         style={{ backgroundColor: snakeColour(snake.colour) }}
       />
       <span

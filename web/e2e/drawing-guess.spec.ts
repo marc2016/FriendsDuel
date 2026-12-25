@@ -116,9 +116,10 @@ test('Anna draws live for two phones and a main screen, Ben guesses wrong, near 
   await expect(carla.getByText('Stehlen ab 50 s Restzeit')).toBeVisible()
   await expect(carla.getByPlaceholder('Dein Tipp')).toHaveCount(0)
 
-  await ben.getByPlaceholder('Dein Tipp').fill('Zelt')
+  // Far from every term of the catalog, as chance decides what Anna draws.
+  await ben.getByPlaceholder('Dein Tipp').fill('Keine Ahnung')
   await ben.getByRole('button', { name: 'Abschicken' }).click()
-  await expect(roundView.getByRole('list', { name: 'Tipps' })).toContainText('Zelt')
+  await expect(roundView.getByRole('list', { name: 'Tipps' })).toContainText('Keine Ahnung')
   await shoot(anna, 'phone-drawing-pad')
   await shoot(ben, 'phone-drawing-guess')
   await shoot(screen, 'tv-drawing')

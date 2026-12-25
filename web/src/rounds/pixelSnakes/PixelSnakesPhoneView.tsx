@@ -25,7 +25,7 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
             <span className="shrink-0">Du bist</span>
             <span
               aria-hidden="true"
-              className="block size-5 shrink-0"
+              className="block size-5 shrink-0 in-data-[look=animated]:rounded-full"
               style={{ backgroundColor: snakeColour(own.colour) }}
             />
             <span

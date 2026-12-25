@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { Direction } from '@/generated/messages'
+import { OPPOSITE } from '@/rounds/pixelSnakes/stickSteering'
 import type { Act } from '@/rounds/roundTypes'
 
 const KEYS: Record<string, Direction> = {
@@ -14,18 +15,11 @@ const KEYS: Record<string, Direction> = {
   d: 'RIGHT',
 }
 
-const OPPOSITE: Record<Direction, Direction> = {
-  UP: 'DOWN',
-  DOWN: 'UP',
-  LEFT: 'RIGHT',
-  RIGHT: 'LEFT',
-}
-
-const BUTTONS: { direction: Direction; label: string; arrow: string; place: string }[] = [
-  { direction: 'UP', label: 'Hoch', arrow: '▲', place: 'col-start-2 row-start-1 md:order-2' },
-  { direction: 'LEFT', label: 'Links', arrow: '◀', place: 'col-start-1 row-start-2 md:order-1' },
-  { direction: 'RIGHT', label: 'Rechts', arrow: '▶', place: 'col-start-3 row-start-2 md:order-4' },
-  { direction: 'DOWN', label: 'Runter', arrow: '▼', place: 'col-start-2 row-start-3 md:order-3' },
+const BUTTONS: { direction: Direction; label: string; arrow: string }[] = [
+  { direction: 'LEFT', label: 'Links', arrow: '◀' },
+  { direction: 'UP', label: 'Hoch', arrow: '▲' },
+  { direction: 'DOWN', label: 'Runter', arrow: '▼' },
+  { direction: 'RIGHT', label: 'Rechts', arrow: '▶' },
 ]
 
 type DirectionPadProps = {
@@ -36,11 +30,15 @@ type DirectionPadProps = {
 }
 
 /**
- * Four big buttons in a cross, on a large screen in a row in the bar at the bottom. A press counts on touch, not on release, and marks the direction
- * at once; on a computer the arrow keys and W, A, S, D steer as well.
+ * Four buttons in a row for a computer, where the arrow keys and W, A, S, D steer as well. A press
+ * counts at once, not on release, and marks the direction. Touch screens have the stick instead.
  */
 export function DirectionPad({ enabled, act, heading }: DirectionPadProps) {
   const [pressed, setPressed] = useState<{ direction: Direction; heading: Direction } | null>(null)
+  if (!enabled && pressed) {
+    // What was pressed before a crash says nothing about the new snake.
+    setPressed(null)
+  }
   const steer = useRef<(direction: Direction) => void>(() => {})
   // The server's heading takes over as soon as it shows the turn.
   const marked = enabled && pressed?.heading === heading ? pressed.direction : heading
@@ -71,9 +69,9 @@ export function DirectionPad({ enabled, act, heading }: DirectionPadProps) {
     <div
       role="group"
       aria-label="Steuerkreuz"
-      className="mx-auto grid aspect-square w-full max-w-52 grid-cols-3 grid-rows-3 gap-2 md:flex md:aspect-auto md:w-auto md:max-w-none"
+      className="flex gap-2 max-md:hidden pointer-coarse:hidden"
     >
-      {BUTTONS.map(({ direction, label, arrow, place }) => (
+      {BUTTONS.map(({ direction, label, arrow }) => (
         <Button
           key={direction}
           type="button"
@@ -81,7 +79,7 @@ export function DirectionPad({ enabled, act, heading }: DirectionPadProps) {
           aria-label={label}
           aria-pressed={marked === direction}
           disabled={!enabled}
-          className={`${place} h-full w-full touch-none text-3xl select-none md:size-12`}
+          className="size-12 touch-none text-3xl select-none"
           onPointerDown={(event) => {
             event.preventDefault()
             steer.current(direction)

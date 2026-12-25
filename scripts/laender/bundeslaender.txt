@@ -1,0 +1,17 @@
+# Kürzel | Name / weitere Schreibweisen | Hauptstadt | Satz | Artikel | Stichwort
+DE-BW|Baden-Württemberg/Württemberg|Stuttgart|Hier fuhr Bertha Benz 1888 die erste Fernfahrt mit dem Auto.|Bertha Benz|1888
+DE-BY|Bayern/Freistaat Bayern|München|Das flächengrößte Bundesland hat auch den höchsten Berg, die Zugspitze.|Bayern|Zugspitze
+DE-BE|Berlin|Berlin|Die Stadt hat mehr Brücken als Venedig.|Berlin|Brücken
+DE-BB|Brandenburg|Potsdam|Im Spreewald fährt sogar die Post mit dem Kahn.|Spreewald|Kahn
+DE-HB|Bremen/Freie Hansestadt Bremen|Bremen|Das kleinste Bundesland besteht aus zwei getrennten Städten.|Freie Hansestadt Bremen|kleinste
+DE-HH|Hamburg/Freie und Hansestadt Hamburg|Hamburg|Im Miniatur Wunderland fährt die größte Modelleisenbahn der Welt.|Miniatur Wunderland|größte
+DE-HE|Hessen|Wiesbaden|Hier steht mit dem Commerzbank Tower eines der höchsten Häuser Deutschlands.|Commerzbank Tower|höchste
+DE-MV|Mecklenburg-Vorpommern/Mecklenburg Vorpommern/Meck-Pomm/MV|Schwerin|Kein Bundesland hat eine längere Küste.|Mecklenburg-Vorpommern|Küste
+DE-NI|Niedersachsen|Hannover|In der Lüneburger Heide grasen die Heidschnucken.|Lüneburger Heide|Heidschnucke
+DE-NW|Nordrhein-Westfalen/NRW/Nordrhein Westfalen|Düsseldorf|In keinem Bundesland leben mehr Menschen.|Nordrhein-Westfalen|bevölkerungsreichste
+DE-RP|Rheinland-Pfalz/Rheinland Pfalz|Mainz|Rund zwei Drittel der deutschen Weinberge liegen hier.|Rheinland-Pfalz|Wein
+DE-SL|Saarland|Saarbrücken|Das Wahrzeichen ist eine Flussschlaufe, die Saarschleife.|Saarschleife|Wahrzeichen
+DE-SN|Sachsen/Freistaat Sachsen|Dresden|Aus dem Erzgebirge kommen Nussknacker und Räuchermännchen.|Räuchermännchen|Erzgebirge
+DE-ST|Sachsen-Anhalt/Sachsen Anhalt|Magdeburg|Hier wurde die Himmelsscheibe von Nebra gefunden.|Himmelsscheibe von Nebra|Sachsen-Anhalt
+DE-SH|Schleswig-Holstein/Schleswig Holstein|Kiel|Das einzige Bundesland, das an Nord- und Ostsee eine lange Küste hat.|Schleswig-Holstein|Ostsee
+DE-TH|Thüringen/Freistaat Thüringen|Erfurt|Auf der Krämerbrücke in Erfurt stehen durchgehend bewohnte Häuser.|Krämerbrücke|bebaute

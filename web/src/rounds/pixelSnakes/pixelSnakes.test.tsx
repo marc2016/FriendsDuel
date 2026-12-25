@@ -82,6 +82,85 @@ describe('pixel snakes', () => {
     ])
   })
 
+  describe('with the stick', () => {
+    // jsdom knows neither pointer capture nor places on the screen: the middle is at 0, 0.
+    beforeEach(() => {
+      HTMLElement.prototype.setPointerCapture = vi.fn()
+      HTMLElement.prototype.hasPointerCapture = () => true
+    })
+
+    const push = (clientX: number, clientY: number) =>
+      fireEvent.pointerDown(screen.getByTestId('stick'), { clientX, clientY })
+
+    it('turns once where the stick points', () => {
+      const act = vi.fn()
+      render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)
+
+      push(0, -40)
+      push(2, -44)
+
+      expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { text: 'up' })
+    })
+
+    it('goes aside first to turn back', () => {
+      const act = vi.fn()
+      render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)
+
+      push(-40, 15)
+
+      expect(act.mock.calls).toEqual([
+        ['SUGGEST', { text: 'down' }],
+        ['SUGGEST', { text: 'left' }],
+      ])
+    })
+
+    it('waits until there is room for a further turn', () => {
+      const act = vi.fn()
+      const phone = (planned: ('UP' | 'LEFT')[]) => (
+        <PixelSnakesPhoneView
+          content={snakesView({ planned })}
+          allowedActions={['SUGGEST']}
+          act={act}
+        />
+      )
+      const { rerender } = render(phone(['UP', 'LEFT']))
+      push(0, 40)
+      expect(act).not.toHaveBeenCalled()
+
+      rerender(phone(['LEFT']))
+      expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { text: 'down' })
+    })
+
+    it('steers a held stick only once the own snake moves', () => {
+      const act = vi.fn()
+      const phone = (phase: string) => (
+        <PixelSnakesPhoneView
+          content={snakesView({ phase })}
+          allowedActions={['SUGGEST']}
+          act={act}
+        />
+      )
+      const { rerender } = render(phone('countdown'))
+      push(0, 40)
+      expect(act).not.toHaveBeenCalled()
+
+      rerender(phone('playing'))
+      expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { text: 'down' })
+    })
+  })
+
+  it('names every snake on the field, the own one "Du"', () => {
+    const { unmount } = render(
+      <PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={vi.fn()} />,
+    )
+    expect(screen.getByTestId('name-Anna')).toHaveTextContent('Du')
+    expect(screen.getByTestId('name-Ben')).toHaveTextContent('Ben')
+    unmount()
+
+    render(<PixelSnakesSpectatorView content={snakesView()} />)
+    expect(screen.getByTestId('name-Anna')).toHaveTextContent('Anna')
+  })
+
   it('ignores turning back into the own snake', () => {
     const act = vi.fn()
     render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)

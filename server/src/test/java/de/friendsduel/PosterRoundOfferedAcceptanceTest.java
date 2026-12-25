@@ -35,8 +35,9 @@ class PosterRoundOfferedAcceptanceTest {
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final String DEFAULT_SETTINGS =
       """
-      {"posterCount":5,"reveal":"PIXELS","secondsUntilSharp":30,"help":true,
-       "helpAfterSeconds":20,"helpOptions":4,"movies":"POPULAR","decade":null,"genre":null}
+      {"posterCount":5,"reveal":"TILES","secondsUntilSharp":30,"help":true,
+       "helpAfterSeconds":20,"helpOptions":4,"movies":"POPULAR","decade":null,"genre":null,
+       "source":"OWN"}
       """;
 
   @LocalServerPort private int port;
@@ -57,7 +58,7 @@ class PosterRoundOfferedAcceptanceTest {
 
   @Test
   void
-      aNewEntryPlaysFivePixelatedPopularPostersSharpAfterThirtySecondsWithFourTitlesAsHelpAfterTwenty()
+      aNewEntryPlaysFiveOfOurOwnPostersSquareBySquareSharpAfterThirtySecondsWithFourTitlesAsHelpAfterTwenty()
           throws Exception {
     try (var anna = BrowserConnection.open(port)) {
       anna.openRoom("Anna");
@@ -98,7 +99,8 @@ class PosterRoundOfferedAcceptanceTest {
       String changed =
           """
           {"posterCount":3,"reveal":"TILES","secondsUntilSharp":45,"help":false,
-           "helpAfterSeconds":20,"helpOptions":4,"movies":"GENRE","decade":null,"genre":"COMEDY"}
+           "helpAfterSeconds":20,"helpOptions":4,"movies":"GENRE","decade":null,"genre":"COMEDY",
+           "source":"TMDB"}
           """;
 
       anna.setPlaylistEntrySettings(0, changed);

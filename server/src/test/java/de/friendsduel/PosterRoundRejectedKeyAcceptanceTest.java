@@ -5,6 +5,7 @@ import static de.friendsduel.RoomViews.pointsOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.round.posterround.FakeTmdb;
+import de.friendsduel.round.posterround.TmdbSettings;
 import java.time.Duration;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
@@ -59,7 +60,7 @@ class PosterRoundRejectedKeyAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       screen.watchRoom(code);
-      anna.addPlaylistEntry("posterRound");
+      anna.addPlaylistEntry("posterRound", TmdbSettings.JSON);
       anna.startEveningPastTheCard();
 
       for (var device : new BrowserConnection[] {anna, ben, screen}) {

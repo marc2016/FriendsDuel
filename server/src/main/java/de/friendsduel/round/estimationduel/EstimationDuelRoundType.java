@@ -9,6 +9,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -70,6 +71,11 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   @Override
   public String name() {
     return "Schätzduell";
+  }
+
+  @Override
+  public GameLevel level() {
+    return GameLevel.INTERMEDIATE;
   }
 
   @Override

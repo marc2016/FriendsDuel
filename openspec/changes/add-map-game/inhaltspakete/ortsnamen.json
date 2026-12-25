@@ -1,0 +1,1231 @@
+{
+  "id": "ortsnamen",
+  "name": "Kuriose Ortsnamen",
+  "reviewed": true,
+  "places": [
+    {
+      "id": "map-ortsnamen-0001",
+      "question": "Elend",
+      "answer": "Elend",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.7447,
+      "longitude": 10.6861,
+      "source": "Wikipedia: Elend (Harz)"
+    },
+    {
+      "id": "map-ortsnamen-0002",
+      "question": "Sorge",
+      "answer": "Sorge",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.6925,
+      "longitude": 10.6975,
+      "source": "Wikipedia: Sorge (Harz)"
+    },
+    {
+      "id": "map-ortsnamen-0003",
+      "question": "Hodenhagen",
+      "answer": "Hodenhagen",
+      "region": "Niedersachsen",
+      "latitude": 52.7632,
+      "longitude": 9.5882,
+      "source": "Wikipedia: Hodenhagen"
+    },
+    {
+      "id": "map-ortsnamen-0004",
+      "question": "Titting",
+      "answer": "Titting",
+      "region": "Bayern",
+      "latitude": 48.9968,
+      "longitude": 11.2114,
+      "source": "Wikipedia: Titting"
+    },
+    {
+      "id": "map-ortsnamen-0005",
+      "question": "Tittmoning",
+      "answer": "Tittmoning",
+      "region": "Bayern",
+      "latitude": 48.0619,
+      "longitude": 12.7661,
+      "source": "Wikipedia: Tittmoning"
+    },
+    {
+      "id": "map-ortsnamen-0006",
+      "question": "Pfaffenhofen an der Ilm",
+      "answer": "Pfaffenhofen an der Ilm",
+      "region": "Bayern",
+      "latitude": 48.5297,
+      "longitude": 11.5067,
+      "source": "Wikipedia: Pfaffenhofen an der Ilm"
+    },
+    {
+      "id": "map-ortsnamen-0007",
+      "question": "Buxheim",
+      "answer": "Buxheim",
+      "region": "Bayern",
+      "latitude": 48,
+      "longitude": 10.1333,
+      "source": "Wikipedia: Buxheim (Schwaben)"
+    },
+    {
+      "id": "map-ortsnamen-0008",
+      "question": "Katzenelnbogen",
+      "answer": "Katzenelnbogen",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.2681,
+      "longitude": 7.9775,
+      "source": "Wikipedia: Katzenelnbogen"
+    },
+    {
+      "id": "map-ortsnamen-0009",
+      "question": "Katzhütte",
+      "answer": "Katzhütte",
+      "region": "Thüringen",
+      "latitude": 50.5522,
+      "longitude": 11.0533,
+      "source": "Wikipedia: Katzhütte"
+    },
+    {
+      "id": "map-ortsnamen-0010",
+      "question": "Hundeluft",
+      "answer": "Hundeluft",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.9681,
+      "longitude": 12.3406,
+      "source": "Wikipedia: Hundeluft"
+    },
+    {
+      "id": "map-ortsnamen-0011",
+      "question": "Hundsbach",
+      "answer": "Hundsbach",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.7258,
+      "longitude": 7.5561,
+      "source": "Wikipedia: Hundsbach"
+    },
+    {
+      "id": "map-ortsnamen-0012",
+      "question": "Oberkotzau",
+      "answer": "Oberkotzau",
+      "region": "Bayern",
+      "latitude": 50.2625,
+      "longitude": 11.9333,
+      "source": "Wikipedia: Oberkotzau"
+    },
+    {
+      "id": "map-ortsnamen-0013",
+      "question": "Kotzen",
+      "answer": "Kotzen",
+      "region": "Brandenburg",
+      "latitude": 52.6331,
+      "longitude": 12.5167,
+      "source": "Wikipedia: Kotzen (Havelland)"
+    },
+    {
+      "id": "map-ortsnamen-0014",
+      "question": "Pissen",
+      "answer": "Pissen",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.325,
+      "longitude": 12.1512,
+      "source": "Wikipedia: Pissen (Rodden)"
+    },
+    {
+      "id": "map-ortsnamen-0015",
+      "question": "Poppenhausen",
+      "answer": "Poppenhausen",
+      "region": "Hessen",
+      "latitude": 50.4883,
+      "longitude": 9.8692,
+      "source": "Wikipedia: Poppenhausen (Wasserkuppe)"
+    },
+    {
+      "id": "map-ortsnamen-0016",
+      "question": "Poppenbüll",
+      "answer": "Poppenbüll",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.3692,
+      "longitude": 8.7614,
+      "source": "Wikipedia: Poppenbüll"
+    },
+    {
+      "id": "map-ortsnamen-0017",
+      "question": "Busenberg",
+      "answer": "Busenberg",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.1314,
+      "longitude": 7.8269,
+      "source": "Wikipedia: Busenberg"
+    },
+    {
+      "id": "map-ortsnamen-0018",
+      "question": "Busendorf in Oberfranken",
+      "answer": "Busendorf in Oberfranken",
+      "region": "Bayern",
+      "latitude": 50.0778,
+      "longitude": 10.865,
+      "source": "Wikipedia: Busendorf (Rattelsdorf)"
+    },
+    {
+      "id": "map-ortsnamen-0019",
+      "question": "Wixhausen",
+      "answer": "Wixhausen",
+      "region": "Hessen",
+      "latitude": 49.9311,
+      "longitude": 8.6497,
+      "source": "Wikipedia: Darmstadt-Wixhausen"
+    },
+    {
+      "id": "map-ortsnamen-0020",
+      "question": "Linsengericht",
+      "answer": "Linsengericht",
+      "region": "Hessen",
+      "latitude": 50.1747,
+      "longitude": 9.2014,
+      "source": "Wikipedia: Linsengericht (Hessen)"
+    },
+    {
+      "id": "map-ortsnamen-0021",
+      "question": "Bösgesäß",
+      "answer": "Bösgesäß",
+      "region": "Hessen",
+      "latitude": 50.3783,
+      "longitude": 9.2722,
+      "source": "Wikipedia: Bösgesäß"
+    },
+    {
+      "id": "map-ortsnamen-0022",
+      "question": "Biere",
+      "answer": "Biere",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.9728,
+      "longitude": 11.6539,
+      "source": "Wikipedia: Biere (Bördeland)"
+    },
+    {
+      "id": "map-ortsnamen-0023",
+      "question": "Kuhbier",
+      "answer": "Kuhbier",
+      "region": "Brandenburg",
+      "latitude": 53.1497,
+      "longitude": 12.0869,
+      "source": "Wikipedia: Kuhbier (Groß Pankow)"
+    },
+    {
+      "id": "map-ortsnamen-0024",
+      "question": "Kuhschnappel",
+      "answer": "Kuhschnappel",
+      "region": "Sachsen",
+      "latitude": 50.8072,
+      "longitude": 12.6447,
+      "source": "Wikipedia: Kuhschnappel"
+    },
+    {
+      "id": "map-ortsnamen-0025",
+      "question": "Ochsenfurt",
+      "answer": "Ochsenfurt",
+      "region": "Bayern",
+      "latitude": 49.6647,
+      "longitude": 10.0792,
+      "source": "Wikipedia: Ochsenfurt"
+    },
+    {
+      "id": "map-ortsnamen-0026",
+      "question": "Schweinschied",
+      "answer": "Schweinschied",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.7012,
+      "longitude": 7.5748,
+      "source": "Wikipedia: Schweinschied"
+    },
+    {
+      "id": "map-ortsnamen-0027",
+      "question": "Affing",
+      "answer": "Affing",
+      "region": "Bayern",
+      "latitude": 48.4581,
+      "longitude": 10.9814,
+      "source": "Wikipedia: Affing"
+    },
+    {
+      "id": "map-ortsnamen-0028",
+      "question": "Affalterbach",
+      "answer": "Affalterbach",
+      "region": "Baden-Württemberg",
+      "latitude": 48.9219,
+      "longitude": 9.3217,
+      "source": "Wikipedia: Affalterbach"
+    },
+    {
+      "id": "map-ortsnamen-0029",
+      "question": "Affstätt",
+      "answer": "Affstätt",
+      "region": "Baden-Württemberg",
+      "latitude": 48.6064,
+      "longitude": 8.8581,
+      "source": "Wikipedia: Affstätt"
+    },
+    {
+      "id": "map-ortsnamen-0030",
+      "question": "Regen im Bayerischen Wald",
+      "answer": "Regen im Bayerischen Wald",
+      "region": "Bayern",
+      "latitude": 48.97,
+      "longitude": 13.1264,
+      "source": "Wikipedia: Regen (Stadt)"
+    },
+    {
+      "id": "map-ortsnamen-0031",
+      "question": "Sommerloch",
+      "answer": "Sommerloch",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.8758,
+      "longitude": 7.7597,
+      "source": "Wikipedia: Sommerloch (bei Bad Kreuznach)"
+    },
+    {
+      "id": "map-ortsnamen-0032",
+      "question": "Winterspelt",
+      "answer": "Winterspelt",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.2139,
+      "longitude": 6.2144,
+      "source": "Wikipedia: Winterspelt"
+    },
+    {
+      "id": "map-ortsnamen-0033",
+      "question": "Herbstein",
+      "answer": "Herbstein",
+      "region": "Hessen",
+      "latitude": 50.5625,
+      "longitude": 9.3468,
+      "source": "Wikipedia: Herbstein"
+    },
+    {
+      "id": "map-ortsnamen-0034",
+      "question": "Winterbach",
+      "answer": "Winterbach",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7992,
+      "longitude": 9.48,
+      "source": "Wikipedia: Winterbach (Remstal)"
+    },
+    {
+      "id": "map-ortsnamen-0035",
+      "question": "Himmelpforten",
+      "answer": "Himmelpforten",
+      "region": "Niedersachsen",
+      "latitude": 53.6167,
+      "longitude": 9.3,
+      "source": "Wikipedia: Himmelpforten"
+    },
+    {
+      "id": "map-ortsnamen-0036",
+      "question": "Himmelpfort",
+      "answer": "Himmelpfort",
+      "region": "Brandenburg",
+      "latitude": 53.1786,
+      "longitude": 13.2272,
+      "source": "Wikipedia: Himmelpfort"
+    },
+    {
+      "id": "map-ortsnamen-0037",
+      "question": "Himmelreich im Schwarzwald",
+      "answer": "Himmelreich im Schwarzwald",
+      "region": "Baden-Württemberg",
+      "latitude": 47.9588,
+      "longitude": 7.994,
+      "source": "Wikipedia: Himmelreich (Landkreis Breisgau-Hochschwarzwald)"
+    },
+    {
+      "id": "map-ortsnamen-0038",
+      "question": "Höllental im Schwarzwald",
+      "answer": "Höllental im Schwarzwald",
+      "region": "Baden-Württemberg",
+      "latitude": 47.935,
+      "longitude": 8.0294,
+      "source": "Wikipedia: Höllental (Schwarzwald)"
+    },
+    {
+      "id": "map-ortsnamen-0039",
+      "question": "Amerika in Sachsen",
+      "answer": "Amerika in Sachsen",
+      "region": "Sachsen",
+      "latitude": 50.9308,
+      "longitude": 12.7342,
+      "source": "Wikipedia: Amerika (Penig)"
+    },
+    {
+      "id": "map-ortsnamen-0040",
+      "question": "Rom in Mecklenburg",
+      "answer": "Rom in Mecklenburg",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.445,
+      "longitude": 11.9486,
+      "source": "Wikipedia: Rom (Mecklenburg)"
+    },
+    {
+      "id": "map-ortsnamen-0041",
+      "question": "Motzen",
+      "answer": "Motzen",
+      "region": "Brandenburg",
+      "latitude": 52.205,
+      "longitude": 13.5822,
+      "source": "Wikipedia: Motzen (Mittenwalde)"
+    },
+    {
+      "id": "map-ortsnamen-0042",
+      "question": "Lederhose",
+      "answer": "Lederhose",
+      "region": "Thüringen",
+      "latitude": 50.8,
+      "longitude": 11.9167,
+      "source": "Wikipedia: Lederhose (Thüringen)"
+    },
+    {
+      "id": "map-ortsnamen-0043",
+      "question": "Oberhosenbach",
+      "answer": "Oberhosenbach",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.8144,
+      "longitude": 7.3314,
+      "source": "Wikipedia: Oberhosenbach"
+    },
+    {
+      "id": "map-ortsnamen-0044",
+      "question": "Schnega",
+      "answer": "Schnega",
+      "region": "Niedersachsen",
+      "latitude": 52.8831,
+      "longitude": 10.8831,
+      "source": "Wikipedia: Schnega"
+    },
+    {
+      "id": "map-ortsnamen-0045",
+      "question": "Schnakenbek",
+      "answer": "Schnakenbek",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.3855,
+      "longitude": 10.5037,
+      "source": "Wikipedia: Schnakenbek"
+    },
+    {
+      "id": "map-ortsnamen-0046",
+      "question": "Knoblauch bei Potsdam",
+      "answer": "Knoblauch bei Potsdam",
+      "region": "Brandenburg",
+      "latitude": 52.5037,
+      "longitude": 12.8659,
+      "source": "Wikipedia: Knoblauch (Ketzin/Havel)"
+    },
+    {
+      "id": "map-ortsnamen-0047",
+      "question": "Pfeffelbach",
+      "answer": "Pfeffelbach",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.5391,
+      "longitude": 7.3278,
+      "source": "Wikipedia: Pfeffelbach"
+    },
+    {
+      "id": "map-ortsnamen-0048",
+      "question": "Pfeffenhausen",
+      "answer": "Pfeffenhausen",
+      "region": "Bayern",
+      "latitude": 48.6667,
+      "longitude": 11.9667,
+      "source": "Wikipedia: Pfeffenhausen"
+    },
+    {
+      "id": "map-ortsnamen-0049",
+      "question": "Salz",
+      "answer": "Salz",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.5089,
+      "longitude": 7.9587,
+      "source": "Wikipedia: Salz (Westerwald)"
+    },
+    {
+      "id": "map-ortsnamen-0050",
+      "question": "Essig",
+      "answer": "Essig",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.6583,
+      "longitude": 6.8883,
+      "source": "Wikipedia: Essig (Swisttal)"
+    },
+    {
+      "id": "map-ortsnamen-0051",
+      "question": "Butterstadt",
+      "answer": "Butterstadt",
+      "region": "Hessen",
+      "latitude": 50.2114,
+      "longitude": 8.9372,
+      "source": "Wikipedia: Butterstadt"
+    },
+    {
+      "id": "map-ortsnamen-0052",
+      "question": "Sauerlach",
+      "answer": "Sauerlach",
+      "region": "Bayern",
+      "latitude": 47.9667,
+      "longitude": 11.65,
+      "source": "Wikipedia: Sauerlach"
+    },
+    {
+      "id": "map-ortsnamen-0053",
+      "question": "Süßen",
+      "answer": "Süßen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.6797,
+      "longitude": 9.7575,
+      "source": "Wikipedia: Süßen"
+    },
+    {
+      "id": "map-ortsnamen-0054",
+      "question": "Bad Salzuflen",
+      "answer": "Bad Salzuflen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 52.0875,
+      "longitude": 8.7506,
+      "source": "Wikipedia: Bad Salzuflen"
+    },
+    {
+      "id": "map-ortsnamen-0055",
+      "question": "Egg an der Günz",
+      "answer": "Egg an der Günz",
+      "region": "Bayern",
+      "latitude": 48.0833,
+      "longitude": 10.2833,
+      "source": "Wikipedia: Egg an der Günz"
+    },
+    {
+      "id": "map-ortsnamen-0056",
+      "question": "Nackenheim",
+      "answer": "Nackenheim",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.9153,
+      "longitude": 8.3389,
+      "source": "Wikipedia: Nackenheim"
+    },
+    {
+      "id": "map-ortsnamen-0057",
+      "question": "Rückersdorf",
+      "answer": "Rückersdorf",
+      "region": "Bayern",
+      "latitude": 49.4933,
+      "longitude": 11.2428,
+      "source": "Wikipedia: Rückersdorf (Mittelfranken)"
+    },
+    {
+      "id": "map-ortsnamen-0058",
+      "question": "Kniebis",
+      "answer": "Kniebis",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4764,
+      "longitude": 8.2939,
+      "source": "Wikipedia: Kniebis"
+    },
+    {
+      "id": "map-ortsnamen-0059",
+      "question": "Fußgönheim",
+      "answer": "Fußgönheim",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.4603,
+      "longitude": 8.2936,
+      "source": "Wikipedia: Fußgönheim"
+    },
+    {
+      "id": "map-ortsnamen-0060",
+      "question": "Haarbach",
+      "answer": "Haarbach",
+      "region": "Bayern",
+      "latitude": 48.5,
+      "longitude": 13.15,
+      "source": "Wikipedia: Haarbach"
+    },
+    {
+      "id": "map-ortsnamen-0061",
+      "question": "Langenzenn",
+      "answer": "Langenzenn",
+      "region": "Bayern",
+      "latitude": 49.4944,
+      "longitude": 10.7947,
+      "source": "Wikipedia: Langenzenn"
+    },
+    {
+      "id": "map-ortsnamen-0062",
+      "question": "Zahna",
+      "answer": "Zahna",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.9167,
+      "longitude": 12.7833,
+      "source": "Wikipedia: Zahna-Elster"
+    },
+    {
+      "id": "map-ortsnamen-0063",
+      "question": "Mundelsheim",
+      "answer": "Mundelsheim",
+      "region": "Baden-Württemberg",
+      "latitude": 49,
+      "longitude": 9.2064,
+      "source": "Wikipedia: Mundelsheim"
+    },
+    {
+      "id": "map-ortsnamen-0064",
+      "question": "Ohrdruf",
+      "answer": "Ohrdruf",
+      "region": "Thüringen",
+      "latitude": 50.8281,
+      "longitude": 10.7328,
+      "source": "Wikipedia: Ohrdruf"
+    },
+    {
+      "id": "map-ortsnamen-0065",
+      "question": "Ohrenbach",
+      "answer": "Ohrenbach",
+      "region": "Bayern",
+      "latitude": 49.4701,
+      "longitude": 10.2101,
+      "source": "Wikipedia: Ohrenbach"
+    },
+    {
+      "id": "map-ortsnamen-0066",
+      "question": "Augustfehn",
+      "answer": "Augustfehn",
+      "region": "Niedersachsen",
+      "latitude": 53.2167,
+      "longitude": 7.7606,
+      "source": "Wikipedia: Augustfehn"
+    },
+    {
+      "id": "map-ortsnamen-0067",
+      "question": "Osterwald",
+      "answer": "Osterwald",
+      "region": "Niedersachsen",
+      "latitude": 52.5342,
+      "longitude": 7.0331,
+      "source": "Wikipedia: Osterwald"
+    },
+    {
+      "id": "map-ortsnamen-0068",
+      "question": "Sankt Nikolaus im Saarland",
+      "answer": "Sankt Nikolaus im Saarland",
+      "region": "Saarland",
+      "latitude": 49.1703,
+      "longitude": 6.8283,
+      "source": "Wikipedia: St. Nikolaus (Großrosseln)"
+    },
+    {
+      "id": "map-ortsnamen-0069",
+      "question": "Engelskirchen",
+      "answer": "Engelskirchen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.9833,
+      "longitude": 7.4167,
+      "source": "Wikipedia: Engelskirchen"
+    },
+    {
+      "id": "map-ortsnamen-0070",
+      "question": "Nikolausberg",
+      "answer": "Nikolausberg",
+      "region": "Niedersachsen",
+      "latitude": 51.5639,
+      "longitude": 9.9811,
+      "source": "Wikipedia: Nikolausberg"
+    },
+    {
+      "id": "map-ortsnamen-0071",
+      "question": "Fickmühlen",
+      "answer": "Fickmühlen",
+      "region": "Niedersachsen",
+      "latitude": 53.6391,
+      "longitude": 8.785,
+      "source": "Wikipedia: Fickmühlen"
+    },
+    {
+      "id": "map-ortsnamen-0072",
+      "question": "Feucht",
+      "answer": "Feucht",
+      "region": "Bayern",
+      "latitude": 49.3757,
+      "longitude": 11.213,
+      "source": "Wikipedia: Feucht (Mittelfranken)"
+    },
+    {
+      "id": "map-ortsnamen-0073",
+      "question": "Petting",
+      "answer": "Petting",
+      "region": "Bayern",
+      "latitude": 47.9119,
+      "longitude": 12.8161,
+      "source": "Wikipedia: Petting (Gemeinde)"
+    },
+    {
+      "id": "map-ortsnamen-0074",
+      "question": "Blasewitz",
+      "answer": "Blasewitz",
+      "region": "Sachsen",
+      "latitude": 51.0528,
+      "longitude": 13.7958,
+      "source": "Wikipedia: Blasewitz"
+    },
+    {
+      "id": "map-ortsnamen-0075",
+      "question": "Kissing",
+      "answer": "Kissing",
+      "region": "Bayern",
+      "latitude": 48.3038,
+      "longitude": 10.9778,
+      "source": "Wikipedia: Kissing"
+    },
+    {
+      "id": "map-ortsnamen-0076",
+      "question": "Küssaberg",
+      "answer": "Küssaberg",
+      "region": "Baden-Württemberg",
+      "latitude": 47.5967,
+      "longitude": 8.32,
+      "source": "Wikipedia: Küssaberg"
+    },
+    {
+      "id": "map-ortsnamen-0077",
+      "question": "Lieblos",
+      "answer": "Lieblos",
+      "region": "Hessen",
+      "latitude": 50.2078,
+      "longitude": 9.1439,
+      "source": "Wikipedia: Lieblos"
+    },
+    {
+      "id": "map-ortsnamen-0078",
+      "question": "Liebenwalde",
+      "answer": "Liebenwalde",
+      "region": "Brandenburg",
+      "latitude": 52.8714,
+      "longitude": 13.3908,
+      "source": "Wikipedia: Liebenwalde"
+    },
+    {
+      "id": "map-ortsnamen-0079",
+      "question": "Liebenscheid",
+      "answer": "Liebenscheid",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.6972,
+      "longitude": 8.0983,
+      "source": "Wikipedia: Liebenscheid"
+    },
+    {
+      "id": "map-ortsnamen-0080",
+      "question": "Ehekirchen",
+      "answer": "Ehekirchen",
+      "region": "Bayern",
+      "latitude": 48.6333,
+      "longitude": 11.1,
+      "source": "Wikipedia: Ehekirchen"
+    },
+    {
+      "id": "map-ortsnamen-0081",
+      "question": "Treuenbrietzen",
+      "answer": "Treuenbrietzen",
+      "region": "Brandenburg",
+      "latitude": 52.0972,
+      "longitude": 12.8711,
+      "source": "Wikipedia: Treuenbrietzen"
+    },
+    {
+      "id": "map-ortsnamen-0082",
+      "question": "Warngau",
+      "answer": "Warngau",
+      "region": "Bayern",
+      "latitude": 47.8333,
+      "longitude": 11.7333,
+      "source": "Wikipedia: Warngau"
+    },
+    {
+      "id": "map-ortsnamen-0083",
+      "question": "Machtlos in Ronshausen",
+      "answer": "Machtlos in Ronshausen",
+      "region": "Hessen",
+      "latitude": 50.9686,
+      "longitude": 9.9153,
+      "source": "Wikipedia: Machtlos (Ronshausen)"
+    },
+    {
+      "id": "map-ortsnamen-0084",
+      "question": "Ohnastetten",
+      "answer": "Ohnastetten",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4872,
+      "longitude": 9.3247,
+      "source": "Wikipedia: St. Johann (Württemberg)"
+    },
+    {
+      "id": "map-ortsnamen-0085",
+      "question": "Witzwort",
+      "answer": "Witzwort",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.4017,
+      "longitude": 8.9861,
+      "source": "Wikipedia: Witzwort"
+    },
+    {
+      "id": "map-ortsnamen-0086",
+      "question": "Witzenhausen",
+      "answer": "Witzenhausen",
+      "region": "Hessen",
+      "latitude": 51.3416,
+      "longitude": 9.8568,
+      "source": "Wikipedia: Witzenhausen"
+    },
+    {
+      "id": "map-ortsnamen-0087",
+      "question": "Lachen",
+      "answer": "Lachen",
+      "region": "Bayern",
+      "latitude": 47.95,
+      "longitude": 10.2333,
+      "source": "Wikipedia: Lachen (Schwaben)"
+    },
+    {
+      "id": "map-ortsnamen-0088",
+      "question": "Lachendorf",
+      "answer": "Lachendorf",
+      "region": "Niedersachsen",
+      "latitude": 52.6167,
+      "longitude": 10.25,
+      "source": "Wikipedia: Lachendorf"
+    },
+    {
+      "id": "map-ortsnamen-0089",
+      "question": "Hasenmoor",
+      "answer": "Hasenmoor",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.9,
+      "longitude": 9.9833,
+      "source": "Wikipedia: Hasenmoor"
+    },
+    {
+      "id": "map-ortsnamen-0090",
+      "question": "Froschhausen",
+      "answer": "Froschhausen",
+      "region": "Hessen",
+      "latitude": 50.0546,
+      "longitude": 8.934,
+      "source": "Wikipedia: Froschhausen"
+    },
+    {
+      "id": "map-ortsnamen-0091",
+      "question": "Mückenloch",
+      "answer": "Mückenloch",
+      "region": "Baden-Württemberg",
+      "latitude": 49.3878,
+      "longitude": 8.8575,
+      "source": "Wikipedia: Mückenloch"
+    },
+    {
+      "id": "map-ortsnamen-0092",
+      "question": "Mücke",
+      "answer": "Mücke",
+      "region": "Hessen",
+      "latitude": 50.6167,
+      "longitude": 9.0333,
+      "source": "Wikipedia: Mücke (Hessen)"
+    },
+    {
+      "id": "map-ortsnamen-0093",
+      "question": "Wespen",
+      "answer": "Wespen",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.96,
+      "longitude": 11.8272,
+      "source": "Wikipedia: Wespen (Barby)"
+    },
+    {
+      "id": "map-ortsnamen-0094",
+      "question": "Bienenbüttel",
+      "answer": "Bienenbüttel",
+      "region": "Niedersachsen",
+      "latitude": 53.1433,
+      "longitude": 10.4903,
+      "source": "Wikipedia: Bienenbüttel"
+    },
+    {
+      "id": "map-ortsnamen-0095",
+      "question": "Schlangen",
+      "answer": "Schlangen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.8167,
+      "longitude": 8.8331,
+      "source": "Wikipedia: Schlangen (Gemeinde)"
+    },
+    {
+      "id": "map-ortsnamen-0096",
+      "question": "Schlangenbad",
+      "answer": "Schlangenbad",
+      "region": "Hessen",
+      "latitude": 50.0929,
+      "longitude": 8.1019,
+      "source": "Wikipedia: Schlangenbad"
+    },
+    {
+      "id": "map-ortsnamen-0097",
+      "question": "Drachhausen",
+      "answer": "Drachhausen",
+      "region": "Brandenburg",
+      "latitude": 51.8997,
+      "longitude": 14.3167,
+      "source": "Wikipedia: Drachhausen"
+    },
+    {
+      "id": "map-ortsnamen-0098",
+      "question": "Wolfratshausen",
+      "answer": "Wolfratshausen",
+      "region": "Bayern",
+      "latitude": 47.9142,
+      "longitude": 11.4186,
+      "source": "Wikipedia: Wolfratshausen"
+    },
+    {
+      "id": "map-ortsnamen-0099",
+      "question": "Fuchstal",
+      "answer": "Fuchstal",
+      "region": "Bayern",
+      "latitude": 47.9333,
+      "longitude": 10.8167,
+      "source": "Wikipedia: Fuchstal"
+    },
+    {
+      "id": "map-ortsnamen-0100",
+      "question": "Dachsenhausen",
+      "answer": "Dachsenhausen",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.2543,
+      "longitude": 7.7268,
+      "source": "Wikipedia: Dachsenhausen"
+    },
+    {
+      "id": "map-ortsnamen-0101",
+      "question": "Igel an der Mosel",
+      "answer": "Igel an der Mosel",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.71,
+      "longitude": 6.5481,
+      "source": "Wikipedia: Igel (Mosel)"
+    },
+    {
+      "id": "map-ortsnamen-0102",
+      "question": "Katzweiler",
+      "answer": "Katzweiler",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.5028,
+      "longitude": 7.6981,
+      "source": "Wikipedia: Katzweiler"
+    },
+    {
+      "id": "map-ortsnamen-0103",
+      "question": "Mausbach",
+      "answer": "Mausbach",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.7578,
+      "longitude": 6.2778,
+      "source": "Wikipedia: Mausbach (Stolberg)"
+    },
+    {
+      "id": "map-ortsnamen-0104",
+      "question": "Rattenberg",
+      "answer": "Rattenberg",
+      "region": "Bayern",
+      "latitude": 49.0875,
+      "longitude": 12.7511,
+      "source": "Wikipedia: Rattenberg (Niederbayern)"
+    },
+    {
+      "id": "map-ortsnamen-0105",
+      "question": "Rattelsdorf",
+      "answer": "Rattelsdorf",
+      "region": "Bayern",
+      "latitude": 50.0156,
+      "longitude": 10.8869,
+      "source": "Wikipedia: Rattelsdorf"
+    },
+    {
+      "id": "map-ortsnamen-0106",
+      "question": "Vogelsang-Warsin",
+      "answer": "Vogelsang-Warsin",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.7233,
+      "longitude": 14.1633,
+      "source": "Wikipedia: Vogelsang-Warsin"
+    },
+    {
+      "id": "map-ortsnamen-0107",
+      "question": "Schwanewede",
+      "answer": "Schwanewede",
+      "region": "Niedersachsen",
+      "latitude": 53.2253,
+      "longitude": 8.5942,
+      "source": "Wikipedia: Schwanewede"
+    },
+    {
+      "id": "map-ortsnamen-0108",
+      "question": "Dummerstorf",
+      "answer": "Dummerstorf",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.0142,
+      "longitude": 12.2269,
+      "source": "Wikipedia: Dummerstorf"
+    },
+    {
+      "id": "map-ortsnamen-0109",
+      "question": "Großkarolinenfeld",
+      "answer": "Großkarolinenfeld",
+      "region": "Bayern",
+      "latitude": 47.8908,
+      "longitude": 12.0797,
+      "source": "Wikipedia: Großkarolinenfeld"
+    },
+    {
+      "id": "map-ortsnamen-0110",
+      "question": "Kleinmachnow",
+      "answer": "Kleinmachnow",
+      "region": "Brandenburg",
+      "latitude": 52.41,
+      "longitude": 13.2281,
+      "source": "Wikipedia: Kleinmachnow"
+    },
+    {
+      "id": "map-ortsnamen-0111",
+      "question": "Winzlar",
+      "answer": "Winzlar",
+      "region": "Niedersachsen",
+      "latitude": 52.4467,
+      "longitude": 9.2569,
+      "source": "Wikipedia: Winzlar"
+    },
+    {
+      "id": "map-ortsnamen-0112",
+      "question": "Langweid am Lech",
+      "answer": "Langweid am Lech",
+      "region": "Bayern",
+      "latitude": 48.49,
+      "longitude": 10.8538,
+      "source": "Wikipedia: Langweid am Lech"
+    },
+    {
+      "id": "map-ortsnamen-0113",
+      "question": "Langweiler",
+      "answer": "Langweiler",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.7836,
+      "longitude": 7.1881,
+      "source": "Wikipedia: Langweiler (bei Idar-Oberstein)"
+    },
+    {
+      "id": "map-ortsnamen-0114",
+      "question": "Ruhla",
+      "answer": "Ruhla",
+      "region": "Thüringen",
+      "latitude": 50.8919,
+      "longitude": 10.3667,
+      "source": "Wikipedia: Ruhla"
+    },
+    {
+      "id": "map-ortsnamen-0115",
+      "question": "Ruhmannsfelden",
+      "answer": "Ruhmannsfelden",
+      "region": "Bayern",
+      "latitude": 48.9833,
+      "longitude": 12.9833,
+      "source": "Wikipedia: Ruhmannsfelden"
+    },
+    {
+      "id": "map-ortsnamen-0116",
+      "question": "Müden an der Aller",
+      "answer": "Müden an der Aller",
+      "region": "Niedersachsen",
+      "latitude": 52.5253,
+      "longitude": 10.3659,
+      "source": "Wikipedia: Müden (Aller)"
+    },
+    {
+      "id": "map-ortsnamen-0117",
+      "question": "Wachenheim an der Weinstraße",
+      "answer": "Wachenheim an der Weinstraße",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.4411,
+      "longitude": 8.18,
+      "source": "Wikipedia: Wachenheim an der Weinstraße"
+    },
+    {
+      "id": "map-ortsnamen-0118",
+      "question": "Kissenbrück",
+      "answer": "Kissenbrück",
+      "region": "Niedersachsen",
+      "latitude": 52.1075,
+      "longitude": 10.5919,
+      "source": "Wikipedia: Kissenbrück"
+    },
+    {
+      "id": "map-ortsnamen-0119",
+      "question": "Hammelburg",
+      "answer": "Hammelburg",
+      "region": "Bayern",
+      "latitude": 50.1167,
+      "longitude": 9.9,
+      "source": "Wikipedia: Hammelburg"
+    },
+    {
+      "id": "map-ortsnamen-0120",
+      "question": "Riesenbeck",
+      "answer": "Riesenbeck",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 52.2611,
+      "longitude": 7.6236,
+      "source": "Wikipedia: Riesenbeck"
+    },
+    {
+      "id": "map-ortsnamen-0121",
+      "question": "Sonnewalde",
+      "answer": "Sonnewalde",
+      "region": "Brandenburg",
+      "latitude": 51.6954,
+      "longitude": 13.6496,
+      "source": "Wikipedia: Sonnewalde"
+    },
+    {
+      "id": "map-ortsnamen-0122",
+      "question": "Sonneberg",
+      "answer": "Sonneberg",
+      "region": "Thüringen",
+      "latitude": 50.3575,
+      "longitude": 11.1756,
+      "source": "Wikipedia: Sonneberg"
+    },
+    {
+      "id": "map-ortsnamen-0123",
+      "question": "Sternberg in Mecklenburg",
+      "answer": "Sternberg in Mecklenburg",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.7117,
+      "longitude": 11.8293,
+      "source": "Wikipedia: Sternberg"
+    },
+    {
+      "id": "map-ortsnamen-0124",
+      "question": "Feuchtwangen",
+      "answer": "Feuchtwangen",
+      "region": "Bayern",
+      "latitude": 49.1667,
+      "longitude": 10.3167,
+      "source": "Wikipedia: Feuchtwangen"
+    },
+    {
+      "id": "map-ortsnamen-0125",
+      "question": "Kaltenkirchen",
+      "answer": "Kaltenkirchen",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.8397,
+      "longitude": 9.9603,
+      "source": "Wikipedia: Kaltenkirchen"
+    },
+    {
+      "id": "map-ortsnamen-0126",
+      "question": "Warmensteinach",
+      "answer": "Warmensteinach",
+      "region": "Bayern",
+      "latitude": 49.9973,
+      "longitude": 11.7856,
+      "source": "Wikipedia: Warmensteinach"
+    },
+    {
+      "id": "map-ortsnamen-0127",
+      "question": "Kaltennordheim",
+      "answer": "Kaltennordheim",
+      "region": "Thüringen",
+      "latitude": 50.6264,
+      "longitude": 10.1586,
+      "source": "Wikipedia: Kaltennordheim"
+    },
+    {
+      "id": "map-ortsnamen-0128",
+      "question": "Geldern",
+      "answer": "Geldern",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.5197,
+      "longitude": 6.3325,
+      "source": "Wikipedia: Geldern"
+    },
+    {
+      "id": "map-ortsnamen-0129",
+      "question": "Goldbach",
+      "answer": "Goldbach",
+      "region": "Bayern",
+      "latitude": 49.9978,
+      "longitude": 9.1831,
+      "source": "Wikipedia: Goldbach (Unterfranken)"
+    },
+    {
+      "id": "map-ortsnamen-0130",
+      "question": "Silberstedt",
+      "answer": "Silberstedt",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.5186,
+      "longitude": 9.3705,
+      "source": "Wikipedia: Silberstedt"
+    },
+    {
+      "id": "map-ortsnamen-0131",
+      "question": "Reichenbach im Vogtland",
+      "answer": "Reichenbach im Vogtland",
+      "region": "Sachsen",
+      "latitude": 50.6208,
+      "longitude": 12.3031,
+      "source": "Wikipedia: Reichenbach im Vogtland"
+    },
+    {
+      "id": "map-ortsnamen-0132",
+      "question": "Armsheim",
+      "answer": "Armsheim",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.8078,
+      "longitude": 8.0581,
+      "source": "Wikipedia: Armsheim"
+    },
+    {
+      "id": "map-ortsnamen-0133",
+      "question": "Lustadt",
+      "answer": "Lustadt",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.2445,
+      "longitude": 8.2742,
+      "source": "Wikipedia: Lustadt"
+    },
+    {
+      "id": "map-ortsnamen-0134",
+      "question": "Pupplinger Au",
+      "answer": "Pupplinger Au",
+      "region": "Bayern",
+      "latitude": 47.9218,
+      "longitude": 11.4434,
+      "source": "Wikipedia: Pupplinger Au"
+    },
+    {
+      "id": "map-ortsnamen-0135",
+      "question": "Assamstadt",
+      "answer": "Assamstadt",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4269,
+      "longitude": 9.6869,
+      "source": "Wikipedia: Assamstadt"
+    },
+    {
+      "id": "map-ortsnamen-0136",
+      "question": "Bad Kissingen",
+      "answer": "Bad Kissingen",
+      "region": "Bayern",
+      "latitude": 50.1994,
+      "longitude": 10.0764,
+      "source": "Wikipedia: Bad Kissingen"
+    }
+  ]
+}

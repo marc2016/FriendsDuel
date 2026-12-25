@@ -19,6 +19,7 @@ const testRound = {
   description: 'Eine kurze Runde zum Ausprobieren: Wer zuerst buzzert, holt die Punkte.',
   steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
   lineup: 'EVERYONE' as const,
+  level: 'BEGINNER' as const,
   minutes: 1,
 }
 

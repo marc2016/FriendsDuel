@@ -4,6 +4,7 @@ import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -53,7 +54,7 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
               + " Zusammenstoß lässt schrumpfen. Nach zwei Minuten gewinnt das Team mit den"
               + " längeren Schlangen.",
           List.of(
-              "Steuere deine Schlange mit den Pfeilen auf dem Handy.",
+              "Steuere deine Schlange mit dem Joystick auf dem Handy.",
               "Sammle Münzen, dann wirst du länger.",
               "Stößt du an, schrumpfst du. Die längeren Schlangen gewinnen."),
           Lineup.EVERYONE,
@@ -62,6 +63,11 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
   @Override
   public String id() {
     return "pixelSnakes";
+  }
+
+  @Override
+  public GameLevel level() {
+    return GameLevel.INTERMEDIATE;
   }
 
   @Override

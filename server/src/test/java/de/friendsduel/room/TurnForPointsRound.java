@@ -1,5 +1,6 @@
 package de.friendsduel.room;
 
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
@@ -40,6 +41,11 @@ final class TurnForPointsRound
   @Override
   public String name() {
     return "Punkte für Blau, wenn der Spieler vorne buzzert";
+  }
+
+  @Override
+  public GameLevel level() {
+    return GameLevel.BEGINNER;
   }
 
   @Override

@@ -10,8 +10,14 @@ const REACH = 48
 const DEAD_PART = 0.2
 const MIDDLE: Point = { x: 0, y: 0 }
 
+type StickProps = {
+  onSteer: (direction: Point) => void
+  /** The colour of the knob, such as that of the own snake. */
+  colour?: string
+}
+
 /** A round stick for the thumb. */
-export function Stick({ onSteer }: { onSteer: (direction: Point) => void }) {
+export function Stick({ onSteer, colour = HIDE_AND_SEEK_PALETTE.stick }: StickProps) {
   const base = useRef<HTMLDivElement>(null)
   const [knob, setKnob] = useState(MIDDLE)
 
@@ -60,7 +66,7 @@ export function Stick({ onSteer }: { onSteer: (direction: Point) => void }) {
         className="size-16 rounded-full border-4"
         style={{
           borderColor: HIDE_AND_SEEK_PALETTE.stickEdge,
-          backgroundColor: HIDE_AND_SEEK_PALETTE.stick,
+          backgroundColor: colour,
           transform: `translate(${knob.x}px, ${knob.y}px)`,
         }}
       />

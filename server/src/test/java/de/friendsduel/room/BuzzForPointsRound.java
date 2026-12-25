@@ -1,5 +1,6 @@
 package de.friendsduel.room;
 
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
@@ -44,6 +45,11 @@ public final class BuzzForPointsRound
   @Override
   public String name() {
     return "Punkte für den Buzzer";
+  }
+
+  @Override
+  public GameLevel level() {
+    return GameLevel.BEGINNER;
   }
 
   @Override

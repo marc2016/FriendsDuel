@@ -42,6 +42,7 @@ const roomInRoundBreak: RoomView = {
       description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
       steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
       lineup: 'EVERYONE' as const,
+      level: 'BEGINNER' as const,
       minutes: 5,
     },
   ],
@@ -386,6 +387,7 @@ const ESTIMATION_DUEL = {
     'Die nächste Schätzung holt die Punkte für ihr Team.',
   ],
   lineup: 'EVERYONE' as const,
+  level: 'BEGINNER' as const,
   minutes: 5,
 }
 

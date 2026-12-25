@@ -1,0 +1,153 @@
+# Kürzel | Paket | Name / weitere Schreibweisen | Hauptstadt | Satz zur Auflösung | Wikipedia-Artikel zum Prüfen | Stichwort darin
+IT|leicht|Italien|Rom|Zwei Staaten liegen mitten darin: San Marino und die Vatikanstadt.|Italien|Vatikanstadt
+DE|leicht|Deutschland/Bundesrepublik Deutschland/BRD|Berlin|Neun Länder grenzen hier an, so viele Nachbarn haben in Europa nur wenige.|Deutschland|neun
+FR|leicht|Frankreich|Paris|Wegen seiner Form nennen es die Franzosen auch „das Sechseck“.|Frankreich|Hexagon
+ES|leicht|Spanien|Madrid|Der höchste Berg des Landes, der Teide, steht auf Teneriffa.|Spanien|Teide
+PT|leicht|Portugal|Lissabon|Hier liegt der westlichste Punkt des europäischen Festlands, das Cabo da Roca.|Cabo da Roca|westlichste
+GB|leicht|Großbritannien/Vereinigtes Königreich/England/UK/Britannien|London|Der längste Fluss des Landes ist nicht die Themse, sondern der Severn.|Severn|längste
+IE|leicht|Irland/Republik Irland|Dublin|Das Wappen zeigt keine Pflanze und kein Tier, sondern eine Harfe.|Wappen Irlands|Harfe
+IS|leicht|Island|Reykjavík|Das Land hat keine Eisenbahn, dafür Dutzende aktive Vulkane.|Island|Vulkan
+NO|leicht|Norwegen|Oslo|Der Sognefjord reicht über 200 Kilometer tief ins Land.|Sognefjord|längste
+SE|leicht|Schweden|Stockholm|Seit 1967 fährt man hier rechts, davor fuhr das ganze Land links.|Dagen H|1967
+FI|leicht|Finnland|Helsinki|Wird auch „Land der tausend Seen“ genannt, tatsächlich sind es weit über 100.000.|Finnland|Seen
+DK|leicht|Dänemark|Kopenhagen|Der höchste natürliche Punkt des Landes misst nur rund 171 Meter.|Møllehøj|170
+PL|leicht|Polen|Warschau|Im Wald von Białowieża leben noch frei laufende Wisente.|Białowieża-Urwald|Wisent
+AT|leicht|Österreich|Wien|Wien hat den ältesten noch bestehenden Tiergarten der Welt.|Tiergarten Schönbrunn|älteste
+CH|leicht|Schweiz|Bern|Das Land hat vier Landessprachen und eine quadratische Flagge.|Schweiz|Rätoromanisch
+NL|leicht|Niederlande/Holland|Amsterdam|Rund ein Viertel des Landes liegt unter dem Meeresspiegel.|Niederlande|Meeresspiegel
+BE|leicht|Belgien|Brüssel|Das Atomium in Brüssel zeigt ein Stück Eisen, 165 Milliarden Mal vergrößert.|Atomium|165
+GR|leicht|Griechenland|Athen|Zum Land gehören Tausende Inseln, gut hundert davon sind bewohnt.|Griechenland|Inseln
+TR|leicht|Türkei|Ankara|Istanbul liegt auf zwei Kontinenten zugleich.|Istanbul|Kontinent
+CZ|leicht|Tschechien/Tschechische Republik/Tschechei|Prag|Die Karlsbrücke in Prag wird von dreißig Figuren bewacht.|Karlsbrücke|30
+HU|leicht|Ungarn|Budapest|Der Balaton ist der größte See Mitteleuropas.|Balaton|größte
+HR|leicht|Kroatien|Zagreb|Mehr als tausend Inseln, Riffe und Felsen gehören dazu.|Kroatien|Inseln
+US|leicht|USA/Vereinigte Staaten/Vereinigte Staaten von Amerika/Amerika/US|Washington, D.C.|Alaska ist der größte Bundesstaat, mehr als doppelt so groß wie Texas.|Alaska|größte
+CA|leicht|Kanada|Ottawa|Kein Land hat eine längere Küste.|Kanada|Küste
+MX|leicht|Mexiko|Mexiko-Stadt|Die Hauptstadt steht auf dem Grund eines alten Sees.|Mexiko-Stadt|Texcoco
+CU|leicht|Kuba|Havanna|Hier lebt der kleinste Vogel der Welt, die Bienenelfe.|Bienenelfe|kleinste
+BR|leicht|Brasilien|Brasília|Das Land grenzt an fast alle Staaten Südamerikas, nur nicht an Chile und Ecuador.|Brasilien|Ecuador
+AR|leicht|Argentinien|Buenos Aires|Der Aconcagua ist der höchste Berg Amerikas.|Aconcagua|höchste
+CL|leicht|Chile|Santiago de Chile|Die Atacama im Norden ist die trockenste Wüste außerhalb der Polargebiete.|Atacama-Wüste|trockenste
+PE|leicht|Peru|Lima|Hoch in den Anden liegt die Inkastadt Machu Picchu.|Machu Picchu|Peru
+AU|leicht|Australien|Canberra|Hier leben Tiere, die Eier legen und ihre Jungen säugen: die Schnabeltiere.|Schnabeltier|Eier
+NZ|leicht|Neuseeland|Wellington|Der flugunfähige Kiwi hat dem Land einen Spitznamen gegeben.|Neuseeland|Kiwi
+JP|leicht|Japan|Tokio|Der Name bedeutet etwa „Ursprung der Sonne“.|Japan|Sonne
+KR|leicht|Südkorea/Korea/Republik Korea|Seoul|Kimchi gehört hier zu fast jeder Mahlzeit.|Kimchi|korea
+TH|leicht|Thailand|Bangkok|Das Neujahrsfest Songkran wird mit einer riesigen Wasserschlacht gefeiert.|Songkran|Wasser
+VN|leicht|Vietnam|Hanoi|In der Halong-Bucht ragen fast 2.000 Felseninseln aus dem Meer.|Halong-Bucht|Inseln
+ID|leicht|Indonesien|Jakarta|Das Land besteht aus mehr als 17.000 Inseln.|Indonesien|17.
+SA|leicht|Saudi-Arabien/Saudi Arabien|Riad|Das Land hat keinen einzigen Fluss, der ganzjährig Wasser führt.|Saudi-Arabien|Wadi
+ZA|leicht|Südafrika/Republik Südafrika|Pretoria|Das Land hat drei Hauptstädte: Pretoria, Kapstadt und Bloemfontein.|Südafrika|Bloemfontein
+MG|leicht|Madagaskar|Antananarivo|Lemuren kommen ursprünglich nur von hier.|Lemuren|Madagaskar
+LU|mittel|Luxemburg|Luxemburg|Busse und Bahnen sind im ganzen Land kostenlos.|Luxemburg|kostenlos
+SI|mittel|Slowenien|Ljubljana|Mehr als die Hälfte des Landes ist von Wald bedeckt.|Slowenien|Wald
+SK|mittel|Slowakei/Slowakische Republik|Bratislava|Die Hauptstadt grenzt direkt an zwei Nachbarländer.|Bratislava|zwei
+RO|mittel|Rumänien|Bukarest|Die Donau mündet hier in einem riesigen Delta ins Schwarze Meer.|Donaudelta|Rumänien
+BG|mittel|Bulgarien|Sofia|Aus dem Rosental kommt ein großer Teil des Rosenöls der Welt.|Rosental (Bulgarien)|Rosenöl
+AL|mittel|Albanien|Tirana|In der Landessprache heißt das Land Shqipëria.|Albanien|Shqip
+BA|mittel|Bosnien und Herzegowina/Bosnien/Bosnien-Herzegowina|Sarajevo|Nur rund 20 Kilometer Küste gehören zum Land.|Bosnien und Herzegowina|Küste
+ME|mittel|Montenegro|Podgorica|Der Name bedeutet „schwarzer Berg“.|Montenegro|schwarze
+MK|mittel|Nordmazedonien/Mazedonien|Skopje|Der Ohridsee ist einer der ältesten Seen der Erde.|Ohridsee|ältesten
+EE|mittel|Estland|Tallinn|Seit 2005 kann man hier übers Internet wählen.|Estland|Internet
+LV|mittel|Lettland|Riga|Riga ist berühmt für seine Jugendstilhäuser.|Riga|Jugendstil
+LT|mittel|Litauen|Vilnius|Am Berg der Kreuze stehen weit über 100.000 Kreuze.|Berg der Kreuze|Kreuze
+BY|mittel|Belarus/Weißrussland|Minsk|Ein Teil des Urwalds von Białowieża mit seinen Wisenten gehört zu diesem Land.|Białowieża-Urwald|Belarus
+CO|mittel|Kolumbien|Bogotá|Das Land hat Küsten am Pazifik und an der Karibik.|Kolumbien|Karibi
+VE|mittel|Venezuela|Caracas|Hier stürzt der höchste Wasserfall der Erde herab, der Salto Ángel.|Salto Ángel|höchste
+EC|mittel|Ecuador|Quito|Das Land ist nach dem Äquator benannt.|Ecuador|Äquator
+BO|mittel|Bolivien|Sucre|Der Salar de Uyuni ist die größte Salzpfanne der Erde.|Salar de Uyuni|größte
+PY|mittel|Paraguay|Asunción|Die Flagge zeigt vorne und hinten verschiedene Wappen.|Flagge Paraguays|Rückseite
+UY|mittel|Uruguay|Montevideo|Hier fand 1930 die erste Fußball-Weltmeisterschaft statt.|Fußball-Weltmeisterschaft 1930|Uruguay
+PA|mittel|Panama|Panama-Stadt|Der Panamahut kommt gar nicht von hier, sondern aus Ecuador.|Panamahut|Ecuador
+CR|mittel|Costa Rica|San José|Der Name bedeutet „reiche Küste“.|Costa Rica|reiche
+NI|mittel|Nicaragua|Managua|Im Nicaraguasee liegt eine Insel aus zwei Vulkanen.|Ometepe|Vulkan
+HN|mittel|Honduras|Tegucigalpa|In Copán stehen berühmte Ruinen der Maya.|Copán|Maya
+GT|mittel|Guatemala|Guatemala-Stadt|Die Währung heißt wie der Nationalvogel: Quetzal.|Guatemaltekischer Quetzal|Vogel
+JM|mittel|Jamaika|Kingston|Von hier kommen Reggae und der Sprinter Usain Bolt.|Jamaika|Reggae
+DO|mittel|Dominikanische Republik/Dom Rep|Santo Domingo|Merengue und Bachata sind hier zu Hause.|Dominikanische Republik|Merengue
+HT|mittel|Haiti|Port-au-Prince|Das Land teilt sich die Insel Hispaniola mit der Dominikanischen Republik.|Haiti|Hispaniola
+PH|mittel|Philippinen|Manila|Benannt ist das Land nach dem spanischen König Philipp II.|Philippinen|Philipp II.
+MY|mittel|Malaysia|Kuala Lumpur|Das Land liegt auf zwei Seiten des Südchinesischen Meeres.|Malaysia|Südchinesische
+KH|mittel|Kambodscha|Phnom Penh|Angkor Wat ist auf der Flagge zu sehen.|Flagge Kambodschas|Angkor
+LA|mittel|Laos|Vientiane|Als einziges Land Südostasiens hat es keine Küste.|Laos|Binnenstaat
+MM|mittel|Myanmar/Birma/Burma|Naypyidaw|In Bagan stehen über 2.000 alte Tempel und Pagoden.|Bagan|2000
+LK|mittel|Sri Lanka|Sri Jayewardenepura Kotte|Bis 1972 hieß das Land Ceylon, der Tee heißt noch immer so.|Sri Lanka|Ceylon
+NP|mittel|Nepal|Kathmandu|Die Flagge ist als einzige der Welt nicht viereckig.|Flagge Nepals|einzige
+BD|mittel|Bangladesch|Dhaka|Der Bengalische Tiger lebt hier in den Mangrovenwäldern der Sundarbans.|Sundarbans|Tiger
+MN|mittel|Mongolei|Ulaanbaatar|Kein anderer Staat ist so dünn besiedelt.|Mongolei|dünnsten
+KZ|mittel|Kasachstan|Astana|Kein Binnenstaat der Erde ist größer.|Kasachstan|Binnenstaat
+IR|mittel|Iran/Persien|Teheran|Fast der gesamte Safran der Welt wird hier geerntet.|Safran|Iran
+IQ|mittel|Irak|Bagdad|Hier liegt das alte Mesopotamien, das Land zwischen Euphrat und Tigris.|Irak|Mesopotamien
+JO|mittel|Jordanien|Amman|Die Felsenstadt Petra ist das berühmteste Bauwerk des Landes.|Petra (Jordanien)|Felsen
+LB|mittel|Libanon|Beirut|Die Flagge zeigt eine Zeder.|Libanon|Zeder
+OM|mittel|Oman|Maskat|Von hier kommt seit Jahrtausenden Weihrauch.|Oman|Weihrauch
+AE|mittel|Vereinigte Arabische Emirate/VAE/Emirate/Arabische Emirate|Abu Dhabi|Das höchste Gebäude der Welt steht hier: der Burj Khalifa.|Burj Khalifa|höchste
+YE|mittel|Jemen|Sanaa|Die Hafenstadt Mokka gab dem Kaffee seinen Namen.|Mokka|Jemen
+TN|mittel|Tunesien|Tunis|Das Amphitheater von El Djem ist eines der größten, die die Römer gebaut haben.|Amphitheater von El Djem|größte
+DZ|mittel|Algerien|Algier|Das flächengrößte Land Afrikas besteht zu großen Teilen aus Sahara.|Algerien|größte
+LY|mittel|Libyen|Tripolis|Leptis Magna zählt zu den besterhaltenen Römerstädten.|Leptis Magna|Libyen
+NG|mittel|Nigeria|Abuja|Kein Land Afrikas hat mehr Einwohner.|Nigeria|bevölkerungsreichste
+GH|mittel|Ghana|Accra|Der Volta-Stausee gehört zu den größten Stauseen der Erde.|Voltasee|größte
+CI|mittel|Elfenbeinküste/Côte d'Ivoire/Cote d'Ivoire|Yamoussoukro|Kein Land erntet mehr Kakao.|Elfenbeinküste|Kakao
+SN|mittel|Senegal|Dakar|Hier liegt der westlichste Punkt des afrikanischen Festlands.|Pointe des Almadies|westlichste
+KE|mittel|Kenia|Nairobi|Direkt neben der Hauptstadt liegt ein Nationalpark mit Löwen und Nashörnern.|Nairobi-Nationalpark|Löwe
+TZ|mittel|Tansania|Dodoma|Der Kilimandscharo ist der höchste Berg Afrikas.|Kilimandscharo|höchste
+ET|mittel|Äthiopien|Addis Abeba|Aus diesem Land stammt der Kaffee Arabica.|Arabica-Kaffee|Äthiopien
+NA|mittel|Namibia|Windhuk|Die Namib gilt als älteste Wüste der Welt.|Namib|älteste
+BW|mittel|Botswana|Gaborone|Der Okavango mündet hier nicht ins Meer, sondern versickert in der Wüste.|Okavango|Kalahari
+ZW|mittel|Simbabwe/Zimbabwe|Harare|Das Land hat sechzehn Amtssprachen.|Simbabwe|16
+MZ|mittel|Mosambik|Maputo|Die Inselstadt Ilha de Moçambique gab dem ganzen Land den Namen.|Ilha de Moçambique|Namen
+ZM|mittel|Sambia|Lusaka|Die Victoriafälle teilt sich das Land mit Simbabwe.|Victoriafälle|Sambia
+AO|mittel|Angola|Luanda|Cabinda, ein Teil des Landes, liegt getrennt vom Rest.|Cabinda|Exklave
+CD|mittel|Demokratische Republik Kongo/DR Kongo/Kongo/Kongo-Kinshasa/Zaire|Kinshasa|Der Kongo ist der tiefste Fluss der Erde.|Kongo (Fluss)|tiefste
+CM|mittel|Kamerun|Yaoundé|Der Name kommt vom portugiesischen Wort für Krabben.|Kamerun|Krabben
+AD|schwer|Andorra|Andorra la Vella|Staatsoberhäupter sind der Präsident Frankreichs und ein spanischer Bischof.|Andorra|Bischof
+LI|schwer|Liechtenstein|Vaduz|Das ganze Land misst von Nord nach Süd nur rund 25 Kilometer.|Liechtenstein|Kilometer
+SM|schwer|San Marino|San Marino|Gilt als die älteste bestehende Republik der Welt.|San Marino|älteste
+MT|schwer|Malta|Valletta|Der kleinste Staat der Europäischen Union.|Malta|kleinste
+SV|schwer|El Salvador|San Salvador|Das kleinste Land auf dem Festland Amerikas.|El Salvador|kleinste
+BZ|schwer|Belize|Belmopan|Vor der Küste liegt das Great Blue Hole, ein kreisrundes blaues Loch im Meer.|Great Blue Hole|Belize
+BS|schwer|Bahamas|Nassau|Die ganze Inselgruppe besteht aus rund 700 Inseln.|Bahamas|700
+TT|schwer|Trinidad und Tobago|Port of Spain|Hier wurde die Steelpan erfunden, die Trommel aus dem Ölfass.|Steelpan|Trinidad
+BN|schwer|Brunei|Bandar Seri Begawan|Das Land besteht aus zwei getrennten Teilen auf der Insel Borneo.|Brunei|Borneo
+TL|schwer|Osttimor/Timor-Leste|Dili|Amtssprachen sind Tetum und Portugiesisch.|Osttimor|Tetum
+SG|schwer|Singapur|Singapur|Stadt und Staat zugleich, das Wappentier ist ein Löwe.|Singapur|Stadtstaat
+PG|schwer|Papua-Neuguinea|Port Moresby|Über 800 Sprachen werden hier gesprochen, mehr als in jedem anderen Land.|Papua-Neuguinea|800
+FJ|schwer|Fidschi/Fidschi-Inseln/Fiji|Suva|Das erste Olympiagold des Landes holte 2016 das Rugby-Team.|Fidschi|Rugby
+SB|schwer|Salomonen/Salomoninseln|Honiara|Das Land besteht aus sechs großen und Hunderten kleinen Inseln.|Salomonen|Inseln
+VU|schwer|Vanuatu|Port Vila|Bungee-Springen hat hier sein Vorbild: das Turmspringen an Lianen.|Bungeespringen|Vanuatu
+WS|schwer|Samoa|Apia|2011 ließ das Land einen Tag ausfallen und sprang über die Datumsgrenze.|Samoa|Datumsgrenze
+TM|schwer|Turkmenistan|Aşgabat|Der Achal-Tekkiner, ein Pferd mit goldglänzendem Fell, kommt von hier.|Achal-Tekkiner|Turkmen
+UZ|schwer|Usbekistan|Taschkent|Samarkand war eine der großen Städte an der Seidenstraße.|Samarkand|Seidenstraße
+KG|schwer|Kirgisistan/Kirgistan/Kirgisien|Bischkek|Die Flagge zeigt das Dach einer Jurte in einer Sonne.|Flagge Kirgisistans|Jurte
+TJ|schwer|Tadschikistan|Duschanbe|Mehr als zwei Drittel des Landes sind Hochgebirge.|Tadschikistan|Hochgebirge
+KW|schwer|Kuwait|Kuwait|Der Kuwait-Dinar gilt als die wertvollste Währung der Welt.|Kuwait-Dinar|Währung
+QA|schwer|Katar/Qatar|Doha|Die Flagge ist viel länger als hoch, länger als jede andere Nationalflagge.|Flagge Katars|28
+BH|schwer|Bahrain|Manama|Eine 25 Kilometer lange Brücke verbindet das Inselland mit dem Festland.|King Fahd Causeway|Bahrain
+MR|schwer|Mauretanien|Nouakchott|Aus dem All sieht man hier ein riesiges Auge, die Richat-Struktur.|Richat-Struktur|Mauretanien
+ML|schwer|Mali|Bamako|In Djenné steht das größte Lehmgebäude der Welt, eine Moschee.|Große Moschee von Djenné|Lehm
+NE|schwer|Niger|Niamey|Benannt ist das Land nach dem Fluss, der seinen Südwesten durchquert.|Niger|Fluss
+TD|schwer|Tschad|N’Djamena|Auch der große, flache See im Westen heißt so.|Tschadsee|flach
+BF|schwer|Burkina Faso|Ouagadougou|Der Name bedeutet etwa „Land der aufrichtigen Menschen“.|Burkina Faso|Land der
+BJ|schwer|Benin|Porto-Novo|Das Pfahldorf Ganvié steht ganz auf Stelzen im Wasser.|Ganvié|Benin
+TG|schwer|Togo|Lomé|Das Land ist an der Küste nur rund 50 Kilometer breit.|Togo|Küste
+GN|schwer|Guinea|Conakry|Kein Land hat größere Vorräte an Bauxit, dem Rohstoff für Aluminium.|Guinea|Bauxit
+GW|schwer|Guinea-Bissau|Bissau|Vor der Küste liegt ein Archipel aus 88 Inseln, die Bissagos.|Bissagos-Archipel|88
+SL|schwer|Sierra Leone|Freetown|Der Name bedeutet „Löwenberge“.|Sierra Leone|Löwe
+LR|schwer|Liberia|Monrovia|Die Flagge sieht der amerikanischen ähnlich, hat aber nur einen Stern.|Flagge Liberias|Stern
+GM|schwer|Gambia/The Gambia|Banjul|Das Land folgt fast überall nur den Ufern eines Flusses.|Gambia|Fluss
+CV|schwer|Kap Verde/Cabo Verde/Kapverden/Kapverdische Inseln|Praia|Die Sängerin Cesária Évora machte die Musik der Inseln weltbekannt.|Cesária Évora|Morna
+GA|schwer|Gabun|Libreville|Über drei Viertel des Landes sind Regenwald.|Gabun|Regenwald
+CG|schwer|Republik Kongo/Kongo/Kongo-Brazzaville|Brazzaville|Die Hauptstadt liegt einer anderen Hauptstadt direkt am Fluss gegenüber.|Brazzaville|Kinshasa
+GQ|schwer|Äquatorialguinea|Malabo|Das einzige Land Afrikas, in dem Spanisch Amtssprache ist.|Äquatorialguinea|Spanisch
+CF|schwer|Zentralafrikanische Republik/Zentralafrika|Bangui|Das Land liegt fast genau in der Mitte Afrikas.|Zentralafrikanische Republik|Zentralafrika
+UG|schwer|Uganda|Kampala|Hier fließt der Nil aus dem Victoriasee.|Victoriasee|Uganda
+RW|schwer|Ruanda|Kigali|In den Bergen leben seltene Berggorillas.|Ruanda|Berggorilla
+BI|schwer|Burundi|Gitega|Das Land liegt am Tanganjikasee, dem zweittiefsten See der Erde.|Tanganjikasee|zweittiefste
+MW|schwer|Malawi|Lilongwe|Im Malawisee leben mehr Fischarten als in jedem anderen See.|Malawisee|artenreich
+LS|schwer|Lesotho|Maseru|Das ganze Land liegt höher als 1.000 Meter, das gibt es sonst nirgends.|Lesotho|1000
+SZ|schwer|Eswatini/Swasiland|Mbabane|Bis 2018 hieß das Land Swasiland.|Eswatini|2018
+DJ|schwer|Dschibuti|Dschibuti|Der salzige Assalsee ist der tiefste Punkt Afrikas.|Assalsee (Dschibuti)|tiefsten Punkt
+ER|schwer|Eritrea|Asmara|Die Hauptstadt ist für ihre Häuser im Stil der klassischen Moderne berühmt.|Asmara|Moderne
+KM|schwer|Komoren|Moroni|Vor den Inseln fand man lebende Quastenflosser.|Komoren-Quastenflosser|Komoren
+MU|schwer|Mauritius|Port Louis|Hier lebte der Dodo.|Dodo|Mauritius

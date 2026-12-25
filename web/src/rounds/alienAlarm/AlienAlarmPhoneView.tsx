@@ -152,7 +152,7 @@ function Bar({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(part * 100)}
-      className="h-4 w-full border-2 border-ink bg-ink"
+      className="h-4 w-full overflow-hidden border-2 border-ink bg-ink in-data-[look=animated]:rounded-full"
     >
       <div
         className={cn('h-full bg-gold', alarm && 'bg-team-red')}

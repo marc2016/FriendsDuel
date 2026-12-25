@@ -8,6 +8,8 @@ import { PROP_ART, type Paint } from '@/looks/hideAndSeekWorld/propArt'
 import type { Watch } from './world/Watch'
 import type { Point } from '@/rounds/moving/worldMap'
 import { WORLD, openPart } from './world/worldMap'
+import { useLook } from '@/looks/lookContext'
+import { drawPicture } from '@/looks/softPixels'
 
 const DOT_MILLIS = 100
 
@@ -53,21 +55,20 @@ export function WorldOverview({
   label,
   className,
 }: WorldOverviewProps) {
+  const look = useLook()
   const canvas = useRef<HTMLCanvasElement>(null)
   const [dots, setDots] = useState<Dot[]>([])
   const open = openPart(edge)
   const drawn = JSON.stringify([things ?? [], edge])
 
   useEffect(() => {
-    const context = canvas.current?.getContext('2d')
-    if (!context) {
-      return
-    }
     const [thingsNow, edgeNow] = JSON.parse(drawn) as [Thing[], WorldEdge]
-    const { x, y } = openPart(edgeNow)
-    context.setTransform(1, 0, 0, 1, -x, -y)
-    paintWorld(context, thingsNow)
-  }, [drawn])
+    const { x, y, width, height } = openPart(edgeNow)
+    drawPicture(canvas.current, { width, height }, look === 'animated', (context) => {
+      context.setTransform(1, 0, 0, 1, -x, -y)
+      paintWorld(context, thingsNow)
+    })
+  }, [look, drawn])
 
   useEffect(() => {
     if (!watch) {
@@ -102,7 +103,10 @@ export function WorldOverview({
           <span
             key={nickname}
             data-testid="map-dot"
-            className={cn('absolute size-2.5 -translate-1/2 border-2', mine && 'bg-gold')}
+            className={cn(
+              'absolute size-2.5 -translate-1/2 border-2 in-data-[look=animated]:rounded-full',
+              mine && 'bg-gold',
+            )}
             style={{
               borderColor: HIDE_AND_SEEK_PALETTE.textEdge,
               backgroundColor: mine

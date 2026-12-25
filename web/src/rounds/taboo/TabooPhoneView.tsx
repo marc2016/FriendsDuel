@@ -75,4 +75,6 @@ export function TabooPhoneView({ content, allowedActions, act, problem }: PhoneV
   )
 }
 
-const IN_A_ROW_ON_LARGE_SCREENS = 'latest-on-phones md:flex-row md:flex-wrap md:justify-center'
+// In a row they take many lines, so only the latest stay, and the desks below keep their place.
+const IN_A_ROW_ON_LARGE_SCREENS =
+  'latest-on-phones md:flex-row md:flex-wrap md:justify-center md:[&>li:not(:nth-last-child(-n+8))]:hidden'

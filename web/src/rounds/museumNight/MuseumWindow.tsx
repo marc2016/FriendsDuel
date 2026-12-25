@@ -7,6 +7,7 @@ import type { Point } from '@/rounds/moving/worldMap'
 import type { MuseumPicture, Shown } from './game/MuseumGame'
 import type { MuseumWatch } from './game/MuseumWatch'
 import { loadMuseumGame } from './loadMuseumGame'
+import { useLook } from '@/looks/lookContext'
 
 const STILL = () => ({ x: 0, y: 0 })
 
@@ -26,6 +27,7 @@ export function MuseumWindow({
   label,
   className,
 }: MuseumWindowProps) {
+  const look = useLook()
   const place = useRef<HTMLDivElement>(null)
   const picture = useRef<MuseumPicture | null>(null)
   const players = useContext(RoomPlayersContext)
@@ -68,7 +70,7 @@ export function MuseumWindow({
       picture.current?.stop()
       picture.current = null
     }
-  }, [watch, direction])
+  }, [look, watch, direction])
 
   useEffect(() => {
     if (alarm?.moment.type !== 'roundEffect' || heard.current === alarm.id) {

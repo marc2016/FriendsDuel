@@ -51,7 +51,7 @@ class PosterRendererTest {
   }
 
   @Test
-  void tilesAtStageZeroShowTwoSharpTilesAndOneUniformColorEverywhereElse() {
+  void tilesAtStageZeroShowOneSharpTileAndOneUniformColorEverywhereElse() {
     BufferedImage drawn = PosterRenderer.draw(NOISE, PosterReveal.TILES, 0, 7);
 
     Set<Integer> visible = Reveal.visibleTiles(0, 7);
@@ -67,13 +67,13 @@ class PosterRendererTest {
   }
 
   @Test
-  void tilesAtStageTenShowTheWholeSharpPoster() {
-    assertThat(pixelsOf(PosterRenderer.draw(NOISE, PosterReveal.TILES, 10, 7)))
+  void tilesAtTheLastStageShowTheWholeSharpPoster() {
+    assertThat(pixelsOf(PosterRenderer.draw(NOISE, PosterReveal.TILES, 23, 7)))
         .isEqualTo(pixelsOf(NOISE));
   }
 
   @Test
-  void bothAtStageZeroShowTwoCoarselyPixelatedTilesAndNothingElse() {
+  void bothAtStageZeroShowOneCoarselyPixelatedTileAndNothingElse() {
     BufferedImage drawn = PosterRenderer.draw(NOISE, PosterReveal.BOTH, 0, 7);
 
     Set<Integer> visible = Reveal.visibleTiles(0, 7);
@@ -89,31 +89,34 @@ class PosterRendererTest {
   @Test
   void aTileShownSharpAtOneStageStaysSharpAtTheNextAndEachStageShowsMoreTiles() {
     Set<Integer> sharpBefore = sharpTilesOf(PosterRenderer.draw(NOISE, PosterReveal.TILES, 1, 7));
-    for (int stage = 2; stage < 10; stage++) {
+    for (int stage = 2; stage <= 23; stage++) {
       Set<Integer> sharp = sharpTilesOf(PosterRenderer.draw(NOISE, PosterReveal.TILES, stage, 7));
 
       assertThat(sharp)
           .as("stage %d", stage)
           .containsAll(sharpBefore)
-          .hasSizeGreaterThan(sharpBefore.size());
+          .hasSize(sharpBefore.size() + 1);
       sharpBefore = sharp;
     }
   }
 
   @Test
   void bothShowMoreTilesEachStageAndTheVisibleTilesGetFinerButNeverHoldMoreColorsThanBlocks() {
-    int stillHiddenAtStageNine =
+    int stillHiddenAtStageTwentyTwo =
         IntStream.range(0, Reveal.TILES)
-            .filter(tile -> !Reveal.visibleTiles(9, 7).contains(tile))
+            .filter(tile -> !Reveal.visibleTiles(22, 7).contains(tile))
             .findFirst()
             .orElseThrow();
     Set<Integer> hidden =
         colorsOf(
-            tileOf(PosterRenderer.draw(NOISE, PosterReveal.BOTH, 9, 7), stillHiddenAtStageNine));
+            tileOf(
+                PosterRenderer.draw(NOISE, PosterReveal.BOTH, 22, 7), stillHiddenAtStageTwentyTwo));
     int tilesBefore = 0;
     int colorsBefore = 0;
-    for (int stage = 1; stage < 10; stage++) {
-      int blocks = blocksAt(stage);
+    for (int stage = 1; stage < 23; stage++) {
+      int blocks =
+          Reveal.blocksAcross(PosterReveal.BOTH, stage).orElseThrow()
+              * Reveal.blocksDown(PosterReveal.BOTH, stage).orElseThrow();
       BufferedImage drawn = PosterRenderer.draw(NOISE, PosterReveal.BOTH, stage, 7);
 
       int tiles = 0;
@@ -157,7 +160,8 @@ class PosterRendererTest {
   }
 
   private static int blocksAt(int stage) {
-    return Reveal.blocksAcross(stage).orElseThrow() * Reveal.blocksDown(stage).orElseThrow();
+    return Reveal.blocksAcross(PosterReveal.PIXELS, stage).orElseThrow()
+        * Reveal.blocksDown(PosterReveal.PIXELS, stage).orElseThrow();
   }
 
   private static BufferedImage tileOf(BufferedImage image, int tile) {
@@ -190,5 +194,15 @@ class PosterRendererTest {
       }
     }
     return image;
+  }
+
+  @Test
+  void pixelArtThatFitsAWholeNumberOfTimesKeepsItsCrispEdges() {
+    var art = new BufferedImage(100, 150, BufferedImage.TYPE_INT_RGB);
+    art.setRGB(0, 0, 0xffffff);
+
+    BufferedImage drawn = PosterRenderer.draw(art, PosterReveal.TILES, 23, 7);
+
+    assertThat(colorsOf(drawn)).hasSize(2);
   }
 }

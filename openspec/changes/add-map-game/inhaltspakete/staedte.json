@@ -1,0 +1,1510 @@
+{
+  "id": "staedte",
+  "name": "Kleine und mittlere Städte",
+  "reviewed": true,
+  "places": [
+    {
+      "id": "map-staedte-0001",
+      "question": "Passau",
+      "answer": "Passau",
+      "region": "Bayern",
+      "latitude": 48.5733,
+      "longitude": 13.4569,
+      "source": "Wikipedia: Passau"
+    },
+    {
+      "id": "map-staedte-0002",
+      "question": "Weimar",
+      "answer": "Weimar",
+      "region": "Thüringen",
+      "latitude": 50.9794,
+      "longitude": 11.3297,
+      "source": "Wikipedia: Weimar"
+    },
+    {
+      "id": "map-staedte-0003",
+      "question": "Stralsund",
+      "answer": "Stralsund",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.3139,
+      "longitude": 13.0897,
+      "source": "Wikipedia: Stralsund"
+    },
+    {
+      "id": "map-staedte-0004",
+      "question": "Greifswald",
+      "answer": "Greifswald",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.0958,
+      "longitude": 13.3811,
+      "source": "Wikipedia: Greifswald"
+    },
+    {
+      "id": "map-staedte-0005",
+      "question": "Wismar",
+      "answer": "Wismar",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.8882,
+      "longitude": 11.462,
+      "source": "Wikipedia: Wismar"
+    },
+    {
+      "id": "map-staedte-0006",
+      "question": "Görlitz",
+      "answer": "Görlitz",
+      "region": "Sachsen",
+      "latitude": 51.1528,
+      "longitude": 14.9872,
+      "source": "Wikipedia: Görlitz"
+    },
+    {
+      "id": "map-staedte-0007",
+      "question": "Bautzen",
+      "answer": "Bautzen",
+      "region": "Sachsen",
+      "latitude": 51.1814,
+      "longitude": 14.4239,
+      "source": "Wikipedia: Bautzen"
+    },
+    {
+      "id": "map-staedte-0008",
+      "question": "Plauen",
+      "answer": "Plauen",
+      "region": "Sachsen",
+      "latitude": 50.495,
+      "longitude": 12.1383,
+      "source": "Wikipedia: Plauen"
+    },
+    {
+      "id": "map-staedte-0009",
+      "question": "Goslar",
+      "answer": "Goslar",
+      "region": "Niedersachsen",
+      "latitude": 51.9072,
+      "longitude": 10.43,
+      "source": "Wikipedia: Goslar"
+    },
+    {
+      "id": "map-staedte-0010",
+      "question": "Celle",
+      "answer": "Celle",
+      "region": "Niedersachsen",
+      "latitude": 52.6261,
+      "longitude": 10.0806,
+      "source": "Wikipedia: Celle"
+    },
+    {
+      "id": "map-staedte-0011",
+      "question": "Emden",
+      "answer": "Emden",
+      "region": "Niedersachsen",
+      "latitude": 53.3669,
+      "longitude": 7.2056,
+      "source": "Wikipedia: Emden"
+    },
+    {
+      "id": "map-staedte-0012",
+      "question": "Wilhelmshaven",
+      "answer": "Wilhelmshaven",
+      "region": "Niedersachsen",
+      "latitude": 53.5219,
+      "longitude": 8.1075,
+      "source": "Wikipedia: Wilhelmshaven"
+    },
+    {
+      "id": "map-staedte-0013",
+      "question": "Cuxhaven",
+      "answer": "Cuxhaven",
+      "region": "Niedersachsen",
+      "latitude": 53.8617,
+      "longitude": 8.6941,
+      "source": "Wikipedia: Cuxhaven"
+    },
+    {
+      "id": "map-staedte-0014",
+      "question": "Husum",
+      "answer": "Husum",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.477,
+      "longitude": 9.0511,
+      "source": "Wikipedia: Husum"
+    },
+    {
+      "id": "map-staedte-0015",
+      "question": "Lindau am Bodensee",
+      "answer": "Lindau am Bodensee",
+      "region": "Bayern",
+      "latitude": 47.5458,
+      "longitude": 9.6839,
+      "source": "Wikipedia: Lindau (Bodensee)"
+    },
+    {
+      "id": "map-staedte-0016",
+      "question": "Friedrichshafen",
+      "answer": "Friedrichshafen",
+      "region": "Baden-Württemberg",
+      "latitude": 47.6542,
+      "longitude": 9.4792,
+      "source": "Wikipedia: Friedrichshafen"
+    },
+    {
+      "id": "map-staedte-0017",
+      "question": "Ravensburg",
+      "answer": "Ravensburg",
+      "region": "Baden-Württemberg",
+      "latitude": 47.7819,
+      "longitude": 9.6136,
+      "source": "Wikipedia: Ravensburg"
+    },
+    {
+      "id": "map-staedte-0018",
+      "question": "Füssen",
+      "answer": "Füssen",
+      "region": "Bayern",
+      "latitude": 47.5667,
+      "longitude": 10.7,
+      "source": "Wikipedia: Füssen"
+    },
+    {
+      "id": "map-staedte-0019",
+      "question": "Garmisch-Partenkirchen",
+      "answer": "Garmisch-Partenkirchen",
+      "region": "Bayern",
+      "latitude": 47.4939,
+      "longitude": 11.1053,
+      "source": "Wikipedia: Garmisch-Partenkirchen"
+    },
+    {
+      "id": "map-staedte-0020",
+      "question": "Berchtesgaden",
+      "answer": "Berchtesgaden",
+      "region": "Bayern",
+      "latitude": 47.6314,
+      "longitude": 13.0042,
+      "source": "Wikipedia: Berchtesgaden"
+    },
+    {
+      "id": "map-staedte-0021",
+      "question": "Rosenheim",
+      "answer": "Rosenheim",
+      "region": "Bayern",
+      "latitude": 47.8561,
+      "longitude": 12.1289,
+      "source": "Wikipedia: Rosenheim"
+    },
+    {
+      "id": "map-staedte-0022",
+      "question": "Landshut",
+      "answer": "Landshut",
+      "region": "Bayern",
+      "latitude": 48.5372,
+      "longitude": 12.1522,
+      "source": "Wikipedia: Landshut"
+    },
+    {
+      "id": "map-staedte-0023",
+      "question": "Straubing",
+      "answer": "Straubing",
+      "region": "Bayern",
+      "latitude": 48.8833,
+      "longitude": 12.5667,
+      "source": "Wikipedia: Straubing"
+    },
+    {
+      "id": "map-staedte-0024",
+      "question": "Rothenburg ob der Tauber",
+      "answer": "Rothenburg ob der Tauber",
+      "region": "Bayern",
+      "latitude": 49.3775,
+      "longitude": 10.1789,
+      "source": "Wikipedia: Rothenburg ob der Tauber"
+    },
+    {
+      "id": "map-staedte-0025",
+      "question": "Dinkelsbühl",
+      "answer": "Dinkelsbühl",
+      "region": "Bayern",
+      "latitude": 49.0692,
+      "longitude": 10.3192,
+      "source": "Wikipedia: Dinkelsbühl"
+    },
+    {
+      "id": "map-staedte-0026",
+      "question": "Coburg",
+      "answer": "Coburg",
+      "region": "Bayern",
+      "latitude": 50.2667,
+      "longitude": 10.9667,
+      "source": "Wikipedia: Coburg"
+    },
+    {
+      "id": "map-staedte-0027",
+      "question": "Aschaffenburg",
+      "answer": "Aschaffenburg",
+      "region": "Bayern",
+      "latitude": 49.9767,
+      "longitude": 9.1477,
+      "source": "Wikipedia: Aschaffenburg"
+    },
+    {
+      "id": "map-staedte-0028",
+      "question": "Schweinfurt",
+      "answer": "Schweinfurt",
+      "region": "Bayern",
+      "latitude": 50.045,
+      "longitude": 10.2342,
+      "source": "Wikipedia: Schweinfurt"
+    },
+    {
+      "id": "map-staedte-0029",
+      "question": "Fulda",
+      "answer": "Fulda",
+      "region": "Hessen",
+      "latitude": 50.5559,
+      "longitude": 9.6814,
+      "source": "Wikipedia: Fulda"
+    },
+    {
+      "id": "map-staedte-0030",
+      "question": "Gießen",
+      "answer": "Gießen",
+      "region": "Hessen",
+      "latitude": 50.5872,
+      "longitude": 8.6697,
+      "source": "Wikipedia: Gießen"
+    },
+    {
+      "id": "map-staedte-0031",
+      "question": "Wetzlar",
+      "answer": "Wetzlar",
+      "region": "Hessen",
+      "latitude": 50.5578,
+      "longitude": 8.5044,
+      "source": "Wikipedia: Wetzlar"
+    },
+    {
+      "id": "map-staedte-0032",
+      "question": "Limburg an der Lahn",
+      "answer": "Limburg an der Lahn",
+      "region": "Hessen",
+      "latitude": 50.3833,
+      "longitude": 8.0667,
+      "source": "Wikipedia: Limburg an der Lahn"
+    },
+    {
+      "id": "map-staedte-0033",
+      "question": "Speyer",
+      "answer": "Speyer",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.3172,
+      "longitude": 8.441,
+      "source": "Wikipedia: Speyer"
+    },
+    {
+      "id": "map-staedte-0034",
+      "question": "Landau in der Pfalz",
+      "answer": "Landau in der Pfalz",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.1994,
+      "longitude": 8.1231,
+      "source": "Wikipedia: Landau in der Pfalz"
+    },
+    {
+      "id": "map-staedte-0035",
+      "question": "Baden-Baden",
+      "answer": "Baden-Baden",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7619,
+      "longitude": 8.2408,
+      "source": "Wikipedia: Baden-Baden"
+    },
+    {
+      "id": "map-staedte-0036",
+      "question": "Offenburg",
+      "answer": "Offenburg",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4708,
+      "longitude": 7.9408,
+      "source": "Wikipedia: Offenburg"
+    },
+    {
+      "id": "map-staedte-0037",
+      "question": "Rastatt",
+      "answer": "Rastatt",
+      "region": "Baden-Württemberg",
+      "latitude": 48.8569,
+      "longitude": 8.2028,
+      "source": "Wikipedia: Rastatt"
+    },
+    {
+      "id": "map-staedte-0038",
+      "question": "Sigmaringen",
+      "answer": "Sigmaringen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0864,
+      "longitude": 9.2147,
+      "source": "Wikipedia: Sigmaringen"
+    },
+    {
+      "id": "map-staedte-0039",
+      "question": "Tuttlingen",
+      "answer": "Tuttlingen",
+      "region": "Baden-Württemberg",
+      "latitude": 47.9844,
+      "longitude": 8.8186,
+      "source": "Wikipedia: Tuttlingen"
+    },
+    {
+      "id": "map-staedte-0040",
+      "question": "Biberach an der Riß",
+      "answer": "Biberach an der Riß",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0981,
+      "longitude": 9.7886,
+      "source": "Wikipedia: Biberach an der Riß"
+    },
+    {
+      "id": "map-staedte-0041",
+      "question": "Aalen",
+      "answer": "Aalen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.8372,
+      "longitude": 10.0936,
+      "source": "Wikipedia: Aalen"
+    },
+    {
+      "id": "map-staedte-0042",
+      "question": "Heidenheim an der Brenz",
+      "answer": "Heidenheim an der Brenz",
+      "region": "Baden-Württemberg",
+      "latitude": 48.6767,
+      "longitude": 10.1541,
+      "source": "Wikipedia: Heidenheim an der Brenz"
+    },
+    {
+      "id": "map-staedte-0043",
+      "question": "Schwäbisch Hall",
+      "answer": "Schwäbisch Hall",
+      "region": "Baden-Württemberg",
+      "latitude": 49.1122,
+      "longitude": 9.7375,
+      "source": "Wikipedia: Schwäbisch Hall"
+    },
+    {
+      "id": "map-staedte-0044",
+      "question": "Bad Mergentheim",
+      "answer": "Bad Mergentheim",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4902,
+      "longitude": 9.7732,
+      "source": "Wikipedia: Bad Mergentheim"
+    },
+    {
+      "id": "map-staedte-0045",
+      "question": "Tauberbischofsheim",
+      "answer": "Tauberbischofsheim",
+      "region": "Baden-Württemberg",
+      "latitude": 49.6225,
+      "longitude": 9.6628,
+      "source": "Wikipedia: Tauberbischofsheim"
+    },
+    {
+      "id": "map-staedte-0046",
+      "question": "Eisenach",
+      "answer": "Eisenach",
+      "region": "Thüringen",
+      "latitude": 50.9832,
+      "longitude": 10.3159,
+      "source": "Wikipedia: Eisenach"
+    },
+    {
+      "id": "map-staedte-0047",
+      "question": "Gotha",
+      "answer": "Gotha",
+      "region": "Thüringen",
+      "latitude": 50.9489,
+      "longitude": 10.7183,
+      "source": "Wikipedia: Gotha"
+    },
+    {
+      "id": "map-staedte-0048",
+      "question": "Suhl",
+      "answer": "Suhl",
+      "region": "Thüringen",
+      "latitude": 50.6098,
+      "longitude": 10.6923,
+      "source": "Wikipedia: Suhl"
+    },
+    {
+      "id": "map-staedte-0049",
+      "question": "Meiningen",
+      "answer": "Meiningen",
+      "region": "Thüringen",
+      "latitude": 50.5678,
+      "longitude": 10.4156,
+      "source": "Wikipedia: Meiningen"
+    },
+    {
+      "id": "map-staedte-0050",
+      "question": "Saalfeld",
+      "answer": "Saalfeld",
+      "region": "Thüringen",
+      "latitude": 50.6505,
+      "longitude": 11.3543,
+      "source": "Wikipedia: Saalfeld/Saale"
+    },
+    {
+      "id": "map-staedte-0051",
+      "question": "Nordhausen",
+      "answer": "Nordhausen",
+      "region": "Thüringen",
+      "latitude": 51.5003,
+      "longitude": 10.7914,
+      "source": "Wikipedia: Nordhausen"
+    },
+    {
+      "id": "map-staedte-0052",
+      "question": "Mühlhausen in Thüringen",
+      "answer": "Mühlhausen in Thüringen",
+      "region": "Thüringen",
+      "latitude": 51.2086,
+      "longitude": 10.4561,
+      "source": "Wikipedia: Mühlhausen/Thüringen"
+    },
+    {
+      "id": "map-staedte-0053",
+      "question": "Quedlinburg",
+      "answer": "Quedlinburg",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.7928,
+      "longitude": 11.1508,
+      "source": "Wikipedia: Quedlinburg"
+    },
+    {
+      "id": "map-staedte-0054",
+      "question": "Wernigerode",
+      "answer": "Wernigerode",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.8358,
+      "longitude": 10.7767,
+      "source": "Wikipedia: Wernigerode"
+    },
+    {
+      "id": "map-staedte-0055",
+      "question": "Halberstadt",
+      "answer": "Halberstadt",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.895,
+      "longitude": 11.0523,
+      "source": "Wikipedia: Halberstadt"
+    },
+    {
+      "id": "map-staedte-0056",
+      "question": "Stendal",
+      "answer": "Stendal",
+      "region": "Sachsen-Anhalt",
+      "latitude": 52.6053,
+      "longitude": 11.86,
+      "source": "Wikipedia: Stendal"
+    },
+    {
+      "id": "map-staedte-0057",
+      "question": "Salzwedel",
+      "answer": "Salzwedel",
+      "region": "Sachsen-Anhalt",
+      "latitude": 52.85,
+      "longitude": 11.15,
+      "source": "Wikipedia: Salzwedel"
+    },
+    {
+      "id": "map-staedte-0058",
+      "question": "Lutherstadt Wittenberg",
+      "answer": "Lutherstadt Wittenberg",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.8664,
+      "longitude": 12.6435,
+      "source": "Wikipedia: Lutherstadt Wittenberg"
+    },
+    {
+      "id": "map-staedte-0059",
+      "question": "Dessau",
+      "answer": "Dessau",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.8606,
+      "longitude": 12.2469,
+      "source": "Wikipedia: Dessau-Roßlau"
+    },
+    {
+      "id": "map-staedte-0060",
+      "question": "Naumburg an der Saale",
+      "answer": "Naumburg an der Saale",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.1525,
+      "longitude": 11.81,
+      "source": "Wikipedia: Naumburg (Saale)"
+    },
+    {
+      "id": "map-staedte-0061",
+      "question": "Merseburg",
+      "answer": "Merseburg",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.3547,
+      "longitude": 11.9992,
+      "source": "Wikipedia: Merseburg"
+    },
+    {
+      "id": "map-staedte-0062",
+      "question": "Brandenburg an der Havel",
+      "answer": "Brandenburg an der Havel",
+      "region": "Brandenburg",
+      "latitude": 52.4142,
+      "longitude": 12.5542,
+      "source": "Wikipedia: Brandenburg an der Havel"
+    },
+    {
+      "id": "map-staedte-0063",
+      "question": "Frankfurt an der Oder",
+      "answer": "Frankfurt an der Oder",
+      "region": "Brandenburg",
+      "latitude": 52.3421,
+      "longitude": 14.5517,
+      "source": "Wikipedia: Frankfurt (Oder)"
+    },
+    {
+      "id": "map-staedte-0064",
+      "question": "Eberswalde",
+      "answer": "Eberswalde",
+      "region": "Brandenburg",
+      "latitude": 52.8345,
+      "longitude": 13.7984,
+      "source": "Wikipedia: Eberswalde"
+    },
+    {
+      "id": "map-staedte-0065",
+      "question": "Schwedt",
+      "answer": "Schwedt",
+      "region": "Brandenburg",
+      "latitude": 53.0556,
+      "longitude": 14.2878,
+      "source": "Wikipedia: Schwedt/Oder"
+    },
+    {
+      "id": "map-staedte-0066",
+      "question": "Prenzlau",
+      "answer": "Prenzlau",
+      "region": "Brandenburg",
+      "latitude": 53.3098,
+      "longitude": 13.8627,
+      "source": "Wikipedia: Prenzlau"
+    },
+    {
+      "id": "map-staedte-0067",
+      "question": "Neuruppin",
+      "answer": "Neuruppin",
+      "region": "Brandenburg",
+      "latitude": 52.9249,
+      "longitude": 12.8053,
+      "source": "Wikipedia: Neuruppin"
+    },
+    {
+      "id": "map-staedte-0068",
+      "question": "Wittenberge",
+      "answer": "Wittenberge",
+      "region": "Brandenburg",
+      "latitude": 52.9977,
+      "longitude": 11.7504,
+      "source": "Wikipedia: Wittenberge"
+    },
+    {
+      "id": "map-staedte-0069",
+      "question": "Senftenberg",
+      "answer": "Senftenberg",
+      "region": "Brandenburg",
+      "latitude": 51.5189,
+      "longitude": 14.0056,
+      "source": "Wikipedia: Senftenberg"
+    },
+    {
+      "id": "map-staedte-0070",
+      "question": "Luckenwalde",
+      "answer": "Luckenwalde",
+      "region": "Brandenburg",
+      "latitude": 52.0897,
+      "longitude": 13.1733,
+      "source": "Wikipedia: Luckenwalde"
+    },
+    {
+      "id": "map-staedte-0071",
+      "question": "Neubrandenburg",
+      "answer": "Neubrandenburg",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.557,
+      "longitude": 13.261,
+      "source": "Wikipedia: Neubrandenburg"
+    },
+    {
+      "id": "map-staedte-0072",
+      "question": "Güstrow",
+      "answer": "Güstrow",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.7939,
+      "longitude": 12.1764,
+      "source": "Wikipedia: Güstrow"
+    },
+    {
+      "id": "map-staedte-0073",
+      "question": "Waren an der Müritz",
+      "answer": "Waren an der Müritz",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.5167,
+      "longitude": 12.6833,
+      "source": "Wikipedia: Waren (Müritz)"
+    },
+    {
+      "id": "map-staedte-0074",
+      "question": "Parchim",
+      "answer": "Parchim",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.427,
+      "longitude": 11.847,
+      "source": "Wikipedia: Parchim"
+    },
+    {
+      "id": "map-staedte-0075",
+      "question": "Anklam",
+      "answer": "Anklam",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.8556,
+      "longitude": 13.6886,
+      "source": "Wikipedia: Anklam"
+    },
+    {
+      "id": "map-staedte-0076",
+      "question": "Itzehoe",
+      "answer": "Itzehoe",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.9194,
+      "longitude": 9.5155,
+      "source": "Wikipedia: Itzehoe"
+    },
+    {
+      "id": "map-staedte-0077",
+      "question": "Heide in Holstein",
+      "answer": "Heide in Holstein",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.1951,
+      "longitude": 9.0927,
+      "source": "Wikipedia: Heide (Holstein)"
+    },
+    {
+      "id": "map-staedte-0078",
+      "question": "Rendsburg",
+      "answer": "Rendsburg",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.3064,
+      "longitude": 9.6631,
+      "source": "Wikipedia: Rendsburg"
+    },
+    {
+      "id": "map-staedte-0079",
+      "question": "Eutin",
+      "answer": "Eutin",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.1362,
+      "longitude": 10.6121,
+      "source": "Wikipedia: Eutin"
+    },
+    {
+      "id": "map-staedte-0080",
+      "question": "Neumünster",
+      "answer": "Neumünster",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.0728,
+      "longitude": 9.986,
+      "source": "Wikipedia: Neumünster"
+    },
+    {
+      "id": "map-staedte-0081",
+      "question": "Mölln",
+      "answer": "Mölln",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.6302,
+      "longitude": 10.6917,
+      "source": "Wikipedia: Mölln"
+    },
+    {
+      "id": "map-staedte-0082",
+      "question": "Stade",
+      "answer": "Stade",
+      "region": "Niedersachsen",
+      "latitude": 53.599,
+      "longitude": 9.4737,
+      "source": "Wikipedia: Stade"
+    },
+    {
+      "id": "map-staedte-0083",
+      "question": "Buxtehude",
+      "answer": "Buxtehude",
+      "region": "Niedersachsen",
+      "latitude": 53.4769,
+      "longitude": 9.7014,
+      "source": "Wikipedia: Buxtehude"
+    },
+    {
+      "id": "map-staedte-0084",
+      "question": "Verden an der Aller",
+      "answer": "Verden an der Aller",
+      "region": "Niedersachsen",
+      "latitude": 52.9233,
+      "longitude": 9.235,
+      "source": "Wikipedia: Verden (Aller)"
+    },
+    {
+      "id": "map-staedte-0085",
+      "question": "Nienburg an der Weser",
+      "answer": "Nienburg an der Weser",
+      "region": "Niedersachsen",
+      "latitude": 52.6385,
+      "longitude": 9.206,
+      "source": "Wikipedia: Nienburg/Weser"
+    },
+    {
+      "id": "map-staedte-0086",
+      "question": "Uelzen",
+      "answer": "Uelzen",
+      "region": "Niedersachsen",
+      "latitude": 52.9647,
+      "longitude": 10.5658,
+      "source": "Wikipedia: Uelzen"
+    },
+    {
+      "id": "map-staedte-0087",
+      "question": "Soltau",
+      "answer": "Soltau",
+      "region": "Niedersachsen",
+      "latitude": 52.9859,
+      "longitude": 9.8433,
+      "source": "Wikipedia: Soltau"
+    },
+    {
+      "id": "map-staedte-0088",
+      "question": "Gifhorn",
+      "answer": "Gifhorn",
+      "region": "Niedersachsen",
+      "latitude": 52.4819,
+      "longitude": 10.5447,
+      "source": "Wikipedia: Gifhorn"
+    },
+    {
+      "id": "map-staedte-0089",
+      "question": "Peine",
+      "answer": "Peine",
+      "region": "Niedersachsen",
+      "latitude": 52.3203,
+      "longitude": 10.2336,
+      "source": "Wikipedia: Peine"
+    },
+    {
+      "id": "map-staedte-0090",
+      "question": "Hameln",
+      "answer": "Hameln",
+      "region": "Niedersachsen",
+      "latitude": 52.1045,
+      "longitude": 9.3566,
+      "source": "Wikipedia: Hameln"
+    },
+    {
+      "id": "map-staedte-0091",
+      "question": "Holzminden",
+      "answer": "Holzminden",
+      "region": "Niedersachsen",
+      "latitude": 51.8278,
+      "longitude": 9.4506,
+      "source": "Wikipedia: Holzminden"
+    },
+    {
+      "id": "map-staedte-0092",
+      "question": "Einbeck",
+      "answer": "Einbeck",
+      "region": "Niedersachsen",
+      "latitude": 51.8167,
+      "longitude": 9.8667,
+      "source": "Wikipedia: Einbeck"
+    },
+    {
+      "id": "map-staedte-0093",
+      "question": "Göppingen",
+      "answer": "Göppingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7025,
+      "longitude": 9.6528,
+      "source": "Wikipedia: Göppingen"
+    },
+    {
+      "id": "map-staedte-0094",
+      "question": "Papenburg",
+      "answer": "Papenburg",
+      "region": "Niedersachsen",
+      "latitude": 53.0667,
+      "longitude": 7.4,
+      "source": "Wikipedia: Papenburg"
+    },
+    {
+      "id": "map-staedte-0095",
+      "question": "Leer in Ostfriesland",
+      "answer": "Leer in Ostfriesland",
+      "region": "Niedersachsen",
+      "latitude": 53.2308,
+      "longitude": 7.4528,
+      "source": "Wikipedia: Leer (Ostfriesland)"
+    },
+    {
+      "id": "map-staedte-0096",
+      "question": "Aurich",
+      "answer": "Aurich",
+      "region": "Niedersachsen",
+      "latitude": 53.4714,
+      "longitude": 7.4836,
+      "source": "Wikipedia: Aurich"
+    },
+    {
+      "id": "map-staedte-0097",
+      "question": "Norden",
+      "answer": "Norden",
+      "region": "Niedersachsen",
+      "latitude": 53.5947,
+      "longitude": 7.2022,
+      "source": "Wikipedia: Norden (Ostfriesland)"
+    },
+    {
+      "id": "map-staedte-0098",
+      "question": "Cloppenburg",
+      "answer": "Cloppenburg",
+      "region": "Niedersachsen",
+      "latitude": 52.8478,
+      "longitude": 8.0439,
+      "source": "Wikipedia: Cloppenburg"
+    },
+    {
+      "id": "map-staedte-0099",
+      "question": "Vechta",
+      "answer": "Vechta",
+      "region": "Niedersachsen",
+      "latitude": 52.7266,
+      "longitude": 8.2848,
+      "source": "Wikipedia: Vechta"
+    },
+    {
+      "id": "map-staedte-0100",
+      "question": "Lingen",
+      "answer": "Lingen",
+      "region": "Niedersachsen",
+      "latitude": 52.5222,
+      "longitude": 7.3167,
+      "source": "Wikipedia: Lingen (Ems)"
+    },
+    {
+      "id": "map-staedte-0101",
+      "question": "Nordhorn",
+      "answer": "Nordhorn",
+      "region": "Niedersachsen",
+      "latitude": 52.4361,
+      "longitude": 7.0706,
+      "source": "Wikipedia: Nordhorn"
+    },
+    {
+      "id": "map-staedte-0102",
+      "question": "Rheine",
+      "answer": "Rheine",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 52.2833,
+      "longitude": 7.4333,
+      "source": "Wikipedia: Rheine"
+    },
+    {
+      "id": "map-staedte-0103",
+      "question": "Bocholt",
+      "answer": "Bocholt",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.8384,
+      "longitude": 6.6151,
+      "source": "Wikipedia: Bocholt"
+    },
+    {
+      "id": "map-staedte-0104",
+      "question": "Kleve",
+      "answer": "Kleve",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.7875,
+      "longitude": 6.1353,
+      "source": "Wikipedia: Kleve"
+    },
+    {
+      "id": "map-staedte-0105",
+      "question": "Wesel",
+      "answer": "Wesel",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.6589,
+      "longitude": 6.6178,
+      "source": "Wikipedia: Wesel"
+    },
+    {
+      "id": "map-staedte-0106",
+      "question": "Xanten",
+      "answer": "Xanten",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.6603,
+      "longitude": 6.4506,
+      "source": "Wikipedia: Xanten"
+    },
+    {
+      "id": "map-staedte-0107",
+      "question": "Soest",
+      "answer": "Soest",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.5717,
+      "longitude": 8.1075,
+      "source": "Wikipedia: Soest"
+    },
+    {
+      "id": "map-staedte-0108",
+      "question": "Lippstadt",
+      "answer": "Lippstadt",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.6726,
+      "longitude": 8.3454,
+      "source": "Wikipedia: Lippstadt"
+    },
+    {
+      "id": "map-staedte-0109",
+      "question": "Arnsberg",
+      "answer": "Arnsberg",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.3967,
+      "longitude": 8.0647,
+      "source": "Wikipedia: Arnsberg"
+    },
+    {
+      "id": "map-staedte-0110",
+      "question": "Winterberg",
+      "answer": "Winterberg",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.195,
+      "longitude": 8.53,
+      "source": "Wikipedia: Winterberg"
+    },
+    {
+      "id": "map-staedte-0111",
+      "question": "Detmold",
+      "answer": "Detmold",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.9333,
+      "longitude": 8.8833,
+      "source": "Wikipedia: Detmold"
+    },
+    {
+      "id": "map-staedte-0112",
+      "question": "Minden",
+      "answer": "Minden",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 52.288,
+      "longitude": 8.9169,
+      "source": "Wikipedia: Minden"
+    },
+    {
+      "id": "map-staedte-0113",
+      "question": "Höxter",
+      "answer": "Höxter",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.7741,
+      "longitude": 9.3811,
+      "source": "Wikipedia: Höxter"
+    },
+    {
+      "id": "map-staedte-0114",
+      "question": "Euskirchen",
+      "answer": "Euskirchen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.6608,
+      "longitude": 6.7858,
+      "source": "Wikipedia: Euskirchen"
+    },
+    {
+      "id": "map-staedte-0115",
+      "question": "Monschau",
+      "answer": "Monschau",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.5547,
+      "longitude": 6.2399,
+      "source": "Wikipedia: Monschau"
+    },
+    {
+      "id": "map-staedte-0116",
+      "question": "Bad Honnef",
+      "answer": "Bad Honnef",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.645,
+      "longitude": 7.2269,
+      "source": "Wikipedia: Bad Honnef"
+    },
+    {
+      "id": "map-staedte-0117",
+      "question": "Andernach",
+      "answer": "Andernach",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.4397,
+      "longitude": 7.4017,
+      "source": "Wikipedia: Andernach"
+    },
+    {
+      "id": "map-staedte-0118",
+      "question": "Neuwied",
+      "answer": "Neuwied",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.4286,
+      "longitude": 7.4614,
+      "source": "Wikipedia: Neuwied"
+    },
+    {
+      "id": "map-staedte-0119",
+      "question": "Mayen",
+      "answer": "Mayen",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.3296,
+      "longitude": 7.2213,
+      "source": "Wikipedia: Mayen"
+    },
+    {
+      "id": "map-staedte-0120",
+      "question": "Bitburg",
+      "answer": "Bitburg",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.9747,
+      "longitude": 6.5256,
+      "source": "Wikipedia: Bitburg"
+    },
+    {
+      "id": "map-staedte-0121",
+      "question": "Bernkastel-Kues",
+      "answer": "Bernkastel-Kues",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.9161,
+      "longitude": 7.0694,
+      "source": "Wikipedia: Bernkastel-Kues"
+    },
+    {
+      "id": "map-staedte-0122",
+      "question": "Idar-Oberstein",
+      "answer": "Idar-Oberstein",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.7133,
+      "longitude": 7.3119,
+      "source": "Wikipedia: Idar-Oberstein"
+    },
+    {
+      "id": "map-staedte-0123",
+      "question": "Bad Kreuznach",
+      "answer": "Bad Kreuznach",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.8469,
+      "longitude": 7.8669,
+      "source": "Wikipedia: Bad Kreuznach"
+    },
+    {
+      "id": "map-staedte-0124",
+      "question": "Pirmasens",
+      "answer": "Pirmasens",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.1972,
+      "longitude": 7.6081,
+      "source": "Wikipedia: Pirmasens"
+    },
+    {
+      "id": "map-staedte-0125",
+      "question": "Zweibrücken",
+      "answer": "Zweibrücken",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.2494,
+      "longitude": 7.3608,
+      "source": "Wikipedia: Zweibrücken"
+    },
+    {
+      "id": "map-staedte-0126",
+      "question": "Homburg im Saarland",
+      "answer": "Homburg im Saarland",
+      "region": "Saarland",
+      "latitude": 49.3167,
+      "longitude": 7.3333,
+      "source": "Wikipedia: Homburg"
+    },
+    {
+      "id": "map-staedte-0127",
+      "question": "Saarlouis",
+      "answer": "Saarlouis",
+      "region": "Saarland",
+      "latitude": 49.3155,
+      "longitude": 6.7506,
+      "source": "Wikipedia: Saarlouis"
+    },
+    {
+      "id": "map-staedte-0128",
+      "question": "Merzig",
+      "answer": "Merzig",
+      "region": "Saarland",
+      "latitude": 49.4428,
+      "longitude": 6.6372,
+      "source": "Wikipedia: Merzig"
+    },
+    {
+      "id": "map-staedte-0129",
+      "question": "Sankt Wendel",
+      "answer": "Sankt Wendel",
+      "region": "Saarland",
+      "latitude": 49.4681,
+      "longitude": 7.1725,
+      "source": "Wikipedia: St. Wendel"
+    },
+    {
+      "id": "map-staedte-0130",
+      "question": "Kulmbach",
+      "answer": "Kulmbach",
+      "region": "Bayern",
+      "latitude": 50.1081,
+      "longitude": 11.4556,
+      "source": "Wikipedia: Kulmbach"
+    },
+    {
+      "id": "map-staedte-0131",
+      "question": "Hof an der Saale",
+      "answer": "Hof an der Saale",
+      "region": "Bayern",
+      "latitude": 50.3219,
+      "longitude": 11.9189,
+      "source": "Wikipedia: Hof (Saale)"
+    },
+    {
+      "id": "map-staedte-0132",
+      "question": "Weiden in der Oberpfalz",
+      "answer": "Weiden in der Oberpfalz",
+      "region": "Bayern",
+      "latitude": 49.6753,
+      "longitude": 12.1632,
+      "source": "Wikipedia: Weiden in der Oberpfalz"
+    },
+    {
+      "id": "map-staedte-0133",
+      "question": "Amberg",
+      "answer": "Amberg",
+      "region": "Bayern",
+      "latitude": 49.4452,
+      "longitude": 11.858,
+      "source": "Wikipedia: Amberg"
+    },
+    {
+      "id": "map-staedte-0134",
+      "question": "Cham in der Oberpfalz",
+      "answer": "Cham in der Oberpfalz",
+      "region": "Bayern",
+      "latitude": 49.2181,
+      "longitude": 12.6661,
+      "source": "Wikipedia: Cham (Oberpfalz)"
+    },
+    {
+      "id": "map-staedte-0135",
+      "question": "Ansbach",
+      "answer": "Ansbach",
+      "region": "Bayern",
+      "latitude": 49.3008,
+      "longitude": 10.5717,
+      "source": "Wikipedia: Ansbach"
+    },
+    {
+      "id": "map-staedte-0136",
+      "question": "Eichstätt",
+      "answer": "Eichstätt",
+      "region": "Bayern",
+      "latitude": 48.8919,
+      "longitude": 11.1839,
+      "source": "Wikipedia: Eichstätt"
+    },
+    {
+      "id": "map-staedte-0137",
+      "question": "Nördlingen",
+      "answer": "Nördlingen",
+      "region": "Bayern",
+      "latitude": 48.8508,
+      "longitude": 10.4896,
+      "source": "Wikipedia: Nördlingen"
+    },
+    {
+      "id": "map-staedte-0138",
+      "question": "Donauwörth",
+      "answer": "Donauwörth",
+      "region": "Bayern",
+      "latitude": 48.7189,
+      "longitude": 10.7778,
+      "source": "Wikipedia: Donauwörth"
+    },
+    {
+      "id": "map-staedte-0139",
+      "question": "Memmingen",
+      "answer": "Memmingen",
+      "region": "Bayern",
+      "latitude": 47.9878,
+      "longitude": 10.1811,
+      "source": "Wikipedia: Memmingen"
+    },
+    {
+      "id": "map-staedte-0140",
+      "question": "Kempten im Allgäu",
+      "answer": "Kempten im Allgäu",
+      "region": "Bayern",
+      "latitude": 47.7333,
+      "longitude": 10.3167,
+      "source": "Wikipedia: Kempten (Allgäu)"
+    },
+    {
+      "id": "map-staedte-0141",
+      "question": "Kaufbeuren",
+      "answer": "Kaufbeuren",
+      "region": "Bayern",
+      "latitude": 47.8811,
+      "longitude": 10.6242,
+      "source": "Wikipedia: Kaufbeuren"
+    },
+    {
+      "id": "map-staedte-0142",
+      "question": "Landsberg am Lech",
+      "answer": "Landsberg am Lech",
+      "region": "Bayern",
+      "latitude": 48.0494,
+      "longitude": 10.8778,
+      "source": "Wikipedia: Landsberg am Lech"
+    },
+    {
+      "id": "map-staedte-0143",
+      "question": "Bad Tölz",
+      "answer": "Bad Tölz",
+      "region": "Bayern",
+      "latitude": 47.7603,
+      "longitude": 11.5567,
+      "source": "Wikipedia: Bad Tölz"
+    },
+    {
+      "id": "map-staedte-0144",
+      "question": "Traunstein",
+      "answer": "Traunstein",
+      "region": "Bayern",
+      "latitude": 47.8717,
+      "longitude": 12.6489,
+      "source": "Wikipedia: Traunstein"
+    },
+    {
+      "id": "map-staedte-0145",
+      "question": "Burghausen",
+      "answer": "Burghausen",
+      "region": "Bayern",
+      "latitude": 48.1667,
+      "longitude": 12.8333,
+      "source": "Wikipedia: Burghausen"
+    },
+    {
+      "id": "map-staedte-0146",
+      "question": "Altötting",
+      "answer": "Altötting",
+      "region": "Bayern",
+      "latitude": 48.2267,
+      "longitude": 12.6783,
+      "source": "Wikipedia: Altötting"
+    },
+    {
+      "id": "map-staedte-0147",
+      "question": "Deggendorf",
+      "answer": "Deggendorf",
+      "region": "Bayern",
+      "latitude": 48.8353,
+      "longitude": 12.9644,
+      "source": "Wikipedia: Deggendorf"
+    },
+    {
+      "id": "map-staedte-0148",
+      "question": "Zwiesel",
+      "answer": "Zwiesel",
+      "region": "Bayern",
+      "latitude": 49.0144,
+      "longitude": 13.2331,
+      "source": "Wikipedia: Zwiesel"
+    },
+    {
+      "id": "map-staedte-0149",
+      "question": "Bad Reichenhall",
+      "answer": "Bad Reichenhall",
+      "region": "Bayern",
+      "latitude": 47.7307,
+      "longitude": 12.8824,
+      "source": "Wikipedia: Bad Reichenhall"
+    },
+    {
+      "id": "map-staedte-0150",
+      "question": "Mittenwald",
+      "answer": "Mittenwald",
+      "region": "Bayern",
+      "latitude": 47.4419,
+      "longitude": 11.2603,
+      "source": "Wikipedia: Mittenwald"
+    },
+    {
+      "id": "map-staedte-0151",
+      "question": "Oberstdorf",
+      "answer": "Oberstdorf",
+      "region": "Bayern",
+      "latitude": 47.4097,
+      "longitude": 10.2792,
+      "source": "Wikipedia: Oberstdorf"
+    },
+    {
+      "id": "map-staedte-0152",
+      "question": "Freiberg",
+      "answer": "Freiberg",
+      "region": "Sachsen",
+      "latitude": 50.9171,
+      "longitude": 13.3427,
+      "source": "Wikipedia: Freiberg"
+    },
+    {
+      "id": "map-staedte-0153",
+      "question": "Annaberg-Buchholz",
+      "answer": "Annaberg-Buchholz",
+      "region": "Sachsen",
+      "latitude": 50.58,
+      "longitude": 13.0022,
+      "source": "Wikipedia: Annaberg-Buchholz"
+    },
+    {
+      "id": "map-staedte-0154",
+      "question": "Pirna",
+      "answer": "Pirna",
+      "region": "Sachsen",
+      "latitude": 50.9578,
+      "longitude": 13.94,
+      "source": "Wikipedia: Pirna"
+    },
+    {
+      "id": "map-staedte-0155",
+      "question": "Zittau",
+      "answer": "Zittau",
+      "region": "Sachsen",
+      "latitude": 50.8961,
+      "longitude": 14.8072,
+      "source": "Wikipedia: Zittau"
+    },
+    {
+      "id": "map-staedte-0156",
+      "question": "Riesa",
+      "answer": "Riesa",
+      "region": "Sachsen",
+      "latitude": 51.3081,
+      "longitude": 13.2939,
+      "source": "Wikipedia: Riesa"
+    },
+    {
+      "id": "map-staedte-0157",
+      "question": "Torgau",
+      "answer": "Torgau",
+      "region": "Sachsen",
+      "latitude": 51.5583,
+      "longitude": 13.0042,
+      "source": "Wikipedia: Torgau"
+    },
+    {
+      "id": "map-staedte-0158",
+      "question": "Döbeln",
+      "answer": "Döbeln",
+      "region": "Sachsen",
+      "latitude": 51.1207,
+      "longitude": 13.1196,
+      "source": "Wikipedia: Döbeln"
+    },
+    {
+      "id": "map-staedte-0159",
+      "question": "Hoyerswerda",
+      "answer": "Hoyerswerda",
+      "region": "Sachsen",
+      "latitude": 51.4333,
+      "longitude": 14.25,
+      "source": "Wikipedia: Hoyerswerda"
+    },
+    {
+      "id": "map-staedte-0160",
+      "question": "Bad Hersfeld",
+      "answer": "Bad Hersfeld",
+      "region": "Hessen",
+      "latitude": 50.8681,
+      "longitude": 9.7069,
+      "source": "Wikipedia: Bad Hersfeld"
+    },
+    {
+      "id": "map-staedte-0161",
+      "question": "Korbach",
+      "answer": "Korbach",
+      "region": "Hessen",
+      "latitude": 51.2719,
+      "longitude": 8.8731,
+      "source": "Wikipedia: Korbach"
+    },
+    {
+      "id": "map-staedte-0162",
+      "question": "Eschwege",
+      "answer": "Eschwege",
+      "region": "Hessen",
+      "latitude": 51.1881,
+      "longitude": 10.0528,
+      "source": "Wikipedia: Eschwege"
+    },
+    {
+      "id": "map-staedte-0163",
+      "question": "Lörrach",
+      "answer": "Lörrach",
+      "region": "Baden-Württemberg",
+      "latitude": 47.6156,
+      "longitude": 7.6614,
+      "source": "Wikipedia: Lörrach"
+    },
+    {
+      "id": "map-staedte-0164",
+      "question": "Emmendingen",
+      "answer": "Emmendingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.1214,
+      "longitude": 7.8492,
+      "source": "Wikipedia: Emmendingen"
+    },
+    {
+      "id": "map-staedte-0165",
+      "question": "Freudenstadt",
+      "answer": "Freudenstadt",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4633,
+      "longitude": 8.4111,
+      "source": "Wikipedia: Freudenstadt"
+    },
+    {
+      "id": "map-staedte-0166",
+      "question": "Rottweil",
+      "answer": "Rottweil",
+      "region": "Baden-Württemberg",
+      "latitude": 48.1681,
+      "longitude": 8.6247,
+      "source": "Wikipedia: Rottweil"
+    },
+    {
+      "id": "map-staedte-0167",
+      "question": "Singen am Hohentwiel",
+      "answer": "Singen am Hohentwiel",
+      "region": "Baden-Württemberg",
+      "latitude": 47.7628,
+      "longitude": 8.84,
+      "source": "Wikipedia: Singen (Hohentwiel)"
+    }
+  ]
+}

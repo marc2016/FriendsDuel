@@ -23,7 +23,7 @@ Siehe proposal.md – Why und die Spec `pixel-snakes-round` für das verlangte V
 
 **Non-Goals:**
 
-- Keine Vorausberechnung der Bewegung auf den Geräten, kein Gleiten zwischen Schritten.
+- Keine Vorausberechnung der Bewegung auf den Geräten. (Das Gleiten zwischen Schritten kam mit #294 dazu, siehe Entscheidung 8.)
 - Kein eigener Übertragungsweg neben den Sichten.
 - Keine Erkennung, ob ein Hauptbildschirm offen ist; beide Modi nutzen dieselben Sichten.
 - Keine Inhalte, keine Tabellen, keine Migration.
@@ -170,12 +170,20 @@ Nur Pixel-Look: eckige Plätze, nichts Rundes, `shape-rendering: crispEdges`. Di
 | Oberfläche | `SnakeField`, `DirectionPad` (Berühren, Tastatur, Markierung, gesperrt beim Warten), `PhoneView` bei 390 × 844 mit 32 × 18, `SpectatorView` mit 12 Spielern | Vitest mit Testing Library |
 | Browser | Runde von 60 Sekunden mit zwei Spielern und einer Zuschaueransicht: Countdown, lenken mit Tastatur, gegen die Wand fahren, Neustart, Abpfiff, Punkte | Playwright wie `tower-defense.spec.ts` |
 
+### 8. Joystick, Gleiten und Namen (#294)
+
+Nach dem ersten Spielen: Das Steuerkreuz war fummelig, die Bewegung ruckelte, und niemand sah, wer wer ist. Der Server bleibt unverändert, alles geschieht auf den Geräten.
+
+- **Joystick (`SnakeStick`, `stickSteering`):** Er ersetzt auf Geräten mit Touch das Kreuz. Aus der gehaltenen Richtung wird nach jeder neuen Sicht der noch fehlende Wechsel; so geht nichts verloren, wenn schon zwei vorgemerkt sind oder die Schlange gerade wartet. Die vier Richtungen bleiben, weil Zusammenstöße und Münzen am Gitter hängen.
+- **Gleiten (`Glide`):** Das Gerät zeigt den Weg vom vorletzten zum letzten Schritt, also etwa 170 ms hinter dem Server. Kommen Schritte ungleichmäßig, wächst der Abstand um bis zu ein Drittel Schritt und gleicht das aus; bei mehr als 3 Schritten Rückstand springt das Bild vor.
+- **Namen:** An jedem Kopf steht der Name, nie vor dem Kopf in Fahrtrichtung. Auf dem eigenen Handy heißt die eigene Schlange „Du“ und hat einen weißen Rahmen.
+
 ## Risks / Trade-offs
 
 - [6 Schritte je Sekunde: 720 Speichervorgänge und Sendungen je Runde von 2 Minuten] → Zustand klein; Messung in Task 5.4 mit dem Ziel aus der Spec. Reicht es nicht, ist seltener Speichern während einer Echtzeitrunde eine eigene Änderung der Plattform.
 - [Viele Eingaben lösen viele Sendungen aus] → Nur geänderte Sichten senden (Entscheidung 3) und Begrenzung auf 3 Eingaben je Schritt.
 - [Nur geänderte Sichten senden betrifft alle Rundentypen] → Die Sicht wird ohne Serverzeit verglichen; eine Sicht, die sich nur in der Serverzeit unterscheidet, braucht kein Gerät neu, weil Restzeiten aus Beginn und Ende kommen. Bestehende Browser-Tests aller Rundentypen laufen mit.
-- [Ruckeln, weil Schlangen springen] → Bewusst: klassischer Schlangen-Look, 6 Bilder je Sekunde. Gleiten wäre eine spätere Erweiterung.
+- [Ruckeln, weil Schlangen springen] → Seit #294 gleiten sie, siehe Entscheidung 8.
 - [Hohe Netzverzögerung online (über 200 ms)] → Eingaben kommen einen Schritt später an; das Vormerken verhindert verlorene Kurven. Kein Ausgleich der Verzögerung zwischen Spielern; das wäre Vorausberechnung und ist ausgeschlossen.
 - [Nach dem Fortsetzen einer Pause geht es ohne Vorwarnung weiter] → Wie bei der Turmverteidigung; ein Countdown nach Pausen wäre eine Änderung der Plattform und kommt, wenn sie stört, als eigenes Issue.
 - [Wer die Verbindung verliert, fährt gegen die Wand] → Gewollt einfach; nach 2 Sekunden ist er wieder da.

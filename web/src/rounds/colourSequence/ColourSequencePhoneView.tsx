@@ -55,7 +55,7 @@ export function ColourSequencePhoneView({ content, allowedActions, act, problem 
                   key={index}
                   aria-label={pad ? PAD_SYMBOLS[pad] : 'offen'}
                   className={cn(
-                    'flex size-7 items-center justify-center border-2',
+                    'flex size-7 items-center justify-center border-2 in-data-[look=animated]:rounded-lg',
                     pad ? padClasses(pad, false) : 'border-muted-foreground/60',
                   )}
                 >

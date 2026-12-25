@@ -1,5 +1,5 @@
 import type { BombGlyph } from '@/generated/messages'
-import { cn } from '@/lib/utils'
+import { PixelSign } from '@/looks/PixelSign'
 import { GLYPH_NAMES } from '@/rounds/confettiBomb/confettiBombText'
 
 // 9 x 9 pixel signs. Several look alike on purpose: "a face with ears" is not enough.
@@ -183,19 +183,5 @@ const SIGNS: Record<BombGlyph, string[]> = {
 }
 
 export function BombGlyphSign({ glyph, className }: { glyph: BombGlyph; className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 9 9"
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label={GLYPH_NAMES[glyph]}
-      className={cn('fill-current', className)}
-    >
-      {SIGNS[glyph].flatMap((row, y) =>
-        [...row].map((cell, x) =>
-          cell === '#' ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" /> : null,
-        ),
-      )}
-    </svg>
-  )
+  return <PixelSign rows={SIGNS[glyph]} label={GLYPH_NAMES[glyph]} className={className} />
 }

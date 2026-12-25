@@ -20,6 +20,17 @@ final class RoomViews {
         .toList();
   }
 
+  static boolean tmdbPostersOfferedIn(JsonNode view) {
+    return view.get("roundTypes")
+        .valueStream()
+        .filter(roundType -> roundType.get("id").asString().equals("posterRound"))
+        .findFirst()
+        .orElseThrow()
+        .get("settingsChoices")
+        .get("tmdb")
+        .asBoolean();
+  }
+
   static String selfIn(JsonNode view) {
     for (JsonNode team : view.get("teams")) {
       for (JsonNode player : team.get("players")) {

@@ -24,7 +24,16 @@ public final class BotDice {
 
   /** Dice for this bot at the moment named by the parts, such as the question and its start. */
   public static BotDice of(BotLevel level, Object... moment) {
-    return new BotDice(new Random(Arrays.deepHashCode(moment)), level);
+    return new BotDice(new Random(spread(Arrays.deepHashCode(moment))), level);
+  }
+
+  // Moments that differ only in a count have hashes next to each other, and Random starts with
+  // nearly the same draw for those: a bot would do the same over and over. This is the finalizer
+  // of MurmurHash3, which changes about half of all bits for every changed bit.
+  private static long spread(long hash) {
+    long mixed = (hash ^ (hash >>> 33)) * 0xff51afd7ed558ccdL;
+    mixed = (mixed ^ (mixed >>> 33)) * 0xc4ceb9fe1a85ec53L;
+    return mixed ^ (mixed >>> 33);
   }
 
   /** Whether the bot hits this time, by the chance of its level. */

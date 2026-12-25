@@ -57,6 +57,7 @@ function roomWith(vote: Partial<VoteView> = {}, choice: Partial<GameChoice> = {}
       description: 'Ein Spiel.',
       steps: [],
       lineup: 'EVERYONE',
+      level: 'BEGINNER',
       minutes: 5,
       defaultSettings: {},
       settingsChoices: null,

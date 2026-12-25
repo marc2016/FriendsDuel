@@ -1,0 +1,698 @@
+{
+  "pack": "sport",
+  "name": "Sport",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-so-0001",
+      "title": "Olympische Spiele der Neuzeit",
+      "event": "erstmals, in Athen",
+      "year": 1896,
+      "about": false,
+      "fact": "Die Sieger bekamen Silber, denn Gold gab es noch nicht.",
+      "source": "Wikipedia: Olympische Sommerspiele 1896",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0002",
+      "title": "Olympische Winterspiele",
+      "event": "erstmals, in Chamonix",
+      "year": 1924,
+      "about": false,
+      "fact": "Den Titel „Olympische Winterspiele“ bekamen sie erst im Nachhinein.",
+      "source": "Wikipedia: Olympische Winterspiele 1924",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0003",
+      "title": "Tour de France",
+      "event": "erstmals",
+      "year": 1903,
+      "about": false,
+      "fact": "Eine Sportzeitung erfand sie, um mehr Zeitungen zu verkaufen.",
+      "source": "Wikipedia: Tour de France 1903",
+      "icon": "bike"
+    },
+    {
+      "id": "zeit-so-0004",
+      "title": "Gelbes Trikot bei der Tour de France",
+      "event": "eingeführt",
+      "year": 1919,
+      "about": false,
+      "fact": "Gelb war das Papier der Zeitung, die das Rennen veranstaltete.",
+      "source": "Wikipedia: Gelbes Trikot",
+      "icon": "bike"
+    },
+    {
+      "id": "zeit-so-0005",
+      "title": "Giro d’Italia",
+      "event": "erstmals",
+      "year": 1909,
+      "about": false,
+      "fact": "Das Trikot des Führenden ist rosa, wie die Zeitung „Gazzetta dello Sport“.",
+      "source": "Wikipedia: Giro d’Italia 1909",
+      "icon": "bike"
+    },
+    {
+      "id": "zeit-so-0006",
+      "title": "Tennisturnier in Wimbledon",
+      "event": "erstmals",
+      "year": 1877,
+      "about": false,
+      "fact": "Der Verein brauchte Geld für eine kaputte Rasenwalze.",
+      "source": "Wikipedia: Wimbledon Championships 1877",
+      "icon": "tennis"
+    },
+    {
+      "id": "zeit-so-0007",
+      "title": "Boris Becker gewinnt Wimbledon",
+      "event": "erstmals",
+      "year": 1985,
+      "about": false,
+      "fact": "Er war 17 Jahre alt und damit der jüngste Sieger überhaupt.",
+      "source": "Wikipedia: Boris Becker",
+      "icon": "tennis"
+    },
+    {
+      "id": "zeit-so-0008",
+      "title": "Steffi Grafs Golden Slam",
+      "event": "geschafft",
+      "year": 1988,
+      "about": false,
+      "fact": "Sie gewann alle vier großen Turniere und dazu Gold bei Olympia.",
+      "source": "Wikipedia: Steffi Graf",
+      "icon": "tennis"
+    },
+    {
+      "id": "zeit-so-0009",
+      "title": "Fußballregeln der Football Association",
+      "event": "beschlossen",
+      "year": 1863,
+      "about": false,
+      "fact": "Danach trennten sich die Wege von Fußball und Rugby.",
+      "source": "Wikipedia: The Football Association",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0010",
+      "title": "FC Bayern München",
+      "event": "gegründet",
+      "year": 1900,
+      "about": false,
+      "fact": "Elf Männer gründeten ihn in einem Schwabinger Restaurant.",
+      "source": "Wikipedia: FC Bayern München",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0011",
+      "title": "Borussia Dortmund",
+      "event": "gegründet",
+      "year": 1909,
+      "about": false,
+      "fact": "Der Name Borussia stammt von einer Brauerei.",
+      "source": "Wikipedia: Borussia Dortmund",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0012",
+      "title": "Fußball-Weltmeisterschaft",
+      "event": "erstmals, in Uruguay",
+      "year": 1930,
+      "about": false,
+      "fact": "Im Finale spielte man jede Halbzeit mit einem anderen Ball, weil sich beide Teams nicht einig waren.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft 1930",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0013",
+      "title": "Das Wunder von Bern",
+      "event": "Deutschland wird Weltmeister",
+      "year": 1954,
+      "about": false,
+      "fact": "Bei Regen halfen den Deutschen neue Schraubstollen.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft 1954",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0014",
+      "title": "Fußball-Bundesliga",
+      "event": "erster Spieltag",
+      "year": 1963,
+      "about": false,
+      "fact": "Vom ersten Tor nach 58 Sekunden gibt es kein einziges Bild.",
+      "source": "Wikipedia: Fußball-Bundesliga",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0015",
+      "title": "Wembley-Tor",
+      "event": "im WM-Finale",
+      "year": 1966,
+      "about": false,
+      "fact": "Ob der Ball hinter der Linie war, darüber streiten Fans bis heute.",
+      "source": "Wikipedia: Wembley-Tor",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0016",
+      "title": "Fußball-WM mit Finale in München",
+      "event": "Deutschland wird Weltmeister",
+      "year": 1974,
+      "about": false,
+      "fact": "In der Vorrunde verlor die Bundesrepublik gegen die DDR.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft 1974",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0017",
+      "title": "Gelbe und Rote Karten bei einer WM",
+      "event": "erstmals",
+      "year": 1970,
+      "about": false,
+      "fact": "Die Idee kam einem Schiedsrichter an der Ampel.",
+      "source": "Wikipedia: Gelbe Karte",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-so-0018",
+      "title": "WM-Sieg in Rom gegen Argentinien",
+      "event": "Deutschland wird Weltmeister",
+      "year": 1990,
+      "about": false,
+      "fact": "Andreas Brehme schoss den Elfmeter mit rechts, obwohl er auch links stark war.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft 1990",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0019",
+      "title": "Golden Goal von Oliver Bierhoff",
+      "event": "im EM-Finale",
+      "year": 1996,
+      "about": false,
+      "fact": "Bierhoff war erst kurz vorher eingewechselt worden.",
+      "source": "Wikipedia: Fußball-Europameisterschaft 1996",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0020",
+      "title": "Das Sommermärchen",
+      "event": "Fußball-WM in Deutschland",
+      "year": 2006,
+      "about": false,
+      "fact": "Das Maskottchen war ein Löwe ohne Hose.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft 2006",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0021",
+      "title": "Deutschland schlägt Brasilien 7:1",
+      "event": "im WM-Halbfinale",
+      "year": 2014,
+      "about": false,
+      "fact": "Nach 29 Minuten stand es schon 5:0.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft 2014",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0022",
+      "title": "Fußball-WM der Frauen",
+      "event": "erstmals, in China",
+      "year": 1991,
+      "about": false,
+      "fact": "Ein Spiel dauerte damals nur 80 Minuten.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft der Frauen 1991",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0023",
+      "title": "Deutsche Frauen erstmals Weltmeister",
+      "event": "im Fußball",
+      "year": 2003,
+      "about": false,
+      "fact": "Nia Künzer köpfte im Finale das Golden Goal.",
+      "source": "Wikipedia: Fußball-Weltmeisterschaft der Frauen 2003",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0024",
+      "title": "Deutsche Frauen erstmals Europameister",
+      "event": "im Fußball",
+      "year": 1989,
+      "about": false,
+      "fact": "Als Prämie bekamen die Spielerinnen ein Kaffeeservice.",
+      "source": "Wikipedia: Fußball-Europameisterschaft der Frauen 1989",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0025",
+      "title": "Marathon in Boston",
+      "event": "erstmals",
+      "year": 1897,
+      "about": false,
+      "fact": "Er ist der älteste jährliche Marathon der Welt.",
+      "source": "Wikipedia: Boston-Marathon",
+      "icon": "run"
+    },
+    {
+      "id": "zeit-so-0026",
+      "title": "Berlin-Marathon",
+      "event": "erstmals",
+      "year": 1974,
+      "about": false,
+      "fact": "Beim ersten Mal liefen nur wenige Hundert Leute mit, am Rand des Grunewalds.",
+      "source": "Wikipedia: Berlin-Marathon",
+      "icon": "run"
+    },
+    {
+      "id": "zeit-so-0027",
+      "title": "Ironman auf Hawaii",
+      "event": "erstmals",
+      "year": 1978,
+      "about": false,
+      "fact": "Nur 15 Leute gingen an den Start, zwölf kamen ins Ziel.",
+      "source": "Wikipedia: Ironman Hawaii",
+      "icon": "run"
+    },
+    {
+      "id": "zeit-so-0028",
+      "title": "Usain Bolts Weltrekord über 100 Meter",
+      "event": "9,58 Sekunden in Berlin",
+      "year": 2009,
+      "about": false,
+      "fact": "In der Spitze lief er fast 45 Kilometer pro Stunde.",
+      "source": "Wikipedia: Usain Bolt",
+      "icon": "run"
+    },
+    {
+      "id": "zeit-so-0029",
+      "title": "Fosbury-Flop",
+      "event": "gewinnt olympisches Gold",
+      "year": 1968,
+      "about": false,
+      "fact": "Vorher sprang man vorwärts oder seitlich über die Latte.",
+      "source": "Wikipedia: Fosbury-Flop",
+      "icon": "run"
+    },
+    {
+      "id": "zeit-so-0030",
+      "title": "Michael Phelps gewinnt achtmal Gold",
+      "event": "Olympia in Peking",
+      "year": 2008,
+      "about": false,
+      "fact": "Bei einem der Siege lief seine Brille voll Wasser, er schwamm praktisch blind.",
+      "source": "Wikipedia: Michael Phelps",
+      "icon": "swim"
+    },
+    {
+      "id": "zeit-so-0031",
+      "title": "Nadia Comănecis erste 10,0",
+      "event": "im Turnen bei Olympia",
+      "year": 1976,
+      "about": false,
+      "fact": "Die Anzeigetafel konnte keine 10 zeigen und schrieb 1,00.",
+      "source": "Wikipedia: Nadia Comăneci",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0032",
+      "title": "Turnplatz in der Hasenheide",
+      "event": "von Turnvater Jahn eröffnet",
+      "year": 1811,
+      "about": false,
+      "fact": "Er lag in Berlin und war der erste öffentliche Turnplatz im Land.",
+      "source": "Wikipedia: Friedrich Ludwig Jahn",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0033",
+      "title": "Basketball",
+      "event": "erfunden",
+      "year": 1891,
+      "about": false,
+      "fact": "James Naismith hängte zwei Pfirsichkörbe an die Wand der Turnhalle.",
+      "source": "Wikipedia: Basketball",
+      "icon": "basket"
+    },
+    {
+      "id": "zeit-so-0034",
+      "title": "Volleyball",
+      "event": "erfunden",
+      "year": 1895,
+      "about": false,
+      "fact": "Das Spiel hieß zuerst „Mintonette“.",
+      "source": "Wikipedia: Volleyball",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0035",
+      "title": "Basketballliga NBA",
+      "event": "gegründet",
+      "year": 1946,
+      "about": false,
+      "fact": "Zuerst hieß sie noch „Basketball Association of America“.",
+      "source": "Wikipedia: National Basketball Association",
+      "icon": "basket"
+    },
+    {
+      "id": "zeit-so-0036",
+      "title": "Dirk Nowitzki wird NBA-Meister",
+      "event": "mit Dallas",
+      "year": 2011,
+      "about": false,
+      "fact": "Er spielte 21 Jahre lang nur für einen einzigen NBA-Verein.",
+      "source": "Wikipedia: Dirk Nowitzki",
+      "icon": "basket"
+    },
+    {
+      "id": "zeit-so-0037",
+      "title": "Deutschland wird Basketball-Weltmeister",
+      "event": "erstmals",
+      "year": 2023,
+      "about": false,
+      "fact": "Das Team gewann alle acht Spiele des Turniers.",
+      "source": "Wikipedia: Basketball-Weltmeisterschaft 2023",
+      "icon": "basket"
+    },
+    {
+      "id": "zeit-so-0038",
+      "title": "Super Bowl",
+      "event": "erstmals",
+      "year": 1967,
+      "about": false,
+      "fact": "Erst später bekam das Spiel offiziell diesen Namen.",
+      "source": "Wikipedia: Super Bowl I",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0039",
+      "title": "Handball-Wintermärchen",
+      "event": "Deutschland wird Weltmeister",
+      "year": 2007,
+      "about": false,
+      "fact": "Bei der Siegerehrung trugen alle Spieler falsche Schnurrbärte wie ihr Trainer.",
+      "source": "Wikipedia: Handball-Weltmeisterschaft der Männer 2007",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0040",
+      "title": "Vierschanzentournee",
+      "event": "erstmals",
+      "year": 1953,
+      "about": false,
+      "fact": "Das Springen am Neujahrstag gehört seit dem Anfang dazu.",
+      "source": "Wikipedia: Vierschanzentournee 1953",
+      "icon": "ski"
+    },
+    {
+      "id": "zeit-so-0041",
+      "title": "V-Stil im Skispringen",
+      "event": "erster Weltcupsieg damit",
+      "year": 1988,
+      "about": false,
+      "fact": "Zuerst bekam er schlechte Noten für die Haltung, bald machten es alle nach.",
+      "source": "Wikipedia: Jan Boklöv",
+      "icon": "ski"
+    },
+    {
+      "id": "zeit-so-0042",
+      "title": "Snowboard bei Olympia",
+      "event": "erstmals, in Nagano",
+      "year": 1998,
+      "about": false,
+      "fact": "Auch Curling gehörte dort wieder fest zum Programm.",
+      "source": "Wikipedia: Olympische Winterspiele 1998",
+      "icon": "ski"
+    },
+    {
+      "id": "zeit-so-0043",
+      "title": "Bobteam aus Jamaika bei Olympia",
+      "event": "erstmals",
+      "year": 1988,
+      "about": false,
+      "fact": "Ihre Geschichte wurde als „Cool Runnings“ verfilmt.",
+      "source": "Wikipedia: Olympische Winterspiele 1988",
+      "icon": "ski"
+    },
+    {
+      "id": "zeit-so-0044",
+      "title": "Katarina Witts erstes Olympia-Gold",
+      "event": "in Sarajevo",
+      "year": 1984,
+      "about": false,
+      "fact": "Vier Jahre später gewann sie noch einmal.",
+      "source": "Wikipedia: Katarina Witt",
+      "icon": "ski"
+    },
+    {
+      "id": "zeit-so-0045",
+      "title": "24-Stunden-Rennen von Le Mans",
+      "event": "erstmals",
+      "year": 1923,
+      "about": false,
+      "fact": "Es ging zuerst nicht um Tempo, sondern darum, wie zuverlässig die Autos waren.",
+      "source": "Wikipedia: 24-Stunden-Rennen von Le Mans 1923",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-so-0046",
+      "title": "Formel-1-Weltmeisterschaft",
+      "event": "erstmals",
+      "year": 1950,
+      "about": false,
+      "fact": "Weltmeister wurde Giuseppe Farina aus Italien.",
+      "source": "Wikipedia: Formel-1-Weltmeisterschaft 1950",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-so-0047",
+      "title": "Michael Schumachers erster Titel",
+      "event": "in der Formel 1",
+      "year": 1994,
+      "about": false,
+      "fact": "Als Kind fuhr er auf der Kartbahn, auf der seine Eltern arbeiteten.",
+      "source": "Wikipedia: Michael Schumacher",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-so-0048",
+      "title": "Sebastian Vettels erster Titel",
+      "event": "in der Formel 1",
+      "year": 2010,
+      "about": false,
+      "fact": "Er gab seinen Rennwagen gern Namen, zum Beispiel „Kinky Kylie“.",
+      "source": "Wikipedia: Sebastian Vettel",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-so-0049",
+      "title": "Nürburgring",
+      "event": "eröffnet",
+      "year": 1927,
+      "about": false,
+      "fact": "Die lange Strecke trägt den Spitznamen „Grüne Hölle“.",
+      "source": "Wikipedia: Nürburgring",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-so-0050",
+      "title": "AVUS in Berlin",
+      "event": "eröffnet",
+      "year": 1921,
+      "about": false,
+      "fact": "Sie war Rennstrecke und Schnellstraße zugleich.",
+      "source": "Wikipedia: AVUS",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-so-0051",
+      "title": "Rallye Dakar",
+      "event": "erster Start",
+      "year": 1978,
+      "about": false,
+      "fact": "Der Gründer kam auf die Idee, als er sich in der Wüste verirrt hatte.",
+      "source": "Wikipedia: Rallye Dakar",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-so-0052",
+      "title": "Matterhorn",
+      "event": "erstmals bestiegen",
+      "year": 1865,
+      "about": false,
+      "fact": "Lange hielten viele den Gipfel für nicht erreichbar.",
+      "source": "Wikipedia: Matterhorn",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-so-0053",
+      "title": "Mount Everest",
+      "event": "erstmals bestiegen",
+      "year": 1953,
+      "about": false,
+      "fact": "Edmund Hillary war von Beruf Imker.",
+      "source": "Wikipedia: Mount Everest",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-so-0054",
+      "title": "Everest ohne Flaschensauerstoff",
+      "event": "erstmals bestiegen",
+      "year": 1978,
+      "about": false,
+      "fact": "Reinhold Messner und Peter Habeler schafften, was viele Ärzte für unmöglich hielten.",
+      "source": "Wikipedia: Reinhold Messner",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-so-0055",
+      "title": "Montblanc",
+      "event": "erstmals bestiegen",
+      "year": 1786,
+      "about": false,
+      "fact": "Einer der beiden Ersten war ein Arzt aus Chamonix.",
+      "source": "Wikipedia: Mont Blanc",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-so-0056",
+      "title": "Zugspitze",
+      "event": "erstmals nachweislich bestiegen",
+      "year": 1820,
+      "about": false,
+      "fact": "Vermesser stiegen hinauf, um eine Landkarte zu zeichnen.",
+      "source": "Wikipedia: Zugspitze",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-so-0057",
+      "title": "Durchschwimmen des Ärmelkanals",
+      "event": "erstmals",
+      "year": 1875,
+      "about": false,
+      "fact": "Matthew Webb brauchte fast 22 Stunden und schwamm im Bruststil.",
+      "source": "Wikipedia: Matthew Webb",
+      "icon": "swim"
+    },
+    {
+      "id": "zeit-so-0058",
+      "title": "Gertrude Ederle im Ärmelkanal",
+      "event": "als erste Frau durchschwommen",
+      "year": 1926,
+      "about": false,
+      "fact": "Sie war rund zwei Stunden schneller als alle Männer vor ihr.",
+      "source": "Wikipedia: Gertrude Ederle",
+      "icon": "swim"
+    },
+    {
+      "id": "zeit-so-0059",
+      "title": "„You’ll Never Walk Alone“",
+      "event": "wird Stadionhymne in Liverpool",
+      "year": 1963,
+      "about": false,
+      "fact": "Es stammt eigentlich aus einem Musical.",
+      "source": "Wikipedia: You’ll Never Walk Alone",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0060",
+      "title": "Paralympics",
+      "event": "erstmals, in Rom",
+      "year": 1960,
+      "about": false,
+      "fact": "Vorläufer waren Wettkämpfe in einem englischen Krankenhaus.",
+      "source": "Wikipedia: Sommer-Paralympics 1960",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0061",
+      "title": "Sportabzeichen in Deutschland",
+      "event": "eingeführt",
+      "year": 1913,
+      "about": false,
+      "fact": "Das Vorbild kam aus Schweden.",
+      "source": "Wikipedia: Deutsches Sportabzeichen",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0062",
+      "title": "Olympische Ringe",
+      "event": "entworfen",
+      "year": 1913,
+      "about": false,
+      "fact": "In fast jeder Flagge der Welt steckt mindestens eine ihrer Farben.",
+      "source": "Wikipedia: Olympische Ringe",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0063",
+      "title": "Skateboarden bei Olympia",
+      "event": "erstmals, in Tokio",
+      "year": 2021,
+      "about": false,
+      "fact": "Die Siegerin im Street-Wettbewerb war erst 13 Jahre alt.",
+      "source": "Wikipedia: Olympische Sommerspiele 2020",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-so-0064",
+      "title": "Darts-WM der PDC",
+      "event": "erstmals",
+      "year": 1994,
+      "about": false,
+      "fact": "Heute wird sie rund um den Jahreswechsel in London gespielt.",
+      "source": "Wikipedia: PDC World Darts Championship",
+      "icon": "dart"
+    },
+    {
+      "id": "zeit-so-0065",
+      "title": "Franziska van Almsicks erste Medaille",
+      "event": "bei Olympia in Barcelona",
+      "year": 1992,
+      "about": false,
+      "fact": "Sie war erst 14 Jahre alt.",
+      "source": "Wikipedia: Franziska van Almsick",
+      "icon": "swim"
+    },
+    {
+      "id": "zeit-so-0066",
+      "title": "Frauen beim Boston-Marathon",
+      "event": "offiziell zugelassen",
+      "year": 1972,
+      "about": false,
+      "fact": "Einige Jahre vorher war Kathrine Switzer nur mit abgekürztem Vornamen angemeldet.",
+      "source": "Wikipedia: Boston-Marathon",
+      "icon": "run"
+    },
+    {
+      "id": "zeit-so-0067",
+      "title": "Beachvolleyball bei Olympia",
+      "event": "erstmals, in Atlanta",
+      "year": 1996,
+      "about": false,
+      "fact": "Das erste Gold der Frauen ging an Brasilien.",
+      "source": "Wikipedia: Beachvolleyball",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-so-0068",
+      "title": "Videobeweis in der Bundesliga",
+      "event": "eingeführt",
+      "year": 2017,
+      "about": false,
+      "fact": "Die Assistenten sitzen in einem Keller in Köln.",
+      "source": "Wikipedia: Video-Assistent",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-so-0069",
+      "title": "Rugby",
+      "event": "der Legende nach erfunden",
+      "year": 1823,
+      "about": false,
+      "fact": "Der Schüler William Webb Ellis soll einfach mit dem Ball in der Hand losgerannt sein.",
+      "source": "Wikipedia: Rugby",
+      "icon": "ball"
+    }
+  ]
+}

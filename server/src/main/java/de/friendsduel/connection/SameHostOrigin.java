@@ -3,6 +3,7 @@ package de.friendsduel.connection;
 import java.net.URI;
 import java.util.Locale;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.ServerHttpRequest;
@@ -25,9 +26,7 @@ final class SameHostOrigin implements HandshakeInterceptor {
       WebSocketHandler handler,
       Map<String, Object> attributes) {
     String origin = request.getHeaders().getOrigin();
-    if (origin == null
-        || hostOfOrigin(origin)
-            .equals(normalised(request.getHeaders().getFirst(HttpHeaders.HOST)))) {
+    if (origin == null || isSameHost(origin, request.getHeaders().getFirst(HttpHeaders.HOST))) {
       return true;
     }
     response.setStatusCode(HttpStatus.FORBIDDEN);
@@ -41,21 +40,22 @@ final class SameHostOrigin implements HandshakeInterceptor {
       WebSocketHandler handler,
       Exception exception) {}
 
-  private static String hostOfOrigin(String origin) {
+  /** An origin without a host, such as that of a sandboxed frame, is never the same host. */
+  private static boolean isSameHost(String origin, @Nullable String host) {
+    String authority = authorityOf(origin);
+    return authority != null && host != null && normalised(authority).equals(normalised(host));
+  }
+
+  private static @Nullable String authorityOf(String origin) {
     try {
-      String authority = URI.create(origin).getRawAuthority();
-      return normalised(authority);
+      return URI.create(origin).getRawAuthority();
     } catch (IllegalArgumentException malformed) {
-      return "";
+      return null;
     }
   }
 
   private static String normalised(String authority) {
-    if (authority == null) {
-      return "\0";
-    }
-    String lower = authority.toLowerCase(Locale.ROOT);
     // A default port may be written out on one side only.
-    return lower.replaceFirst(":(80|443)$", "");
+    return authority.toLowerCase(Locale.ROOT).replaceFirst(":(80|443)$", "");
   }
 }

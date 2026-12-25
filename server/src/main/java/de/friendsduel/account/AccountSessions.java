@@ -47,13 +47,15 @@ public class AccountSessions {
       return Optional.empty();
     }
     String hash = hashOf(signInKey);
-    Optional<Account> account = store.withSignInKey(hash);
+    Optional<Account> account = store.withSignInKey(hash).filter(signedIn -> !signedIn.blocked());
     account.ifPresent(signedIn -> signInKeyHashes.put(connection, hash));
     return account;
   }
 
   public synchronized Optional<Account> signedInAccount(WebSocketSession connection) {
-    return Optional.ofNullable(signInKeyHashes.get(connection)).flatMap(store::withSignInKey);
+    return Optional.ofNullable(signInKeyHashes.get(connection))
+        .flatMap(store::withSignInKey)
+        .filter(account -> !account.blocked());
   }
 
   public Account requireSignedIn(WebSocketSession connection) {

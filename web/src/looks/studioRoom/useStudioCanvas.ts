@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { colourReader, prefersStillness } from './StudioBackdrop'
+import { colourReader } from './StudioBackdrop'
+import { prefersStillness } from './stillness'
 import type { Canvas } from './studioRoom'
 
 const FRAME_SECONDS = 1 / 12

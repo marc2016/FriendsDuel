@@ -9,7 +9,6 @@ import de.friendsduel.round.walking.Walker;
 import de.friendsduel.round.walking.WorldPlace;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -320,11 +319,9 @@ final class MuseumNightBot {
     return Optional.of(BotMove.suggest(text.toString(), round.now()));
   }
 
-  // Moments that follow each other have hashes next to each other, for which BotDice would draw
-  // nearly the same chance; the factor spreads them.
   private BotDice dice(Object... moment) {
     Object[] all = {round.seed(), round.half(), me.value(), moment};
-    return BotDice.of(level, Arrays.deepHashCode(all) * 0x9E3779B9);
+    return BotDice.of(level, all);
   }
 
   private static WorldPlace nearest(Figure figure, List<WorldPlace> places) {

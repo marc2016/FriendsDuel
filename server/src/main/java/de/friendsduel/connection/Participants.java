@@ -186,6 +186,9 @@ class Participants {
   // that player absent. Unwritable connections are therefore closed only after everyone was shown
   // this room, or the others would be shown it after the newer one.
   void showToEveryoneIn(Room room) {
+    if (nobodyIsConnectedTo(room.code())) {
+      return;
+    }
     Instant now = clock.instant();
     List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes, room.code());
     RoomView spectatorView = RoomProjection.spectatorViewFor(room, offered, now);
@@ -194,6 +197,12 @@ class Participants {
         (session, seat) ->
             unlessShown(session, RoomProjection.viewFor(room, seat.nickname(), offered, now)),
         session -> unlessShown(session, spectatorView));
+  }
+
+  // Rooms wait up to days for their players, and a change of the site settings goes to all rooms.
+  private boolean nobodyIsConnectedTo(String roomCode) {
+    return seats.values().stream().noneMatch(seat -> seat.roomCode().equals(roomCode))
+        && !roomCodesOfSpectators.containsValue(roomCode);
   }
 
   // A view that differs from the last one a connection got only in the server time changes
@@ -234,6 +243,10 @@ class Participants {
                 .flatMap(
                     effect -> RoomProjection.effectFor(effect, room, seat.nickname()).stream()),
         session -> forSpectators.stream());
+  }
+
+  void tellEveryoneIn(Room room, ServerMessage message) {
+    deliverToEveryoneIn(room, (session, seat) -> Stream.of(message), session -> Stream.of(message));
   }
 
   private void deliverToEveryoneIn(

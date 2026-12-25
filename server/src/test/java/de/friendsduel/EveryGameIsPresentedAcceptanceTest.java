@@ -14,7 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 /**
  * Every registered round type, switched off or not offered included, brings a valid short
- * description, facts line, three steps "So geht's" and both cover motifs in the web app (see
+ * description, facts line, level, three steps "So geht's" and both cover motifs in the web app (see
  * docs/rundentypen.md).
  */
 @SpringBootTest
@@ -32,6 +32,9 @@ class EveryGameIsPresentedAcceptanceTest {
         roundType.presentation();
       } catch (IllegalArgumentException invalid) {
         problems.add(roundType.id() + ": " + invalid.getMessage());
+      }
+      if (roundType.level() == null) {
+        problems.add(roundType.id() + ": Die Stufe fehlt.");
       }
       for (String form : List.of("portrait.svg", "wide.svg")) {
         Path motif = ROUNDS.resolve(roundType.id()).resolve("cover").resolve(form);

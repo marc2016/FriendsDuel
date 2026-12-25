@@ -8,12 +8,12 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Sechsundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Dreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
-- **Spielebibliothek:** Alle Spiele auf einen Blick, von der Startseite aus. Ein Klick eröffnet ein schnelles Spiel mit einem Link für die Freunde oder startet es allein mit Bots.
+- **Spielebibliothek:** Alle Spiele auf einen Blick, von der Startseite aus, mit Suche und Filter nach Schwierigkeit. Ein Klick eröffnet ein schnelles Spiel mit einem Link für die Freunde oder startet es allein mit Bots.
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen die meisten Spiele mit, vom Schätzduell bis zum Versteckspiel, und zählen in keiner Bestenliste.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
 - **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
@@ -43,7 +43,7 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
 Noch schneller geht es über die Spielebibliothek: Spiel aussuchen, „Schnelles Spiel eröffnen“ und den Link verschicken. Oder allein mit Bots ausprobieren.
 
 <p>
-  <img src="docs/screenshots/game-library/phone-library.png" alt="Spielebibliothek auf dem Handy mit Karten für jedes Spiel" width="250">
+  <img src="docs/screenshots/game-levels/phone-library.jpg" alt="Spielebibliothek auf dem Handy mit Suche, Filter nach Schwierigkeit und Karten für jedes Spiel" width="250">
   <img src="docs/screenshots/game-library/phone-details.png" alt="Details des Schätzduells mit „Schnelles Spiel eröffnen“ und „Mit Bots starten“" width="250">
 </p>
 
@@ -348,6 +348,22 @@ Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Baue
   <img src="docs/screenshots/hide-and-seek/game/phone-seeking.png" alt="Handy beim Suchen: der Lichtkegel der Taschenlampe und der Knopf Erwischt!" width="250">
 </p>
 
+### Zeitstrahl
+
+Was war zuerst da, die SMS oder Toy Story? Die Teams ordnen abwechselnd Karten mit Erfindungen, Filmen, Liedern, Sport und mehr auf einem gemeinsamen Zeitstrahl ein.
+
+- Jeder im Team wählt eine Lücke, die Mehrheit zählt. Alle sehen, wer wohin tippt.
+- Liegt ein Team falsch, darf das andere die Karte für die halben Punkte klauen.
+- Je mehr Karten liegen, desto enger wird es. In der zweiten Hälfte zählen die Punkte doppelt.
+- Die Auflösung zeigt das Jahr und einen Satz dazu, etwas zum Weitererzählen.
+
+![Zeitstrahl auf dem Fernseher: oben die neue Karte ohne Jahr, darunter der Strahl mit den Karten und den Tipps des Teams](docs/screenshots/timeline/game/tv-placing.png)
+
+<p>
+  <img src="docs/screenshots/timeline/game/phone-placing.png" alt="Handy am Zug: der Zeitstrahl als Liste, in jeder Lücke ein Knopf, unten Einloggen" width="250">
+  <img src="docs/screenshots/timeline/game/phone-reveal.png" alt="Handy bei der Auflösung: das Jahr, wer die Punkte bekommt und ein Satz zum Ereignis" width="250">
+</p>
+
 ### Alien-Alarm
 
 Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das andere schickt von allen Seiten Aliens. Danach wird getauscht.
@@ -362,6 +378,22 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
 <p>
   <img src="docs/screenshots/alien-alarm/game/phone-defends.png" alt="Handy beim Verteidigen: das Feld, der Steuerknüppel und der Laserknopf" width="250">
   <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
+</p>
+
+### Ländersache
+
+Ein Umriss leuchtet auf, und alle raten gleichzeitig: Welches Land ist das? Wer nur die Form braucht, holt die meisten Punkte.
+
+- Alle zehn Sekunden kommt ein Hinweis dazu: Nachbarn und Meer, die Hauptstadt, der erste Buchstabe. Aus 4 Punkten werden 3, 2 und 1.
+- Jeder hat einen Versuch je Hinweis. Die erste richtige Antwort zählt fürs Team, das andere rät weiter.
+- Kleine Tippfehler sind erlaubt. Am Ende gibt es Flagge, Hauptstadt und einen Satz zum Staunen.
+- 265 Umrisse in sechs Paketen: Länder in drei Stufen, Bundesländer, US-Staaten und Inseln.
+
+![Ländersache auf dem Fernseher: der aufgelöste Umriss mit Nachbarländern, Flagge und Hauptstadt](docs/screenshots/country-outlines/tv-reveal.jpg)
+
+<p>
+  <img src="docs/screenshots/country-outlines/phone-guess.jpg" alt="Handy beim Raten: der Umriss mit Nachbarn und Meer und das Feld für den Tipp" width="250">
+  <img src="docs/screenshots/country-outlines/phone-solved.jpg" alt="Handy, nachdem das Team das Land erkannt hat: Flagge, Name und Hauptstadt" width="250">
 </p>
 
 ### Sockenjagd
@@ -424,6 +456,8 @@ Alle fahren gleichzeitig mit kleinen Pixelautos um die Wette, jeder steuert sein
 
 <p>
   <img src="docs/screenshots/pixel-race/game/phone-race.png" alt="Handy beim Pixel-Rennen: der eigene Platz, das Extra und die Knöpfe Links und Rechts" width="250">
+</p>
+
 ### Nacht im Museum
 
 Der Museumsdirektor wettet, dass niemand an seiner Alarmanlage vorbeikommt. Ein Team schleicht durchs dunkle Museum und holt Bilder, das andere passt auf. Danach wird getauscht.
@@ -437,6 +471,22 @@ Der Museumsdirektor wettet, dass niemand an seiner Alarmanlage vorbeikommt. Ein 
 <p>
   <img src="docs/screenshots/museum-night/game/phone-sneak.png" alt="Handy beim Schleichen: die eigene Figur, das rote Licht einer Kamera, Steuerknüppel, Abhängen und Strom aus" width="250">
   <img src="docs/screenshots/museum-night/game/phone-camera.png" alt="Handy an den Kameras: das Bild der eigenen Kamera, Pfeile zum Drehen und der Alarmknopf" width="250">
+</p>
+
+### Wo liegt das?
+
+Ein Ort wird genannt, etwa eine Stadt, ein Berg oder ein Schloss, und alle stecken geheim eine Nadel in die Deutschlandkarte. Wer am nächsten dran ist, holt die Punkte für sein Team.
+
+- Die Karte zeigt Bundesländer und große Flüsse, aber keinen Namen. Wer es schwerer mag, schaltet die Ländergrenzen ab.
+- Nach 30 Sekunden zählt die Nadel dort, wo sie gerade steckt. Dann zeigt die Karte alle Nadeln und wie viele Kilometer jeder daneben lag.
+- Wer höchstens 10 Kilometer entfernt ist, holt für sein Team einen Volltreffer-Bonus.
+- 743 Orte in sechs Paketen, von großen Städten über Berge und Seen bis zu lustigen Ortsnamen wie Elend und Lederhose und „Wo kommt das her?“.
+
+![Wo liegt das? auf dem Fernseher: die Deutschlandkarte mit allen Nadeln, der Flagge am gesuchten Ort und der Rangliste nach Kilometern](docs/screenshots/map-pin/tv-reveal.jpg)
+
+<p>
+  <img src="docs/screenshots/map-pin/phone-pinning.jpg" alt="Handy bei Wo liegt das?: der gesuchte Ort, die Karte mit der eigenen Nadel und der Knopf Hier liegt’s" width="250">
+  <img src="docs/screenshots/map-pin/phone-reveal.jpg" alt="Handy bei der Auflösung: die Karte mit allen Nadeln und die Rangliste nach Kilometern" width="250">
 </p>
 
 ### Reaktionsrunde
@@ -489,7 +539,7 @@ Der Fernseher spielt eine Folge aus vier Farbfeldern vor, mit Ton. Alle tippen s
 
 ### Filmplakate
 
-Ein Filmplakat erscheint erst verpixelt oder in Kacheln und wird nach und nach deutlicher. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Filme und Plakate kommen von [TMDB](https://www.themoviedb.org), deshalb braucht dieses Spiel einen kostenlosen TMDB-Schlüssel (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
+Ein Filmplakat deckt sich Quadrat für Quadrat auf. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Das Spiel bringt 100 eigene Pixel-Plakate zu bekannten Filmen mit. Mit einem kostenlosen Schlüssel von [TMDB](https://www.themoviedb.org) gibt es auf Wunsch auch echte Plakate (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
 
 ### Musikquiz
 
@@ -530,7 +580,7 @@ Am einfachsten läuft FriendsDuel mit Docker, auf jedem Rechner mit Docker und d
    ```
 3. <http://localhost:8000> öffnen, oder die Adresse des Rechners mit Port 8000. Alle Handys und der Fernseher nutzen diese eine Adresse.
 
-Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten und richtet den TMDB-Schlüssel für Filmplakate ein. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
+Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten, hilft, wenn ein Abend hängt, und richtet auf Wunsch einen TMDB-Schlüssel für echte Filmplakate ein. Mitbetreiber bekommen mit ihrem Konto als Super-Admin denselben Zugang. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
 
 ## Lokal ausprobieren und entwickeln
 

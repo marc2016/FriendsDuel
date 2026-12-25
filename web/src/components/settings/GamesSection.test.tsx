@@ -15,6 +15,7 @@ const TEST_ROUND = {
   description: 'Eine Runde für die Tests.',
   steps: ['Erster Schritt.', 'Zweiter Schritt.', 'Dritter Schritt.'],
   lineup: 'EVERYONE' as const,
+  level: 'BEGINNER' as const,
   minutes: 5,
 }
 

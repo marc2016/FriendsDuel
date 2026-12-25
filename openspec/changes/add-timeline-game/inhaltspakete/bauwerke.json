@@ -1,0 +1,788 @@
+{
+  "pack": "bauwerke",
+  "name": "Bauwerke & Verkehr",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-ba-0001",
+      "title": "Große Pyramide von Gizeh",
+      "event": "gebaut",
+      "year": -2600,
+      "about": true,
+      "fact": "Fast 4.000 Jahre lang war sie das höchste Bauwerk der Welt.",
+      "source": "Wikipedia: Cheops-Pyramide",
+      "icon": "pyramid"
+    },
+    {
+      "id": "zeit-ba-0002",
+      "title": "Kolosseum in Rom",
+      "event": "eröffnet",
+      "year": 80,
+      "about": false,
+      "fact": "Es hatte Sonnensegel, damit das Publikum im Schatten saß.",
+      "source": "Wikipedia: Kolosseum",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0003",
+      "title": "Porta Nigra in Trier",
+      "event": "gebaut",
+      "year": 170,
+      "about": true,
+      "fact": "Die Steine wurden ohne Mörtel aufeinandergesetzt.",
+      "source": "Wikipedia: Porta Nigra",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0004",
+      "title": "Hagia Sophia in Istanbul",
+      "event": "eingeweiht",
+      "year": 537,
+      "about": false,
+      "fact": "Der Bau dauerte nur rund fünf Jahre.",
+      "source": "Wikipedia: Hagia Sophia",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0005",
+      "title": "Pantheon in Rom, heutiger Bau",
+      "event": "fertiggestellt",
+      "year": 125,
+      "about": true,
+      "fact": "In der Mitte der Kuppel ist ein offenes Loch, durch das es hineinregnet.",
+      "source": "Wikipedia: Pantheon (Rom)",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0006",
+      "title": "Kölner Dom, Baubeginn",
+      "event": "Grundstein gelegt",
+      "year": 1248,
+      "about": false,
+      "fact": "Bis zur Vollendung vergingen mehr als 600 Jahre.",
+      "source": "Wikipedia: Kölner Dom",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0007",
+      "title": "Kölner Dom, Vollendung",
+      "event": "vollendet",
+      "year": 1880,
+      "about": false,
+      "fact": "Danach war er für einige Jahre das höchste Gebäude der Welt.",
+      "source": "Wikipedia: Kölner Dom",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0008",
+      "title": "Turm von Pisa",
+      "event": "Baubeginn",
+      "year": 1173,
+      "about": false,
+      "fact": "Schon beim Bau der unteren Stockwerke begann er sich zu neigen.",
+      "source": "Wikipedia: Schiefer Turm von Pisa",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0009",
+      "title": "Notre-Dame in Paris",
+      "event": "Baubeginn",
+      "year": 1163,
+      "about": false,
+      "fact": "Der Bau zog sich fast 200 Jahre hin.",
+      "source": "Wikipedia: Notre-Dame de Paris",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0010",
+      "title": "Alhambra in Granada",
+      "event": "Baubeginn der Palastburg",
+      "year": 1238,
+      "about": false,
+      "fact": "Der Name bedeutet auf Arabisch „die Rote“.",
+      "source": "Wikipedia: Alhambra",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0011",
+      "title": "Karlsbrücke in Prag",
+      "event": "Baubeginn",
+      "year": 1357,
+      "about": false,
+      "fact": "Angeblich machten Eier den Mörtel besonders fest.",
+      "source": "Wikipedia: Karlsbrücke",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0012",
+      "title": "Machu Picchu",
+      "event": "erbaut",
+      "year": 1450,
+      "about": true,
+      "fact": "Die Inka-Stadt liegt auf über 2.400 Metern Höhe.",
+      "source": "Wikipedia: Machu Picchu",
+      "icon": "mountain"
+    },
+    {
+      "id": "zeit-ba-0013",
+      "title": "Fuggerei in Augsburg",
+      "event": "gestiftet",
+      "year": 1521,
+      "about": false,
+      "fact": "Die Miete beträgt bis heute 88 Cent im Jahr.",
+      "source": "Wikipedia: Fuggerei",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-ba-0014",
+      "title": "Schloss Versailles",
+      "event": "wird Regierungssitz",
+      "year": 1682,
+      "about": false,
+      "fact": "Der Spiegelsaal ist 73 Meter lang.",
+      "source": "Wikipedia: Schloss Versailles",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0015",
+      "title": "Petersdom in Rom",
+      "event": "geweiht",
+      "year": 1626,
+      "about": false,
+      "fact": "Vom Baubeginn bis zur Weihe vergingen 120 Jahre.",
+      "source": "Wikipedia: Petersdom",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0016",
+      "title": "Taj Mahal",
+      "event": "fertiggestellt",
+      "year": 1648,
+      "about": false,
+      "fact": "Der Großmogul Shah Jahan ließ es für seine geliebte Frau bauen.",
+      "source": "Wikipedia: Taj Mahal",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0017",
+      "title": "Buckingham Palace",
+      "event": "gebaut",
+      "year": 1703,
+      "about": false,
+      "fact": "Zur königlichen Residenz wurde das Haus erst viel später.",
+      "source": "Wikipedia: Buckingham Palace",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0018",
+      "title": "Zwinger in Dresden",
+      "event": "eingeweiht",
+      "year": 1719,
+      "about": false,
+      "fact": "Er war für Feste und Orangenbäume gedacht.",
+      "source": "Wikipedia: Dresdner Zwinger",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0019",
+      "title": "Schloss Sanssouci in Potsdam",
+      "event": "eingeweiht",
+      "year": 1747,
+      "about": false,
+      "fact": "Der Name bedeutet auf Französisch „ohne Sorge“.",
+      "source": "Wikipedia: Schloss Sanssouci",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0020",
+      "title": "Dresdner Frauenkirche",
+      "event": "Wiederaufbau geweiht",
+      "year": 2005,
+      "about": false,
+      "fact": "Die dunklen Steine in der Fassade stammen aus dem alten Bau.",
+      "source": "Wikipedia: Frauenkirche (Dresden)",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0021",
+      "title": "Brandenburger Tor",
+      "event": "fertiggestellt",
+      "year": 1791,
+      "about": false,
+      "fact": "Als Vorbild diente das Tor zur Akropolis in Athen.",
+      "source": "Wikipedia: Brandenburger Tor",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0022",
+      "title": "Weißes Haus in Washington",
+      "event": "bezogen",
+      "year": 1800,
+      "about": false,
+      "fact": "Als Erster zog Präsident John Adams ein, da war es noch gar nicht ganz fertig.",
+      "source": "Wikipedia: Weißes Haus",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-ba-0023",
+      "title": "Louvre in Paris",
+      "event": "als Museum eröffnet",
+      "year": 1793,
+      "about": false,
+      "fact": "Vorher wohnten dort Könige.",
+      "source": "Wikipedia: Louvre",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0024",
+      "title": "Arc de Triomphe in Paris",
+      "event": "eingeweiht",
+      "year": 1836,
+      "about": false,
+      "fact": "Von ihm gehen sternförmig zwölf Straßen ab.",
+      "source": "Wikipedia: Arc de Triomphe de l’Étoile",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0025",
+      "title": "Semperoper in Dresden, heutiger Bau",
+      "event": "eröffnet",
+      "year": 1878,
+      "about": false,
+      "fact": "Das erste Opernhaus an dieser Stelle war abgebrannt.",
+      "source": "Wikipedia: Semperoper",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0026",
+      "title": "Schloss Neuschwanstein",
+      "event": "Grundstein gelegt",
+      "year": 1869,
+      "about": false,
+      "fact": "Wenige Wochen nach dem Tod von Ludwig II. durften schon Besucher hinein.",
+      "source": "Wikipedia: Schloss Neuschwanstein",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0027",
+      "title": "Göltzschtalbrücke im Vogtland",
+      "event": "eingeweiht",
+      "year": 1851,
+      "about": false,
+      "fact": "Sie besteht aus über 26 Millionen Ziegeln.",
+      "source": "Wikipedia: Göltzschtalbrücke",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0028",
+      "title": "Tower Bridge in London",
+      "event": "eröffnet",
+      "year": 1894,
+      "about": false,
+      "fact": "Einmal sprang ein Doppeldeckerbus über die sich öffnende Brücke.",
+      "source": "Wikipedia: Tower Bridge",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0029",
+      "title": "Uhrturm mit Big Ben in London",
+      "event": "Uhr in Betrieb",
+      "year": 1859,
+      "about": false,
+      "fact": "Big Ben heißt eigentlich nur die Glocke, nicht der Turm.",
+      "source": "Wikipedia: Big Ben",
+      "icon": "clock"
+    },
+    {
+      "id": "zeit-ba-0030",
+      "title": "Suezkanal",
+      "event": "eröffnet",
+      "year": 1869,
+      "about": false,
+      "fact": "Verdis Oper „Aida“ wurde für das neue Opernhaus in Kairo bestellt.",
+      "source": "Wikipedia: Suezkanal",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0031",
+      "title": "Brooklyn Bridge in New York",
+      "event": "eröffnet",
+      "year": 1883,
+      "about": false,
+      "fact": "Ein Jahr später liefen 21 Elefanten hinüber, um zu zeigen, wie fest sie ist.",
+      "source": "Wikipedia: Brooklyn Bridge",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0032",
+      "title": "Freiheitsstatue",
+      "event": "in New York eingeweiht",
+      "year": 1886,
+      "about": false,
+      "fact": "Sie kam in Kisten aus Frankreich und wurde wie ein Bausatz zusammengesetzt.",
+      "source": "Wikipedia: Freiheitsstatue",
+      "icon": "statue"
+    },
+    {
+      "id": "zeit-ba-0033",
+      "title": "Eiffelturm",
+      "event": "eröffnet",
+      "year": 1889,
+      "about": false,
+      "fact": "Er sollte nach 20 Jahren wieder abgebaut werden.",
+      "source": "Wikipedia: Eiffelturm",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0034",
+      "title": "Sagrada Família in Barcelona",
+      "event": "Baubeginn",
+      "year": 1882,
+      "about": false,
+      "fact": "Antoni Gaudí sagte, sein Auftraggeber habe es nicht eilig.",
+      "source": "Wikipedia: Sagrada Família",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0035",
+      "title": "Wiener Riesenrad",
+      "event": "eröffnet",
+      "year": 1897,
+      "about": false,
+      "fact": "Es drehte sich zu Ehren eines Thronjubiläums.",
+      "source": "Wikipedia: Wiener Riesenrad",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0036",
+      "title": "Schwebebahn in Wuppertal",
+      "event": "eröffnet",
+      "year": 1901,
+      "about": false,
+      "fact": "Der junge Elefant Tuffi sprang einmal aus der Bahn in die Wupper und blieb fast unverletzt.",
+      "source": "Wikipedia: Wuppertaler Schwebebahn",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-ba-0037",
+      "title": "U-Bahn in London",
+      "event": "eröffnet",
+      "year": 1863,
+      "about": false,
+      "fact": "Die ersten Züge fuhren mit Dampf durch die Tunnel.",
+      "source": "Wikipedia: London Underground",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-ba-0038",
+      "title": "U-Bahn in Berlin",
+      "event": "eröffnet",
+      "year": 1902,
+      "about": false,
+      "fact": "Die erste Strecke verlief zum großen Teil gar nicht unter der Erde.",
+      "source": "Wikipedia: U-Bahn Berlin",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-ba-0039",
+      "title": "U-Bahn in Paris",
+      "event": "eröffnet",
+      "year": 1900,
+      "about": false,
+      "fact": "Viele Eingänge im Jugendstil stehen noch heute.",
+      "source": "Wikipedia: Métro Paris",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-ba-0040",
+      "title": "Kaufhaus des Westens in Berlin",
+      "event": "eröffnet",
+      "year": 1907,
+      "about": false,
+      "fact": "Das KaDeWe ist berühmt für seine Etage voller Delikatessen.",
+      "source": "Wikipedia: Kaufhaus des Westens",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-ba-0041",
+      "title": "Elbtunnel an den Landungsbrücken",
+      "event": "in Hamburg eröffnet",
+      "year": 1911,
+      "about": false,
+      "fact": "Autos wurden in großen Aufzügen nach unten gebracht.",
+      "source": "Wikipedia: Alter Elbtunnel",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0042",
+      "title": "Panamakanal",
+      "event": "eröffnet",
+      "year": 1914,
+      "about": false,
+      "fact": "Er erspart Schiffen den langen Weg um Südamerika.",
+      "source": "Wikipedia: Panamakanal",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0043",
+      "title": "Berliner Funkturm",
+      "event": "eröffnet",
+      "year": 1926,
+      "about": false,
+      "fact": "Die Berliner nennen ihn „Langer Lulatsch“.",
+      "source": "Wikipedia: Berliner Funkturm",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0044",
+      "title": "Chrysler Building in New York",
+      "event": "fertiggestellt",
+      "year": 1930,
+      "about": false,
+      "fact": "Die Spitze wurde heimlich im Inneren gebaut und dann nach oben geschoben.",
+      "source": "Wikipedia: Chrysler Building",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0045",
+      "title": "Empire State Building",
+      "event": "eröffnet",
+      "year": 1931,
+      "about": false,
+      "fact": "Es wurde in nur gut 400 Tagen gebaut.",
+      "source": "Wikipedia: Empire State Building",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0046",
+      "title": "Christusstatue in Rio de Janeiro",
+      "event": "eingeweiht",
+      "year": 1931,
+      "about": false,
+      "fact": "Die Arme reichen 28 Meter weit.",
+      "source": "Wikipedia: Cristo Redentor (Rio de Janeiro)",
+      "icon": "statue"
+    },
+    {
+      "id": "zeit-ba-0047",
+      "title": "Harbour Bridge in Sydney",
+      "event": "eröffnet",
+      "year": 1932,
+      "about": false,
+      "fact": "Die Einheimischen nennen sie „Kleiderbügel“.",
+      "source": "Wikipedia: Sydney Harbour Bridge",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0048",
+      "title": "Golden Gate Bridge",
+      "event": "eröffnet",
+      "year": 1937,
+      "about": false,
+      "fact": "Ihre Farbe heißt „International Orange“.",
+      "source": "Wikipedia: Golden Gate Bridge",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0049",
+      "title": "Bauhaus-Gebäude in Dessau",
+      "event": "eingeweiht",
+      "year": 1926,
+      "about": false,
+      "fact": "Walter Gropius entwarf es mit einer riesigen Wand aus Glas.",
+      "source": "Wikipedia: Bauhaus Dessau",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-ba-0050",
+      "title": "Hollywood-Schriftzug",
+      "event": "aufgestellt",
+      "year": 1923,
+      "about": false,
+      "fact": "Zuerst stand dort „Hollywoodland“, als Werbung für Grundstücke.",
+      "source": "Wikipedia: Hollywood Sign",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-ba-0051",
+      "title": "Disneyland in Kalifornien",
+      "event": "eröffnet",
+      "year": 1955,
+      "about": false,
+      "fact": "Am ersten Tag kamen viele Gäste mit gefälschten Karten.",
+      "source": "Wikipedia: Disneyland Resort",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0052",
+      "title": "Stuttgarter Fernsehturm",
+      "event": "eröffnet",
+      "year": 1956,
+      "about": false,
+      "fact": "Er war der erste Fernsehturm aus Stahlbeton und Vorbild für viele andere.",
+      "source": "Wikipedia: Stuttgarter Fernsehturm",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0053",
+      "title": "Atomium in Brüssel",
+      "event": "zur Weltausstellung gebaut",
+      "year": 1958,
+      "about": false,
+      "fact": "Es zeigt einen Eisenkristall, 165 Milliarden Mal vergrößert.",
+      "source": "Wikipedia: Atomium",
+      "icon": "flask"
+    },
+    {
+      "id": "zeit-ba-0054",
+      "title": "Guggenheim-Museum in New York",
+      "event": "eröffnet",
+      "year": 1959,
+      "about": false,
+      "fact": "Die Bilder hängen entlang einer langen Spirale.",
+      "source": "Wikipedia: Solomon R. Guggenheim Museum",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-ba-0055",
+      "title": "Fehmarnsundbrücke",
+      "event": "eröffnet",
+      "year": 1963,
+      "about": false,
+      "fact": "Auch sie trägt den Spitznamen „Kleiderbügel“.",
+      "source": "Wikipedia: Fehmarnsundbrücke",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0056",
+      "title": "Berliner Philharmonie",
+      "event": "eröffnet",
+      "year": 1963,
+      "about": false,
+      "fact": "Das Orchester sitzt fast in der Mitte des Saals.",
+      "source": "Wikipedia: Berliner Philharmonie",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-ba-0057",
+      "title": "Gateway Arch in St. Louis",
+      "event": "fertiggestellt",
+      "year": 1965,
+      "about": false,
+      "fact": "In kleinen runden Kabinen fährt man im Bogen nach oben.",
+      "source": "Wikipedia: Gateway Arch",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0058",
+      "title": "Olympiaturm in München",
+      "event": "eröffnet",
+      "year": 1968,
+      "about": false,
+      "fact": "An klaren Tagen sieht man von oben bis zu den Alpen.",
+      "source": "Wikipedia: Olympiaturm",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0059",
+      "title": "Berliner Fernsehturm",
+      "event": "eröffnet",
+      "year": 1969,
+      "about": false,
+      "fact": "Wenn die Sonne scheint, leuchtet auf der Kugel ein Kreuz.",
+      "source": "Wikipedia: Berliner Fernsehturm",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0060",
+      "title": "Opernhaus in Sydney",
+      "event": "eröffnet",
+      "year": 1973,
+      "about": false,
+      "fact": "Der Bau kostete am Ende etwa vierzehnmal so viel wie geplant.",
+      "source": "Wikipedia: Sydney Opera House",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0061",
+      "title": "Bosporus-Brücke in Istanbul",
+      "event": "eröffnet",
+      "year": 1973,
+      "about": false,
+      "fact": "Sie verbindet Europa und Asien.",
+      "source": "Wikipedia: Bosporus-Brücke",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0062",
+      "title": "Köhlbrandbrücke in Hamburg",
+      "event": "eröffnet",
+      "year": 1974,
+      "about": false,
+      "fact": "Zur Eröffnung durften die Leute drei Tage lang hinüberspazieren.",
+      "source": "Wikipedia: Köhlbrandbrücke",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0063",
+      "title": "CN Tower in Toronto",
+      "event": "eröffnet",
+      "year": 1976,
+      "about": false,
+      "fact": "Die Spitze setzte ein Hubschrauber namens Olga auf.",
+      "source": "Wikipedia: CN Tower",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0064",
+      "title": "Centre Pompidou in Paris",
+      "event": "eröffnet",
+      "year": 1977,
+      "about": false,
+      "fact": "Rohre und Rolltreppen liegen bei diesem Museum außen.",
+      "source": "Wikipedia: Centre Georges-Pompidou",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-ba-0065",
+      "title": "Glaspyramide am Louvre",
+      "event": "eröffnet",
+      "year": 1989,
+      "about": false,
+      "fact": "Viele Pariser schimpften zuerst über den modernen Eingang.",
+      "source": "Wikipedia: Glaspyramide im Innenhof des Louvre",
+      "icon": "pyramid"
+    },
+    {
+      "id": "zeit-ba-0066",
+      "title": "Euro Disney bei Paris",
+      "event": "eröffnet",
+      "year": 1992,
+      "about": false,
+      "fact": "Weil es kälter ist als in Kalifornien, bekam der Park viele Kamine.",
+      "source": "Wikipedia: Disneyland Paris",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0067",
+      "title": "Eurotunnel unter dem Ärmelkanal",
+      "event": "eröffnet",
+      "year": 1994,
+      "about": false,
+      "fact": "Züge fahren in gut einer halben Stunde unter dem Meer hindurch.",
+      "source": "Wikipedia: Eurotunnel",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-ba-0068",
+      "title": "Hundertwasserhaus in Wien",
+      "event": "fertiggestellt",
+      "year": 1985,
+      "about": false,
+      "fact": "Die Böden sind mit Absicht uneben.",
+      "source": "Wikipedia: Hundertwasserhaus (Wien)",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-ba-0069",
+      "title": "Petronas Towers",
+      "event": "als höchste Gebäude der Welt fertig",
+      "year": 1998,
+      "about": false,
+      "fact": "Eine Brücke verbindet die beiden Türme im 41. und 42. Stock.",
+      "source": "Wikipedia: Petronas Towers",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0070",
+      "title": "Guggenheim-Museum in Bilbao",
+      "event": "eröffnet",
+      "year": 1997,
+      "about": false,
+      "fact": "Davor sitzt ein riesiger Hund aus Blumen.",
+      "source": "Wikipedia: Guggenheim-Museum Bilbao",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-ba-0071",
+      "title": "Reichstagskuppel aus Glas in Berlin",
+      "event": "fertiggestellt",
+      "year": 1999,
+      "about": false,
+      "fact": "Der Architekt Norman Foster wollte zuerst gar keine Kuppel.",
+      "source": "Wikipedia: Reichstagsgebäude",
+      "icon": "castle"
+    },
+    {
+      "id": "zeit-ba-0072",
+      "title": "Öresundbrücke",
+      "event": "eröffnet",
+      "year": 2000,
+      "about": false,
+      "fact": "Sie verbindet Dänemark und Schweden, ein Stück davon ist ein Tunnel.",
+      "source": "Wikipedia: Öresundverbindung",
+      "icon": "bridge"
+    },
+    {
+      "id": "zeit-ba-0073",
+      "title": "Riesenrad London Eye",
+      "event": "eröffnet",
+      "year": 2000,
+      "about": false,
+      "fact": "Eine Runde dauert etwa eine halbe Stunde.",
+      "source": "Wikipedia: London Eye",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0074",
+      "title": "Allianz Arena in München",
+      "event": "eröffnet",
+      "year": 2005,
+      "about": false,
+      "fact": "Die Hülle besteht aus fast 3.000 Luftkissen.",
+      "source": "Wikipedia: Allianz Arena",
+      "icon": "ball"
+    },
+    {
+      "id": "zeit-ba-0075",
+      "title": "Burj Khalifa in Dubai",
+      "event": "eröffnet",
+      "year": 2010,
+      "about": false,
+      "fact": "Man kann den Sonnenuntergang unten sehen und mit dem Aufzug oben noch einmal.",
+      "source": "Wikipedia: Burj Khalifa",
+      "icon": "tower"
+    },
+    {
+      "id": "zeit-ba-0076",
+      "title": "Gotthard-Basistunnel",
+      "event": "eröffnet",
+      "year": 2016,
+      "about": false,
+      "fact": "Mit 57 Kilometern ist er der längste Eisenbahntunnel der Welt.",
+      "source": "Wikipedia: Gotthard-Basistunnel",
+      "icon": "train"
+    },
+    {
+      "id": "zeit-ba-0077",
+      "title": "Elbphilharmonie in Hamburg",
+      "event": "eröffnet",
+      "year": 2017,
+      "about": false,
+      "fact": "Die Rolltreppe zum Eingang ist leicht gebogen.",
+      "source": "Wikipedia: Elbphilharmonie",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-ba-0078",
+      "title": "Flughafen Berlin Brandenburg",
+      "event": "eröffnet",
+      "year": 2020,
+      "about": false,
+      "fact": "Geplant war die Eröffnung neun Jahre früher.",
+      "source": "Wikipedia: Flughafen Berlin Brandenburg",
+      "icon": "plane"
+    }
+  ]
+}

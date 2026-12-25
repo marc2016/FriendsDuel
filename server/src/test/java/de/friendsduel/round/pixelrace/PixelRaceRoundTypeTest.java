@@ -425,7 +425,7 @@ class PixelRaceRoundTypeTest {
     Map<BotLevel, Double> lapSeconds = new EnumMap<>(BotLevel.class);
     for (BotLevel level : List.of(BotLevel.EASY, BotLevel.MEDIUM, BotLevel.HARD)) {
       int ticks = 0;
-      for (int seed = 0; seed < 8; seed++) {
+      for (int seed = 0; seed < 20; seed++) {
         PixelRace race =
             type.start(
                 new PixelRaceSettings(1, track),
@@ -434,7 +434,7 @@ class PixelRaceRoundTypeTest {
         assertThat(racer(race, ANNA).finished()).isEqualTo(1);
         ticks += race.tick();
       }
-      lapSeconds.put(level, ticks / 8.0 / RaceRules.TICKS_PER_SECOND);
+      lapSeconds.put(level, ticks / 20.0 / RaceRules.TICKS_PER_SECOND);
     }
     assertThat(lapSeconds.get(BotLevel.EASY)).isGreaterThan(lapSeconds.get(BotLevel.MEDIUM));
     assertThat(lapSeconds.get(BotLevel.MEDIUM)).isGreaterThan(lapSeconds.get(BotLevel.HARD));

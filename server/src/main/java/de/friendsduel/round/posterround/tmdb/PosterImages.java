@@ -1,5 +1,6 @@
 package de.friendsduel.round.posterround.tmdb;
 
+import de.friendsduel.round.posterround.own.OwnPosters;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -18,21 +19,23 @@ public class PosterImages {
   private static final Logger LOG = LoggerFactory.getLogger(PosterImages.class);
 
   private static final int ORIGINALS = 200;
-  private static final int STAGES = 600;
+  private static final int STAGES = 1200;
 
   private final TmdbClient tmdb;
-  private final BoundedCache<Integer, byte[]> originals = new BoundedCache<>(ORIGINALS);
+  private final OwnPosters ownPosters;
+  private final BoundedCache<String, byte[]> originals = new BoundedCache<>(ORIGINALS);
   private final BoundedCache<PosterImage, byte[]> stages = new BoundedCache<>(STAGES);
 
   private final Executor background;
 
   @Autowired
-  public PosterImages(TmdbClient tmdb) {
-    this(tmdb, preload -> Thread.ofVirtual().start(preload));
+  public PosterImages(TmdbClient tmdb, OwnPosters ownPosters) {
+    this(tmdb, ownPosters, preload -> Thread.ofVirtual().start(preload));
   }
 
-  public PosterImages(TmdbClient tmdb, Executor background) {
+  public PosterImages(TmdbClient tmdb, OwnPosters ownPosters, Executor background) {
     this.tmdb = tmdb;
+    this.ownPosters = ownPosters;
     this.background = background;
   }
 
@@ -53,7 +56,9 @@ public class PosterImages {
   }
 
   private Optional<byte[]> originalOf(PosterImage image) {
-    return originals.get(image.tmdbId(), () -> loadedOriginalOf(image));
+    return originals.get(
+        image.posterPath(),
+        () -> ownPosters.imageAt(image.posterPath()).or(() -> loadedOriginalOf(image)));
   }
 
   private static Optional<BufferedImage> decoded(PosterImage image, byte[] original) {

@@ -1,6 +1,6 @@
 package de.friendsduel;
 
-import static de.friendsduel.RoomViews.offeredRoundTypesIn;
+import static de.friendsduel.RoomViews.tmdbPostersOfferedIn;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.round.posterround.FakeTmdb;
@@ -32,11 +32,9 @@ class PosterRoundWithEmptyKeyAcceptanceTest {
   @LocalServerPort private int port;
 
   @Test
-  void withAnEmptyTmdbKeyMoviePostersAreMissingFromTheSelectionAndTheServerNeverCallsTmdb()
-      throws Exception {
+  void withAnEmptyTmdbKeyTmdbPostersCannotBeChosenAndTheServerNeverCallsTmdb() throws Exception {
     try (var anna = BrowserConnection.open(port)) {
-      assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna")))
-          .doesNotContain("posterRound");
+      assertThat(tmdbPostersOfferedIn(anna.openRoomSeeingView("Anna"))).isFalse();
       assertThat(TMDB.discoverQueries()).isEmpty();
     }
   }

@@ -4,6 +4,7 @@ import { randomAvatar } from '@/avatar/randomAvatar'
 import { rememberAvatar, rememberedAvatar } from '@/avatar/rememberedAvatar'
 import { FigureField } from '@/components/FigureField'
 import { GameCover } from '@/components/GameCover'
+import { LevelBadge } from '@/components/LevelBadge'
 import { LibraryLink } from '@/components/LibraryLink'
 import { Problem } from '@/components/Problem'
 import { NumberSetting } from '@/components/settings/fields'
@@ -103,6 +104,7 @@ function AboutTheGame({ game: { roundType } }: { game: CatalogGame }) {
         />
         <div className="flex min-w-0 flex-col gap-2">
           <h1 className="font-display text-3xl leading-none md:text-4xl">{roundType.name}</h1>
+          <LevelBadge level={roundType.level} />
           <p className="text-sm text-gold">{factsLine(roundType)}</p>
           <p>{roundType.description}</p>
         </div>

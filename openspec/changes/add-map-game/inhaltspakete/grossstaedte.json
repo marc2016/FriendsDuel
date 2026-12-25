@@ -1,0 +1,907 @@
+{
+  "id": "grossstaedte",
+  "name": "Große Städte",
+  "reviewed": true,
+  "places": [
+    {
+      "id": "map-grossstaedte-0001",
+      "question": "Berlin",
+      "answer": "Berlin",
+      "region": "Berlin",
+      "latitude": 52.5186,
+      "longitude": 13.4083,
+      "source": "Wikipedia: Berlin"
+    },
+    {
+      "id": "map-grossstaedte-0002",
+      "question": "Hamburg",
+      "answer": "Hamburg",
+      "region": "Hamburg",
+      "latitude": 53.5506,
+      "longitude": 9.9933,
+      "source": "Wikipedia: Hamburg"
+    },
+    {
+      "id": "map-grossstaedte-0003",
+      "question": "München",
+      "answer": "München",
+      "region": "Bayern",
+      "latitude": 48.1397,
+      "longitude": 11.5744,
+      "source": "Wikipedia: München"
+    },
+    {
+      "id": "map-grossstaedte-0004",
+      "question": "Köln",
+      "answer": "Köln",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.9426,
+      "longitude": 6.959,
+      "source": "Wikipedia: Köln"
+    },
+    {
+      "id": "map-grossstaedte-0005",
+      "question": "Frankfurt am Main",
+      "answer": "Frankfurt am Main",
+      "region": "Hessen",
+      "latitude": 50.1106,
+      "longitude": 8.6822,
+      "source": "Wikipedia: Frankfurt am Main"
+    },
+    {
+      "id": "map-grossstaedte-0006",
+      "question": "Stuttgart",
+      "answer": "Stuttgart",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7756,
+      "longitude": 9.1828,
+      "source": "Wikipedia: Stuttgart"
+    },
+    {
+      "id": "map-grossstaedte-0007",
+      "question": "Düsseldorf",
+      "answer": "Düsseldorf",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.2256,
+      "longitude": 6.7828,
+      "source": "Wikipedia: Düsseldorf"
+    },
+    {
+      "id": "map-grossstaedte-0008",
+      "question": "Leipzig",
+      "answer": "Leipzig",
+      "region": "Sachsen",
+      "latitude": 51.3403,
+      "longitude": 12.3748,
+      "source": "Wikipedia: Leipzig"
+    },
+    {
+      "id": "map-grossstaedte-0009",
+      "question": "Dortmund",
+      "answer": "Dortmund",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.5142,
+      "longitude": 7.4639,
+      "source": "Wikipedia: Dortmund"
+    },
+    {
+      "id": "map-grossstaedte-0010",
+      "question": "Essen",
+      "answer": "Essen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4581,
+      "longitude": 7.0148,
+      "source": "Wikipedia: Essen"
+    },
+    {
+      "id": "map-grossstaedte-0011",
+      "question": "Bremen",
+      "answer": "Bremen",
+      "region": "Bremen",
+      "latitude": 53.0759,
+      "longitude": 8.8073,
+      "source": "Wikipedia: Bremen"
+    },
+    {
+      "id": "map-grossstaedte-0012",
+      "question": "Dresden",
+      "answer": "Dresden",
+      "region": "Sachsen",
+      "latitude": 51.0493,
+      "longitude": 13.7384,
+      "source": "Wikipedia: Dresden"
+    },
+    {
+      "id": "map-grossstaedte-0013",
+      "question": "Hannover",
+      "answer": "Hannover",
+      "region": "Niedersachsen",
+      "latitude": 52.3744,
+      "longitude": 9.7386,
+      "source": "Wikipedia: Hannover"
+    },
+    {
+      "id": "map-grossstaedte-0014",
+      "question": "Nürnberg",
+      "answer": "Nürnberg",
+      "region": "Bayern",
+      "latitude": 49.4556,
+      "longitude": 11.0786,
+      "source": "Wikipedia: Nürnberg"
+    },
+    {
+      "id": "map-grossstaedte-0015",
+      "question": "Duisburg",
+      "answer": "Duisburg",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4334,
+      "longitude": 6.7661,
+      "source": "Wikipedia: Duisburg"
+    },
+    {
+      "id": "map-grossstaedte-0016",
+      "question": "Bochum",
+      "answer": "Bochum",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4801,
+      "longitude": 7.2166,
+      "source": "Wikipedia: Bochum"
+    },
+    {
+      "id": "map-grossstaedte-0017",
+      "question": "Wuppertal",
+      "answer": "Wuppertal",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.2562,
+      "longitude": 7.1508,
+      "source": "Wikipedia: Wuppertal"
+    },
+    {
+      "id": "map-grossstaedte-0018",
+      "question": "Bielefeld",
+      "answer": "Bielefeld",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 52.0218,
+      "longitude": 8.5351,
+      "source": "Wikipedia: Bielefeld"
+    },
+    {
+      "id": "map-grossstaedte-0019",
+      "question": "Bonn",
+      "answer": "Bonn",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.734,
+      "longitude": 7.0998,
+      "source": "Wikipedia: Bonn"
+    },
+    {
+      "id": "map-grossstaedte-0020",
+      "question": "Münster",
+      "answer": "Münster",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.9629,
+      "longitude": 7.6287,
+      "source": "Wikipedia: Münster"
+    },
+    {
+      "id": "map-grossstaedte-0021",
+      "question": "Mannheim",
+      "answer": "Mannheim",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4878,
+      "longitude": 8.4662,
+      "source": "Wikipedia: Mannheim"
+    },
+    {
+      "id": "map-grossstaedte-0022",
+      "question": "Karlsruhe",
+      "answer": "Karlsruhe",
+      "region": "Baden-Württemberg",
+      "latitude": 49.014,
+      "longitude": 8.4043,
+      "source": "Wikipedia: Karlsruhe"
+    },
+    {
+      "id": "map-grossstaedte-0023",
+      "question": "Augsburg",
+      "answer": "Augsburg",
+      "region": "Bayern",
+      "latitude": 48.3717,
+      "longitude": 10.8983,
+      "source": "Wikipedia: Augsburg"
+    },
+    {
+      "id": "map-grossstaedte-0024",
+      "question": "Wiesbaden",
+      "answer": "Wiesbaden",
+      "region": "Hessen",
+      "latitude": 50.0825,
+      "longitude": 8.24,
+      "source": "Wikipedia: Wiesbaden"
+    },
+    {
+      "id": "map-grossstaedte-0025",
+      "question": "Mönchengladbach",
+      "answer": "Mönchengladbach",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1941,
+      "longitude": 6.4316,
+      "source": "Wikipedia: Mönchengladbach"
+    },
+    {
+      "id": "map-grossstaedte-0026",
+      "question": "Gelsenkirchen",
+      "answer": "Gelsenkirchen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.5111,
+      "longitude": 7.1006,
+      "source": "Wikipedia: Gelsenkirchen"
+    },
+    {
+      "id": "map-grossstaedte-0027",
+      "question": "Aachen",
+      "answer": "Aachen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.7753,
+      "longitude": 6.0839,
+      "source": "Wikipedia: Aachen"
+    },
+    {
+      "id": "map-grossstaedte-0028",
+      "question": "Braunschweig",
+      "answer": "Braunschweig",
+      "region": "Niedersachsen",
+      "latitude": 52.2692,
+      "longitude": 10.5211,
+      "source": "Wikipedia: Braunschweig"
+    },
+    {
+      "id": "map-grossstaedte-0029",
+      "question": "Kiel",
+      "answer": "Kiel",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.3232,
+      "longitude": 10.1402,
+      "source": "Wikipedia: Kiel"
+    },
+    {
+      "id": "map-grossstaedte-0030",
+      "question": "Chemnitz",
+      "answer": "Chemnitz",
+      "region": "Sachsen",
+      "latitude": 50.8322,
+      "longitude": 12.9242,
+      "source": "Wikipedia: Chemnitz"
+    },
+    {
+      "id": "map-grossstaedte-0031",
+      "question": "Halle an der Saale",
+      "answer": "Halle an der Saale",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.4828,
+      "longitude": 11.97,
+      "source": "Wikipedia: Halle (Saale)"
+    },
+    {
+      "id": "map-grossstaedte-0032",
+      "question": "Magdeburg",
+      "answer": "Magdeburg",
+      "region": "Sachsen-Anhalt",
+      "latitude": 52.1333,
+      "longitude": 11.6167,
+      "source": "Wikipedia: Magdeburg"
+    },
+    {
+      "id": "map-grossstaedte-0033",
+      "question": "Freiburg im Breisgau",
+      "answer": "Freiburg im Breisgau",
+      "region": "Baden-Württemberg",
+      "latitude": 47.9948,
+      "longitude": 7.8499,
+      "source": "Wikipedia: Freiburg im Breisgau"
+    },
+    {
+      "id": "map-grossstaedte-0034",
+      "question": "Krefeld",
+      "answer": "Krefeld",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.3326,
+      "longitude": 6.5624,
+      "source": "Wikipedia: Krefeld"
+    },
+    {
+      "id": "map-grossstaedte-0035",
+      "question": "Mainz",
+      "answer": "Mainz",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50,
+      "longitude": 8.2711,
+      "source": "Wikipedia: Mainz"
+    },
+    {
+      "id": "map-grossstaedte-0036",
+      "question": "Lübeck",
+      "answer": "Lübeck",
+      "region": "Schleswig-Holstein",
+      "latitude": 53.8677,
+      "longitude": 10.6851,
+      "source": "Wikipedia: Lübeck"
+    },
+    {
+      "id": "map-grossstaedte-0037",
+      "question": "Erfurt",
+      "answer": "Erfurt",
+      "region": "Thüringen",
+      "latitude": 50.9781,
+      "longitude": 11.0292,
+      "source": "Wikipedia: Erfurt"
+    },
+    {
+      "id": "map-grossstaedte-0038",
+      "question": "Oberhausen",
+      "answer": "Oberhausen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4703,
+      "longitude": 6.8522,
+      "source": "Wikipedia: Oberhausen"
+    },
+    {
+      "id": "map-grossstaedte-0039",
+      "question": "Rostock",
+      "answer": "Rostock",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.0882,
+      "longitude": 12.1347,
+      "source": "Wikipedia: Rostock"
+    },
+    {
+      "id": "map-grossstaedte-0040",
+      "question": "Kassel",
+      "answer": "Kassel",
+      "region": "Hessen",
+      "latitude": 51.3167,
+      "longitude": 9.5,
+      "source": "Wikipedia: Kassel"
+    },
+    {
+      "id": "map-grossstaedte-0041",
+      "question": "Hagen",
+      "answer": "Hagen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.3594,
+      "longitude": 7.475,
+      "source": "Wikipedia: Hagen"
+    },
+    {
+      "id": "map-grossstaedte-0042",
+      "question": "Potsdam",
+      "answer": "Potsdam",
+      "region": "Brandenburg",
+      "latitude": 52.3958,
+      "longitude": 13.0614,
+      "source": "Wikipedia: Potsdam"
+    },
+    {
+      "id": "map-grossstaedte-0043",
+      "question": "Saarbrücken",
+      "answer": "Saarbrücken",
+      "region": "Saarland",
+      "latitude": 49.2326,
+      "longitude": 6.9962,
+      "source": "Wikipedia: Saarbrücken"
+    },
+    {
+      "id": "map-grossstaedte-0044",
+      "question": "Hamm",
+      "answer": "Hamm",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.6812,
+      "longitude": 7.8191,
+      "source": "Wikipedia: Hamm"
+    },
+    {
+      "id": "map-grossstaedte-0045",
+      "question": "Ludwigshafen am Rhein",
+      "answer": "Ludwigshafen am Rhein",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.4831,
+      "longitude": 8.4478,
+      "source": "Wikipedia: Ludwigshafen am Rhein"
+    },
+    {
+      "id": "map-grossstaedte-0046",
+      "question": "Oldenburg",
+      "answer": "Oldenburg",
+      "region": "Niedersachsen",
+      "latitude": 53.1439,
+      "longitude": 8.2139,
+      "source": "Wikipedia: Oldenburg (Oldb)"
+    },
+    {
+      "id": "map-grossstaedte-0047",
+      "question": "Mülheim an der Ruhr",
+      "answer": "Mülheim an der Ruhr",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4331,
+      "longitude": 6.8831,
+      "source": "Wikipedia: Mülheim an der Ruhr"
+    },
+    {
+      "id": "map-grossstaedte-0048",
+      "question": "Osnabrück",
+      "answer": "Osnabrück",
+      "region": "Niedersachsen",
+      "latitude": 52.2789,
+      "longitude": 8.0431,
+      "source": "Wikipedia: Osnabrück"
+    },
+    {
+      "id": "map-grossstaedte-0049",
+      "question": "Leverkusen",
+      "answer": "Leverkusen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.0333,
+      "longitude": 6.9833,
+      "source": "Wikipedia: Leverkusen"
+    },
+    {
+      "id": "map-grossstaedte-0050",
+      "question": "Heidelberg",
+      "answer": "Heidelberg",
+      "region": "Baden-Württemberg",
+      "latitude": 49.4103,
+      "longitude": 8.6971,
+      "source": "Wikipedia: Heidelberg"
+    },
+    {
+      "id": "map-grossstaedte-0051",
+      "question": "Darmstadt",
+      "answer": "Darmstadt",
+      "region": "Hessen",
+      "latitude": 49.8728,
+      "longitude": 8.6512,
+      "source": "Wikipedia: Darmstadt"
+    },
+    {
+      "id": "map-grossstaedte-0052",
+      "question": "Solingen",
+      "answer": "Solingen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1714,
+      "longitude": 7.0833,
+      "source": "Wikipedia: Solingen"
+    },
+    {
+      "id": "map-grossstaedte-0053",
+      "question": "Regensburg",
+      "answer": "Regensburg",
+      "region": "Bayern",
+      "latitude": 49.0153,
+      "longitude": 12.1017,
+      "source": "Wikipedia: Regensburg"
+    },
+    {
+      "id": "map-grossstaedte-0054",
+      "question": "Herne",
+      "answer": "Herne",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.5419,
+      "longitude": 7.2239,
+      "source": "Wikipedia: Herne"
+    },
+    {
+      "id": "map-grossstaedte-0055",
+      "question": "Paderborn",
+      "answer": "Paderborn",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.7194,
+      "longitude": 8.7572,
+      "source": "Wikipedia: Paderborn"
+    },
+    {
+      "id": "map-grossstaedte-0056",
+      "question": "Neuss",
+      "answer": "Neuss",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1986,
+      "longitude": 6.6914,
+      "source": "Wikipedia: Neuss"
+    },
+    {
+      "id": "map-grossstaedte-0057",
+      "question": "Ingolstadt",
+      "answer": "Ingolstadt",
+      "region": "Bayern",
+      "latitude": 48.7642,
+      "longitude": 11.4243,
+      "source": "Wikipedia: Ingolstadt"
+    },
+    {
+      "id": "map-grossstaedte-0058",
+      "question": "Offenbach am Main",
+      "answer": "Offenbach am Main",
+      "region": "Hessen",
+      "latitude": 50.0994,
+      "longitude": 8.7708,
+      "source": "Wikipedia: Offenbach am Main"
+    },
+    {
+      "id": "map-grossstaedte-0059",
+      "question": "Fürth",
+      "answer": "Fürth",
+      "region": "Bayern",
+      "latitude": 49.4774,
+      "longitude": 10.9884,
+      "source": "Wikipedia: Fürth"
+    },
+    {
+      "id": "map-grossstaedte-0060",
+      "question": "Ulm",
+      "answer": "Ulm",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4008,
+      "longitude": 9.9872,
+      "source": "Wikipedia: Ulm"
+    },
+    {
+      "id": "map-grossstaedte-0061",
+      "question": "Heilbronn",
+      "answer": "Heilbronn",
+      "region": "Baden-Württemberg",
+      "latitude": 49.1417,
+      "longitude": 9.2222,
+      "source": "Wikipedia: Heilbronn"
+    },
+    {
+      "id": "map-grossstaedte-0062",
+      "question": "Pforzheim",
+      "answer": "Pforzheim",
+      "region": "Baden-Württemberg",
+      "latitude": 48.8907,
+      "longitude": 8.7025,
+      "source": "Wikipedia: Pforzheim"
+    },
+    {
+      "id": "map-grossstaedte-0063",
+      "question": "Würzburg",
+      "answer": "Würzburg",
+      "region": "Bayern",
+      "latitude": 49.7944,
+      "longitude": 9.9294,
+      "source": "Wikipedia: Würzburg"
+    },
+    {
+      "id": "map-grossstaedte-0064",
+      "question": "Wolfsburg",
+      "answer": "Wolfsburg",
+      "region": "Niedersachsen",
+      "latitude": 52.4231,
+      "longitude": 10.7872,
+      "source": "Wikipedia: Wolfsburg"
+    },
+    {
+      "id": "map-grossstaedte-0065",
+      "question": "Göttingen",
+      "answer": "Göttingen",
+      "region": "Niedersachsen",
+      "latitude": 51.5339,
+      "longitude": 9.9356,
+      "source": "Wikipedia: Göttingen"
+    },
+    {
+      "id": "map-grossstaedte-0066",
+      "question": "Bottrop",
+      "answer": "Bottrop",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.5209,
+      "longitude": 6.9255,
+      "source": "Wikipedia: Bottrop"
+    },
+    {
+      "id": "map-grossstaedte-0067",
+      "question": "Reutlingen",
+      "answer": "Reutlingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4833,
+      "longitude": 9.2167,
+      "source": "Wikipedia: Reutlingen"
+    },
+    {
+      "id": "map-grossstaedte-0068",
+      "question": "Erlangen",
+      "answer": "Erlangen",
+      "region": "Bayern",
+      "latitude": 49.5964,
+      "longitude": 11.0043,
+      "source": "Wikipedia: Erlangen"
+    },
+    {
+      "id": "map-grossstaedte-0069",
+      "question": "Bremerhaven",
+      "answer": "Bremerhaven",
+      "region": "Bremen",
+      "latitude": 53.5419,
+      "longitude": 8.578,
+      "source": "Wikipedia: Bremerhaven"
+    },
+    {
+      "id": "map-grossstaedte-0070",
+      "question": "Koblenz",
+      "answer": "Koblenz",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.3567,
+      "longitude": 7.5939,
+      "source": "Wikipedia: Koblenz"
+    },
+    {
+      "id": "map-grossstaedte-0071",
+      "question": "Bergisch Gladbach",
+      "answer": "Bergisch Gladbach",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.9917,
+      "longitude": 7.1361,
+      "source": "Wikipedia: Bergisch Gladbach"
+    },
+    {
+      "id": "map-grossstaedte-0072",
+      "question": "Remscheid",
+      "answer": "Remscheid",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.1783,
+      "longitude": 7.1994,
+      "source": "Wikipedia: Remscheid"
+    },
+    {
+      "id": "map-grossstaedte-0073",
+      "question": "Trier",
+      "answer": "Trier",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.7596,
+      "longitude": 6.6439,
+      "source": "Wikipedia: Trier"
+    },
+    {
+      "id": "map-grossstaedte-0074",
+      "question": "Recklinghausen",
+      "answer": "Recklinghausen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.6167,
+      "longitude": 7.2,
+      "source": "Wikipedia: Recklinghausen"
+    },
+    {
+      "id": "map-grossstaedte-0075",
+      "question": "Jena",
+      "answer": "Jena",
+      "region": "Thüringen",
+      "latitude": 50.9272,
+      "longitude": 11.5864,
+      "source": "Wikipedia: Jena"
+    },
+    {
+      "id": "map-grossstaedte-0076",
+      "question": "Moers",
+      "answer": "Moers",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4517,
+      "longitude": 6.6263,
+      "source": "Wikipedia: Moers"
+    },
+    {
+      "id": "map-grossstaedte-0077",
+      "question": "Salzgitter",
+      "answer": "Salzgitter",
+      "region": "Niedersachsen",
+      "latitude": 52.1504,
+      "longitude": 10.3593,
+      "source": "Wikipedia: Salzgitter"
+    },
+    {
+      "id": "map-grossstaedte-0078",
+      "question": "Siegen",
+      "answer": "Siegen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.8744,
+      "longitude": 8.0244,
+      "source": "Wikipedia: Siegen"
+    },
+    {
+      "id": "map-grossstaedte-0079",
+      "question": "Gütersloh",
+      "answer": "Gütersloh",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.9061,
+      "longitude": 8.3786,
+      "source": "Wikipedia: Gütersloh"
+    },
+    {
+      "id": "map-grossstaedte-0080",
+      "question": "Hildesheim",
+      "answer": "Hildesheim",
+      "region": "Niedersachsen",
+      "latitude": 52.15,
+      "longitude": 9.95,
+      "source": "Wikipedia: Hildesheim"
+    },
+    {
+      "id": "map-grossstaedte-0081",
+      "question": "Hanau",
+      "answer": "Hanau",
+      "region": "Hessen",
+      "latitude": 50.1333,
+      "longitude": 8.9167,
+      "source": "Wikipedia: Hanau"
+    },
+    {
+      "id": "map-grossstaedte-0082",
+      "question": "Cottbus",
+      "answer": "Cottbus",
+      "region": "Brandenburg",
+      "latitude": 51.7607,
+      "longitude": 14.3343,
+      "source": "Wikipedia: Cottbus"
+    },
+    {
+      "id": "map-grossstaedte-0083",
+      "question": "Kaiserslautern",
+      "answer": "Kaiserslautern",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.4437,
+      "longitude": 7.7699,
+      "source": "Wikipedia: Kaiserslautern"
+    },
+    {
+      "id": "map-grossstaedte-0084",
+      "question": "Schwerin",
+      "answer": "Schwerin",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.6289,
+      "longitude": 11.415,
+      "source": "Wikipedia: Schwerin"
+    },
+    {
+      "id": "map-grossstaedte-0085",
+      "question": "Witten",
+      "answer": "Witten",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4333,
+      "longitude": 7.3333,
+      "source": "Wikipedia: Witten"
+    },
+    {
+      "id": "map-grossstaedte-0086",
+      "question": "Gera",
+      "answer": "Gera",
+      "region": "Thüringen",
+      "latitude": 50.8806,
+      "longitude": 12.0833,
+      "source": "Wikipedia: Gera"
+    },
+    {
+      "id": "map-grossstaedte-0087",
+      "question": "Zwickau",
+      "answer": "Zwickau",
+      "region": "Sachsen",
+      "latitude": 50.7189,
+      "longitude": 12.4922,
+      "source": "Wikipedia: Zwickau"
+    },
+    {
+      "id": "map-grossstaedte-0088",
+      "question": "Düren",
+      "answer": "Düren",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.8,
+      "longitude": 6.4833,
+      "source": "Wikipedia: Düren"
+    },
+    {
+      "id": "map-grossstaedte-0089",
+      "question": "Iserlohn",
+      "answer": "Iserlohn",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.3811,
+      "longitude": 7.6956,
+      "source": "Wikipedia: Iserlohn"
+    },
+    {
+      "id": "map-grossstaedte-0090",
+      "question": "Esslingen am Neckar",
+      "answer": "Esslingen am Neckar",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7406,
+      "longitude": 9.3108,
+      "source": "Wikipedia: Esslingen am Neckar"
+    },
+    {
+      "id": "map-grossstaedte-0091",
+      "question": "Ludwigsburg",
+      "answer": "Ludwigsburg",
+      "region": "Baden-Württemberg",
+      "latitude": 48.8975,
+      "longitude": 9.1922,
+      "source": "Wikipedia: Ludwigsburg"
+    },
+    {
+      "id": "map-grossstaedte-0092",
+      "question": "Tübingen",
+      "answer": "Tübingen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.5201,
+      "longitude": 9.0534,
+      "source": "Wikipedia: Tübingen"
+    },
+    {
+      "id": "map-grossstaedte-0093",
+      "question": "Flensburg",
+      "answer": "Flensburg",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.7828,
+      "longitude": 9.4363,
+      "source": "Wikipedia: Flensburg"
+    },
+    {
+      "id": "map-grossstaedte-0094",
+      "question": "Villingen-Schwenningen",
+      "answer": "Villingen-Schwenningen",
+      "region": "Baden-Württemberg",
+      "latitude": 48.0632,
+      "longitude": 8.493,
+      "source": "Wikipedia: Villingen-Schwenningen"
+    },
+    {
+      "id": "map-grossstaedte-0095",
+      "question": "Konstanz",
+      "answer": "Konstanz",
+      "region": "Baden-Württemberg",
+      "latitude": 47.6634,
+      "longitude": 9.176,
+      "source": "Wikipedia: Konstanz"
+    },
+    {
+      "id": "map-grossstaedte-0096",
+      "question": "Worms",
+      "answer": "Worms",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.6331,
+      "longitude": 8.3608,
+      "source": "Wikipedia: Worms"
+    },
+    {
+      "id": "map-grossstaedte-0097",
+      "question": "Marburg",
+      "answer": "Marburg",
+      "region": "Hessen",
+      "latitude": 50.8085,
+      "longitude": 8.7718,
+      "source": "Wikipedia: Marburg"
+    },
+    {
+      "id": "map-grossstaedte-0098",
+      "question": "Lüneburg",
+      "answer": "Lüneburg",
+      "region": "Niedersachsen",
+      "latitude": 53.2525,
+      "longitude": 10.4144,
+      "source": "Wikipedia: Lüneburg"
+    },
+    {
+      "id": "map-grossstaedte-0099",
+      "question": "Bayreuth",
+      "answer": "Bayreuth",
+      "region": "Bayern",
+      "latitude": 49.9475,
+      "longitude": 11.5775,
+      "source": "Wikipedia: Bayreuth"
+    },
+    {
+      "id": "map-grossstaedte-0100",
+      "question": "Bamberg",
+      "answer": "Bamberg",
+      "region": "Bayern",
+      "latitude": 49.8917,
+      "longitude": 10.8917,
+      "source": "Wikipedia: Bamberg"
+    }
+  ]
+}

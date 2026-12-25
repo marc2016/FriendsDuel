@@ -12,6 +12,7 @@ public record PosterRoundView(
     @Nullable String imageUrl,
     int stage,
     @Nullable PosterReveal revealMode,
+    boolean fromTmdb,
     int pointsNow,
     @Nullable String answering,
     @Nullable Team answeringTeam,

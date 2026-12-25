@@ -1,5 +1,7 @@
 import { monsterColour, shade, TOWER_DEFENSE_PALETTE as P } from '@/looks/towerDefensePalette'
-import { BARRIER, CANNON, MONSTER, runsOf } from '@/rounds/towerDefense/sprites'
+import { useLook } from '@/looks/lookContext'
+import { SpriteShapes } from '@/rounds/towerDefense/SpriteShapes'
+import { BARRIER, CANNON, MONSTER } from '@/rounds/towerDefense/sprites'
 
 function Icon({
   sprite,
@@ -10,16 +12,15 @@ function Icon({
   colours: Record<string, string>
   className?: string
 }) {
+  const look = useLook()
   return (
     <svg
       viewBox={`0 0 ${sprite[0].length} ${sprite.length}`}
-      shapeRendering="crispEdges"
+      shapeRendering={look === 'animated' ? undefined : 'crispEdges'}
       aria-hidden
       className={className}
     >
-      {runsOf(sprite).map(({ x, y, width, role }) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width={width} height={1} fill={colours[role]} />
-      ))}
+      <SpriteShapes sprite={sprite} colours={colours} />
     </svg>
   )
 }

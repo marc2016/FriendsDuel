@@ -9,6 +9,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.GameLevel;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -118,6 +119,11 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   @Override
   public String id() {
     return "pictureZoom";
+  }
+
+  @Override
+  public GameLevel level() {
+    return GameLevel.INTERMEDIATE;
   }
 
   @Override
@@ -371,7 +377,7 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
 
   @Override
   public void checkInput(PictureZoom state, Nickname player, RoundAction action, RoundInput input) {
-    if (input.text() != null && input.text().length() > MAX_ANSWER_LENGTH) {
+    if (action == RoundAction.ANSWER && input.requireText().length() > MAX_ANSWER_LENGTH) {
       throw new RejectionException("Die Antwort ist zu lang.");
     }
   }

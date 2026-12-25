@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.http.server.ServletServerHttpResponse;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -73,5 +74,12 @@ class SameHostOriginTest {
   void aMalformedOriginIsRefused() {
     assertThat(accepts("https://game example.de", "game.example.de")).isFalse();
     assertThat(accepts("null", "game.example.de")).isFalse();
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"null", "file:///index.html", "https://game example.de"})
+  void anOriginWithoutAHostIsRefusedEvenWithoutAHostHeader(String origin) {
+    assertThat(accepts(origin, null)).isFalse();
+    assertThat(accepts(origin, "")).isFalse();
   }
 }

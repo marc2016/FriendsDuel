@@ -17,6 +17,7 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterHelpShown;
+import de.friendsduel.round.posterround.own.OwnPosters;
 import de.friendsduel.round.posterround.tmdb.MoviePools;
 import de.friendsduel.round.posterround.tmdb.PosterImageTokens;
 import de.friendsduel.round.posterround.tmdb.PosterImages;
@@ -49,9 +50,10 @@ class PosterRoundHelpTest {
     type =
         new PosterRoundType(
             settings,
+            new OwnPosters(time),
             MoviePools.loadedFrom(tmdb, settings, time),
             new PosterImageTokens(),
-            new PosterImages(client, preload -> {}));
+            new PosterImages(client, new OwnPosters(time), preload -> {}));
   }
 
   @AfterEach
@@ -61,8 +63,7 @@ class PosterRoundHelpTest {
 
   @Test
   void withHelpFromSecondTwentyWithFourTitlesEveryoneSeesFourDifferentTitlesOneOfThemRight() {
-    PosterRound round =
-        atSecond(18, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+    PosterRound round = atSecond(18, type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE));
     assertThat(type.viewFor(round, new Viewer.Spectator()).options()).isNull();
     assertThat(type.wakeUpAt(round)).contains(Instant.EPOCH.plusSeconds(20));
 
@@ -81,8 +82,7 @@ class PosterRoundHelpTest {
 
   @Test
   void theTimeSpentAnsweringDoesNotCountTowardsTheSecondTheHelpAppears() {
-    PosterRound round =
-        atSecond(18, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+    PosterRound round = atSecond(18, type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE));
     round = type.handle(round, acted(ANNA, BUZZ, 18)).state();
     round = type.handle(round, typed(ANNA, "Titanic", 25)).state();
     assertThat(type.viewFor(round, new Viewer.Spectator()).options()).isNull();
@@ -97,7 +97,16 @@ class PosterRoundHelpTest {
   void withTheHelpSwitchedOffNoTitlesAppearWhileThePosterRevealsItselfToTheEnd() {
     var withoutHelp =
         new PosterRoundSettings(
-            5, PosterReveal.PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+            5,
+            PosterReveal.PIXELS,
+            30,
+            false,
+            20,
+            4,
+            PosterMovies.POPULAR,
+            null,
+            null,
+            PosterSource.TMDB);
     PosterRound round = type.start(withoutHelp, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     while (type.wakeUpAt(round).isPresent()) {
@@ -111,7 +120,7 @@ class PosterRoundHelpTest {
   @Test
   void onceTheHelpIsVisibleThePosterIsWorthFivePointsAndARightTitleGivesTheTeamFive() {
     PosterRound helped =
-        atSecond(21, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+        atSecond(21, type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE));
     assertThat(type.viewFor(helped, new Viewer.Spectator()).pointsNow()).isEqualTo(5);
 
     PosterRound answering = type.handle(helped, acted(ANNA, BUZZ, 22)).state();
@@ -125,8 +134,7 @@ class PosterRoundHelpTest {
 
   @Test
   void theAppearanceOfTheHelpIsAShowMomentForEveryoneButANewStageIsNot() {
-    PosterRound round =
-        atSecond(18, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+    PosterRound round = atSecond(18, type.start(TmdbSettings.POPULAR, ANNA_IN_RED_AND_BEN_IN_BLUE));
 
     RoundStep<PosterRound> helped = type.handle(round, new WakeUp(Instant.EPOCH.plusSeconds(20)));
     RoundStep<PosterRound> nextStage =
@@ -140,7 +148,16 @@ class PosterRoundHelpTest {
   void withHelpFromSecondZeroEachPosterShowsItsTitlesFromTheStartForFivePoints() {
     var helpRightAway =
         new PosterRoundSettings(
-            2, PosterReveal.PIXELS, 30, true, 0, 3, PosterMovies.POPULAR, null, null);
+            2,
+            PosterReveal.PIXELS,
+            30,
+            true,
+            0,
+            3,
+            PosterMovies.POPULAR,
+            null,
+            null,
+            PosterSource.TMDB);
     PosterRound first = type.start(helpRightAway, ANNA_IN_RED_AND_BEN_IN_BLUE);
     assertThat(type.viewFor(first, new Viewer.Spectator()).options()).hasSize(3);
     assertThat(type.viewFor(first, new Viewer.Spectator()).pointsNow()).isEqualTo(5);

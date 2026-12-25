@@ -1,0 +1,749 @@
+# grossstaedte | Große Städte
+Berlin
+Hamburg
+München
+Köln
+Frankfurt am Main
+Stuttgart
+Düsseldorf
+Leipzig
+Dortmund
+Essen
+Bremen
+Dresden
+Hannover
+Nürnberg
+Duisburg
+Bochum
+Wuppertal
+Bielefeld
+Bonn
+Münster|Münster (Westfalen)
+Mannheim
+Karlsruhe
+Augsburg
+Wiesbaden
+Mönchengladbach
+Gelsenkirchen
+Aachen
+Braunschweig
+Kiel
+Chemnitz
+Halle an der Saale|Halle (Saale)
+Magdeburg
+Freiburg im Breisgau
+Krefeld
+Mainz
+Lübeck
+Erfurt
+Oberhausen
+Rostock
+Kassel
+Hagen
+Potsdam
+Saarbrücken
+Hamm
+Ludwigshafen am Rhein
+Oldenburg|Oldenburg (Oldb)
+Mülheim an der Ruhr
+Osnabrück
+Leverkusen
+Heidelberg
+Darmstadt
+Solingen
+Regensburg
+Herne
+Paderborn
+Neuss
+Ingolstadt
+Offenbach am Main
+Fürth
+Ulm
+Heilbronn
+Pforzheim
+Würzburg
+Wolfsburg
+Göttingen
+Bottrop
+Reutlingen
+Erlangen
+Bremerhaven
+Koblenz
+Bergisch Gladbach
+Remscheid
+Trier
+Recklinghausen
+Jena
+Moers
+Salzgitter
+Siegen
+Gütersloh
+Hildesheim
+Hanau
+Cottbus
+Kaiserslautern
+Schwerin
+Witten
+Gera
+Zwickau
+Düren
+Iserlohn
+Esslingen am Neckar
+Ludwigsburg
+Tübingen
+Flensburg
+Villingen-Schwenningen
+Konstanz
+Worms
+Marburg
+Lüneburg
+Bayreuth
+Bamberg
+# staedte | Kleine und mittlere Städte
+Passau
+Weimar
+Stralsund
+Greifswald
+Wismar
+Görlitz
+Bautzen
+Plauen
+Goslar
+Celle
+Emden
+Wilhelmshaven
+Cuxhaven
+Husum
+Lindau am Bodensee|Lindau (Bodensee)
+Friedrichshafen
+Ravensburg
+Füssen
+Garmisch-Partenkirchen
+Berchtesgaden
+Rosenheim
+Landshut
+Straubing
+Rothenburg ob der Tauber
+Dinkelsbühl
+Coburg
+Aschaffenburg
+Schweinfurt
+Fulda
+Gießen
+Wetzlar
+Limburg an der Lahn
+Speyer
+Landau in der Pfalz
+Baden-Baden
+Offenburg
+Rastatt
+Sigmaringen
+Tuttlingen
+Biberach an der Riß
+Aalen
+Heidenheim an der Brenz
+Schwäbisch Hall
+Bad Mergentheim
+Tauberbischofsheim
+Eisenach
+Gotha
+Suhl
+Meiningen
+Saalfeld|Saalfeld/Saale
+Nordhausen
+Mühlhausen in Thüringen|Mühlhausen/Thüringen
+Quedlinburg
+Wernigerode
+Halberstadt
+Stendal
+Salzwedel
+Lutherstadt Wittenberg
+Dessau|Dessau-Roßlau
+Naumburg an der Saale|Naumburg (Saale)
+Merseburg
+Brandenburg an der Havel
+Frankfurt an der Oder|Frankfurt (Oder)
+Eberswalde
+Schwedt|Schwedt/Oder
+Prenzlau
+Neuruppin
+Wittenberge
+Senftenberg
+Luckenwalde
+Neubrandenburg
+Güstrow
+Waren an der Müritz|Waren (Müritz)
+Parchim
+Anklam
+Itzehoe
+Heide in Holstein|Heide (Holstein)
+Rendsburg
+Eutin
+Neumünster
+Mölln
+Stade
+Buxtehude
+Verden an der Aller|Verden (Aller)
+Nienburg an der Weser|Nienburg/Weser
+Uelzen
+Soltau
+Gifhorn
+Peine
+Hameln
+Holzminden
+Einbeck
+Göppingen
+Papenburg
+Leer in Ostfriesland|Leer (Ostfriesland)
+Aurich
+Norden|Norden (Ostfriesland)
+Cloppenburg
+Vechta
+Lingen|Lingen (Ems)
+Nordhorn
+Rheine
+Bocholt
+Kleve
+Wesel
+Xanten
+Soest
+Lippstadt
+Arnsberg
+Winterberg
+Detmold
+Minden
+Höxter
+Euskirchen
+Monschau
+Bad Honnef
+Andernach
+Neuwied
+Mayen
+Bitburg
+Bernkastel-Kues
+Idar-Oberstein
+Bad Kreuznach
+Pirmasens
+Zweibrücken
+Homburg im Saarland|Homburg
+Saarlouis
+Merzig
+Sankt Wendel|St. Wendel
+Kulmbach
+Hof an der Saale|Hof (Saale)
+Weiden in der Oberpfalz|Weiden in der Oberpfalz
+Amberg
+Cham in der Oberpfalz|Cham (Oberpfalz)
+Ansbach
+Eichstätt
+Nördlingen
+Donauwörth
+Memmingen
+Kempten im Allgäu|Kempten (Allgäu)
+Kaufbeuren
+Landsberg am Lech
+Bad Tölz
+Traunstein
+Burghausen
+Altötting
+Deggendorf
+Zwiesel
+Bad Reichenhall
+Mittenwald
+Oberstdorf
+Freiberg
+Annaberg-Buchholz
+Pirna
+Zittau
+Riesa
+Torgau
+Döbeln
+Hoyerswerda
+Bad Hersfeld
+Korbach
+Eschwege
+Lörrach
+Emmendingen
+Freudenstadt
+Rottweil
+Singen am Hohentwiel|Singen (Hohentwiel)
+# wahrzeichen | Sehenswürdigkeiten
+Kölner Dom|Kölner Dom|Köln
+Brandenburger Tor|Brandenburger Tor|Berlin
+Schloss Neuschwanstein|Schloss Neuschwanstein|Schwangau
+Elbphilharmonie|Elbphilharmonie|Hamburg
+Frauenkirche in Dresden|Frauenkirche (Dresden)|Dresden
+Holstentor|Holstentor|Lübeck
+Porta Nigra|Porta Nigra|Trier
+Heidelberger Schloss|Heidelberger Schloss|Heidelberg
+Wartburg|Wartburg|Eisenach
+Ulmer Münster|Ulmer Münster|Ulm
+Schloss Sanssouci|Schloss Sanssouci|Potsdam
+Burg Eltz|Burg Eltz|Wierschem
+Burg Hohenzollern|Burg Hohenzollern|Bisingen
+Schloss Lichtenstein|Schloss Lichtenstein (Württemberg)|Lichtenstein
+Schweriner Schloss|Schweriner Schloss|Schwerin
+Semperoper|Semperoper|Dresden
+Loreley|Loreley|Sankt Goarshausen
+Zeche Zollverein|Zeche Zollverein|Essen
+Schloss Herrenchiemsee|Neues Schloss Herrenchiemsee|Chiemsee
+Schloss Linderhof|Schloss Linderhof|Ettal
+Kloster Ettal|Kloster Ettal|Ettal
+Wieskirche|Wieskirche|Steingaden
+Kloster Maulbronn|Kloster Maulbronn|Maulbronn
+Kloster Andechs|Kloster Andechs|Andechs
+Kloster Weltenburg|Kloster Weltenburg|Kelheim
+Aachener Dom|Aachener Dom|Aachen
+Speyerer Dom|Speyerer Dom|Speyer
+Wormser Dom|Wormser Dom|Worms
+Magdeburger Dom|Magdeburger Dom|Magdeburg
+Naumburger Dom|Naumburger Dom|Naumburg
+Schloss Pillnitz|Schloss Pillnitz|Dresden
+Festung Königstein|Festung Königstein|Königstein
+Basteibrücke|Basteibrücke|Lohmen
+Göltzschtalbrücke|Göltzschtalbrücke|Netzschkau
+Rakotzbrücke|Rakotzbrücke|Gablenz
+Fürst-Pückler-Park in Bad Muskau|Fürst-Pückler-Park Bad Muskau|Bad Muskau
+Wasserstraßenkreuz Magdeburg|Wasserstraßenkreuz Magdeburg|Magdeburg
+Schiffshebewerk Niederfinow|Schiffshebewerk Niederfinow|Niederfinow
+Tropical Islands|Tropical Islands|Halbe
+Schloss Rheinsberg|Schloss Rheinsberg|Rheinsberg
+Besucherbergwerk Rammelsberg|Rammelsberg|Goslar
+Kaiserpfalz Goslar|Kaiserpfalz Goslar|Goslar
+Schloss Marienburg|Schloss Marienburg (Pattensen)|Pattensen
+Leuchtturm Roter Sand|Leuchtturm Roter Sand|Nordsee
+Leuchtturm Westerheversand|Leuchtturm Westerheversand|Westerhever
+Kap Arkona|Kap Arkona|Putgarten
+Seebrücke Sellin|Seebrücke Sellin|Sellin
+Doberaner Münster|Doberaner Münster|Bad Doberan
+Schloss Glücksburg|Schloss Glücksburg (Glücksburg)|Glücksburg
+Rendsburger Hochbrücke|Rendsburger Hochbrücke|Rendsburg
+Fehmarnsundbrücke|Fehmarnsundbrücke|Fehmarn
+Miniatur Wunderland|Miniatur Wunderland|Hamburg
+Universum Bremen|Universum Bremen|Bremen
+Klimahaus Bremerhaven|Klimahaus Bremerhaven 8° Ost|Bremerhaven
+Phaeno|Phaeno|Wolfsburg
+Meyer Werft|Meyer Werft|Papenburg
+Schloss Nordkirchen|Schloss Nordkirchen|Nordkirchen
+Burg Altena|Burg Altena|Altena
+Externsteine|Externsteine|Horn-Bad Meinberg
+Gasometer Oberhausen|Gasometer Oberhausen|Oberhausen
+Phantasialand|Phantasialand|Brühl
+Schloss Augustusburg in Brühl|Schlösser Augustusburg und Falkenlust|Brühl
+Schloss Drachenburg|Schloss Drachenburg|Königswinter
+Nürburgring|Nürburgring|Nürburg
+Kloster Maria Laach|Abtei Maria Laach|Glees
+Marksburg|Marksburg|Braubach
+Reichsburg Cochem|Reichsburg Cochem|Cochem
+Niederwalddenkmal|Niederwalddenkmal|Rüdesheim am Rhein
+Saalburg|Kastell Saalburg|Bad Homburg
+Grube Messel|Grube Messel|Messel
+Bergpark Wilhelmshöhe|Bergpark Wilhelmshöhe|Kassel
+Edersee-Staumauer|Edersee|Edertal
+Völklinger Hütte|Völklinger Hütte|Völklingen
+Europa-Park|Europa-Park|Rust
+Schloss Schwetzingen|Schloss Schwetzingen|Schwetzingen
+Hockenheimring|Hockenheimring Baden-Württemberg|Hockenheim
+Fernsehturm Stuttgart|Fernsehturm Stuttgart|Stuttgart
+Blühendes Barock|Blühendes Barock|Ludwigsburg
+Blautopf|Blautopf|Blaubeuren
+Pfahlbauten Unteruhldingen|Pfahlbaumuseum Unteruhldingen|Uhldingen-Mühlhofen
+Schloss Salem|Reichsabtei Salem|Salem
+Legoland Deutschland|Legoland Deutschland|Günzburg
+Skyline Park|Skyline Park|Rammingen
+Allianz Arena|Allianz Arena|München
+Fuggerei|Fuggerei|Augsburg
+Nürnberger Burg|Nürnberger Burg|Nürnberg
+Veste Coburg|Veste Coburg|Coburg
+Bayreuther Festspielhaus|Bayreuther Festspielhaus|Bayreuth
+Basilika Vierzehnheiligen|Basilika Vierzehnheiligen|Bad Staffelstein
+Steinerne Brücke|Steinerne Brücke|Regensburg
+Walhalla|Walhalla|Donaustauf
+Befreiungshalle|Befreiungshalle|Kelheim
+Burg zu Burghausen|Burg zu Burghausen|Burghausen
+Schloss Nymphenburg|Schloss Nymphenburg|München
+Therme Erding|Therme Erding|Erding
+Krämerbrücke|Krämerbrücke|Erfurt
+Feengrotten in Saalfeld|Saalfelder Feengrotten|Saalfeld
+Wörlitzer Park|Wörlitzer Park|Oranienbaum-Wörlitz
+Bauhaus in Dessau|Bauhaus Dessau|Dessau-Roßlau
+Zwinger|Zwinger (Dresden)|Dresden
+Heide Park|Heide Park Resort|Soltau
+Hansa-Park|Hansa-Park|Sierksdorf
+Movie Park Germany|Movie Park Germany|Bottrop
+Serengeti-Park|Serengeti-Park|Hodenhagen
+Fort Fun Abenteuerland|Fort Fun Abenteuerland|Bestwig
+Plopsaland, der frühere Holiday Park|Plopsaland Deutschland|Haßloch
+Tripsdrill|Erlebnispark Tripsdrill|Cleebronn
+Belantis|Belantis|Leipzig
+# natur | Berge, Seen und Inseln
+Zugspitze
+Watzmann
+Brocken|Brocken
+Feldberg im Schwarzwald|Feldberg (Berg im Schwarzwald)
+Großer Feldberg im Taunus|Großer Feldberg
+Fichtelberg im Erzgebirge|Fichtelberg (Erzgebirge)
+Großer Arber
+Wasserkuppe
+Großer Inselsberg
+Großer Beerberg
+Kahler Asten
+Langenberg im Rothaargebirge|Langenberg (Rothaargebirge)
+Erbeskopf
+Hohe Acht
+Donnersberg|Donnersberg
+Drachenfels im Siebengebirge|Drachenfels (Siebengebirge)
+Kandel im Schwarzwald|Kandel (Berg)
+Belchen im Schwarzwald|Belchen (Schwarzwald)
+Hornisgrinde
+Lemberg auf der Schwäbischen Alb|Lemberg (Schwäbische Alb)
+Hesselberg|Hesselberg
+Ochsenkopf im Fichtelgebirge|Ochsenkopf (Fichtelgebirge)
+Schneeberg im Fichtelgebirge|Schneeberg (Fichtelgebirge)
+Kreuzberg in der Rhön|Kreuzberg (Rhön)
+Wendelstein|Wendelstein (Berg)
+Nebelhorn|Nebelhorn (Berg)
+Wank|Wank (Berg)
+Hoher Meißner
+Wurmberg im Harz|Wurmberg (Harz)
+Melibokus
+Katzenbuckel
+Kaiserstuhl|Kaiserstuhl (Gebirge)
+Lilienstein
+Lausche
+Wilseder Berg
+Bungsberg
+Petersberg bei Halle|Petersberg (Saalekreis)
+Königsstuhl auf Rügen|Königsstuhl (Rügen)
+Teufelsmauer im Harz|Teufelsmauer (Harz)
+Chiemsee
+Königssee
+Tegernsee
+Starnberger See
+Ammersee
+Walchensee
+Eibsee
+Schliersee
+Forggensee
+Großer Alpsee|Großer Alpsee
+Bodensee
+Titisee
+Schluchsee|Schluchsee
+Mummelsee
+Federsee
+Großer Brombachsee
+Laacher See
+Steinhuder Meer
+Dümmer|Dümmer
+Zwischenahner Meer
+Großer Plöner See
+Schaalsee
+Müritz
+Schweriner See
+Plauer See|Plauer See (Mecklenburg)
+Kummerower See
+Tollensesee
+Scharmützelsee
+Stechlinsee
+Großer Müggelsee
+Cospudener See
+Bleilochtalsperre
+Rappbodetalsperre
+Möhnesee|Möhnetalsperre
+Biggesee|Biggetalsperre
+Sylt
+Amrum
+Föhr
+Pellworm
+Hallig Hooge|Hooge
+Hallig Langeneß|Langeneß
+Helgoland
+Borkum
+Juist
+Norderney
+Baltrum
+Langeoog
+Spiekeroog
+Wangerooge
+Neuwerk|Neuwerk (Insel)
+Fehmarn
+Poel|Poel
+Hiddensee
+Rügen
+Usedom
+Insel Mainau|Mainau
+Insel Reichenau|Reichenau (Insel)
+Lüneburger Heide
+Spreewald
+Schorfheide
+Breitachklamm
+Partnachklamm
+Höllentalklamm
+Triberger Wasserfälle
+Uracher Wasserfall
+Geroldsauer Wasserfall
+Trusetaler Wasserfall
+Atta-Höhle
+Baumannshöhle im Harz|Baumannshöhle
+Barbarossahöhle
+Aachtopf|Aachtopf
+Donaudurchbruch bei Weltenburg|Weltenburger Enge
+Saarschleife
+Moselschleife bei Bremm|Bremm
+Wutachschlucht
+Fischland-Darß-Zingst
+# ortsnamen | Kuriose Ortsnamen
+Elend|Elend (Harz)
+Sorge|Sorge (Harz)
+Hodenhagen
+Titting
+Tittmoning
+Pfaffenhofen an der Ilm
+Buxheim|Buxheim (Schwaben)
+Katzenelnbogen
+Katzhütte
+Hundeluft
+Hundsbach|Hundsbach
+Oberkotzau
+Kotzen|Kotzen (Havelland)
+Pissen|Pissen (Leuna)
+Poppenhausen|Poppenhausen (Wasserkuppe)
+Poppenbüll
+Busenberg
+Busendorf in Oberfranken|Busendorf (Rattelsdorf)
+Wixhausen|Darmstadt-Wixhausen
+Linsengericht|Linsengericht (Hessen)
+Bösgesäß
+Biere|Biere (Bördeland)
+Kuhbier|Kuhbier (Groß Pankow)
+Kuhschnappel
+Ochsenfurt
+Schweinschied
+Affing
+Affalterbach
+Affstätt
+Regen im Bayerischen Wald|Regen (Stadt)
+Sommerloch|Sommerloch (bei Bad Kreuznach)
+Winterspelt
+Herbstein
+Winterbach|Winterbach (Remstal)
+Himmelpforten
+Himmelpfort
+Himmelreich im Schwarzwald|Himmelreich (Kirchzarten)
+Höllental im Schwarzwald|Höllental (Schwarzwald)
+Amerika in Sachsen|Amerika (Penig)
+Rom in Mecklenburg|Rom (Mecklenburg)
+Motzen|Motzen (Mittenwalde)
+Lederhose|Lederhose (Thüringen)
+Oberhosenbach|Oberhosenbach
+Schnega
+Schnakenbek
+Knoblauch bei Potsdam|Knoblauch (Ketzin)
+Pfeffelbach
+Pfeffenhausen
+Salz|Salz (Westerwald)
+Essig|Essig (Swisttal)
+Butterstadt
+Sauerlach
+Süßen|Süßen
+Bad Salzuflen
+Egg an der Günz
+Nackenheim
+Rückersdorf|Rückersdorf (Mittelfranken)
+Kniebis
+Fußgönheim
+Haarbach
+Langenzenn
+Zahna|Zahna-Elster
+Mundelsheim
+Ohrdruf
+Ohrenbach
+Augustfehn
+Osterwald|Osterwald
+Sankt Nikolaus im Saarland|St. Nikolaus (Großrosseln)
+Engelskirchen
+Nikolausberg|Nikolausberg
+Fickmühlen
+Feucht|Feucht (Mittelfranken)
+Petting|Petting (Gemeinde)
+Blasewitz
+Kissing
+Küssaberg
+Lieblos
+Liebenwalde
+Liebenscheid
+Ehekirchen
+Treuenbrietzen
+Warngau
+Machtlos in Ronshausen|Machtlos (Ronshausen)
+Ohnastetten
+Witzwort
+Witzenhausen
+Lachen|Lachen (Schwaben)
+Lachendorf
+Hasenmoor
+Froschhausen|Froschhausen
+Mückenloch
+Mücke|Mücke (Hessen)
+Wespen|Wespen (Barby)
+Bienenbüttel
+Schlangen|Schlangen (Gemeinde)
+Schlangenbad
+Drachhausen
+Wolfratshausen
+Fuchstal
+Dachsenhausen
+Igel an der Mosel|Igel (Mosel)
+Katzweiler
+Mausbach|Mausbach (Stolberg)
+Rattenberg|Rattenberg (Niederbayern)
+Rattelsdorf
+Vogelsang-Warsin
+Schwanewede
+Dummerstorf
+Großkarolinenfeld
+Kleinmachnow
+Winzlar
+Langweid am Lech
+Langweiler|Langweiler (bei Idar-Oberstein)
+Ruhla
+Ruhmannsfelden
+Müden an der Aller|Müden (Aller)
+Wachenheim an der Weinstraße
+Kissenbrück
+Hammelburg
+Riesenbeck
+Sonnewalde
+Sonneberg
+Sternberg in Mecklenburg|Sternberg
+Feuchtwangen
+Kaltenkirchen
+Warmensteinach
+Kaltennordheim
+Geldern
+Goldbach|Goldbach (Unterfranken)
+Silberstedt
+Reichenbach im Vogtland
+Armsheim
+Lustadt
+Pupplinger Au
+Assamstadt
+Bad Kissingen
+# woher | Woher kommt das?
+Hier wurde Haribo gegründet|Bonn
+Hier sitzt der Sportartikelhersteller Adidas|Herzogenaurach
+Hier kommt Ritter Sport her|Waldenbuch
+Hier sitzt Dr. Oetker|Bielefeld
+Hier sitzt Miele, bekannt für Waschmaschinen|Gütersloh
+Hier wird Jägermeister hergestellt|Wolfenbüttel
+Hier kommt Playmobil her|Zirndorf
+Hier entstand der Teddybär von Steiff|Giengen an der Brenz
+Hier kommen die Spiele und Puzzles von Ravensburger her|Ravensburg
+Hier steht das Stammwerk von Volkswagen|Wolfsburg
+Hier sitzt Audi|Ingolstadt
+Hier sitzt Opel|Rüsselsheim am Main
+Hier sitzt BMW|München
+Hier sitzt der Softwarekonzern SAP|Walldorf
+Hier sitzt Carl Zeiss|Oberkochen
+Hier findet die Kunstausstellung documenta statt|Kassel
+Hier kommen die Kekse von Bahlsen her|Hannover
+Hier werden die Halloren-Kugeln gemacht|Halle (Saale)
+Hier wird Radeberger Pilsner gebraut|Radeberg
+Hier wird Warsteiner gebraut|Warstein
+Hier wird Bitburger gebraut|Bitburg
+Hier wird Krombacher gebraut|Kreuztal
+Hier wird Beck’s gebraut|Bremen
+Hier wird das Bier mit dem Plopp gebraut|Flensburg
+Hier wird Köstritzer Schwarzbier gebraut|Bad Köstritz
+Hier wird Erdinger Weißbier gebraut|Erding
+Hier wird Jever gebraut|Jever
+Hier kommt Rotkäppchen-Sekt her|Freyburg (Unstrut)
+Hier kommt das Porzellan mit den gekreuzten Schwertern her|Meißen
+Hier kommen die Bleistifte von Faber-Castell her|Stein (Mittelfranken)
+Hier sitzt tesa, bekannt für Klebeband|Norderstedt
+Hier kommen Mundharmonikas von Hohner her|Trossingen
+Hier sitzt Stihl, bekannt für Motorsägen|Waiblingen
+Hier sitzt Hugo Boss|Metzingen
+Hier lässt Trigema T-Shirts nähen|Burladingen
+Hier sitzt WMF, bekannt für Besteck und Töpfe|Geislingen an der Steige
+Hier sitzt Villeroy & Boch|Mettlach
+Hier sitzt Zwilling, bekannt für Messer|Solingen
+Hier sitzt Vorwerk, die Firma hinter dem Thermomix|Wuppertal
+Hier sitzt Bayer, bekannt für Aspirin|Leverkusen
+Hier sitzt der Chemiekonzern BASF|Ludwigshafen am Rhein
+Hier sitzt Katjes|Emmerich am Rhein
+Hier wird die deutsche Milka hergestellt|Lörrach
+Hier kommt das berühmteste Marzipan her|Lübeck
+Hier kommen die Printen her|Aachen
+Hier kommt das Tischfußballspiel Tipp-Kick her|Villingen-Schwenningen
+Hier kommen Modelleisenbahnen von Märklin her|Göppingen
+Hier wurde der Trabant gebaut|Zwickau
+Hier wurden MZ-Motorräder gebaut|Zschopau
+Hier steht eine Statue von Bernd das Brot|Erfurt
+Hier wird Nutella für Deutschland hergestellt|Stadtallendorf
+Hier wurde Johann Sebastian Bach geboren|Eisenach
+Hier wurde Ludwig van Beethoven geboren|Bonn
+Hier wurde Johann Wolfgang von Goethe geboren|Frankfurt am Main
+Hier wurde Friedrich Schiller geboren|Marbach am Neckar
+Hier wurde Martin Luther geboren|Lutherstadt Eisleben
+Hier wurde Albert Einstein geboren|Ulm
+Hier wurde Johannes Gutenberg geboren|Mainz
+Hier wurde Robert Schumann geboren|Zwickau
+Hier wurde Georg Friedrich Händel geboren|Halle (Saale)
+Hier wurde Albrecht Dürer geboren|Nürnberg
+Hier wurde Carl Friedrich Gauß geboren|Braunschweig
+Hier wurde Caspar David Friedrich geboren|Greifswald
+Hier wurde Thomas Mann geboren|Lübeck
+Hier wurde Karl May geboren|Hohenstein-Ernstthal
+Hier wurden die Brüder Grimm geboren|Hanau
+Hier wurde Boris Becker geboren|Leimen (Baden)
+Hier wurde Steffi Graf geboren|Mannheim
+Hier wuchs Michael Schumacher auf|Kerpen
+Hier wurde Sebastian Vettel geboren|Heppenheim (Bergstraße)
+Hier wurde Toni Kroos geboren|Greifswald
+Hier wurde Dirk Nowitzki geboren|Würzburg
+Hier wurde Thomas Müller geboren|Weilheim in Oberbayern
+Hier wurde Heidi Klum geboren|Bergisch Gladbach
+Hier wurde Levi Strauss geboren, der Erfinder der Jeans|Buttenheim
+Hier wurde Otto Waalkes geboren|Emden
+Hier wurde Loriot geboren|Brandenburg an der Havel
+Hier wurde Udo Lindenberg geboren|Gronau (Westf.)
+Hier wurde Nena geboren|Hagen
+Hier wurde Herbert Grönemeyer geboren|Göttingen
+Hier lebte der Baron von Münchhausen|Bodenwerder
+Hier soll Till Eulenspiegel begraben sein|Mölln
+Hierher wollten Esel, Hund, Katze und Hahn|Bremen
+Hier lockte der Rattenfänger die Ratten an|Hameln
+Hier kommen Tokio Hotel her|Magdeburg
+Hier kommen die Scorpions her|Hannover
+Hier kommen Die Toten Hosen her|Düsseldorf
+Hier findet jeden Sommer ein riesiges Metal-Festival statt|Wacken
+Hier findet das Hurricane Festival statt|Scheeßel
+Hier reitet jeden Sommer Winnetou|Bad Segeberg
+Hier gibt es alle zehn Jahre die Passionsspiele|Oberammergau
+Hier finden die Richard-Wagner-Festspiele statt|Bayreuth
+Hier spielt man jeden Sommer Störtebeker|Ralswiek
+Hier beginnt die Vierschanzentournee|Oberstdorf
+Hier steht die Biathlon-Arena am Rennsteig|Oberhof
+Hier findet im Chiemgau der Biathlon-Weltcup statt|Ruhpolding
+Hier werden die Verkehrspunkte gezählt|Flensburg
+Hier sitzt das Bundesverfassungsgericht|Karlsruhe
+Hier stiegen die ersten Zeppeline auf|Friedrichshafen
+Hier entdeckte Röntgen die Röntgenstrahlen|Würzburg
+Hier baute Carl Benz sein erstes Auto|Mannheim
+Hier steht das Konrad-Zuse-Museum|Hünfeld
+Hier steht das Deutsche Uhrenmuseum mit vielen Kuckucksuhren|Furtwangen im Schwarzwald
+Hier starten die meisten Kahnfahrten durch den Spreewald|Lübbenau/Spreewald
+Hier sitzt Lidl|Neckarsulm
+Hier sitzt Rossmann|Burgwedel
+Hier wurde Aldi gegründet|Essen
+Hier sitzt der Versandhändler Otto|Hamburg
+Hier ist das Dorf der Holzspielzeugmacher im Erzgebirge|Seiffen/Erzgeb.
+Hier steht das Deutsche Spielzeugmuseum|Sonneberg
+Hier werden Uhren von A. Lange & Söhne gebaut|Glashütte (Sachsen)
+Hier steht das Dinosaurier-Museum Altmühltal|Denkendorf (Oberbayern)
+Hier steht die älteste noch bestehende Universität Deutschlands|Heidelberg
+Hier steht das Auswandererhaus|Bremerhaven
+Hier liegt das Ozeaneum|Stralsund
+Hier wird das Oktoberfest gefeiert|München
+Hier wird der Cannstatter Wasen gefeiert|Stuttgart

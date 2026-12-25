@@ -14,7 +14,7 @@ class EstimationDuelRestartAcceptanceTest {
 
   private static final String TWO_QUESTIONS =
       """
-      {"questions":2,"pack":null,"packName":null,"secondsToEstimate":30,"points":10,"bullseyeBonus":5}
+      {"questions":2,"pack":null,"packName":null,"secondsToEstimate":30,"points":10,"bullseyeBonus":0}
       """;
   private static final Duration REVEAL = Duration.ofSeconds(12);
   private static final Duration TWENTY_SECONDS = Duration.ofSeconds(20);

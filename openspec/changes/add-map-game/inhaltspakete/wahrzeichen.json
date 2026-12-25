@@ -1,0 +1,979 @@
+{
+  "id": "wahrzeichen",
+  "name": "Sehenswürdigkeiten",
+  "reviewed": true,
+  "places": [
+    {
+      "id": "map-wahrzeichen-0001",
+      "question": "Kölner Dom",
+      "answer": "Kölner Dom",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.9413,
+      "longitude": 6.9582,
+      "source": "Wikipedia: Kölner Dom"
+    },
+    {
+      "id": "map-wahrzeichen-0002",
+      "question": "Brandenburger Tor",
+      "answer": "Brandenburger Tor",
+      "region": "Berlin",
+      "latitude": 52.5164,
+      "longitude": 13.3778,
+      "source": "Wikipedia: Brandenburger Tor"
+    },
+    {
+      "id": "map-wahrzeichen-0003",
+      "question": "Schloss Neuschwanstein",
+      "answer": "Schloss Neuschwanstein",
+      "region": "Schwangau, Bayern",
+      "latitude": 47.5576,
+      "longitude": 10.7497,
+      "source": "Wikipedia: Schloss Neuschwanstein"
+    },
+    {
+      "id": "map-wahrzeichen-0004",
+      "question": "Elbphilharmonie",
+      "answer": "Elbphilharmonie",
+      "region": "Hamburg",
+      "latitude": 53.5414,
+      "longitude": 9.9842,
+      "source": "Wikipedia: Elbphilharmonie"
+    },
+    {
+      "id": "map-wahrzeichen-0005",
+      "question": "Frauenkirche in Dresden",
+      "answer": "Frauenkirche in Dresden",
+      "region": "Sachsen",
+      "latitude": 51.0519,
+      "longitude": 13.7416,
+      "source": "Wikipedia: Frauenkirche (Dresden)"
+    },
+    {
+      "id": "map-wahrzeichen-0006",
+      "question": "Holstentor",
+      "answer": "Holstentor",
+      "region": "Lübeck, Schleswig-Holstein",
+      "latitude": 53.8663,
+      "longitude": 10.6796,
+      "source": "Wikipedia: Holstentor"
+    },
+    {
+      "id": "map-wahrzeichen-0007",
+      "question": "Porta Nigra",
+      "answer": "Porta Nigra",
+      "region": "Trier, Rheinland-Pfalz",
+      "latitude": 49.7597,
+      "longitude": 6.644,
+      "source": "Wikipedia: Porta Nigra"
+    },
+    {
+      "id": "map-wahrzeichen-0008",
+      "question": "Heidelberger Schloss",
+      "answer": "Heidelberger Schloss",
+      "region": "Baden-Württemberg",
+      "latitude": 49.41,
+      "longitude": 8.716,
+      "source": "Wikipedia: Heidelberger Schloss"
+    },
+    {
+      "id": "map-wahrzeichen-0009",
+      "question": "Wartburg",
+      "answer": "Wartburg",
+      "region": "Eisenach, Thüringen",
+      "latitude": 50.9661,
+      "longitude": 10.3064,
+      "source": "Wikipedia: Wartburg"
+    },
+    {
+      "id": "map-wahrzeichen-0010",
+      "question": "Ulmer Münster",
+      "answer": "Ulmer Münster",
+      "region": "Baden-Württemberg",
+      "latitude": 48.3986,
+      "longitude": 9.9925,
+      "source": "Wikipedia: Ulmer Münster"
+    },
+    {
+      "id": "map-wahrzeichen-0011",
+      "question": "Schloss Sanssouci",
+      "answer": "Schloss Sanssouci",
+      "region": "Potsdam, Brandenburg",
+      "latitude": 52.4042,
+      "longitude": 13.0384,
+      "source": "Wikipedia: Schloss Sanssouci"
+    },
+    {
+      "id": "map-wahrzeichen-0012",
+      "question": "Burg Eltz",
+      "answer": "Burg Eltz",
+      "region": "Wierschem, Rheinland-Pfalz",
+      "latitude": 50.205,
+      "longitude": 7.3367,
+      "source": "Wikipedia: Burg Eltz"
+    },
+    {
+      "id": "map-wahrzeichen-0013",
+      "question": "Burg Hohenzollern",
+      "answer": "Burg Hohenzollern",
+      "region": "Bisingen, Baden-Württemberg",
+      "latitude": 48.3232,
+      "longitude": 8.9677,
+      "source": "Wikipedia: Burg Hohenzollern"
+    },
+    {
+      "id": "map-wahrzeichen-0014",
+      "question": "Schloss Lichtenstein",
+      "answer": "Schloss Lichtenstein",
+      "region": "Baden-Württemberg",
+      "latitude": 48.4066,
+      "longitude": 9.2583,
+      "source": "Wikipedia: Schloss Lichtenstein (Württemberg)"
+    },
+    {
+      "id": "map-wahrzeichen-0015",
+      "question": "Schweriner Schloss",
+      "answer": "Schweriner Schloss",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 53.6242,
+      "longitude": 11.4189,
+      "source": "Wikipedia: Schweriner Schloss"
+    },
+    {
+      "id": "map-wahrzeichen-0016",
+      "question": "Semperoper",
+      "answer": "Semperoper",
+      "region": "Dresden, Sachsen",
+      "latitude": 51.0545,
+      "longitude": 13.7352,
+      "source": "Wikipedia: Semperoper"
+    },
+    {
+      "id": "map-wahrzeichen-0017",
+      "question": "Loreley",
+      "answer": "Loreley",
+      "region": "Sankt Goarshausen, Rheinland-Pfalz",
+      "latitude": 50.1394,
+      "longitude": 7.7287,
+      "source": "Wikipedia: Loreley"
+    },
+    {
+      "id": "map-wahrzeichen-0018",
+      "question": "Zeche Zollverein",
+      "answer": "Zeche Zollverein",
+      "region": "Essen, Nordrhein-Westfalen",
+      "latitude": 51.4865,
+      "longitude": 7.0441,
+      "source": "Wikipedia: Zeche Zollverein"
+    },
+    {
+      "id": "map-wahrzeichen-0019",
+      "question": "Schloss Herrenchiemsee",
+      "answer": "Schloss Herrenchiemsee",
+      "region": "Chiemsee, Bayern",
+      "latitude": 47.8602,
+      "longitude": 12.4003,
+      "source": "Wikipedia: Neues Schloss Herrenchiemsee"
+    },
+    {
+      "id": "map-wahrzeichen-0020",
+      "question": "Schloss Linderhof",
+      "answer": "Schloss Linderhof",
+      "region": "Ettal, Bayern",
+      "latitude": 47.5703,
+      "longitude": 10.9582,
+      "source": "Wikipedia: Schloss Linderhof"
+    },
+    {
+      "id": "map-wahrzeichen-0021",
+      "question": "Kloster Ettal",
+      "answer": "Kloster Ettal",
+      "region": "Bayern",
+      "latitude": 47.5693,
+      "longitude": 11.0946,
+      "source": "Wikipedia: Kloster Ettal"
+    },
+    {
+      "id": "map-wahrzeichen-0022",
+      "question": "Wieskirche",
+      "answer": "Wieskirche",
+      "region": "Steingaden, Bayern",
+      "latitude": 47.6806,
+      "longitude": 10.9004,
+      "source": "Wikipedia: Wieskirche"
+    },
+    {
+      "id": "map-wahrzeichen-0023",
+      "question": "Kloster Maulbronn",
+      "answer": "Kloster Maulbronn",
+      "region": "Baden-Württemberg",
+      "latitude": 49.0011,
+      "longitude": 8.8129,
+      "source": "Wikipedia: Kloster Maulbronn"
+    },
+    {
+      "id": "map-wahrzeichen-0024",
+      "question": "Kloster Andechs",
+      "answer": "Kloster Andechs",
+      "region": "Bayern",
+      "latitude": 47.9744,
+      "longitude": 11.1831,
+      "source": "Wikipedia: Kloster Andechs"
+    },
+    {
+      "id": "map-wahrzeichen-0025",
+      "question": "Kloster Weltenburg",
+      "answer": "Kloster Weltenburg",
+      "region": "Kelheim, Bayern",
+      "latitude": 48.8992,
+      "longitude": 11.8204,
+      "source": "Wikipedia: Kloster Weltenburg"
+    },
+    {
+      "id": "map-wahrzeichen-0026",
+      "question": "Aachener Dom",
+      "answer": "Aachener Dom",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.7747,
+      "longitude": 6.0839,
+      "source": "Wikipedia: Aachener Dom"
+    },
+    {
+      "id": "map-wahrzeichen-0027",
+      "question": "Speyerer Dom",
+      "answer": "Speyerer Dom",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.3172,
+      "longitude": 8.4425,
+      "source": "Wikipedia: Speyerer Dom"
+    },
+    {
+      "id": "map-wahrzeichen-0028",
+      "question": "Wormser Dom",
+      "answer": "Wormser Dom",
+      "region": "Rheinland-Pfalz",
+      "latitude": 49.6302,
+      "longitude": 8.3598,
+      "source": "Wikipedia: Wormser Dom"
+    },
+    {
+      "id": "map-wahrzeichen-0029",
+      "question": "Magdeburger Dom",
+      "answer": "Magdeburger Dom",
+      "region": "Sachsen-Anhalt",
+      "latitude": 52.1247,
+      "longitude": 11.6345,
+      "source": "Wikipedia: Magdeburger Dom"
+    },
+    {
+      "id": "map-wahrzeichen-0030",
+      "question": "Naumburger Dom",
+      "answer": "Naumburger Dom",
+      "region": "Sachsen-Anhalt",
+      "latitude": 51.1547,
+      "longitude": 11.8039,
+      "source": "Wikipedia: Naumburger Dom"
+    },
+    {
+      "id": "map-wahrzeichen-0031",
+      "question": "Schloss Pillnitz",
+      "answer": "Schloss Pillnitz",
+      "region": "Dresden, Sachsen",
+      "latitude": 51.0089,
+      "longitude": 13.8702,
+      "source": "Wikipedia: Schloss Pillnitz"
+    },
+    {
+      "id": "map-wahrzeichen-0032",
+      "question": "Festung Königstein",
+      "answer": "Festung Königstein",
+      "region": "Sachsen",
+      "latitude": 50.919,
+      "longitude": 14.0567,
+      "source": "Wikipedia: Festung Königstein"
+    },
+    {
+      "id": "map-wahrzeichen-0033",
+      "question": "Basteibrücke",
+      "answer": "Basteibrücke",
+      "region": "Lohmen, Sachsen",
+      "latitude": 50.9622,
+      "longitude": 14.0714,
+      "source": "Wikipedia: Bastei (Fels)"
+    },
+    {
+      "id": "map-wahrzeichen-0034",
+      "question": "Göltzschtalbrücke",
+      "answer": "Göltzschtalbrücke",
+      "region": "Netzschkau, Sachsen",
+      "latitude": 50.6226,
+      "longitude": 12.2437,
+      "source": "Wikipedia: Göltzschtalbrücke"
+    },
+    {
+      "id": "map-wahrzeichen-0035",
+      "question": "Rakotzbrücke",
+      "answer": "Rakotzbrücke",
+      "region": "Gablenz, Sachsen",
+      "latitude": 51.5363,
+      "longitude": 14.6405,
+      "source": "Wikipedia: Rakotzbrücke"
+    },
+    {
+      "id": "map-wahrzeichen-0036",
+      "question": "Fürst-Pückler-Park in Bad Muskau",
+      "answer": "Fürst-Pückler-Park in Bad Muskau",
+      "region": "Sachsen",
+      "latitude": 51.55,
+      "longitude": 14.725,
+      "source": "Wikipedia: Fürst-Pückler-Park Bad Muskau"
+    },
+    {
+      "id": "map-wahrzeichen-0037",
+      "question": "Wasserstraßenkreuz Magdeburg",
+      "answer": "Wasserstraßenkreuz Magdeburg",
+      "region": "Sachsen-Anhalt",
+      "latitude": 52.2309,
+      "longitude": 11.7013,
+      "source": "Wikipedia: Wasserstraßenkreuz Magdeburg"
+    },
+    {
+      "id": "map-wahrzeichen-0038",
+      "question": "Schiffshebewerk Niederfinow",
+      "answer": "Schiffshebewerk Niederfinow",
+      "region": "Brandenburg",
+      "latitude": 52.8489,
+      "longitude": 13.9414,
+      "source": "Wikipedia: Schiffshebewerk Niederfinow"
+    },
+    {
+      "id": "map-wahrzeichen-0039",
+      "question": "Tropical Islands",
+      "answer": "Tropical Islands",
+      "region": "Halbe, Brandenburg",
+      "latitude": 52.0384,
+      "longitude": 13.7482,
+      "source": "Wikipedia: Tropical Islands"
+    },
+    {
+      "id": "map-wahrzeichen-0040",
+      "question": "Schloss Rheinsberg",
+      "answer": "Schloss Rheinsberg",
+      "region": "Brandenburg",
+      "latitude": 53.0986,
+      "longitude": 12.8894,
+      "source": "Wikipedia: Schloss Rheinsberg"
+    },
+    {
+      "id": "map-wahrzeichen-0041",
+      "question": "Besucherbergwerk Rammelsberg",
+      "answer": "Besucherbergwerk Rammelsberg",
+      "region": "Goslar, Niedersachsen",
+      "latitude": 51.8879,
+      "longitude": 10.4317,
+      "source": "Wikipedia: Rammelsberg"
+    },
+    {
+      "id": "map-wahrzeichen-0042",
+      "question": "Kaiserpfalz Goslar",
+      "answer": "Kaiserpfalz Goslar",
+      "region": "Niedersachsen",
+      "latitude": 51.9028,
+      "longitude": 10.4258,
+      "source": "Wikipedia: Kaiserpfalz Goslar"
+    },
+    {
+      "id": "map-wahrzeichen-0043",
+      "question": "Schloss Marienburg",
+      "answer": "Schloss Marienburg",
+      "region": "Pattensen, Niedersachsen",
+      "latitude": 52.1728,
+      "longitude": 9.7661,
+      "source": "Wikipedia: Schloss Marienburg (Pattensen)"
+    },
+    {
+      "id": "map-wahrzeichen-0044",
+      "question": "Leuchtturm Roter Sand",
+      "answer": "Leuchtturm Roter Sand",
+      "region": "Nordsee",
+      "latitude": 53.8532,
+      "longitude": 8.0822,
+      "source": "Wikipedia: Roter Sand"
+    },
+    {
+      "id": "map-wahrzeichen-0045",
+      "question": "Leuchtturm Westerheversand",
+      "answer": "Leuchtturm Westerheversand",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.3734,
+      "longitude": 8.6399,
+      "source": "Wikipedia: Leuchtturm Westerheversand"
+    },
+    {
+      "id": "map-wahrzeichen-0046",
+      "question": "Kap Arkona",
+      "answer": "Kap Arkona",
+      "region": "Putgarten, Mecklenburg-Vorpommern",
+      "latitude": 54.6765,
+      "longitude": 13.4379,
+      "source": "Wikipedia: Kap Arkona"
+    },
+    {
+      "id": "map-wahrzeichen-0047",
+      "question": "Seebrücke Sellin",
+      "answer": "Seebrücke Sellin",
+      "region": "Mecklenburg-Vorpommern",
+      "latitude": 54.3837,
+      "longitude": 13.6992,
+      "source": "Wikipedia: Seebrücke Sellin"
+    },
+    {
+      "id": "map-wahrzeichen-0048",
+      "question": "Doberaner Münster",
+      "answer": "Doberaner Münster",
+      "region": "Bad Doberan, Mecklenburg-Vorpommern",
+      "latitude": 54.1078,
+      "longitude": 11.9098,
+      "source": "Wikipedia: Doberaner Münster"
+    },
+    {
+      "id": "map-wahrzeichen-0049",
+      "question": "Schloss Glücksburg",
+      "answer": "Schloss Glücksburg",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.832,
+      "longitude": 9.5436,
+      "source": "Wikipedia: Schloss Glücksburg (Glücksburg)"
+    },
+    {
+      "id": "map-wahrzeichen-0050",
+      "question": "Rendsburger Hochbrücke",
+      "answer": "Rendsburger Hochbrücke",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.2935,
+      "longitude": 9.6826,
+      "source": "Wikipedia: Rendsburger Hochbrücke"
+    },
+    {
+      "id": "map-wahrzeichen-0051",
+      "question": "Fehmarnsundbrücke",
+      "answer": "Fehmarnsundbrücke",
+      "region": "Schleswig-Holstein",
+      "latitude": 54.4,
+      "longitude": 11.1117,
+      "source": "Wikipedia: Fehmarnsundbrücke"
+    },
+    {
+      "id": "map-wahrzeichen-0052",
+      "question": "Miniatur Wunderland",
+      "answer": "Miniatur Wunderland",
+      "region": "Hamburg",
+      "latitude": 53.5439,
+      "longitude": 9.9889,
+      "source": "Wikipedia: Miniatur Wunderland"
+    },
+    {
+      "id": "map-wahrzeichen-0053",
+      "question": "Universum Bremen",
+      "answer": "Universum Bremen",
+      "region": "Bremen",
+      "latitude": 53.1067,
+      "longitude": 8.845,
+      "source": "Wikipedia: Universum Bremen"
+    },
+    {
+      "id": "map-wahrzeichen-0054",
+      "question": "Klimahaus Bremerhaven",
+      "answer": "Klimahaus Bremerhaven",
+      "region": "Bremen",
+      "latitude": 53.5434,
+      "longitude": 8.5744,
+      "source": "Wikipedia: Klimahaus Bremerhaven"
+    },
+    {
+      "id": "map-wahrzeichen-0055",
+      "question": "Phaeno",
+      "answer": "Phaeno",
+      "region": "Wolfsburg, Niedersachsen",
+      "latitude": 52.4289,
+      "longitude": 10.79,
+      "source": "Wikipedia: Phæno"
+    },
+    {
+      "id": "map-wahrzeichen-0056",
+      "question": "Meyer Werft",
+      "answer": "Meyer Werft",
+      "region": "Papenburg, Niedersachsen",
+      "latitude": 53.0986,
+      "longitude": 7.3664,
+      "source": "Wikipedia: Meyer Werft"
+    },
+    {
+      "id": "map-wahrzeichen-0057",
+      "question": "Schloss Nordkirchen",
+      "answer": "Schloss Nordkirchen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.7326,
+      "longitude": 7.5337,
+      "source": "Wikipedia: Schloss Nordkirchen"
+    },
+    {
+      "id": "map-wahrzeichen-0058",
+      "question": "Burg Altena",
+      "answer": "Burg Altena",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.2989,
+      "longitude": 7.6753,
+      "source": "Wikipedia: Burg Altena"
+    },
+    {
+      "id": "map-wahrzeichen-0059",
+      "question": "Externsteine",
+      "answer": "Externsteine",
+      "region": "Horn-Bad Meinberg, Nordrhein-Westfalen",
+      "latitude": 51.8689,
+      "longitude": 8.9175,
+      "source": "Wikipedia: Externsteine"
+    },
+    {
+      "id": "map-wahrzeichen-0060",
+      "question": "Gasometer Oberhausen",
+      "answer": "Gasometer Oberhausen",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 51.4941,
+      "longitude": 6.8705,
+      "source": "Wikipedia: Gasometer Oberhausen"
+    },
+    {
+      "id": "map-wahrzeichen-0061",
+      "question": "Phantasialand",
+      "answer": "Phantasialand",
+      "region": "Brühl, Nordrhein-Westfalen",
+      "latitude": 50.8,
+      "longitude": 6.8794,
+      "source": "Wikipedia: Phantasialand"
+    },
+    {
+      "id": "map-wahrzeichen-0062",
+      "question": "Schloss Augustusburg in Brühl",
+      "answer": "Schloss Augustusburg in Brühl",
+      "region": "Nordrhein-Westfalen",
+      "latitude": 50.8274,
+      "longitude": 6.9081,
+      "source": "Wikipedia: Schlösser Augustusburg und Falkenlust"
+    },
+    {
+      "id": "map-wahrzeichen-0063",
+      "question": "Schloss Drachenburg",
+      "answer": "Schloss Drachenburg",
+      "region": "Königswinter, Nordrhein-Westfalen",
+      "latitude": 50.6687,
+      "longitude": 7.2064,
+      "source": "Wikipedia: Schloss Drachenburg"
+    },
+    {
+      "id": "map-wahrzeichen-0064",
+      "question": "Nürburgring",
+      "answer": "Nürburgring",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.3356,
+      "longitude": 6.9476,
+      "source": "Wikipedia: Nürburgring"
+    },
+    {
+      "id": "map-wahrzeichen-0065",
+      "question": "Kloster Maria Laach",
+      "answer": "Kloster Maria Laach",
+      "region": "Glees, Rheinland-Pfalz",
+      "latitude": 50.4023,
+      "longitude": 7.2521,
+      "source": "Wikipedia: Abtei Maria Laach"
+    },
+    {
+      "id": "map-wahrzeichen-0066",
+      "question": "Marksburg",
+      "answer": "Marksburg",
+      "region": "Braubach, Rheinland-Pfalz",
+      "latitude": 50.2719,
+      "longitude": 7.6489,
+      "source": "Wikipedia: Marksburg"
+    },
+    {
+      "id": "map-wahrzeichen-0067",
+      "question": "Reichsburg Cochem",
+      "answer": "Reichsburg Cochem",
+      "region": "Rheinland-Pfalz",
+      "latitude": 50.1422,
+      "longitude": 7.1669,
+      "source": "Wikipedia: Reichsburg Cochem"
+    },
+    {
+      "id": "map-wahrzeichen-0068",
+      "question": "Niederwalddenkmal",
+      "answer": "Niederwalddenkmal",
+      "region": "Rüdesheim am Rhein, Hessen",
+      "latitude": 49.981,
+      "longitude": 7.8998,
+      "source": "Wikipedia: Niederwalddenkmal"
+    },
+    {
+      "id": "map-wahrzeichen-0069",
+      "question": "Saalburg",
+      "answer": "Saalburg",
+      "region": "Bad Homburg, Hessen",
+      "latitude": 50.2715,
+      "longitude": 8.5667,
+      "source": "Wikipedia: Kastell Saalburg"
+    },
+    {
+      "id": "map-wahrzeichen-0070",
+      "question": "Grube Messel",
+      "answer": "Grube Messel",
+      "region": "Hessen",
+      "latitude": 49.9175,
+      "longitude": 8.7567,
+      "source": "Wikipedia: Grube Messel"
+    },
+    {
+      "id": "map-wahrzeichen-0071",
+      "question": "Bergpark Wilhelmshöhe",
+      "answer": "Bergpark Wilhelmshöhe",
+      "region": "Kassel, Hessen",
+      "latitude": 51.3167,
+      "longitude": 9.4,
+      "source": "Wikipedia: Bergpark Wilhelmshöhe"
+    },
+    {
+      "id": "map-wahrzeichen-0072",
+      "question": "Edersee-Staumauer",
+      "answer": "Edersee-Staumauer",
+      "region": "Edertal, Hessen",
+      "latitude": 51.185,
+      "longitude": 9.055,
+      "source": "Wikipedia: Edersee"
+    },
+    {
+      "id": "map-wahrzeichen-0073",
+      "question": "Völklinger Hütte",
+      "answer": "Völklinger Hütte",
+      "region": "Völklingen, Saarland",
+      "latitude": 49.2489,
+      "longitude": 6.8438,
+      "source": "Wikipedia: Völklinger Hütte"
+    },
+    {
+      "id": "map-wahrzeichen-0074",
+      "question": "Europa-Park",
+      "answer": "Europa-Park",
+      "region": "Rust, Baden-Württemberg",
+      "latitude": 48.269,
+      "longitude": 7.7211,
+      "source": "Wikipedia: Europa-Park"
+    },
+    {
+      "id": "map-wahrzeichen-0075",
+      "question": "Schloss Schwetzingen",
+      "answer": "Schloss Schwetzingen",
+      "region": "Baden-Württemberg",
+      "latitude": 49.3839,
+      "longitude": 8.5697,
+      "source": "Wikipedia: Schloss Schwetzingen"
+    },
+    {
+      "id": "map-wahrzeichen-0076",
+      "question": "Hockenheimring",
+      "answer": "Hockenheimring",
+      "region": "Baden-Württemberg",
+      "latitude": 49.3277,
+      "longitude": 8.5659,
+      "source": "Wikipedia: Hockenheimring Baden-Württemberg"
+    },
+    {
+      "id": "map-wahrzeichen-0077",
+      "question": "Fernsehturm Stuttgart",
+      "answer": "Fernsehturm Stuttgart",
+      "region": "Baden-Württemberg",
+      "latitude": 48.7558,
+      "longitude": 9.1902,
+      "source": "Wikipedia: Stuttgarter Fernsehturm"
+    },
+    {
+      "id": "map-wahrzeichen-0078",
+      "question": "Blühendes Barock",
+      "answer": "Blühendes Barock",
+      "region": "Ludwigsburg, Baden-Württemberg",
+      "latitude": 48.9,
+      "longitude": 9.198,
+      "source": "Wikipedia: Blühendes Barock"
+    },
+    {
+      "id": "map-wahrzeichen-0079",
+      "question": "Blautopf",
+      "answer": "Blautopf",
+      "region": "Blaubeuren, Baden-Württemberg",
+      "latitude": 48.4161,
+      "longitude": 9.7839,
+      "source": "Wikipedia: Blautopf"
+    },
+    {
+      "id": "map-wahrzeichen-0080",
+      "question": "Pfahlbauten Unteruhldingen",
+      "answer": "Pfahlbauten Unteruhldingen",
+      "region": "Uhldingen-Mühlhofen, Baden-Württemberg",
+      "latitude": 47.7256,
+      "longitude": 9.2283,
+      "source": "Wikipedia: Pfahlbaumuseum Unteruhldingen"
+    },
+    {
+      "id": "map-wahrzeichen-0081",
+      "question": "Schloss Salem",
+      "answer": "Schloss Salem",
+      "region": "Baden-Württemberg",
+      "latitude": 47.7761,
+      "longitude": 9.2772,
+      "source": "Wikipedia: Reichsabtei Salem"
+    },
+    {
+      "id": "map-wahrzeichen-0082",
+      "question": "Legoland Deutschland",
+      "answer": "Legoland Deutschland",
+      "region": "Günzburg, Bayern",
+      "latitude": 48.4244,
+      "longitude": 10.2989,
+      "source": "Wikipedia: Legoland Deutschland Resort"
+    },
+    {
+      "id": "map-wahrzeichen-0083",
+      "question": "Skyline Park",
+      "answer": "Skyline Park",
+      "region": "Rammingen, Bayern",
+      "latitude": 48.0431,
+      "longitude": 10.5914,
+      "source": "Wikipedia: Skyline Park"
+    },
+    {
+      "id": "map-wahrzeichen-0084",
+      "question": "Allianz Arena",
+      "answer": "Allianz Arena",
+      "region": "München, Bayern",
+      "latitude": 48.2188,
+      "longitude": 11.6247,
+      "source": "Wikipedia: Allianz Arena"
+    },
+    {
+      "id": "map-wahrzeichen-0085",
+      "question": "Fuggerei",
+      "answer": "Fuggerei",
+      "region": "Augsburg, Bayern",
+      "latitude": 48.3688,
+      "longitude": 10.9041,
+      "source": "Wikipedia: Fuggerei"
+    },
+    {
+      "id": "map-wahrzeichen-0086",
+      "question": "Nürnberger Burg",
+      "answer": "Nürnberger Burg",
+      "region": "Bayern",
+      "latitude": 49.4579,
+      "longitude": 11.0759,
+      "source": "Wikipedia: Nürnberger Burg"
+    },
+    {
+      "id": "map-wahrzeichen-0087",
+      "question": "Veste Coburg",
+      "answer": "Veste Coburg",
+      "region": "Bayern",
+      "latitude": 50.2639,
+      "longitude": 10.9814,
+      "source": "Wikipedia: Veste Coburg"
+    },
+    {
+      "id": "map-wahrzeichen-0088",
+      "question": "Bayreuther Festspielhaus",
+      "answer": "Bayreuther Festspielhaus",
+      "region": "Bayern",
+      "latitude": 49.9597,
+      "longitude": 11.5797,
+      "source": "Wikipedia: Richard-Wagner-Festspielhaus"
+    },
+    {
+      "id": "map-wahrzeichen-0089",
+      "question": "Basilika Vierzehnheiligen",
+      "answer": "Basilika Vierzehnheiligen",
+      "region": "Bad Staffelstein, Bayern",
+      "latitude": 50.1156,
+      "longitude": 11.0544,
+      "source": "Wikipedia: Basilika Vierzehnheiligen"
+    },
+    {
+      "id": "map-wahrzeichen-0090",
+      "question": "Steinerne Brücke",
+      "answer": "Steinerne Brücke",
+      "region": "Regensburg, Bayern",
+      "latitude": 49.0227,
+      "longitude": 12.0973,
+      "source": "Wikipedia: Steinerne Brücke"
+    },
+    {
+      "id": "map-wahrzeichen-0091",
+      "question": "Walhalla",
+      "answer": "Walhalla",
+      "region": "Donaustauf, Bayern",
+      "latitude": 49.0315,
+      "longitude": 12.2241,
+      "source": "Wikipedia: Walhalla"
+    },
+    {
+      "id": "map-wahrzeichen-0092",
+      "question": "Befreiungshalle",
+      "answer": "Befreiungshalle",
+      "region": "Kelheim, Bayern",
+      "latitude": 48.9183,
+      "longitude": 11.8606,
+      "source": "Wikipedia: Befreiungshalle"
+    },
+    {
+      "id": "map-wahrzeichen-0093",
+      "question": "Burg zu Burghausen",
+      "answer": "Burg zu Burghausen",
+      "region": "Bayern",
+      "latitude": 48.1561,
+      "longitude": 12.829,
+      "source": "Wikipedia: Burg zu Burghausen"
+    },
+    {
+      "id": "map-wahrzeichen-0094",
+      "question": "Schloss Nymphenburg",
+      "answer": "Schloss Nymphenburg",
+      "region": "München, Bayern",
+      "latitude": 48.1581,
+      "longitude": 11.5036,
+      "source": "Wikipedia: Schloss Nymphenburg"
+    },
+    {
+      "id": "map-wahrzeichen-0095",
+      "question": "Therme Erding",
+      "answer": "Therme Erding",
+      "region": "Bayern",
+      "latitude": 48.2903,
+      "longitude": 11.8867,
+      "source": "Wikipedia: Therme Erding"
+    },
+    {
+      "id": "map-wahrzeichen-0096",
+      "question": "Krämerbrücke",
+      "answer": "Krämerbrücke",
+      "region": "Erfurt, Thüringen",
+      "latitude": 50.9787,
+      "longitude": 11.0308,
+      "source": "Wikipedia: Krämerbrücke"
+    },
+    {
+      "id": "map-wahrzeichen-0097",
+      "question": "Feengrotten in Saalfeld",
+      "answer": "Feengrotten in Saalfeld",
+      "region": "Thüringen",
+      "latitude": 50.635,
+      "longitude": 11.3414,
+      "source": "Wikipedia: Feengrotten"
+    },
+    {
+      "id": "map-wahrzeichen-0098",
+      "question": "Wörlitzer Park",
+      "answer": "Wörlitzer Park",
+      "region": "Oranienbaum-Wörlitz, Sachsen-Anhalt",
+      "latitude": 51.8481,
+      "longitude": 12.4233,
+      "source": "Wikipedia: Wörlitzer Park"
+    },
+    {
+      "id": "map-wahrzeichen-0099",
+      "question": "Bauhaus in Dessau",
+      "answer": "Bauhaus in Dessau",
+      "region": "Dessau-Roßlau, Sachsen-Anhalt",
+      "latitude": 51.8394,
+      "longitude": 12.2274,
+      "source": "Wikipedia: Bauhausgebäude Dessau"
+    },
+    {
+      "id": "map-wahrzeichen-0100",
+      "question": "Zwinger",
+      "answer": "Zwinger",
+      "region": "Dresden, Sachsen",
+      "latitude": 51.0531,
+      "longitude": 13.7339,
+      "source": "Wikipedia: Zwinger (Dresden)"
+    },
+    {
+      "id": "map-wahrzeichen-0101",
+      "question": "Heide Park",
+      "answer": "Heide Park",
+      "region": "Soltau, Niedersachsen",
+      "latitude": 53.0244,
+      "longitude": 9.8789,
+      "source": "Wikipedia: Heide Park Resort"
+    },
+    {
+      "id": "map-wahrzeichen-0102",
+      "question": "Hansa-Park",
+      "answer": "Hansa-Park",
+      "region": "Sierksdorf, Schleswig-Holstein",
+      "latitude": 54.0769,
+      "longitude": 10.78,
+      "source": "Wikipedia: Hansa-Park"
+    },
+    {
+      "id": "map-wahrzeichen-0103",
+      "question": "Movie Park Germany",
+      "answer": "Movie Park Germany",
+      "region": "Bottrop, Nordrhein-Westfalen",
+      "latitude": 51.62,
+      "longitude": 6.9725,
+      "source": "Wikipedia: Movie Park Germany"
+    },
+    {
+      "id": "map-wahrzeichen-0104",
+      "question": "Serengeti-Park",
+      "answer": "Serengeti-Park",
+      "region": "Hodenhagen, Niedersachsen",
+      "latitude": 52.7456,
+      "longitude": 9.6167,
+      "source": "Wikipedia: Serengeti-Park"
+    },
+    {
+      "id": "map-wahrzeichen-0105",
+      "question": "Fort Fun Abenteuerland",
+      "answer": "Fort Fun Abenteuerland",
+      "region": "Bestwig, Nordrhein-Westfalen",
+      "latitude": 51.3086,
+      "longitude": 8.4375,
+      "source": "Wikipedia: Fort Fun Abenteuerland"
+    },
+    {
+      "id": "map-wahrzeichen-0106",
+      "question": "Plopsaland, der frühere Holiday Park",
+      "answer": "Plopsaland, der frühere Holiday Park",
+      "region": "Haßloch, Rheinland-Pfalz",
+      "latitude": 49.3197,
+      "longitude": 8.2947,
+      "source": "Wikipedia: Plopsaland Deutschland"
+    },
+    {
+      "id": "map-wahrzeichen-0107",
+      "question": "Tripsdrill",
+      "answer": "Tripsdrill",
+      "region": "Cleebronn, Baden-Württemberg",
+      "latitude": 49.0353,
+      "longitude": 9.0525,
+      "source": "Wikipedia: Erlebnispark Tripsdrill"
+    },
+    {
+      "id": "map-wahrzeichen-0108",
+      "question": "Belantis",
+      "answer": "Belantis",
+      "region": "Leipzig, Sachsen",
+      "latitude": 51.2518,
+      "longitude": 12.3153,
+      "source": "Wikipedia: Belantis"
+    }
+  ]
+}

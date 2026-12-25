@@ -7,6 +7,11 @@ import de.friendsduel.protocol.AcceptAnnouncement;
 import de.friendsduel.protocol.ActInRound;
 import de.friendsduel.protocol.AddBot;
 import de.friendsduel.protocol.AddPlaylistEntry;
+import de.friendsduel.protocol.AdminLogEntryView;
+import de.friendsduel.protocol.AdminLogView;
+import de.friendsduel.protocol.AnnouncementSent;
+import de.friendsduel.protocol.AppointRoomAdmin;
+import de.friendsduel.protocol.BlockAccount;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.CancelVote;
 import de.friendsduel.protocol.CastVotes;
@@ -26,20 +31,24 @@ import de.friendsduel.protocol.JoinRoom;
 import de.friendsduel.protocol.LeaveRoom;
 import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.MovePlaylistEntry;
+import de.friendsduel.protocol.NoticeFromSiteAdmin;
 import de.friendsduel.protocol.OpenQuickGame;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
+import de.friendsduel.protocol.PauseRoom;
 import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemoveAiKey;
 import de.friendsduel.protocol.RemoveLanguageModel;
 import de.friendsduel.protocol.RemovePlayer;
+import de.friendsduel.protocol.RemovePlayerFrom;
 import de.friendsduel.protocol.RemovePlaylistEntry;
 import de.friendsduel.protocol.RemoveTmdbApiKey;
 import de.friendsduel.protocol.RemovedFromRoom;
 import de.friendsduel.protocol.ResetPassword;
 import de.friendsduel.protocol.ResumeAccount;
 import de.friendsduel.protocol.ResumeMatch;
+import de.friendsduel.protocol.ResumeRoom;
 import de.friendsduel.protocol.ReturnToLobby;
 import de.friendsduel.protocol.ReturnToSeat;
 import de.friendsduel.protocol.RoomClosed;
@@ -52,6 +61,7 @@ import de.friendsduel.protocol.SaveProfile;
 import de.friendsduel.protocol.SaveTmdbApiKey;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.SeatMovedAway;
+import de.friendsduel.protocol.SendAnnouncement;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetEveningOrder;
 import de.friendsduel.protocol.SetEveningPreview;
@@ -61,21 +71,29 @@ import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.SetShowAdvance;
+import de.friendsduel.protocol.SetSuperAdmin;
 import de.friendsduel.protocol.ShowAccounts;
+import de.friendsduel.protocol.ShowAdminLog;
 import de.friendsduel.protocol.ShowAiProviders;
 import de.friendsduel.protocol.ShowGameCatalog;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
+import de.friendsduel.protocol.ShowServerStatus;
 import de.friendsduel.protocol.ShowSiteSettings;
 import de.friendsduel.protocol.SignIn;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
+import de.friendsduel.protocol.SignInAsSuperAdmin;
 import de.friendsduel.protocol.SignOut;
+import de.friendsduel.protocol.SignOutAsSiteAdmin;
 import de.friendsduel.protocol.SignedIn;
 import de.friendsduel.protocol.SignedOut;
+import de.friendsduel.protocol.SiteGameView;
 import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.SwitchGame;
+import de.friendsduel.protocol.SwitchMaintenance;
 import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
 import de.friendsduel.protocol.SwitchThinkingBots;
@@ -99,7 +117,9 @@ import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.SoloPlay;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
+import de.friendsduel.siteadmin.AdminLog;
 import de.friendsduel.siteadmin.LanguageModel;
+import de.friendsduel.siteadmin.SiteAdmin;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.siteadmin.SiteSettingsChanged;
@@ -107,6 +127,8 @@ import de.friendsduel.stats.Evenings;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -118,6 +140,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -128,11 +152,16 @@ import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 @Component
 class RoomSocketHandler extends TextWebSocketHandler {
 
+  private static final Logger LOG = LoggerFactory.getLogger(RoomSocketHandler.class);
+  private static final String UNREADABLE = "Diese Nachricht verstehe ich nicht.";
   private static final Duration SAVE_OF_LIGHT_CHANGES = Duration.ofSeconds(2);
+
+  private static final int MAX_ANNOUNCEMENT_LENGTH = 200;
 
   private final JsonMapper json;
   private final RoomRegistry rooms;
@@ -150,6 +179,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final Evenings evenings;
   private final BotMinds botMinds;
   private final RoomAiKeySettings aiKeySettings;
+  private final AdminLog adminLog;
+  private final ServerStatus serverStatus;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
   private final ShowAdvance showAdvance;
@@ -173,10 +204,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
       Evenings evenings,
       BotMinds botMinds,
       RoomAiKeySettings aiKeySettings,
+      AdminLog adminLog,
+      ServerStatus serverStatus,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
-    this.json = json;
+    this.json =
+        json.rebuild()
+            .addModule(new SimpleModule().addDeserializer(String.class, new TextThatCanBeSaved()))
+            .build();
     this.rooms = rooms;
     this.participants = participants;
     this.clock = clock;
@@ -192,6 +228,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.evenings = evenings;
     this.botMinds = botMinds;
     this.aiKeySettings = aiKeySettings;
+    this.adminLog = adminLog;
+    this.serverStatus = serverStatus;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
     this.showAdvance = showAdvance;
@@ -234,17 +272,28 @@ class RoomSocketHandler extends TextWebSocketHandler {
       handle(session, readable(message));
     } catch (RejectionException rejection) {
       participants.reply(session, new Rejected(rejection.getMessage()));
+    } catch (RuntimeException unexpected) {
+      // Closing the connection would only make the device send the same again once it is back.
+      LOG.warn(
+          "A message could not be handled: {} at {}",
+          unexpected,
+          Arrays.stream(unexpected.getStackTrace()).findFirst().orElse(null));
+      LOG.debug("The whole failure", unexpected);
+      participants.reply(
+          session, new Rejected("Das hat leider nicht geklappt. Versuch es noch einmal."));
     }
   }
 
   private ClientMessage readable(TextMessage message) {
     try {
-      return json.readValue(message.getPayload(), ClientMessage.class);
+      ClientMessage read = json.readValue(message.getPayload(), ClientMessage.class);
+      if (read == null) {
+        throw new RejectionException(UNREADABLE);
+      }
+      return read;
     } catch (JacksonException unreadable) {
       throw new RejectionException(
-          isAboutTheAvatar(unreadable)
-              ? "Diese Figur gibt es so nicht."
-              : "Diese Nachricht verstehe ich nicht.");
+          isAboutTheAvatar(unreadable) ? "Diese Figur gibt es so nicht." : UNREADABLE);
     }
   }
 
@@ -273,6 +322,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     switch (message) {
       case OpenRoom openRoom -> {
         participants.requireInNoRoom(session);
+        requireNoMaintenance();
         var nickname = new Nickname(openRoom.nickname());
         Optional<Account> account = accountSessions.signedInAccount(session);
         Room room =
@@ -501,12 +551,110 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.withScoreCorrectedBy(requester, correctScore.team(), correctScore.amount()));
       case SignInAsSiteAdmin signInAsSiteAdmin -> {
         siteAdminSignIn.signIn(deviceOrigins.of(session), signInAsSiteAdmin.secret());
-        siteAdmins.admit(session);
+        siteAdmins.admit(session, SiteAdmin.WITH_SECRET);
+        adminLog.add(SiteAdmin.WITH_SECRET, "Angemeldet");
       }
+      case SignInAsSuperAdmin signInAsSuperAdmin -> {
+        siteAdminSignIn.requireSetUp();
+        Account account =
+            accounts.signIn(
+                deviceOrigins.of(session),
+                signInAsSuperAdmin.username(),
+                signInAsSuperAdmin.password());
+        if (!account.superAdmin()) {
+          throw new RejectionException("Dieses Konto ist kein Super-Admin.");
+        }
+        SiteAdmin admin = SiteAdmin.of(account);
+        siteAdmins.admit(session, admin);
+        adminLog.add(admin, "Angemeldet");
+      }
+      case SignOutAsSiteAdmin signOutAsSiteAdmin -> siteAdmins.signOut(session);
       case CloseRoom closeRoom -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         String code = rooms.find(closeRoom.code()).code();
-        inTurnOfRoomIfStillThere(code, () -> delete(code, new RoomClosed()));
+        inTurnOfRoomIfStillThere(
+            code,
+            () -> {
+              delete(code, new RoomClosed());
+              adminLog.add(admin, "Raum %s geschlossen".formatted(code));
+            });
+      }
+      case AppointRoomAdmin appoint -> {
+        var successor = new Nickname(appoint.nickname());
+        helpRoom(
+            session,
+            appoint.code(),
+            room -> RoomChange.withoutEffects(room.withAdminAppointed(successor)),
+            "%s zum Raum-Admin gemacht".formatted(successor.value()));
+      }
+      case RemovePlayerFrom removePlayerFrom -> removePlayerFrom(session, removePlayerFrom);
+      case PauseRoom pauseRoom ->
+          helpRoom(
+              session,
+              pauseRoom.code(),
+              room -> RoomChange.withoutEffects(room.pausedAt(clock.instant())),
+              "das Spiel angehalten");
+      case ResumeRoom resumeRoom ->
+          helpRoom(
+              session,
+              resumeRoom.code(),
+              room -> room.withBreakEndedBySiteAdmin(clock.instant(), roundTypes, wayBackFromBreak),
+              "das Spiel fortgesetzt");
+      case ShowServerStatus showServerStatus -> {
+        siteAdmins.require(session);
+        participants.reply(session, serverStatus.view());
+      }
+      case SendAnnouncement sendAnnouncement -> announce(session, sendAnnouncement.text());
+      case SwitchMaintenance switchMaintenance -> {
+        SiteAdmin admin = siteAdmins.require(session);
+        siteSettings.switchMaintenance(switchMaintenance.enabled());
+        adminLog.add(admin, "Wartungsmodus " + onOrOff(switchMaintenance.enabled()));
+        replyWithSiteSettings(session);
+      }
+      case SwitchGame switchGame -> {
+        SiteAdmin admin = siteAdmins.require(session);
+        RoundType<?, ?> game = roundTypes.roundType(switchGame.game());
+        siteSettings.switchGame(game.id(), switchGame.enabled());
+        adminLog.add(admin, "Spiel „%s“ %s".formatted(game.name(), onOrOff(switchGame.enabled())));
+        replyWithSiteSettings(session);
+      }
+      case ShowAdminLog showAdminLog -> {
+        siteAdmins.require(session);
+        participants.reply(
+            session,
+            new AdminLogView(
+                adminLog.newest().stream()
+                    .map(entry ->
+                        new AdminLogEntryView(
+                            entry.at().toEpochMilli(), entry.actor(), entry.text()))
+                    .toList()));
+      }
+      case SetSuperAdmin setSuperAdmin -> {
+        SiteAdmin admin = siteAdmins.require(session);
+        requireNotOwnAccount(admin, setSuperAdmin.username());
+        Account changed =
+            accounts.setSuperAdmin(setSuperAdmin.username(), setSuperAdmin.superAdmin());
+        if (!changed.superAdmin()) {
+          siteAdmins.endAccessOf(changed.id());
+        }
+        adminLog.add(
+            admin,
+            (changed.superAdmin() ? "%s zum Super-Admin gemacht" : "%s ist kein Super-Admin mehr")
+                .formatted(changed.username()));
+        replyWithAccountOverview(session);
+      }
+      case BlockAccount blockAccount -> {
+        SiteAdmin admin = siteAdmins.require(session);
+        requireNotOwnAccount(admin, blockAccount.username());
+        Account changed = accounts.block(blockAccount.username(), blockAccount.blocked());
+        if (changed.blocked()) {
+          tellSignedOut(signedOutEverywhere(changed));
+        }
+        adminLog.add(
+            admin,
+            "Konto %s %s"
+                .formatted(changed.username(), changed.blocked() ? "gesperrt" : "entsperrt"));
+        replyWithAccountOverview(session);
       }
       case CloseOwnRoom closeOwnRoom ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> closeOwnRoom(session));
@@ -545,6 +693,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
             accounts.changePassword(
                 account, changePassword.currentPassword(), changePassword.newPassword());
         tellSignedOut(accountSessions.signOutEverywhereElse(session, account.id()));
+        siteAdmins.endAccessOf(account.id());
         replyWithProfileOf(session, changed);
       }
       case DeleteOwnAccount deleteOwnAccount -> {
@@ -559,15 +708,20 @@ class RoomSocketHandler extends TextWebSocketHandler {
         replyWithAccountOverview(session);
       }
       case ResetPassword resetPassword -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         Account reset =
             accounts.resetPassword(resetPassword.username(), resetPassword.newPassword());
         tellSignedOut(accountSessions.signOutEverywhere(reset.id()));
+        adminLog.add(admin, "Passwort von %s zurückgesetzt".formatted(reset.username()));
         replyWithAccountOverview(session);
+        siteAdmins.endAccessOf(reset.id());
       }
       case DeleteAccount deleteAccount -> {
-        siteAdmins.require(session);
-        deleteAccount(accounts.withUsername(deleteAccount.username()));
+        SiteAdmin admin = siteAdmins.require(session);
+        requireNotOwnAccount(admin, deleteAccount.username());
+        Account deleted = accounts.withUsername(deleteAccount.username());
+        deleteAccount(deleted);
+        adminLog.add(admin, "Konto %s gelöscht".formatted(deleted.username()));
         replyWithAccountOverview(session);
       }
       case ShowSiteSettings showSiteSettings -> {
@@ -575,25 +729,28 @@ class RoomSocketHandler extends TextWebSocketHandler {
         replyWithSiteSettings(session);
       }
       case SaveTmdbApiKey saveTmdbApiKey -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         saveCheckedTmdbApiKey(saveTmdbApiKey.apiKey());
+        adminLog.add(admin, "TMDB-Schlüssel gespeichert");
         replyWithSiteSettings(session);
       }
       case RemoveTmdbApiKey removeTmdbApiKey -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         siteSettings.removeTmdbApiKey();
+        adminLog.add(admin, "TMDB-Schlüssel entfernt");
         replyWithSiteSettings(session);
       }
       case SyncClock syncClock ->
           participants.reply(
               session, new ClockSynced(syncClock.deviceTime(), clock.instant().toEpochMilli()));
       case SwitchTestRound switchTestRound -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         siteSettings.switchTestRound(switchTestRound.enabled());
+        adminLog.add(admin, "Testrunde " + onOrOff(switchTestRound.enabled()));
         replyWithSiteSettings(session);
       }
       case SaveLanguageModel saveLanguageModel -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         try {
           siteSettings.saveLanguageModel(
               saveLanguageModel.url(), saveLanguageModel.model(), saveLanguageModel.apiKey());
@@ -601,21 +758,25 @@ class RoomSocketHandler extends TextWebSocketHandler {
           throw new RejectionException(
               "Bitte gib eine Adresse mit http:// oder https:// und ein Modell an.");
         }
+        adminLog.add(admin, "Sprachmodell gespeichert");
         replyWithSiteSettings(session);
       }
       case RemoveLanguageModel removeLanguageModel -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         siteSettings.removeLanguageModel();
+        adminLog.add(admin, "Sprachmodell entfernt");
         replyWithSiteSettings(session);
       }
       case SwitchThinkingBots switchThinkingBots -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         siteSettings.switchThinkingBots(switchThinkingBots.enabled());
+        adminLog.add(admin, "KI-Bots " + onOrOff(switchThinkingBots.enabled()));
         replyWithSiteSettings(session);
       }
       case SwitchMusicQuiz switchMusicQuiz -> {
-        siteAdmins.require(session);
+        SiteAdmin admin = siteAdmins.require(session);
         siteSettings.switchMusicQuiz(switchMusicQuiz.enabled());
+        adminLog.add(admin, "Musikquiz " + onOrOff(switchMusicQuiz.enabled()));
         replyWithSiteSettings(session);
       }
       case ShowLeaderboard showLeaderboard -> {
@@ -646,6 +807,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   private void openQuickGame(WebSocketSession session, OpenQuickGame request) {
     participants.requireInNoRoom(session);
+    requireNoMaintenance();
     var nickname = new Nickname(request.nickname());
     RoundType<?, ?> game = requireOnOffer(session, request.game());
     int bots = request.bots() == null ? 0 : requireNumberOfBots(request.bots());
@@ -672,7 +834,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // A game switched off since the visitor saw the library: they get the current one.
   private RoundType<?, ?> requireOnOffer(WebSocketSession session, String game) {
     return roundTypes.available().stream()
-        .filter(roundType -> roundType.id().equals(game) && roundType.offered())
+        .filter(roundType -> roundType.id().equals(game) && roundTypes.isOffered(roundType))
         .findFirst()
         .orElseThrow(() -> {
           participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
@@ -723,13 +885,98 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // device signing in anew before the deletion is harmless: evenings store unknown accounts as
   // empty.
   private void deleteAccount(Account account) {
+    Set<WebSocketSession> signedOut = signedOutEverywhere(account);
+    accounts.delete(account);
+    tellSignedOut(signedOut);
+  }
+
+  // In rooms the player keeps the seat as a guest.
+  private Set<WebSocketSession> signedOutEverywhere(Account account) {
     Set<WebSocketSession> signedOut = accountSessions.signOutEverywhere(account.id());
+    siteAdmins.endAccessOf(account.id());
     rooms
         .all()
         .forEach(room ->
             inTurnOfRoomIfStillThere(room.code(), () -> endAccountIn(room.code(), account.id())));
-    accounts.delete(account);
-    tellSignedOut(signedOut);
+    return signedOut;
+  }
+
+  private void requireNotOwnAccount(SiteAdmin admin, String username) {
+    if (admin.is(accounts.withUsername(username))) {
+      throw new RejectionException("Mit deinem eigenen Konto geht das hier nicht.");
+    }
+  }
+
+  private void requireNoMaintenance() {
+    if (siteSettings.maintenance()) {
+      throw new RejectionException(
+          "Der Server wird gerade gewartet. Neue Räume gibt es bald wieder.");
+    }
+  }
+
+  private static String onOrOff(boolean enabled) {
+    return enabled ? "eingeschaltet" : "ausgeschaltet";
+  }
+
+  /** Changes a room for the site admin; its players read what was done. */
+  private void helpRoom(
+      WebSocketSession session, String code, Function<Room, RoomChange> help, String whatWasDone) {
+    SiteAdmin admin = siteAdmins.require(session);
+    String roomCode = rooms.find(code).code();
+    inTurnOfRoomIfStillThere(
+        roomCode,
+        () -> {
+          RoomChange change = changeKeepingTime(roomCode, help);
+          showAndTell(change);
+          tellWhatTheSiteAdminDid(admin, change.room(), whatWasDone);
+        });
+  }
+
+  private void removePlayerFrom(WebSocketSession session, RemovePlayerFrom request) {
+    SiteAdmin admin = siteAdmins.require(session);
+    var removed = new Seat(rooms.find(request.code()).code(), new Nickname(request.nickname()));
+    inTurnOfRoomIfStillThere(
+        removed.roomCode(),
+        () -> {
+          RoomChange change =
+              changeKeepingTime(
+                  removed.roomCode(),
+                  room ->
+                      room.withPlayerRemovedBySiteAdmin(
+                          removed.nickname(), clock.instant(), roundTypes));
+          participants
+              .surrenderSeatOfRemovedPlayer(removed)
+              .ifPresent(connection -> participants.reply(connection, new RemovedFromRoom()));
+          scheduleDeletionIfAbandoned(change.room());
+          showAndTell(change);
+          tellWhatTheSiteAdminDid(
+              admin, change.room(), "%s entfernt".formatted(removed.nickname().value()));
+        });
+  }
+
+  private void tellWhatTheSiteAdminDid(SiteAdmin admin, Room room, String whatWasDone) {
+    participants.tellEveryoneIn(
+        room, new NoticeFromSiteAdmin("Der Super-Admin hat %s.".formatted(whatWasDone), false));
+    adminLog.add(admin, "Raum %s: %s".formatted(room.code(), whatWasDone));
+  }
+
+  private void announce(WebSocketSession session, @Nullable String entered) {
+    SiteAdmin admin = siteAdmins.require(session);
+    String text = entered == null ? "" : entered.strip();
+    if (text.isEmpty()) {
+      throw new RejectionException("Bitte eine Nachricht eingeben.");
+    }
+    if (text.length() > MAX_ANNOUNCEMENT_LENGTH) {
+      throw new RejectionException(
+          "Die Durchsage darf höchstens %d Zeichen lang sein.".formatted(MAX_ANNOUNCEMENT_LENGTH));
+    }
+    var announcement = new NoticeFromSiteAdmin(text, true);
+    Collection<Room> all = rooms.all();
+    all.forEach(room ->
+        inTurnOfRoomIfStillThere(
+            room.code(), () -> participants.tellEveryoneIn(rooms.find(room.code()), announcement)));
+    adminLog.add(admin, "Durchsage: " + text);
+    participants.reply(session, new AnnouncementSent(all.size()));
   }
 
   private void endAccountIn(String roomCode, UUID account) {
@@ -768,7 +1015,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
             siteSettings.languageModel().map(LanguageModel::url).orElse(null),
             siteSettings.languageModel().map(LanguageModel::model).orElse(null),
             siteSettings.languageModel().filter(model -> !model.apiKey().isEmpty()).isPresent(),
-            siteSettings.thinkingBotsEnabled()));
+            siteSettings.thinkingBotsEnabled(),
+            siteSettings.maintenance(),
+            roundTypes.available().stream()
+                .map(game ->
+                    new SiteGameView(
+                        game.id(),
+                        game.name(),
+                        !siteSettings.isSwitchedOff(game.id()),
+                        game.offered() ? null : game.notOfferedReason()))
+                .toList()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {

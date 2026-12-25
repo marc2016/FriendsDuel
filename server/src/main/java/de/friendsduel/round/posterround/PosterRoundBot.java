@@ -75,7 +75,7 @@ final class PosterRoundBot {
   private static String wrongTitle(Playing playing, Poster poster, BotDice dice) {
     List<String> others =
         Stream.concat(poster.helpTitles().stream(), playing.posters().stream().map(Poster::title))
-            .filter(title -> !TitleMatcher.matches(title, poster.title(), poster.originalTitle()))
+            .filter(title -> !poster.isCalled(title))
             .distinct()
             .toList();
     return others.isEmpty() ? NO_IDEA : dice.oneOf(others);

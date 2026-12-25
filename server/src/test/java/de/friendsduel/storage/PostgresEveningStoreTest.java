@@ -210,7 +210,9 @@ class PostgresEveningStoreTest {
             new Nickname(username),
             null,
             "$2a$10$abcdefghijklmnopqrstuuSomeHashOfThePasswordxxxxxxxxxxx",
-            Instant.parse("2026-12-01T20:00:00Z"));
+            Instant.parse("2026-12-01T20:00:00Z"),
+            false,
+            false);
     accounts.addIfUsernameFree(account);
     return account;
   }

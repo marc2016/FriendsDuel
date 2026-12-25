@@ -43,9 +43,12 @@ const GAMES = [
   'Stille Post',
   'Zeitstrahl',
   'Sockenjagd',
+  'Ländersache',
+  'Wo liegt das?',
+  'Filmplakate',
 ]
-// The server of these tests has no key for them: Filmplakate and Musikquiz stay switched off.
-const NOT_OFFERED_HERE = ['Filmplakate', 'Musikquiz']
+// The server of these tests has no songs for it.
+const NOT_OFFERED_HERE = ['Musikquiz']
 
 const PLAYING_MS = 14_000
 

@@ -14,6 +14,15 @@ const lines = (d: string) => (
 )
 
 export const SOFT_MENU_ICONS: Record<PixelIconName, ReactNode> = {
+  crown: (
+    <path
+      d="M4.5 18.5L3 8l5 3.8L12 5l4 6.8L21 8l-1.5 10.5z"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinejoin="round"
+    />
+  ),
+  menu: lines('M4 6h16M4 12h16M4 18h16'),
   room: lines('M3 11.5L12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20'),
   playlist: (
     <>

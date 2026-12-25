@@ -62,6 +62,11 @@ const taskPanel: TaskPanel = {
   Choices: WhoAmIControls,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as WhoAmIEffectUnion
+  return shown.type === 'guessed'
+}
+
 export const whoAmI: RoundTypeBlocks = {
   summary: (settings) => summary(settings as WhoAmISettings),
   SettingsFields: WhoAmISettingsFields,
@@ -73,4 +78,5 @@ export const whoAmI: RoundTypeBlocks = {
   SpectatorView: WhoAmISpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

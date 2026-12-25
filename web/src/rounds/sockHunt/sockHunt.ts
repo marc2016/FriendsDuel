@@ -35,6 +35,11 @@ export function sounds(effect: RoundEffect): Tone[] | undefined {
   }
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as SockHuntEffectUnion
+  return shown.type === 'goldCaught'
+}
+
 export const sockHunt: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SockHuntSettings),
   SettingsFields: SockHuntSettingsFields,
@@ -43,5 +48,6 @@ export const sockHunt: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
   sounds,
 }

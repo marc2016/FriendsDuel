@@ -1,5 +1,16 @@
 import { expect, test, type Page } from '@playwright/test'
-import { closeOpenDevices, openRoom, phone, roomCode } from './lobby'
+import { overlappingPiecesOn } from './helpers'
+import {
+  closeOpenDevices,
+  closeSettings,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  openSettings,
+  phone,
+  roomCode,
+  startEvening,
+} from './lobby'
 
 test.afterEach(closeOpenDevices)
 
@@ -44,4 +55,44 @@ test('a phone keeps the start page in one column', async ({ browser }) => {
   const code = (await boxOf(page, 'form', 'Mit Code beitreten'))!
   const newRoom = (await page.getByRole('button', { name: 'Raum eröffnen' }).boundingBox())!
   expect(newRoom.y).toBeGreaterThanOrEqual(code.y + code.height)
+})
+
+const UPRIGHT = [
+  { width: 768, height: 1024 },
+  { width: 820, height: 1180 },
+  { width: 1024, height: 1366 },
+]
+
+test('an upright tablet gives a playing field the full width, with both teams and the controls below it', async ({
+  browser,
+}) => {
+  test.setTimeout(90_000)
+  const touch = { ...TABLET, hasTouch: true, isMobile: true }
+  const anna = await phone(browser, touch)
+  await openRoom(anna, 'Anna', 'Rot')
+  const ben = await phone(browser, touch)
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Maximilian-Alexander', 'Blau')
+  const menu = await openSettings(anna, 'Playlist')
+  await menu.getByRole('button', { name: 'Pixel-Rennen hinzufügen' }).click()
+  await expect(menu.getByRole('listitem')).toHaveCount(1)
+  await closeSettings(anna)
+  await startEvening(anna)
+
+  // Anna has the buttons of the room admin in the bar as well.
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('button', { name: 'Nach links lenken' })).toBeVisible({
+      timeout: 15_000,
+    })
+    for (const size of UPRIGHT) {
+      const where = `${size.width} × ${size.height}`
+      await page.setViewportSize(size)
+      await expect.poll(() => verticalOverflowOf(page), where).toBeLessThanOrEqual(0)
+      await expect.poll(() => overlappingPiecesOn(page), where).toEqual([])
+      const wall = (await boxOf(page, 'region', 'Runde'))!
+      const teams = (await page.getByRole('region', { name: 'Team Rot' }).boundingBox())!
+      expect(wall.width, where).toBeGreaterThan(size.width * 0.8)
+      expect(teams.y, where).toBeGreaterThanOrEqual(wall.y + wall.height)
+    }
+  }
 })

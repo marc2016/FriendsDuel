@@ -10,6 +10,7 @@ import {
   playersIn,
   scoreboardOf,
   startEvening,
+  pressInMenu,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -30,7 +31,7 @@ test('only the room admin has the control bar and pauses the evening for everyon
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 
   await expect(ben.getByRole('region', CONTROL_BAR)).toHaveCount(0)
-  await anna.getByRole('region', CONTROL_BAR).getByRole('button', { name: 'Anhalten' }).click()
+  await pressInMenu(anna, 'Anhalten')
 
   for (const page of [anna, ben]) {
     await expect(page.getByRole('status')).toHaveText('Das Spiel ist angehalten.')
@@ -52,7 +53,7 @@ test('once the role has moved on, the control bar appears for the new room admin
   await followInvitation(cleo, anna)
   await joinRoom(cleo, 'Cleo', 'Rot')
   await expect(playersIn(ben, 'Rot')).toHaveText(['Anna', 'Cleo'])
-  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
+  await pressInMenu(anna, 'Raum verlassen')
   await expect(ben.getByRole('listitem').filter({ hasText: 'Raum-Admin' })).toHaveText(/Ben/)
 
   await addTestRound(ben, 10)
@@ -94,7 +95,7 @@ test('during a round the room admin finds all sections in the settings menu, can
     'Punkte',
   ])
   for (const page of [ben, screen]) {
-    await expect(page.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Admin-Menü' })).toHaveCount(0)
   }
   await expect(menu.getByRole('button', { name: 'Ben nach Rot verschieben' })).toBeDisabled()
   await expect(menu).toContainText('Spieler lassen sich erst nach der Runde verschieben.')
@@ -121,7 +122,7 @@ test('when the room admin corrects a score in the settings menu, players and tel
   await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   // Paused, so that the short test round does not end and close the menu while it opens.
-  await anna.getByRole('button', { name: 'Anhalten' }).click()
+  await pressInMenu(anna, 'Anhalten')
   await expect(anna.getByRole('button', { name: 'Fortsetzen' })).toBeVisible()
 
   const menu = await openSettings(anna, 'Punkte')

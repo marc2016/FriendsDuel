@@ -4,6 +4,8 @@ import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
 import { ADMIN_CHOOSES, ANY_AVATAR, ignoredInterventions } from '@/test/rooms'
 import { AdminBar } from './AdminBar'
+import { onLargeScreen } from '@/test/largeScreen'
+import { inMenu } from '@/test/phoneMenu'
 
 const roomInRound: RoomView = {
   type: 'roomView',
@@ -96,12 +98,16 @@ const roomInRound: RoomView = {
 }
 
 describe('AdminBar', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('lets the room admin pause the evening', async () => {
     const user = userEvent.setup()
     const onPause = vi.fn()
     renderAdminBar({ onPause })
 
-    await user.click(screen.getByRole('button', { name: 'Anhalten' }))
+    await user.click(inMenu('Anhalten'))
 
     expect(onPause).toHaveBeenCalledOnce()
   })
@@ -152,7 +158,7 @@ describe('AdminBar', () => {
 
     expect(screen.queryByRole('button', { name: 'Fortsetzen' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Anhalten' })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Runde überspringen' })).toBeInTheDocument()
+    expect(inMenu('Runde überspringen')).toBeInTheDocument()
   })
 
   it('lets the room admin skip the running round', async () => {
@@ -160,7 +166,7 @@ describe('AdminBar', () => {
     const onSkipRound = vi.fn()
     renderAdminBar({ onSkipRound })
 
-    await user.click(screen.getByRole('button', { name: 'Runde überspringen' }))
+    await user.click(inMenu('Runde überspringen'))
 
     expect(onSkipRound).toHaveBeenCalledOnce()
   })
@@ -171,7 +177,29 @@ describe('AdminBar', () => {
     expect(screen.queryByRole('button', { name: 'Runde überspringen' })).toBeNull()
   })
 
-  it('offers nothing but pausing and skipping the round', () => {
+  it('shows a phone nothing but the menu, and there only pausing and skipping the round', () => {
+    renderAdminBar()
+
+    const buttons = () =>
+      screen
+        .getAllByRole('button')
+        .map((button) => button.getAttribute('aria-label') ?? button.textContent)
+    expect(buttons()).toEqual(['Admin-Menü'])
+    inMenu('Anhalten')
+    expect(buttons()).toEqual(['Menü schließen', 'Anhalten', 'Runde überspringen'])
+  })
+
+  it('closes the menu once one of its buttons is pressed', async () => {
+    const user = userEvent.setup()
+    renderAdminBar()
+
+    await user.click(inMenu('Runde überspringen'))
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('offers a large screen nothing but pausing and skipping the round', () => {
+    onLargeScreen()
     renderAdminBar()
 
     expect(

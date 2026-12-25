@@ -33,7 +33,7 @@ export function CaptionedHistory({ label, entries }: { label: string; entries: W
       <History
         label={label}
         entries={entries}
-        className="flex flex-col gap-1"
+        className="latest-on-phones flex flex-col gap-1"
         entryClassName="panel-quiet rounded-lg px-[0.75em] py-[0.25em] wrap-anywhere"
       />
     </div>

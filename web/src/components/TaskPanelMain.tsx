@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Problem } from '@/components/Problem'
 import { Scoreboard } from '@/components/Scoreboard'
 import { CloseTeams } from '@/components/stage/CloseTeams'
@@ -8,6 +8,7 @@ import type { RoomView } from '@/generated/messages'
 import { HostFigure } from '@/looks/host/HostFigure'
 import { playersOf } from '@/lib/roomAboveHeads'
 import { spotlitIn } from '@/lib/atTurn'
+import { useFitOnPhone } from '@/lib/useFitOnPhone'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
 import type { TaskPanel } from '@/rounds/roundTypes'
@@ -23,6 +24,8 @@ type TaskPanelMainProps = {
   atTurn?: string | null
   /** The answer field; a large screen has it in the bar at the bottom instead (issue 212). */
   input?: ReactNode
+  /** Stands in the upper right corner of the wall, such as the menu of the room admin on a phone. */
+  corner?: ReactNode
   children: ReactNode
 }
 
@@ -41,9 +44,12 @@ export function TaskPanelMain({
   timer,
   atTurn,
   input,
+  corner,
   children,
 }: TaskPanelMainProps) {
   const wide = useWideScreen()
+  const page = useRef<HTMLElement>(null)
+  useFitOnPhone(page, !wide)
   const match = room.match!
   const round = match.round!
   const finished = taskPanel.finished?.(round.content)
@@ -62,7 +68,7 @@ export function TaskPanelMain({
         !timer && !seen && 'sr-only',
       )}
     >
-      {turn && <p className={cn('wrap-anywhere', !seen && 'sr-only')}>{turn}</p>}
+      {turn && <p className={cn('light-strip-turn wrap-anywhere', !seen && 'sr-only')}>{turn}</p>}
       {timer && <div className="min-w-32 flex-1">{timer}</div>}
     </div>
   )
@@ -70,6 +76,7 @@ export function TaskPanelMain({
     <StudioWall
       round={round}
       roundTypes={room.roundTypes}
+      corner={corner}
       progress={taskPanel.progress?.(round.content)}
     >
       <section
@@ -83,8 +90,9 @@ export function TaskPanelMain({
 
   return (
     <main
+      ref={page}
       data-testid="own-studio"
-      className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-2 px-4 py-2 md:max-w-7xl md:gap-3 md:px-8 md:py-4"
+      className="own-studio own-game mx-auto flex min-h-[calc(var(--screen-height,100dvh)-var(--footer-height,0px))] w-full max-w-md flex-col gap-2 px-4 py-2 md:max-w-7xl md:gap-3 md:px-8 md:py-4"
     >
       {pauseNotice}
       {problem && <Problem>{problem}</Problem>}

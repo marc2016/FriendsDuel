@@ -5,6 +5,7 @@ import type { RoomView } from '@/generated/messages'
 import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { LobbyPage } from './LobbyPage'
 import { coloursOf } from '@/test/figureColours'
+import { inMenu } from '@/test/phoneMenu'
 
 const room: RoomView = {
   type: 'roomView',
@@ -200,8 +201,8 @@ describe('LobbyPage', () => {
       ).toBeGreaterThan(0)
     }
     expect(playlistEntries()).toHaveLength(2)
-    expect(screen.getByRole('button', { name: 'Zu Rot wechseln' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Raum verlassen' })).toBeInTheDocument()
+    expect(inMenu('Zu Rot wechseln')).toBeInTheDocument()
+    expect(inMenu('Raum verlassen')).toBeInTheDocument()
   })
 
   it('stands on the studio stage', () => {
@@ -343,7 +344,7 @@ describe('LobbyPage', () => {
     const onChangeTeam = vi.fn()
     renderLobby({ onChangeTeam })
 
-    await user.click(screen.getByRole('button', { name: 'Zu Rot wechseln' }))
+    await user.click(inMenu('Zu Rot wechseln'))
 
     expect(onChangeTeam).toHaveBeenCalledExactlyOnceWith('RED')
     expect(screen.queryByRole('button', { name: 'Zu Blau wechseln' })).not.toBeInTheDocument()
@@ -354,7 +355,7 @@ describe('LobbyPage', () => {
     const onLeave = vi.fn()
     renderLobby({ onLeave })
 
-    await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
+    await user.click(inMenu('Raum verlassen'))
 
     expect(onLeave).toHaveBeenCalledOnce()
   })
@@ -366,7 +367,7 @@ describe('LobbyPage', () => {
       expect(within(screen.getByRole('region', { name: team })).queryByRole('button')).toBeNull()
     }
     expect(screen.getByRole('button', { name: 'Abend starten' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Einstellungen' })).toBeInTheDocument()
+    expect(inMenu('Einstellungen')).toBeInTheDocument()
   })
 
   it('offers the room admin no actions on their own seat, where changing team is enough', () => {
@@ -460,24 +461,24 @@ describe('LobbyPage', () => {
   it('offers the room admin the settings menu', () => {
     renderLobby({ room: roomSeenByItsAdmin })
 
-    expect(screen.getByRole('button', { name: 'Einstellungen' })).toBeInTheDocument()
+    expect(inMenu('Einstellungen')).toBeInTheDocument()
   })
 
   it('offers an ordinary player no settings menu', () => {
     renderLobby()
 
-    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Admin-Menü' })).toBeNull()
   })
 
   it('closes the open settings menu and no longer offers it once the role room admin moves on', async () => {
     const user = userEvent.setup()
     const { rerender } = render(lobbyWith({ room: roomSeenByItsAdmin }))
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(inMenu('Einstellungen'))
 
     rerender(lobbyWith({ room: roleMovedOnFromTheViewerToBen }))
 
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Admin-Menü' })).toBeNull()
   })
 
   it('shows why the server rejected a lobby action', () => {

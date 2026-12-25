@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
+import { PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Ceremony } from '@/components/stage/Ceremony'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
+import { useWideScreen } from '@/lib/useWideScreen'
 import { viewerIn } from '@/lib/viewer'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 
@@ -25,6 +27,19 @@ export function ResultPage({
   problem,
 }: ResultPageProps) {
   const viewerIsAdmin = viewerIn(room).admin
+  const wide = useWideScreen()
+  const settings = viewerIsAdmin && (
+    <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+  )
+  const corner =
+    wide || !settings ? (
+      accountField
+    ) : (
+      <div className="flex items-center justify-end gap-2">
+        {accountField}
+        <PhoneMenu kind="admin">{settings}</PhoneMenu>
+      </div>
+    )
   return (
     <Stage backdrop={<StudioBackdrop room={room} calm shot="game" />}>
       <main
@@ -32,14 +47,16 @@ export function ResultPage({
         className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
       >
         {problem && <Problem>{problem}</Problem>}
-        <Ceremony room={room} corner={accountField} />
+        <Ceremony room={room} corner={corner} />
       </main>
       <FooterBar
         start={
           viewerIsAdmin && (
             <>
-              <Button onClick={onReturnToLobby}>Zurück in die Lobby</Button>
-              <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+              <Button className="max-md:flex-1" onClick={onReturnToLobby}>
+                Zurück in die Lobby
+              </Button>
+              {wide && settings}
             </>
           )
         }

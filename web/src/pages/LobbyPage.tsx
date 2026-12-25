@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { FooterBar } from '@/components/FooterBar'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
+import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { CopyLink, ShareLink } from '@/components/ShareLink'
@@ -51,26 +52,24 @@ export function LobbyPage({
   const wide = useWideScreen()
   const largestTeam = Math.max(...room.teams.map((team) => team.players.length))
 
-  const actions = (
+  const start = viewerIsAdmin && (
+    <Button className="max-md:h-12 max-md:flex-1" onClick={onStartMatch}>
+      {room.choice.chooser === 'PLAYERS' ? 'Abstimmung starten' : 'Abend starten'}
+    </Button>
+  )
+  const others = (
     <>
-      {viewerIsAdmin && (
-        <Button onClick={onStartMatch}>
-          {room.choice.chooser === 'PLAYERS' ? 'Abstimmung starten' : 'Abend starten'}
-        </Button>
-      )}
       {viewerIsAdmin && (
         <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
       )}
       {room.teams
         .filter((team) => team !== ownTeam)
         .map((team) => (
-          <Button key={team.id} variant="secondary" onClick={() => onChangeTeam(team.id)}>
+          <MenuButton key={team.id} onClick={() => onChangeTeam(team.id)}>
             Zu {team.name} wechseln
-          </Button>
+          </MenuButton>
         ))}
-      <Button variant="secondary" onClick={onLeave}>
-        Raum verlassen
-      </Button>
+      <MenuButton onClick={onLeave}>Raum verlassen</MenuButton>
     </>
   )
   const size = wide || largestTeam <= MOST_IN_ONE_ROW ? 'desk' : 'hero'
@@ -89,7 +88,24 @@ export function LobbyPage({
         data-testid="own-studio"
         className="own-studio own-lobby mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
       >
-        <ProgrammeWall room={room} corner={accountField} />
+        <ProgrammeWall
+          room={room}
+          corner={
+            wide ? (
+              accountField
+            ) : (
+              <div className="flex items-center gap-2">
+                {accountField}
+                <PhoneMenu
+                  key={viewerIsAdmin ? 'admin' : 'player'}
+                  kind={viewerIsAdmin ? 'admin' : 'player'}
+                >
+                  {others}
+                </PhoneMenu>
+              </div>
+            )
+          }
+        />
         {problem && <Problem>{problem}</Problem>}
         {wide ? (
           <div className="own-studio-teams">
@@ -98,23 +114,52 @@ export function LobbyPage({
           </div>
         ) : (
           <>
-            <Invitation code={room.code} />
+            <PhoneInvitation code={room.code} />
             <div className={cn('grid gap-3', largestTeam <= MOST_SIDE_BY_SIDE && 'grid-cols-2')}>
               {podiums}
             </div>
             <p className="text-center">
               <span className="bg-ink px-2 py-0.5">{lobbyLine(room)}</span>
             </p>
-            <div className="mt-auto flex flex-col gap-3">{actions}</div>
           </>
         )}
       </main>
-      {wide && <FooterBar start={actions} end={<Invitation code={room.code} wide />} />}
+      <FooterBar
+        start={
+          wide ? (
+            <>
+              {start}
+              {others}
+            </>
+          ) : (
+            start
+          )
+        }
+        end={wide && <Invitation code={room.code} wide />}
+      />
     </Stage>
   )
 }
 
-// On a phone a neon sign in the studio, on a large screen the end of the bar at the bottom.
+// On a phone a neon sign in the studio with the code alone; QR code and link unfold on demand.
+function PhoneInvitation({ code }: { code: string }) {
+  const [unfolded, setUnfolded] = useState(false)
+  return (
+    <div className="phone-invitation" data-unfolded={unfolded || undefined}>
+      <Invitation code={code} />
+      <Button
+        variant="secondary"
+        size="sm"
+        aria-expanded={unfolded}
+        onClick={() => setUnfolded((now) => !now)}
+      >
+        {unfolded ? 'Weniger' : 'QR-Code'}
+      </Button>
+    </div>
+  )
+}
+
+// On a large screen the end of the bar at the bottom.
 function Invitation({ code, wide }: { code: string; wide?: boolean }) {
   return (
     <div className="room-invitation">

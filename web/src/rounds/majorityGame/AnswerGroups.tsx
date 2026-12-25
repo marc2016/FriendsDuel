@@ -19,7 +19,10 @@ function Member({
   return (
     <li data-team={team} className="flex max-w-28 min-w-12 flex-col items-center text-center">
       {player && (
-        <span aria-hidden="true" className="block h-12 md:h-13 [&>svg]:h-full [&>svg]:w-auto">
+        <span
+          aria-hidden="true"
+          className="group-figure block h-12 md:h-13 [&>svg]:h-full [&>svg]:w-auto"
+        >
           <AvatarFigure avatar={player.avatar} team={team} name={nickname} />
         </span>
       )}

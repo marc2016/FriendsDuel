@@ -1,5 +1,6 @@
 import { Dialog, Tabs } from 'radix-ui'
 import { useState, type ReactNode } from 'react'
+import { useCloseMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
@@ -32,6 +33,7 @@ type Section = {
  * button.
  */
 export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuProps) {
+  const closeMenu = useCloseMenu()
   const [section, showSection] = useState('Raum')
   const [round, showRound] = useState(0)
   const players = room.teams.reduce((sum, team) => sum + team.players.length, 0)
@@ -68,7 +70,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
     { name: 'Punkte', icon: 'points', content: <PointsSection room={room} controls={controls} /> },
   ]
   return (
-    <Dialog.Root>
+    <Dialog.Root onOpenChange={(open) => !open && closeMenu()}>
       <Dialog.Trigger asChild>
         <Button variant="secondary">Einstellungen</Button>
       </Dialog.Trigger>

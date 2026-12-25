@@ -16,6 +16,14 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 - **Handy im Tisch-Modus:** zeigt vor allem, was der Spieler tun kann, und was nur er oder sein Team sehen darf. Was groß auf dem Hauptbildschirm steht, darf dort kleiner sein.
 - **Gerät im Online-Modus:** muss beides allein tragen, den Inhalt der Runde und die eigene Steuerung.
 - Geheimes (verdeckte Antworten, Vorschläge eines Teams) gehört nie auf den Hauptbildschirm.
+- **Am Handy wird im Spiel nie gescrollt** (#287), auch nicht bei Abstimmungen und Auflösungen, mit zehn Spielern und mit offener Tastatur. Geprüft wird ab 360 × 640. Nur Erklärungen, Lobby und Listen außerhalb des Spiels dürfen scrollen, wenn es nicht anders geht; der wichtigste Knopf bleibt dort immer sichtbar.
+
+### Damit ein Spiel ohne Scrollen auf das Handy passt
+
+- `TaskPanelMain` passt die Seite des Spielers von selbst an: Ist sie zu lang, setzt `useFitOnPhone` am `main` Schritt für Schritt `data-fit` von 1 bis 8, und die Regeln in `web/src/index.css` („Phones (issue 287)“) nehmen zuerst Schmuck, dann Punktestände weg und machen zuletzt alles kleiner. Was in einem neuen Spiel zuerst weichen soll, bekommt dort eine eigene Regel.
+- Was auch so nicht passt, etwa eine Tabelle mit allen Antworten, wird mit `PhonePages` in Seiten zum Blättern geteilt.
+- Die Knöpfe des Raum-Admins stehen am Handy im Menü hinter der Krone (`PhoneMenu`), nicht auf der Seite.
+- Jedes neue Spiel kommt in die Liste `GAMES` in `web/e2e/phone-without-scrolling.spec.ts`. Der Test schlägt fehl, solange es fehlt.
 
 ## Beispiele
 

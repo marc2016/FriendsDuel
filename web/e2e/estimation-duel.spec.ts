@@ -80,9 +80,8 @@ test('two phones without a main screen estimate a question in the number field, 
   )
   await expect(field).toBeHidden()
   await expect(anna.getByText('Warten auf Ben')).toBeVisible()
-  await expect(
-    ben.getByRole('region', { name: 'Team Blau' }).getByTestId('done-lamp'),
-  ).toHaveAccessibleName('ist noch dran')
+  // Under a long question the figures step aside on a phone, and their lamps with them.
+  await expect(ben.getByTestId('done-lamp')).toHaveAttribute('data-done', 'false')
   await expect(ben.getByText('1 von 1 fertig')).toBeVisible()
   await expect(ben.getByText(/2\.?400\.?000/)).toHaveCount(0)
 

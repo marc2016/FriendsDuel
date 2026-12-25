@@ -43,3 +43,19 @@ Im Look Trickfilm SHALL das System hinter Lobby, Spielen, Zwischenstand und Erge
 - **GIVEN** ein Raum hat den Look Trickfilm
 - **WHEN** der Moderator einen Gast begrüßt und der Gast winkt
 - **THEN** jubelt der Gast auf dem Sofa, und das Publikum klatscht
+
+### Requirement: Bilder der Spiele folgen dem Look
+
+Im Look Trickfilm SHALL das System Spielsymbole, Cover, Menüsymbole, verdeckte Karten und das Glücksrad mit weichen Formen ohne Pixel zeigen. Ein Spiel ohne eigene Zeichnung SHALL sein Pixel-Symbol mit weichen Kanten zeigen.
+
+#### Scenario: Symbol und Cover eines Spiels
+
+- **GIVEN** ein Raum hat den Look Trickfilm
+- **WHEN** ein Spiel in Playlist, Spielebibliothek oder Ankündigung erscheint
+- **THEN** zeigen Symbol und Cover die weiche Zeichnung des Spiels
+
+#### Scenario: Spiel ohne Zeichnung
+
+- **GIVEN** ein Raum hat den Look Trickfilm
+- **WHEN** ein Spiel keine weiche Zeichnung hat
+- **THEN** zeigt es sein Pixel-Symbol mit weichen Kanten

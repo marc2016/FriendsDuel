@@ -12,6 +12,7 @@ import {
   startEvening,
   watchOn,
 } from './lobby'
+import { settled } from './helpers'
 
 test.afterEach(closeOpenDevices)
 
@@ -164,6 +165,8 @@ function stepsOn(page: Page) {
 
 /** Every text, drawing and button lies inside its card; on a large screen every card is in view. */
 async function expectNothingCutOff(page: Page, cardsInView: boolean) {
+  // A card that pops grows over its place for a moment.
+  await settled(page)
   const cutOff = await stepsOn(page).evaluateAll((cards, inView) => {
     const inside = (
       inner: DOMRect,

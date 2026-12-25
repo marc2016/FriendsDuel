@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.picture.PictureCatalog;
 import de.friendsduel.picture.PictureEntry;
 import de.friendsduel.picture.PicturePack;
@@ -33,7 +34,7 @@ import tools.jackson.databind.DatabindException;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresPictureCatalog implements PictureCatalog {
+class PostgresPictureCatalog implements PictureCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresPictureCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -64,6 +65,16 @@ class PostgresPictureCatalog implements PictureCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "pictureZoom";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(PictureRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

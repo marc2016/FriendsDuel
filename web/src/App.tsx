@@ -61,6 +61,7 @@ function AdminArea() {
         serverStatus={admin.serverStatus}
         adminLog={admin.adminLog}
         usage={admin.usage}
+        content={admin.content}
         announcedTo={admin.announcedTo}
         onDismissProblem={admin.dismissProblem}
         onSignIn={admin.signIn}

@@ -11,9 +11,11 @@ import type {
   SiteSettingsView,
   UsageStatisticsView,
 } from '@/generated/messages'
+import type { ContentAddress, ContentDesk } from '@/connection/useContentDesk'
 import { cn } from '@/lib/utils'
 import { Accounts, type AccountControls } from '@/pages/siteAdmin/Accounts'
 import { AdminLog } from '@/pages/siteAdmin/AdminLog'
+import { Contents } from '@/pages/siteAdmin/Contents'
 import { Games, type GameControls } from '@/pages/siteAdmin/Games'
 import { Overview, type RoomControls } from '@/pages/siteAdmin/Overview'
 import { Notice } from '@/pages/siteAdmin/parts'
@@ -31,6 +33,7 @@ const AREAS = [
   'Statistik',
   'Konten',
   'Spiele',
+  'Inhalte',
   'Server',
   'Einstellungen',
   'Protokoll',
@@ -65,6 +68,7 @@ type SignedInProps = RoomControls &
     onShowReports: () => void
     usage?: UsageStatisticsView
     onShowUsage: (days: number) => void
+    content: ContentDesk
   }
 
 type SiteAdminPageProps = Omit<SignedInProps, 'rooms' | 'overviewCurrent'> & {
@@ -120,9 +124,11 @@ function SignedIn({
   onShowReports,
   usage,
   onShowUsage,
+  content,
   ...controls
 }: SignedInProps) {
   const [area, setArea] = useState<Area>('Übersicht')
+  const [openedEntry, setOpenedEntry] = useState<ContentAddress>()
   const [askedAbout, setAskedAbout] = useState<AskedAbout>()
   const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
   const [answeredSettings, setAnsweredSettings] = useState(siteSettings)
@@ -193,6 +199,7 @@ function SignedIn({
               onClick={() => {
                 onDismissProblem()
                 setAskedAbout(undefined)
+                setOpenedEntry(undefined)
                 setArea(name)
               }}
               className={cn(
@@ -224,7 +231,7 @@ function SignedIn({
             Der Wartungsmodus ist an. Niemand kann neue Räume öffnen.
           </p>
         )}
-        {askedAbout === undefined && problem && <Problem>{problem}</Problem>}
+        {askedAbout === undefined && area !== 'Inhalte' && problem && <Problem>{problem}</Problem>}
         {area === 'Übersicht' && (
           <Overview
             rooms={rooms}
@@ -244,6 +251,11 @@ function SignedIn({
             reports={reports}
             connected={overviewCurrent}
             onSettleReport={controls.onSettleReport}
+            onEditEntry={(address) => {
+              onDismissProblem()
+              setOpenedEntry(address)
+              setArea('Inhalte')
+            }}
           />
         )}
         {area === 'Statistik' && (
@@ -268,6 +280,15 @@ function SignedIn({
             onSwitchGame={controls.onSwitchGame}
             onSwitchTestRound={controls.onSwitchTestRound}
             onSwitchMusicQuiz={controls.onSwitchMusicQuiz}
+          />
+        )}
+        {area === 'Inhalte' && (
+          <Contents
+            desk={content}
+            opened={openedEntry}
+            connected={overviewCurrent}
+            problem={problem}
+            onDismissProblem={onDismissProblem}
           />
         )}
         {area === 'Server' && (

@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.words.WordCatalog;
 import de.friendsduel.words.WordCategory;
 import de.friendsduel.words.WordCategory.Letter;
@@ -33,7 +34,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresWordCatalog implements WordCatalog {
+class PostgresWordCatalog implements WordCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresWordCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -63,6 +64,16 @@ class PostgresWordCatalog implements WordCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "wordRound";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(WordCategoryRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

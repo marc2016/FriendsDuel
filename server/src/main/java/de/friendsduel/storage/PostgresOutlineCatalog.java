@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.geography.OutlineCatalog;
 import de.friendsduel.geography.OutlineEntry;
 import de.friendsduel.geography.OutlineKind;
@@ -34,7 +35,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresOutlineCatalog implements OutlineCatalog {
+class PostgresOutlineCatalog implements OutlineCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresOutlineCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -76,6 +77,18 @@ class PostgresOutlineCatalog implements OutlineCatalog {
     this.maps = maps;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "countryOutlines";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content)
+        .map(entry -> OutlineRules.violationsOf(entry, maps))
+        .orElse(UNREADABLE);
   }
 
   @Override

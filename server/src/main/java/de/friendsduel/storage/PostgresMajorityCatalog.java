@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import de.friendsduel.majority.LikelyAnswer;
 import de.friendsduel.majority.MajorityCatalog;
 import de.friendsduel.majority.MajorityPack;
@@ -33,7 +34,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresMajorityCatalog implements MajorityCatalog {
+class PostgresMajorityCatalog implements MajorityCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresMajorityCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -63,6 +64,16 @@ class PostgresMajorityCatalog implements MajorityCatalog {
     this.clock = clock;
     this.random = random;
     this.packsKept = new KeptForAWhile<>(this::readPacks, kept);
+  }
+
+  @Override
+  public String game() {
+    return "majorityGame";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(MajorityQuestionRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

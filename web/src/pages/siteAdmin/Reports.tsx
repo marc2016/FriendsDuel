@@ -1,10 +1,14 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import type { ContentAddress } from '@/connection/useContentDesk'
 import type { ReportKind, ReportsView, ReportView } from '@/generated/messages'
 import { CARD } from '@/pages/siteAdmin/card'
 import { Detail, Section } from '@/pages/siteAdmin/parts'
 
 const MOMENT = new Intl.DateTimeFormat('de-DE', { dateStyle: 'short', timeStyle: 'short' })
+
+// Its films come from TMDB, so there is nothing to edit.
+const POSTERS = 'posterRound'
 
 const KINDS: Record<ReportKind, string> = {
   WRONG_CONTENT: 'Falsche Frage oder Antwort',
@@ -21,7 +25,12 @@ export function Reports({
   reports,
   connected,
   onSettleReport,
-}: ReportControls & { reports?: ReportsView; connected: boolean }) {
+  onEditEntry,
+}: ReportControls & {
+  reports?: ReportsView
+  connected: boolean
+  onEditEntry: (address: ContentAddress) => void
+}) {
   const [showsDone, setShowsDone] = useState(false)
   const shown = reports?.reports.filter((report) => (report.doneAt !== null) === showsDone)
 
@@ -58,6 +67,7 @@ export function Reports({
               report={report}
               connected={connected}
               onSettle={(done) => onSettleReport(report.id, done)}
+              onEditEntry={onEditEntry}
             />
           ))}
         </ul>
@@ -70,12 +80,15 @@ function Report({
   report,
   connected,
   onSettle,
+  onEditEntry,
 }: {
   report: ReportView
   connected: boolean
   onSettle: (done: boolean) => void
+  onEditEntry: (address: ContentAddress) => void
 }) {
   const done = report.doneAt !== null
+  const { game } = report
   return (
     <li className={`flex min-w-0 flex-col gap-3 ${CARD}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -101,6 +114,16 @@ function Report({
                 <li key={entry.id}>
                   {entry.text}{' '}
                   <span className="font-normal text-muted-foreground">({entry.id})</span>
+                  {game && game !== POSTERS && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="my-1 flex"
+                      onClick={() => onEditEntry({ game, entry: entry.id })}
+                    >
+                      Eintrag bearbeiten
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>

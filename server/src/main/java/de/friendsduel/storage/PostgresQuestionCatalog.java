@@ -7,6 +7,7 @@ import de.friendsduel.catalog.QuestionCatalog;
 import de.friendsduel.catalog.QuestionRules;
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import de.friendsduel.content.ContentRules;
 import java.sql.SQLException;
 import java.time.Clock;
 import java.time.Instant;
@@ -30,7 +31,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class PostgresQuestionCatalog implements QuestionCatalog {
+class PostgresQuestionCatalog implements QuestionCatalog, ContentRules {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresQuestionCatalog.class);
   private static final String FOREIGN_KEY_VIOLATION = "23503";
@@ -51,6 +52,16 @@ class PostgresQuestionCatalog implements QuestionCatalog {
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
     this.clock = clock;
     this.random = random;
+  }
+
+  @Override
+  public String game() {
+    return "surveyBoard";
+  }
+
+  @Override
+  public List<String> violationsOf(String id, String pack, String content) {
+    return readable(id, pack, content).map(QuestionRules::violationsOf).orElse(UNREADABLE);
   }
 
   @Override

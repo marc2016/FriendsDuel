@@ -6,6 +6,7 @@ import {
   sendOver,
   serverUrl,
 } from '@/connection/socket'
+import { useContentDesk, useHeldContent } from '@/connection/useContentDesk'
 import type {
   AccountSummaryView,
   AdminLogEntryView,
@@ -38,6 +39,8 @@ export function useSiteAdminConnection() {
   const [accounts, setAccounts] = useState<AccountSummaryView[]>()
   const [accountNotice, setAccountNotice] = useState<string>()
   const [siteSettings, setSiteSettings] = useState<SiteSettingsView>()
+  const heldContent = useHeldContent()
+  const { receive: receiveContent, forget: forgetContent } = heldContent
   const noticeOnceAnswered = useRef<string>(undefined)
   const [problem, setProblem] = useState<string>()
   const [overviewCurrent, setOverviewCurrent] = useState(true)
@@ -60,6 +63,7 @@ export function useSiteAdminConnection() {
       setReports(undefined)
       setUsage(undefined)
       setAnnouncedTo(undefined)
+      forgetContent()
     }
 
     function connect() {
@@ -112,6 +116,8 @@ export function useSiteAdminConnection() {
           setUsage(message)
         } else if (message.type === 'announcementSent') {
           setAnnouncedTo(message.rooms)
+        } else {
+          receiveContent(message)
         }
       })
       connection.addEventListener('close', () => {
@@ -130,7 +136,7 @@ export function useSiteAdminConnection() {
       clearTimeout(nextAttempt)
       closeWithoutAbortingHandshake(connection)
     }
-  }, [])
+  }, [forgetContent, receiveContent])
 
   const send = useCallback((message: ClientMessageUnion) => {
     setProblem(undefined)
@@ -146,6 +152,8 @@ export function useSiteAdminConnection() {
       socket.current.send(JSON.stringify(message))
     }
   }, [])
+
+  const content = useContentDesk(heldContent, send, refresh)
 
   const dismissProblem = useCallback(() => setProblem(undefined), [])
 
@@ -312,5 +320,6 @@ export function useSiteAdminConnection() {
     saveLanguageModel,
     removeLanguageModel,
     switchThinkingBots,
+    content,
   }
 }

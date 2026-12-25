@@ -526,6 +526,7 @@ describe('MatchPage', () => {
           missingTeams: [],
           forMissingTeam: false,
           intro: false,
+          reading: false,
           standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
@@ -536,6 +537,29 @@ describe('MatchPage', () => {
     })
 
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('12 s')
+  })
+
+  it('asks the player to read a new question before answering it', () => {
+    renderMatch({
+      room: withMatch({
+        pause: {
+          since: 1_000_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          reading: true,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: 1_004_000,
+        },
+      }),
+    })
+
+    expect(screen.getByRole('status')).toHaveTextContent('Gleich kannst du antworten')
+    expect(screen.getByText('Erst lesen, dann antworten')).toBeInTheDocument()
+    expect(screen.queryByText(/angehalten/)).toBeNull()
   })
 
   it('names nobody at turn while the game is paused', () => {
@@ -550,6 +574,7 @@ describe('MatchPage', () => {
             missingTeams: [],
             forMissingTeam: false,
             intro: false,
+            reading: false,
             standings: false,
             introEndsAt: null,
             greetingStartsAt: null,
@@ -571,6 +596,7 @@ describe('MatchPage', () => {
           missingTeams: [],
           forMissingTeam: false,
           intro: false,
+          reading: false,
           standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
@@ -591,6 +617,7 @@ describe('MatchPage', () => {
           missingTeams: ['BLUE'],
           forMissingTeam: false,
           intro: false,
+          reading: false,
           standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
@@ -613,6 +640,7 @@ describe('MatchPage', () => {
           missingTeams: ['BLUE'],
           forMissingTeam: true,
           intro: false,
+          reading: false,
           standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
@@ -677,6 +705,7 @@ describe('MatchPage', () => {
           missingTeams: ['RED', 'BLUE'],
           forMissingTeam: true,
           intro: false,
+          reading: false,
           standings: false,
           introEndsAt: null,
           greetingStartsAt: null,

@@ -17,6 +17,9 @@ import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.ShowPace;
+import de.friendsduel.round.SuspenseView;
+import de.friendsduel.round.SuspenseView.UncoveredAnswer;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.majoritygame.MajorityGameChoices.MajorityGamePack;
@@ -27,6 +30,7 @@ import de.friendsduel.round.majoritygame.MajorityGameView.MajorityGameGroup;
 import de.friendsduel.round.majoritygame.MajorityGameView.MajorityGameMember;
 import de.friendsduel.round.majoritygame.MajorityGameView.MajorityGamePlayer;
 import de.friendsduel.round.majoritygame.MajorityGameView.MajorityGameReveal;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -141,6 +145,35 @@ class MajorityGameRoundTypeTest {
 
     assertThat(majorityGame.timeLimit(round))
         .contains(new TimeLimit(ROUND_START.plusSeconds(15), ROUND_START.plusSeconds(30)));
+  }
+
+  @Test
+  void theAnswersAreUncoveredOneByOneBeforeTheReveal() {
+    var unhurried =
+        new MajorityGameRoundType(
+            catalog, new ShowPace(Duration.ZERO, Duration.ofSeconds(6), Duration.ZERO));
+    catalog.offers(FridgeQuestion.QUESTION);
+    MajorityGame round = unhurried.start(new MajorityGameSettings(1, null, null, 30, 12), START);
+    var milk = new RoundInput("Milch", null);
+    round =
+        unhurried
+            .handle(
+                round,
+                new PlayerActed(
+                    new Nickname("Anna"), RoundAction.ANSWER, milk, ROUND_START.plusSeconds(3)))
+            .state();
+    Instant timeUp = ROUND_START.plusSeconds(30);
+
+    MajorityGame suspense = unhurried.handle(round, new TimeUp(timeUp)).state();
+
+    assertThat(unhurried.viewFor(suspense, ANNA).suspense())
+        .isEqualTo(new SuspenseView(List.of(new UncoveredAnswer("Anna", Team.RED, "Milch")), 1500));
+    assertThat(unhurried.viewFor(suspense, ANNA).reveal()).isNull();
+
+    MajorityGame reveal = unhurried.handle(suspense, new TimeUp(timeUp.plusMillis(1500))).state();
+
+    assertThat(unhurried.viewFor(reveal, ANNA).suspense()).isNull();
+    assertThat(unhurried.viewFor(reveal, ANNA).reveal()).isNotNull();
   }
 
   private MajorityGame fridgeQuestionWith30SecondsToAnswer() {

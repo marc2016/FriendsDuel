@@ -25,6 +25,7 @@ import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.room.ShowAdvance;
 import de.friendsduel.round.BotMinds;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.AdminLog;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
@@ -109,6 +110,7 @@ class RoomSocketHandlerTest {
           mock(ContentDesk.class),
           false,
           Duration.ZERO,
+          ShowPace.NONE,
           ShowAdvance.AUTOMATIC);
 
   @Test
@@ -571,6 +573,7 @@ class RoomSocketHandlerTest {
         mock(ContentDesk.class),
         false,
         Duration.ZERO,
+        ShowPace.NONE,
         ShowAdvance.AUTOMATIC);
   }
 

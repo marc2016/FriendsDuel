@@ -11,7 +11,9 @@ export const SENTENCE_MILLIS = 12_000
 /** The pause of a break in the talk show corner; other pauses are scenes of the show itself. */
 export function breakIn(match: MatchView | null | undefined): PauseView | undefined {
   const pause = match?.pause
-  return pause && !pause.intro && !pause.standings && !match.lead ? pause : undefined
+  return pause && !pause.intro && !pause.reading && !pause.standings && !match.lead
+    ? pause
+    : undefined
 }
 
 type Times = Pick<PauseView, 'since' | 'endsAt'>

@@ -104,6 +104,11 @@ final class TimeUpForPointsRound
     return state.timeIsUp() ? Optional.empty() : Optional.of(state.timeLimit());
   }
 
+  @Override
+  public Optional<Instant> questionStartsAt(State state) {
+    return timeLimit(state).map(TimeLimit::start);
+  }
+
   // The whole time limit counts as showing the result, so that a room can hold once it is up.
   @Override
   public Optional<Instant> resultEndsAt(State state) {

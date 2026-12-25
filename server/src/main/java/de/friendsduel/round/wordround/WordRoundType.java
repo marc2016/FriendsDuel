@@ -456,6 +456,13 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   }
 
   @Override
+  public Optional<Instant> questionStartsAt(WordRound state) {
+    return state.phase() instanceof Writing writing
+        ? Optional.of(writing.timeLimit().start())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Instant> resultEndsAt(WordRound state) {
     return state.phase() instanceof Showing showing
         ? Optional.of(showing.timeLimit().end())

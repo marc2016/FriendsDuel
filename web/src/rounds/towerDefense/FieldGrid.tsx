@@ -24,6 +24,8 @@ type FieldGridProps = {
   colours: Record<string, string>
   monsterHealth: number
   size: 'large' | 'small'
+  /** How many times wider than high a place is; what stands on it keeps its shape. */
+  spread?: number
   preview?: BuildPreview
   onPick?: (place: number) => void
   flash?: number
@@ -83,7 +85,7 @@ function monsterColours(name: string, hurt: boolean) {
   }
 }
 
-function Floor({ width }: { width: number }) {
+function Floor({ width, tile }: { width: number; tile: number }) {
   const soft = useLook() === 'animated'
   const tiles = []
   for (let row = 0; row < ROWS; row++) {
@@ -91,9 +93,9 @@ function Floor({ width }: { width: number }) {
       tiles.push(
         <rect
           key={`${row}-${column}`}
-          x={column * TILE}
+          x={column * tile}
           y={row * TILE}
-          width={TILE}
+          width={tile}
           height={TILE}
           fill={(row + column) % 2 ? P.floor : P.floorAlternate}
         />,
@@ -103,13 +105,13 @@ function Floor({ width }: { width: number }) {
   if (soft) {
     return (
       <g>
-        <rect width={width * TILE} height={ROWS * TILE} fill={P.floor} />
+        <rect width={width * tile} height={ROWS * TILE} fill={P.floor} />
         {Array.from({ length: width * ROWS }, (_, place) => (
           <rect
             key={place}
-            x={(place % width) * TILE + 0.5}
+            x={(place % width) * tile + 0.5}
             y={Math.floor(place / width) * TILE + 0.5}
-            width={TILE - 1}
+            width={tile - 1}
             height={TILE - 1}
             rx={2.5}
             fill={P.floorSeam}
@@ -124,7 +126,7 @@ function Floor({ width }: { width: number }) {
       {Array.from({ length: width }, (_, column) => (
         <rect
           key={`v${column}`}
-          x={column * TILE}
+          x={column * tile}
           y={0}
           width={1}
           height={ROWS * TILE}
@@ -136,7 +138,7 @@ function Floor({ width }: { width: number }) {
           key={`h${row}`}
           x={0}
           y={row * TILE}
-          width={width * TILE}
+          width={width * tile}
           height={1}
           fill={P.floorSeam}
         />
@@ -145,14 +147,24 @@ function Floor({ width }: { width: number }) {
   )
 }
 
-function WayMarks({ way, width, colour }: { way: number[]; width: number; colour: string }) {
+function WayMarks({
+  way,
+  width,
+  tile,
+  colour,
+}: {
+  way: number[]
+  width: number
+  tile: number
+  colour: string
+}) {
   const round = useLook() === 'animated' ? 1 : 0
   return (
     <g data-testid="way">
       {way.map((place) => (
         <rect
           key={place}
-          x={(place % width) * TILE + 5}
+          x={(place % width) * tile + tile / 2 - 1}
           y={Math.floor(place / width) * TILE + 5}
           width={2}
           height={2}
@@ -167,11 +179,13 @@ function WayMarks({ way, width, colour }: { way: number[]; width: number; colour
 function Monsters({
   monsters,
   width,
+  tile,
   colours,
   monsterHealth,
 }: {
   monsters: TowerDefenseMonster[]
   width: number
+  tile: number
   colours: Record<string, string>
   monsterHealth: number
 }) {
@@ -184,7 +198,7 @@ function Monsters({
     <g>
       {[...byPlace.entries()].map(([place, here]) => {
         const front = here[0]
-        const x = (place % width) * TILE + 1
+        const x = (place % width) * tile + (tile - TILE) / 2 + 1
         const y = Math.floor(place / width) * TILE + 1
         const health = Math.min(...here.map((monster) => monster.health)) / monsterHealth
         return (
@@ -234,19 +248,21 @@ function Building({
   kind,
   place,
   width,
+  tile,
   team,
   opacity,
 }: {
   kind: TowerDefenseBuildingKind
   place: number
   width: number
+  tile: number
   team: TowerDefenseField['team']
   opacity?: number
 }) {
   return (
     <Sprite
       sprite={kind === 'CANNON' ? CANNON : BARRIER}
-      x={(place % width) * TILE}
+      x={(place % width) * tile + (tile - TILE) / 2}
       y={Math.floor(place / width) * TILE}
       colours={kind === 'CANNON' ? cannonColours(team) : BARRIER_COLOURS}
       opacity={opacity}
@@ -257,23 +273,33 @@ function Building({
 function PreviewMark({
   preview,
   width,
+  tile,
   team,
 }: {
   preview: BuildPreview
   width: number
+  tile: number
   team: TowerDefenseField['team']
 }) {
-  const x = (preview.place % width) * TILE
+  const left = (preview.place % width) * tile
+  const x = left + (tile - TILE) / 2
   const y = Math.floor(preview.place / width) * TILE
   const colour = preview.way ? P.gold : P.blocked
   const soft = useLook() === 'animated'
   return (
     <g data-testid="preview" data-open={preview.way !== null}>
-      <Building kind={preview.kind} place={preview.place} width={width} team={team} opacity={0.6} />
+      <Building
+        kind={preview.kind}
+        place={preview.place}
+        width={width}
+        tile={tile}
+        team={team}
+        opacity={0.6}
+      />
       <rect
-        x={x + 0.5}
+        x={left + 0.5}
         y={y + 0.5}
-        width={TILE - 1}
+        width={tile - 1}
         height={TILE - 1}
         rx={soft ? 2.5 : 0}
         fill="none"
@@ -311,6 +337,7 @@ export const FieldGrid = memo(function FieldGrid({
   colours,
   monsterHealth,
   size,
+  spread = 1,
   preview,
   onPick,
   flash,
@@ -319,6 +346,7 @@ export const FieldGrid = memo(function FieldGrid({
 }: FieldGridProps) {
   const soft = useLook() === 'animated'
   const { width } = field
+  const tile = TILE * spread
   const gate = gateOf(width)
   const goal = goalOf(width)
   return (
@@ -329,33 +357,33 @@ export const FieldGrid = memo(function FieldGrid({
       data-size={size}
     >
       <svg
-        viewBox={`0 0 ${width * TILE} ${ROWS * TILE}`}
+        viewBox={`0 0 ${width * tile} ${ROWS * TILE}`}
         shapeRendering={soft ? undefined : 'crispEdges'}
         role="img"
         aria-label={describe(field)}
         className="block h-full w-full"
       >
-        <Floor width={width} />
+        <Floor width={width} tile={tile} />
         <rect
-          x={gate * TILE + 1}
+          x={gate * tile + 1}
           y={0}
-          width={TILE - 2}
+          width={tile - 2}
           height={4}
           rx={soft ? 2 : 0}
           fill={P.ink}
         />
         <rect
-          x={gate * TILE + 3}
+          x={gate * tile + 3}
           y={1}
-          width={TILE - 6}
+          width={tile - 6}
           height={2}
           rx={soft ? 1 : 0}
           fill={P.gold}
         />
-        {Array.from({ length: TILE / 2 }, (_, step) => (
+        {Array.from({ length: Math.round(tile / 2) }, (_, step) => (
           <rect
             key={step}
-            x={(goal % width) * TILE + step * 2}
+            x={(goal % width) * tile + step * 2}
             y={ROWS * TILE - 2}
             width={1}
             height={2}
@@ -364,11 +392,18 @@ export const FieldGrid = memo(function FieldGrid({
         ))}
         {preview ? (
           <>
-            <WayMarks way={field.path} width={width} colour={shade(P.floorSpeck, 0.3)} />
-            {preview.way && <WayMarks way={preview.way} width={width} colour={P.gold} />}
+            <WayMarks
+              way={field.path}
+              width={width}
+              tile={tile}
+              colour={shade(P.floorSpeck, 0.3)}
+            />
+            {preview.way && (
+              <WayMarks way={preview.way} width={width} tile={tile} colour={P.gold} />
+            )}
           </>
         ) : (
-          <WayMarks way={field.path} width={width} colour={P.gold} />
+          <WayMarks way={field.path} width={width} tile={tile} colour={P.gold} />
         )}
         {field.buildings.map((building) => (
           <Building
@@ -376,13 +411,15 @@ export const FieldGrid = memo(function FieldGrid({
             kind={building.kind}
             place={building.place}
             width={width}
+            tile={tile}
             team={field.team}
           />
         ))}
-        {preview && <PreviewMark preview={preview} width={width} team={field.team} />}
+        {preview && <PreviewMark preview={preview} width={width} tile={tile} team={field.team} />}
         <Monsters
           monsters={field.monsters}
           width={width}
+          tile={tile}
           colours={colours}
           monsterHealth={monsterHealth}
         />

@@ -7,6 +7,7 @@ import { CELL, SHADES, paintDarkness, type Torch } from './darkness'
 import { drawGround } from '@/looks/hideAndSeekWorld/ground'
 import { PROP_ART, type Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { liftedNames } from '@/rounds/moving/names'
+import { windowZoom } from '@/rounds/moving/zoom'
 import type { Watch } from './Watch'
 import {
   lightPicture,
@@ -140,14 +141,11 @@ class WorldScene extends Phaser.Scene {
     windows.forEach((window, index) => {
       const camera = this.cameras.cameras[index]
       const pixels = Math.round(window.width * width)
-      camera.setViewport(
-        Math.round(window.x * width),
-        Math.round(window.y * height),
-        pixels,
-        Math.round(window.height * height),
-      )
+      const lines = Math.round(window.height * height)
+      camera.setViewport(Math.round(window.x * width), Math.round(window.y * height), pixels, lines)
       const density = globalThis.devicePixelRatio || 1
-      camera.setZoom(Math.max(1, Math.round(pixels / seenWidth(pixels / density))))
+      const open = openPart(this.watch.edge())
+      camera.setZoom(windowZoom({ width: pixels, height: lines }, density, seenWidth, open.width))
       camera.setRoundPixels(false)
       camera.setBackgroundColor(HIDE_AND_SEEK_PALETTE.dark)
     })
@@ -342,6 +340,7 @@ class WorldScene extends Phaser.Scene {
       return
     }
     this.closedFor = key
+    this.arrange(this.windows)
     const { x, y, width, height } = openPart(edge)
     const right = x + width
     const bottom = y + height

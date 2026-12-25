@@ -31,6 +31,15 @@ describe('the own aim', () => {
     expect(send.mock.calls).toEqual([['aim 1 90 off'], ['aim 1 90 on'], ['aim 1 90 off']])
   })
 
+  it('follows the stick as it looks on a field that is spread over the width', () => {
+    const { watch, send } = watching('Anna')
+
+    watch.isSpread(1.5)
+    watch.steer({ x: 0.6, y: 0.4 })
+
+    expect(send.mock.calls).toEqual([['aim 1 45 off']])
+  })
+
   it('goes to the server at most every 100 ms, the last one always', () => {
     const { watch, send, after } = watching('Anna')
 

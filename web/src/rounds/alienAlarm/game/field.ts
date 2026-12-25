@@ -1,5 +1,6 @@
 import type { AlienKind, Section, SeenAlien, SeenDefender } from '@/generated/messages'
 import { bodyHeight } from '@/looks/alienAlarm/alienArt'
+import { spreadOut } from '@/rounds/moving/spread'
 
 // The same field as on the server, see AlienAlarmRules.java, EdgePlace.java and Defender.java.
 export const FIELD = { width: 480, height: 360 }
@@ -59,13 +60,16 @@ export function nearestEdge({ x, y }: Point, { from, to }: Section) {
 /** Half the size of the station with some room around it. */
 const STATION = { halfWidth: 96, halfHeight: 76 }
 
-/** Where the middle of a name at the edge goes: inside the field, and never across the station. */
-export function sideNamePlace(edge: Point, width: number): Point {
+/** Where the middle of a name at the edge goes: inside the spread field, and never across the station. */
+export function sideNamePlace(edge: Point, width: number, spread = 1): Point {
   const halfWidth = width / 2 + 12
-  const x = Math.min(FIELD.width - halfWidth, Math.max(halfWidth, edge.x))
+  const x = Math.min(
+    spreadOut(FIELD.width, spread, FIELD) - halfWidth,
+    Math.max(spreadOut(0, spread, FIELD) + halfWidth, spreadOut(edge.x, spread, FIELD)),
+  )
   const y = Math.min(FIELD.height - 18, Math.max(18, edge.y))
   const covers =
-    Math.abs(x - MIDDLE.x) < width / 2 + STATION.halfWidth &&
+    Math.abs(x - MIDDLE.x) < width / 2 + STATION.halfWidth * spread &&
     Math.abs(y - MIDDLE.y) < STATION.halfHeight
   return { x, y: covers ? MIDDLE.y - STATION.halfHeight : y }
 }

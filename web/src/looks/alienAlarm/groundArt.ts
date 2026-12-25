@@ -35,8 +35,8 @@ function ellipse(paint: Paint, x: number, y: number, rx: number, ry: number, col
   }
 }
 
-function octagon(paint: Paint, { x, y }: Middle, inset: number, colour: string) {
-  const rx = HALF_WIDTH + 2 - inset
+function octagon(paint: Paint, { x, y }: Middle, halfWidth: number, inset: number, colour: string) {
+  const rx = halfWidth + 2 - inset
   const ry = HALF_HEIGHT + 2 - inset
   for (let row = -ry; row < ry; row += 2) {
     const cut = Math.max(0, Math.abs(row + 1) - (ry - CORNER))
@@ -44,23 +44,32 @@ function octagon(paint: Paint, { x, y }: Middle, inset: number, colour: string) 
   }
 }
 
-/** The moon with craters, crystals and a wreck, dark towards the edge, and the station on it. */
-export function drawMoon(paint: Paint, { width, height }: Size, middle: Middle) {
+/**
+ * The moon with craters, crystals and a wreck, dark towards the edge, and the station on it.
+ *
+ * @param spread how much wider than `size` it is painted, with everything on it in its own shape
+ */
+export function drawMoon(paint: Paint, size: Size, ruledMiddle: Middle, spread = 1) {
+  const { height } = size
+  const width = Math.round(size.width * spread)
+  const across = (x: number) => Math.round(x * spread)
+  const middle = { x: across(ruledMiddle.x), y: ruledMiddle.y }
   let seed = 31
   const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const cell = (length: number) => Math.floor(length / 4) * 4
   paint(0, 0, width, height, '#1a1a38')
-  for (let spot = 0; spot < 150; spot += 1) {
+  for (let spot = 0; spot < 150 * spread; spot += 1) {
     const [x, y, long, high] = [chance(), chance(), chance(), chance()]
     const colour = chance() < 0.5 ? '#20204a' : '#151530'
     paint(cell(x * width), cell(y * height), cell(12 + long * 30), cell(4 + high * 8), colour)
   }
-  for (let stone = 0; stone < 150; stone += 1) {
+  for (let stone = 0; stone < 150 * spread; stone += 1) {
     const [x, y] = [chance(), chance()]
     const colour = chance() < 0.4 ? '#3a3a6a' : '#0f0f24'
     paint(Math.floor(x * (width - 2)), Math.floor(y * (height - 2)), 2, 2, colour)
   }
-  CRATERS.forEach(([x, y, radius], number) => {
+  CRATERS.forEach(([ruledX, y, radius], number) => {
+    const x = across(ruledX)
     const flat = radius * 0.62
     ellipse(paint, x, y, radius + 4, flat + 4, '#34346a')
     ellipse(paint, x, y + 2, radius + 2, flat + 2, '#0e0e22')
@@ -71,18 +80,18 @@ export function drawMoon(paint: Paint, { width, height }: Size, middle: Middle) 
       paint(x - 8, y + 1, 5, 2, '#9affd0')
     }
   })
-  drawWreck(paint)
+  drawWreck(paint, across(218) - 22)
   for (const [x, y, colour] of CRYSTALS) {
-    drawCrystal(paint, x, y, colour)
+    drawCrystal(paint, across(x), y, colour)
   }
   for (let y = 0; y < height; y += NIGHT_CELL) {
     for (let x = 0; x < width; x += NIGHT_CELL) {
-      const far = Math.hypot((x + 2 - middle.x) / 1.25, y + 2 - middle.y)
+      const far = Math.hypot((x + 2 - middle.x) / (1.25 * spread), y + 2 - middle.y)
       const night = far < 92 ? 0.1 : far < 110 ? 0.24 : far < 134 ? 0.36 : 0.46
       paint(x, y, NIGHT_CELL, NIGHT_CELL, `rgba(3, 2, 14, ${night})`)
     }
   }
-  drawStation(paint, middle)
+  drawStation(paint, middle, spread)
 }
 
 function drawCrystal(paint: Paint, x: number, y: number, colour: string) {
@@ -98,7 +107,7 @@ function drawCrystal(paint: Paint, x: number, y: number, colour: string) {
   }
 }
 
-function drawWreck(paint: Paint) {
+function drawWreck(paint: Paint, left: number) {
   const parts: [number, number, number, number, string][] = [
     [0, 0, 44, 14, INK],
     [2, 2, 40, 10, '#5a5a80'],
@@ -111,30 +120,35 @@ function drawWreck(paint: Paint) {
     [-8, 6, 8, 4, INK],
   ]
   for (const [x, y, width, height, colour] of parts) {
-    paint(196 + x, 40 + y, width, height, colour)
+    paint(left + x, 40 + y, width, height, colour)
   }
 }
 
-function drawStation(paint: Paint, middle: Middle) {
+function drawStation(paint: Paint, middle: Middle, spread: number) {
   const { x, y } = middle
+  const halfWidth = Math.round((HALF_WIDTH * spread) / 2) * 2
+  const foot = halfWidth - 8
+  const plate = (at: Middle, inset: number, colour: string) =>
+    octagon(paint, at, halfWidth, inset, colour)
   for (const side of [-1, 1]) {
     for (const end of [-1, 1]) {
-      paint(x + side * 84 - 8, y + end * 46 - 4, 16, 16, INK)
-      paint(x + side * 84 - 6, y + end * 46 - 2, 12, 10, '#5c5490')
-      paint(x + side * 84 - 6, y + end * 46 - 2, 12, 2, '#9a92c6')
+      paint(x + side * foot - 8, y + end * 46 - 4, 16, 16, INK)
+      paint(x + side * foot - 6, y + end * 46 - 2, 12, 10, '#5c5490')
+      paint(x + side * foot - 6, y + end * 46 - 2, 12, 2, '#9a92c6')
     }
   }
-  octagon(paint, { x, y: y + 8 }, 0, INK)
-  octagon(paint, { x, y: y + 6 }, 2, '#2a2450')
-  octagon(paint, middle, 2, INK)
-  octagon(paint, middle, 4, '#8a80a8')
-  octagon(paint, middle, 8, '#3a3464')
-  octagon(paint, middle, 12, '#464074')
-  for (let line = -3; line <= 3; line += 1) {
+  plate({ x, y: y + 8 }, 0, INK)
+  plate({ x, y: y + 6 }, 2, '#2a2450')
+  plate(middle, 2, INK)
+  plate(middle, 4, '#8a80a8')
+  plate(middle, 8, '#3a3464')
+  plate(middle, 12, '#464074')
+  const lines = Math.floor((halfWidth - 14) / 24)
+  for (let line = -lines; line <= lines; line += 1) {
     paint(x + line * 24, y - 56, 2, 112, '#38325e')
   }
   for (let line = -1; line <= 1; line += 1) {
-    paint(x - 80, y + line * 30, 160, 2, '#38325e')
+    paint(x - halfWidth + 12, y + line * 30, (halfWidth - 12) * 2, 2, '#38325e')
   }
 }
 

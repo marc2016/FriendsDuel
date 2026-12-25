@@ -17,6 +17,7 @@ import { BarrierIcon, CannonIcon, MonsterIcon } from '@/rounds/towerDefense/Mons
 import { previewOf } from '@/rounds/towerDefense/paths'
 import { coloursOf, resultText } from '@/rounds/towerDefense/teams'
 import { useLatestBreakthrough } from '@/rounds/towerDefense/towerDefenseEffects'
+import { useWideFields } from '@/rounds/towerDefense/wideFields'
 
 const KIND_NAMES: Record<TowerDefenseBuildingKind, string> = {
   CANNON: 'Kanone',
@@ -35,6 +36,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
   const canMove = allowedActions.includes('SUGGEST') && view.phase === 'playing'
   const ownFlash = useLatestBreakthrough(own?.id)
   const opponentFlash = useLatestBreakthrough(opponent?.id)
+  const { place: fieldsPlace, wide, fields: wideFields } = useWideFields(own?.width ?? 1)
 
   if (!me || !own) {
     return <Watching view={view} />
@@ -66,7 +68,11 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
     <div className="flex flex-col gap-3">
       <Breakthroughs view={view} className="text-[1.6em]" />
       <div
-        className="studio-field flex flex-col-reverse items-center gap-2 md:flex-row md:items-start"
+        ref={fieldsPlace}
+        className={cn(
+          'studio-field flex flex-col-reverse items-center gap-2 md:flex-row md:items-start',
+          wide && 'field-wide justify-center md:items-center',
+        )}
         style={
           {
             ...fieldSize((own.width * 1.5) / own.rows, others.length > 0 ? 13 : 5),
@@ -77,14 +83,18 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
         <div
           className={cn(
             'w-full min-w-0 max-w-[calc((100dvh-29rem)*var(--own-ratio))] rounded-md p-1 md:w-auto md:max-w-none md:flex-[2]',
+            wideFields && 'md:flex-none',
             TEAM_COLOURS[own.team].glass,
           )}
+          style={wideFields?.own}
         >
           <FieldGrid
             field={own}
             colours={colours}
             monsterHealth={view.rules.monsterHealth}
             size="large"
+            spread={wideFields?.spread}
+            className={cn(wideFields && 'h-full')}
             flash={ownFlash}
             preview={
               plan && plan.place !== null && preview
@@ -94,7 +104,13 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
             onPick={canMove && plan ? (place) => setPlan({ kind: plan.kind, place }) : undefined}
           />
         </div>
-        <div className="grid w-full min-w-0 grid-cols-2 items-center gap-2 md:flex md:w-auto md:flex-1 md:flex-col md:items-stretch">
+        <div
+          className={cn(
+            'grid w-full min-w-0 grid-cols-2 items-center gap-2 md:flex md:w-auto md:flex-1 md:flex-col md:items-stretch',
+            wideFields && 'md:flex-none',
+          )}
+          style={wideFields && { width: wideFields.side }}
+        >
           <div className="panel-lit rounded-md p-2 text-center">
             <p className="text-[0.8em] tracking-widest text-muted-foreground uppercase">
               {own.player === null ? 'Teamkasse' : 'Münzen'}
@@ -120,6 +136,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
                   colours={colours}
                   monsterHealth={view.rules.monsterHealth}
                   size="small"
+                  spread={wideFields?.spread}
                   flash={opponentFlash}
                 />
               </div>

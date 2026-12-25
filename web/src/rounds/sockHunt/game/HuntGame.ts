@@ -16,6 +16,7 @@ import {
 } from '@/looks/sockHunt/sockArt'
 import { BASKET, LINES, drawBasket, drawYard, lineAt } from '@/looks/sockHunt/yardArt'
 import { liftedNames } from '@/rounds/moving/names'
+import { drawnTogether, spreadIn, spreadOut } from '@/rounds/moving/spread'
 import {
   paintTexture,
   phaserPicture,
@@ -54,7 +55,9 @@ type Note = { text: Phaser.GameObjects.Text; at: number; from: Point }
 class HuntScene extends Phaser.Scene {
   private readonly socks = new Map<number, Phaser.GameObjects.Image>()
   private readonly crosshairs = new Map<string, Crosshair>()
+  private spread = 1
   private yard!: Phaser.GameObjects.Image
+  private basket!: Phaser.GameObjects.Image
   private cat!: Phaser.GameObjects.Image
   private front!: Phaser.GameObjects.Graphics
   private pegs: (Thrown & { at: number })[] = []
@@ -62,7 +65,7 @@ class HuntScene extends Phaser.Scene {
   private landing: (Landed & { at: number })[] = []
   private falling: Falling[] = []
   private notes: Note[] = []
-  private hung = 0
+  private readonly washing: { image: Phaser.GameObjects.Image; x: number }[] = []
   private middle: Point
   private lastPictureAt = performance.now()
 
@@ -76,8 +79,6 @@ class HuntScene extends Phaser.Scene {
   }
 
   create() {
-    this.texture('yard', YARD, (paint) => drawYard(paint))
-    this.texture('emptyYard', YARD, (paint) => drawYard(paint, true))
     this.around('asleep', CAT_PICTURE, (paint) => drawCat(paint, false))
     this.around('awake', CAT_PICTURE, (paint) => drawCat(paint, true))
     this.texture('basket', BASKET, (paint) =>
@@ -86,9 +87,9 @@ class HuntScene extends Phaser.Scene {
     this.texture('peg', PEG, (paint) =>
       PEG.draw((x, y, ...rest) => paint(x + PEG.width / 2, y + PEG.height, ...rest), '', 0),
     )
-    this.yard = this.add.image(0, 0, 'yard').setOrigin(0)
+    this.yard = this.add.image(YARD.width / 2, 0, this.yardTexture()).setOrigin(0.5, 0)
     this.cat = this.add.image(CAT.x, CAT.y, 'asleep').setDepth(CAT_DEPTH)
-    this.add
+    this.basket = this.add
       .image(CAT.x, CAT.y + 6, 'basket')
       .setOrigin(0.5, 0)
       .setDepth(CAT_DEPTH + 1)
@@ -114,9 +115,52 @@ class HuntScene extends Phaser.Scene {
     this.showOutside()
   }
 
+  private isPartOnly() {
+    return this.isCloseUp && this.watch.me() !== null
+  }
+
+  /** From left to right in the spread yard; from top to bottom it is as in the rules. */
+  private across(x: number) {
+    return spreadOut(x, this.spread, YARD)
+  }
+
+  /** The place in the rules for one in the spread yard. */
+  ruled({ x, y }: Point): Point {
+    return { x: drawnTogether(x, this.spread, YARD), y }
+  }
+
+  private isEmpty() {
+    return this.watch.phase() === 'result' || this.watch.phase() === 'over'
+  }
+
+  private yardTexture() {
+    const { spread } = this
+    const empty = this.isEmpty()
+    const name = `yard ${spread} ${empty}`
+    this.texture(name, { width: Math.round(YARD.width * spread), height: YARD.height }, (paint) =>
+      drawYard(paint, empty, spread),
+    )
+    return name
+  }
+
+  private spreadTo(spread: number) {
+    if (spread !== this.spread) {
+      this.spread = spread
+      this.cat.setX(this.across(CAT.x))
+      this.basket.setX(this.across(CAT.x))
+      this.washing.forEach(({ image, x }) => image.setX(this.across(x)))
+    }
+    const before = this.yard.texture.key
+    const name = this.yardTexture()
+    if (name !== before) {
+      this.yard.setTexture(name)
+      this.textures.remove(before)
+    }
+  }
+
   part(): Part {
     const { width, height } = this.scale
-    return this.isCloseUp && this.watch.me() !== null
+    return this.isPartOnly()
       ? closeUp({ width, height }, this.middle)
       : wholeYard({ width, height })
   }
@@ -125,6 +169,7 @@ class HuntScene extends Phaser.Scene {
     this.followAim()
     const { left, top, scale } = this.part()
     const { width, height } = this.scale
+    this.spreadTo(this.isPartOnly() ? 1 : spreadIn({ width, height }, YARD))
     this.cameras.main
       .setViewport(0, 0, width, height)
       .setZoom(scale)
@@ -209,7 +254,8 @@ class HuntScene extends Phaser.Scene {
     }
     flying.forEach((sock, order) => {
       const flaps = Math.floor((time - sock.start) / FLAP_MILLIS) % 2 === 0
-      const { x, y } = placeOf(sock, time)
+      const { x: ruled, y } = placeOf(sock, time)
+      const x = this.across(ruled)
       const texture = this.sockTexture(sock, flaps ? 'up' : 'down')
       const image = this.socks.get(sock.id) ?? this.add.image(0, 0, texture)
       this.socks.set(sock.id, image)
@@ -261,7 +307,7 @@ class HuntScene extends Phaser.Scene {
         const part = (now - peg.at) / PEG_MILLIS
         const from = YARD.height + 10
         image
-          .setPosition(peg.point.x, from + (peg.point.y - from) * part)
+          .setPosition(this.across(peg.point.x), from + (peg.point.y - from) * part)
           .setScale(4 - 2.6 * part)
           .setRotation(part * Math.PI * 2)
       }
@@ -276,7 +322,8 @@ class HuntScene extends Phaser.Scene {
     for (const { sock: id, points, pair, time, x, y } of due) {
       if (id !== null) {
         const sock = this.watch.sock(id)
-        const from = placeOf(sock, time)
+        const flown = placeOf(sock, time)
+        const from = { x: this.across(flown.x), y: flown.y }
         const image = this.add
           .image(from.x, from.y, this.sockTexture(sock, 'caught'))
           .setScale(SCALE[sock.distance])
@@ -287,7 +334,7 @@ class HuntScene extends Phaser.Scene {
       if (points !== 0) {
         const content = points > 0 ? `${pair ? 'Paar! ' : ''}+${points}` : `−${-points}`
         const text = this.text(content, points > 0 ? P.gold : P.bad, pair ? 26 : 20)
-        this.notes.push({ text, at: now, from: { x, y: y - 24 } })
+        this.notes.push({ text, at: now, from: { x: this.across(x), y: y - 24 } })
       }
     }
   }
@@ -314,12 +361,17 @@ class HuntScene extends Phaser.Scene {
         return false
       }
       const half = text.displayWidth / 2 + 4
-      const x = Math.min(YARD.width - half, Math.max(half, from.x))
+      const x = this.inside(from.x, half)
       text
         .setPosition(x, Math.max(14, from.y - 18 * part))
         .setAlpha(part < 0.7 ? 1 : (1 - part) / 0.3)
       return true
     })
+  }
+
+  /** So far from both sides that something of this half width is seen as a whole. */
+  private inside(x: number, half: number) {
+    return Math.min(this.across(YARD.width) - half, Math.max(this.across(0) + half, x))
   }
 
   private showCrosshairs(millis: number) {
@@ -331,7 +383,8 @@ class HuntScene extends Phaser.Scene {
         this.crosshairs.delete(nickname)
       }
     }
-    for (const { nickname, colour, mine, point } of aims) {
+    for (const { nickname, colour, mine, point: ruled } of aims) {
+      const point = { x: this.across(ruled.x), y: ruled.y }
       const plain = attackerColour(colour)
       const shown = this.crosshairs.get(nickname)
       if (!shown) {
@@ -354,7 +407,7 @@ class HuntScene extends Phaser.Scene {
       if (name) {
         const half = name.displayWidth / 2 + 2
         name.setPosition(
-          Math.min(YARD.width - half, Math.max(half, image.x)),
+          this.inside(image.x, half),
           image.y > YARD.height - 30 ? image.y - 22 : image.y + 22,
         )
       }
@@ -384,25 +437,24 @@ class HuntScene extends Phaser.Scene {
 
   /** In the end everything that was caught hangs on the lines. */
   private showWashing() {
-    if (this.watch.phase() !== 'result' && this.watch.phase() !== 'over') {
+    if (!this.isEmpty()) {
       return
     }
     const socks = this.watch.hanging()
-    if (this.hung === 0) {
-      this.yard.setTexture('emptyYard')
-    }
-    for (; this.hung < Math.min(socks.length, HANGING_IN_A_LINE * LINES.length); this.hung += 1) {
-      const line = LINES[Math.floor(this.hung / HANGING_IN_A_LINE)]
-      const x = 100 + (this.hung % HANGING_IN_A_LINE) * 14
-      this.add
-        .image(x, lineAt(line, x) + 10, this.sockTexture(socks[this.hung], 'caught'))
+    const all = Math.min(socks.length, HANGING_IN_A_LINE * LINES.length)
+    for (let hung = this.washing.length; hung < all; hung += 1) {
+      const line = LINES[Math.floor(hung / HANGING_IN_A_LINE)]
+      const x = 100 + (hung % HANGING_IN_A_LINE) * 14
+      const image = this.add
+        .image(this.across(x), lineAt(line, x) + 10, this.sockTexture(socks[hung], 'caught'))
         .setDepth(1)
+      this.washing.push({ image, x })
     }
   }
 
   /** In a close-up, small marks at the edge say where socks fly outside of it. */
   private showOutside() {
-    if (!this.isCloseUp || this.watch.me() === null) {
+    if (!this.isPartOnly()) {
       return
     }
     const { left, top, scale } = this.part()
@@ -437,7 +489,10 @@ export function startHunt(parent: HTMLElement, watch: HuntWatch, isCloseUp: bool
   return {
     pointAt: (x, y) => {
       const { left, top, scale } = scene.part()
-      return { x: left + (x * density()) / scale, y: top + (y * density()) / scale }
+      return scene.ruled({
+        x: left + (x * density()) / scale,
+        y: top + (y * density()) / scale,
+      })
     },
     lookAround: (byX, byY) => scene.lookAround(byX * density(), byY * density()),
     stop: () => {

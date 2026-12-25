@@ -1,8 +1,6 @@
-import type { PixelSnakesSettings, PixelSnakesView, Team } from '@/generated/messages'
+import type { PixelSnakesSettings, Team } from '@/generated/messages'
 
 export const TEAM_NAMES: Record<Team, string> = { RED: 'Rot', BLUE: 'Blau' }
-
-export const RULE = 'Münzen machen länger · Zusammenstoß: zurück auf 3 · längere Schlangen gewinnen'
 
 /** The play time as "2:00 Min". */
 export function minutes(seconds: number) {
@@ -30,9 +28,12 @@ export function winnersLine(winners: Team[]) {
   return 'Kein Team gewinnt'
 }
 
-/** The seconds until a waiting snake appears again, rounded up. */
-export function restartSeconds(view: PixelSnakesView, waitingSteps: number) {
-  return Math.max(1, Math.ceil(waitingSteps / view.stepsPerSecond))
+/** The average length of the snakes of a team, if it has any. */
+export function averageOf(snakes: { team: Team; length: number }[], team: Team) {
+  const lengths = snakes.filter((snake) => snake.team === team).map(({ length }) => length)
+  return lengths.length === 0
+    ? undefined
+    : lengths.reduce((sum, length) => sum + length, 0) / lengths.length
 }
 
 export function restartLine(seconds: number) {

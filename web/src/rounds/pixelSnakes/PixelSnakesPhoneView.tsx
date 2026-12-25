@@ -1,86 +1,97 @@
+import { useCallback, useEffect, useRef } from 'react'
 import { InBar } from '@/components/InBar'
-import { fieldSize } from '@/rounds/fieldSize'
 import type { PixelSnakesView } from '@/generated/messages'
 import { snakeColour } from '@/looks/pixelSnakesPalette'
-import { DirectionPad } from '@/rounds/pixelSnakes/DirectionPad'
-import { PixelSnakesResult } from '@/rounds/pixelSnakes/PixelSnakesResult'
-import { SnakeField } from '@/rounds/pixelSnakes/SnakeField'
-import { SnakeStick } from '@/rounds/pixelSnakes/SnakeStick'
-import { restartLine, restartSeconds } from '@/rounds/pixelSnakes/pixelSnakesText'
+import { fieldSize } from '@/rounds/fieldSize'
+import { Stick } from '@/rounds/moving/Stick'
+import { useDirection } from '@/rounds/moving/useDirection'
+import { useWatched } from '@/rounds/moving/useWatched'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
+import type { SnakesWatch } from './arena/SnakesWatch'
+import { PixelSnakesResult } from './PixelSnakesResult'
+import { restartLine } from './pixelSnakesText'
+import { SnakeArena } from './SnakeArena'
+import { useSnakesWatch } from './useSnakesWatch'
 
+/** The own view of a player: the part of the arena around the own snake, and the stick. */
 export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneViewProps) {
   const view = content as PixelSnakesView
-  const own = view.snakes.find((snake) => snake.nickname === view.me)
-  const waiting = own !== undefined && own.waiting > 0
-  const running = view.phase === 'countdown' || view.phase === 'playing'
-  const enabled = running && !waiting && allowedActions.includes('SUGGEST')
-  const heading = view.planned.at(-1) ?? own?.direction ?? 'UP'
+  const actNow = useRef(act)
+  useEffect(() => {
+    actNow.current = act
+  })
+  const send = useCallback((command: string) => actNow.current('SUGGEST', { text: command }), [])
+  const watch = useSnakesWatch(view, allowedActions.includes('SUGGEST'), send)
+  const { direction, steer } = useDirection()
+  const own = view.snakes.find(({ nickname }) => nickname === view.me)
 
+  if (view.result) {
+    return <PixelSnakesResult result={view.result} />
+  }
   return (
-    <div className="flex flex-col gap-3">
-      {own && (
-        <p className="flex justify-between gap-2 font-display text-2xl">
-          <span className="flex min-w-0 items-center gap-2">
-            <span className="shrink-0">Du bist</span>
-            <span
-              aria-hidden="true"
-              className="block size-5 shrink-0"
-              style={{ backgroundColor: snakeColour(own.colour) }}
-            />
-            <span
-              className="truncate"
-              style={{ color: snakeColour(own.colour) }}
-              data-testid="own-colour"
-            >
-              {own.nickname}
-            </span>
-          </span>
-          <span aria-live="polite" className="shrink-0">
-            Länge {own.length}
-          </span>
-        </p>
-      )}
-      <div className="studio-field relative" style={fieldSize(view.width / view.height, 3.5)}>
-        <SnakeField view={view} own={view.me} />
+    <>
+      <div className="snake-arena relative" style={fieldSize(1, 0)}>
+        <SnakeArena
+          watch={watch}
+          close={own !== undefined}
+          direction={own && direction}
+          className="h-full w-full"
+        />
+        {own && <OwnSnake watch={watch} name={own.nickname} colour={snakeColour(own.colour)} />}
         {view.phase === 'countdown' && (
           <p
             aria-live="assertive"
-            className="absolute inset-0 flex items-center justify-center font-display text-2xl text-gold"
+            className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center font-display text-2xl text-gold"
           >
             <span className="panel px-4 py-2">Gleich geht's los</span>
           </p>
         )}
-        {view.phase === 'playing' && waiting && (
-          <p
-            aria-live="polite"
-            className="absolute inset-0 flex items-center justify-center font-display text-xl"
-          >
-            <span className="panel px-4 py-2">
-              {restartLine(restartSeconds(view, own.waiting))}
-            </span>
-          </p>
-        )}
       </div>
-      {view.result ? (
-        <PixelSnakesResult result={view.result} />
-      ) : (
+      {own && (
         <InBar>
           <div className="flex w-full justify-center">
-            {own && (
-              <div className="hidden max-md:block pointer-coarse:block">
-                <SnakeStick
-                  enabled={enabled && view.phase === 'playing'}
-                  act={act}
-                  view={view}
-                  own={own}
-                />
-              </div>
-            )}
-            <DirectionPad enabled={enabled} act={act} heading={heading} />
+            <div className="hidden max-md:block pointer-coarse:block">
+              <Stick onSteer={steer} colour={snakeColour(own.colour)} />
+            </div>
+            <p className="hidden md:pointer-fine:block">Pfeiltasten oder W, A, S, D: lenken</p>
           </div>
         </InBar>
       )}
-    </div>
+    </>
+  )
+}
+
+type OwnSnakeProps = { watch: SnakesWatch; name: string; colour: string }
+
+/** The own colour and length above the arena, and how long the own snake still waits. */
+function OwnSnake({ watch, name, colour }: OwnSnakeProps) {
+  const length = useWatched(useCallback(() => watch.mine()?.length ?? 0, [watch]))
+  const seconds = useWatched(useCallback(() => watch.secondsToWait(), [watch]))
+  return (
+    <>
+      <p className="pointer-events-none absolute inset-x-2 top-2 flex justify-between gap-2 font-display text-xl">
+        <span className="panel flex min-w-0 items-center gap-2 px-2">
+          <span
+            aria-hidden="true"
+            className="block size-4 shrink-0 in-data-[look=animated]:rounded-full"
+            style={{ backgroundColor: colour }}
+          />
+          <span className="truncate" style={{ color: colour }} data-testid="own-colour">
+            {name}
+          </span>
+        </span>
+        <span aria-live="polite" className="panel shrink-0 px-2">
+          Länge {length}
+        </span>
+      </p>
+      {seconds > 0 && (
+        <p
+          aria-live="polite"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center font-display text-xl"
+        >
+          <span className="panel px-4 py-2">{restartLine(seconds)}</span>
+        </p>
+      )}
+    </>
   )
 }

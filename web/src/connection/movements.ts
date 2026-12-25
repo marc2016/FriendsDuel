@@ -11,6 +11,7 @@ const MOVEMENTS: ReadonlySet<string> = new Set([
   'aimsMoved',
   'pegThrown',
   'carsMoved',
+  'snakesMoved',
   'museumSeen',
   'sneakersMoved',
 ])

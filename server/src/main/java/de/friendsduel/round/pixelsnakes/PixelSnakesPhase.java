@@ -14,7 +14,7 @@ import de.friendsduel.round.TimeLimit;
 })
 sealed interface PixelSnakesPhase {
 
-  /** Everyone sees their snake and may already plan a turn; nothing moves. */
+  /** Everyone sees their snake; nothing moves. */
   @JsonTypeName("countdown")
   record Countdown(TimeLimit timeLimit) implements PixelSnakesPhase {}
 

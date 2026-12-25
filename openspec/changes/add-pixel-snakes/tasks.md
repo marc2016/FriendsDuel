@@ -32,6 +32,13 @@
 - [x] 5.3 Die Plattform schickt einem Gerät eine Sicht nur, wenn sie sich ohne Serverzeit von der zuletzt geschickten unterscheidet, Effekte immer; eine Eingabe geht so nur an den eigenen Spieler, eine Eingabe ohne Wirkung an niemanden, und alle bestehenden Rundentypen verhalten sich unverändert (design.md, Entscheidung 3, Risiken). Prüfbar an Tests der Verbindung und an den bestehenden Browser-Tests aller Rundentypen.
 - [x] 5.4 Ein Schritt in einem Raum mit 12 Spielern und offener Zuschaueransicht dauert samt Speichern und Senden im Mittel unter 20 ms und höchstens 80 ms, und eine Runde von 120 Sekunden hat 720 Schritte (Spec „Schritte in Echtzeit“; design.md, Risiken). Prüfbar an einer Messung im Raum-Test nach dem Vorbild von `TickDurationTest`, mit dem Ergebnis im PR der Umsetzung.
 
+## 6. Die Schlangen fahren frei durch eine Arena, die größer ist als der Bildschirm (#337)
+
+- [x] 6.1 Der Server bewegt die Schlangen in 20 Takten je Sekunde frei in jede Richtung, mit Zusammenstößen, Münzen und Neustart nach Abstand statt nach Plätzen (Spec „Freies Lenken“, „Ablauf eines Takts“, „Zusammenstoß“, „Neustart einer Schlange“). Ersetzt 2.2, 2.3 und die Plätze aus 1 und 2.
+- [x] 6.2 Bots fahren zur nächsten Münze, weichen aus, und stärkere gewinnen öfter. Prüfbar an `PixelSnakesBotTest`.
+- [x] 6.3 Mitspieler sehen mit Phaser den Teil der Arena um die eigene Schlange, der die ganze Fläche füllt, mit Pfeilen zu den anderen; das Handy scrollt nicht (Spec „Eigene Sicht der Spieler“, „Pfeile zu den anderen“, „Gleichmäßige Bewegung“).
+- [x] 6.4 Der Hauptbildschirm zeigt die ganze Arena mit den Längen daneben oder darunter (Spec „Sicht auf dem Hauptbildschirm“).
+
 ## Workflow follow-up
 
 - Die Änderung nach bestandener Prüfung archivieren.

@@ -321,16 +321,16 @@ Ein kurzes Minispiel: Eine heiße Kartoffel wandert zwischen den Teams hin und h
 
 ### Pixel-Schlangen
 
-Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange auf einem gemeinsamen Feld. Münzen machen länger, ein Zusammenstoß mit Wand oder Schlange setzt auf Länge 3 zurück.
+Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange durch eine große Arena. Münzen machen länger, ein Zusammenstoß mit der Wand oder einer anderen Schlange setzt auf Länge 3 zurück.
 
-- Gelenkt wird mit dem Joystick auf dem Handy, am Rechner auch mit Pfeiltasten oder W, A, S, D.
+- Gelenkt wird frei in jede Richtung, mit dem Joystick auf dem Handy, am Rechner mit Pfeiltasten oder W, A, S, D.
+- Dein Gerät zeigt die Arena um deine Schlange, Pfeile am Rand zeigen dir, wo die anderen sind. Der Fernseher zeigt die ganze Arena.
 - Nach zwei Minuten gewinnt das Team mit den im Schnitt längeren Schlangen; die längste Schlange bringt einen Bonus.
-- Der Fernseher zeigt das Feld groß und alle Spieler nach Länge, an jeder Schlange steht ihr Name, das Handy zeigt die eigene Farbe, die Länge und das Feld klein.
 
-![Pixel-Schlangen auf dem Fernseher: das Feld mit zwei Schlangen und Münzen, rechts die Spieler nach Länge](docs/screenshots/pixel-snakes/tv-pixel-snakes.png)
+![Pixel-Schlangen auf dem Fernseher: die ganze Arena mit allen Schlangen und Münzen, darunter die Längen](docs/screenshots/pixel-snakes/tv-pixel-snakes.png)
 
 <p>
-  <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes.png" alt="Handy bei den Pixel-Schlangen: eigene Farbe, Länge, das Feld klein und der Joystick" width="250">
+  <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes.png" alt="Handy bei den Pixel-Schlangen: die Arena um die eigene Schlange, Pfeile zu den anderen und der Joystick" width="250">
   <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes-restart.png" alt="Handy nach einem Zusammenstoß: Neustart in 2 Sekunden" width="250">
 </p>
 

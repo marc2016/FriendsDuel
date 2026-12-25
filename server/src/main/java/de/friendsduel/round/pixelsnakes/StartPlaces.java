@@ -2,63 +2,55 @@ package de.friendsduel.round.pixelsnakes;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.pixelsnakes.Snake.StartPlace;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
-/** The twelve fixed start places of a field, corners first, and who gets which. */
+/** Where snakes start: evenly on an oval around the middle, all going round it clockwise. */
 final class StartPlaces {
 
-  /** A start place: the head and the direction towards the middle of the field. */
-  record StartPlace(int column, int row, Direction direction) {
+  private static final double PART_OF_WIDTH = 0.36;
+  private static final double PART_OF_HEIGHT = 0.34;
+  private static final int PLACES_AFTER_A_CRASH = 12;
 
-    /** The places of a snake of start length here, head first, on a field of this width. */
-    List<Integer> cells(int width) {
-      List<Integer> cells = new ArrayList<>();
-      for (int part = 0; part < PixelSnakesRules.START_LENGTH; part++) {
-        cells.add((row - part * direction.rows()) * width + column - part * direction.columns());
-      }
-      return List.copyOf(cells);
-    }
-
-    /** The places of the snake and the three in front of its head. */
-    List<Integer> cellsAndAhead(int width) {
-      List<Integer> all = new ArrayList<>(cells(width));
-      for (int ahead = 1; ahead <= PixelSnakesRules.START_LENGTH; ahead++) {
-        all.add((row + ahead * direction.rows()) * width + column + ahead * direction.columns());
-      }
-      return List.copyOf(all);
-    }
-  }
+  /** So far ahead a snake should have nobody in its way when it comes back. */
+  private static final double AHEAD = 60;
 
   private StartPlaces() {}
 
-  /**
-   * The twelve start places in their fixed order; columns and rows count from 0. The four places
-   * between the corners and the middle lie two columns further in than planned, so that no snake
-   * stands in front of a corner snake on the smaller fields.
-   */
-  static List<StartPlace> of(int width, int height) {
-    int b = width;
-    int h = height;
-    return List.of(
-        place(5, 2, Direction.RIGHT),
-        place(b - 4, h - 1, Direction.LEFT),
-        place(b - 4, 2, Direction.LEFT),
-        place(5, h - 1, Direction.RIGHT),
-        place(b / 2, 4, Direction.DOWN),
-        place(b / 2 + 1, h - 3, Direction.UP),
-        place(4, h / 2, Direction.RIGHT),
-        place(b - 3, h / 2 + 1, Direction.LEFT),
-        place(b / 4 + 3, 4, Direction.DOWN),
-        place(3 * b / 4 - 2, h - 3, Direction.UP),
-        place(3 * b / 4 - 2, 4, Direction.DOWN),
-        place(b / 4 + 3, h - 3, Direction.UP));
+  static List<StartPlace> of(Arena arena, int count) {
+    return IntStream.range(0, count)
+        .mapToObj(number -> {
+          double angle = 2 * Math.PI * number / count;
+          double byX = arena.width() * PART_OF_WIDTH;
+          double byY = arena.height() * PART_OF_HEIGHT;
+          Spot head =
+              Spot.rounded(
+                  arena.width() / 2.0 + Math.cos(angle) * byX,
+                  arena.height() / 2.0 + Math.sin(angle) * byY);
+          double heading = Math.atan2(Math.cos(angle) * byY, -Math.sin(angle) * byX);
+          return new StartPlace(head, Math.round(heading * 1000) / 1000.0);
+        })
+        .toList();
   }
 
-  /** The table counts columns and rows from 1. */
-  private static StartPlace place(int column, int row, Direction direction) {
-    return new StartPlace(column - 1, row - 1, direction);
+  /** The start place that is farthest away from all the snakes in the arena. */
+  static StartPlace freest(Arena arena, List<Snake> snakes) {
+    List<Spot> bodies = snakes.stream().flatMap(snake -> snake.trail().stream()).toList();
+    return of(arena, PLACES_AFTER_A_CRASH).stream()
+        .max(Comparator.comparingDouble(place -> room(place, bodies)))
+        .orElseThrow();
+  }
+
+  private static double room(StartPlace place, List<Spot> bodies) {
+    Spot ahead = place.head().towards(place.heading(), AHEAD);
+    return bodies.stream()
+        .mapToDouble(body -> Math.min(body.distanceTo(place.head()), body.distanceTo(ahead)))
+        .min()
+        .orElse(Double.MAX_VALUE);
   }
 
   /**

@@ -1,24 +1,26 @@
+import type { CSSProperties } from 'react'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { useRoomPlayer } from '@/connection/roomPlayers'
 import { usePlayingShowMoment } from '@/connection/showMoments'
-import type { PixelSnakesEffectUnion, PixelSnakesView, SnakeView } from '@/generated/messages'
-import { snakeColour } from '@/looks/pixelSnakesPalette'
+import type { PixelSnakesEffectUnion, PixelSnakesView, Team } from '@/generated/messages'
 import { cn } from '@/lib/utils'
-import { PixelSnakesResult } from '@/rounds/pixelSnakes/PixelSnakesResult'
-import { SnakeField } from '@/rounds/pixelSnakes/SnakeField'
-import { RULE, TEAM_NAMES, byLength, formatAverage } from '@/rounds/pixelSnakes/pixelSnakesText'
+import { snakeColour } from '@/looks/pixelSnakesPalette'
 import type { SpectatorViewProps } from '@/rounds/roundTypes'
+import type { SnakesWatch } from './arena/SnakesWatch'
+import { PixelSnakesResult } from './PixelSnakesResult'
+import { TEAM_NAMES, averageOf, formatAverage } from './pixelSnakesText'
+import { SnakeArena } from './SnakeArena'
+import { useLengths, useSnakesWatch } from './useSnakesWatch'
 
-/** How long a crashed snake flashes. */
-export const FLASH_MILLIS = 600
+const SHOCKED_MILLIS = 600
 
-export function useCrashed() {
+function useCrashed() {
   const moment = usePlayingShowMoment(
     (each) =>
       each.type === 'roundEffect' &&
       each.roundType === 'pixelSnakes' &&
       (each.effect as PixelSnakesEffectUnion).type === 'snakeCrash',
-    FLASH_MILLIS,
+    SHOCKED_MILLIS,
   )
   if (moment?.moment.type !== 'roundEffect') {
     return undefined
@@ -27,14 +29,25 @@ export function useCrashed() {
   return effect.type === 'snakeCrash' ? effect.player : undefined
 }
 
+/** The TV belongs to everybody, so it shows the whole arena; the phones show the own part of it. */
 export function PixelSnakesSpectatorView({ content }: SpectatorViewProps) {
   const view = content as PixelSnakesView
-  const crashed = useCrashed()
+  const watch = useSnakesWatch(view)
 
+  if (view.result) {
+    return (
+      <div className="flex h-full w-full items-center justify-center p-[2cqmin]">
+        <PixelSnakesResult result={view.result} large />
+      </div>
+    )
+  }
   return (
-    <div className="relative flex h-full w-full gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <div className="relative flex min-w-0 flex-[3] items-start justify-center">
-        <SnakeField view={view} crashed={crashed} className="max-h-full" />
+    <div className="snakes-on-tv">
+      <div
+        className="snakes-on-tv-arena relative"
+        style={{ '--arena-ratio': view.width / view.height } as CSSProperties}
+      >
+        <SnakeArena watch={watch} className="h-full w-full" />
         {view.phase === 'countdown' && (
           <p
             aria-live="assertive"
@@ -43,65 +56,60 @@ export function PixelSnakesSpectatorView({ content }: SpectatorViewProps) {
             <span className="panel px-[3cqmin]">Gleich geht's los</span>
           </p>
         )}
-        {view.result && (
-          <div className="absolute inset-0 flex items-center justify-center p-[4cqmin]">
-            <PixelSnakesResult result={view.result} large />
-          </div>
-        )}
       </div>
-      <aside className="flex min-w-0 flex-1 flex-col gap-[1.5cqmin]">
-        <ul aria-label="Durchschnitt je Team" className="flex flex-col gap-[0.5cqmin]">
-          {(['RED', 'BLUE'] as const).map((team) => (
-            <li
-              key={team}
-              className={cn(
-                'panel px-[1.5cqmin] py-[0.5cqmin] font-display text-round-line',
-                team === 'RED' ? 'text-team-red' : 'text-team-blue',
-              )}
-            >
-              {TEAM_NAMES[team]}: Ø {formatAverage(view.averages[team])}
-            </li>
-          ))}
-        </ul>
-        <ol aria-label="Schlangen nach Länge" className="flex min-h-0 flex-col gap-[0.6cqmin]">
-          {byLength(view.snakes).map((snake) => (
-            <SnakeRow key={snake.nickname} snake={snake} crashed={snake.nickname === crashed} />
-          ))}
-        </ol>
-        <p className="text-round-detail text-muted-foreground">{RULE}</p>
-      </aside>
+      <Lengths watch={watch} />
     </div>
   )
 }
 
-function SnakeRow({ snake, crashed }: { snake: SnakeView; crashed: boolean }) {
-  const player = useRoomPlayer(snake.nickname)
+function Lengths({ watch }: { watch: SnakesWatch }) {
+  const crashed = useCrashed()
+  const snakes = useLengths(watch)
   return (
-    <li className="panel flex items-center gap-[1cqmin] px-[1cqmin] text-round-detail">
-      <span className="block h-[4.5cqmin] shrink-0 [&>svg]:h-full [&>svg]:w-auto">
+    <aside className="snakes-on-tv-lengths">
+      <ul aria-label="Durchschnitt je Team">
+        {(['RED', 'BLUE'] as const).map((team) => (
+          <li key={team} className={cn('panel px-[1cqmin] font-display text-round-line', of(team))}>
+            {TEAM_NAMES[team]}: Ø {formatAverage(averageOf(snakes, team))}
+          </li>
+        ))}
+      </ul>
+      <ol aria-label="Schlangen nach Länge">
+        {snakes.map((snake) => (
+          <SnakeRow key={snake.nickname} {...snake} crashed={snake.nickname === crashed} />
+        ))}
+      </ol>
+    </aside>
+  )
+}
+
+function of(team: Team) {
+  return team === 'RED' ? 'text-team-red' : 'text-team-blue'
+}
+
+type SnakeRowProps = ReturnType<SnakesWatch['lengths']>[number] & { crashed: boolean }
+
+function SnakeRow({ nickname, team, colour, length, waiting, crashed }: SnakeRowProps) {
+  const player = useRoomPlayer(nickname)
+  return (
+    <li className="panel flex min-w-0 items-center gap-[1cqmin] px-[1cqmin] text-round-detail">
+      <span className="snakes-on-tv-figure block h-[4.5cqmin] shrink-0 [&>svg]:h-full [&>svg]:w-auto">
         {player && (
           <AvatarFigure
             avatar={player.avatar}
             team={player.team}
-            name={snake.nickname}
+            name={nickname}
             mood={crashed ? 'shocked' : 'idle'}
           />
         )}
       </span>
       <span
         aria-hidden="true"
-        className="block size-[2cqmin] shrink-0"
-        style={{ backgroundColor: snakeColour(snake.colour) }}
+        className="block size-[2cqmin] shrink-0 in-data-[look=animated]:rounded-full"
+        style={{ backgroundColor: snakeColour(colour) }}
       />
-      <span
-        className={cn(
-          'min-w-0 flex-1 truncate',
-          snake.team === 'RED' ? 'text-team-red' : 'text-team-blue',
-        )}
-      >
-        {snake.nickname}
-      </span>
-      <span className="font-display">{snake.waiting > 0 ? 'Neustart' : snake.length}</span>
+      <span className={cn('min-w-0 flex-1 truncate', of(team))}>{nickname}</span>
+      <span className="font-display">{waiting ? 'Neustart' : length}</span>
     </li>
   )
 }

@@ -10,15 +10,12 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import org.jspecify.annotations.Nullable;
 
 /**
  * A round of pixel snakes.
  *
  * @param colours the colour of every player's snake
- * @param coins the places of the coins
- * @param step the number of steps played
- * @param playingSince when the playing time began, on the time line of the round
+ * @param tick the ticks played since the countdown
  * @param removed players the room admin removed during the round
  */
 record PixelSnakes(
@@ -26,66 +23,37 @@ record PixelSnakes(
     Map<Team, List<Nickname>> teams,
     long seed,
     Map<String, String> colours,
-    int width,
-    int height,
+    Arena arena,
     List<Snake> snakes,
-    List<Integer> coins,
-    int step,
-    @Nullable Instant playingSince,
+    List<Spot> coins,
+    int tick,
     Set<Nickname> removed,
     PixelSnakesPhase phase) {
 
   PixelSnakes in(PixelSnakesPhase next) {
     return new PixelSnakes(
-        settings,
-        teams,
-        seed,
-        colours,
-        width,
-        height,
-        snakes,
-        coins,
-        step,
-        playingSince,
-        removed,
-        next);
+        settings, teams, seed, colours, arena, snakes, coins, tick, removed, next);
   }
 
-  PixelSnakes playingFrom(Instant at, PixelSnakesPhase playing) {
-    return new PixelSnakes(
-        settings, teams, seed, colours, width, height, snakes, coins, step, at, removed, playing);
-  }
-
-  PixelSnakes withSnakes(List<Snake> next) {
+  PixelSnakes with(Snake changed) {
     return new PixelSnakes(
         settings,
         teams,
         seed,
         colours,
-        width,
-        height,
-        next,
+        arena,
+        snakes.stream()
+            .map(snake -> snake.player().equals(changed.player()) ? changed : snake)
+            .toList(),
         coins,
-        step,
-        playingSince,
+        tick,
         removed,
         phase);
   }
 
-  PixelSnakes stepped(List<Snake> nextSnakes, List<Integer> nextCoins) {
+  PixelSnakes after(int nextTick, List<Snake> nextSnakes, List<Spot> nextCoins) {
     return new PixelSnakes(
-        settings,
-        teams,
-        seed,
-        colours,
-        width,
-        height,
-        nextSnakes,
-        nextCoins,
-        step + 1,
-        playingSince,
-        removed,
-        phase);
+        settings, teams, seed, colours, arena, nextSnakes, nextCoins, nextTick, removed, phase);
   }
 
   PixelSnakes without(Nickname player) {
@@ -94,12 +62,10 @@ record PixelSnakes(
         teams,
         seed,
         colours,
-        width,
-        height,
+        arena,
         snakes.stream().filter(snake -> !snake.player().equals(player)).toList(),
         coins,
-        step,
-        playingSince,
+        tick,
         Stream.concat(removed.stream(), Stream.of(player)).collect(Collectors.toUnmodifiableSet()),
         phase);
   }
@@ -119,14 +85,18 @@ record PixelSnakes(
     return snakes.stream().filter(snake -> snake.player().equals(player)).findFirst();
   }
 
-  /** When the next step is due, on the time line of the round; empty outside the playing time. */
-  Optional<Instant> nextStep() {
-    return playingSince == null
-        ? Optional.empty()
-        : Optional.of(playingSince.plus(PixelSnakesRules.stepAfterStart(step + 1)));
+  int coinsWanted() {
+    return snakes.size() * PixelSnakesRules.COINS_PER_PLAYER + PixelSnakesRules.EXTRA_COINS;
   }
 
-  int coinsWanted() {
-    return players().size() + PixelSnakesRules.EXTRA_COINS;
+  /** The moment of the current tick on the time line of the round. */
+  Instant now() {
+    return switch (phase) {
+      case PixelSnakesPhase.Countdown countdown -> countdown.timeLimit().start();
+      case PixelSnakesPhase.Playing playing ->
+          PixelSnakesRules.tickAfter(playing.timeLimit().start(), tick);
+      case PixelSnakesPhase.FinalWhistle whistle -> whistle.timeLimit().start();
+      case PixelSnakesPhase.Over over -> Instant.EPOCH;
+    };
   }
 }

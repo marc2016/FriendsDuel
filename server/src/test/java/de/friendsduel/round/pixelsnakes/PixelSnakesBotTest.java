@@ -10,11 +10,13 @@ class PixelSnakesBotTest {
 
   private static final int ROUNDS = 40;
 
+  private static final PixelSnakesSettings SHORT = new PixelSnakesSettings(60, 20, 5);
+
   private final PixelSnakesRoundType type = new PixelSnakesRoundType();
 
   @Test
   void aStrongerBotWinsMoreOften() {
-    var settings = type.defaultSettings();
+    var settings = SHORT;
 
     assertThat(BotRounds.wonByRed(type, settings, BotLevel.HARD, BotLevel.EASY, ROUNDS))
         .isGreaterThan(ROUNDS * 0.7);
@@ -29,8 +31,7 @@ class PixelSnakesBotTest {
     double total = 0;
     for (int seed = 0; seed < ROUNDS; seed++) {
       PixelSnakes over =
-          BotRounds.playedToTheEnd(
-              type, type.defaultSettings(), BotLevel.MEDIUM, BotLevel.MEDIUM, seed);
+          BotRounds.playedToTheEnd(type, SHORT, BotLevel.MEDIUM, BotLevel.MEDIUM, seed);
       total += over.snakes().stream().mapToInt(Snake::length).average().orElse(0);
     }
 

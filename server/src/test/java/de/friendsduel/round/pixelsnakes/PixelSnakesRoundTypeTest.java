@@ -1,9 +1,9 @@
 package de.friendsduel.round.pixelsnakes;
 
-import static de.friendsduel.round.pixelsnakes.StepTest.ANNA;
-import static de.friendsduel.round.pixelsnakes.StepTest.BEN;
-import static de.friendsduel.round.pixelsnakes.StepTest.CARLA;
-import static de.friendsduel.round.pixelsnakes.StepTest.DIRK;
+import static de.friendsduel.round.pixelsnakes.TickTest.ANNA;
+import static de.friendsduel.round.pixelsnakes.TickTest.BEN;
+import static de.friendsduel.round.pixelsnakes.TickTest.CARLA;
+import static de.friendsduel.round.pixelsnakes.TickTest.DIRK;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -22,7 +22,9 @@ import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.pixelsnakes.PixelSnakesEffect.SnakeCrashed;
+import de.friendsduel.round.pixelsnakes.PixelSnakesEffect.SnakesMoved;
 import de.friendsduel.round.pixelsnakes.PixelSnakesEffect.SnakesWhistled;
+import de.friendsduel.round.pixelsnakes.Snake.StartPlace;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
@@ -39,7 +41,6 @@ class PixelSnakesRoundTypeTest {
       new RoundStart(
           Map.of(Team.RED, List.of(ANNA, BEN), Team.BLUE, List.of(CARLA, DIRK)), ROUND_START, 99);
   private static final Viewer AS_ANNA = new Viewer.Player(ANNA, Team.RED);
-  private static final Viewer AS_CARLA = new Viewer.Player(CARLA, Team.BLUE);
 
   private final PixelSnakesRoundType snakes = new PixelSnakesRoundType();
 
@@ -51,16 +52,19 @@ class PixelSnakesRoundTypeTest {
     return snakes.handle(started(), new TimeUp(PLAY_FROM)).state();
   }
 
-  private PixelSnakes steer(PixelSnakes round, Nickname player, String direction) {
+  private PixelSnakes steer(PixelSnakes round, Nickname player, int tick, int angle) {
     return snakes
         .handle(
             round,
             new PlayerActed(
-                player, RoundAction.SUGGEST, new RoundInput(direction, null), PLAY_FROM))
+                player,
+                RoundAction.SUGGEST,
+                new RoundInput("steer " + tick + " " + angle, null),
+                PLAY_FROM))
         .state();
   }
 
-  private RoundStep<PixelSnakes> step(PixelSnakes round) {
+  private RoundStep<PixelSnakes> tick(PixelSnakes round) {
     return snakes.handle(round, new WakeUp(snakes.wakeUpAt(round).orElseThrow()));
   }
 
@@ -90,93 +94,91 @@ class PixelSnakesRoundTypeTest {
     PixelSnakesView view = snakes.viewFor(round, AS_ANNA);
 
     assertThat(view.phase()).isEqualTo("countdown");
-    assertThat(view.width()).isEqualTo(24);
-    assertThat(view.height()).isEqualTo(14);
+    assertThat(view.width()).isEqualTo(840);
+    assertThat(view.height()).isEqualTo(560);
+    assertThat(view.me()).isEqualTo("Anna");
     assertThat(snakes.timeLimit(round)).contains(new TimeLimit(ROUND_START, PLAY_FROM));
     assertThat(snakes.wakeUpAt(round)).isEmpty();
     assertThat(view.snakes())
         .extracting(PixelSnakesView.SnakeView::nickname)
         .containsExactly("Anna", "Carla", "Ben", "Dirk");
-    assertThat(view.snakes().getFirst().cells())
-        .isEqualTo(StartPlaces.of(24, 14).getFirst().cells(24));
+    assertThat(view.snakes()).allSatisfy(snake -> assertThat(snake.trail()).hasSize(2 * 18));
     assertThat(
             new HashSet<>(view.snakes().stream().map(PixelSnakesView.SnakeView::colour).toList()))
         .hasSize(4)
         .doesNotContain("yellow")
         .isSubsetOf(PixelSnakesRules.COLOURS.subList(0, PixelSnakesRules.DISTINCT_COLOURS));
-    assertThat(view.coins()).hasSize(6);
+    assertThat(view.picture().coins()).hasSize(12);
     assertThat(snakes.start(snakes.defaultSettings(), START)).isEqualTo(round);
   }
 
   @Test
-  void afterTheCountdownSixStepsASecondWithoutAddingUp() {
+  void moreSnakesGetALargerArena() {
+    assertThat(Arena.of(4)).isEqualTo(new Arena(840, 560));
+    assertThat(Arena.of(5)).isEqualTo(new Arena(1020, 680));
+    assertThat(Arena.of(12)).isEqualTo(new Arena(1200, 800));
+  }
+
+  @Test
+  void afterTheCountdownTheSnakesMoveTwentyTimesASecondUntilTheEnd() {
     PixelSnakes round = playing();
 
     assertThat(snakes.viewFor(round, AS_ANNA).phase()).isEqualTo("playing");
     assertThat(snakes.timeLimit(round))
         .contains(new TimeLimit(PLAY_FROM, PLAY_FROM.plusSeconds(120)));
-    assertThat(snakes.wakeUpAt(round)).contains(PLAY_FROM.plusMillis(167));
-    for (int step = 1; step < 6; step++) {
-      round = step(round).state();
+    assertThat(snakes.wakeUpAt(round)).contains(PLAY_FROM.plusMillis(50));
+    int ticks = 0;
+    while (snakes.wakeUpAt(round).isPresent()) {
+      round = tick(round).state();
+      ticks++;
     }
-    assertThat(snakes.wakeUpAt(round)).contains(PLAY_FROM.plusSeconds(1));
-    for (int step = 6; step < 720; step++) {
-      round = step(round).state();
-    }
-    assertThat(snakes.wakeUpAt(round)).contains(PLAY_FROM.plusSeconds(120));
-    round = step(round).state();
-    assertThat(round.step()).isEqualTo(720);
-    assertThat(snakes.wakeUpAt(round)).isEmpty();
+    assertThat(ticks).isEqualTo(120 * 20 - 1);
   }
 
   @Test
-  void aTurnInTheCountdownCountsInTheFirstStep() {
-    PixelSnakes round = steer(started(), ANNA, "down");
+  void aTickOnlyTellsWhereTheHeadsAreAndTheCoinsWhenTheyChanged() {
+    RoundStep<PixelSnakes> ticked = tick(playing());
 
-    assertThat(snakes.viewFor(round, AS_ANNA).planned()).containsExactly(Direction.DOWN);
-    assertThat(snakes.viewFor(round, AS_CARLA).planned()).isEmpty();
-    PixelSnakes stepped = step(snakes.handle(round, new TimeUp(PLAY_FROM)).state()).state();
-    assertThat(stepped.snakeOf(ANNA).orElseThrow().direction()).isEqualTo(Direction.DOWN);
+    assertThat(ticked.light()).isTrue();
+    assertThat(ticked.effects()).hasSize(1);
+    SnakesPicture picture = pictureOf(ticked);
+    assertThat(picture.tick()).isEqualTo(1);
+    assertThat(picture.time()).isEqualTo(PLAY_FROM.plusMillis(50).toEpochMilli());
+    assertThat(picture.snakes()).hasSize(4);
+    assertThat(picture.coins()).isNull();
+
+    PixelSnakes one = playing();
+    Snake anna = one.snakeOf(ANNA).orElseThrow();
+    Spot ahead = anna.head().towards(anna.heading(), 5);
+    RoundStep<PixelSnakes> eaten = tick(one.after(0, one.snakes(), List.of(ahead)));
+    assertThat(pictureOf(eaten).coins()).hasSize(12);
+    assertThat(pictureOf(eaten).snakes().getFirst().length()).isEqualTo(4);
+  }
+
+  private static SnakesPicture pictureOf(RoundStep<PixelSnakes> step) {
+    return ((SnakesMoved) ((ForEveryone) step.effects().getFirst()).content()).picture();
   }
 
   @Test
-  void upToTwoTurnsArePlannedAndTurnsWithoutEffectChangeNothing() {
-    PixelSnakes round = playing();
-    // Anna heads right.
-    PixelSnakes same = steer(round, ANNA, "right");
-    PixelSnakes back = steer(round, ANNA, "left");
-    assertThat(same.snakeOf(ANNA).orElseThrow().planned()).isEmpty();
-    assertThat(back.snakeOf(ANNA).orElseThrow().planned()).isEmpty();
+  void steeringCountsWhilePlayingOnly() {
+    PixelSnakes early = steer(started(), ANNA, 1, 200);
+    assertThat(early).isEqualTo(started());
 
-    PixelSnakes two = steer(steer(round, ANNA, "down"), ANNA, "left");
-    assertThat(two.snakeOf(ANNA).orElseThrow().planned())
-        .containsExactly(Direction.DOWN, Direction.LEFT);
-    PixelSnakes third = steer(two, ANNA, "up");
-    assertThat(third.snakeOf(ANNA).orElseThrow().planned())
-        .containsExactly(Direction.DOWN, Direction.LEFT);
-  }
-
-  @Test
-  void atMostThreeInputsBetweenTwoStepsCount() {
-    PixelSnakes round = playing();
-    round = steer(round, ANNA, "right");
-    round = steer(round, ANNA, "right");
-    round = steer(round, ANNA, "right");
-    round = steer(round, ANNA, "down");
-
-    assertThat(round.snakeOf(ANNA).orElseThrow().planned()).isEmpty();
-    PixelSnakes next = steer(step(round).state(), ANNA, "down");
-    assertThat(next.snakeOf(ANNA).orElseThrow().planned()).containsExactly(Direction.DOWN);
+    PixelSnakes round = tick(steer(playing(), ANNA, 1, 200)).state();
+    assertThat(round.snakeOf(ANNA).orElseThrow().wanted()).isEqualTo(200);
   }
 
   @Test
   void anUnknownDirectionIsRejectedAndOnlyPlayersOfTheRoundMaySteer() {
     PixelSnakes round = playing();
 
-    assertThatThrownBy(() ->
-            snakes.checkInput(round, ANNA, RoundAction.SUGGEST, new RoundInput("diagonal", null)))
-        .isInstanceOf(RejectionException.class)
-        .hasMessage("Diese Richtung gibt es nicht.");
+    for (String text : List.of("up", "steer 1", "steer 1 x", "steer 1 2 3")) {
+      assertThatThrownBy(
+              () -> snakes.checkInput(round, ANNA, RoundAction.SUGGEST, new RoundInput(text, null)))
+          .isInstanceOf(RejectionException.class)
+          .hasMessage("Diese Richtung gibt es nicht.");
+    }
+    assertThat(Steering.of("steer -4 -90")).isEqualTo(new Steering(0, 270));
     assertThat(snakes.allows(round, ANNA, RoundAction.SUGGEST)).isTrue();
     assertThat(snakes.allows(round, ANNA, RoundAction.BUZZ)).isFalse();
     assertThat(snakes.allows(round, new Nickname("Fritz"), RoundAction.SUGGEST)).isFalse();
@@ -185,15 +187,13 @@ class PixelSnakesRoundTypeTest {
   @Test
   void aCrashIsAnEffectForEveryone() {
     PixelSnakes round = playing();
-    // Anna heads up into the wall from her place in the top left.
-    round = steer(round, ANNA, "up");
-    step(round);
-    RoundStep<PixelSnakes> crashed = step(step(round).state());
+    Snake atTheWall = Snake.at(new StartPlace(new Spot(833, 200), 0), ANNA);
 
-    assertThat(crashed.effects())
-        .containsExactly(new ForEveryone(new SnakeCrashed("Anna", "wall", -1)));
-    assertThat(snakes.viewFor(crashed.state(), AS_CARLA).snakes().getFirst().waiting())
-        .isEqualTo(12);
+    RoundStep<PixelSnakes> crashed = tick(round.with(atTheWall));
+
+    assertThat(crashed.effects().getLast())
+        .isEqualTo(new ForEveryone(new SnakeCrashed("Anna", "wall")));
+    assertThat(pictureOf(crashed).snakes().getFirst().waiting()).isEqualTo(40);
   }
 
   @Test
@@ -207,7 +207,6 @@ class PixelSnakesRoundTypeTest {
     assertThat(snakes.viewFor(whistle.state(), AS_ANNA).result().winners())
         .containsExactly(Team.RED, Team.BLUE);
     assertThat(snakes.wakeUpAt(whistle.state())).isEmpty();
-    assertThat(snakes.allows(whistle.state(), ANNA, RoundAction.SUGGEST)).isFalse();
     assertThat(snakes.pointsOnceOver(whistle.state())).isEmpty();
     PixelSnakes over =
         snakes.handle(whistle.state(), new TimeUp(PLAY_FROM.plusSeconds(128))).state();
@@ -215,28 +214,29 @@ class PixelSnakesRoundTypeTest {
   }
 
   @Test
-  void aRemovedPlayerLeavesTheFieldAndOneCoinLess() {
+  void aRemovedPlayerLeavesTheArena() {
     PixelSnakes round = playing();
     PixelSnakes without = snakes.handle(round, new PlayerLeft(DIRK, PLAY_FROM)).state();
 
     assertThat(snakes.viewFor(without, AS_ANNA).snakes())
         .extracting(PixelSnakesView.SnakeView::nickname)
         .containsExactly("Anna", "Carla", "Ben");
-    assertThat(without.coins()).hasSize(6);
-    assertThat(without.coinsWanted()).isEqualTo(5);
+    assertThat(without.coins()).hasSize(12);
+    assertThat(without.coinsWanted()).isEqualTo(10);
     assertThat(snakes.allows(without, DIRK, RoundAction.SUGGEST)).isFalse();
   }
 
   @Test
   void survivesSavingAndReading() throws Exception {
-    PixelSnakes round = steer(playing(), ANNA, "down");
-    for (int step = 0; step < 30; step++) {
-      round = step(round).state();
+    PixelSnakes round = steer(playing(), ANNA, 5, 77);
+    for (int tick = 0; tick < 30; tick++) {
+      round = tick(round).state();
     }
+    round = steer(round, ANNA, 35, 10);
 
     PixelSnakes read = JSON.readValue(JSON.writeValueAsString(round), snakes.stateType());
 
     assertThat(read).isEqualTo(round);
-    assertThat(step(read).state()).isEqualTo(step(round).state());
+    assertThat(tick(read).state()).isEqualTo(tick(round).state());
   }
 }

@@ -1,14 +1,14 @@
 package de.friendsduel.round.pixelsnakes;
 
-import static de.friendsduel.round.pixelsnakes.StepTest.ANNA;
-import static de.friendsduel.round.pixelsnakes.StepTest.BEN;
-import static de.friendsduel.round.pixelsnakes.StepTest.CARLA;
-import static de.friendsduel.round.pixelsnakes.StepTest.DIRK;
+import static de.friendsduel.round.pixelsnakes.TickTest.ANNA;
+import static de.friendsduel.round.pixelsnakes.TickTest.BEN;
+import static de.friendsduel.round.pixelsnakes.TickTest.CARLA;
+import static de.friendsduel.round.pixelsnakes.TickTest.DIRK;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
-import java.util.ArrayList;
+import de.friendsduel.round.pixelsnakes.Snake.StartPlace;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,11 +19,8 @@ class ScoringTest {
   private static final PixelSnakesSettings SETTINGS = new PixelSnakesSettings(120, 20, 5);
 
   private static Snake ofLength(Nickname player, int length) {
-    List<Integer> cells = new ArrayList<>();
-    for (int cell = 0; cell < length; cell++) {
-      cells.add(cell);
-    }
-    return new Snake(player, cells, Direction.RIGHT, List.of(), 0, 0, 0);
+    return Snake.at(new StartPlace(new Spot(100, 100), 0), player)
+        .longer(length - PixelSnakesRules.START_LENGTH);
   }
 
   private static Map<Nickname, Team> players(Nickname... blue) {
@@ -77,7 +74,7 @@ class ScoringTest {
 
   @Test
   void aWaitingSnakeCountsThreeAndATeamWithoutPlayersLoses() {
-    Snake waiting = new Snake(ANNA, List.of(), Direction.RIGHT, List.of(), 0, 0, 5);
+    Snake waiting = ofLength(ANNA, 9).waiting(5);
 
     HeatResult result =
         Scoring.score(

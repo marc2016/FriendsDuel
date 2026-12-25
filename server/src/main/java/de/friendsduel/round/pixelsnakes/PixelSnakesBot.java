@@ -5,140 +5,127 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.round.BotDice;
 import de.friendsduel.round.BotMove;
 import de.friendsduel.round.pixelsnakes.PixelSnakesPhase.Playing;
-import java.time.Instant;
-import java.util.ArrayDeque;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
-import java.util.Queue;
-import java.util.Set;
 
 /**
- * A bot looks once in every step where to go: not into a dead end, not where another head could
- * come, and the shortest way to a coin. A weak bot sleeps through a step now and then and does not
- * look out for dead ends and heads.
+ * A bot looks around every few ticks, tries out some directions and takes the one that stays free
+ * and leads to the nearest coin. The weaker the bot, the less often it looks, the less far it looks
+ * ahead and the worse it aims.
  */
 final class PixelSnakesBot {
 
-  private static final int LOOKS_AFTER_MILLIS = 30;
-  private static final int LOOKS_WITHIN_MILLIS = 70;
-  private static final double SLEEPS = 0.5;
+  /** A medium bot looks around every so many ticks. */
+  private static final double REACTION_TICKS = 5;
 
-  /** Right before an obstacle even a weak bot is mostly awake. */
-  private static final double CRASHES = 0.2;
+  private static final int[] TURNS = {0, -25, 25, -50, 50, -80, 80, -120, 120, 180};
 
-  /**
-   * What a turn leads to.
-   *
-   * @param room the free places in reach, counted up to the length of the snake
-   * @param toCoin the steps to the nearest coin, very many without one in reach
-   */
-  private record Way(Direction direction, int room, boolean headMayCome, int toCoin) {}
+  /** So many ticks ahead a bot looks that is sure to look out. */
+  private static final int LOOKS_AHEAD_TICKS = 24;
+
+  /** The chance that a bot with a spread of 1 looks only at the coin, not where it goes. */
+  private static final double DREAMS = 0.8;
+
+  /** The way per try out is checked only every so many ticks, which is about half a width. */
+  private static final int CHECKED_EVERY = 3;
+
+  private static final double KEEPS_AWAY = 13;
+
+  /** So far a medium bot aims past the coin at most, in degrees. */
+  private static final double AIMS_PAST = 90;
+
+  private record Way(int angle, int freeTicks, double off) {}
 
   private PixelSnakesBot() {}
 
   static Optional<BotMove> moveOf(PixelSnakes state, Nickname bot, BotLevel level) {
-    Instant since = state.playingSince();
-    Optional<Snake> found = state.snakeOf(bot);
-    if (!(state.phase() instanceof Playing) || since == null || found.isEmpty()) {
+    if (!(state.phase() instanceof Playing)) {
       return Optional.empty();
     }
-    Snake snake = found.get();
-    if (!snake.onField() || !snake.planned().isEmpty() || snake.inputs() > 0) {
-      return Optional.empty();
-    }
-    Instant step = since.plus(PixelSnakesRules.stepAfterStart(state.step()));
-    var dice = BotDice.of(level, bot.value(), step);
-    if (dice.chance((1 - level.hitChance()) * (isBlockedAhead(state, snake) ? CRASHES : SLEEPS))) {
-      return Optional.empty();
-    }
-    boolean careful = dice.hits();
-    Instant at =
-        step.plusMillis(LOOKS_AFTER_MILLIS + (int) (dice.fraction() * LOOKS_WITHIN_MILLIS));
-    return bestOf(state, snake, careful)
-        .filter(direction -> direction != snake.direction())
-        .map(direction -> BotMove.suggest(direction.name().toLowerCase(Locale.ROOT), at));
+    return state
+        .snakeOf(bot)
+        .filter(snake -> snake.inArena() && looksNow(state, snake, level))
+        .map(snake -> wayOf(state, snake, level))
+        .filter(way -> way.angle() != snakeAngle(state, bot))
+        .map(
+            way -> BotMove.suggest("steer " + (state.tick() + 1) + " " + way.angle(), state.now()));
   }
 
-  private static boolean isBlockedAhead(PixelSnakes state, Snake snake) {
-    int ahead = forward(state, snake.cells().getFirst(), snake.direction());
-    return ahead < 0 || state.snakes().stream().anyMatch(other -> other.cells().contains(ahead));
+  private static int snakeAngle(PixelSnakes state, Nickname bot) {
+    return state.snakeOf(bot).orElseThrow().wanted();
   }
 
-  private static Optional<Direction> bestOf(PixelSnakes state, Snake snake, boolean careful) {
-    Set<Integer> taken = new HashSet<>();
-    Set<Integer> nextToHeads = new HashSet<>();
-    for (Snake each : state.snakes()) {
-      if (!each.onField()) {
+  private static boolean looksNow(PixelSnakes state, Snake snake, BotLevel level) {
+    int reaction = (int) Math.max(1, Math.round(REACTION_TICKS * level.slowness()));
+    int turn = Math.floorMod(snake.player().value().hashCode(), reaction);
+    return state.tick() % reaction == turn && snake.steeredFor() <= state.tick();
+  }
+
+  private static Way wayOf(PixelSnakes state, Snake snake, BotLevel level) {
+    BotDice dice = BotDice.of(level, snake.player().value(), state.seed(), state.tick());
+    int ahead =
+        dice.chance(DREAMS * level.spread())
+            ? 0
+            : (int) Math.round(LOOKS_AHEAD_TICKS * level.hitChance());
+    double past = (dice.fraction() * 2 - 1) * AIMS_PAST * level.spread();
+    double toCoin = Math.toDegrees(snake.head().angleTo(targetOf(state, snake))) + past;
+    List<Spot> obstacles = obstaclesNear(state, snake, ahead);
+    List<Way> ways = new ArrayList<>();
+    for (int turn : TURNS) {
+      int angle = Math.floorMod((int) Math.round(toCoin) + turn, 360);
+      ways.add(
+          new Way(angle, freeTicks(snake, angle, ahead, obstacles, state.arena()), Math.abs(turn)));
+    }
+    return ways.stream()
+        .min(Comparator.comparingInt((Way way) -> -way.freeTicks()).thenComparing(Way::off))
+        .orElseThrow();
+  }
+
+  /** The nearest coin, where one behind the snake counts as farther away. */
+  private static Spot targetOf(PixelSnakes state, Snake snake) {
+    return state.coins().stream()
+        .min(
+            Comparator.comparingDouble(coin -> {
+              double off = snake.head().angleTo(coin) - snake.heading();
+              return snake.head().distanceTo(coin) + 25 * (1 - Math.cos(off));
+            }))
+        .orElseGet(() -> new Spot(state.arena().width() / 2.0, state.arena().height() / 2.0));
+  }
+
+  /** The others' bodies in reach, and where their heads will be soon. */
+  private static List<Spot> obstaclesNear(PixelSnakes state, Snake snake, int ahead) {
+    double reach = ahead * PixelSnakesRules.WAY_PER_TICK + KEEPS_AWAY;
+    List<Spot> near = new ArrayList<>();
+    for (Snake other : state.snakes()) {
+      if (other.player().equals(snake.player()) || !other.inArena()) {
         continue;
       }
-      // The tail moves on with the next step.
-      taken.addAll(each.cells().subList(0, each.cells().size() - 1));
-      if (each != snake) {
-        for (Direction direction : Direction.values()) {
-          nextToHeads.add(forward(state, each.cells().getFirst(), direction));
-        }
+      for (int part = 0; part < other.trail().size(); part += CHECKED_EVERY) {
+        near.add(other.trail().get(part));
+      }
+      for (int tick = CHECKED_EVERY; tick <= ahead / 2; tick += CHECKED_EVERY) {
+        near.add(other.head().towards(other.heading(), tick * PixelSnakesRules.WAY_PER_TICK));
       }
     }
-    int head = snake.cells().getFirst();
-    Comparator<Way> shortest =
-        Comparator.comparingInt(Way::toCoin)
-            .thenComparing(way -> way.direction() != snake.direction());
-    Comparator<Way> safest =
-        Comparator.comparingInt((Way way) -> -way.room())
-            .thenComparing(Way::headMayCome)
-            .thenComparing(shortest);
-    return Arrays.stream(Direction.values())
-        .filter(direction -> direction != snake.direction().opposite())
-        .filter(direction -> isFree(forward(state, head, direction), taken))
-        .map(direction -> {
-          int place = forward(state, head, direction);
-          return wayFrom(
-              state, direction, place, taken, nextToHeads.contains(place), snake.length());
-        })
-        .min(careful ? safest : shortest)
-        .map(Way::direction);
+    return near.stream().filter(spot -> spot.distanceTo(snake.head()) < reach).toList();
   }
 
-  private static Way wayFrom(
-      PixelSnakes state,
-      Direction direction,
-      int from,
-      Set<Integer> taken,
-      boolean headMayCome,
-      int length) {
-    Set<Integer> coins = Set.copyOf(state.coins());
-    int[] steps = new int[state.width() * state.height()];
-    Arrays.fill(steps, -1);
-    steps[from] = 0;
-    Queue<Integer> open = new ArrayDeque<>(List.of(from));
-    int room = 0;
-    int toCoin = Integer.MAX_VALUE;
-    while (!open.isEmpty() && (room < length || toCoin == Integer.MAX_VALUE)) {
-      int place = open.remove();
-      room++;
-      if (coins.contains(place)) {
-        toCoin = Math.min(toCoin, steps[place]);
-      }
-      for (Direction next : Direction.values()) {
-        int neighbour = forward(state, place, next);
-        if (isFree(neighbour, taken) && steps[neighbour] < 0) {
-          steps[neighbour] = steps[place] + 1;
-          open.add(neighbour);
-        }
+  private static int freeTicks(
+      Snake snake, int angle, int ahead, List<Spot> obstacles, Arena arena) {
+    Spot head = snake.head();
+    double heading = snake.heading();
+    for (int tick = 1; tick <= ahead; tick++) {
+      heading = Snake.turned(heading, angle);
+      head = head.towards(heading, PixelSnakesRules.WAY_PER_TICK);
+      Spot at = head;
+      if (tick % CHECKED_EVERY == 0
+          && (!arena.holds(at, KEEPS_AWAY)
+              || obstacles.stream().anyMatch(spot -> spot.distanceTo(at) < KEEPS_AWAY))) {
+        return tick;
       }
     }
-    return new Way(direction, Math.min(room, length), headMayCome, toCoin);
-  }
-
-  private static boolean isFree(int place, Set<Integer> taken) {
-    return place >= 0 && !taken.contains(place);
-  }
-
-  private static int forward(PixelSnakes state, int place, Direction direction) {
-    return Step.forward(place, direction, state.width(), state.height());
+    return ahead + 1;
   }
 }

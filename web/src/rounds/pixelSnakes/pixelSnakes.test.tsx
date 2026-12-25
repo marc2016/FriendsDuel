@@ -1,11 +1,38 @@
 import { act as actNow, fireEvent, render, screen, within } from '@testing-library/react'
-import { ShowMomentsContext } from '@/connection/showMoments'
+import { tellMovement } from '@/connection/movements'
+import type { PixelSnakesView, SnakesPicture } from '@/generated/messages'
 import { avatarCues } from '@/rounds/pixelSnakes/pixelSnakes'
 import { PixelSnakesPhoneView } from '@/rounds/pixelSnakes/PixelSnakesPhoneView'
 import { PixelSnakesSettingsFields } from '@/rounds/pixelSnakes/PixelSnakesSettingsFields'
 import { PixelSnakesSpectatorView } from '@/rounds/pixelSnakes/PixelSnakesSpectatorView'
-import { fullView, snakesView } from '@/rounds/pixelSnakes/fixtures'
+import { fullView, seenSnake, snakesPicture, snakesView } from '@/rounds/pixelSnakes/fixtures'
 import { summary } from '@/rounds/pixelSnakes/pixelSnakesText'
+
+const { startSnakes } = vi.hoisted(() => ({
+  startSnakes: vi.fn<typeof import('./arena/SnakesGame').startSnakes>(() => ({ stop: vi.fn() })),
+}))
+vi.mock('./arena/SnakesGame', () => ({ startSnakes }))
+
+async function onPhone(view: PixelSnakesView) {
+  const act = vi.fn()
+  await actNow(async () => {
+    render(<PixelSnakesPhoneView content={view} allowedActions={['SUGGEST']} act={act} />)
+  })
+  return act
+}
+
+async function onTv(view: PixelSnakesView) {
+  await actNow(async () => {
+    render(<PixelSnakesSpectatorView content={view} />)
+  })
+}
+
+function moved(picture: Partial<SnakesPicture>) {
+  actNow(() => {
+    tellMovement({ type: 'snakesMoved', picture: snakesPicture(picture) })
+    vi.advanceTimersByTime(200)
+  })
+}
 
 const RESULT = {
   lengths: [
@@ -19,6 +46,13 @@ const RESULT = {
 }
 
 describe('pixel snakes', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('sums up its settings', () => {
     expect(summary({ seconds: 120, points: 20, bonus: 5 })).toBe('2:00 Min · 20 Punkte · Bonus 5')
     expect(summary({ seconds: 90, points: 30, bonus: 0 })).toBe('1:30 Min · 30 Punkte · ohne Bonus')
@@ -44,163 +78,61 @@ describe('pixel snakes', () => {
     expect(onChange).toHaveBeenCalledWith({ seconds: 120, points: 20, bonus: 0 })
   })
 
-  it('shows the own colour, length, the whole field and the pad on the phone', () => {
-    render(
-      <PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={vi.fn()} />,
-    )
+  it('shows the own colour and length and the arena around the own snake', async () => {
+    const act = await onPhone(snakesView())
 
     expect(screen.getByTestId('own-colour')).toHaveTextContent('Anna')
-    expect(screen.getByText('Länge 5')).toBeInTheDocument()
-    expect(screen.getAllByTestId('coin')).toHaveLength(6)
-    expect(screen.getByTestId('own-head')).toBeInTheDocument()
-    expect(
-      within(screen.getByRole('group', { name: 'Steuerkreuz' })).getAllByRole('button'),
-    ).toHaveLength(4)
-    expect(screen.getByRole('button', { name: 'Rechts' })).toHaveAttribute('aria-pressed', 'true')
-  })
-
-  it('steers on touch and marks the direction at once', () => {
-    const act = vi.fn()
-    render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)
-
-    fireEvent.pointerDown(screen.getByRole('button', { name: 'Hoch' }))
-
-    expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { text: 'up' })
-    expect(screen.getByRole('button', { name: 'Hoch' })).toHaveAttribute('aria-pressed', 'true')
-  })
-
-  it('steers with the arrow keys and W, A, S, D', () => {
-    const act = vi.fn()
-    render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)
-
-    fireEvent.keyDown(window, { key: 'ArrowDown' })
-    fireEvent.keyDown(window, { key: 'a' })
-
-    expect(act.mock.calls).toEqual([
-      ['SUGGEST', { text: 'down' }],
-      ['SUGGEST', { text: 'left' }],
-    ])
-  })
-
-  describe('with the stick', () => {
-    // jsdom knows neither pointer capture nor places on the screen: the middle is at 0, 0.
-    beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
-      HTMLElement.prototype.hasPointerCapture = () => true
-    })
-
-    const push = (clientX: number, clientY: number) =>
-      fireEvent.pointerDown(screen.getByTestId('stick'), { clientX, clientY })
-
-    it('turns once where the stick points', () => {
-      const act = vi.fn()
-      render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)
-
-      push(0, -40)
-      push(2, -44)
-
-      expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { text: 'up' })
-    })
-
-    it('goes aside first to turn back', () => {
-      const act = vi.fn()
-      render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)
-
-      push(-40, 15)
-
-      expect(act.mock.calls).toEqual([
-        ['SUGGEST', { text: 'down' }],
-        ['SUGGEST', { text: 'left' }],
-      ])
-    })
-
-    it('waits until there is room for a further turn', () => {
-      const act = vi.fn()
-      const phone = (planned: ('UP' | 'LEFT')[]) => (
-        <PixelSnakesPhoneView
-          content={snakesView({ planned })}
-          allowedActions={['SUGGEST']}
-          act={act}
-        />
-      )
-      const { rerender } = render(phone(['UP', 'LEFT']))
-      push(0, 40)
-      expect(act).not.toHaveBeenCalled()
-
-      rerender(phone(['LEFT']))
-      expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { text: 'down' })
-    })
-
-    it('steers a held stick only once the own snake moves', () => {
-      const act = vi.fn()
-      const phone = (phase: string) => (
-        <PixelSnakesPhoneView
-          content={snakesView({ phase })}
-          allowedActions={['SUGGEST']}
-          act={act}
-        />
-      )
-      const { rerender } = render(phone('countdown'))
-      push(0, 40)
-      expect(act).not.toHaveBeenCalled()
-
-      rerender(phone('playing'))
-      expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { text: 'down' })
-    })
-  })
-
-  it('names every snake on the field, the own one "Du"', () => {
-    const { unmount } = render(
-      <PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={vi.fn()} />,
+    expect(screen.getByText('Länge 3')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Die Arena um deine Schlange' })).toBeInTheDocument()
+    expect(startSnakes).toHaveBeenLastCalledWith(
+      expect.anything(),
+      expect.anything(),
+      true,
+      expect.any(Function),
     )
-    expect(screen.getByTestId('name-Anna')).toHaveTextContent('Du')
-    expect(screen.getByTestId('name-Ben')).toHaveTextContent('Ben')
-    unmount()
-
-    render(<PixelSnakesSpectatorView content={snakesView()} />)
-    expect(screen.getByTestId('name-Anna')).toHaveTextContent('Anna')
-  })
-
-  it('ignores turning back into the own snake', () => {
-    const act = vi.fn()
-    render(<PixelSnakesPhoneView content={snakesView()} allowedActions={['SUGGEST']} act={act} />)
-
-    fireEvent.pointerDown(screen.getByRole('button', { name: 'Links' }))
-
     expect(act).not.toHaveBeenCalled()
-    expect(screen.getByRole('button', { name: 'Rechts' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('marks the last planned turn', () => {
-    render(
-      <PixelSnakesPhoneView
-        content={snakesView({ planned: ['UP', 'LEFT'] })}
-        allowedActions={['SUGGEST']}
-        act={vi.fn()}
-      />,
-    )
+  it('steers in any direction with the stick, and with the keys', async () => {
+    HTMLElement.prototype.setPointerCapture = vi.fn()
+    const act = await onPhone(snakesView())
+    moved({})
+    const [, watch, , direction] = startSnakes.mock.lastCall!
 
-    expect(screen.getByRole('button', { name: 'Links' })).toHaveAttribute('aria-pressed', 'true')
+    // jsdom knows no places on the screen: the middle of the stick is at 0, 0.
+    fireEvent.pointerDown(screen.getByTestId('stick'), { clientX: 40, clientY: 40 })
+    watch.steer(direction!())
+    expect(act).toHaveBeenLastCalledWith('SUGGEST', {
+      text: expect.stringMatching(/^steer \d+ 45$/),
+    })
+    fireEvent.pointerUp(screen.getByTestId('stick'))
+
+    actNow(() => vi.advanceTimersByTime(200))
+    fireEvent.keyDown(window, { code: 'KeyA' })
+    watch.steer(direction!())
+    expect(act).toHaveBeenLastCalledWith('SUGGEST', {
+      text: expect.stringMatching(/^steer \d+ 180$/),
+    })
   })
 
-  it('locks the pad and counts down the restart while the own snake waits', () => {
-    const act = vi.fn()
-    render(
-      <PixelSnakesPhoneView
-        content={snakesView({ me: 'Dirk' })}
-        allowedActions={['SUGGEST']}
-        act={act}
-      />,
-    )
+  it('shows the new length and counts down the restart after a crash', async () => {
+    await onPhone(snakesView())
 
-    fireEvent.keyDown(window, { key: 'ArrowUp' })
-
+    moved({ snakes: [seenSnake('Anna', 402.7, 300, { length: 7 })] })
+    expect(screen.getByText('Länge 7')).toBeInTheDocument()
+    moved({ tick: 101, snakes: [seenSnake('Anna', 0, 0, { waiting: 40 })] })
     expect(screen.getByText('Neustart in 2 Sekunden')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Hoch' })).toBeDisabled()
-    expect(act).not.toHaveBeenCalled()
+    expect(screen.getByText('Länge 3')).toBeInTheDocument()
   })
 
-  it('shows the result instead of the pad after the final whistle', () => {
+  it('shows the whole arena without a stick to who does not play', async () => {
+    await onPhone(snakesView({ me: null }))
+
+    expect(screen.getByRole('img', { name: 'Die ganze Arena' })).toBeInTheDocument()
+    expect(screen.queryByTestId('stick')).not.toBeInTheDocument()
+  })
+
+  it('shows the result instead of the arena after the final whistle', () => {
     render(
       <PixelSnakesPhoneView
         content={snakesView({ phase: 'finalWhistle', result: RESULT })}
@@ -211,12 +143,21 @@ describe('pixel snakes', () => {
 
     expect(screen.getByText('Team Rot gewinnt')).toBeInTheDocument()
     expect(screen.getByText('Längste Schlange: Anna')).toBeInTheDocument()
-    expect(screen.queryByRole('group', { name: 'Steuerkreuz' })).not.toBeInTheDocument()
+    expect(screen.queryByTestId('stick')).not.toBeInTheDocument()
   })
 
-  it('shows the field, the averages and all players by length on the TV', () => {
-    render(<PixelSnakesSpectatorView content={snakesView()} />)
+  it('shows the whole arena, the averages and all players by length on the TV', async () => {
+    await onTv(snakesView())
+    moved({
+      snakes: [
+        seenSnake('Anna', 400, 300, { length: 5 }),
+        seenSnake('Ben', 200, 100, { length: 3 }),
+        seenSnake('Carla', 600, 400, { length: 4 }),
+        seenSnake('Dirk', 0, 0, { waiting: 30 }),
+      ],
+    })
 
+    expect(screen.getByRole('img', { name: 'Die ganze Arena' })).toBeInTheDocument()
     expect(screen.getByText('Rot: Ø 4')).toBeInTheDocument()
     expect(screen.getByText('Blau: Ø 3,5')).toBeInTheDocument()
     const rows = within(screen.getByRole('list', { name: 'Schlangen nach Länge' })).getAllByRole(
@@ -225,44 +166,22 @@ describe('pixel snakes', () => {
     expect(rows.map((row) => row.textContent)).toEqual(['Anna5', 'Carla4', 'Ben3', 'DirkNeustart'])
   })
 
-  it('shows twelve snakes on the largest field on the TV', () => {
-    render(<PixelSnakesSpectatorView content={fullView()} />)
+  it('lists twelve snakes on the TV', async () => {
+    await onTv(fullView())
 
-    expect(screen.getByRole('img', { name: 'Spielfeld 32 × 18' })).toBeInTheDocument()
     expect(
       within(screen.getByRole('list', { name: 'Schlangen nach Länge' })).getAllByRole('listitem'),
     ).toHaveLength(12)
   })
 
-  it('flashes a crashed snake on the TV', () => {
-    vi.useFakeTimers()
-    render(
-      <ShowMomentsContext.Provider
-        value={[
-          {
-            id: 1,
-            moment: {
-              type: 'roundEffect',
-              roundType: 'pixelSnakes',
-              effect: { type: 'snakeCrash', player: 'Ben', cause: 'wall', place: -1 },
-            },
-          },
-        ]}
-      >
-        <PixelSnakesSpectatorView content={snakesView()} />
-      </ShowMomentsContext.Provider>,
-    )
+  it('shows the result on the TV', async () => {
+    await onTv(snakesView({ phase: 'finalWhistle', result: RESULT }))
 
-    expect(screen.getByTestId('snake-Ben')).toHaveClass('animate-pulse')
-    actNow(() => {
-      vi.advanceTimersByTime(700)
-    })
-    expect(screen.getByTestId('snake-Ben')).not.toHaveClass('animate-pulse')
-    vi.useRealTimers()
+    expect(screen.getByRole('region', { name: 'Ergebnis' })).toBeInTheDocument()
   })
 
   it('shocks the crashed player and saddens the team without the win', () => {
-    expect(avatarCues({ type: 'snakeCrash', player: 'Ben', cause: 'wall', place: -1 })).toEqual([
+    expect(avatarCues({ type: 'snakeCrash', player: 'Ben', cause: 'wall' })).toEqual([
       { mood: 'shocked', player: 'Ben' },
     ])
     expect(

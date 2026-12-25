@@ -184,10 +184,10 @@ describe('the game page of a round with a task panel', () => {
       expect(screen.getByRole('region', { name: 'Team Blau' })).toBeVisible()
       expect(screen.getByRole('group', { name: 'Rot 10' })).toBeVisible()
       const wall = within(screen.getByRole('region', { name: 'Runde' }))
-      expect(wall.getByTestId('snake-field')).toBeVisible()
-      expect(wall.queryByRole('group', { name: 'Steuerkreuz' })).toBeNull()
+      expect(wall.getByTestId('snake-arena')).toBeVisible()
+      expect(wall.queryByTestId('stick')).toBeNull()
       const bar = within(screen.getByTestId('footer-bar'))
-      expect(bar.getByRole('group', { name: 'Steuerkreuz' })).toBeVisible()
+      expect(bar.getByTestId('stick')).toBeVisible()
     })
 
     it('shows on a phone the points and the controls below the wall, without figures', () => {
@@ -196,7 +196,7 @@ describe('the game page of a round with a task panel', () => {
       expect(screen.getByRole('group', { name: 'Blau 0' })).toBeVisible()
       expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
       const controls = within(screen.getByRole('region', { name: 'Steuerung' }))
-      expect(controls.getByRole('button', { name: 'Hoch' })).toBeVisible()
+      expect(controls.getByTestId('stick')).toBeVisible()
     })
   })
 

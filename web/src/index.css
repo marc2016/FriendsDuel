@@ -2275,6 +2275,73 @@
   }
 }
 
+/* The arena of the snakes shows more or less of itself, so it fills whatever room there is. */
+.snake-arena {
+  height: clamp(14rem, 100svh - 26rem, 34rem);
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .snake-arena {
+    height: calc(var(--field-room, 72vh) - var(--field-rest));
+  }
+}
+
+/* The television shows the whole arena: the lengths below it, or beside it on a wide wall. */
+.snakes-on-tv {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  gap: 1.5cqmin;
+  padding: 1.5cqmin;
+}
+
+.snakes-on-tv-arena {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+}
+
+.snakes-on-tv-lengths,
+.snakes-on-tv-lengths > * {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6cqmin 1cqmin;
+}
+
+.snakes-on-tv-figure {
+  display: none;
+}
+
+@container round-view (min-aspect-ratio: 7/4) {
+  .snakes-on-tv {
+    flex-direction: row;
+  }
+
+  .snakes-on-tv-arena {
+    width: auto;
+    flex: none;
+    aspect-ratio: var(--arena-ratio);
+  }
+
+  .snakes-on-tv-lengths,
+  .snakes-on-tv-lengths > * {
+    min-width: 0;
+    flex: 1;
+    flex-flow: column;
+    justify-content: flex-start;
+  }
+
+  .snakes-on-tv-lengths > ul {
+    flex: none;
+  }
+
+  .snakes-on-tv-figure {
+    display: block;
+  }
+}
+
 /* An upright tablet is too narrow for teams beside the wall: they stand side by side below it, and
    the controls of the game have a row of their own in the bar. */
 @media (width >= theme(--breakpoint-md)) and (orientation: portrait) {

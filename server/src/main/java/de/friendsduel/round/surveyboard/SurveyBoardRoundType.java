@@ -160,7 +160,7 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   }
 
   private static void rejectLongerThan(int maxLength, RoundInput input, String message) {
-    if (input.text() != null && input.text().length() > maxLength) {
+    if (input.requireText().length() > maxLength) {
       throw new RejectionException(message);
     }
   }

@@ -11,7 +11,7 @@ export function HintSteps({ view }: { view: CountryOutlinesView }) {
           key={name}
           aria-current={index === view.hints ? 'step' : undefined}
           className={cn(
-            'flex flex-col items-center justify-center border-[0.4cqmin] px-[0.6cqmin] py-[0.8cqmin] text-center text-round-caption leading-tight font-semibold',
+            'flex flex-col items-center justify-center border-[0.4cqmin] px-[0.6cqmin] py-[0.8cqmin] text-center text-round-caption leading-tight font-semibold in-data-[look=animated]:rounded-[1.6cqmin]',
             index === view.hints
               ? 'border-gold bg-gold text-primary-foreground'
               : 'border-border bg-secondary text-secondary-foreground',

@@ -286,6 +286,11 @@ describe('the greeting after the red carpet', () => {
     expect(screen.getByRole('status')).toHaveTextContent(
       "Gleich geht's weiter: Anna (Raum-Admin) drückt „Weiter“.",
     )
+    // The notice takes the place of the name band, away from the speech bubble of the host.
+    expect(screen.getByRole('region', { name: 'Begrüßung der Gäste' })).toHaveAttribute(
+      'data-waiting',
+      'true',
+    )
     fireEvent.click(screen.getByRole('button', { name: 'Weiter' }))
     expect(moveOn).toHaveBeenCalled()
   })
@@ -302,6 +307,9 @@ describe('the greeting after the red carpet', () => {
     )
 
     expect(screen.queryByText(/Gleich geht's weiter/)).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Begrüßung der Gäste' })).not.toHaveAttribute(
+      'data-waiting',
+    )
   })
 
   it('lets the room admin skip the greeting at the second of three guests', () => {

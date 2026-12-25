@@ -5,9 +5,11 @@ import type {
   TowerDefenseMonster,
 } from '@/generated/messages'
 import { cn } from '@/lib/utils'
+import { useLook } from '@/looks/lookContext'
 import { monsterColour, shade, TOWER_DEFENSE_PALETTE as P } from '@/looks/towerDefensePalette'
 import { gateOf, goalOf, placeName, ROWS } from '@/rounds/towerDefense/paths'
-import { BARRIER, CANNON, MONSTER, runsOf } from '@/rounds/towerDefense/sprites'
+import { SpriteShapes } from '@/rounds/towerDefense/SpriteShapes'
+import { BARRIER, CANNON, MONSTER } from '@/rounds/towerDefense/sprites'
 
 const TILE = 12
 
@@ -44,16 +46,7 @@ function Sprite({
 }) {
   return (
     <g transform={`translate(${x} ${y})`} opacity={opacity}>
-      {runsOf(sprite).map(({ x: left, y: top, width, role }) => (
-        <rect
-          key={`${left}-${top}`}
-          x={left}
-          y={top}
-          width={width}
-          height={1}
-          fill={colours[role]}
-        />
-      ))}
+      <SpriteShapes sprite={sprite} colours={colours} />
     </g>
   )
 }
@@ -91,6 +84,7 @@ function monsterColours(name: string, hurt: boolean) {
 }
 
 function Floor({ width }: { width: number }) {
+  const soft = useLook() === 'animated'
   const tiles = []
   for (let row = 0; row < ROWS; row++) {
     for (let column = 0; column < width; column++) {
@@ -105,6 +99,24 @@ function Floor({ width }: { width: number }) {
         />,
       )
     }
+  }
+  if (soft) {
+    return (
+      <g>
+        <rect width={width * TILE} height={ROWS * TILE} fill={P.floor} />
+        {Array.from({ length: width * ROWS }, (_, place) => (
+          <rect
+            key={place}
+            x={(place % width) * TILE + 0.5}
+            y={Math.floor(place / width) * TILE + 0.5}
+            width={TILE - 1}
+            height={TILE - 1}
+            rx={2.5}
+            fill={P.floorSeam}
+          />
+        ))}
+      </g>
+    )
   }
   return (
     <g>
@@ -134,6 +146,7 @@ function Floor({ width }: { width: number }) {
 }
 
 function WayMarks({ way, width, colour }: { way: number[]; width: number; colour: string }) {
+  const round = useLook() === 'animated' ? 1 : 0
   return (
     <g data-testid="way">
       {way.map((place) => (
@@ -143,6 +156,7 @@ function WayMarks({ way, width, colour }: { way: number[]; width: number; colour
           y={Math.floor(place / width) * TILE + 5}
           width={2}
           height={2}
+          rx={round}
           fill={colour}
         />
       ))}
@@ -161,6 +175,7 @@ function Monsters({
   colours: Record<string, string>
   monsterHealth: number
 }) {
+  const round = useLook() === 'animated' ? 1 : 0
   const byPlace = new Map<number, TowerDefenseMonster[]>()
   for (const monster of monsters) {
     byPlace.set(monster.place, [...(byPlace.get(monster.place) ?? []), monster])
@@ -182,26 +197,27 @@ function Monsters({
             />
             {health < 1 && (
               <g>
-                <rect x={x + 1} y={y - 2} width={8} height={2} fill={P.ink} />
+                <rect x={x + 1} y={y - 2} width={8} height={2} rx={round} fill={P.ink} />
                 <rect
                   x={x + 1}
                   y={y - 2}
                   width={Math.max(1, Math.round(8 * health))}
                   height={2}
+                  rx={round}
                   fill={health > 0.4 ? P.healthGood : P.healthLow}
                 />
               </g>
             )}
             {here.length > 1 && (
               <g>
-                <rect x={x + 6} y={y + 6} width={6} height={6} fill={P.ink} />
+                <rect x={x + 6} y={y + 6} width={6} height={6} rx={round * 3} fill={P.ink} />
                 <text
                   x={x + 9}
                   y={y + 11}
                   fontSize={6}
                   textAnchor="middle"
                   fill={P.gold}
-                  fontFamily="monospace"
+                  fontFamily={round ? 'var(--font-display)' : 'monospace'}
                 >
                   {here.length}
                 </text>
@@ -250,14 +266,30 @@ function PreviewMark({
   const x = (preview.place % width) * TILE
   const y = Math.floor(preview.place / width) * TILE
   const colour = preview.way ? P.gold : P.blocked
+  const soft = useLook() === 'animated'
   return (
     <g data-testid="preview" data-open={preview.way !== null}>
       <Building kind={preview.kind} place={preview.place} width={width} team={team} opacity={0.6} />
-      <rect x={x} y={y} width={TILE} height={1} fill={colour} />
-      <rect x={x} y={y + TILE - 1} width={TILE} height={1} fill={colour} />
-      <rect x={x} y={y} width={1} height={TILE} fill={colour} />
-      <rect x={x + TILE - 1} y={y} width={1} height={TILE} fill={colour} />
+      <rect
+        x={x + 0.5}
+        y={y + 0.5}
+        width={TILE - 1}
+        height={TILE - 1}
+        rx={soft ? 2.5 : 0}
+        fill="none"
+        stroke={colour}
+        strokeWidth={1}
+      />
+      {!preview.way && soft && (
+        <path
+          d={`M${x + 3} ${y + 3}l6 6m0-6l-6 6`}
+          stroke={colour}
+          strokeWidth={1.5}
+          strokeLinecap="round"
+        />
+      )}
       {!preview.way &&
+        !soft &&
         Array.from({ length: 8 }, (_, step) => (
           <g key={step}>
             <rect x={x + 2 + step} y={y + 2 + step} width={1} height={1} fill={colour} />
@@ -285,6 +317,7 @@ export const FieldGrid = memo(function FieldGrid({
   className,
   style,
 }: FieldGridProps) {
+  const soft = useLook() === 'animated'
   const { width } = field
   const gate = gateOf(width)
   const goal = goalOf(width)
@@ -297,14 +330,28 @@ export const FieldGrid = memo(function FieldGrid({
     >
       <svg
         viewBox={`0 0 ${width * TILE} ${ROWS * TILE}`}
-        shapeRendering="crispEdges"
+        shapeRendering={soft ? undefined : 'crispEdges'}
         role="img"
         aria-label={describe(field)}
         className="block h-full w-full"
       >
         <Floor width={width} />
-        <rect x={gate * TILE + 1} y={0} width={TILE - 2} height={4} fill={P.ink} />
-        <rect x={gate * TILE + 3} y={1} width={TILE - 6} height={2} fill={P.gold} />
+        <rect
+          x={gate * TILE + 1}
+          y={0}
+          width={TILE - 2}
+          height={4}
+          rx={soft ? 2 : 0}
+          fill={P.ink}
+        />
+        <rect
+          x={gate * TILE + 3}
+          y={1}
+          width={TILE - 6}
+          height={2}
+          rx={soft ? 1 : 0}
+          fill={P.gold}
+        />
         {Array.from({ length: TILE / 2 }, (_, step) => (
           <rect
             key={step}

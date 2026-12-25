@@ -41,6 +41,7 @@ const GAMES = {
   museumNight: { base: "#140c2e", ray: "#221650", star: "#3fffb0" },
   pictureWhispers: { base: "#2e0c22", ray: "#451434", star: "#9ad8ff" },
   timeline: { base: "#1c1206", ray: "#30200c", star: "#9ad8ff" },
+  mapPin: { base: "#0e2a4a", ray: "#163c66", star: "#ffd23f" },
   countryOutlines: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };

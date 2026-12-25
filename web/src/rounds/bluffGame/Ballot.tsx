@@ -110,7 +110,7 @@ function RevealedLines({
       <span>
         <span className="opacity-80">Gewählt:</span>{' '}
         {answer.voters.length === 0 ? (
-          <span className="opacity-60">niemand</span>
+          <span className="opacity-80">niemand</span>
         ) : (
           <Names players={answer.voters} />
         )}

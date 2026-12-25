@@ -1,7 +1,14 @@
 import { useEffect, useRef } from 'react'
 import type { CountryOutlinesView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
-import { drawMap, MAP_COLUMNS, MAP_ROWS } from '@/rounds/countryOutlines/mapArt'
+import { useLook } from '@/looks/lookContext'
+import {
+  drawMap,
+  drawSoftMap,
+  MAP_COLUMNS,
+  MAP_ROWS,
+  SOFT_FINENESS,
+} from '@/rounds/countryOutlines/mapArt'
 
 type CountryMapProps = {
   view: CountryOutlinesView
@@ -16,15 +23,17 @@ export function CountryMap({ view, className, labelClassName }: CountryMapProps)
   const canvas = useRef<HTMLCanvasElement>(null)
   const { outline, land, borders, place, firstLetter, solution } = view
   const solved = solution !== null
+  const soft = useLook() === 'animated'
   const { x, y } = place ?? { x: null, y: null }
 
   useEffect(() => {
     const context = canvas.current?.getContext('2d')
     if (context) {
       const spot = x === null || y === null ? null : { x, y }
-      drawMap(context, { outline, land, borders, place: spot, solved })
+      const draw = soft ? drawSoftMap : drawMap
+      draw(context, { outline, land, borders, place: spot, solved })
     }
-  }, [outline, land, borders, x, y, solved])
+  }, [outline, land, borders, x, y, solved, soft])
 
   return (
     <div
@@ -40,17 +49,17 @@ export function CountryMap({ view, className, labelClassName }: CountryMapProps)
       >
         <canvas
           ref={canvas}
-          width={MAP_COLUMNS}
-          height={MAP_ROWS}
+          width={MAP_COLUMNS * (soft ? SOFT_FINENESS : 1)}
+          height={MAP_ROWS * (soft ? SOFT_FINENESS : 1)}
           role="img"
           aria-label={describe(view)}
           data-testid="country-map"
-          className="block h-full w-full [image-rendering:pixelated]"
+          className="block h-full w-full pixel-picture"
         />
         {place?.name && (
           <span
             className={cn(
-              'pointer-events-none absolute max-w-1/2 bg-(--ink) px-[0.4em] font-display leading-tight',
+              'pointer-events-none absolute max-w-1/2 bg-(--ink) px-[0.4em] in-data-[look=animated]:rounded-[0.4em] font-display leading-tight',
               place.x > MAP_COLUMNS / 2 && '-translate-x-full',
               labelClassName,
             )}
@@ -65,7 +74,7 @@ export function CountryMap({ view, className, labelClassName }: CountryMapProps)
         {firstLetter && !solved && (
           <span
             className={cn(
-              'pointer-events-none absolute top-[3%] left-[2%] bg-(--ink) px-[0.4em] font-display leading-tight text-gold',
+              'pointer-events-none absolute top-[3%] left-[2%] bg-(--ink) px-[0.4em] in-data-[look=animated]:rounded-[0.4em] font-display leading-tight text-gold',
               labelClassName,
             )}
           >

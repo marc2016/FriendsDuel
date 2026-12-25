@@ -21,6 +21,7 @@ const FIELD_GAMES = [
   'museumNight',
   'pictureWhispers',
   'timeline',
+  'mapPin',
   'countryOutlines',
 ]
 

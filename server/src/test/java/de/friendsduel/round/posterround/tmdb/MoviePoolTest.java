@@ -276,7 +276,10 @@ class MoviePoolTest {
     MoviePool pool = loadedPool();
 
     assertThat(pool.pick(POPULAR, 5, 1)).hasSize(5);
-    assertThat(log).doesNotContain("TMDB failed");
+    // The pool loads on the thread of the test; others may still be writing for an earlier test.
+    String ownThread = " " + Thread.currentThread().getName() + "]";
+    assertThat(log.getAll().lines().filter(line -> line.contains(ownThread)))
+        .noneMatch(line -> line.contains("TMDB failed"));
   }
 
   @Test

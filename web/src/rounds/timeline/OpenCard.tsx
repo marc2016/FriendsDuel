@@ -25,8 +25,8 @@ export function OpenCard({ view, size }: OpenCardProps) {
       className={cn(
         'flex items-center border-gold bg-card text-center motion-safe:animate-pop',
         large
-          ? 'max-w-[96cqw] min-w-[60cqw] shrink-0 gap-[3cqmin] self-center border-[0.6cqmin] px-[3cqmin] py-[1cqmin]'
-          : 'w-full gap-3 border-4 px-3 py-2',
+          ? 'max-w-[96cqw] min-w-[60cqw] shrink-0 gap-[3cqmin] self-center border-[0.6cqmin] px-[3cqmin] py-[1cqmin] in-data-[look=animated]:rounded-3xl'
+          : 'w-full gap-3 border-4 px-3 py-2 in-data-[look=animated]:rounded-2xl',
       )}
     >
       <CardPicture

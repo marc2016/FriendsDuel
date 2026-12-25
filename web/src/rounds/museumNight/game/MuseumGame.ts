@@ -15,7 +15,14 @@ import {
 } from '@/looks/museumNight/museumArt'
 import { MUSEUM_PALETTE, SNEAKING, WATCHING } from '@/looks/museumNight/palette'
 import { liftedNames } from '@/rounds/moving/names'
-import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
+import {
+  lightPicture,
+  type LightPicture,
+  paintTexture,
+  phaserPicture,
+  pictureGraphics,
+  pictureWriting,
+} from '@/rounds/moving/phaserPicture'
 import type { Point } from '@/rounds/moving/worldMap'
 import { CELL, LIGHT_PICTURE, paintLight, reaches, type Light } from './light'
 import { MUSEUM, middleOf, roomOf } from './museum'
@@ -65,13 +72,6 @@ type ShownCamera = {
   angle: number
 }
 
-function painter(context: CanvasRenderingContext2D, left = 0, top = 0): Paint {
-  return (x, y, width, height, colour) => {
-    context.fillStyle = colour
-    context.fillRect(x + left, y + top, width, height)
-  }
-}
-
 const colourOf = (colour: string) => Phaser.Display.Color.HexStringToColor(colour).color
 const shortWay = (angle: number) => Math.atan2(Math.sin(angle), Math.cos(angle))
 
@@ -80,8 +80,7 @@ class MuseumScene extends Phaser.Scene {
   private readonly cases = new Map<number, ShownCamera>()
   private readonly hooks = new Map<number, Phaser.GameObjects.Image>()
   private readonly exhibits: { image: Phaser.GameObjects.Image; front: Point }[] = []
-  private night!: Phaser.Textures.CanvasTexture
-  private nightPicture!: ImageData
+  private night!: LightPicture
   private nightImage!: Phaser.GameObjects.Image
   private bars!: Phaser.GameObjects.Graphics
   private bang!: Phaser.GameObjects.Text
@@ -113,17 +112,13 @@ class MuseumScene extends Phaser.Scene {
     this.texture('own case', 14, 12, (paint) => drawCamera(paint, true))
     this.texture('eye', 7, 7, (paint) => drawCameraEye(paint, true))
     this.texture('blind eye', 7, 7, (paint) => drawCameraEye(paint, false))
-    this.night = this.textures.createCanvas('night', LIGHT_PICTURE.width, LIGHT_PICTURE.height)!
-    this.nightPicture = this.night.context.createImageData(
-      LIGHT_PICTURE.width,
-      LIGHT_PICTURE.height,
-    )
+    this.night = lightPicture(this, 'night', LIGHT_PICTURE.width, LIGHT_PICTURE.height)
     this.nightImage = this.add
       .image(0, 0, 'night')
       .setOrigin(0)
-      .setScale(CELL)
+      .setScale(CELL * this.night.part)
       .setDepth(LIGHT_DEPTH)
-    this.bars = this.add.graphics().setDepth(ABOVE_ALL)
+    this.bars = pictureGraphics(this).setDepth(ABOVE_ALL)
     this.bang = this.text('!', MUSEUM_PALETTE.alarm).setFontSize(48).setVisible(false)
     this.onReady()
   }
@@ -177,7 +172,7 @@ class MuseumScene extends Phaser.Scene {
 
   private text(content: string, colour: string) {
     return this.add
-      .text(0, 0, content, { fontFamily: PICTURE_FONT, fontSize: '16px', color: colour })
+      .text(0, 0, content, { ...pictureWriting(), color: colour })
       .setResolution(4)
       .setStroke(MUSEUM_PALETTE.textEdge, 4)
       .setOrigin(0.5, 1)
@@ -185,11 +180,7 @@ class MuseumScene extends Phaser.Scene {
   }
 
   private texture(name: string, width: number, height: number, draw: (paint: Paint) => void) {
-    if (!this.textures.exists(name)) {
-      const texture = this.textures.createCanvas(name, width, height)!
-      draw(painter(texture.context))
-      texture.refresh()
-    }
+    paintTexture(this, name, { width, height }, draw)
   }
 
   private forgetAllBut(figures: MuseumFigure[]) {
@@ -356,8 +347,7 @@ class MuseumScene extends Phaser.Scene {
           lights.push(this.watch.torchOf(shown.at, shown.angle))
         }
       })
-      paintLight(this.nightPicture.data, lights, this.watch.isSneaking() ? SNEAKING : WATCHING)
-      this.night.context.putImageData(this.nightPicture, 0, 0)
+      paintLight(this.night.image.data, lights, this.watch.isSneaking() ? SNEAKING : WATCHING)
       this.night.refresh()
     }
     this.exhibits.forEach(({ image, front }) => {

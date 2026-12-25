@@ -1,4 +1,5 @@
 import { useCallback } from 'react'
+import { useLook } from '@/looks/lookContext'
 import { MUSEUM_PALETTE } from '@/looks/museumNight/palette'
 import { MUSEUM } from './game/museum'
 import type { MuseumWatch } from './game/MuseumWatch'
@@ -18,6 +19,7 @@ export function MuseumPlan({
   me: string | null
   className?: string
 }) {
+  const soft = useLook() === 'animated'
   const known = useWatched(
     useCallback(
       () =>
@@ -39,7 +41,7 @@ export function MuseumPlan({
       role="img"
       aria-label="Kleiner Plan"
       viewBox={`0 0 ${MUSEUM.width} ${MUSEUM.height}`}
-      shapeRendering="crispEdges"
+      shapeRendering={soft ? undefined : 'crispEdges'}
       className={className}
     >
       <rect width={MUSEUM.width} height={MUSEUM.height} fill={MUSEUM_PALETTE.planFloor} />
@@ -60,6 +62,7 @@ export function MuseumPlan({
             y={y - 24}
             width={22}
             height={22}
+            rx={soft ? 5 : 0}
             fill={gone ? MUSEUM_PALETTE.planGone : MUSEUM_PALETTE.planPicture}
           />
         )
@@ -72,6 +75,7 @@ export function MuseumPlan({
           y={y - DOT / 2}
           width={DOT}
           height={DOT}
+          rx={soft ? DOT / 2 : 0}
           stroke={nickname === me ? MUSEUM_PALETTE.alarm : MUSEUM_PALETTE.textEdge}
           strokeWidth={6}
           fill={guards ? MUSEUM_PALETTE.planGuard : MUSEUM_PALETTE.planSneaker}

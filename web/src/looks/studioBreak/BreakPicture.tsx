@@ -2,6 +2,8 @@ import { useCallback, useMemo } from 'react'
 import { pixelFigure } from '@/avatar/pixel/pixelFigure'
 import type { PauseView, RoomView, Team } from '@/generated/messages'
 import { hostFigure } from '@/looks/host/hostFigure'
+import { useLook } from '@/looks/lookContext'
+import { SoftBreakPicture } from '@/looks/softStudio/SoftBreakPicture'
 import { SHOTS, VIEW, paintStudio, type Point } from '@/looks/studioRoom/studioRoom'
 import { useStudioCanvas, type PaintStudio } from '@/looks/studioRoom/useStudioCanvas'
 import { breakCamera, hostAt, walkersOf, wayToTheSofas } from './breakTimeline'
@@ -35,18 +37,23 @@ export function ownSofa(team: Team): BreakView {
   }
 }
 
-/** The talk show corner during a break, with everyone walking there and back, on a canvas. */
-export function BreakPicture({
-  room,
-  pause,
-  view,
-  serverClockOffset,
-}: {
+type BreakPictureProps = {
   room: RoomView
   pause: PauseView
   view: BreakView
   serverClockOffset: number
-}) {
+}
+
+/** The talk show corner during a break, with everyone walking there and back, in the art of the look. */
+export function BreakPicture(props: BreakPictureProps) {
+  return useLook() === 'animated' ? (
+    <SoftBreakPicture {...props} />
+  ) : (
+    <PixelBreakPicture {...props} />
+  )
+}
+
+function PixelBreakPicture({ room, pause, view, serverClockOffset }: BreakPictureProps) {
   const figures = useMemo(() => {
     const of = (team: Team) =>
       (room.teams.find((each) => each.id === team)?.players ?? []).map((player) =>

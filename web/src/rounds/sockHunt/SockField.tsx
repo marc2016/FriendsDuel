@@ -4,6 +4,7 @@ import type { HuntGame } from './game/HuntGame'
 import type { HuntWatch } from './game/HuntWatch'
 import type { Point } from './game/yard'
 import { loadHuntGame } from './loadHuntGame'
+import { useLook } from '@/looks/lookContext'
 
 /** So far a finger may slip and still taps instead of looking around. */
 const TAP_REACH = 8
@@ -19,6 +20,7 @@ type SockFieldProps = {
 
 /** The yard. Phaser draws it and is loaded only for this. */
 export function SockField({ watch, className, closeUp = false, plays = false }: SockFieldProps) {
+  const look = useLook()
   const place = useRef<HTMLDivElement>(null)
   const game = useRef<HuntGame | null>(null)
   const finger = useRef<{ from: Point; last: Point; looksAround: boolean } | null>(null)
@@ -40,7 +42,7 @@ export function SockField({ watch, className, closeUp = false, plays = false }: 
       game.current?.stop()
       game.current = null
     }
-  }, [watch, closeUp])
+  }, [look, watch, closeUp])
 
   const placeOf = (event: PointerEvent): Point => {
     const { left, top } = place.current!.getBoundingClientRect()

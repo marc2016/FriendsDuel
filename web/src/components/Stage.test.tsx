@@ -15,27 +15,19 @@ describe('Stage', () => {
     expect(within(stage).getByTestId('look-backdrop')).toHaveAttribute('data-backdrop', 'pixel')
   })
 
-  it('shows a backdrop of its own, such as the studio, in Pixel', () => {
-    render(
-      <Stage backdrop={<div data-testid="own-backdrop" />}>
-        <p>Auftritt</p>
-      </Stage>,
-    )
+  it.each(['pixel', 'animated'] as const)(
+    'shows a backdrop of its own, such as the studio, in the look %s',
+    (look) => {
+      render(
+        <LookContext value={look}>
+          <Stage backdrop={<div data-testid="own-backdrop" />}>
+            <p>Auftritt</p>
+          </Stage>
+        </LookContext>,
+      )
 
-    expect(screen.getByTestId('own-backdrop')).toBeInTheDocument()
-    expect(screen.queryByTestId('look-backdrop')).not.toBeInTheDocument()
-  })
-
-  it('keeps the valley of Trickfilm in place of the pixel studio', () => {
-    render(
-      <LookContext value="animated">
-        <Stage backdrop={<div data-testid="own-backdrop" />}>
-          <p>Auftritt</p>
-        </Stage>
-      </LookContext>,
-    )
-
-    expect(screen.queryByTestId('own-backdrop')).not.toBeInTheDocument()
-    expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-backdrop', 'animated')
-  })
+      expect(screen.getByTestId('own-backdrop')).toBeInTheDocument()
+      expect(screen.queryByTestId('look-backdrop')).not.toBeInTheDocument()
+    },
+  )
 })

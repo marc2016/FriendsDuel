@@ -1,0 +1,42 @@
+@reference '../../index.css';
+
+/* The playing fields of the games in Trickfilm (issue 298). What is drawn from pixels becomes round
+   in softPixels.ts and softPath.ts; this file rounds what the page itself draws. */
+[data-look='animated'] {
+  .tower-brick {
+    border-top-width: 0;
+    border-radius: 0.6em;
+    box-shadow:
+      inset 0 0.25em 0 rgb(255 255 255 / 0.35),
+      inset 0 -0.25em 0 rgb(10 8 50 / 0.3);
+  }
+
+  .finish-banner {
+    border-radius: 999px;
+  }
+
+  .confetti-piece {
+    border-radius: 999px;
+  }
+}
+
+/* Hints between the controls of a phone lie on the wall or on the light floor of the studio, so they
+   bring a dark ground of their own. */
+[data-look='animated'] .studio-controls {
+  p:not([class*='panel'], [class*='bg-'], [class*='panel'] *, .bg-background *) {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 0.1em 0.8em;
+    border-radius: 1em;
+    background-color: var(--ink);
+  }
+
+  .bg-background {
+    border-radius: 1.25rem;
+  }
+}
+
+/* Fields are see-through, which leaves too little contrast on the light floor. */
+[data-look='animated'] .own-studio :is(input, textarea):not(.studio-wall *) {
+  background-color: var(--ink);
+}

@@ -14,6 +14,7 @@ import org.jspecify.annotations.Nullable;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
 @JsonSubTypes({
   @JsonSubTypes.Type(MajorityPhase.Answering.class),
+  @JsonSubTypes.Type(MajorityPhase.Suspense.class),
   @JsonSubTypes.Type(MajorityPhase.Revealing.class),
   @JsonSubTypes.Type(MajorityPhase.Over.class)
 })
@@ -21,6 +22,10 @@ sealed interface MajorityPhase {
 
   @JsonTypeName("answering")
   record Answering(TimeLimit timeLimit) implements MajorityPhase {}
+
+  /** The answers of all players are uncovered one by one. */
+  @JsonTypeName("suspense")
+  record Suspense(TimeLimit timeLimit) implements MajorityPhase {}
 
   @JsonTypeName("revealing")
   record Revealing(

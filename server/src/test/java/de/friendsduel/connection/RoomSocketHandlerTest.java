@@ -25,6 +25,7 @@ import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.room.ShowAdvance;
 import de.friendsduel.round.BotMinds;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.signin.KeyHash;
 import de.friendsduel.siteadmin.AdminLog;
@@ -120,6 +121,7 @@ class RoomSocketHandlerTest {
           new ServerLimits(Clock.systemUTC(), 5000, 60, 40, 200),
           false,
           Duration.ZERO,
+          ShowPace.NONE,
           ShowAdvance.AUTOMATIC);
 
   @Test
@@ -585,6 +587,7 @@ class RoomSocketHandlerTest {
         new ServerLimits(Clock.systemUTC(), 5000, 60, 40, 200),
         false,
         Duration.ZERO,
+        ShowPace.NONE,
         ShowAdvance.AUTOMATIC);
   }
 

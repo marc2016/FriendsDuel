@@ -44,7 +44,7 @@ class SurveyBoardAcceptanceTest {
       {"questions":3,"category":null,"categoryName":null,"boardSize":3,"buzzSeconds":15,
        "faceoffAnswerSeconds":25,"turnSeconds":40,"stealSeconds":60,"stealEnabled":false}
       """;
-  private static final Duration INTRO = Duration.ofSeconds(3);
+  private static final Duration INTRO = Duration.ofSeconds(4);
   private static final Duration VERDICT = Duration.ofSeconds(3);
   private static final Duration REVEAL_STEP = Duration.ofMillis(1200);
   private static final Duration REVEAL_END = Duration.ofSeconds(3);

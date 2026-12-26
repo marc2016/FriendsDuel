@@ -17,6 +17,7 @@ const FRIDGE_QUESTION: MajorityGameView = {
   answered: ['Ben', 'Carla'],
   ownAnswer: null,
   roundPoints: { RED: 8, BLUE: 6 },
+  suspense: null,
   reveal: null,
 }
 

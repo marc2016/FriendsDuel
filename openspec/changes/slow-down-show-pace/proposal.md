@@ -35,7 +35,7 @@ Keine.
 
 ## Impact
 
-- **Server:** Zeitplan der Rundentypen mit Fragen (Umfragebrett, Filmplakate, Schätzduell, Mehrheit gewinnt, Wer bin ich?, Undercover, Stadt, Land, Fluss); gemeinsame Längen für Lesezeit, Spannung und Zwischenstand.
-- **Protokoll:** Rundeninhalte sagen, in welchem Abschnitt eine Frage ist und wann der nächste beginnt.
+- **Server:** Die Plattform hält für Lesezeit und Zwischenstand an, die Rundentypen mit Fragen nennen nur die Zeitpunkte; Spannung als Phase in Schätzduell, Mehrheit gewinnt und Undercover; gemeinsame Längen.
+- **Protokoll:** Die Pause der Ansicht sagt, ob gelesen wird oder der Zwischenstand läuft und wann es weitergeht; Rundeninhalte tragen die einzeln aufzudeckenden Antworten.
 - **Oberfläche:** Anzeige von Lesezeit, einzelnem Aufdecken und Zwischenstand in allen Spielansichten.
 - **Tests:** Server-Tests je Rundentyp für die neuen Abschnitte; Browser-Tests werden länger oder verkürzen die Längen über eine Einstellung für Tests.

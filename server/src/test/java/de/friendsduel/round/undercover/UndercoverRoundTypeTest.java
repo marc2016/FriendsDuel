@@ -16,6 +16,8 @@ import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.ShowPace;
+import de.friendsduel.round.SuspenseView.UncoveredAnswer;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.undercover.UndercoverChoices.UndercoverPackChoice;
@@ -27,6 +29,7 @@ import de.friendsduel.round.undercover.UndercoverEffect.UndercoverVoted;
 import de.friendsduel.round.undercover.UndercoverView.UndercoverClue;
 import de.friendsduel.round.undercover.UndercoverView.UndercoverVote;
 import de.friendsduel.undercover.UndercoverPack;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
@@ -111,6 +114,40 @@ class UndercoverRoundTypeTest {
     round = vote(round, BEN, CARLA, 21);
     round = vote(round, DIRK, CARLA, 22);
     return vote(round, CARLA, BEN, 23);
+  }
+
+  @Test
+  void theVotesAreUncoveredOneByOneBeforeTheSpyIsUnmasked() {
+    var unhurried =
+        new UndercoverRoundType(
+            catalog, new ShowPace(Duration.ZERO, Duration.ofSeconds(6), Duration.ZERO));
+    UndercoverRound round = allCluesGiven();
+    round = vote(round, ANNA, CARLA, 20);
+    round = vote(round, BEN, CARLA, 21);
+    round = vote(round, DIRK, CARLA, 22);
+    var forBen = new RoundInput(null, numberOf(BEN));
+
+    UndercoverRound suspense =
+        unhurried
+            .handle(
+                round, new PlayerActed(CARLA, RoundAction.SUGGEST, forBen, START.plusSeconds(23)))
+            .state();
+
+    UndercoverView view = unhurried.viewFor(suspense, SPECTATOR);
+    assertThat(view.phase()).isEqualTo("suspense");
+    assertThat(view.unmasked()).isNull();
+    assertThat(view.suspense().answers())
+        .containsExactly(
+            new UncoveredAnswer("Anna", Team.RED, "Carla"),
+            new UncoveredAnswer("Ben", Team.RED, "Carla"),
+            new UncoveredAnswer("Dirk", Team.BLUE, "Carla"),
+            new UncoveredAnswer("Carla", Team.BLUE, "Ben"));
+
+    UndercoverRound guessing =
+        unhurried.handle(suspense, new TimeUp(START.plusSeconds(29))).state();
+
+    assertThat(unhurried.viewFor(guessing, SPECTATOR).phase()).isEqualTo("guessing");
+    assertThat(unhurried.viewFor(guessing, SPECTATOR).suspense()).isNull();
   }
 
   @Test

@@ -1,9 +1,13 @@
 package de.friendsduel.round.estimationduel;
 
 import de.friendsduel.estimation.EstimationQuestion;
+import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.SuspenseView;
+import de.friendsduel.round.SuspenseView.UncoveredAnswer;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.estimationduel.EstimationPhase.Revealing;
+import de.friendsduel.round.estimationduel.EstimationPhase.Suspense;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +26,7 @@ public record EstimationDuelView(
     List<String> estimated,
     @Nullable Long ownEstimate,
     Map<Team, Integer> roundPoints,
+    @Nullable SuspenseView suspense,
     @Nullable EstimationDuelReveal reveal) {
 
   public record EstimationDuelPlayer(String nickname, Team team) {}
@@ -55,6 +60,7 @@ public record EstimationDuelView(
         round.estimates().stream().map(estimate -> estimate.player().value()).toList(),
         ownEstimateOf(round, viewer),
         round.roundPoints(),
+        round.phase() instanceof Suspense suspense ? suspenseOf(round, suspense) : null,
         round.phase() instanceof Revealing revealing && question != null
             ? revealOf(question, revealing)
             : null);
@@ -72,6 +78,19 @@ public record EstimationDuelView(
     return viewer instanceof Viewer.Player player
         ? round.estimateOf(player.nickname()).map(PlayerEstimate::value).orElse(null)
         : null;
+  }
+
+  private static SuspenseView suspenseOf(EstimationDuel round, Suspense suspense) {
+    Map<Nickname, Team> teamOf = round.teamOfEachPlayer();
+    return SuspenseView.of(
+        suspense.timeLimit(),
+        round.estimates().stream()
+            .map(estimate ->
+                new UncoveredAnswer(
+                    estimate.player().value(),
+                    teamOf.get(estimate.player()),
+                    Long.toString(estimate.value())))
+            .toList());
   }
 
   private static EstimationDuelReveal revealOf(EstimationQuestion question, Revealing revealing) {

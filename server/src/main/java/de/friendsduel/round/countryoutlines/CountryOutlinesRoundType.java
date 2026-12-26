@@ -284,6 +284,13 @@ class CountryOutlinesRoundType implements RoundType<CountryOutlinesSettings, Cou
   }
 
   @Override
+  public Optional<Instant> questionStartsAt(CountryOutlines state) {
+    return state.phase() instanceof Guessing guessing
+        ? Optional.of(guessing.timeLimit().start())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Instant> resultEndsAt(CountryOutlines state) {
     return state.phase() instanceof Revealed revealed
         ? Optional.of(revealed.timeLimit().end())

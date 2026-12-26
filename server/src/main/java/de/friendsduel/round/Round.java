@@ -35,6 +35,10 @@ public record Round<R>(RoundType<?, R> type, R state) {
     return type.wakeUpAt(state);
   }
 
+  public Optional<Instant> questionStartsAt() {
+    return type.questionStartsAt(state);
+  }
+
   public Optional<Instant> resultEndsAt() {
     return type.resultEndsAt(state);
   }

@@ -8,7 +8,7 @@ export type LookId = RoomLook
 export type Look = {
   id: LookId
   name: string
-  Backdrop: ComponentType<{ sweeping?: boolean }>
+  Backdrop: ComponentType<{ sweeping?: boolean; still?: boolean }>
 }
 
 export const LOOKS: Record<LookId, Look> = {

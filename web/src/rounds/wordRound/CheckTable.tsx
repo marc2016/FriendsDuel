@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import type { WordRoundRow, WordRoundVote } from '@/generated/messages'
 import { CheckCell } from '@/rounds/wordRound/CheckCell'
 import { sameAnswerIn } from '@/rounds/wordRound/checkStatus'
@@ -23,13 +24,18 @@ export function CheckTable({ table, ...row }: CheckTableProps) {
 
 type CheckRowProps = Omit<CheckTableProps, 'table'> & {
   row: WordRoundRow
-  /** Without its name where a page on a phone has it as its title. */
+  /** Without its name where a page has it as its title; its answers then have the whole width. */
   titled?: boolean
 }
 
 export function CheckRow({ row, titled, checking, ownVotes, send, problemAt }: CheckRowProps) {
   return (
-    <section className="flex flex-col gap-[0.5em] md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-3 md:gap-y-0">
+    <section
+      className={cn(
+        'flex flex-col gap-[0.5em]',
+        titled && 'md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-3 md:gap-y-0',
+      )}
+    >
       {titled && (
         <h3 className="font-display tracking-[0.15em] text-gold uppercase md:self-end md:leading-tight md:tracking-normal">
           {row.category}
@@ -37,7 +43,10 @@ export function CheckRow({ row, titled, checking, ownVotes, send, problemAt }: C
       )}
       <ul
         aria-label={row.category}
-        className="flex flex-col gap-[0.375em] md:col-start-2 md:row-span-2 md:row-start-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]"
+        className={cn(
+          'flex flex-col gap-[0.375em] md:grid md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]',
+          titled && 'md:col-start-2 md:row-span-2 md:row-start-1',
+        )}
       >
         {row.cells.map((cell) => (
           <CheckCell

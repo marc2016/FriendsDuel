@@ -47,6 +47,17 @@ async function build(page: Page, kind: 'Kanone' | 'Barriere', place: string) {
   await page.getByRole('button', { name: /^Bauen/ }).click()
 }
 
+/** The two square fields stand side by side, so the width of the wall is their limit (issue 227). */
+async function expectFieldsToFillTheWall(screen: Page) {
+  const wall = (await screen.getByTestId('round-view').boundingBox())!
+  for (const team of ['RED', 'BLUE']) {
+    const field = (await screen.getByTestId(`field-team:${team}`).boundingBox())!
+    expect(field.width).toBeGreaterThan(wall.width * 0.45)
+    expect(field.height).toBeGreaterThan(wall.height * 0.55)
+  }
+  await expect(screen.getByText(/läuft zum Gegner$/)).toBeInViewport({ ratio: 1 })
+}
+
 test('two phones and a main screen play a minute of tower defense with team fields', async ({
   browser,
 }) => {
@@ -86,6 +97,7 @@ test('two phones and a main screen play a minute of tower defense with team fiel
   await anna.getByRole('button', { name: /^Monster/ }).click()
   await anna.getByRole('button', { name: /^Monster/ }).click()
   await expect(screen.getByTestId('field-team:BLUE').getByTestId('monster').first()).toBeVisible()
+  await expectFieldsToFillTheWall(screen)
   await shot(screen, 'tv-team-fields')
   await shot(ben, 'phone-attack')
 

@@ -13,6 +13,7 @@ import {
   playlistOf,
   watchOn,
   startEvening,
+  showOnPhonesToo,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -81,6 +82,7 @@ async function expectRoundViewWithoutScrolling(screen: Page) {
 test('three phones and a main screen bluff, vote and see the reveal in three steps with the points', async ({
   browser,
 }) => {
+  test.setTimeout(60_000)
   const { anna, ben, carla } = await threePlayers(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await watchOn(screen, anna)
@@ -93,6 +95,7 @@ test('three phones and a main screen bluff, vote and see the reveal in three ste
 
   const question = anna.getByRole('heading', { level: 2 }).first()
   await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()
+  await showOnPhonesToo(anna)
   const truth = ANSWERS.get((await question.textContent()) ?? '')
   expect(truth).toBeDefined()
   const roundView = screen.getByTestId('round-view')

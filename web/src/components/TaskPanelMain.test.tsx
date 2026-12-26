@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import type {
   ColourSequenceView,
@@ -15,6 +15,7 @@ import {
   ignoredInterventions,
   ignoredSettingsControls,
 } from '@/test/rooms'
+import { showHereToo } from '@/lib/television'
 import { onLargeScreen } from '@/test/largeScreen'
 
 const player = (nickname: string): PlayerView => ({
@@ -33,6 +34,7 @@ function roomWith(content: EstimationDuelView): RoomView {
     phase: 'ROUND',
     serverTime: 1_000_000,
     maxPlayers: 12,
+    watched: false,
     look: 'pixel',
     order: 'FIXED',
     preview: 'SHOWN',
@@ -254,5 +256,47 @@ describe('the game page of a round with a task panel', () => {
       renderMatch(HAMBURG, { room: { ...room, match: { ...room.match!, round } } })
       expect(screen.queryByText(/^Am Zug/)).toBeNull()
     })
+  })
+})
+
+describe('The game page of a player while a television shows the room', () => {
+  afterEach(() => {
+    act(() => showHereToo(false))
+    vi.unstubAllGlobals()
+  })
+
+  const watchedRoom = (content: EstimationDuelView) => ({ ...roomWith(content), watched: true })
+
+  it('leaves the question to the television and keeps the field and the own answer on a phone', () => {
+    renderMatch(HAMBURG, { room: watchedRoom({ ...HAMBURG, ownEstimate: 42 }) })
+
+    expect(screen.queryByText(HAMBURG.question!)).toBeNull()
+    expect(screen.getByText('Schau auf den Fernseher!')).toBeVisible()
+    expect(screen.getByText(/^42/)).toBeVisible()
+    expect(screen.getByRole('textbox')).toBeVisible()
+  })
+
+  it('shows the question on the phone as well once the player asks for it', () => {
+    renderMatch(HAMBURG, { room: watchedRoom(HAMBURG) })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Auch hier zeigen' }))
+
+    expect(screen.getByText(HAMBURG.question!)).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Nur am Fernseher zeigen' })).toBeVisible()
+  })
+
+  it('shows the answer on the phone', () => {
+    renderMatch(HAMBURG_REVEALED, { room: watchedRoom(HAMBURG_REVEALED) })
+
+    expect(screen.getByText(HAMBURG_REVEALED.question!)).toBeVisible()
+    expect(screen.queryByText('Schau auf den Fernseher!')).toBeNull()
+  })
+
+  it('always shows the question on a large screen', () => {
+    onLargeScreen()
+    renderMatch(HAMBURG, { room: watchedRoom(HAMBURG) })
+
+    expect(screen.getByText(HAMBURG.question!)).toBeVisible()
+    expect(screen.queryByText('Schau auf den Fernseher!')).toBeNull()
   })
 })

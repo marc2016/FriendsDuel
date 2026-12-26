@@ -14,6 +14,9 @@ const MOVEMENTS: ReadonlySet<string> = new Set([
   'snakesMoved',
   'museumSeen',
   'sneakersMoved',
+  'throwerChanged',
+  'snowballThrown',
+  'snowballEnded',
 ])
 
 type Listener = (movement: RoundEffect) => void

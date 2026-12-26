@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Dreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Einunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -412,6 +412,23 @@ Die Waschmaschine steht offen, und alle Socken sind mit kleinen Flügeln ausgeb�
 
 <p>
   <img src="docs/screenshots/sock-hunt/game/phone-playing.png" alt="Handy: der Hof um das eigene Fadenkreuz, Steuerknüppel, Wurfknopf und Klammern" width="250">
+</p>
+
+### Schneeballschlacht
+
+Zwei Teams stehen sich auf einem verschneiten Feld gegenüber, so groß wie ein Tennisplatz. Alle werfen gleichzeitig, 90 Sekunden lang.
+
+- Zurückziehen, zielen, loslassen, wie bei einer Schleuder. Flache Würfe sind schnell, hohe fliegen über die Schneemauern.
+- Jeder beginnt mit drei Schneebällen. Neue formt man geduckt: Je länger man hält, desto größer wird der Ball.
+- Große Bälle bringen mehr Punkte und frieren länger ein, zerfallen aber oft schon im Flug.
+- Wer wirft, steht still, bis der eigene Ball gelandet ist. Gute Gelegenheit für die anderen.
+- Ab und zu steigt zwischen den Teams ein Ballon mit einem Riesenschneeball auf. Wer ihn trifft, hat ihn. Bots spielen mit.
+
+![Schneeballschlacht auf dem Fernseher: beide Teams auf dem verschneiten Feld, Schneemauern, ein Ballon mit Riesenschneeball und ein eingefrorener Spieler](docs/screenshots/snowball-fight/tv.png)
+
+<p>
+  <img src="docs/screenshots/snowball-fight/phone-aiming.png" alt="Handy beim Zielen: das Feld mit der Flugbahn, Steuerknüppel, Knopf zum Formen und drei Schneebälle" width="250">
+  <img src="docs/screenshots/snowball-fight/phone-forming.png" alt="Handy beim Formen: Der neue Ball hat schon Größe 4" width="250">
 </p>
 
 ### Gleiche Welle

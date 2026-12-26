@@ -49,6 +49,7 @@ public record Room(
   private static final int MIN_PLAYERS = 2;
   public static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
+  private static final int MAX_PLAYLIST_ENTRIES = 50;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
   private static final List<String> BOT_NAMES =
@@ -471,6 +472,10 @@ public record Room(
     requireAdmin(requester);
     if (position != null && (position < 0 || position > playlist.size())) {
       throw new RejectionException("Diese Stelle gibt es in der Playlist nicht.");
+    }
+    if (playlist.size() >= MAX_PLAYLIST_ENTRIES) {
+      throw new RejectionException(
+          "Mehr als %d Spiele passen nicht in die Playlist.".formatted(MAX_PLAYLIST_ENTRIES));
     }
     return withPlaylistEdited(entries ->
         entries.add(

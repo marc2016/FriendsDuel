@@ -80,6 +80,7 @@ Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrig
 | `FRIENDSDUEL_SPEECH_URL`                 | leer                      | Basisadresse eines eigenen Servers, der gesprochene Antworten versteht, siehe [Antworten per Sprache](#antworten-per-sprache). Dazu gehören `FRIENDSDUEL_SPEECH_MODEL`, `FRIENDSDUEL_SPEECH_API_KEY` und `FRIENDSDUEL_SPEECH_DAILY_RECORDINGS`, siehe [Einstellungen des Betreibers](#einstellungen-des-betreibers).                                                                                                                                                                                                           |
 | `FRIENDSDUEL_PORT`                       | `8000`                    | Port des Rechners, unter dem `web` erreichbar ist                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `FRIENDSDUEL_PROXIES_IN_FRONT`           | `0`                       | Zahl der weiteren Proxys vor `web`, etwa `1` bei einem Proxy für HTTPS, siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen).                                                                                                                                                                                                                                                                                                                                                                                     |
+| `FRIENDSDUEL_LIMITS_…`                   | siehe rechts              | Obergrenzen gegen Überlastung, siehe [Obergrenzen](#obergrenzen).                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `FRIENDSDUEL_VERSION`                    | `latest`                  | Welche Abbilder Compose aus der GitHub-Registry lädt: `latest` ist der neueste Stand von `main`, eine Versionsnummer wie `1.2.0` oder `1.2` hält den Betrieb auf einer Version fest.                                                                                                                                                                                                                                                                                                                                           |
 | `FRIENDSDUEL_TMDB_API_KEY`               | leer                      | Optionaler Startwert für den API-Schlüssel von TMDB, siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand. Leer oder nicht gesetzt gilt wie kein Schlüssel. Der Startwert wird nicht bei TMDB geprüft.                                                                                                                                                                         |
 
@@ -172,6 +173,21 @@ Damit die Sperre nur das richtige Gerät trifft, muss der Server dessen Adresse 
 ### Bremse beim Raten von Raum-Codes
 
 Wer innerhalb von 10 Minuten 20 verschiedene falsche Raum-Codes versucht, wartet vor dem nächsten Versuch 10 Sekunden, danach je falschem Code doppelt so lange, höchstens eine Minute. Das gilt je Gerät wie bei der [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen) und nur für das Suchen, Beitreten und Zuschauen; wer schon spielt, merkt davon nichts. Außerdem sehen alle Spieler, wie viele Geräte dem Raum zuschauen: am Handy im Menü, sonst unten in der Leiste.
+
+### Obergrenzen
+
+Damit ein einzelnes Gerät den Server nicht lahmlegt, gelten Grenzen, die weit über einem normalen Abend liegen. „Je Gerät“ heißt wieder je Netzadresse, also oft für alle Handys einer Wohnung zusammen.
+
+| Umgebungsvariable in `.env`                 | Standard | Grenze                                                        |
+| ------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `FRIENDSDUEL_LIMITS_ROOMS`                  | `5000`   | Räume auf dem ganzen Server                                   |
+| `FRIENDSDUEL_LIMITS_ROOMS_PER_HOUR`         | `60`     | neue Räume je Gerät und Stunde, auch Schnellspiele gegen Bots |
+| `FRIENDSDUEL_LIMITS_REGISTRATIONS_PER_HOUR` | `40`     | Versuche je Gerät und Stunde, ein Konto anzulegen             |
+| `FRIENDSDUEL_LIMITS_CONNECTIONS`            | `200`    | gleichzeitige Spielverbindungen je Gerät                      |
+
+Fest eingestellt sind 50 Spiele je Playlist und 150 Nachrichten pro Sekunde je Verbindung; wer dauerhaft mehr schickt, wird getrennt. `web` nimmt je Gerät 100 Anfragen pro Sekunde (nach einem Schub von 2000) und 400 gleichzeitige Verbindungen an und antwortet darüber mit 429.
+
+Hinter einem weiteren Proxy muss dafür `FRIENDSDUEL_PROXIES_IN_FRONT` stimmen (siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen)), sonst teilen sich alle Besucher die Grenzen eines einzigen Geräts.
 
 ### Rundentyp „Filmplakate“
 

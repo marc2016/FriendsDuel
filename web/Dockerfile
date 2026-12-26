@@ -19,6 +19,8 @@ COPY --from=messages /src/web/src/generated src/generated
 RUN npm run build --ignore-scripts
 
 FROM nginxinc/nginx-unprivileged:1.29.8-alpine3.23@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
-COPY web/nginx.conf /etc/nginx/conf.d/default.conf
+# At the start the entrypoint of the image writes the number of proxies into the template.
+ENV FRIENDSDUEL_PROXIES_IN_FRONT=0 NGINX_ENVSUBST_FILTER=^FRIENDSDUEL_
+COPY web/nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /src/web/dist /usr/share/nginx/html
 HEALTHCHECK --interval=5s CMD wget -q --spider http://127.0.0.1:8080/

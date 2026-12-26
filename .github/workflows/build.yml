@@ -88,6 +88,11 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
+      # Without a cache the downloads can take longer than Playwright waits for the server to start.
+      - name: Download the server's libraries and compile it
+        working-directory: server
+        run: ./mvnw -B -q compile
+
       - name: Browser tests
         working-directory: web
         run: |

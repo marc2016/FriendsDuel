@@ -122,6 +122,8 @@ function textOutsideTheScreen(screen: Page) {
 test('on a 1920 × 1080 screen the lobby, a test round and the result fit without scrolling', async ({
   browser,
 }) => {
+  // Takes over 20 seconds on a usual runner, so a slow one needs more than the usual 30.
+  test.setTimeout(60_000)
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -447,6 +449,8 @@ test('a spectator view opened on a 360 × 640 phone does not scroll sideways', a
 test('the win lets confetti rain over the whole television and puts the winner under a spotlight, a screen without animations keeps only the spotlight, and a reload brings no confetti back', async ({
   browser,
 }) => {
+  // Takes over 20 seconds on a usual runner, so a slow one needs more than the usual 30.
+  test.setTimeout(60_000)
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()

@@ -75,6 +75,8 @@ export default defineConfig({
       },
       port: 8080,
       timeout: 120_000,
+      // Says why, should a server not start in time.
+      stdout: 'pipe',
       reuseExistingServer: false,
     },
     {
@@ -102,6 +104,8 @@ export default defineConfig({
       },
       port: POSTER_SERVER_PORT,
       timeout: 120_000,
+      // Says why, should a server not start in time.
+      stdout: 'pipe',
       reuseExistingServer: false,
     },
     {

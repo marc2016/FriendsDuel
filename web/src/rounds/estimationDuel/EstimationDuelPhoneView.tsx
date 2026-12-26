@@ -1,4 +1,5 @@
 import type { EstimationDuelReveal, EstimationDuelView, Team, TeamView } from '@/generated/messages'
+import { useOnTelevision } from '@/lib/television'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { FigureLine } from '@/rounds/estimationDuel/FigureLine'
 import { pointsOfBothTeams, TEAM_NAMES, withUnit } from '@/rounds/estimationDuel/numbers'
@@ -8,6 +9,7 @@ import type { PhoneViewProps } from '@/rounds/roundTypes'
 /** The panel of the own screen; the figures below it belong to the platform until the reveal. */
 export function EstimationDuelPhoneView({ content, teams = [] }: PhoneViewProps) {
   const view = content as EstimationDuelView
+  const onTelevision = useOnTelevision()
   if (view.questionCount === 0) {
     return <p>Der Katalog hatte keine Frage für diese Runde.</p>
   }
@@ -39,9 +41,11 @@ export function EstimationDuelPhoneView({ content, teams = [] }: PhoneViewProps)
     .filter((nickname) => !view.estimated.includes(nickname))
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-4 md:gap-4">
-      <h2 className="text-center text-2xl leading-tight font-bold wrap-anywhere md:text-4xl">
-        {view.question}
-      </h2>
+      {!onTelevision && (
+        <h2 className="text-center text-2xl leading-tight font-bold wrap-anywhere md:text-4xl">
+          {view.question}
+        </h2>
+      )}
       {view.ownEstimate !== null && (
         <>
           <p className="border-3 border-gold px-3 py-2 text-center md:flex md:h-18 md:items-center md:justify-center md:gap-4 md:py-0">

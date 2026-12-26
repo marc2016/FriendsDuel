@@ -1026,3 +1026,30 @@ test('before round 1 the players accept the card of the first game, the televisi
   await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart'])
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 })
+
+test('the host speaks on the television and on no phone', async ({ browser }) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  const spoken: string[] = []
+  const spokenOnAPhone: string[] = []
+  screen.on('response', (response) => {
+    const line = /\/sounds\/host\/(.+)\.mp3$/.exec(response.url())
+    if (line && response.ok()) spoken.push(line[1])
+  })
+  anna.on('request', (request) => {
+    if (request.url().includes('/sounds/host/')) spokenOnAPhone.push(request.url())
+  })
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await screen.getByRole('main', { name: 'Zuschaueransicht' }).click()
+  await addTestRound(anna, 30)
+  await startEvening(anna)
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+
+  await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+  await expect.poll(() => spoken).toContain('farewell-blue')
+  expect(spokenOnAPhone).toEqual([])
+})

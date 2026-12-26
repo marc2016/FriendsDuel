@@ -58,6 +58,11 @@ const taskPanel: TaskPanel = {
   Choices: BluffChoices,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as BluffGameEffectUnion
+  return shown.type === 'truthShown' && Object.values(shown.points).some((points) => points > 0)
+}
+
 export const bluffGame: RoundTypeBlocks = {
   summary: (settings) => summary(settings as BluffGameSettings),
   SettingsFields: BluffGameSettingsFields,
@@ -69,4 +74,5 @@ export const bluffGame: RoundTypeBlocks = {
   SpectatorView: BluffGameSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

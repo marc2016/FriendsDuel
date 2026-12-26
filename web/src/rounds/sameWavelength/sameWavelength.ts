@@ -57,6 +57,11 @@ export function sounds(effect: RoundEffect): Tone[] | undefined {
   }))
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as SameWavelengthEffectUnion
+  return shown.type === 'revealed' && shown.points > 0
+}
+
 export const sameWavelength: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SameWavelengthSettings),
   SettingsFields: SameWavelengthSettingsFields,
@@ -82,5 +87,6 @@ export const sameWavelength: RoundTypeBlocks = {
     },
   },
   avatarCues,
+  applauds,
   sounds,
 }

@@ -42,6 +42,11 @@ const taskPanel: TaskPanel = {
   Choices: TabooControls,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as TabooEffectUnion
+  return shown.type === 'turnOver' && shown.points > 0
+}
+
 export const taboo: RoundTypeBlocks = {
   summary: (settings) => summary(settings as TabooSettings),
   thinkingBotsSitOut: (settings) => (settings as TabooSettings).explaining === 'SPOKEN',
@@ -53,4 +58,5 @@ export const taboo: RoundTypeBlocks = {
   SpectatorView: TabooSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

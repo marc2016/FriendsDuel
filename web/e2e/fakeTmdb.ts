@@ -139,9 +139,14 @@ const THOUGHTS: [string, string][] = [
   ['Erfinde fünf', 'Schnurzel\nPlumpel\nKnorbel\nFirlefix\nTrallala'],
 ]
 
+// What every recording says, with a hesitation that the server takes out.
+const SPOKEN_ANSWER = 'Ähm, Zzzz Quatsch.'
+
 async function answerLikeALanguageModel(request: IncomingMessage, response: ServerResponse) {
   const asked = await text(request)
-  const reply = THOUGHTS.find(([task]) => asked.includes(task))?.[1] ?? 'OK'
+  const reply = asked.includes('"input_audio"')
+    ? SPOKEN_ANSWER
+    : (THOUGHTS.find(([task]) => asked.includes(task))?.[1] ?? 'OK')
   answerJson(response, {
     id: 'fake',
     object: 'chat.completion',

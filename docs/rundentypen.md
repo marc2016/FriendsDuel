@@ -316,6 +316,8 @@ Erlaubt ist nur Grafik: kein `<text>`, `<image>`, `<script>` oder `<foreignObjec
 
 Der Bau schlägt fehl, wenn ein registrierter Rundentyp, auch ein ausgeschalteter, keine gültige `presentation()` oder kein Motiv hat (`EveryGameIsPresentedAcceptanceTest` im Server liest dafür `web/src/rounds/<id>/cover/`), und wenn ein Motiv die Regeln verletzt (`web/src/rounds/covers.test.ts`).
 
+Jedes Spiel hat auch eine gesprochene Ansage: ein Eintrag in `SPOKEN_GAMES` (`web/src/sound/hostLines.ts`) und dazu die Aufnahme `web/public/sounds/host/game-<id>.mp3`, die `scripts/host-voice/generate.mjs` mit einem Gemini-Schlüssel erzeugt. `hostLines.test.ts` schlägt fehl, solange eins von beiden fehlt.
+
 Jedes Spiel hat außerdem ein eigenes Icon: `web/src/rounds/<id>/icon.svg`, ein 16 × 16-Pixel-Raster aus `<rect>`-Quadraten (`viewBox="0 0 16 16"`, `shape-rendering="crispEdges"`, nur Farben der Pixel-Palette). `components/GameIcon.tsx` zeigt es neben dem Namen, in der Playlist, in der Spielebibliothek und in der Rundenpause, immer in ganzen Vielfachen (16, 32, 64 oder 128 px). `web/src/rounds/icons.test.ts` schlägt fehl, wenn ein Rundentyp aus `ROUND_TYPE_BLOCKS` kein Icon hat oder ein Icon andere Elemente enthält. Für den Look Trickfilm kommt eine weiche Zeichnung dazu: `web/src/looks/softIcons/<id>.svg` (`viewBox="0 0 64 64"`, flache Farben ohne Text und Verweise); Licht und Schatten legt `looks/softIcon.ts` darüber, und `looks/SoftCover.tsx` baut daraus auch das Cover. `components/softPictures.test.tsx` prüft, dass jedes Spiel eine hat.
 
 ### Die Fernseher-Ansicht
@@ -344,6 +346,7 @@ Mit `taskPanel` zeigt ein Rundentyp auch den Spielern die Bühne: die Wand mit d
 - `finished` sagt, wer fertig ist, und schaltet die Lampen an den Pulten. `null` lässt die Teams beiseitetreten, wenn die Wand ihren Platz braucht. `undefined` heißt keine Lampen: Das Lichtband nennt dann, wer am Zug ist.
 - `figures` legt am PC Sprechblasen über die Köpfe, etwa den Tipp oder den Fortschritt eines Spielers (`says`), und macht Ausgeschiedene grau (`out`). Für längere Texte vorher mit `roomAboveHeads` prüfen, ob über den Köpfen Platz ist; das gilt bis vier Spieler je Team. Auf dem Handy gibt es keine Sprechblasen, dort sagt es die `PhoneView` selbst.
 - `ownAnswerField` sagt, dass die Knöpfe des Rundentyps selbst ein Feld für `ANSWER` mitbringen. Die Plattform zeigt dann keins.
+- `onTelevision` sagt, wann die `PhoneView` weglässt, was auch der Fernseher zeigt, etwa die Frage oder das Bild. Schaut eine Zuschaueransicht zu, ist das Handy dann nur das Pult mit Eingabe und Knöpfen; die `PhoneView` fragt dafür `useOnTelevision()`. Was nur dieser Spieler sehen darf, etwa die eigene Antwort, bleibt stehen. „Auch hier zeigen“ holt alles zurück. Ohne `onTelevision` zeigt das Handy immer die ganze Wand, so bei Spielen mit eigenem Feld.
 - `Choices` sind die Knöpfe und Felder, die am PC in der Leiste am unteren Rand stehen. Auf dem Handy zeigt die `PhoneView` dieselbe Komponente selbst, solange `useWideScreen()` falsch ist.
 
 Mit `taskPanel.camera: 'close'` stehen die Teams am PC links und rechts der Wand, für Spiele mit Spielfeld oder Bild. Das Handy zeigt dann nur ihre Punkte. Die `PhoneView` bekommt dafür diese Helfer:

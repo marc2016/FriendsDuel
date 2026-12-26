@@ -10,6 +10,7 @@ import {
   playersIn,
   playlistOf,
   scoreboardOf,
+  showOnPhonesToo,
   startEvening,
 } from './lobby'
 
@@ -47,6 +48,7 @@ test('an evening with one round of the survey board from the playlist to the res
   ])
 
   await startEvening(anna)
+  await showOnPhonesToo(anna, ben)
 
   for (const page of [anna, ben, screen]) {
     await expect(boardOn(page).getByRole('listitem')).toHaveCount(3)

@@ -9,6 +9,7 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
     phase: 'ROUND',
     serverTime: 0,
     maxPlayers: 12,
+    watched: false,
     look: 'pixel',
     order: 'FIXED' as const,
     preview: 'SHOWN' as const,

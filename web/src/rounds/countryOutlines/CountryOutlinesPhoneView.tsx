@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { CountryOutlinesView } from '@/generated/messages'
+import { useOnTelevision } from '@/lib/television'
 import { useVisibleHeight } from '@/lib/useVisibleHeight'
 import { CountryMap } from '@/rounds/countryOutlines/CountryMap'
 import { OutlineBoard } from '@/rounds/countryOutlines/CountryOutlinesSpectatorView'
@@ -37,6 +38,7 @@ export function CountryOutlinesPhoneView({ content, teams }: PhoneViewProps) {
 
 function PhoneBoard({ view, note }: { view: CountryOutlinesView; note?: string }) {
   const height = useVisibleHeight()
+  const onTelevision = useOnTelevision()
   if (view.phase === 'OVER') {
     return (
       <div className="flex flex-col items-center gap-2 text-center">
@@ -57,11 +59,13 @@ function PhoneBoard({ view, note }: { view: CountryOutlinesView; note?: string }
           !solution &&
           ` · ${stepsOf(view)[view.hints].name}: ${pointsText(view.worth)}`}
       </p>
-      <CountryMap
-        view={view}
-        className="h-[clamp(6rem,calc(var(--visible-height)-var(--footer-height,0px)-26rem),70vw)]"
-        labelClassName="text-lg"
-      />
+      {!onTelevision && (
+        <CountryMap
+          view={view}
+          className="h-[clamp(6rem,calc(var(--visible-height)-var(--footer-height,0px)-26rem),70vw)]"
+          labelClassName="text-lg"
+        />
+      )}
       {solution && (
         <div className="flex items-center gap-3 text-left">
           {solution.flag && <FlagPicture flag={solution.flag} className="h-12" />}

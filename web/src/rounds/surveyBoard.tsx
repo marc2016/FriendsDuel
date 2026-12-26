@@ -119,6 +119,10 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
 }
 
 const taskPanel: TaskPanel = {
+  onTelevision: (content) => {
+    const { phase, questionCount } = content as SurveyBoardView
+    return questionCount > 0 && phase !== 'REVEAL' && phase !== 'DONE'
+  },
   progress: (content) => {
     const { questionNumber, questionCount } = content as SurveyBoardView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
@@ -138,6 +142,7 @@ function applauds(effect: RoundEffect) {
 export const surveyBoard: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SurveyBoardSettings),
   SettingsFields: SurveyBoardSettingsFields,
+  spokenAnswers: true,
   PhoneView: SurveyBoardPhoneView,
   answerField: { placeholder: 'Antwort eingeben', maxLength: 80 },
   taskPanel,

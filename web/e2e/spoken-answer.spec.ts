@@ -11,6 +11,7 @@ import {
   openSettings,
   phone,
   playersIn,
+  showOnPhonesToo,
   startEvening,
   watchOn,
 } from './lobby'
@@ -47,6 +48,7 @@ test('a player speaks the answer after the buzz, and everybody reads what was un
   await closeSettings(anna)
   await addSurveyBoard(anna, { questions: 1, boardSize: 5, stealEnabled: false })
   await startEvening(anna)
+  await showOnPhonesToo(anna, ben)
 
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await expect(anna.getByText(/Die Aufnahme geht an Google \(Gemini\)/)).toBeInViewport()

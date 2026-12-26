@@ -1,4 +1,5 @@
 import type { PictureZoomView } from '@/generated/messages'
+import { useOnTelevision } from '@/lib/television'
 import { cn } from '@/lib/utils'
 import { Attribution } from '@/rounds/pictureZoom/Attribution'
 import {
@@ -17,6 +18,7 @@ import type { PhoneViewProps } from '@/rounds/roundTypes'
 
 export function PictureZoomPhoneView({ content }: PhoneViewProps) {
   const view = content as PictureZoomView
+  const onTelevision = useOnTelevision()
   if (view.phase === 'unavailable') {
     return <p className="text-center text-xl font-bold">{UNAVAILABLE_NOTICE}</p>
   }
@@ -35,7 +37,7 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
         <p className="text-sm text-muted-foreground">{pictureName(view)}</p>
         <PhaseBadge view={view} className="text-sm" />
       </div>
-      {showsPicture(view) && (
+      {showsPicture(view) && !onTelevision && (
         <ZoomImage
           view={view}
           className={cn(
@@ -73,7 +75,7 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
       {solution && (
         <p className="text-sm font-semibold">Punkte dieser Runde: {roundScores(view)}</p>
       )}
-      <p className="text-xs text-muted-foreground">{SOURCE_NOTE}</p>
+      {!onTelevision && <p className="text-xs text-muted-foreground">{SOURCE_NOTE}</p>}
     </div>
   )
 }

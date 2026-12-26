@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import static de.friendsduel.BrowserConnection.skipViews;
 import static de.friendsduel.RoomViews.nicknamesIn;
 import static de.friendsduel.RoomViews.playerIn;
 import static de.friendsduel.RoomViews.selfIn;
@@ -93,6 +94,7 @@ class JoinRoomAcceptanceTest {
         var visitor = BrowserConnection.open(port)) {
       String code = admin.openRoom("Anna");
       screen.watchRoom(code);
+      skipViews(1, admin);
 
       visitor.joinRoomWithAvatar(code, "Ben", "BLUE", AFRO_WITH_SUNGLASSES);
 

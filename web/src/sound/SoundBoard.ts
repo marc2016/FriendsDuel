@@ -59,7 +59,7 @@ export class SoundBoard {
   private music?: { source: AudioBufferSourceNode; gain: GainNode }
   private readonly hostLines = new Map<string, AudioBuffer>()
   private hostSpeaks?: { source?: AudioBufferSourceNode }
-  private loading = false
+  private loadedFor?: AudioContext
   private musicWanted = false
   private readonly listeners = new Set<() => void>()
 
@@ -102,15 +102,18 @@ export class SoundBoard {
     this.playTones(TONES[sound])
   }
 
-  /** Loads the recordings once; until one has arrived, playing it does nothing. */
+  /** Loads the recordings still missing; until one has arrived, playing it does nothing. */
   async load() {
     const context = this.context
-    if (!context || typeof fetch !== 'function' || this.loading) {
+    if (!context || typeof fetch !== 'function' || this.loadedFor === context) {
       return
     }
-    this.loading = true
+    this.loadedFor = context
+    const missing = (Object.keys(RECORDINGS) as Recording[]).filter(
+      (recording) => !this.recordings.has(recording),
+    )
     await Promise.all(
-      (Object.keys(RECORDINGS) as Recording[]).map(async (recording) => {
+      missing.map(async (recording) => {
         try {
           const response = await fetch(RECORDINGS[recording])
           if (!response.ok) {

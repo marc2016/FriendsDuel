@@ -1,4 +1,5 @@
 import { listenForTheEnd, loudnessOf } from './endOfSpeech'
+import { microphoneOpens } from './microphone'
 import { SAMPLE_RATE, wavOf } from './wav'
 
 const LONGEST_MILLIS = 8000
@@ -37,13 +38,19 @@ export function prepareToListen() {
  * asked only then, because the browser may have asked the player first.
  */
 export async function startRecording(longestMillis: () => number): Promise<Recording> {
-  const microphone = await navigator.mediaDevices.getUserMedia({
-    audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
-  })
+  const microphoneCloses = microphoneOpens()
   try {
-    return record(microphone, Math.min(longestMillis(), LONGEST_MILLIS))
+    const microphone = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+    })
+    try {
+      return record(microphone, Math.min(longestMillis(), LONGEST_MILLIS), microphoneCloses)
+    } catch (failure) {
+      release(microphone)
+      throw failure
+    }
   } catch (failure) {
-    release(microphone)
+    microphoneCloses()
     throw failure
   }
 }
@@ -52,7 +59,7 @@ function release(microphone: MediaStream) {
   microphone.getTracks().forEach((track) => track.stop())
 }
 
-function record(microphone: MediaStream, longestMillis: number): Recording {
+function record(microphone: MediaStream, longestMillis: number, onClosed: () => void): Recording {
   const context = prepared ?? new AudioContext()
   prepared = null
   void context.resume()
@@ -93,6 +100,7 @@ function record(microphone: MediaStream, longestMillis: number): Recording {
     recorder.onstop = () => {
       clearInterval(listening)
       release(microphone)
+      onClosed()
       const recorded = usable
         ? new Blob(parts, { type: recorder.mimeType })
             .arrayBuffer()

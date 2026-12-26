@@ -9,7 +9,7 @@ import { POINTS_VOICES } from './hostLines'
 const BETWEEN_COMMENTS_MILLIS = 20_000
 
 /**
- * Gives the host of the television his voice (issue 199): he greets, announces the next game, tells
+ * Gives the host his voice (issue 199): he greets, announces the next game, tells
  * the standings, leads through the break and comments on points. Like the other sounds a line
  * is only said live, never for what the screen already shows when it opens or connects anew.
  */

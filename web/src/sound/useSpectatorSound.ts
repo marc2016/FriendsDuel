@@ -22,7 +22,7 @@ const APPLAUSE_AT: Record<Exclude<AudienceReaction, 'ooh'>, number[]> = {
 const FANFARE_SECONDS = 1.7
 // Mistakes in quick succession are one "Oooh".
 const SECONDS_BETWEEN_OOHS = 3
-// The points of the last round and the end of the evening arrive one after the other; the audience
+// The result of a question and the points of its round arrive one after the other; the audience
 // waits this long, so that it cheers for both at once.
 const COLLECTING_MILLIS = 150
 
@@ -95,9 +95,14 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
         board.playTones(tones)
       }
     }
+    // The result is shown before its moments arrive. From then on the audience cheers only for the
+    // winners, also on a slow television that gets the last points long before the end.
+    const cheered = latest.filter(
+      ({ moment }) => phase !== 'RESULT' || moment.type === 'eveningFinished',
+    )
     const alreadyCollecting = collected.current.length > 0
-    collected.current.push(...latest)
-    if (alreadyCollecting) {
+    collected.current.push(...cheered)
+    if (alreadyCollecting || cheered.length === 0) {
       return
     }
     setTimeout(() => {
@@ -123,7 +128,7 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
         board.playRecording('ooh')
       }
     }, COLLECTING_MILLIS)
-  }, [board, muted, showMoments])
+  }, [board, muted, phase, showMoments])
 
   useEffect(() => {
     if (!board || unlocked !== false) {

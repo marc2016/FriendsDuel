@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
-import type { RoundEffectOccurred } from '@/generated/messages'
+import type { RoomView, RoundEffectOccurred } from '@/generated/messages'
 import { installFakeAudioContext } from '@/test/FakeAudioContext'
 import { SoundBoard } from './SoundBoard'
 import { useSpectatorSound } from './useSpectatorSound'
@@ -32,8 +32,11 @@ describe('the audience on the television', () => {
     vi.restoreAllMocks()
   })
 
-  function television({ betweenMillis = 200 } = {}) {
-    const hook = renderHook(() => useSpectatorSound('ROUND'), {
+  function television({
+    betweenMillis = 200,
+    phase = 'ROUND',
+  }: { betweenMillis?: number; phase?: RoomView['phase'] } = {}) {
+    const hook = renderHook(() => useSpectatorSound(phase), {
       wrapper: ({ children }: { children: ReactNode }) => (
         <ShowMomentsContext value={moments}>{children}</ShowMomentsContext>
       ),
@@ -68,6 +71,15 @@ describe('the audience on the television', () => {
     const starts = playRecording.mock.calls.map((call: unknown[]) => call[1] as number)
     expect(starts.length).toBeGreaterThan(1)
     expect(Math.min(...starts)).toBe(3)
+  })
+
+  it('does not cheer for the last points before the winners on a slow television', () => {
+    const receive = television({ betweenMillis: 1_000, phase: 'RESULT' })
+    receive({ id: 1, moment: { type: 'scoreChanged', team: 'RED', points: 10 } })
+    expect(playRecording).not.toHaveBeenCalled()
+
+    receive({ id: 2, moment: { type: 'eveningFinished', winner: 'RED' } })
+    expect(playRecording).toHaveBeenCalled()
   })
 
   it('cheers for both teams after the fanfare of a draw', () => {

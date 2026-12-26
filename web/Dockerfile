@@ -1,6 +1,6 @@
 # Built from the root of the repository: the message types of the web come from the Java records
 # of the server.
-FROM --platform=$BUILDPLATFORM eclipse-temurin:21.0.13.1_2-jdk-noble AS messages
+FROM --platform=$BUILDPLATFORM eclipse-temurin:21.0.13.1_2-jdk-noble@sha256:94b1944cddd1829ecf6adec6f7b0dd9eb8727320d91309cf053ee9429baf5630 AS messages
 WORKDIR /src/server
 COPY server/.mvn .mvn
 COPY server/mvnw server/pom.xml ./
@@ -8,7 +8,7 @@ COPY server/src src
 RUN --mount=type=cache,target=/root/.m2/repository \
     ./mvnw -q compile typescript-generator:generate
 
-FROM --platform=$BUILDPLATFORM node:22.23.5-bookworm-slim AS build
+FROM --platform=$BUILDPLATFORM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
@@ -18,7 +18,7 @@ COPY --from=messages /src/web/src/generated src/generated
 # messages stage has generated them already.
 RUN npm run build --ignore-scripts
 
-FROM nginxinc/nginx-unprivileged:1.29.8-alpine3.23
+FROM nginxinc/nginx-unprivileged:1.29.8-alpine3.23@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/web/dist /usr/share/nginx/html
 HEALTHCHECK --interval=5s CMD wget -q --spider http://127.0.0.1:8080/

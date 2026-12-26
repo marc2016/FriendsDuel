@@ -17,6 +17,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return TEAMS.filter((team) => !over.winners.includes(team)).map((team) => ({ mood: 'sad', team }))
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as TapRaceEffectUnion
+  return (shown.type === 'heatOver' || shown.type === 'raceOver') && shown.winners.length > 0
+}
+
 export const tapRace: RoundTypeBlocks = {
   summary: (settings) => summary(settings as TapRaceSettings),
   SettingsFields: TapRaceSettingsFields,
@@ -25,4 +30,5 @@ export const tapRace: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
 }

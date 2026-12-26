@@ -44,6 +44,11 @@ export function sounds(effect: RoundEffect): Tone[] | undefined {
   }
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as PixelRaceEffectUnion
+  return shown.type === 'carFinished' && shown.place === 1
+}
+
 export const pixelRace: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PixelRaceSettings),
   SettingsFields: PixelRaceSettingsFields,
@@ -52,5 +57,6 @@ export const pixelRace: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
   sounds,
 }

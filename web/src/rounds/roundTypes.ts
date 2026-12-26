@@ -158,6 +158,13 @@ export type RoundTypeBlocks = {
   answerField?: AnswerFieldSettings
   taskPanel?: TaskPanel
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
+  /** Whether the audience of the studio applauds, such as for points in a question. */
+  applauds?: (effect: RoundEffect) => boolean
+  /**
+   * Whether the audience says "Oooh", such as for a wrong answer; by default when somebody is shocked
+   * or both teams are sad.
+   */
+  oohs?: (effect: RoundEffect) => boolean
   /** Whether thinking bots sit out a round with these settings although they know the game. */
   thinkingBotsSitOut?: (settings: RoundSettings) => boolean
   /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */

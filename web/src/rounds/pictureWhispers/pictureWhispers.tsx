@@ -1,4 +1,5 @@
 import type {
+  PictureWhispersEffectUnion,
   PictureWhispersPhase,
   PictureWhispersSettings,
   PictureWhispersView,
@@ -9,7 +10,7 @@ import { PictureWhispersSettingsFields } from '@/rounds/pictureWhispers/PictureW
 import { PictureWhispersSpectatorView } from '@/rounds/pictureWhispers/PictureWhispersSpectatorView'
 import { progress } from '@/rounds/pictureWhispers/progress'
 import { sounds } from '@/rounds/pictureWhispers/whisperEffects'
-import type { RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
+import type { RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
 
 export function summary({
   packName,
@@ -36,12 +37,18 @@ const taskPanel: TaskPanel = {
   ownAnswerField: () => true,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as PictureWhispersEffectUnion
+  return shown.type === 'votesShown' && shown.winners.length > 0
+}
+
 export const pictureWhispers: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PictureWhispersSettings),
   SettingsFields: PictureWhispersSettingsFields,
   PhoneView: PictureWhispersPhoneView,
   SpectatorView: PictureWhispersSpectatorView,
   ExampleClip,
+  applauds,
   taskPanel,
   sounds,
 }

@@ -7,13 +7,16 @@ import type { PauseView, RoomView, TeamView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { BOTH_SOFAS, BreakPicture, ownSofa } from '@/looks/studioBreak/BreakPicture'
 import { SeatNames } from '@/looks/studioBreak/SeatNames'
-import { breakSentence } from '@/looks/studioBreak/breakSentences'
+import { NameBand } from '@/looks/host/greetingParts'
+import { bubbleBeside } from '@/looks/host/hostWay'
+import { breakLine } from '@/looks/studioBreak/breakSentences'
 import { wayToTheSofas } from '@/looks/studioBreak/breakTimeline'
+import { WHOLE_PICTURE, closeUpIn, hostGoalIn, zoomTo } from '@/looks/studioBreak/interview'
 import { nameOfRoundType } from '@/rounds/roundTypes'
 
 /**
  * The break (issue 222): while the evening is paused, everyone sits in the talk show corner and the
- * host fills the time. It lies above the page of the game, which stays as it is, so that nothing a
+ * host fills the time. The camera goes close to a guest whom the host asks (issue 198). It lies above the page of the game, which stays as it is, so that nothing a
  * player has typed is lost. A phone shows the sofa of the own team, every other screen both.
  */
 export function BreakScene({
@@ -39,6 +42,10 @@ export function BreakScene({
   const ownId = ownTeam?.id
   const view = useMemo(() => (wide || !ownId ? BOTH_SOFAS : ownSofa(ownId)), [wide, ownId])
   const seated = wayToTheSofas(pause, serverNow) === 1
+  const closeUp = seated ? closeUpIn(room, pause, view, serverNow) : undefined
+  const shown = closeUp?.shown ?? WHOLE_PICTURE
+  const bubblePlace =
+    wide && seated ? bubbleBeside(hostGoalIn(room, pause, view, serverNow), view, shown) : undefined
 
   return (
     <section
@@ -46,6 +53,7 @@ export function BreakScene({
       data-testid="break-scene"
       data-screen={ownTeam ? 'own' : 'tv'}
       data-walking={!seated || undefined}
+      data-close-up={closeUp?.guest.nickname}
       className="break-scene stage fixed inset-0 z-30"
     >
       <p role="status" className="sr-only">
@@ -56,21 +64,29 @@ export function BreakScene({
         style={{ '--view-width': view.width, '--view-height': view.height } as CSSProperties}
       >
         <div className="break-picture">
-          <BreakPicture
-            room={room}
-            pause={pause}
-            view={view}
-            serverClockOffset={serverClockOffset}
-          />
-          {seated && (
-            <SeatNames teams={room.teams} view={view} onlyTeam={wide ? undefined : ownId} />
-          )}
+          <div className="break-camera" style={{ transform: zoomTo(shown) }}>
+            <BreakPicture
+              room={room}
+              pause={pause}
+              view={view}
+              serverClockOffset={serverClockOffset}
+            />
+            {/* The name band tells who is in the close-up, except on a phone, which has no room. */}
+            {seated && !(closeUp && wide) && (
+              <SeatNames
+                teams={room.teams}
+                view={view}
+                onlyTeam={wide ? undefined : ownId}
+                highlighted={closeUp?.guest.nickname}
+              />
+            )}
+          </div>
           <p aria-hidden="true" className="break-sign">
             Pause
           </p>
         </div>
-        <p data-testid="break-sentence" className="break-bubble">
-          {breakSentence(room, pause, serverNow)}
+        <p data-testid="break-sentence" className="break-bubble" style={bubblePlace}>
+          {breakLine(room, pause, serverNow).says}
         </p>
       </div>
       <header className="break-top">
@@ -82,6 +98,12 @@ export function BreakScene({
         </section>
       </header>
       <div className="break-bottom">
+        {closeUp && wide && (
+          // On the side of the speech bubble, so that it does not cover the host.
+          <div className="break-name-band" data-end={'left' in bubblePlace! || undefined}>
+            <NameBand guest={closeUp.guest} label="Im Interview" />
+          </div>
+        )}
         <WhatGoesOn room={room} pause={pause} />
         {bar}
       </div>

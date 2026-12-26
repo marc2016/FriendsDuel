@@ -1,11 +1,29 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { randomAvatar } from '@/avatar/randomAvatar'
-import type { PauseView, TeamView } from '@/generated/messages'
+import type { ComponentProps } from 'react'
+import type { PauseView, RoomView, TeamView } from '@/generated/messages'
 import { LookContext } from '@/looks/lookContext'
+import { WAY_BACK_MILLIS } from '@/looks/studioBreak/breakTimeline'
 import { RedCarpetIntro } from './RedCarpetIntro'
 
 const START = 1_000_000
+
+function Intro({
+  pause,
+  teams,
+  advance = 'AUTOMATIC',
+  phase = 'ROUND_BREAK',
+  ...rest
+}: Omit<ComponentProps<typeof RedCarpetIntro>, 'room'> & {
+  pause: PauseView | null
+  teams: TeamView[]
+  advance?: RoomView['advance']
+  phase?: RoomView['phase']
+}) {
+  const room = { phase, teams, advance, match: { pause } } as unknown as RoomView
+  return <RedCarpetIntro room={room} {...rest} />
+}
 
 const teams: TeamView[] = [
   {
@@ -65,7 +83,7 @@ describe('the red carpet intro', () => {
 
   it('shows nothing outside the intro pause', () => {
     render(
-      <RedCarpetIntro
+      <Intro
         pause={{ ...introPause, intro: false, introEndsAt: null }}
         teams={teams}
         serverClockOffset={0}
@@ -77,7 +95,7 @@ describe('the red carpet intro', () => {
 
   it('opens with the title of the evening', () => {
     at(1_000)
-    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
+    render(<Intro pause={introPause} teams={teams} serverClockOffset={0} />)
 
     expect(screen.getByTestId('red-carpet-intro')).toHaveAttribute('data-part', 'opening')
     expect(screen.getByTestId('intro-title')).toHaveTextContent('DER ABEND BEGINNT')
@@ -86,7 +104,7 @@ describe('the red carpet intro', () => {
 
   it('lets the second player arrive by limousine with a name tag while cameras flash', () => {
     at(3_000 + 4_000 + 2_000)
-    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
+    render(<Intro pause={introPause} teams={teams} serverClockOffset={0} />)
 
     expect(screen.getByTestId('arriving-star')).toHaveAttribute('data-nickname', 'Ben')
     expect(screen.getByTestId('name-tag')).toHaveTextContent('BEN')
@@ -100,21 +118,21 @@ describe('the red carpet intro', () => {
 
   it('follows the clock of the server', () => {
     at(0)
-    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={3_500} />)
+    render(<Intro pause={introPause} teams={teams} serverClockOffset={3_500} />)
 
     expect(screen.getByTestId('red-carpet-intro')).toHaveAttribute('data-part', 'arrival')
   })
 
   it('closes with the stage free once everyone is inside', () => {
     at(3_000 + 2 * 4_000 + 500)
-    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
+    render(<Intro pause={introPause} teams={teams} serverClockOffset={0} />)
 
     expect(screen.getByTestId('intro-title')).toHaveTextContent('BÜHNE FREI!')
   })
 
   it('draws the red carpet in pixels with crisp edges in Pixel', () => {
     at(3_000 + 2_000)
-    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
+    render(<Intro pause={introPause} teams={teams} serverClockOffset={0} />)
 
     const scene = screen.getByTestId('red-carpet-scene')
     expect(scene).toHaveAttribute('shape-rendering', 'crispEdges')
@@ -126,7 +144,7 @@ describe('the red carpet intro', () => {
     at(3_000 + 1_300)
     render(
       <LookContext value="animated">
-        <RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />
+        <Intro pause={introPause} teams={teams} serverClockOffset={0} />
       </LookContext>,
     )
 
@@ -149,7 +167,7 @@ describe('the red carpet intro', () => {
     at(3_000 + 2 * 4_000 + 500)
     render(
       <LookContext value="animated">
-        <RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />
+        <Intro pause={introPause} teams={teams} serverClockOffset={0} />
       </LookContext>,
     )
 
@@ -159,7 +177,7 @@ describe('the red carpet intro', () => {
   it('lets the room admin skip it', () => {
     at(500)
     const skip = vi.fn()
-    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} onSkip={skip} />)
+    render(<Intro pause={introPause} teams={teams} serverClockOffset={0} onSkip={skip} />)
 
     fireEvent.click(screen.getByRole('button', { name: 'Intro überspringen' }))
 
@@ -168,7 +186,7 @@ describe('the red carpet intro', () => {
 
   it('offers no skipping to the others', () => {
     at(500)
-    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
+    render(<Intro pause={introPause} teams={teams} serverClockOffset={0} />)
 
     expect(screen.queryByRole('button', { name: 'Intro überspringen' })).not.toBeInTheDocument()
   })
@@ -211,9 +229,7 @@ describe('the greeting after the red carpet', () => {
 
   it('lets the show host greet Anna, Ben and Carla one after the other once the red carpet is over', () => {
     at(20_000 - 1)
-    render(
-      <RedCarpetIntro pause={greetingPause} teams={teamsOfAnnaBenAndCarla} serverClockOffset={0} />,
-    )
+    render(<Intro pause={greetingPause} teams={teamsOfAnnaBenAndCarla} serverClockOffset={0} />)
     expect(screen.getByTestId('red-carpet-scene')).toBeInTheDocument()
     expect(screen.queryByTestId('greeting-scene')).not.toBeInTheDocument()
 
@@ -237,11 +253,7 @@ describe('the greeting after the red carpet', () => {
   it('shows a device that loads the page again during the greeting of the second guest the same guest as the TV', () => {
     at(20_000 + 4_000 + 1_500 - 60_000)
     render(
-      <RedCarpetIntro
-        pause={greetingPause}
-        teams={teamsOfAnnaBenAndCarla}
-        serverClockOffset={60_000}
-      />,
+      <Intro pause={greetingPause} teams={teamsOfAnnaBenAndCarla} serverClockOffset={60_000} />,
     )
 
     expect(screen.getByTestId('speech-bubble')).toHaveTextContent(
@@ -253,7 +265,7 @@ describe('the greeting after the red carpet', () => {
   it('keeps the last guest on the stage without controls until the server ends the pause', () => {
     at(20_000 + 3 * 4_000 + 200)
     render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla}
         serverClockOffset={0}
@@ -271,7 +283,7 @@ describe('the greeting after the red carpet', () => {
     at(20_000 + 3 * 4_000 + 200)
     const moveOn = vi.fn()
     render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla.map((team, index) =>
           index === 0
@@ -299,7 +311,7 @@ describe('the greeting after the red carpet', () => {
   it('shows no waiting while a guest is still greeted', () => {
     at(20_000 + 4_000 + 500)
     render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla}
         serverClockOffset={0}
@@ -317,7 +329,7 @@ describe('the greeting after the red carpet', () => {
     at(20_000 + 4_000 + 500)
     const skip = vi.fn()
     render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla}
         serverClockOffset={0}
@@ -334,7 +346,7 @@ describe('the greeting after the red carpet', () => {
     at(20_000 + 500)
     const wave = vi.fn()
     const { unmount } = render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla}
         serverClockOffset={0}
@@ -346,9 +358,7 @@ describe('the greeting after the red carpet', () => {
     expect(wave).toHaveBeenCalledOnce()
     unmount()
 
-    render(
-      <RedCarpetIntro pause={greetingPause} teams={teamsOfAnnaBenAndCarla} serverClockOffset={0} />,
-    )
+    render(<Intro pause={greetingPause} teams={teamsOfAnnaBenAndCarla} serverClockOffset={0} />)
 
     expect(screen.queryByText('Du bist dran')).not.toBeInTheDocument()
     expect(screen.queryByText(/Gerade begrüßt/)).not.toBeInTheDocument()
@@ -361,7 +371,7 @@ describe('the greeting after the red carpet', () => {
   ])('lets the greeted figure wave for a second and a half on %s', (_, viewerNickname) => {
     at(20_000 + 500)
     render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla}
         serverClockOffset={0}
@@ -380,7 +390,7 @@ describe('the greeting after the red carpet', () => {
   it('takes the button to wave away from Anna once her greeting is over', () => {
     at(20_000 + 4_000)
     render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla}
         serverClockOffset={0}
@@ -396,7 +406,7 @@ describe('the greeting after the red carpet', () => {
   it('offers no skipping of the greeting to the others', () => {
     at(20_000 + 500)
     render(
-      <RedCarpetIntro
+      <Intro
         pause={greetingPause}
         teams={teamsOfAnnaBenAndCarla}
         serverClockOffset={0}
@@ -414,7 +424,7 @@ describe('the greeting after the red carpet', () => {
       teamsOfAnnaBenAndCarla[1],
     ]
     render(
-      <RedCarpetIntro
+      <Intro
         pause={{
           ...greetingPause,
           introEndsAt: GREETING_START + 2 * 4_000,
@@ -429,5 +439,64 @@ describe('the greeting after the red carpet', () => {
     )
 
     expect(within(screen.getByTestId('name-band')).getByText('Carla')).toBeInTheDocument()
+  })
+
+  describe('the way to the desks', () => {
+    const intro = (changes: Partial<ComponentProps<typeof Intro>> = {}) => (
+      <Intro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        {...changes}
+      />
+    )
+
+    it('leads everyone from the sofas to the desks once the greeting is over', () => {
+      at(20_000 + 12_000)
+      const { rerender } = render(intro())
+      expect(screen.queryByTestId('way-to-the-desks')).not.toBeInTheDocument()
+
+      rerender(intro({ pause: null }))
+
+      expect(screen.queryByTestId('greeting-scene')).not.toBeInTheDocument()
+      expect(screen.getByTestId('way-to-the-desks')).toHaveTextContent('Auf geht’s an die Pulte!')
+      act(() => vi.advanceTimersByTime(WAY_BACK_MILLIS))
+      expect(screen.queryByTestId('way-to-the-desks')).not.toBeInTheDocument()
+    })
+
+    it('is left out when the room admin skips the red carpet', () => {
+      at(5_000)
+      const { rerender } = render(intro())
+      rerender(intro({ pause: null }))
+      expect(screen.queryByTestId('way-to-the-desks')).not.toBeInTheDocument()
+    })
+
+    it('is over at once when the first round begins or the evening is paused', () => {
+      at(20_000 + 12_000)
+      const { rerender } = render(intro())
+      rerender(intro({ pause: null }))
+      rerender(intro({ pause: null, phase: 'ROUND' }))
+      expect(screen.queryByTestId('way-to-the-desks')).not.toBeInTheDocument()
+
+      rerender(intro({ pause: { ...greetingPause, intro: false } }))
+      expect(screen.queryByTestId('way-to-the-desks')).not.toBeInTheDocument()
+    })
+
+    it('does not show for those who come later or see no movement', () => {
+      at(20_000 + 12_000)
+      const { unmount } = render(intro({ pause: null }))
+      expect(screen.queryByTestId('way-to-the-desks')).not.toBeInTheDocument()
+      unmount()
+
+      vi.stubGlobal('matchMedia', () => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }))
+      const calm = render(intro())
+      calm.rerender(intro({ pause: null }))
+      expect(screen.queryByTestId('way-to-the-desks')).not.toBeInTheDocument()
+      vi.unstubAllGlobals()
+    })
   })
 })

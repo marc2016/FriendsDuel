@@ -401,10 +401,8 @@ function ScreenOfTheMoment({
                 onSkip={!watchedCode && viewerIn(room)?.admin ? interventions.onResume : undefined}
               />
               <RedCarpetIntro
-                pause={room.match?.pause}
-                teams={room.teams}
+                room={room}
                 serverClockOffset={serverClockOffset}
-                advance={room.advance}
                 onSkip={viewer?.admin ? interventions.onResume : undefined}
                 viewerNickname={viewer?.nickname}
                 onWave={() => send({ type: 'wave' })}

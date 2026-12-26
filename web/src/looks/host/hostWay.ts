@@ -18,15 +18,29 @@ export function hostBeside(teams: TeamView[], nickname: string): number | undefi
   return undefined
 }
 
-/** Where the host is on the way from one guest to the next, started at `startedAt` seconds. */
-export function hostOnTheWay(from: number, to: number, startedAt: number, now: number) {
-  const share = Math.min(1, Math.max(0, (now - startedAt) / HOST_WALK_SECONDS))
+/**
+ * Where the host is on the way from one guest to the next, started at `startedAt` seconds and
+ * `lasting` as many.
+ */
+export function hostOnTheWay(
+  from: number,
+  to: number,
+  startedAt: number,
+  now: number,
+  lasting = HOST_WALK_SECONDS,
+) {
+  const share = Math.min(1, Math.max(0, (now - startedAt) / lasting))
   return { x: Math.round(from + (to - from) * share), walking: share < 1 && from !== to }
 }
 
 /** On which side of the host the speech bubble has more room, and where it begins, in percent. */
-export function bubbleBeside(host: number, view: BreakView): { left: string } | { right: string } {
-  const share = ((host - view.shots.talk.x) / view.width) * 100
+export function bubbleBeside(
+  host: number,
+  view: BreakView,
+  /** The part of the picture that a close-up shows; without one, all of it. */
+  { left, zoom }: { left: number; zoom: number } = { left: 0, zoom: 1 },
+): { left: string } | { right: string } {
+  const share = ((host - view.shots.talk.x) / view.width - left) * zoom * 100
   const gap = 4.5
   return share < 50 ? { left: `${share + gap}%` } : { right: `${100 - share + gap}%` }
 }

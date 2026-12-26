@@ -6,3 +6,6 @@ export const pointsOfBothTeams = (points: Partial<Record<Team, number>>) =>
   (Object.keys(TEAM_NAMES) as Team[])
     .map((team) => `${TEAM_NAMES[team]} ${points[team] ?? 0}`)
     .join(' · ')
+
+/** Whom somebody voted for. */
+export const asVote = (suspect: string) => `für ${suspect}`

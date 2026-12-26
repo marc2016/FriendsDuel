@@ -1,6 +1,7 @@
 package de.friendsduel.account;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.ArtificialTime;
@@ -82,22 +83,25 @@ class AccountsTest {
 
   @Test
   void aUsernameWithSpacesAroundItDoesNotCountAsAFailedSignIn() {
-    var failedSignIns = new AtomicInteger();
-    AccountSignInGuard countingFailures =
-        new AccountSignInGuard(time) {
-          @Override
-          void failed(String origin) {
-            failedSignIns.incrementAndGet();
-            super.failed(origin);
-          }
-        };
-    var accountsCountingFailures =
-        new Accounts(store, countingFailures, new BCryptPasswordEncoder(4), time);
-    accountsCountingFailures.register("tester1", "geheim12");
+    accounts.register("tester1", "geheim12");
 
-    accountsCountingFailures.signIn(ORIGIN, " tester1 ", "geheim12");
+    for (int attempt = 0; attempt < 12; attempt++) {
+      assertThatCode(() -> accounts.signIn(ORIGIN, " tester1 ", "geheim12"))
+          .doesNotThrowAnyException();
+    }
+  }
 
-    assertThat(failedSignIns).hasValue(0);
+  @Test
+  void guessingThePasswordWhileSignedInMakesTheAccountWait() {
+    Account marc = accounts.register("marc_l", "geheim12");
+    for (int attempt = 0; attempt < 10; attempt++) {
+      assertThatThrownBy(() -> accounts.requirePassword(marc, "falsch12"))
+          .hasMessage("Das Passwort stimmt nicht.");
+    }
+
+    assertThatThrownBy(() -> accounts.changePassword(marc, "geheim12", "neues-pw9"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Zu viele Fehlversuche. Versuche es in 30 Sekunden noch einmal.");
   }
 
   @Test

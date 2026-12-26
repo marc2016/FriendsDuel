@@ -22,6 +22,27 @@ class SpectatorAcceptanceTest {
   @LocalServerPort private int port;
 
   @Test
+  void thePlayersAreToldHowManyDevicesWatchTheirRoom() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var television = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+
+      television.watchRoom(code);
+      assertThat(anna.nextSpectatorCount()).isEqualTo(1);
+      try (var secondScreen = BrowserConnection.open(port);
+          var ben = BrowserConnection.open(port)) {
+        secondScreen.watchRoom(code);
+        assertThat(anna.nextSpectatorCount()).isEqualTo(2);
+
+        ben.joinRoom(code, "Ben", "BLUE");
+        assertThat(ben.nextSpectatorCount()).isEqualTo(2);
+      }
+
+      assertThat(anna.nextSpectatorCount()).isEqualTo(1);
+    }
+  }
+
+  @Test
   void aScreenWatchingARoomOfFourPlayersShowsTheRoomAndTheRoomStillHasFourPlayers()
       throws Exception {
     List<BrowserConnection> players = new ArrayList<>();
@@ -72,6 +93,30 @@ class SpectatorAcceptanceTest {
       assertThat(changedOnFirstScreen.get("playlist")).hasSize(1);
       assertThat(withoutServerTime(secondScreen.nextView()))
           .isEqualTo(withoutServerTime(changedOnFirstScreen));
+    } finally {
+      closeAll(players);
+    }
+  }
+
+  @Test
+  void thePlayersAreToldWhetherAScreenIsWatchingTheirRoom() throws Exception {
+    List<BrowserConnection> players = new ArrayList<>();
+    BrowserConnection firstScreen = BrowserConnection.open(port);
+    BrowserConnection secondScreen = BrowserConnection.open(port);
+    try {
+      String code = roomWithPlayers(1, players);
+      BrowserConnection anna = players.getFirst();
+
+      assertThat(firstScreen.watchRoom(code).get("watched").asBoolean()).isTrue();
+      assertThat(anna.nextView().get("watched").asBoolean()).isTrue();
+
+      secondScreen.watchRoom(code);
+      firstScreen.close();
+      anna.addTestRound(10);
+      assertThat(anna.nextView().get("watched").asBoolean()).isTrue();
+
+      secondScreen.close();
+      assertThat(anna.nextView().get("watched").asBoolean()).isFalse();
     } finally {
       closeAll(players);
     }

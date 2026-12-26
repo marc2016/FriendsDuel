@@ -10,7 +10,8 @@ export type PhonePage = {
 
 /**
  * Parts of a game that together are too long for a phone, one at a time (issue 287): the player
- * turns the pages with two buttons instead of scrolling.
+ * turns the pages with two buttons instead of scrolling. Where even a large screen is too small, as
+ * for the words of ten players (issue 225), it has the pages as well.
  */
 export function PhonePages({ label, pages }: { label: string; pages: PhonePage[] }) {
   const [turned, turnTo] = useState(0)

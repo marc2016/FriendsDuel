@@ -15,12 +15,33 @@ const MOUTH = '#7a2a3a'
 const MICROPHONE = '#3a3050'
 const MICROPHONE_GRILLE = '#9a92c0'
 
-function layer(testId: string, fill: string, rectangles: [number, number, number, number][]) {
+type Box = [number, number, number, number]
+
+const ARMS_WITH_THE_MICROPHONE: Box[] = [
+  [2, 20, 4, 12],
+  [26, 16, 4, 12],
+]
+const ARMS_AT_THE_TROPHY: Box[] = [
+  [2, 20, 4, 13],
+  [26, 20, 4, 13],
+]
+
+/** Where the rim of the trophy is while the host holds it. */
+export const HELD_TROPHY = { x: 16, y: 18 }
+
+/** The hands of the host around the base of the trophy, in front of it. */
+export const HANDS_AT_THE_TROPHY = layer('host-hands', SKIN, [
+  [3, 32, 8, 4],
+  [21, 32, 8, 4],
+])
+
+function layer(testId: string, fill: string, rectangles: Box[]) {
   const runs: Run[] = rectangles.map(([x, y, width, height]) => ({ x, y, width, height, fill }))
   return { testId, runs }
 }
 
-export function hostFigure(): DrawnLayer[] {
+/** The host, with the microphone up or, to hold the trophy, with both hands in front of him. */
+export function hostFigure(withTrophy = false): DrawnLayer[] {
   return [
     layer('host-hair', HAIR, [[8, 0, 16, 8]]),
     layer('host-head', SKIN, [[8, 8, 16, 12]]),
@@ -39,8 +60,7 @@ export function hostFigure(): DrawnLayer[] {
     ]),
     layer('host-suit', SUIT, [
       [6, 20, 20, 14],
-      [2, 20, 4, 12],
-      [26, 16, 4, 12],
+      ...(withTrophy ? ARMS_AT_THE_TROPHY : ARMS_WITH_THE_MICROPHONE),
     ]),
     layer('host-suit-edge', SUIT_EDGE, [
       [6, 20, 2, 14],
@@ -51,11 +71,15 @@ export function hostFigure(): DrawnLayer[] {
       [14, 20, 4, 2],
       [12, 22, 8, 2],
     ]),
-    layer('host-hands', SKIN, [
-      [2, 32, 4, 2],
-      [26, 12, 4, 4],
-    ]),
-    layer('host-microphone', MICROPHONE, [[26, 6, 4, 6]]),
-    layer('host-microphone-grille', MICROPHONE_GRILLE, [[26, 4, 4, 2]]),
+    ...(withTrophy
+      ? []
+      : [
+          layer('host-hands', SKIN, [
+            [2, 32, 4, 2],
+            [26, 12, 4, 4],
+          ]),
+          layer('host-microphone', MICROPHONE, [[26, 6, 4, 6]]),
+          layer('host-microphone-grille', MICROPHONE_GRILLE, [[26, 4, 4, 2]]),
+        ]),
   ]
 }

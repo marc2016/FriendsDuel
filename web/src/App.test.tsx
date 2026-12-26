@@ -9,6 +9,7 @@ import type {
   RoomView,
   ServerMessageUnion,
 } from '@/generated/messages'
+import { readOwnLookAnew } from '@/looks/ownLook'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
 import { buildFigure, openFigureDialog } from './test/figureDialog'
@@ -25,6 +26,7 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
+  watched: false,
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
@@ -233,6 +235,7 @@ const GREETING_OF_ANNA_SEEN_BY_ANNA: RoomView = seenBy(
         missingTeams: [],
         forMissingTeam: false,
         intro: true,
+        reading: false,
         standings: false,
         introEndsAt: SERVER_TIME + 7_000,
         greetingStartsAt: SERVER_TIME - 1_000,
@@ -351,6 +354,7 @@ describe('App', () => {
         phase: 'LOBBY',
         serverTime: 0,
         maxPlayers: 12,
+        watched: false,
         look: 'pixel',
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
@@ -1898,6 +1902,7 @@ describe('App', () => {
                 missingTeams: [],
                 forMissingTeam: false,
                 intro: false,
+                reading: false,
                 standings: false,
                 introEndsAt: null,
                 greetingStartsAt: null,
@@ -2851,6 +2856,7 @@ describe('App', () => {
 
 describe('look of the screens', () => {
   beforeEach(() => {
+    readOwnLookAnew()
     vi.stubGlobal('WebSocket', FakeWebSocket)
   })
 
@@ -2956,7 +2962,7 @@ describe('look of the screens', () => {
     expect(shownLook()).toBe('pixel')
   })
 
-  it('keeps no look of its own and waits after a reload for the look the room sends', () => {
+  it('keeps no look by itself and waits after a reload for the look the room sends', () => {
     const firstVisit = render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
     act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'pixel' }))
@@ -2989,13 +2995,76 @@ describe('look of the screens', () => {
     expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-backdrop', 'animated')
   })
 
-  it('gives a player without the role room admin no way to choose a look of their own', () => {
+  it('gives a player without the role room admin no way to choose the look of the room', () => {
     render(<App />)
 
     act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))
 
     expect(screen.queryByRole('button', { name: 'Admin-Menü' })).not.toBeInTheDocument()
     expect(screen.queryByRole('radio', { name: 'Pixel' })).not.toBeInTheDocument()
+    expect(shownLook()).toBe('animated')
+  })
+
+  it('lets a player choose the look of the own device on the start page and keeps it in a room with another look', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Look' }), 'Trickfilm')
+    expect(shownLook()).toBe('animated')
+    expect(screen.queryByRole('checkbox', { name: 'CRT-Filter' })).not.toBeInTheDocument()
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'pixel' }))
+    expect(shownLook()).toBe('animated')
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'pixel' }))
+    expect(shownLook()).toBe('animated')
+    expect(FakeWebSocket.latest.sent).toEqual([])
+  })
+
+  it('changes the look of the own device in the dialog Konto, also back to the look of the room', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))
+
+    await user.click(inMenu('Konto'))
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Look' }), 'Pixel')
+    expect(shownLook()).toBe('pixel')
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Look' }), 'Wie im Raum')
+    expect(shownLook()).toBe('animated')
+  })
+
+  it('tells the room admin when the own device does not follow the look of the room', async () => {
+    window.localStorage.setItem('friendsduel.look', 'pixel')
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
+
+    await user.click(inMenu('Einstellungen'))
+
+    expect(screen.getByText(/Dein Gerät zeigt weiter Pixel/)).toBeInTheDocument()
+  })
+
+  it('keeps the look of the room in the spectator view, whatever the device chose', () => {
+    window.localStorage.setItem('friendsduel.look', 'pixel')
+    window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody'),
+        look: 'animated',
+      }),
+    )
+
+    expect(shownLook()).toBe('animated')
+  })
+
+  it.each(['/profil', '/bestenliste'])('shows %s in the look of the device', (address) => {
+    window.localStorage.setItem('friendsduel.look', 'animated')
+    window.history.replaceState(null, '', address)
+    render(<App />)
+
     expect(shownLook()).toBe('animated')
   })
 
@@ -3006,7 +3075,8 @@ describe('look of the screens', () => {
     expect(shownLook()).toBe('pixel')
   })
 
-  it('shows the admin area in Pixel', () => {
+  it('shows the admin area in Pixel, whatever the device chose', () => {
+    window.localStorage.setItem('friendsduel.look', 'animated')
     window.history.replaceState(null, '', '/admin')
     render(<App />)
 

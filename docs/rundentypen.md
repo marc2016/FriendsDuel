@@ -95,6 +95,14 @@ Will ein Rundentyp ohne Aktion eines Spielers weiterschalten, etwa nach 3 Sekund
 
 Die Plattform behandelt den Weckzeitpunkt wie das Ende eines Zeitlimits: Sie verschiebt ihn um die Dauer des Anhaltens, schickt im angehaltenen Spiel nichts und plant nach dem Fortsetzen und nach einem Neustart neu. Anders als ein Zeitlimit steht er in keiner Sicht: Restzeit und Zeitbalken zeigen weiter nur `timeLimit`. Sind Weckzeitpunkt und Ende des Zeitlimits zugleich fällig, kommt `WakeUp` zuerst und dann `TimeUp`. Ist die Runde zu Ende, verfällt der Weckzeitpunkt. Die Testrunde braucht keinen und lässt die Vorgabe stehen; `WakeUp` lässt ihren Zustand unverändert.
 
+### Lesezeit, Spannung und Zwischenstand
+
+Damit alle mitkommen, nimmt sich die Show um jede Frage herum Zeit. Die Längen stehen in `ShowPace` und gelten für alle Spiele.
+
+- **Lesezeit:** Nennt der Rundentyp in `questionStartsAt(state)`, wann die aktuelle Frage erschienen ist, hält die Plattform die Runde dort für 4 Sekunden an: Die Frage steht da, die Zeit läuft noch nicht, Eingaben werden abgelehnt. Spiele mit eigener Einleitung oder ohne Frage zum Lesen lassen die Methode weg.
+- **Zwischenstand:** Nennt er in `resultEndsAt(state)`, wann die Auflösung endet, bleibt die Show dort 5 Sekunden beim Punktestand oder, wenn der Raum-Admin weiterführt, bis zu seinem „Weiter“. Heißt das Feld für die Punkte der Runde im Inhalt `roundPoints`, zählt die Oberfläche sie zum Punktestand dazu.
+- **Spannung:** Erscheinen die Antworten sonst alle auf einmal, bekommt der Rundentyp vor der Auflösung eine eigene Phase der Länge `ShowPace.suspenseFor(Antworten)` und schickt eine `SuspenseView` mit. `UncoveredAnswers` deckt sie auf Fernseher und Handy einzeln auf. Punkte und Effekte kommen erst mit der Auflösung.
+
 ### Signalzeitpunkt und Zeitabgleich
 
 Soll auf allen Geräten im selben Moment etwas erscheinen, ohne dass der Server in diesem Moment eine Nachricht schickt, etwa das Signal der Reaktionsrunde, nennt ein Rundentyp den Zeitpunkt in `signalAt(state)`, in der Zeit der Runde; die Vorgabe ist „nie“. Die Plattform verschiebt ihn bei Pausen und nach einem Neustart wie ein Zeitlimit, rechnet ihn in Serverzeit um und gibt ihn als `signalAt` im `RoundView` an alle Geräte, Handys wie Zuschaueransichten; im angehaltenen Spiel steht dort `null`. Anders als ein Zeitlimit zeigt der Rahmen ihn nirgends an. Wer ihn aus den Nachrichten liest, weiß, wann das Signal kommt; ein Rundentyp, für den das ein Geheimnis wäre, das Betrug verhindern soll, kann ihn nicht nutzen.
@@ -316,6 +324,8 @@ Erlaubt ist nur Grafik: kein `<text>`, `<image>`, `<script>` oder `<foreignObjec
 
 Der Bau schlägt fehl, wenn ein registrierter Rundentyp, auch ein ausgeschalteter, keine gültige `presentation()` oder kein Motiv hat (`EveryGameIsPresentedAcceptanceTest` im Server liest dafür `web/src/rounds/<id>/cover/`), und wenn ein Motiv die Regeln verletzt (`web/src/rounds/covers.test.ts`).
 
+Jedes Spiel hat auch eine gesprochene Ansage: ein Eintrag in `SPOKEN_GAMES` (`web/src/sound/hostLines.ts`) und dazu die Aufnahme `web/public/sounds/host/game-<id>.mp3`, die `scripts/host-voice/generate.mjs` mit einem Gemini-Schlüssel erzeugt. `hostLines.test.ts` schlägt fehl, solange eins von beiden fehlt.
+
 Jedes Spiel hat außerdem ein eigenes Icon: `web/src/rounds/<id>/icon.svg`, ein 16 × 16-Pixel-Raster aus `<rect>`-Quadraten (`viewBox="0 0 16 16"`, `shape-rendering="crispEdges"`, nur Farben der Pixel-Palette). `components/GameIcon.tsx` zeigt es neben dem Namen, in der Playlist, in der Spielebibliothek und in der Rundenpause, immer in ganzen Vielfachen (16, 32, 64 oder 128 px). `web/src/rounds/icons.test.ts` schlägt fehl, wenn ein Rundentyp aus `ROUND_TYPE_BLOCKS` kein Icon hat oder ein Icon andere Elemente enthält. Für den Look Trickfilm kommt eine weiche Zeichnung dazu: `web/src/looks/softIcons/<id>.svg` (`viewBox="0 0 64 64"`, flache Farben ohne Text und Verweise); Licht und Schatten legt `looks/softIcon.ts` darüber, und `looks/SoftCover.tsx` baut daraus auch das Cover. `components/softPictures.test.tsx` prüft, dass jedes Spiel eine hat.
 
 ### Die Fernseher-Ansicht
@@ -344,6 +354,7 @@ Mit `taskPanel` zeigt ein Rundentyp auch den Spielern die Bühne: die Wand mit d
 - `finished` sagt, wer fertig ist, und schaltet die Lampen an den Pulten. `null` lässt die Teams beiseitetreten, wenn die Wand ihren Platz braucht. `undefined` heißt keine Lampen: Das Lichtband nennt dann, wer am Zug ist.
 - `figures` legt am PC Sprechblasen über die Köpfe, etwa den Tipp oder den Fortschritt eines Spielers (`says`), und macht Ausgeschiedene grau (`out`). Für längere Texte vorher mit `roomAboveHeads` prüfen, ob über den Köpfen Platz ist; das gilt bis vier Spieler je Team. Auf dem Handy gibt es keine Sprechblasen, dort sagt es die `PhoneView` selbst.
 - `ownAnswerField` sagt, dass die Knöpfe des Rundentyps selbst ein Feld für `ANSWER` mitbringen. Die Plattform zeigt dann keins.
+- `onTelevision` sagt, wann die `PhoneView` weglässt, was auch der Fernseher zeigt, etwa die Frage oder das Bild. Schaut eine Zuschaueransicht zu, ist das Handy dann nur das Pult mit Eingabe und Knöpfen; die `PhoneView` fragt dafür `useOnTelevision()`. Was nur dieser Spieler sehen darf, etwa die eigene Antwort, bleibt stehen. „Auch hier zeigen“ holt alles zurück. Ohne `onTelevision` zeigt das Handy immer die ganze Wand, so bei Spielen mit eigenem Feld.
 - `Choices` sind die Knöpfe und Felder, die am PC in der Leiste am unteren Rand stehen. Auf dem Handy zeigt die `PhoneView` dieselbe Komponente selbst, solange `useWideScreen()` falsch ist.
 
 Mit `taskPanel.camera: 'close'` stehen die Teams am PC links und rechts der Wand, für Spiele mit Spielfeld oder Bild. Das Handy zeigt dann nur ihre Punkte. Die `PhoneView` bekommt dafür diese Helfer:

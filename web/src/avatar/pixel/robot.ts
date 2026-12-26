@@ -5,6 +5,9 @@ import { shadowMask } from './bodyMasks'
 // The figure of a bot: a small robot with antenna and visor, only rectangles like every figure.
 // Its antenna tip and chest panel take the colour of its team. Roles: 1 metal, 2 joints and
 // darker metal, 3 visor, 4 eyes, K team colour.
+/** Arms that lift something are drawn last, so that the hands lie over it. */
+export const LIFTING_ARM = 'avatar-lifting-arm'
+
 type RobotLayer = { testId: string; pixels: Pixel[] }
 
 // Antenna parts are too thin for an automatic outline, so they name theirs.
@@ -22,6 +25,9 @@ const LEFT_HAND_HANGING = rectangle(5, 33, 4, 2, '1')
 const LEFT_ARM_RAISED = rectangle(5, 12, 3, 10, '2')
 const LEFT_HAND_RAISED = rectangle(4, 10, 4, 2, '1')
 
+const LEFT_ARM_LIFTING = rectangle(5, 3, 3, 19, '2')
+const LEFT_HAND_LIFTING = rectangle(4, 0, 7, 4, '1')
+
 const EYES: Record<AvatarMood, Mask> = {
   idle: { x: 12, y: 11, rows: ['44....44', '44....44'] },
   happy: { x: 12, y: 11, rows: ['.44..44.', '4..44..4'] },
@@ -33,20 +39,22 @@ function both(mask: Mask) {
   return [mask, mirrored(mask)]
 }
 
-export function robotLayers(mood: AvatarMood): RobotLayer[] {
+export function robotLayers(mood: AvatarMood, lifting = false): RobotLayer[] {
   const happy = mood === 'happy'
   const arms = happy
     ? [...both(LEFT_ARM_RAISED), ...both(LEFT_HAND_RAISED)]
     : [...both(LEFT_ARM_HANGING), ...both(LEFT_HAND_HANGING)]
+  const lifted = lifting ? [...both(LEFT_ARM_LIFTING), ...both(LEFT_HAND_LIFTING)] : []
   return [
     { testId: 'avatar-shadow', pixels: pixelsOf(shadowMask(14)) },
     { testId: 'avatar-antenna', pixels: [...pixelsOf(ANTENNA_STEM), ...pixelsOf(ANTENNA_TIP)] },
     ...both(LEFT_LEG).map((leg) => ({ testId: 'avatar-foot', pixels: solid(leg) })),
-    ...arms.map((arm) => ({ testId: 'avatar-arm', pixels: solid(arm) })),
+    ...(lifting ? [] : arms).map((arm) => ({ testId: 'avatar-arm', pixels: solid(arm) })),
     { testId: 'avatar-body', pixels: solid(BODY) },
     { testId: 'avatar-chest', pixels: [...solid(CHEST), ...pixelsOf(BOLTS)] },
     { testId: 'avatar-neck', pixels: solid(NECK) },
     { testId: 'avatar-head', pixels: solid(HEAD) },
     { testId: 'avatar-face', pixels: [...solid(VISOR), ...pixelsOf(EYES[mood])] },
+    ...lifted.map((arm) => ({ testId: LIFTING_ARM, pixels: solid(arm) })),
   ]
 }

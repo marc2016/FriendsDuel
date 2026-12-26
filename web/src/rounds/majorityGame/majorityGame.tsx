@@ -28,6 +28,10 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
 }
 
 const taskPanel: TaskPanel = {
+  onTelevision: (content) => {
+    const { questionCount, reveal } = content as MajorityGameView
+    return questionCount > 0 && !reveal
+  },
   progress: (content) => {
     const { questionNumber, questionCount } = content as MajorityGameView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`

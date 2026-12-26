@@ -106,6 +106,10 @@ public class RoomRegistry implements AutoCloseable {
     return roomsByCode.containsKey(code);
   }
 
+  public int count() {
+    return roomsByCode.size();
+  }
+
   public Collection<Room> all() {
     return List.copyOf(roomsByCode.values());
   }

@@ -144,14 +144,14 @@
   box-shadow: var(--furniture-shadow);
 }
 
-/* Fredoka is wider than the terminal typeface the result was measured with: the word of a draw
+/* Fredoka is wider than the terminal typeface the result was measured with: the result
    stays in one line and inside the wall. */
 [data-look='animated'] .ceremony-winner {
   overflow-wrap: normal;
 }
 
 @media (width >= theme(--breakpoint-lg)) {
-  [data-look='animated'] .spectator-view .ceremony:not([data-winner]) .ceremony-winner {
+  [data-look='animated'] .spectator-view .ceremony .ceremony-winner {
     font-size: clamp(2.5rem, 4vw, 5rem);
   }
 }

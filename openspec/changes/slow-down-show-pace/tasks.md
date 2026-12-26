@@ -2,19 +2,23 @@
 
 ## 1. Gemeinsame Längen
 
-- [ ] 1.1 `ShowPace` mit Lesezeit 4 s, Spannung 6 s, Zwischenstand 5 s, für Tests einstellbar
+- [x] 1.1 `ShowPace` mit Lesezeit 4 s, Spannung 6 s, Zwischenstand 5 s, für Tests einstellbar
 
-## 2. Rundentypen
+## 2. Plattform
 
-- [ ] 2.1 Test und Umsetzung: Schätzduell mit Lesezeit, Spannung und Zwischenstand; Antwort in der Lesezeit abgelehnt
-- [ ] 2.2 Mehrheit gewinnt und Stadt, Land, Fluss mit Lesezeit, Spannung und Zwischenstand
-- [ ] 2.3 Umfragebrett, Filmplakate, Wer bin ich? und Undercover mit Lesezeit und Zwischenstand, Undercover-Abstimmung mit Spannung
-- [ ] 2.4 Anhalten in jedem Abschnitt (Server-Tests)
+- [x] 2.1 Lesezeit bei jeder neuen Frage, Antwort in der Lesezeit abgelehnt
+- [x] 2.2 Zwischenstand mit Ende, wenn die Show automatisch weitergeht
+- [x] 2.3 Anhalten, Überspringen, fehlendes Team und Neustart in beiden Abschnitten
 
-## 3. Oberfläche
+## 3. Rundentypen
 
-- [ ] 3.1 Lesezeit, einzelnes Aufdecken und Zwischenstand in allen Spielansichten, Handy-Hinweis während der Lesezeit
+- [x] 3.1 Lesezeit für Schätzduell, Mehrheit gewinnt, Bluffen, Wo liegt das?, Ländersache und Stadt, Land, Fluss; Umfragebrett mit 4 s Einleitung
+- [x] 3.2 Spannung für Schätzduell, Mehrheit gewinnt und die Undercover-Abstimmung
 
-## 4. Abschluss
+## 4. Oberfläche
 
-- [ ] 4.1 Browser-Tests mit kurzen Längen grün; Zeitleiste und Screenshots in den Pull Request
+- [x] 4.1 Lesezeit mit Hinweis am Handy, einzelnes Aufdecken und Zwischenstand auf Fernseher, PC und Handy
+
+## 5. Abschluss
+
+- [x] 5.1 Dokumentation und Screenshots im Pull Request

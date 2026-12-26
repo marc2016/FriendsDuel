@@ -3,6 +3,7 @@ import { GameCover } from '@/components/GameCover'
 import { GameFilterBar } from '@/components/GameFilterBar'
 import { LevelBadge } from '@/components/LevelBadge'
 import { LibraryLink } from '@/components/LibraryLink'
+import { MusicSwitch } from '@/components/MusicSwitch'
 import { Stage } from '@/components/Stage'
 import type { CatalogGame, SoloPlay } from '@/generated/messages'
 import { FOOTER_LINK } from '@/lib/footerLink'
@@ -40,7 +41,8 @@ export function GameLibraryPage({
 
   return (
     <Stage>
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 py-8 md:max-w-7xl md:px-8">
+      <MusicSwitch className="absolute top-3 right-3 z-10" />
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 py-8 max-md:pt-16 md:max-w-7xl md:px-8">
         <header className="flex flex-col items-center gap-2 text-center">
           <h1 className="font-display text-4xl tracking-wide uppercase md:text-5xl">
             Spielebibliothek
@@ -54,8 +56,10 @@ export function GameLibraryPage({
             {notice}
           </p>
         )}
-        {games === undefined && <p className="text-center">Spiele werden geladen …</p>}
-        {games?.length === 0 && <p className="text-center">Gerade ist kein Spiel verfügbar.</p>}
+        {games === undefined && <p className="stage-caption mx-auto">Spiele werden geladen …</p>}
+        {games?.length === 0 && (
+          <p className="stage-caption mx-auto">Gerade ist kein Spiel verfügbar.</p>
+        )}
         {games && games.length > 0 && (
           <GameFilterBar
             filter={filter}

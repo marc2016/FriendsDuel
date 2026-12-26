@@ -57,7 +57,7 @@ describe('strongestReaction', () => {
         { id: 2, moment: { type: 'scoreChanged', team: 'RED', points: 10 } },
         { id: 3, moment: effectOf('surveyBoard', { type: 'struck', team: 'RED', count: 1 }) },
       ]),
-    ).toEqual({ id: 1, reaction: 'finale' })
+    ).toEqual({ id: 1, reaction: 'finale', delayMillis: 3_000 })
   })
 
   it('is nothing without a moment to react to', () => {

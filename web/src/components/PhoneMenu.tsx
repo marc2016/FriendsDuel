@@ -1,5 +1,6 @@
 import { Dialog } from 'radix-ui'
 import { createContext, useContext, useState, type ComponentProps, type ReactNode } from 'react'
+import { SpectatorCount } from '@/components/SpectatorCount'
 import { PixelIcon } from '@/components/settings/PixelIcon'
 import { Button } from '@/components/ui/button'
 
@@ -52,6 +53,7 @@ export function PhoneMenu({ kind, children }: PhoneMenuProps) {
               </Button>
             </Dialog.Close>
           </header>
+          <SpectatorCount inWords />
           <CloseMenu value={() => setOpen(false)}>{children}</CloseMenu>
         </Dialog.Content>
       </Dialog.Portal>

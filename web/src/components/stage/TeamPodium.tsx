@@ -109,6 +109,8 @@ type TeamPodiumProps = {
   stacked?: boolean
   /** Places at the desk that wait for a player, shown as silhouettes. */
   freeSeats?: number
+  /** The place of the player who lifts the trophy of the evening. */
+  trophyAt?: number
 }
 
 export function TeamPodium({
@@ -122,6 +124,7 @@ export function TeamPodium({
   notes,
   stacked = false,
   freeSeats = 0,
+  trophyAt,
 }: TeamPodiumProps) {
   const seats = team.players.length + freeSeats
   const inTwoRows = Math.min(Math.max(Math.ceil(seats / 2), SIZES[size].least), SIZES[size].most)
@@ -171,6 +174,7 @@ export function TeamPodium({
             done={finished?.[player.nickname]}
             note={notes && (notes[player.nickname] ?? {})}
             walksIn={size === 'desk'}
+            trophy={place === trophyAt}
           />
         ))}
         {Array.from({ length: freeSeats }, (_, place) => (
@@ -232,6 +236,7 @@ type PodiumSeatProps = {
   note?: FigureNote
   /** A player who just entered walks to the place from the side of the team. */
   walksIn: boolean
+  trophy: boolean
 }
 
 function PodiumSeat({
@@ -245,11 +250,11 @@ function PodiumSeat({
   done,
   note,
   walksIn,
+  trophy,
 }: PodiumSeatProps) {
   const entered = usePlayerEntered(player.nickname)
   const mood = useAvatarMood(player.nickname, team, outcome)
-  // After a tie nobody jumps for joy, although nobody looks sad either.
-  const cheers = withLamp && mood === 'happy' && outcome !== 'tie'
+  const cheers = withLamp && mood === 'happy'
   return (
     <li
       style={{ '--avatar-bob-delay': `${-place * BOB_STEP_SECONDS}s` } as CSSProperties}
@@ -281,6 +286,7 @@ function PodiumSeat({
           name={player.nickname}
           mood={mood}
           motion={entered ? 'jump' : cheers ? 'cheer' : 'idle'}
+          trophy={trophy}
         />
       </div>
       <div className="podium-seat-front relative flex w-full flex-1 flex-col items-center gap-0.5">

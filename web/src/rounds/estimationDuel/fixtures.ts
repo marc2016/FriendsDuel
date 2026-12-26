@@ -14,6 +14,7 @@ export const HAMBURG: EstimationDuelView = {
   estimated: ['Anna', 'Carla'],
   ownEstimate: null,
   roundPoints: { RED: 10, BLUE: 0 },
+  suspense: null,
   reveal: null,
 }
 

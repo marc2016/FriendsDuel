@@ -16,4 +16,11 @@ describe('the show host', () => {
     }
     expect(Math.max(...runs.map(({ y, height }) => y + height))).toBe(GRID_HEIGHT)
   })
+
+  it('puts the microphone away to hold the trophy with both hands', () => {
+    const layers = hostFigure(true).map((layer) => layer.testId)
+
+    expect(layers).not.toContain('host-microphone')
+    expect(layers).not.toContain('host-hands')
+  })
 })

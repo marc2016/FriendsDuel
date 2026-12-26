@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { AnswerField } from '@/components/AnswerField'
@@ -23,6 +23,7 @@ import { NO_CONNECTION } from '@/connection/socket'
 import type { RoomView, RoundAction } from '@/generated/messages'
 import { useFullGameArea } from '@/lib/fullGameArea'
 import { spotlitIn, whoIsAtTurn } from '@/lib/atTurn'
+import { isPassingMoment, paceText } from '@/lib/showPace'
 import { cn } from '@/lib/utils'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
 import {
@@ -32,6 +33,14 @@ import {
   type Act,
 } from '@/rounds/roundTypes'
 import { useWideScreen } from '@/lib/useWideScreen'
+import { prepareToListen } from '@/speech/recorder'
+import { useSpeechService } from '@/speech/spokenAnswers'
+import { speaksAnswers } from '@/speech/voiceHabit'
+
+// So much of the answer time is left over for writing down a recording.
+const MILLIS_TO_UNDERSTAND = 3000
+// The turn to answer has to follow a buzz this quickly to count as won by it.
+const JUST_BUZZED_MILLIS = 3000
 
 type MatchPageProps = {
   room: RoomView
@@ -83,7 +92,10 @@ export function MatchPage({
     onAct(action, input)
   }
   const sentFromBar = typeof sender === 'object' && sender.inBar === true
+  const buzzedAt = useRef(-Infinity)
   const buzz = () => {
+    buzzedAt.current = performance.now()
+    if (speechService && speaksAnswers()) prepareToListen()
     setSender('buzzer')
     onBuzz()
   }
@@ -94,20 +106,42 @@ export function MatchPage({
   const controlsSending = <T extends Controls>(controls: T) =>
     reportingSends(controls, () => setSender('controls'))
   const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
+  const speechService = useSpeechService(
+    round.number,
+    ROUND_TYPE_BLOCKS[round.roundType]?.spokenAnswers ?? false,
+  )
+  const voice = speechService
+    ? {
+        service: speechService,
+        atOnce: () => performance.now() - buzzedAt.current < JUST_BUZZED_MILLIS,
+        turn: `${round.number} ${round.deadline}`,
+        longestMillis: () =>
+          round.deadline === null
+            ? Infinity
+            : Math.max(
+                1000,
+                round.deadline - (Date.now() + serverClockOffset) - MILLIS_TO_UNDERSTAND,
+              ),
+      }
+    : undefined
   const taskPanel = ROUND_TYPE_BLOCKS[round.roundType]?.taskPanel
   const ownBuzzer = ROUND_TYPE_BLOCKS[round.roundType]?.ownBuzzer ?? false
   const atTurn = match.pause ? null : whoIsAtTurn(room)
-  const timer = round.timeLimitStart !== null && round.deadline !== null && (
-    <RemainingTime
-      timeLimitStart={round.timeLimitStart}
-      deadline={round.deadline}
-      serverClockOffset={serverClockOffset}
-      pausedAt={match.pause?.since}
-      strip={taskPanel !== undefined}
-    />
-  )
+  // While the standings are shown, there is no time left to show.
+  const timer = round.timeLimitStart !== null &&
+    round.deadline !== null &&
+    !match.pause?.standings && (
+      <RemainingTime
+        timeLimitStart={round.timeLimitStart}
+        deadline={round.deadline}
+        serverClockOffset={serverClockOffset}
+        pausedAt={match.pause?.since}
+        strip={taskPanel !== undefined}
+      />
+    )
 
-  const pauseNotice = match.pause && (
+  const pace = paceText(match)
+  const pauseNotice = match.pause && !isPassingMoment(match.pause) && (
     <PauseNotice
       pause={match.pause}
       teams={room.teams}
@@ -132,6 +166,7 @@ export function MatchPage({
         onSubmit={answer}
         problem={problemAt('answerField')}
         unit={taskPanel.unit?.(round.content)}
+        voice={voice}
         large
       />
     </section>
@@ -144,8 +179,14 @@ export function MatchPage({
       data-beside-buttons={viewerIsAdmin || undefined}
     />
   )
-  const taskInput = (taskBuzzer || taskField || ownControls) && (
+  const readingHint = match.pause?.reading && (
+    <p role="status" className={cn('reading-hint', wide && 'studio-bar-input')}>
+      Gleich kannst du antworten
+    </p>
+  )
+  const taskInput = (readingHint || taskBuzzer || taskField || ownControls) && (
     <>
+      {readingHint}
       {taskBuzzer || taskField}
       {ownControls}
     </>
@@ -205,6 +246,7 @@ export function MatchPage({
           problem={platformProblem}
           timer={timer}
           atTurn={atTurn}
+          pace={pace}
           input={!wide && taskInput}
           corner={(!wide || full) && (adminBar || <ReportMenu />)}
         >
@@ -224,7 +266,7 @@ export function MatchPage({
   }
 
   return (
-    <Stage>
+    <Stage still>
       {/* From md on, every screen but a phone: the game on the left, score, turn, input and own team on the
           right, so that a whole round fits without scrolling (#98). The own team stands at the
           bottom of the window in every game, whatever is above it (issue 208). */}
@@ -249,14 +291,14 @@ export function MatchPage({
             {!wide && (adminBar || <ReportMenu />)}
           </span>
         </p>
-        {match.pause && (
+        {pauseNotice && (
           <div className="match-pause md:col-start-1 md:row-start-2">{pauseNotice}</div>
         )}
         <section
           aria-label="Runde"
           className={cn(
             'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-end-6 md:justify-start',
-            match.pause ? 'md:row-start-3' : 'md:row-start-2',
+            pauseNotice ? 'md:row-start-3' : 'md:row-start-2',
           )}
         >
           <RoundPhoneView
@@ -266,9 +308,9 @@ export function MatchPage({
             serverClockOffset={serverClockOffset}
           />
         </section>
-        {(atTurn || timer) && (
+        {(pace || atTurn || timer) && (
           <div className="match-turn flex flex-col gap-2 rounded-lg border bg-card px-4 py-2 md:col-start-2 md:row-start-2">
-            {atTurn && <p className="wrap-anywhere">{atTurn}</p>}
+            {(pace ?? atTurn) && <p className="wrap-anywhere">{pace ?? atTurn}</p>}
             {timer}
           </div>
         )}
@@ -285,6 +327,7 @@ export function MatchPage({
           aria-label="Eingabe"
           className="match-input mt-auto flex justify-center pb-2 md:col-start-2 md:row-start-3 md:mt-0"
         >
+          {readingHint}
           {mayBuzz && <Buzzer team={ownTeam.id} onBuzz={buzz} />}
           {mayAnswer && (
             <AnswerField
@@ -292,6 +335,7 @@ export function MatchPage({
               view={round}
               onSubmit={answer}
               problem={problemAt('answerField')}
+              voice={voice}
             />
           )}
         </section>

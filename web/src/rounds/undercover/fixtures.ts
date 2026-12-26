@@ -25,6 +25,7 @@ export const ON_CLUES: UndercoverView = {
   ownVote: null,
   unmasked: null,
   roundPoints: { RED: 0, BLUE: 0 },
+  suspense: null,
   reveal: null,
 }
 

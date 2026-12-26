@@ -2,9 +2,9 @@ import { Dialog } from 'radix-ui'
 import type { SignedInPlayer } from '@/account/account'
 import { AccountForm } from '@/components/AccountForm'
 import { CrtFilterSetting } from '@/components/settings/CrtFilterSetting'
+import { OwnLookSetting } from '@/components/settings/OwnLookSetting'
 import { Button } from '@/components/ui/button'
 import { DIALOG_PANEL_ON_WIDE_SCREENS } from '@/lib/dialogPanel'
-import { useLook } from '@/looks/lookContext'
 
 type RoomAccountFieldProps = {
   onRegister: (username: string, password: string) => void
@@ -21,7 +21,6 @@ export function RoomAccountField({
   account,
   problem,
 }: RoomAccountFieldProps) {
-  const look = useLook()
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -57,14 +56,13 @@ export function RoomAccountField({
               <AccountForm onRegister={onRegister} onSignIn={onSignIn} problem={problem} />
             </>
           )}
-          {look === 'pixel' && (
-            <section
-              aria-label="Bild"
-              className="rounded-lg border bg-card p-5 text-card-foreground"
-            >
-              <CrtFilterSetting />
-            </section>
-          )}
+          <section
+            aria-label="Bild"
+            className="flex flex-col gap-4 rounded-lg border bg-card p-5 text-card-foreground"
+          >
+            <OwnLookSetting />
+            <CrtFilterSetting />
+          </section>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

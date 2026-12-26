@@ -77,7 +77,10 @@ Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrig
 | `FRIENDSDUEL_INTRO_ENABLED`              | `true`                    | `false` schaltet den Einzug über den roten Teppich vor der ersten Runde ab; der Abend beginnt dann sofort mit Runde 1.                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `FRIENDSDUEL_SHOW_ADVANCE`               | `MANUAL`                  | Wie neue Räume die Show weiterführen: `MANUAL` wartet nach jeder Frage und nach der Begrüßung, bis der Raum-Admin „Weiter“ drückt, `AUTOMATIC` geht von selbst weiter. Der Raum-Admin kann es im Raum-Menü unter „Raum“ jederzeit umstellen.                                                                                                                                                                                                                                                                                   |
 | `FRIENDSDUEL_THINKINGBOTS_DAILYREQUESTS` | `1000`                    | Höchstzahl der Anfragen der KI-Bots an das Sprachmodell pro Tag, siehe [KI-Bots](#ki-bots).                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `FRIENDSDUEL_SPEECH_URL`                 | leer                      | Basisadresse eines eigenen Servers, der gesprochene Antworten versteht, siehe [Antworten per Sprache](#antworten-per-sprache). Dazu gehören `FRIENDSDUEL_SPEECH_MODEL`, `FRIENDSDUEL_SPEECH_API_KEY` und `FRIENDSDUEL_SPEECH_DAILY_RECORDINGS`, siehe [Einstellungen des Betreibers](#einstellungen-des-betreibers).                                                                                                                                                                                                           |
 | `FRIENDSDUEL_PORT`                       | `8000`                    | Port des Rechners, unter dem `web` erreichbar ist                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `FRIENDSDUEL_PROXIES_IN_FRONT`           | `0`                       | Zahl der weiteren Proxys vor `web`, etwa `1` bei einem Proxy für HTTPS, siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen).                                                                                                                                                                                                                                                                                                                                                                                     |
+| `FRIENDSDUEL_LIMITS_…`                   | siehe rechts              | Obergrenzen gegen Überlastung, siehe [Obergrenzen](#obergrenzen).                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `FRIENDSDUEL_VERSION`                    | `latest`                  | Welche Abbilder Compose aus der GitHub-Registry lädt: `latest` ist der neueste Stand von `main`, eine Versionsnummer wie `1.2.0` oder `1.2` hält den Betrieb auf einer Version fest.                                                                                                                                                                                                                                                                                                                                           |
 | `FRIENDSDUEL_TMDB_API_KEY`               | leer                      | Optionaler Startwert für den API-Schlüssel von TMDB, siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand. Leer oder nicht gesetzt gilt wie kein Schlüssel. Der Startwert wird nicht bei TMDB geprüft.                                                                                                                                                                         |
 
@@ -139,7 +142,7 @@ docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel 
 docker compose start server
 ```
 
-Die Sicherung umfasst auch den Fragenkatalog samt der Angaben, wann welche Frage gestellt wurde, den Katalog von „Wer bin ich?“ samt der Angaben, wann welcher Begriff gespielt wurde, die Lieder des Musikquiz (ohne Hörproben), und die Einstellungen des Admin-Bereichs, darunter einen dort gespeicherten TMDB-Schlüssel im Klartext; eine Sicherung gehört deshalb nicht in fremde Hände. Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr, und Änderungen am Fragenkatalog seit der Sicherung sind verloren. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
+Die Sicherung umfasst auch den Fragenkatalog samt der Angaben, wann welche Frage gestellt wurde, den Katalog von „Wer bin ich?“ samt der Angaben, wann welcher Begriff gespielt wurde, die Lieder des Musikquiz (ohne Hörproben), und die Einstellungen des Admin-Bereichs, darunter einen dort gespeicherten TMDB-Schlüssel im Klartext; eine Sicherung gehört deshalb nicht in fremde Hände. Passwörter, Anmeldungen und die Schlüssel zu den Plätzen stehen darin nur als Hash. Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr, und Änderungen am Fragenkatalog seit der Sicherung sind verloren. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
 
 Eine Sicherung von vor dem Update auf die Version mit Fragenkatalog löscht beim Einspielen nur die Tabellen, die sie selbst enthält. Die Tabellen des Fragenkatalogs bleiben dann zurück, während die Datenbank wieder als Stand ohne Fragenkatalog gilt, und der nächste Start des Servers scheitert beim Anlegen des Katalogs. Deshalb nach dem Einspielen einer solchen Sicherung und vor `docker compose start server` die Tabellen des Katalogs löschen; der Server legt ihn beim Start mit den Startfragen neu an:
 
@@ -159,7 +162,75 @@ Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Server
 docker volume rm friendsduel_data
 ```
 
-Die Sperre nach Fehlanmeldungen im Admin-Bereich trifft im Compose-Betrieb nur das Gerät, das sie ausgelöst hat: `web` hängt die Adresse des Geräts an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, sieht der Server dessen Adresse als die des Geräts, und eine Sperre trifft alle, die über diesen Proxy kommen.
+### Betrieb mit HTTPS
+
+FriendsDuel selbst spricht nur HTTP. Im eigenen WLAN genügt das. Sobald der Server aus dem Internet erreichbar ist, gehört HTTPS davor, sonst gehen Passwörter und das Geheimnis des Admin-Bereichs unverschlüsselt durchs Netz.
+
+**Ohne eigenen Proxy:** `compose.https.yaml` stellt [Caddy](https://caddyserver.com) davor, das sich sein Zertifikat selbst holt und erneuert.
+
+1. Eine Domain auf den Rechner zeigen lassen und die Ports 80 und 443 von außen freigeben.
+2. In `.env` eintragen: `FRIENDSDUEL_DOMAIN=spiel.example.de` und `COMPOSE_FILE=compose.yaml:compose.https.yaml`.
+3. `docker compose up --detach --wait` ausführen und `https://spiel.example.de` öffnen.
+
+`web` ist dann nur noch über Caddy erreichbar, `FRIENDSDUEL_PORT` hat keine Wirkung, und die Zahl der Proxys steht schon richtig. Browser merken sich 30 Tage lang, dass die Domain nur per HTTPS zu öffnen ist.
+
+**Mit eigenem Proxy** (nginx, Traefik, Caddy, ein Tunnel):
+
+- An den Port `FRIENDSDUEL_PORT` weiterleiten, auch die WebSocket-Verbindung unter `/ws`, die ganze Abende offen bleibt.
+- Den Host der Anfrage unverändert weitergeben, sonst lehnt der Server die Spielverbindung ab.
+- `FRIENDSDUEL_PROXIES_IN_FRONT=1` in `.env` setzen (siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen)).
+- Den Port von `web` von außen sperren. Läuft der Proxy auf demselben Rechner, reicht `FRIENDSDUEL_PORT=127.0.0.1:8000`.
+
+Für nginx sieht das so aus:
+
+```
+location / {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 1h;
+}
+```
+
+### Rechte und Speicher der Container
+
+Alle Container laufen mit schreibgeschütztem Dateisystem, ohne Sonderrechte und mit begrenztem Speicher: `server` mit 1,5 GB, `db` mit 1 GB und `web` mit 256 MB. Das sind Obergrenzen, belegt wird meist viel weniger. Schreiben können sie nur in ihr Volume und in flüchtige Verzeichnisse im Arbeitsspeicher. Meldet `docker compose up` auf einem Raspberry Pi, dass der Kernel keine Speichergrenzen unterstützt, läuft alles ohne diese Grenzen.
+
+### Sperre nach Fehlanmeldungen
+
+- **Je Gerät:** Nach 5 falschen Anmeldungen nimmt der Server von dort 5 Minuten lang keine weiteren an. Admin-Bereich und Konten zählen getrennt. Geräte hinter demselben Internetanschluss teilen sich eine Adresse und zählen als eines.
+- **Je Konto:** Nach 10 falschen Passwörtern für denselben Benutzernamen, egal von wie vielen Geräten, wartet die nächste Anmeldung 30 Sekunden, danach je Fehlversuch doppelt so lange, höchstens 5 Minuten. Wer schon angemeldet ist, merkt davon nichts.
+- **Vergessen:** Fehlversuche eines Geräts verfallen nach 5 Minuten, die eines Kontos nach einer Stunde. Ein Neustart des Servers löscht alle.
+
+Eine Anmeldung mit Konto läuft ab, wenn das Gerät 90 Tage lang nicht vorbeischaut; jeder Besuch beginnt die Frist neu.
+
+Damit die Sperre nur das richtige Gerät trifft, muss der Server dessen Adresse kennen: `web` hängt sie an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, gehört `FRIENDSDUEL_PROXIES_IN_FRONT=1` in `.env`, bei zweien hintereinander `2`. Ohne diese Angabe hält der Server alle Besucher für ein einziges Gerät, und eine Sperre trifft alle; sein Log warnt dann einmal davor. Der weitere Proxy muss die Adresse des Geräts in `X-Forwarded-For` weitergeben; Caddy und Traefik tun das von selbst, nginx mit `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`. Die Zahl darf nicht zu hoch sein und `web` nicht zusätzlich am Proxy vorbei erreichbar, sonst kann ein Gerät eine fremde Adresse vortäuschen.
+
+### Bremse beim Raten von Raum-Codes
+
+Wer innerhalb von 10 Minuten 20 verschiedene falsche Raum-Codes versucht, wartet vor dem nächsten Versuch 10 Sekunden, danach je falschem Code doppelt so lange, höchstens eine Minute. Das gilt je Gerät wie bei der [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen) und nur für das Suchen, Beitreten und Zuschauen; wer schon spielt, merkt davon nichts. Außerdem sehen alle Spieler, wie viele Geräte dem Raum zuschauen: am Handy im Menü, sonst unten in der Leiste.
+
+### Obergrenzen
+
+Damit ein einzelnes Gerät den Server nicht lahmlegt, gelten Grenzen, die weit über einem normalen Abend liegen. „Je Gerät“ heißt wieder je Netzadresse, also oft für alle Handys einer Wohnung zusammen.
+
+| Umgebungsvariable in `.env`                 | Standard | Grenze                                                        |
+| ------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `FRIENDSDUEL_LIMITS_ROOMS`                  | `5000`   | Räume auf dem ganzen Server                                   |
+| `FRIENDSDUEL_LIMITS_ROOMS_PER_HOUR`         | `60`     | neue Räume je Gerät und Stunde, auch Schnellspiele gegen Bots |
+| `FRIENDSDUEL_LIMITS_REGISTRATIONS_PER_HOUR` | `40`     | Versuche je Gerät und Stunde, ein Konto anzulegen             |
+| `FRIENDSDUEL_LIMITS_CONNECTIONS`            | `200`    | gleichzeitige Spielverbindungen je Gerät                      |
+
+Fest eingestellt sind 50 Spiele je Playlist und 150 Nachrichten pro Sekunde je Verbindung; wer dauerhaft mehr schickt, wird getrennt. `web` nimmt je Gerät 100 Anfragen pro Sekunde (nach einem Schub von 2000) und 400 gleichzeitige Verbindungen an und antwortet darüber mit 429.
+
+Hinter einem weiteren Proxy muss dafür `FRIENDSDUEL_PROXIES_IN_FRONT` stimmen (siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen)), sonst teilen sich alle Besucher die Grenzen eines einzigen Geräts.
+
+### Sicherheits-Header
+
+`web` liefert die Oberfläche mit einer Content-Security-Policy aus: Browser laden Skripte, Bilder und Töne nur von der Adresse des Spiels, und keine fremde Seite kann das Spiel in einem Rahmen einbinden. Ein vorgeschalteter Proxy darf keine eigenen Skripte in die Seite einfügen, sonst blockiert der Browser sie.
 
 ### Rundentyp „Filmplakate“
 
@@ -206,8 +277,20 @@ bei Fehlern und ein Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien 
 | `ooh.mp3`             | selbst synthetisiert mit `docs/ui-vorschlaege/publikum/ooh.py`                   |
 | `camera-move.mp3`     | selbst synthetisiert mit `docs/ui-vorschlaege/studio-raum/klang.py`              |
 
+Die Stimme des Moderators liegt als rund 75 kurze Dateien unter `web/public/sounds/host/`, erzeugt mit
+der Sprachausgabe von Google Gemini (KI-Stimme, Wasserzeichen SynthID). Ihre Texte stehen in
+`web/src/sound/hostLines.ts`; `scripts/host-voice/generate.mjs` erzeugt fehlende Aufnahmen neu und
+hört jede gegen. Nur dafür braucht es einen Gemini-Schlüssel.
+
 Der Fernseher lädt sie erst, wenn der Ton an ist. Fehlt eine Datei, bleibt es bei den einfachen
 Tönen.
+
+### Titelmusik
+
+Die Musik der Startseite ist eine eigene Komposition für FriendsDuel und keiner bekannten Melodie
+nachgebaut. Es gibt keine Audiodatei: `web/src/sound/titleTheme.ts` enthält die Noten, und der
+Browser berechnet daraus die 30 Sekunden lange Schleife. Für sie gilt dasselbe wie für den übrigen
+Code des Projekts; Lizenzkosten oder Nennungspflichten gibt es nicht.
 
 ### KI-Bots
 
@@ -260,6 +343,20 @@ Der Raum-Admin trägt ihn in den Einstellungen des Raums unter „Spieler“ bei
 
 Der Server spricht das Modell über [Spring AI](https://docs.spring.io/spring-ai/reference/) an und baut den Zugang aus den gespeicherten Einstellungen, sobald sie sich ändern; ein Neustart ist nicht nötig. Er schickt dem Modell nur die Spielregeln, was der Bot gerade sehen darf, und die Anzeigenamen der Mitspieler, nie andere Daten. Bei „Zeichnen & Raten“ gehört dazu die Zeichnung als Bild, nach dem 1., 3., 6., 10. und so weiter Strich, beim „Bildzoom“ der gezeigte Ausschnitt in jeder vierten Zoomstufe. Filmplakate bekommt das Modell nicht: TMDB behält sich in seinen Nutzungsbedingungen den Einsatz seiner Inhalte in KI-Anwendungen vor. Jede Frage geht einmal hinaus; die Antwort bleibt im Speicher. Antwortet das Modell nicht innerhalb von 15 Sekunden, ist die Antwort leer oder berührt sie die Themen, die FriendsDuel ausspart, nimmt der Bot einen einfachen Zug ohne Modell, damit keine Runde hängt. Pro Tag (UTC) stellt der Server höchstens `friendsduel.thinking-bots.daily-requests` Anfragen, danach spielen KI-Bots bis Mitternacht ohne Modell weiter. Der Schlüssel steht wie der TMDB-Schlüssel im Klartext in der Datenbank und damit in jeder Sicherung. Die Kosten eines gehosteten Dienstes trägt, wer ihn einträgt.
 
+### Antworten per Sprache
+
+Bei Umfragebrett, Filmplakate, Musikquiz und Bildzoom können Spieler ihre Antwort sprechen, statt sie zu tippen. Das Mikrofon erscheint im Antwortfeld, sobald es eine Erkennung gibt und das Gerät aufnehmen kann. Dafür muss die Seite über **HTTPS** laufen; über `http://192.168.…` geben Browser kein Mikrofon frei.
+
+Wer die Aufnahmen in Text umwandelt, in dieser Reihenfolge:
+
+1. ein eigener Server, wenn `FRIENDSDUEL_SPEECH_URL` gesetzt ist. Er muss die Schnittstelle `/audio/transcriptions` von OpenAI sprechen, wie es etwa manche Whisper-Server tun. Dann verlässt keine Aufnahme dein Netz.
+2. ein [KI-Schlüssel des Raums](#schlüssel-eines-raums) für OpenAI, Google oder Mistral, zuerst der, mit dem die KI-Bots denken. Claude nimmt keine Aufnahmen an.
+3. das [Sprachmodell für alle Räume](#sprachmodell-für-alle-räume), wenn es von einem dieser drei Anbieter kommt und „KI-Bots“ eingeschaltet ist.
+
+Fehlt alles, tippen die Spieler wie bisher. Verwendet werden `gpt-4o-mini-transcribe`, `gemini-flash-lite-latest` und `voxtral-mini-latest`, egal welches Modell für die Bots eingetragen ist. Jede gesprochene Antwort ist eine Anfrage von höchstens acht Sekunden Ton auf Kosten des Schlüssels.
+
+FriendsDuel speichert keine Aufnahmen und teilt der Erkennung weder Frage noch Lösung mit. Beim Anbieter gelten dessen Regeln. Vor der ersten Aufnahme steht am Antwortfeld, an wen sie geht.
+
 ## Super-Admins, Wartung und Protokoll
 
 Wer sich unter `/admin` mit dem Geheimnis anmeldet, kann im Abschnitt „Konten“ einzelnen Spielerkonten die Rolle Super-Admin geben. Diese melden sich dort mit Benutzername und Passwort an und haben dieselben Rechte. So bleibt das Geheimnis bei einer Person, und das Protokoll nennt, wer was getan hat. Die Rolle endet sofort, wenn sie entzogen, das Konto gesperrt oder das Passwort geändert wird. Das eigene Konto kann niemand sperren, löschen oder herabstufen. Ohne `FRIENDSDUEL_SITE_ADMIN_SECRET` ist der Admin-Bereich auch für Super-Admins geschlossen.
@@ -288,8 +385,15 @@ Im Abschnitt „Inhalte“ lassen sich Fragen, Begriffe und Karten der Spiele su
 | `friendsduel.intro.enabled`                | `FRIENDSDUEL_INTRO_ENABLED`              | `true`                                            | Spielt vor der ersten Runde eines Abends den Einzug der Gäste über den roten Teppich. Die Tests schalten ihn ab.                                                                                                                                                                                                                                                                                                                                                                                           |
 | `friendsduel.break.way-back`               | `FRIENDSDUEL_BREAK_WAY_BACK`             | `3s`                                              | Wie lange nach „Fortsetzen“ alle Figuren aus der Talkshow-Ecke zurückgehen, bevor die Zeiten weiterlaufen. Die Szene im Browser ist auf 3 Sekunden ausgelegt; die Server-Tests setzen `0s`.                                                                                                                                                                                                                                                                                                                |
 | `friendsduel.show.advance`                 | `FRIENDSDUEL_SHOW_ADVANCE`               | `MANUAL`                                          | Standard der Raum-Einstellung „Automatisch weiter“: `MANUAL` (aus) wartet nach jeder Frage und nach der Begrüßung auf „Weiter“ des Raum-Admins, `AUTOMATIC` (an) geht von selbst weiter. Die Tests stellen `AUTOMATIC` ein.                                                                                                                                                                                                                                                                                |
+| `friendsduel.pace.reading`                 | `FRIENDSDUEL_PACE_READING`               | `4s`                                              | Lesezeit: So lange steht eine neue Frage da, bevor die Zeit läuft und Antworten zählen. `0s` schaltet sie ab, ebenso bei den beiden folgenden Werten. Die Tests setzen alle drei auf `0s`.                                                                                                                                                                                                                                                                                                                 |
+| `friendsduel.pace.suspense`                | `FRIENDSDUEL_PACE_SUSPENSE`              | `6s`                                              | Spannung: Wie lange Schätzungen, Antworten und Stimmen vor der Auflösung höchstens einzeln aufgedeckt werden, je Antwort höchstens 1,5 Sekunden.                                                                                                                                                                                                                                                                                                                                                           |
+| `friendsduel.pace.standings`               | `FRIENDSDUEL_PACE_STANDINGS`             | `5s`                                              | Zwischenstand: Wie lange die Show nach der Auflösung stehen bleibt, wenn sie automatisch weitergeht. Führt der Raum-Admin weiter, wartet sie auf „Weiter“.                                                                                                                                                                                                                                                                                                                                                 |
 | `friendsduel.tmdb.api-key`                 | `FRIENDSDUEL_TMDB_API_KEY`               | leer                                              | Optionaler Startwert für den API-Schlüssel (v3) oder das Lesezugriffs-Token (v4) von TMDB. Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand, auch „kein Schlüssel“. Nur mit Schlüssel bietet der Server den Rundentyp „Filmplakate“ an und verbindet sich mit TMDB; ein leerer Wert gilt wie keiner. Siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate).                                                   |
 | `friendsduel.thinking-bots.daily-requests` | `FRIENDSDUEL_THINKINGBOTS_DAILYREQUESTS` | `1000`                                            | Höchstzahl der Anfragen der KI-Bots an das Sprachmodell pro Tag (UTC), für die ganze Seite und für jeden Raum mit eigenem Schlüssel getrennt. Siehe [KI-Bots](#ki-bots).                                                                                                                                                                                                                                                                                                                                   |
+| `friendsduel.speech.url`                   | `FRIENDSDUEL_SPEECH_URL`                 | leer                                              | Basisadresse eines eigenen Servers für [Antworten per Sprache](#antworten-per-sprache), zum Beispiel `http://whisper:8000/v1`. Gilt vor allen KI-Schlüsseln.                                                                                                                                                                                                                                                                                                                                               |
+| `friendsduel.speech.model`                 | `FRIENDSDUEL_SPEECH_MODEL`               | `whisper-1`                                       | Name des Modells auf diesem Server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `friendsduel.speech.api-key`               | `FRIENDSDUEL_SPEECH_API_KEY`             | leer                                              | Schlüssel für diesen Server, falls er einen verlangt.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `friendsduel.speech.daily-recordings`      | `FRIENDSDUEL_SPEECH_DAILY_RECORDINGS`    | `1000`                                            | Höchstzahl gesprochener Antworten pro Tag (UTC), für die ganze Seite und für jeden Raum mit eigenem Schlüssel getrennt.                                                                                                                                                                                                                                                                                                                                                                                    |
 | `friendsduel.ai-providers.test-url`        | `FRIENDSDUEL_AIPROVIDERS_TESTURL`        | leer                                              | Nur für Tests: eine Adresse, die alle Anbieter der KI-Schlüssel nachbildet. Im Betrieb nicht setzen.                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `friendsduel.music-quiz.enabled`           | `FRIENDSDUEL_MUSIC_QUIZ_ENABLED`         | `false`                                           | Optionaler Startwert für den Schalter „Musikquiz“. Er gilt, solange der Hauptadmin den Schalter im Admin-Bereich nie umgelegt hat. Siehe [Rundentyp „Musikquiz“](#rundentyp-musikquiz).                                                                                                                                                                                                                                                                                                                    |
 | `friendsduel.deezer.base-url`              | `FRIENDSDUEL_DEEZER_BASE_URL`            | `https://api.deezer.com`                          | Nur für Tests: Basisadresse der Deezer-API, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen.                                                                                                                                                                                                                                                                                                                                                                                       |

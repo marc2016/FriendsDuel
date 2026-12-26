@@ -12,16 +12,17 @@ import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMut
 
 const NOTHING_TO_SUBSCRIBE = () => () => {}
 
-// When the applause starts, in seconds: one recording after the other for a longer cheer, and for
-// the winners of the evening only after the fanfare.
+// When the recordings of the applause start, in seconds: one after the other for a longer cheer.
 const APPLAUSE_AT: Record<Exclude<AudienceReaction, 'ooh'>, number[]> = {
   applause: [0],
   cheer: [0, 2.6],
-  finale: [1.7, 4.3, 6.9],
+  finale: [0, 2.6, 5.2],
 }
+// The winners of the evening are cheered only after the fanfare.
+const FANFARE_SECONDS = 1.7
 // Mistakes in quick succession are one "Oooh".
 const SECONDS_BETWEEN_OOHS = 3
-// The points of the last round and the end of the evening arrive one after the other; the audience
+// The result of a question and the points of its round arrive one after the other; the audience
 // waits this long, so that it cheers for both at once.
 const COLLECTING_MILLIS = 150
 
@@ -94,19 +95,28 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
         board.playTones(tones)
       }
     }
+    // The result is shown before its moments arrive. From then on the audience cheers only for the
+    // winners, also on a slow television that gets the last points long before the end.
+    const cheered = latest.filter(
+      ({ moment }) => phase !== 'RESULT' || moment.type === 'eveningFinished',
+    )
     const alreadyCollecting = collected.current.length > 0
-    collected.current.push(...latest)
-    if (alreadyCollecting) {
+    collected.current.push(...cheered)
+    if (alreadyCollecting || cheered.length === 0) {
       return
     }
     setTimeout(() => {
-      const reaction = strongestReaction(collected.current)?.reaction
+      const strongest = strongestReaction(collected.current)
       collected.current = []
-      if (!board.unlocked || !reaction) {
+      if (!board.unlocked || !strongest) {
         return
       }
+      const { reaction, delayMillis } = strongest
       if (reaction !== 'ooh') {
-        const applauded = APPLAUSE_AT[reaction].map((at) => board.playRecording('applause', at))
+        const start = Math.max(delayMillis / 1000, reaction === 'finale' ? FANFARE_SECONDS : 0)
+        const applauded = APPLAUSE_AT[reaction].map((at) =>
+          board.playRecording('applause', start + at),
+        )
         if (reaction !== 'finale' && !applauded[0]) {
           board.play('points')
         }
@@ -118,7 +128,7 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
         board.playRecording('ooh')
       }
     }, COLLECTING_MILLIS)
-  }, [board, muted, showMoments])
+  }, [board, muted, phase, showMoments])
 
   useEffect(() => {
     if (!board || unlocked !== false) {
@@ -128,6 +138,20 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
     document.addEventListener('click', unlock)
     return () => document.removeEventListener('click', unlock)
   }, [board, unlocked])
+
+  const speak = useCallback(
+    (line: string) => {
+      if (board?.unlocked && !muted) {
+        void board.speak(line)
+      }
+    },
+    [board, muted],
+  )
+  useEffect(() => {
+    if (muted) {
+      board?.hushHost()
+    }
+  }, [board, muted])
 
   const play = useCallback(
     (sound: Sound) => {
@@ -141,6 +165,8 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   return {
     available: board !== undefined,
     play,
+    speak,
+    hostIsSpeaking: useCallback(() => board?.hostIsSpeaking ?? false, [board]),
     asksToUnlock,
     muted,
     // The click that switches the sound on reaches the whole view, the mute switch included.

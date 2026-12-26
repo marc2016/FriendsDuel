@@ -24,6 +24,8 @@ export function shadowMask(width: number): Mask {
   return rectangle(leftOfBody(width) - 2, 42, width + 4, 2, 'X')
 }
 
+const LIFTING_HANDS_TO = 10
+
 const SHORT_SLEEVES: ReadonlySet<string> = new Set<AvatarTop>(['TEE', 'DUNGAREES'])
 
 function sleeveRows(top: string, length: number, sleeve: number, hand: number, cuff: boolean) {
@@ -54,6 +56,19 @@ export function raisedArms(width: number, top: string): Mask[] {
     return role.repeat(4) + shoulder
   })
   const arm = { x, y: 8, rows }
+  return [arm, mirrored(arm)]
+}
+
+// Arms that lift something above the head: the hands reach inwards to column 10 and its mirror.
+export function liftingArms(width: number, top: string): Mask[] {
+  const left = leftOfBody(width)
+  const x = Math.min(left - 3, 5)
+  const roles = sleeveRows(top, 25, 7, 4, top === 'SWEATER').reverse()
+  const rows = roles.map((role, row) => {
+    if (row < 4) return role.repeat(LIFTING_HANDS_TO - x + 1)
+    return role.repeat(row >= 21 ? left - x + 1 : 4)
+  })
+  const arm = { x, y: 0, rows }
   return [arm, mirrored(arm)]
 }
 

@@ -13,6 +13,7 @@ const roomInRound: RoomView = {
   phase: 'ROUND',
   serverTime: 1_000_000,
   maxPlayers: 12,
+  watched: false,
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
@@ -123,6 +124,7 @@ describe('AdminBar', () => {
           missingTeams: [],
           forMissingTeam: false,
           intro: false,
+          reading: false,
           standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
@@ -147,6 +149,7 @@ describe('AdminBar', () => {
           missingTeams: [],
           forMissingTeam: false,
           intro: false,
+          reading: false,
           standings: true,
           introEndsAt: null,
           greetingStartsAt: null,
@@ -159,6 +162,29 @@ describe('AdminBar', () => {
     expect(screen.queryByRole('button', { name: 'Fortsetzen' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Anhalten' })).toBeNull()
     expect(inMenu('Runde überspringen')).toBeInTheDocument()
+  })
+
+  it('lets the room admin pause while a question is read, which ends by itself', () => {
+    renderAdminBar(
+      {},
+      withMatch({
+        pause: {
+          since: 1_000_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          reading: true,
+          standings: false,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+          endsAt: 1_004_000,
+        },
+      }),
+    )
+
+    expect(screen.queryByRole('button', { name: 'Fortsetzen' })).toBeNull()
+    expect(inMenu('Anhalten')).toBeInTheDocument()
   })
 
   it('lets the room admin skip the running round', async () => {

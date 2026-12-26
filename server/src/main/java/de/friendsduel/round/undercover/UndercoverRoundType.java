@@ -21,6 +21,7 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypePresentation;
+import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.undercover.UndercoverChoices.UndercoverPackChoice;
@@ -34,6 +35,7 @@ import de.friendsduel.round.undercover.UndercoverPhase.Guessing;
 import de.friendsduel.round.undercover.UndercoverPhase.Over;
 import de.friendsduel.round.undercover.UndercoverPhase.Reading;
 import de.friendsduel.round.undercover.UndercoverPhase.Revealing;
+import de.friendsduel.round.undercover.UndercoverPhase.Suspense;
 import de.friendsduel.round.undercover.UndercoverPhase.Voting;
 import de.friendsduel.undercover.UndercoverPack;
 import de.friendsduel.undercover.WordPair;
@@ -47,6 +49,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -71,9 +74,16 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   private static final int MAX_GUESS_LENGTH = 40;
 
   private final WordPairCatalog catalog;
+  private final ShowPace pace;
 
   UndercoverRoundType(WordPairCatalog catalog) {
+    this(catalog, ShowPace.NONE);
+  }
+
+  @Autowired
+  UndercoverRoundType(WordPairCatalog catalog, ShowPace pace) {
     this.catalog = catalog;
+    this.pace = pace;
   }
 
   @Override
@@ -220,7 +230,8 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
                           .withClue(clue.round(), new GivenClue(atClue(state, clue), null))),
                   clue,
                   timeUp.at()));
-      case TimeUp timeUp when state.phase() instanceof Voting -> votingOver(state, timeUp.at());
+      case TimeUp timeUp when state.phase() instanceof Voting -> uncovered(state, timeUp.at());
+      case TimeUp timeUp when state.phase() instanceof Suspense -> votingOver(state, timeUp.at());
       case TimeUp timeUp when state.phase() instanceof Guessing ->
           guessed(state, null, timeUp.at());
       case TimeUp timeUp when state.phase() instanceof Revealing ->
@@ -280,7 +291,7 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
         new Voting(new TimeLimit(at, at.plusSeconds(state.settings().secondsToVote()))));
   }
 
-  private static RoundStep<UndercoverRound> voted(UndercoverRound state, PlayerActed acted) {
+  private RoundStep<UndercoverRound> voted(UndercoverRound state, PlayerActed acted) {
     Nickname suspect =
         state.playerNumbered(Objects.requireNonNull(acted.input().choice())).orElseThrow();
     UndercoverRound withVote =
@@ -289,9 +300,17 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
     if (!withVote.everyoneVoted()) {
       return new RoundStep<>(withVote, List.of(votedEffect));
     }
-    RoundStep<UndercoverRound> over = votingOver(withVote, acted.at());
+    RoundStep<UndercoverRound> over = uncovered(withVote, acted.at());
     return new RoundStep<>(
         over.state(), Stream.concat(Stream.of(votedEffect), over.effects().stream()).toList());
+  }
+
+  /** Uncovers the votes one by one before it shows whether they hit the spy, if there are any. */
+  private RoundStep<UndercoverRound> uncovered(UndercoverRound state, Instant at) {
+    Duration suspense = pace.suspenseFor(state.validVotes().size());
+    return suspense.isPositive()
+        ? RoundStep.withoutEffects(state.in(new Suspense(new TimeLimit(at, at.plus(suspense)))))
+        : votingOver(state, at);
   }
 
   private static RoundStep<UndercoverRound> votingOver(UndercoverRound state, Instant at) {
@@ -362,7 +381,7 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
     return passStarting(state, state.currentPass().number() + 1, at);
   }
 
-  private static RoundStep<UndercoverRound> left(UndercoverRound state, PlayerLeft left) {
+  private RoundStep<UndercoverRound> left(UndercoverRound state, PlayerLeft left) {
     UndercoverRound without = state.without(left.player());
     if (without.pass() == null) {
       return RoundStep.withoutEffects(without);
@@ -373,11 +392,12 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
       case Reading reading -> leftDuringPass(without, left);
       case Clue clue -> leftDuringPass(without, left);
       case Voting voting -> leftDuringPass(without, left);
+      case Suspense suspense -> leftDuringPass(without, left);
       case Guessing guessing -> leftDuringPass(without, left);
     };
   }
 
-  private static RoundStep<UndercoverRound> leftDuringPass(UndercoverRound state, PlayerLeft left) {
+  private RoundStep<UndercoverRound> leftDuringPass(UndercoverRound state, PlayerLeft left) {
     Pass pass = state.currentPass();
     UndercoverRound cleaned = state.with(pass.withVotes(state.validVotes()));
     if (pass.spy().equals(left.player())
@@ -387,7 +407,7 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
     return switch (cleaned.phase()) {
       case Clue clue when atClue(cleaned, clue).equals(left.player()) ->
           RoundStep.withoutEffects(nextClue(cleaned, clue, left.at()));
-      case Voting voting when cleaned.everyoneVoted() -> votingOver(cleaned, left.at());
+      case Voting voting when cleaned.everyoneVoted() -> uncovered(cleaned, left.at());
       default -> RoundStep.withoutEffects(cleaned);
     };
   }

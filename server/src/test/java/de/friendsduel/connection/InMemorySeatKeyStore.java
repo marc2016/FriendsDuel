@@ -10,12 +10,12 @@ final class InMemorySeatKeyStore implements SeatKeyStore {
 
   @Override
   public void save(SeatKey seatKey) {
-    saved.put(seatKey.sessionKey(), seatKey);
+    saved.put(seatKey.sessionKeyHash(), seatKey);
   }
 
   @Override
-  public void delete(String sessionKey) {
-    saved.remove(sessionKey);
+  public void delete(String sessionKeyHash) {
+    saved.remove(sessionKeyHash);
   }
 
   @Override

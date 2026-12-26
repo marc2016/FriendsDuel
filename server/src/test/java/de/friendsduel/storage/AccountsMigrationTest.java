@@ -3,6 +3,7 @@ package de.friendsduel.storage;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.TestDatabase;
+import de.friendsduel.signin.KeyHash;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -26,6 +27,8 @@ class AccountsMigrationTest {
         .containsExactly("{\"code\": \"ABCDE\"}");
     assertThat(jdbc.sql("SELECT nickname FROM seat_keys").query(String.class).list())
         .containsExactly("Anna");
+    assertThat(jdbc.sql("SELECT session_key_hash FROM seat_keys").query(String.class).list())
+        .containsExactly(KeyHash.of("key-of-anna"));
     assertThat(jdbc.sql("SELECT count(*) FROM accounts").query(Integer.class).single()).isZero();
   }
 }

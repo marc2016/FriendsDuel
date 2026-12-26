@@ -91,7 +91,9 @@ test('a phone that joins a room in Trickfilm later shows Trickfilm from the join
   await expect(rootOf(ben)).toHaveAttribute('data-look', 'pixel')
 })
 
-test('a player without the role room admin finds no choice of look', async ({ browser }) => {
+test('a player without the role room admin finds no choice of the look of the room', async ({
+  browser,
+}) => {
   const anna = await phone(browser)
   const ben = await phone(browser)
   await openRoom(anna, 'Anna', 'Rot')

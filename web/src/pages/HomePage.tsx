@@ -4,8 +4,10 @@ import { AccountForm } from '@/components/AccountForm'
 import { LibraryLink } from '@/components/LibraryLink'
 import { Logo } from '@/components/Logo'
 import { CrtFilterSetting } from '@/components/settings/CrtFilterSetting'
+import { OwnLookSetting } from '@/components/settings/OwnLookSetting'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
+import { MusicSwitch } from '@/components/MusicSwitch'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -60,6 +62,7 @@ export function HomePage({
 
   return (
     <Stage>
+      <MusicSwitch className="absolute top-3 right-3 z-10 low-window:max-xl:right-auto low-window:max-xl:left-3" />
       {/* Every screen but a phone: the logo on top, below it code and account on the left and a new
           room on the right, all of it without scrolling (issue 178). Both columns start and end on
           the same line (issue 208). */}
@@ -70,7 +73,9 @@ export function HomePage({
             <h1 className="flex justify-center">
               <Logo className="text-7xl sm:text-8xl md:text-7xl" />
             </h1>
-            <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
+            <p className="stage-caption text-muted-foreground">
+              Zwei Teams, ein Abend, ein Sieger.
+            </p>
           </header>
           <section
             aria-labelledby="library"
@@ -149,6 +154,7 @@ export function HomePage({
           </div>
         </div>
         <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-lg border bg-card px-5 py-2 text-card-foreground low-window:md:py-0">
+          <OwnLookSetting withHint={false} />
           <CrtFilterSetting withHint={false} />
           <a
             href="/admin"

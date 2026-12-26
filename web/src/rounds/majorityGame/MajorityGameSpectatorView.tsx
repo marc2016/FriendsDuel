@@ -4,6 +4,7 @@ import { AnswerBars } from '@/rounds/majorityGame/AnswerBars'
 import { MergedFlash } from '@/rounds/majorityGame/MergedFlash'
 import { PlayersAnswering } from '@/rounds/majorityGame/PlayersAnswering'
 import type { SpectatorViewProps } from '@/rounds/roundTypes'
+import { UncoveredAnswers } from '@/rounds/suspense/UncoveredAnswers'
 
 export function MajorityGameSpectatorView({ content }: SpectatorViewProps) {
   const view = content as MajorityGameView
@@ -19,11 +20,16 @@ export function MajorityGameSpectatorView({ content }: SpectatorViewProps) {
       <WallCaption>
         Frage {view.questionNumber} von {view.questionCount}
       </WallCaption>
-      <WallQuestion size={view.reveal ? 'heading' : 'asked'} className="text-[5.6cqmin]">
+      <WallQuestion
+        size={view.reveal || view.suspense ? 'heading' : 'asked'}
+        className="text-[5.6cqmin]"
+      >
         {view.question}
       </WallQuestion>
       {view.reveal ? (
         <AnswerBars reveal={view.reveal} />
+      ) : view.suspense ? (
+        <UncoveredAnswers suspense={view.suspense} label="Antworten" large />
       ) : (
         <>
           <PlayersAnswering view={view} />

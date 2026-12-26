@@ -21,6 +21,7 @@ import { switchCrtFilter, useCrtFilter } from '@/looks/crtFilter'
 import { useLook } from '@/looks/lookContext'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 import { breakIn } from '@/looks/studioBreak/breakTimeline'
+import { isPassingMoment, paceText } from '@/lib/showPace'
 import { cn } from '@/lib/utils'
 import { useHostVoice } from '@/sound/useHostVoice'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
@@ -103,7 +104,7 @@ export function SpectatorWaitingPage({ code }: { code: string }) {
     <Stage sweeping>
       <main className="flex min-h-dvh flex-col items-center justify-center gap-6 p-4 text-center">
         <Logo className="text-5xl lg:text-8xl" />
-        <p role="status" className="text-muted-foreground lg:text-4xl">
+        <p role="status" className="stage-caption text-muted-foreground lg:text-4xl">
           Verbinde mit Raum {code} …
         </p>
       </main>
@@ -229,7 +230,7 @@ function SpectatorMatch({
   const match = room.match!
   return (
     <>
-      {match.pause && !breakIn(match) && (
+      {match.pause && !breakIn(match) && !isPassingMoment(match.pause) && (
         <div className="lg:text-4xl">
           <PauseNotice pause={match.pause} teams={room.teams} />
         </div>
@@ -249,7 +250,7 @@ function SpectatorRound({
 }: SpectatorPageProps & { corner: ReactNode }) {
   const match = room.match!
   const round = match.round!
-  const atTurn = match.pause ? null : whoIsAtTurn(room)
+  const atTurn = match.pause ? paceText(match) : whoIsAtTurn(room)
   const timeRuns = round.timeLimitStart !== null && round.deadline !== null
   return (
     <>
@@ -267,7 +268,7 @@ function SpectatorRound({
         )}
       >
         <p className="wrap-anywhere">{atTurn}</p>
-        {round.timeLimitStart !== null && round.deadline !== null && (
+        {round.timeLimitStart !== null && round.deadline !== null && !match.pause?.standings && (
           <RemainingTime
             timeLimitStart={round.timeLimitStart}
             deadline={round.deadline}

@@ -4,6 +4,7 @@ import { ReportMenuButton } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
+import { isPassingMoment } from '@/lib/showPace'
 import { useWideScreen } from '@/lib/useWideScreen'
 
 export type InterventionControls = {
@@ -32,7 +33,9 @@ export function AdminBar({ room, controls, problem, compact = false, children }:
   const wide = useWideScreen() && !compact
   const others = (
     <>
-      {!match.pause && <MenuButton onClick={controls.onPause}>Anhalten</MenuButton>}
+      {(!match.pause || isPassingMoment(match.pause)) && (
+        <MenuButton onClick={controls.onPause}>Anhalten</MenuButton>
+      )}
       {room.phase === 'ROUND' && (
         <MenuButton onClick={controls.onSkipRound}>Runde überspringen</MenuButton>
       )}
@@ -47,7 +50,7 @@ export function AdminBar({ room, controls, problem, compact = false, children }:
     >
       {wide && <h2 className="sr-only">Raum-Admin</h2>}
       {/* After a question, "Weiter" stands next to the result instead. */}
-      {match.pause && !match.pause.standings && (
+      {match.pause && !match.pause.reading && !match.pause.standings && (
         // Once pressed, everyone is on the way back and the game goes on by itself.
         <Button onClick={controls.onResume} disabled={match.pause.endsAt !== null}>
           Fortsetzen

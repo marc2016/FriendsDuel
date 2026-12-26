@@ -56,8 +56,10 @@ export function GameLibraryPage({
             {notice}
           </p>
         )}
-        {games === undefined && <p className="text-center">Spiele werden geladen …</p>}
-        {games?.length === 0 && <p className="text-center">Gerade ist kein Spiel verfügbar.</p>}
+        {games === undefined && <p className="stage-caption mx-auto">Spiele werden geladen …</p>}
+        {games?.length === 0 && (
+          <p className="stage-caption mx-auto">Gerade ist kein Spiel verfügbar.</p>
+        )}
         {games && games.length > 0 && (
           <GameFilterBar
             filter={filter}

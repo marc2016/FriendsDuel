@@ -7,6 +7,7 @@ import { PlayersEstimating } from '@/rounds/estimationDuel/PlayersEstimating'
 import { useLatestEffect } from '@/rounds/estimationDuel/estimationEffects'
 import { pointsOfBothTeams, TEAM_NAMES, withUnit } from '@/rounds/estimationDuel/numbers'
 import type { SpectatorViewProps } from '@/rounds/roundTypes'
+import { UncoveredAnswers } from '@/rounds/suspense/UncoveredAnswers'
 import { cn } from '@/lib/utils'
 
 export function EstimationDuelSpectatorView({ content }: SpectatorViewProps) {
@@ -29,7 +30,7 @@ export function EstimationDuelSpectatorView({ content }: SpectatorViewProps) {
         {unit && <> · Einheit: {unit}</>}
       </WallCaption>
       <WallQuestion
-        size={reveal ? (onALine ? 'heading' : 'line') : 'asked'}
+        size={reveal ? (onALine ? 'heading' : 'line') : view.suspense ? 'heading' : 'asked'}
         className="text-[5cqmin]"
       >
         {view.question}
@@ -75,6 +76,13 @@ export function EstimationDuelSpectatorView({ content }: SpectatorViewProps) {
             Quelle: {reveal.source} ({reveal.asOf})
           </p>
         </>
+      ) : view.suspense ? (
+        <UncoveredAnswers
+          suspense={view.suspense}
+          label="Schätzungen"
+          shown={(text) => withUnit(Number(text), unit)}
+          large
+        />
       ) : (
         <>
           <PlayersEstimating

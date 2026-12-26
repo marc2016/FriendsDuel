@@ -255,6 +255,13 @@ class MapPinRoundType implements RoundType<MapPinSettings, MapPin> {
   }
 
   @Override
+  public Optional<Instant> questionStartsAt(MapPin state) {
+    return state.phase() instanceof Pinning pinning
+        ? Optional.of(pinning.timeLimit().start())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Instant> resultEndsAt(MapPin state) {
     return state.phase() instanceof Revealing revealing
         ? Optional.of(revealing.timeLimit().end())

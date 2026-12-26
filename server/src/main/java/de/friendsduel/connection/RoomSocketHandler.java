@@ -126,6 +126,7 @@ import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.SoloPlay;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.AdminLog;
@@ -200,6 +201,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final RoomCodeAttempts roomCodeAttempts;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
+  private final ShowPace pace;
   private final ShowAdvance showAdvance;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
   private final Set<String> plannedBotTurns = ConcurrentHashMap.newKeySet();
@@ -229,6 +231,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       RoomCodeAttempts roomCodeAttempts,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
+      ShowPace pace,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
     this.json =
         json.rebuild()
@@ -257,6 +260,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.roomCodeAttempts = roomCodeAttempts;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
+    this.pace = pace;
     this.showAdvance = showAdvance;
   }
 
@@ -1213,7 +1217,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // Runs within the turn of the room, so no other change can come between finding and storing.
   private RoomChange changeKeepingTime(String roomCode, Function<Room, RoomChange> change) {
     Room before = rooms.find(roomCode);
-    RoomChange changed = change.apply(before);
+    RoomChange changed = withReadingTimeSince(before, change.apply(before));
     if (changed.light()) {
       changeLightly(roomCode, changed.room());
     } else {
@@ -1237,6 +1241,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
         changed.room().code(),
         room -> room.withLeadEndedIfDue(clock.instant()));
     scheduleRoundChangeIfNew(
+        before.readingEndsAt(),
+        changed.room().readingEndsAt(),
+        changed.room().code(),
+        room -> room.withReadingEndedIfDue(clock.instant(), roundTypes));
+    scheduleRoundChangeIfNew(
+        before.standingsEndAt(),
+        changed.room().standingsEndAt(),
+        changed.room().code(),
+        room -> room.withStandingsEndedIfDue(clock.instant(), roundTypes));
+    scheduleRoundChangeIfNew(
         before.voteEndsAt(),
         changed.room().voteEndsAt(),
         changed.room().code(),
@@ -1257,6 +1271,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 TransitionEffects.between(before, changed.room()).stream())
             .toList(),
         changed.light());
+  }
+
+  private RoomChange withReadingTimeSince(Room before, RoomChange changed) {
+    Room reading = changed.room().withReadingTimeSince(before, clock.instant(), pace.reading());
+    return reading.equals(changed.room()) ? changed : new RoomChange(reading, changed.effects());
   }
 
   // Light changes are saved at most every SAVE_OF_LIGHT_CHANGES, so that a drawing that grows many
@@ -1281,7 +1300,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         before.roundDeadline(),
         after.roundDeadline(),
         after.code(),
-        room -> room.withRoundTimeUpIfDue(clock.instant()));
+        room -> room.withRoundTimeUpIfDue(clock.instant(), pace.standings()));
   }
 
   private void scheduleRoundWakeUpIfNew(Room before, Room after) {
@@ -1289,7 +1308,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         before.roundWakeUp(),
         after.roundWakeUp(),
         after.code(),
-        room -> room.withRoundWakeUpIfDue(clock.instant()));
+        room -> room.withRoundWakeUpIfDue(clock.instant(), pace.standings()));
   }
 
   private void scheduleRoundChangeIfNew(

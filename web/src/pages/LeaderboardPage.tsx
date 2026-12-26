@@ -38,7 +38,7 @@ export function LeaderboardPage({
           leaderboard && <Ranking entries={leaderboard.entries} />
         ) : (
           <>
-            <p className="text-muted-foreground">
+            <p className="stage-caption text-muted-foreground">
               Melde dich an oder registriere dich, um die Bestenliste zu sehen.
             </p>
             <AccountForm onRegister={onRegister} onSignIn={onSignIn} problem={problem} />

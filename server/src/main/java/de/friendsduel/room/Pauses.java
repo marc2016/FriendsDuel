@@ -47,11 +47,15 @@ public record Pauses(
     return isPaused() && cause == PauseCause.STANDINGS;
   }
 
+  public boolean isReading() {
+    return isPaused() && cause == PauseCause.READING;
+  }
+
   public boolean isLead() {
     return isPaused() && cause == PauseCause.LEAD;
   }
 
-  /** Whether the room admin has ended the break and everyone is on the way back to the game. */
+  /** Whether the pause ends by itself: a scene of the show, or a break the room admin has ended. */
   public boolean isEnding() {
     return isPaused() && endsAt != null;
   }

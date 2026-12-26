@@ -362,6 +362,15 @@ test('the hint of a score correction on a 1920 × 1080 television sits at the to
 
   const notice = screen.getByText(/^Punkte korrigiert:/)
   await expect(notice).toBeVisible()
+  // It bounces a little beyond its place while it pops in, and the camera may still move closer.
+  await notice.evaluate((hint) =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter(({ effect }) => (effect as KeyframeEffect).target?.contains(hint))
+        .map((animation) => animation.finished),
+    ),
+  )
   const box = (await notice.boundingBox())!
   const roundView = (await screen.getByTestId('round-view').boundingBox())!
   expect(box.y + box.height).toBeLessThanOrEqual(roundView.y)

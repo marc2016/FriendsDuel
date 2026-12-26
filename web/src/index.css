@@ -852,35 +852,23 @@
   }
 }
 
-/* The stage of Pixel: a TV studio of a few hundred pixels, drawn by tvStudio.ts and scaled up
-   without smoothing, under scanlines one stage pixel apart. Only this backdrop knows these colours. */
+/* The stage of Pixel: the city at night on a canvas of a few hundred pixels, drawn by skyline.ts and
+   scaled up without smoothing, under scanlines one stage pixel apart. Only this backdrop knows these
+   colours. */
 @layer components {
   .pixel-backdrop {
-    background-color: #0b0620;
-    background-image: var(--pixel-stage-wide);
-    background-position: center bottom;
-    background-size: cover;
-    image-rendering: pixelated;
+    background-color: #0b0a2a;
   }
 
-  @media (orientation: portrait) {
-    .pixel-backdrop {
-      background-image: var(--pixel-stage-tall);
-    }
-  }
-
-  /* A dark veil over the stage, deepest at the top where most text stands, so that the sun and the
-     city lights stay a backdrop. */
-  .pixel-backdrop::after {
-    content: '';
+  /* As high as the window without the address bar of a phone, so that the city stays in place while
+     the bar slides away. */
+  .pixel-skyline-canvas {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgb(11 7 22 / 0.55),
-      rgb(11 7 22 / 0.45) 60%,
-      rgb(11 7 22 / 0.2)
-    );
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100lvh;
+    image-rendering: pixelated;
   }
 
   .pixel-scanlines {

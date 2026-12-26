@@ -98,7 +98,7 @@ export function ProfilePage({
           )
         ) : (
           <>
-            <p className="text-muted-foreground">
+            <p className="stage-caption text-muted-foreground">
               Melde dich an oder registriere dich, um dein Profil zu sehen.
             </p>
             <AccountForm onRegister={onRegister} onSignIn={onSignIn} problem={problem} />

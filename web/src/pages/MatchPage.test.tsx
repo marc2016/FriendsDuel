@@ -371,6 +371,12 @@ describe('MatchPage', () => {
     ).toHaveTextContent('Die Antwort ist zu lang.')
   })
 
+  it('keeps the backdrop behind a running game still', () => {
+    renderMatch()
+
+    expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-still', 'true')
+  })
+
   it('shows a player of the test round the buzzer but no answer field', () => {
     renderMatch()
 

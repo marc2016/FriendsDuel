@@ -10,6 +10,9 @@ import { WordRoundControls } from '@/rounds/wordRound/WordRoundControls'
 import { WritingSheet } from '@/rounds/wordRound/WritingSheet'
 import type { Send } from '@/rounds/wordRound/sending'
 
+// The answers of up to four players stand in one row, so that all categories fit below each other.
+const MOST_PLAYERS_IN_ONE_TABLE = 4
+
 export function WordRoundPhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as WordRoundView
   const mayAct = allowedActions.includes('SUGGEST')
@@ -23,6 +26,7 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
   if (view.turnCount === 0) {
     return <p>Der Katalog hatte nichts für diese Runde.</p>
   }
+  const inOneTable = wide && view.players.length <= MOST_PLAYERS_IN_ONE_TABLE
   const controls = !wide && (
     <WordRoundControls
       content={content}
@@ -76,14 +80,14 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
         </WritingSheet>
       ) : (
         <>
-          {wide ? (
+          {inOneTable ? (
             <CheckTable table={view.table} {...checks} />
           ) : (
             <PhonePages
               key={`${view.turnNumber}-${view.phase}`}
               label="Wörter"
               pages={[
-                ...(view.phase === 'showing'
+                ...(view.phase === 'showing' && !wide
                   ? [{ title: 'Zwischenstand', content: <TurnResult view={view} /> }]
                   : []),
                 ...view.table.map((row) => ({

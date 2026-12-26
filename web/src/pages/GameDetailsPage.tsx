@@ -94,16 +94,22 @@ function AboutTheGame({ game: { roundType } }: { game: CatalogGame }) {
   const blocks = ROUND_TYPE_BLOCKS[roundType.id]
   return (
     <div className="flex min-w-0 flex-col gap-4 max-md:contents">
-      <section aria-label="Über das Spiel" className={cn(PANEL, 'flex gap-4')}>
+      {/* The name has a line of its own until it fits beside the cover (issue 300). */}
+      <section
+        aria-label="Über das Spiel"
+        className={cn(PANEL, 'grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 lg:gap-y-2')}
+      >
+        <h1 className="col-span-2 font-display text-3xl leading-none wrap-anywhere hyphens-auto md:text-4xl lg:col-span-1 lg:col-start-2">
+          {roundType.name}
+        </h1>
         <GameCover
           roundType={roundType.id}
           name={roundType.name}
           form="card"
           decorative
-          className="w-28 shrink-0 self-start md:w-36"
+          className="w-28 shrink-0 self-start md:w-36 lg:col-start-1 lg:row-span-2 lg:row-start-1"
         />
-        <div className="flex min-w-0 flex-col gap-2">
-          <h1 className="font-display text-3xl leading-none md:text-4xl">{roundType.name}</h1>
+        <div className="flex min-w-0 flex-col gap-2 lg:col-start-2">
           <LevelBadge level={roundType.level} />
           <p className="text-sm text-gold">{factsLine(roundType)}</p>
           <p>{roundType.description}</p>

@@ -166,6 +166,10 @@ Oberfläche, in `web/`:
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.
 
+## Abhängigkeiten aktuell halten
+
+Dependabot (`.github/dependabot.yml`) prüft jeden Montag Maven, npm, die Docker-Abbilder und die GitHub-Actions und öffnet je Bereich höchstens einen Pull Request mit allen kleinen Updates; große Versionssprünge kommen einzeln, bei Docker-Abbildern gar nicht. Actions und Grund-Abbilder sind auf einen festen Commit bzw. Digest gesetzt, damit niemand sie unbemerkt austauschen kann; der Kommentar bzw. das Tag daneben nennt die Version. Wer einen Wert von Hand ändert, ändert beides.
+
 ## Änderungen planen mit OpenSpec
 
 Jede Änderung beginnt mit einem Issue und wird als OpenSpec-Change unter `openspec/changes/<name>/` geplant. Zwei Regeln prüft der Workflow `.github/workflows/openspec.yml` bei jedem Pull Request (auch wenn nur die Beschreibung geändert wird) und bei jedem Push auf `main`:

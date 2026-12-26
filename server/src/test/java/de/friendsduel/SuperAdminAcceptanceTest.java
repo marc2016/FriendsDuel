@@ -158,6 +158,8 @@ class SuperAdminAcceptanceTest {
       String code = lena.openRoom("Lena");
       tom.joinRoom(code, "Tom", "BLUE");
       lena.addBot("EASY", "RED");
+      // Lena may add the bot only until Tom takes over her role.
+      lena.nextViewWhere(view -> view.get("players").size() == 3);
       tv.watchRoom(code);
       siteAdmin.signInAsSiteAdmin(SECRET);
 

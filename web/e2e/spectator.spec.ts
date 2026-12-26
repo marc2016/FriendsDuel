@@ -516,7 +516,7 @@ test('after a buzzer of the test round the figures of the scoring team rejoice o
   await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
 })
 
-test('a television asks after opening to switch the sound on, sounds the show moments live after one click, and the phones stay silent', async ({
+test('a television asks after opening to switch the sound on, sounds the show moments live after one click, and the phones play no show sounds', async ({
   browser,
 }) => {
   const anna = await (await withFakeAudio(await device(browser), { startsRunning: true })).newPage()
@@ -540,8 +540,10 @@ test('a television asks after opening to switch the sound on, sounds the show mo
   await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart', 'buzzer', 'fanfare'])
   for (const player of [anna, ben]) {
     await expect(player.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
-    expect(await soundsPlayedBy(player)).toEqual([])
   }
+  // Only the title music that the phone that opened the room played in the lobby.
+  expect(await soundsPlayedBy(anna)).toEqual(['music'])
+  expect(await soundsPlayedBy(ben)).toEqual([])
 })
 
 test('two televisions each sound a buzzer, and a television that missed a buzzer while its connection was lost does not play it afterwards', async ({

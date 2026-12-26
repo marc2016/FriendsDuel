@@ -209,6 +209,13 @@ bei Fehlern und ein Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien 
 Der Fernseher lädt sie erst, wenn der Ton an ist. Fehlt eine Datei, bleibt es bei den einfachen
 Tönen.
 
+### Titelmusik
+
+Die Musik der Startseite ist eine eigene Komposition für FriendsDuel und keiner bekannten Melodie
+nachgebaut. Es gibt keine Audiodatei: `web/src/sound/titleTheme.ts` enthält die Noten, und der
+Browser berechnet daraus die 30 Sekunden lange Schleife. Für sie gilt dasselbe wie für den übrigen
+Code des Projekts; Lizenzkosten oder Nennungspflichten gibt es nicht.
+
 ### KI-Bots
 
 Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin KI-Bots dazuholen: „Quiz-Ass“, „Spaßvogel“ und „Bluffer“. Hinter ihnen steht ein Sprachmodell. Es denkt in diesen Spielen:

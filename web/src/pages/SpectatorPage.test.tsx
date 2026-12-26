@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
@@ -790,7 +790,7 @@ describe('SpectatorPage sound', () => {
     expect(soundsPlayed()).toEqual(['roundStart'])
   })
 
-  it('plays the points sound once when a team scores', () => {
+  it('plays the points sound once when a team scores', async () => {
     installFakeAudioContext({ startsRunning: true })
     const television = renderWatching(roundSeenByAScreen, [])
 
@@ -801,7 +801,7 @@ describe('SpectatorPage sound', () => {
     television.receive(roundBreakSeenByAScreen, [blueScored])
     television.receive(roundBreakSeenByAScreen, [blueScored])
 
-    expect(soundsPlayed()).toEqual(['points'])
+    await waitFor(() => expect(soundsPlayed()).toEqual(['points']))
   })
 
   it('plays the fanfare once when the result appears after the last round', () => {

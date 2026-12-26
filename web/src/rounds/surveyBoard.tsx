@@ -126,6 +126,15 @@ const taskPanel: TaskPanel = {
   Choices: SurveyBoardControls,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as SurveyBoardEffectUnion
+  return (
+    shown.type === 'potWon' ||
+    shown.type === 'answerAccepted' ||
+    (shown.type === 'revealed' && shown.scored)
+  )
+}
+
 export const surveyBoard: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SurveyBoardSettings),
   SettingsFields: SurveyBoardSettingsFields,
@@ -136,4 +145,5 @@ export const surveyBoard: RoundTypeBlocks = {
   SpectatorView: SurveyBoardSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

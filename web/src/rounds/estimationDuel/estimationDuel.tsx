@@ -52,6 +52,11 @@ const taskPanel: TaskPanel = {
   },
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as EstimationDuelEffectUnion
+  return shown.type === 'revealed' && shown.winners.length > 0
+}
+
 export const estimationDuel: RoundTypeBlocks = {
   summary: (settings) => summary(settings as EstimationDuelSettings),
   SettingsFields: EstimationDuelSettingsFields,
@@ -62,4 +67,5 @@ export const estimationDuel: RoundTypeBlocks = {
   SpectatorView: EstimationDuelSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

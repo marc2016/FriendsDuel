@@ -36,6 +36,11 @@ export function sounds(effect: RoundEffect): Tone[] {
       }))
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as MapPinEffectUnion
+  return shown.type === 'revealed' && shown.winners.length > 0
+}
+
 export const mapPin: RoundTypeBlocks = {
   summary: (settings) => summary(settings as MapPinSettings),
   SettingsFields: MapPinSettingsFields,
@@ -56,5 +61,6 @@ export const mapPin: RoundTypeBlocks = {
     },
   },
   avatarCues,
+  applauds,
   sounds,
 }

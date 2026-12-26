@@ -439,6 +439,11 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
   }
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as PosterRoundEffectUnion
+  return shown.type === 'solved'
+}
+
 export const posterRound: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PosterRoundSettings),
   SettingsFields: PosterRoundSettingsFields,
@@ -448,4 +453,5 @@ export const posterRound: RoundTypeBlocks = {
   taskPanel: { camera: 'close' },
   answerField: { placeholder: 'Titel eingeben', maxLength: 100 },
   avatarCues,
+  applauds,
 }

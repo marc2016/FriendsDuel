@@ -46,16 +46,16 @@ public class Accounts {
   }
 
   public Account signIn(String origin, String username, String password) {
-    guard.requireNotLocked(origin);
-    Optional<Account> account = store.withUsername(Account.withoutSpacesAround(username));
+    String entered = Account.withoutSpacesAround(username);
+    guard.attempt(origin, entered);
+    Optional<Account> account = store.withUsername(entered);
     // Without an account a password is checked all the same, so that the time taken for the answer
     // does not tell whether the username exists.
     String hash = account.map(Account::passwordHash).orElse(hashOfNoAccount);
     if (!encoder.matches(password, hash) || account.isEmpty()) {
-      guard.failed(origin);
       throw new RejectionException("Benutzername oder Passwort stimmt nicht.");
     }
-    guard.succeeded(origin);
+    guard.succeeded(origin, entered);
     if (account.get().blocked()) {
       throw new RejectionException("Dieses Konto ist gesperrt.");
     }
@@ -99,9 +99,11 @@ public class Accounts {
   }
 
   private void requirePassword(Account account, String password, String rejection) {
+    guard.attemptToConfirm(account.username());
     if (!encoder.matches(password, account.passwordHash())) {
       throw new RejectionException(rejection);
     }
+    guard.confirmed(account.username());
   }
 
   public Account setSuperAdmin(String username, boolean superAdmin) {

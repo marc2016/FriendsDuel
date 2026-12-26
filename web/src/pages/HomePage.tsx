@@ -72,7 +72,9 @@ export function HomePage({
             <h1 className="flex justify-center">
               <Logo className="text-7xl sm:text-8xl md:text-7xl" />
             </h1>
-            <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
+            <p className="stage-caption text-muted-foreground">
+              Zwei Teams, ein Abend, ein Sieger.
+            </p>
           </header>
           <section
             aria-labelledby="library"

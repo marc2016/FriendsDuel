@@ -95,6 +95,14 @@ Will ein Rundentyp ohne Aktion eines Spielers weiterschalten, etwa nach 3 Sekund
 
 Die Plattform behandelt den Weckzeitpunkt wie das Ende eines Zeitlimits: Sie verschiebt ihn um die Dauer des Anhaltens, schickt im angehaltenen Spiel nichts und plant nach dem Fortsetzen und nach einem Neustart neu. Anders als ein Zeitlimit steht er in keiner Sicht: Restzeit und Zeitbalken zeigen weiter nur `timeLimit`. Sind Weckzeitpunkt und Ende des Zeitlimits zugleich fällig, kommt `WakeUp` zuerst und dann `TimeUp`. Ist die Runde zu Ende, verfällt der Weckzeitpunkt. Die Testrunde braucht keinen und lässt die Vorgabe stehen; `WakeUp` lässt ihren Zustand unverändert.
 
+### Lesezeit, Spannung und Zwischenstand
+
+Damit alle mitkommen, nimmt sich die Show um jede Frage herum Zeit. Die Längen stehen in `ShowPace` und gelten für alle Spiele.
+
+- **Lesezeit:** Nennt der Rundentyp in `questionStartsAt(state)`, wann die aktuelle Frage erschienen ist, hält die Plattform die Runde dort für 4 Sekunden an: Die Frage steht da, die Zeit läuft noch nicht, Eingaben werden abgelehnt. Spiele mit eigener Einleitung oder ohne Frage zum Lesen lassen die Methode weg.
+- **Zwischenstand:** Nennt er in `resultEndsAt(state)`, wann die Auflösung endet, bleibt die Show dort 5 Sekunden beim Punktestand oder, wenn der Raum-Admin weiterführt, bis zu seinem „Weiter“. Heißt das Feld für die Punkte der Runde im Inhalt `roundPoints`, zählt die Oberfläche sie zum Punktestand dazu.
+- **Spannung:** Erscheinen die Antworten sonst alle auf einmal, bekommt der Rundentyp vor der Auflösung eine eigene Phase der Länge `ShowPace.suspenseFor(Antworten)` und schickt eine `SuspenseView` mit. `UncoveredAnswers` deckt sie auf Fernseher und Handy einzeln auf. Punkte und Effekte kommen erst mit der Auflösung.
+
 ### Signalzeitpunkt und Zeitabgleich
 
 Soll auf allen Geräten im selben Moment etwas erscheinen, ohne dass der Server in diesem Moment eine Nachricht schickt, etwa das Signal der Reaktionsrunde, nennt ein Rundentyp den Zeitpunkt in `signalAt(state)`, in der Zeit der Runde; die Vorgabe ist „nie“. Die Plattform verschiebt ihn bei Pausen und nach einem Neustart wie ein Zeitlimit, rechnet ihn in Serverzeit um und gibt ihn als `signalAt` im `RoundView` an alle Geräte, Handys wie Zuschaueransichten; im angehaltenen Spiel steht dort `null`. Anders als ein Zeitlimit zeigt der Rahmen ihn nirgends an. Wer ihn aus den Nachrichten liest, weiß, wann das Signal kommt; ein Rundentyp, für den das ein Geheimnis wäre, das Betrug verhindern soll, kann ihn nicht nutzen.

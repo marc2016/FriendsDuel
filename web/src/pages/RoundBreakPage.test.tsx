@@ -249,6 +249,7 @@ describe('RoundBreakPage', () => {
             missingTeams: [],
             forMissingTeam: false,
             intro: false,
+            reading: false,
             standings: false,
             introEndsAt: null,
             greetingStartsAt: null,

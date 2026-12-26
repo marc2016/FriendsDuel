@@ -5,6 +5,7 @@ import { FigureLine } from '@/rounds/estimationDuel/FigureLine'
 import { pointsOfBothTeams, TEAM_NAMES, withUnit } from '@/rounds/estimationDuel/numbers'
 import { RankedEstimates } from '@/rounds/estimationDuel/RankedEstimates'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
+import { UncoveredAnswers } from '@/rounds/suspense/UncoveredAnswers'
 
 /** The panel of the own screen; the figures below it belong to the platform until the reveal. */
 export function EstimationDuelPhoneView({ content, teams = [] }: PhoneViewProps) {
@@ -46,7 +47,14 @@ export function EstimationDuelPhoneView({ content, teams = [] }: PhoneViewProps)
           {view.question}
         </h2>
       )}
-      {view.ownEstimate !== null && (
+      {view.suspense && (
+        <UncoveredAnswers
+          suspense={view.suspense}
+          label="Schätzungen"
+          shown={(text) => withUnit(Number(text), view.unit)}
+        />
+      )}
+      {!view.suspense && view.ownEstimate !== null && (
         <>
           <p className="border-3 border-gold px-3 py-2 text-center md:flex md:h-18 md:items-center md:justify-center md:gap-4 md:py-0">
             <span className="block text-muted-foreground">Deine Schätzung: </span>

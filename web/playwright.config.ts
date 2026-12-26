@@ -33,6 +33,13 @@ function withEmptyDatabase(composeFile: string, command: string) {
   return `docker compose -f '${composeFile}' down --volumes && ${command}`
 }
 
+// The server tests check the calm pace around the questions; here it would only cost time.
+const WITHOUT_PACE = {
+  FRIENDSDUEL_PACE_READING: '0s',
+  FRIENDSDUEL_PACE_SUSPENSE: '0s',
+  FRIENDSDUEL_PACE_STANDINGS: '0s',
+}
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -61,6 +68,7 @@ export default defineConfig({
         ...ALL_TESTS_FROM_ONE_DEVICE,
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_SHOW_ADVANCE: 'AUTOMATIC',
+        ...WITHOUT_PACE,
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
         FRIENDSDUEL_AIPROVIDERS_TESTURL: FAKE_AI_URL,
         FRIENDSDUEL_COMMONS_UPLOAD_URL: `http://localhost:${FAKE_TMDB_PORT}/commons/`,
@@ -86,6 +94,7 @@ export default defineConfig({
         ...ALL_TESTS_FROM_ONE_DEVICE,
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_SHOW_ADVANCE: 'AUTOMATIC',
+        ...WITHOUT_PACE,
         FRIENDSDUEL_TMDB_API_URL: `http://localhost:${FAKE_TMDB_PORT}/3`,
         FRIENDSDUEL_TMDB_IMAGE_URL: `http://localhost:${FAKE_TMDB_PORT}/t/p`,
         FRIENDSDUEL_MUSIC_QUIZ_ENABLED: 'true',

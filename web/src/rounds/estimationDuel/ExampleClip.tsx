@@ -16,6 +16,7 @@ const ASKED: EstimationDuelView = {
   estimated: [],
   ownEstimate: null,
   roundPoints: { RED: 0, BLUE: 0 },
+  suspense: null,
   reveal: null,
 }
 

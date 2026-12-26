@@ -2,6 +2,8 @@ package de.friendsduel.round.undercover;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.SuspenseView;
+import de.friendsduel.round.SuspenseView.UncoveredAnswer;
 import de.friendsduel.round.Viewer;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +26,7 @@ public record UndercoverView(
     List<List<UndercoverClue>> clues,
     List<String> voted,
     @Nullable String ownVote,
+    @Nullable SuspenseView suspense,
     @Nullable String unmasked,
     Map<Team, Integer> roundPoints,
     @Nullable UndercoverReveal reveal) {
@@ -70,6 +73,9 @@ public record UndercoverView(
         playing && pass != null && voting
             ? pass.voteOf(self).map(vote -> vote.suspect().value()).orElse(null)
             : null,
+        round.phase() instanceof UndercoverPhase.Suspense suspense
+            ? suspenseOf(round, suspense)
+            : null,
         pass != null && pass.unmasked() ? pass.spy().value() : null,
         round.roundPoints(),
         pass != null && revealing ? revealOf(round, pass) : null);
@@ -102,6 +108,16 @@ public record UndercoverView(
 
   private static List<String> votedOf(UndercoverRound round) {
     return round.validVotes().stream().map(vote -> vote.voter().value()).toList();
+  }
+
+  private static SuspenseView suspenseOf(UndercoverRound round, UndercoverPhase.Suspense suspense) {
+    return SuspenseView.of(
+        suspense.timeLimit(),
+        round.validVotes().stream()
+            .map(vote ->
+                new UncoveredAnswer(
+                    vote.voter().value(), round.teamOf(vote.voter()), vote.suspect().value()))
+            .toList());
   }
 
   private static UndercoverReveal revealOf(UndercoverRound round, Pass pass) {

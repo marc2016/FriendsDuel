@@ -15,6 +15,7 @@ const ASKED: MajorityGameView = {
   answered: [],
   ownAnswer: null,
   roundPoints: { RED: 0, BLUE: 0 },
+  suspense: null,
   reveal: null,
 }
 

@@ -22,7 +22,7 @@ class SurveyBoardRestartAcceptanceTest {
       {"questions":2,"category":null,"categoryName":null,"boardSize":null,"buzzSeconds":15,
        "faceoffAnswerSeconds":25,"turnSeconds":40,"stealSeconds":60,"stealEnabled":true}
       """;
-  private static final Duration INTRO = Duration.ofSeconds(3);
+  private static final Duration INTRO = Duration.ofSeconds(4);
   private static final Duration VERDICT = Duration.ofSeconds(3);
 
   private final TestDatabase database = TestDatabase.createFresh();

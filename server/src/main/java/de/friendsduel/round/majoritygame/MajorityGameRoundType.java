@@ -24,6 +24,7 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypePresentation;
+import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.majoritygame.MajorityGameChoices.MajorityGamePack;
@@ -33,6 +34,7 @@ import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameRevealed
 import de.friendsduel.round.majoritygame.MajorityPhase.Answering;
 import de.friendsduel.round.majoritygame.MajorityPhase.Over;
 import de.friendsduel.round.majoritygame.MajorityPhase.Revealing;
+import de.friendsduel.round.majoritygame.MajorityPhase.Suspense;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -42,6 +44,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -61,9 +64,16 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   static final int MAX_ANSWER_LENGTH = 40;
 
   private final MajorityCatalog catalog;
+  private final ShowPace pace;
 
   MajorityGameRoundType(MajorityCatalog catalog) {
+    this(catalog, ShowPace.NONE);
+  }
+
+  @Autowired
+  MajorityGameRoundType(MajorityCatalog catalog, ShowPace pace) {
     this.catalog = catalog;
+    this.pace = pace;
   }
 
   @Override
@@ -158,7 +168,8 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
           when acted.action() == RoundAction.ACCEPT_ANSWER
               && state.phase() instanceof Revealing revealing ->
           tapped(state, revealing, Objects.requireNonNull(acted.input().choice()));
-      case TimeUp timeUp when state.phase() instanceof Answering -> revealed(state, timeUp.at());
+      case TimeUp timeUp when state.phase() instanceof Answering -> uncovered(state, timeUp.at());
+      case TimeUp timeUp when state.phase() instanceof Suspense -> revealed(state, timeUp.at());
       case TimeUp timeUp when state.phase() instanceof Revealing ->
           RoundStep.withoutEffects(
               state.isLastQuestion()
@@ -175,7 +186,7 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
     return new Answering(new TimeLimit(at, at.plusSeconds(settings.secondsToAnswer())));
   }
 
-  private static RoundStep<MajorityGame> answered(MajorityGame state, PlayerActed acted) {
+  private RoundStep<MajorityGame> answered(MajorityGame state, PlayerActed acted) {
     MajorityGame withAnswer =
         state.with(
             new PlayerAnswer(
@@ -184,17 +195,25 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
     if (!withAnswer.everyoneAnswered()) {
       return new RoundStep<>(withAnswer, List.of(answeredEffect));
     }
-    RoundStep<MajorityGame> reveal = revealed(withAnswer, acted.at());
+    RoundStep<MajorityGame> reveal = uncovered(withAnswer, acted.at());
     return new RoundStep<>(
         reveal.state(),
         Stream.concat(Stream.of(answeredEffect), reveal.effects().stream()).toList());
   }
 
-  private static RoundStep<MajorityGame> leftWhileAnswering(MajorityGame state, PlayerLeft left) {
+  private RoundStep<MajorityGame> leftWhileAnswering(MajorityGame state, PlayerLeft left) {
     MajorityGame withoutPlayer = state.without(left.player()).withoutAnswerOf(left.player());
     return withoutPlayer.everyoneAnswered()
-        ? revealed(withoutPlayer, left.at())
+        ? uncovered(withoutPlayer, left.at())
         : RoundStep.withoutEffects(withoutPlayer);
+  }
+
+  /** Uncovers the answers one by one before the result, if there are any. */
+  private RoundStep<MajorityGame> uncovered(MajorityGame state, Instant at) {
+    Duration suspense = pace.suspenseFor(state.answers().size());
+    return suspense.isPositive()
+        ? RoundStep.withoutEffects(state.in(new Suspense(new TimeLimit(at, at.plus(suspense)))))
+        : revealed(state, at);
   }
 
   private static RoundStep<MajorityGame> revealed(MajorityGame state, Instant at) {
@@ -290,6 +309,7 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   public Optional<TimeLimit> timeLimit(MajorityGame state) {
     return switch (state.phase()) {
       case Answering answering -> Optional.of(answering.timeLimit());
+      case Suspense suspense -> Optional.of(suspense.timeLimit());
       case Revealing revealing -> Optional.of(revealing.timeLimit());
       case Over over -> Optional.empty();
     };
@@ -309,6 +329,13 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   public Optional<BotMove> thinkingBotMove(
       MajorityGame state, Nickname bot, BotLevel level, BotMind mind) {
     return MajorityGameBot.thinkingMoveOf(state, bot, level, mind);
+  }
+
+  @Override
+  public Optional<Instant> questionStartsAt(MajorityGame state) {
+    return state.phase() instanceof Answering answering
+        ? Optional.of(answering.timeLimit().start())
+        : Optional.empty();
   }
 
   @Override

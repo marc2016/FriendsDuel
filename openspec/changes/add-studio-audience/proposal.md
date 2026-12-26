@@ -11,6 +11,8 @@ Der Abend soll sich wie eine Fernsehshow anfühlen. Wenn heute ein Team Punkte b
 - **Publikum im Studio:** Auf dem Hauptbildschirm sitzt vorne im Bild eine Reihe Publikum als Pixel-Silhouetten vor der Bühne.
 - **Applaus bei Punkten:** Bekommt ein Team Punkte, reißt das Publikum die Hände hoch und klatscht, über der Bühne leuchtet ein „Applaus“-Schild, und am Fernseher ist Klatschen zu hören.
 - **Klänge ohne Durcheinander:** Der Applaus ersetzt am Fernseher den heutigen Punkte-Klang; der Jubel beim Sieg beginnt nach der Fanfare.
+- **Applaus je Frage:** Schon die Punkte einer Frage lösen Applaus aus, nicht erst die Punkte am Ende der Runde.
+- **„Oooh“ bei Fehlern:** Bei einer falschen Antwort oder einer Frage, die niemand löst, greift sich das Publikum an den Kopf, und am Fernseher ist ein kurzes „Oooh“ zu hören.
 - **Stärker bei großen Momenten:** Am Ende einer Runde und beim Sieg jubelt das Publikum länger.
 - **Ruhig dazwischen:** Ohne Punkte sitzt das Publikum still, und die Punktestände bleiben vor dem Publikum lesbar.
 
@@ -18,7 +20,7 @@ Online und am Tisch (`docs/spielmodi.md`): Das Publikum zeigt die Zuschaueransic
 
 Nicht Teil dieser Änderung:
 
-- Ein „Oooh“ bei falschen Antworten oder andere Reaktionen als Applaus und Jubel.
+- Andere Reaktionen als Applaus, Jubel und „Oooh“.
 - Ein Publikum, das zu einem Team hält.
 - Ton auf den Handys.
 
@@ -30,7 +32,7 @@ Keine.
 
 ### Modified Capabilities
 
-- `spectator-display`: Neue Anforderungen „Publikum im Studio“ und „Applaus bei Punkten“.
+- `spectator-display`: Neue Anforderungen „Publikum im Studio“, „Applaus bei Punkten“ und „Oooh bei Fehlern“.
 
 ## Impact
 

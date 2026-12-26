@@ -3,15 +3,11 @@ import type { AvatarMood } from '@/avatar/AvatarFigure'
 import { useAvatarMood } from '@/avatar/moods'
 import { pixelFigure, type DrawnLayer } from '@/avatar/pixel/pixelFigure'
 import { announcedIn } from '@/components/AnnouncementCard'
-import { useLatestShowMoment } from '@/connection/showMoments'
 import type { RoomView, Team } from '@/generated/messages'
 import { useLook } from '@/looks/lookContext'
 import { SoftStudioBackdrop } from '@/looks/softStudio/SoftStudioBackdrop'
 import { prefersStillness } from '@/looks/studioRoom/stillness'
-import { celebrationDelay } from '@/looks/trophy/handover'
 import {
-  APPLAUSE_SECONDS,
-  FINAL_APPLAUSE_SECONDS,
   SHOTS,
   VIEW,
   cameraAt,
@@ -19,6 +15,7 @@ import {
   type Point,
   type Shot,
 } from '@/looks/studioRoom/studioRoom'
+import { useAudience } from '@/looks/studioRoom/useAudience'
 
 // Twelve pictures a second suit pixel art and spare the weak browsers of televisions.
 const FRAME_SECONDS = 1 / 12
@@ -107,27 +104,16 @@ function PixelStudioBackdrop({ room, calm, shot }: { room: RoomView; calm: boole
     () => ({ red: seatedOf(room, 'RED', shot, moods), blue: seatedOf(room, 'BLUE', shot, moods) }),
     [room, shot, moods],
   )
-  const applauded = useLatestShowMoment(
-    (moment) => moment.type === 'scoreChanged' || moment.type === 'eveningFinished',
-  )
-  const scene = useRef({ seated, applauseFrom: 0, applauseUntil: 0 })
+  const reaction = useAudience()
+  const scene = useRef({ seated, reaction })
   useEffect(() => {
-    scene.current.seated = seated
-  }, [seated])
+    scene.current = { seated, reaction }
+  }, [seated, reaction])
   const camera = useRef<{ from: Point; to: Point; startedAt: number }>({
     from: SHOTS[shot],
     to: SHOTS[shot],
     startedAt: 0,
   })
-
-  useEffect(() => {
-    if (!applauded) return
-    const { moment } = applauded
-    const finished = moment.type === 'eveningFinished'
-    const from = performance.now() / 1000 + (finished ? celebrationDelay(moment) / 1000 : 0)
-    scene.current.applauseFrom = from
-    scene.current.applauseUntil = from + (finished ? FINAL_APPLAUSE_SECONDS : APPLAUSE_SECONDS)
-  }, [applauded])
 
   useEffect(() => {
     const now = performance.now() / 1000
@@ -151,8 +137,8 @@ function PixelStudioBackdrop({ room, calm, shot }: { room: RoomView; calm: boole
     let painted = -1
     const paint = (millis: number) => {
       const now = millis / 1000
-      const { applauseFrom, applauseUntil } = scene.current
-      const applause = !still && now >= applauseFrom && now < applauseUntil
+      const { seated, reaction } = scene.current
+      const applause = !still && reaction !== undefined && reaction !== 'ooh'
       const pause = calm && !applause ? CALM_FRAME_SECONDS : FRAME_SECONDS
       if (now - painted >= pause && !document.hidden) {
         painted = now
@@ -160,8 +146,9 @@ function PixelStudioBackdrop({ room, calm, shot }: { room: RoomView; calm: boole
         paintStudio(context, {
           camera: still ? move.to : cameraAt(move.from, move.to, move.startedAt, now),
           time: still ? 0 : now - opened,
-          seated: scene.current.seated,
+          seated,
           applause,
+          ooh: reaction === 'ooh',
           colourOf,
         })
       }

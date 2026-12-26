@@ -1,3 +1,4 @@
+import { ApplauseSign } from '@/components/ApplauseSign'
 import { BuzzShockwave } from '@/components/BuzzShockwave'
 import { Confetti } from '@/components/Confetti'
 import { ScoreCorrectionNotice } from '@/components/ScoreCorrectionNotice'
@@ -8,6 +9,7 @@ export function ShowMomentOverlays({ teams, large }: { teams: TeamView[]; large:
   return (
     <>
       <BuzzShockwave teams={teams} large={large} />
+      <ApplauseSign large={large} />
       <Confetti large={large} />
       <ScoreCorrectionNotice teams={teams} large={large} />
     </>

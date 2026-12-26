@@ -1,16 +1,30 @@
 import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {
   ShowMomentsContext,
-  useShowMomentKeptAcrossViews,
+  type NumberedShowMoment,
   type ShowMoment,
 } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
-import { celebrationDelay } from '@/looks/trophy/handover'
+import { strongestReaction, type AudienceReaction } from '@/rounds/audience'
 import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { SoundBoard, type Sound, type Tone } from './SoundBoard'
 import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMuted'
 
 const NOTHING_TO_SUBSCRIBE = () => () => {}
+
+// When the recordings of the applause start, in seconds: one after the other for a longer cheer.
+const APPLAUSE_AT: Record<Exclude<AudienceReaction, 'ooh'>, number[]> = {
+  applause: [0],
+  cheer: [0, 2.6],
+  finale: [0, 2.6, 5.2],
+}
+// The winners of the evening are cheered only after the fanfare.
+const FANFARE_SECONDS = 1.7
+// Mistakes in quick succession are one "Oooh".
+const SECONDS_BETWEEN_OOHS = 3
+// The points of the last round and the end of the evening arrive one after the other; the audience
+// waits this long, so that it cheers for both at once.
+const COLLECTING_MILLIS = 150
 
 export function useSpectatorSound(phase?: RoomView['phase']) {
   const [board] = useState(() => ('AudioContext' in window ? new SoundBoard() : undefined))
@@ -21,7 +35,8 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   const [muted, setMuted] = useState(rememberedSpectatorMuted)
   const showMoments = useContext(ShowMomentsContext)
   const lastHandled = useRef(0)
-  const lastApplauded = useRef(0)
+  const lastOoh = useRef(-SECONDS_BETWEEN_OOHS)
+  const collected = useRef<NumberedShowMoment[]>([])
   const asksToUnlock = unlocked === false && !muted
 
   useEffect(() => {
@@ -62,40 +77,53 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   }, [board, muted, shot])
 
   useEffect(() => {
-    for (const { id, moment } of showMoments) {
-      if (id <= lastHandled.current) {
-        continue
-      }
-      lastHandled.current = id
+    const latest = showMoments.filter(({ id }) => id > lastHandled.current)
+    if (latest.length === 0) {
+      return
+    }
+    lastHandled.current = latest.at(-1)!.id
+    if (!board?.unlocked || muted) {
+      return
+    }
+    for (const { moment } of latest) {
       const sound = soundOf(moment)
-      const applauded =
-        sound === 'points' && board?.unlocked && !muted && board.playRecording('applause')
-      if (board?.unlocked && !muted && sound && !applauded) {
+      if (sound) {
         board.play(sound)
       }
       const tones = tonesOf(moment)
-      if (board?.unlocked && !muted && tones) {
+      if (tones) {
         board.playTones(tones)
       }
     }
+    const alreadyCollecting = collected.current.length > 0
+    collected.current.push(...latest)
+    if (alreadyCollecting) {
+      return
+    }
+    setTimeout(() => {
+      const strongest = strongestReaction(collected.current)
+      collected.current = []
+      if (!board.unlocked || !strongest) {
+        return
+      }
+      const { reaction, delayMillis } = strongest
+      if (reaction !== 'ooh') {
+        const start = Math.max(delayMillis / 1000, reaction === 'finale' ? FANFARE_SECONDS : 0)
+        const applauded = APPLAUSE_AT[reaction].map((at) =>
+          board.playRecording('applause', start + at),
+        )
+        if (reaction !== 'finale' && !applauded[0]) {
+          board.play('points')
+        }
+        return
+      }
+      const now = performance.now() / 1000
+      if (now - lastOoh.current >= SECONDS_BETWEEN_OOHS) {
+        lastOoh.current = now
+        board.playRecording('ooh')
+      }
+    }, COLLECTING_MILLIS)
   }, [board, muted, showMoments])
-
-  // The audience claps when the winners lift the trophy, a moment after the fanfare.
-  const finish = useShowMomentKeptAcrossViews(({ type }) => type === 'eveningFinished')
-  const showsResult = phase === 'RESULT'
-  useEffect(() => {
-    if (!board || !audible || !showsResult || finish?.moment.type !== 'eveningFinished') {
-      return
-    }
-    if (finish.id <= lastApplauded.current) {
-      return
-    }
-    const applause = setTimeout(() => {
-      lastApplauded.current = finish.id
-      board.playRecording('applause')
-    }, celebrationDelay(finish.moment))
-    return () => clearTimeout(applause)
-  }, [board, audible, showsResult, finish])
 
   useEffect(() => {
     if (!board || unlocked !== false) {
@@ -144,8 +172,6 @@ function soundOf(moment: ShowMoment): Sound | undefined {
       return moment.effect.type === 'buzzed' ? 'buzzer' : undefined
     case 'roundStarted':
       return 'roundStart'
-    case 'scoreChanged':
-      return 'points'
     case 'eveningFinished':
       return 'fanfare'
   }

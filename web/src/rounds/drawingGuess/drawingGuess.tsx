@@ -44,6 +44,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as DrawingGuessEffectUnion
+  return shown.type === 'solved'
+}
+
 export const drawingGuess: RoundTypeBlocks = {
   summary: (settings) => summary(settings as DrawingGuessSettings),
   SettingsFields: DrawingGuessSettingsFields,
@@ -66,4 +71,5 @@ export const drawingGuess: RoundTypeBlocks = {
   },
   answerField: { placeholder: 'Dein Tipp', maxLength: 40 },
   avatarCues,
+  applauds,
 }

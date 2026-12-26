@@ -51,6 +51,11 @@ export function sounds(effect: RoundEffect): Tone[] | undefined {
   }
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as ConfettiBombEffectUnion
+  return shown.type === 'bombDefused'
+}
+
 export const confettiBomb: RoundTypeBlocks = {
   summary: (settings) => summary(settings as ConfettiBombSettings),
   SettingsFields: ConfettiBombSettingsFields,
@@ -59,5 +64,6 @@ export const confettiBomb: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
   sounds,
 }

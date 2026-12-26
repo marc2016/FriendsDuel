@@ -69,7 +69,11 @@ describe('the studio of Trickfilm', () => {
     ['on the way', WALK_MILLIS / 2, 4],
     ['on the sofas', WALK_MILLIS * 2, 1],
   ])('shows everyone %s in a break', (_, sinceMillis, onFoot) => {
-    const pause = { since: Date.now() - sinceMillis, endsAt: null } as PauseView
+    const pause = {
+      since: Date.now() - sinceMillis,
+      endsAt: null,
+      missingTeams: [] as string[],
+    } as PauseView
     const { container } = render(
       <LookContext value="animated">
         <BreakPicture

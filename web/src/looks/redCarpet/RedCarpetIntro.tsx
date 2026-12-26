@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { waitingForTheRoomAdmin } from '@/components/PauseNotice'
-import type { PauseView, ShowAdvance, TeamView, Waved } from '@/generated/messages'
+import type { PauseView, RoomView, ShowAdvance, TeamView, Waved } from '@/generated/messages'
 import { GreetingScene } from '@/looks/host/GreetingScene'
 import { greetingAt, greetingHasBegun, isWaving } from '@/looks/host/greetingTimeline'
 import { useLook } from '@/looks/lookContext'
+import { WayToTheDesks } from '@/looks/studioBreak/WayToTheDesks'
+import { prefersStillness } from '@/looks/studioRoom/stillness'
 import { arrivalsIn, introDurationMillis, introMomentAt } from './introTimeline'
 import { RedCarpetScene } from './RedCarpetScene'
 import { SOFT_INTRO_BACKGROUND, SoftRedCarpetScene } from './SoftRedCarpetScene'
@@ -12,11 +14,8 @@ import { SOFT_INTRO_BACKGROUND, SoftRedCarpetScene } from './SoftRedCarpetScene'
 const FRAME_MILLIS = 40
 
 type RedCarpetIntroProps = {
-  pause: PauseView | null | undefined
-  teams: TeamView[]
+  room: RoomView
   serverClockOffset: number
-  // With the room admin moving the show on, the last guest waits on the stage for "Weiter".
-  advance?: ShowAdvance
   onSkip?: () => void
   // The player whose device this is; a TV has none.
   viewerNickname?: string
@@ -26,19 +25,45 @@ type RedCarpetIntroProps = {
 
 // Lies above every page of the room while the evening waits for its guests: the server holds the
 // first round in an intro pause, and every screen plays the red carpet from the pause's start on
-// and the greeting of the show host after it.
-export function RedCarpetIntro({ pause, ...rest }: RedCarpetIntroProps) {
-  if (!pause?.intro) {
-    return null
+// and the greeting of the show host after it. Then everyone walks from the sofas to the desks.
+export function RedCarpetIntro({ room, ...rest }: RedCarpetIntroProps) {
+  const pause = room.match?.pause
+  // Whoever skips the red carpet has seen nobody on the sofas and goes straight to the first game.
+  const [lastGreeted, setLastGreeted] = useState<string>()
+  const arrive = useCallback(() => setLastGreeted(undefined), [])
+
+  if (pause?.intro) {
+    return (
+      <IntroPlaying
+        pause={pause}
+        teams={room.teams}
+        advance={room.advance}
+        onGreet={setLastGreeted}
+        {...rest}
+      />
+    )
   }
-  return <IntroPlaying pause={pause} {...rest} />
+  if (lastGreeted !== undefined && !pause && room.phase === 'ROUND_BREAK' && !prefersStillness()) {
+    return (
+      <WayToTheDesks
+        room={room}
+        lastGuest={lastGreeted}
+        serverClockOffset={rest.serverClockOffset}
+        onArrival={arrive}
+      />
+    )
+  }
+  return null
 }
 
-function IntroPlaying({
-  pause,
-  serverClockOffset,
-  ...rest
-}: RedCarpetIntroProps & { pause: PauseView }) {
+type IntroProps = Omit<RedCarpetIntroProps, 'room'> & {
+  teams: TeamView[]
+  // With the room admin moving the show on, the last guest waits on the stage for "Weiter".
+  advance?: ShowAdvance
+  onGreet: (nickname: string) => void
+}
+
+function IntroPlaying({ pause, serverClockOffset, ...rest }: IntroProps & { pause: PauseView }) {
   const [serverNow, setServerNow] = useState(() => Date.now() + serverClockOffset)
   useEffect(() => {
     const ticking = setInterval(() => setServerNow(Date.now() + serverClockOffset), FRAME_MILLIS)
@@ -52,13 +77,14 @@ function IntroPlaying({
   )
 }
 
-type PartProps = Omit<RedCarpetIntroProps, 'pause' | 'serverClockOffset'> & { serverNow: number }
+type PartProps = Omit<IntroProps, 'serverClockOffset'> & { serverNow: number }
 
 function GreetingPart({
   pause,
   serverNow,
   teams,
   advance,
+  onGreet,
   onSkip,
   viewerNickname,
   onWave,
@@ -68,6 +94,10 @@ function GreetingPart({
   const waitsForTheRoomAdmin = !current && advance === 'MANUAL'
   // Until the server ends the pause, the last guest stays on the stage, without controls.
   const greeting = current ?? pause.greetings.at(-1)
+  const greeted = greeting?.nickname
+  useEffect(() => {
+    if (greeted !== undefined) onGreet(greeted)
+  }, [greeted, onGreet])
   if (!greeting) {
     return null
   }
@@ -125,7 +155,7 @@ function RedCarpetPart({ since, serverNow, teams, onSkip }: PartProps & { since:
         moment={moment}
         elapsed={elapsed}
         arrivals={arrivals}
-        flashesLightTheScreen={!prefersReducedMotion()}
+        flashesLightTheScreen={!prefersStillness()}
       />
       <p role="status" className="sr-only">
         {caption}
@@ -141,10 +171,4 @@ function SkipButton({ onSkip, label }: { onSkip: () => void; label: string }) {
       {label}
     </Button>
   )
-}
-
-function prefersReducedMotion() {
-  return typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false
 }

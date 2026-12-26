@@ -76,7 +76,7 @@ class SurveyBoardPlayTest {
   }
 
   @Test
-  void eachQuestionBeginsWithAnIntroThatGoesOnByItselfAfter3SecondsWithoutRemainingTime() {
+  void eachQuestionBeginsWithAnIntroThatGoesOnByItselfAfter4SecondsWithoutRemainingTime() {
     catalog.offers(MorningQuestion.QUESTION);
 
     SurveyBoard state = surveyBoard.start(settings(1, null, null), start(1));
@@ -85,7 +85,7 @@ class SurveyBoardPlayTest {
     assertThat(view.phase()).isEqualTo(SurveyBoardPhase.INTRO);
     assertThat(view.question()).isEqualTo("Nenne etwas, das man morgens als Erstes macht.");
     assertThat(surveyBoard.timeLimit(state)).isEmpty();
-    assertThat(surveyBoard.wakeUpAt(state)).contains(START.plusSeconds(3));
+    assertThat(surveyBoard.wakeUpAt(state)).contains(START.plusSeconds(4));
     assertThat(surveyBoard.pointsOnceOver(state)).isEmpty();
   }
 
@@ -117,14 +117,14 @@ class SurveyBoardPlayTest {
     catalog.offers(MorningQuestion.QUESTION);
     SurveyBoard intro = surveyBoard.start(settings(1, null, null), start(1));
 
-    SurveyBoard buzzing = handled(intro, new WakeUp(START.plusSeconds(3)));
+    SurveyBoard buzzing = handled(intro, new WakeUp(START.plusSeconds(4)));
 
     SurveyBoardView view = viewOf(buzzing);
     assertThat(view.phase()).isEqualTo(SurveyBoardPhase.BUZZING);
     assertThat(view.front()).isEqualTo(Map.of(Team.RED, "Anna", Team.BLUE, "Cem"));
     assertThat(surveyBoard.wakeUpAt(buzzing)).isEmpty();
     assertThat(surveyBoard.timeLimit(buzzing))
-        .contains(new TimeLimit(START.plusSeconds(3), START.plusSeconds(18)));
+        .contains(new TimeLimit(START.plusSeconds(4), START.plusSeconds(19)));
     assertThat(surveyBoard.allows(buzzing, ANNA, RoundAction.BUZZ)).isTrue();
     assertThat(surveyBoard.allows(buzzing, CEM, RoundAction.BUZZ)).isTrue();
     assertThat(surveyBoard.allows(buzzing, BEN, RoundAction.BUZZ)).isFalse();
@@ -138,7 +138,7 @@ class SurveyBoardPlayTest {
         new RoundStart(Map.of(Team.RED, List.of(ANNA, BEN), Team.BLUE, List.of()), START, 1);
     SurveyBoard intro = surveyBoard.start(settings(1, null, null), onlyRed);
 
-    SurveyBoard afterIntro = handled(intro, new WakeUp(START.plusSeconds(3)));
+    SurveyBoard afterIntro = handled(intro, new WakeUp(START.plusSeconds(4)));
 
     SurveyBoardView view = viewOf(afterIntro);
     assertThat(view.phase()).isEqualTo(SurveyBoardPhase.TEAM_TURN);
@@ -146,7 +146,7 @@ class SurveyBoardPlayTest {
     assertThat(view.front()).isEqualTo(Map.of(Team.RED, "Anna"));
     assertThat(view.actor()).isEqualTo("Ben");
     assertThat(surveyBoard.timeLimit(afterIntro))
-        .contains(new TimeLimit(START.plusSeconds(3), START.plusSeconds(43)));
+        .contains(new TimeLimit(START.plusSeconds(4), START.plusSeconds(44)));
     assertThat(surveyBoard.allows(afterIntro, BEN, RoundAction.ANSWER)).isTrue();
     assertThat(surveyBoard.allows(afterIntro, ANNA, RoundAction.BUZZ)).isFalse();
   }

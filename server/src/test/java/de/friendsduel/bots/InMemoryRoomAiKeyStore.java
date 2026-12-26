@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-class InMemoryRoomAiKeyStore implements RoomAiKeyStore {
+public class InMemoryRoomAiKeyStore implements RoomAiKeyStore {
 
   private final Map<String, List<RoomAiKey>> saved = new ConcurrentHashMap<>();
 

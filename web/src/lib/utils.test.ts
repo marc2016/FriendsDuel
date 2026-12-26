@@ -14,4 +14,8 @@ describe('cn', () => {
       'text-muted-foreground text-round-source',
     )
   })
+
+  it('keeps a line height given before a text size', () => {
+    expect(cn('leading-none', 'text-lg')).toBe('leading-none text-lg')
+  })
 })

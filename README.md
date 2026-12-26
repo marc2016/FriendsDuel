@@ -20,7 +20,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 - **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit sonnigem Tal, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort. Über Pixel liegt ein Bild wie auf einem alten Röhrenfernseher; jedes Gerät kann diesen CRT-Filter für sich abstellen.
 - **Vollbild:** Ein Knopf bringt in jedem Spiel den Spielbereich auf den ganzen Bildschirm, am Fernseher, Rechner und Handy.
 - **Titelmusik:** Auf der Startseite läuft leise eine eigene Spielshow-Melodie, bei dem, der den Raum eröffnet, bis zum Spielstart. Ein Knopf schaltet sie stumm.
-- **Ton auf dem Fernseher:** Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
+- **Ton auf dem Fernseher:** Der Moderator begrüßt euch, sagt jedes Spiel an und gratuliert am Ende mit eigener Stimme. Dazu kommen Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
 - **Nichts geht verloren:** Wer die Verbindung verliert, kehrt auf seinen Platz zurück. Auch nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.
 - **Konten und Bestenliste:** Gäste spielen ohne Konto. Wer will, registriert sich und bekommt gezählte Abende, Siegquote und einen Platz in der Bestenliste.
 

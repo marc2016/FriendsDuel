@@ -449,6 +449,7 @@ function applauds(effect: RoundEffect) {
 export const posterRound: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PosterRoundSettings),
   SettingsFields: PosterRoundSettingsFields,
+  spokenAnswers: true,
   PhoneView: PosterRoundPhoneView,
   SpectatorView: PosterRoundSpectatorView,
   ExampleClip,

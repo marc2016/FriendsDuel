@@ -42,6 +42,8 @@ import { SiteAdminPage } from '@/pages/SiteAdminPage'
 import { VotePage } from '@/pages/VotePage'
 import { NO_FILTER } from '@/rounds/gameFilter'
 import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
+import { TitleMusicContext, useTitleMusic } from '@/sound/useTitleMusic'
+import type { MusicPlace } from '@/sound/TitleMusic'
 
 export function App() {
   return isAdminAreaAddress() ? <AdminArea /> : <PlayerAndSpectatorArea />
@@ -166,10 +168,42 @@ function LeaderboardScreen({ connection }: { connection: ReturnType<typeof useRo
   )
 }
 
+function musicPlaceOf(
+  { room, watchedCode, pendingInvitationCode, foundRoomCode }: ReturnType<typeof useRoomConnection>,
+  inLibrary: boolean,
+): MusicPlace {
+  if (watchedCode) return 'watch'
+  if (room) return room.phase === 'LOBBY' ? 'lobby' : 'game'
+  if (pendingInvitationCode) return 'join'
+  return foundRoomCode && !inLibrary ? 'join' : 'start'
+}
+
 function PlayerAndSpectatorScreens({
   connection,
 }: {
   connection: ReturnType<typeof useRoomConnection>
+}) {
+  const library = useLibraryPlace()
+  const music = useTitleMusic(musicPlaceOf(connection, library.place !== undefined))
+  return (
+    <TitleMusicContext value={music.controls}>
+      <ScreenOfTheMoment
+        connection={connection}
+        library={library}
+        onOpeningRoom={music.openingRoom}
+      />
+    </TitleMusicContext>
+  )
+}
+
+function ScreenOfTheMoment({
+  connection,
+  library,
+  onOpeningRoom,
+}: {
+  connection: ReturnType<typeof useRoomConnection>
+  library: ReturnType<typeof useLibraryPlace>
+  onOpeningRoom: () => void
 }) {
   const {
     room,
@@ -197,7 +231,6 @@ function PlayerAndSpectatorScreens({
     send,
     watch,
   } = connection
-  const library = useLibraryPlace()
   const [libraryFilter, setLibraryFilter] = useState(NO_FILTER)
   const showAiProviders = useCallback(() => send({ type: 'showAiProviders' }), [send])
   const reportProblem = useCallback(() => send({ type: 'beginReport' }), [send])
@@ -407,9 +440,10 @@ function PlayerAndSpectatorScreens({
         gameId={openGame}
         games={games}
         onShowCatalog={showGameCatalog}
-        onStart={(nickname, avatar, bots) =>
+        onStart={(nickname, avatar, bots) => {
+          onOpeningRoom()
           send({ type: 'openQuickGame', nickname, team: 'RED', avatar, game: openGame, bots })
-        }
+        }}
         onGo={go}
         account={account}
         problem={problem}
@@ -446,7 +480,10 @@ function PlayerAndSpectatorScreens({
     <HomePage
       notice={notice}
       problem={problem}
-      onOpenRoom={(nickname, team, avatar) => send({ type: 'openRoom', nickname, team, avatar })}
+      onOpenRoom={(nickname, team, avatar) => {
+        onOpeningRoom()
+        send({ type: 'openRoom', nickname, team, avatar })
+      }}
       onFindRoom={(code) => send({ type: 'findRoom', code })}
       onGo={go}
       account={account}

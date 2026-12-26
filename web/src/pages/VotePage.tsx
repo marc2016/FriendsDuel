@@ -5,6 +5,7 @@ import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
 import { SpeakingHost } from '@/components/stage/SpeakingHost'
 import { TeamPodium } from '@/components/stage/TeamPodium'
+import { SpectatorCount } from '@/components/SpectatorCount'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import { voteLamps } from '@/components/vote/voteLamps'
@@ -150,7 +151,15 @@ export function VotePage({
           </div>
         )}
       </main>
-      <FooterBar start={start} end={<ReportFlag />} />
+      <FooterBar
+        start={start}
+        end={
+          <>
+            <SpectatorCount />
+            <ReportFlag />
+          </>
+        }
+      />
     </Stage>
   )
 }

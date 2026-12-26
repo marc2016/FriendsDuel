@@ -24,6 +24,12 @@ export const SOFT_MENU_ICONS: Record<PixelIconName, ReactNode> = {
   ),
   flag: lines('M5 21V4h13l-3 4.5 3 4.5H5'),
   menu: lines('M4 6h16M4 12h16M4 18h16'),
+  eye: (
+    <>
+      {lines('M2.5 12C6 5.5 18 5.5 21.5 12 18 18.5 6 18.5 2.5 12z')}
+      <circle cx={12} cy={12} r={2.8} />
+    </>
+  ),
   expand: lines('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'),
   shrink: lines('M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'),
   room: lines('M3 11.5L12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20'),

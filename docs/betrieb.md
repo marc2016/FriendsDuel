@@ -169,6 +169,10 @@ docker volume rm friendsduel_data
 
 Damit die Sperre nur das richtige Gerät trifft, muss der Server dessen Adresse kennen: `web` hängt sie an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, gehört `FRIENDSDUEL_PROXIES_IN_FRONT=1` in `.env`, bei zweien hintereinander `2`. Ohne diese Angabe hält der Server alle Besucher für ein einziges Gerät, und eine Sperre trifft alle; sein Log warnt dann einmal davor. Der weitere Proxy muss die Adresse des Geräts in `X-Forwarded-For` weitergeben; Caddy und Traefik tun das von selbst, nginx mit `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`. Die Zahl darf nicht zu hoch sein und `web` nicht zusätzlich am Proxy vorbei erreichbar, sonst kann ein Gerät eine fremde Adresse vortäuschen.
 
+### Bremse beim Raten von Raum-Codes
+
+Wer innerhalb von 10 Minuten 20 verschiedene falsche Raum-Codes versucht, wartet vor dem nächsten Versuch 10 Sekunden, danach je falschem Code doppelt so lange, höchstens eine Minute. Das gilt je Gerät wie bei der [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen) und nur für das Suchen, Beitreten und Zuschauen; wer schon spielt, merkt davon nichts. Außerdem sehen alle Spieler, wie viele Geräte dem Raum zuschauen: am Handy im Menü, sonst unten in der Leiste.
+
 ### Rundentyp „Filmplakate“
 
 Der Rundentyp „Filmplakate“ bringt 100 eigene Plakate mit und braucht dafür weder Schlüssel noch Verbindung nach außen. Mit einem TMDB-Schlüssel kann der Raum-Admin je Eintrag stattdessen echte Plakate von [TMDB](https://www.themoviedb.org) wählen. So richtet man ihn ein:

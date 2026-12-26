@@ -39,6 +39,22 @@ import {
 
 test.afterEach(closeOpenDevices)
 
+test('the players see how many devices watch, until these stop', async ({ browser }) => {
+  const anna = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await anna.getByRole('button', { name: 'Admin-Menü' }).click()
+  await expect(anna.getByRole('dialog')).not.toContainText('schaut zu')
+  await anna.keyboard.press('Escape')
+
+  await watch(screen, anna)
+  await anna.getByRole('button', { name: 'Admin-Menü' }).click()
+  await expect(anna.getByRole('dialog').getByTitle('1 Gerät schaut zu')).toBeVisible()
+
+  await screen.close()
+  await expect(anna.getByRole('dialog').getByTitle('1 Gerät schaut zu')).toBeHidden()
+})
+
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 
 async function watch(screen: Page, memberOfRoom: Page) {

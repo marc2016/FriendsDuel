@@ -142,6 +142,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -197,6 +198,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final ServerStatus serverStatus;
   private final ReportDesk reportDesk;
   private final ContentDesk contentDesk;
+  private final RoomCodeAttempts roomCodeAttempts;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
   private final ShowPace pace;
@@ -226,6 +228,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       ServerStatus serverStatus,
       ReportDesk reportDesk,
       ContentDesk contentDesk,
+      RoomCodeAttempts roomCodeAttempts,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       ShowPace pace,
@@ -254,6 +257,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.serverStatus = serverStatus;
     this.reportDesk = reportDesk;
     this.contentDesk = contentDesk;
+    this.roomCodeAttempts = roomCodeAttempts;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
     this.pace = pace;
@@ -342,8 +346,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       accountSessions.forget(session);
       participants.discardWriterOf(session);
       watched.ifPresent(code ->
-          inTurnOfRoomIfStillThere(
-              code, () -> participants.showToEveryoneIn(rooms.find(code))));
+          inTurnOfRoomIfStillThere(code, () -> participants.showToEveryoneIn(rooms.find(code))));
     }
   }
 
@@ -367,12 +370,12 @@ class RoomSocketHandler extends TextWebSocketHandler {
           participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
       case OpenQuickGame openQuickGame -> openQuickGame(session, openQuickGame);
       case FindRoom findRoom -> {
-        Room found = rooms.find(findRoom.code());
+        Room found = roomWithCodeTriedBy(session, findRoom.code());
         participants.reply(session, new RoomFound(found.code(), found.look()));
       }
       case JoinRoom joinRoom -> {
         participants.requireInNoRoom(session);
-        String code = rooms.find(joinRoom.code()).code();
+        String code = roomWithCodeTriedBy(session, joinRoom.code()).code();
         Optional<Account> account = accountSessions.signedInAccount(session);
         inTurnOf(code, () -> takeOrMoveSeat(session, code, joinRoom, account));
       }
@@ -391,8 +394,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case WatchRoom watchRoom -> {
         participants.requireInNoRoom(session);
-        String code = rooms.find(watchRoom.code()).code();
-        inTurnOf(code, () -> participants.watch(session, rooms.find(code)));
+        String code = roomWithCodeTriedBy(session, watchRoom.code()).code();
+        inTurnOf(
+            code,
+            () -> {
+              Room room = rooms.find(code);
+              participants.watch(session, room);
+              participants.showToEveryoneIn(room);
+            });
       }
       case ChangeTeam changeTeam ->
           changeRoomOf(
@@ -861,6 +870,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
         participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
       }
     }
+  }
+
+  private Room roomWithCodeTriedBy(WebSocketSession session, @Nullable String code) {
+    String origin = deviceOrigins.of(session);
+    roomCodeAttempts.requireNoWait(origin);
+    if (code != null && !code.isBlank() && !rooms.contains(code.toUpperCase(Locale.ROOT))) {
+      roomCodeAttempts.wrong(origin, code);
+    }
+    return rooms.find(code);
   }
 
   private Room roomAdministeredBy(WebSocketSession session) {

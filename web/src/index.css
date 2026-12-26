@@ -2606,13 +2606,21 @@
   font-size: 0.9375rem;
 }
 
-.studio-bar-input :is(input, button) {
+.studio-bar-input :is(input, button, [role='status']) {
   height: 3rem;
+}
+
+.studio-bar-input :is(input[data-beside-microphone], [role='status']) {
+  padding-right: 3rem;
 }
 
 :is(.studio-bar-input, .studio-bar-question) button {
   padding-inline: 1rem;
   font-size: 1.25rem;
+}
+
+.studio-bar-input button[data-microphone] {
+  padding: 0;
 }
 
 /* The desk of the wide camera: the figures stand behind it, their names on its front. */
@@ -4604,16 +4612,24 @@ button:is(.vote-choice, .vote-back):focus-visible {
       gap: 0.5rem;
     }
 
-    .answer-field-large input {
+    .answer-field-large :is(input, [role='status']) {
       height: 3rem;
       padding-inline: 0.75rem;
       font-size: 1.25rem;
+    }
+
+    .answer-field-large :is(input[data-beside-microphone], [role='status']) {
+      padding-right: 3rem;
     }
 
     .answer-field-large button {
       height: 3rem;
       padding-inline: 0.75rem;
       font-size: 1.125rem;
+    }
+
+    .answer-field-large button[data-microphone] {
+      padding: 0;
     }
 
     .spare-on-phones {

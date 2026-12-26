@@ -9,7 +9,7 @@ Begriffe in dieser Spec: Eine **Nutzeraktion** ist ein Tipp, ein Klick oder ein 
 ## ADDED Requirements
 
 ### Requirement: Eigene Titelmelodie
-Das System SHALL als Titelmusik eine eigene, im Projekt komponierte Melodie im Spielshow-Stil spielen, die im Browser erzeugt wird. Es SHALL dafür keine Audiodatei laden und keine Melodie Dritter nachspielen. Das README SHALL Herkunft und Lizenz der Melodie nennen.
+Das System SHALL als Titelmusik eine eigene, im Projekt komponierte Melodie im Spielshow-Stil spielen, die im Browser erzeugt wird. Es SHALL dafür keine Audiodatei laden und keine Melodie Dritter nachspielen. `docs/betrieb.md` SHALL Herkunft und Lizenz der Melodie nennen.
 
 #### Scenario: Keine Audiodatei
 - **GIVEN** ein Besucher öffnet die Startseite
@@ -17,7 +17,7 @@ Das System SHALL als Titelmusik eine eigene, im Projekt komponierte Melodie im S
 - **THEN** hat die Seite keine Audiodatei angefragt
 
 #### Scenario: Herkunft ist dokumentiert
-- **GIVEN** ein Betreiber liest das README
+- **GIVEN** ein Betreiber liest `docs/betrieb.md`
 - **WHEN** er den Abschnitt zur Titelmusik aufschlägt
 - **THEN** steht dort, dass die Melodie eine eigene Komposition für FriendsDuel ist, im Browser erzeugt wird und unter der Lizenz des Projekts steht
 
@@ -152,7 +152,7 @@ Das System SHALL die Titelmusik beim Eröffner ohne Unterbrechung von der Starts
 - **THEN** spielt keine Titelmusik
 
 ### Requirement: Wo die Titelmusik nicht spielt
-Das System SHALL die Titelmusik nur auf der Startseite und in der Lobby des Eröffners spielen; überall sonst SHALL weder Musik noch Lautsprecher-Knopf erscheinen. Beim Wechsel zur Beitrittsseite SHALL eine laufende Musik innerhalb von 1 Sekunde ausblenden. Nach jeder Rückkehr auf die Startseite SHALL die Musik dort wieder wie beim Öffnen der Startseite gelten.
+Das System SHALL die Titelmusik nur auf der Startseite, in der Spielebibliothek, die zur Startseite gehört, und in der Lobby des Eröffners spielen; überall sonst SHALL weder Musik noch Lautsprecher-Knopf erscheinen. Beim Wechsel zur Beitrittsseite SHALL eine laufende Musik innerhalb von 1 Sekunde ausblenden. Nach jeder Rückkehr auf die Startseite SHALL die Musik dort wieder wie beim Öffnen der Startseite gelten.
 
 #### Scenario: Raum suchen blendet aus
 - **GIVEN** die Titelmusik läuft auf der Startseite

@@ -18,6 +18,8 @@ import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.ShowPace;
+import de.friendsduel.round.SuspenseView.UncoveredAnswer;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.estimationduel.EstimationDuelChoices.EstimationDuelPack;
@@ -25,6 +27,7 @@ import de.friendsduel.round.estimationduel.EstimationDuelEffect.EstimationDuelEs
 import de.friendsduel.round.estimationduel.EstimationDuelEffect.EstimationDuelRevealed;
 import de.friendsduel.round.estimationduel.EstimationDuelView.EstimationDuelEstimate;
 import de.friendsduel.round.estimationduel.EstimationDuelView.EstimationDuelPlayer;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -484,6 +487,76 @@ class EstimationDuelRoundTypeTest {
       String json = JSON.writeValueAsString(state);
       assertThat(JSON.readValue(json, EstimationDuel.class)).isEqualTo(state);
     }
+  }
+
+  // ---- The suspense before the reveal.
+
+  private static final ShowPace WITH_SUSPENSE =
+      new ShowPace(Duration.ZERO, Duration.ofSeconds(6), Duration.ZERO);
+
+  @Test
+  void theEstimatesAreUncoveredOneByOneBeforeTheRevealWithTheRightNumber() {
+    var unhurried = new EstimationDuelRoundType(catalog, WITH_SUSPENSE);
+    EstimationDuel round = allFourEstimatedHamburg(unhurried);
+
+    EstimationDuelView view = unhurried.viewFor(round, SPECTATOR);
+    assertThat(view.suspense().answers())
+        .extracting(UncoveredAnswer::nickname, UncoveredAnswer::text)
+        .containsExactly(
+            tuple("Anna", "800"),
+            tuple("Ben", "3000"),
+            tuple("Carla", "1500"),
+            tuple("Dirk", "2200"));
+    assertThat(view.suspense().millisPerAnswer()).isEqualTo(1500);
+    assertThat(view.reveal()).isNull();
+    assertThat(view.roundPoints()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 0));
+    assertThat(unhurried.allows(round, new Nickname("Anna"), RoundAction.ANSWER)).isFalse();
+    Instant end = ROUND_START.plusSeconds(6);
+    assertThat(unhurried.timeLimit(round)).contains(new TimeLimit(ROUND_START, end));
+
+    RoundStep<EstimationDuel> reveal = unhurried.handle(round, new TimeUp(end));
+
+    assertThat(unhurried.viewFor(reveal.state(), SPECTATOR).suspense()).isNull();
+    assertThat(unhurried.viewFor(reveal.state(), SPECTATOR).reveal().answer()).isEqualTo(2500);
+    assertThat(reveal.effects()).hasSize(1);
+  }
+
+  @Test
+  void withoutAnyEstimateThereIsNoSuspense() {
+    var unhurried = new EstimationDuelRoundType(catalog, WITH_SUSPENSE);
+    catalog.offers(HAMBURG);
+    EstimationDuel round = unhurried.start(unhurried.defaultSettings(), START);
+
+    EstimationDuel after = unhurried.handle(round, new TimeUp(ROUND_START.plusSeconds(30))).state();
+
+    assertThat(unhurried.viewFor(after, SPECTATOR).reveal()).isNotNull();
+  }
+
+  @Test
+  void aPlayerRemovedDuringTheSuspenseIsNotWaitedForInTheNextQuestion() {
+    var unhurried = new EstimationDuelRoundType(catalog, WITH_SUSPENSE);
+    EstimationDuel round = allFourEstimatedHamburg(unhurried);
+
+    EstimationDuel without =
+        unhurried.handle(round, new PlayerLeft(new Nickname("Dirk"), ROUND_START)).state();
+
+    assertThat(without.participates(new Nickname("Dirk"))).isFalse();
+    assertThat(unhurried.viewFor(without, SPECTATOR).suspense()).isNotNull();
+  }
+
+  @Test
+  void theQuestionStartsWithTheTimeToEstimateAndIsGoneWithTheReveal() {
+    assertThat(estimationDuel.questionStartsAt(hamburg())).contains(ROUND_START);
+    assertThat(estimationDuel.questionStartsAt(allFourEstimatedHamburg())).isEmpty();
+  }
+
+  private EstimationDuel allFourEstimatedHamburg(EstimationDuelRoundType unhurried) {
+    catalog.offers(HAMBURG, ZUGSPITZE, RHINE);
+    EstimationDuel round = unhurried.start(unhurried.defaultSettings(), START);
+    round = unhurried.handle(round, acted("Anna", "800", 0)).state();
+    round = unhurried.handle(round, acted("Ben", "3000", 0)).state();
+    round = unhurried.handle(round, acted("Carla", "1500", 0)).state();
+    return unhurried.handle(round, acted("Dirk", "2200", 0)).state();
   }
 
   private EstimationDuel hamburg() {

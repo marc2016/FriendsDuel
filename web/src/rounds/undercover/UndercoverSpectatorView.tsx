@@ -4,8 +4,9 @@ import type { UndercoverReveal, UndercoverView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 import type { SpectatorViewProps } from '@/rounds/roundTypes'
+import { UncoveredAnswers } from '@/rounds/suspense/UncoveredAnswers'
 import { guessText, outcomeText } from '@/rounds/undercover/Reveal'
-import { TEAM_NAMES } from '@/rounds/undercover/teams'
+import { asVote, TEAM_NAMES } from '@/rounds/undercover/teams'
 import { useLatestEffect } from '@/rounds/undercover/undercoverEffects'
 
 export function UndercoverSpectatorView({ content }: SpectatorViewProps) {
@@ -24,7 +25,13 @@ export function UndercoverSpectatorView({ content }: SpectatorViewProps) {
         {view.clueRound !== null && ` · Hinweisrunde ${view.clueRound} von ${view.clueRounds}`}
       </WallCaption>
       <Headline view={view} />
-      {view.reveal ? <SpectatorReveal reveal={view.reveal} /> : <PlayerGrid view={view} />}
+      {view.reveal ? (
+        <SpectatorReveal reveal={view.reveal} />
+      ) : view.suspense ? (
+        <UncoveredAnswers suspense={view.suspense} label="Stimmen" shown={asVote} large />
+      ) : (
+        <PlayerGrid view={view} />
+      )}
     </div>
   )
 }
@@ -35,6 +42,7 @@ function Headline({ view }: { view: UndercoverView }) {
     reading: 'Merkt euch euer Wort!',
     clue: `${view.atClue} gibt einen Hinweis`,
     voting: 'Wer ist der Spion? Stimmt ab!',
+    suspense: 'Wen habt ihr im Verdacht?',
     guessing: `${view.unmasked} ist entlarvt! Errät der Spion das Wort der Mehrheit?`,
     revealing: null,
     over: null,

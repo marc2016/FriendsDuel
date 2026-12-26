@@ -8,6 +8,8 @@ public enum PauseCause {
   INTRO,
   // The wheel and the reveal of the next game before a round.
   LEAD,
-  // After the result of a question, until the room admin moves the show on.
+  // A new question stands there to be read before its time runs.
+  READING,
+  // After the result of a question, for a moment or until the room admin moves the show on.
   STANDINGS
 }

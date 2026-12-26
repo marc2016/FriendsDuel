@@ -1,7 +1,13 @@
 ## ADDED Requirements
 
 ### Requirement: Ruhiges Tempo zwischen den Fragen
-Das System SHALL jede Frage eines Spiels mit Fragen in dieser Reihenfolge ablaufen lassen: Lesezeit, Antworten, Spannung (nur wo mehrere Antworten aufgedeckt werden), Auflösung, Zwischenstand. Während der Lesezeit (etwa 4 Sekunden) SHALL die Frage auf allen Bildschirmen zu sehen sein, die Antwortzeit noch nicht laufen und keine Antwort und kein Buzzer angenommen werden. Während der Spannung (etwa 6 Sekunden) SHALL das System die Antworten einzeln nacheinander aufdecken. Der Zwischenstand (etwa 5 Sekunden) SHALL den Punktestand beider Teams zeigen, bevor die nächste Frage beginnt. Auch nach der letzten Frage einer Runde SHALL der Zwischenstand laufen, bevor die Rundenpause oder das Ergebnis des Abends beginnt. Die Längen SHALL für alle Spiele mit Fragen gleich sein. Hält der Raum-Admin an, SHALL jeder dieser Abschnitte wie heute stillstehen.
+Das System SHALL jede Frage eines Spiels mit Fragen in dieser Reihenfolge ablaufen lassen: Lesezeit, Antworten, Spannung, Auflösung, Zwischenstand.
+
+- **Lesezeit** (4 Sekunden): Die Frage SHALL auf allen Bildschirmen zu sehen sein, die Antwortzeit noch nicht laufen und keine Antwort und kein Buzzer angenommen werden. Das SHALL für Umfragebrett, Schätzduell, Mehrheit gewinnt, Bluffen, Wo liegt das?, Ländersache und Stadt, Land, Fluss gelten. Spiele mit eigener Einleitung (Musikquiz, Bilderzoom, Undercover) und Spiele ohne Frage zum Lesen SHALL ihren bisherigen Ablauf behalten.
+- **Spannung** (höchstens 6 Sekunden, je Antwort höchstens 1,5 Sekunden): Wo Antworten, Schätzungen oder Stimmen sonst alle auf einmal erscheinen (Schätzduell, Mehrheit gewinnt, Undercover-Abstimmung), SHALL das System sie vor der Auflösung einzeln nacheinander aufdecken. Punkte, Applaus und Reaktionen SHALL erst mit der Auflösung kommen. Ohne eine einzige Antwort SHALL die Spannung entfallen.
+- **Zwischenstand** (5 Sekunden): Nach der Auflösung SHALL das System den Punktestand beider Teams mit den Punkten der laufenden Runde zeigen, bevor die nächste Frage beginnt, auch nach der letzten Frage einer Runde. Führt der Raum-Admin die Show weiter, SHALL der Zwischenstand bis zu seinem „Weiter“ stehen bleiben.
+
+Die Längen SHALL für alle diese Spiele gleich sein. Der Raum-Admin SHALL in jedem Abschnitt anhalten können.
 
 #### Scenario: Lesezeit vor der Antwortzeit
 - **GIVEN** ein Schätzduell mit 30 Sekunden je Frage
@@ -27,7 +33,8 @@ Das System SHALL jede Frage eines Spiels mit Fragen in dieser Reihenfolge ablauf
 - **THEN** folgt die Auflösung ohne Abschnitt Spannung
 
 #### Scenario: Zwischenstand vor der nächsten Frage
-- **GIVEN** die Auflösung einer Frage ist vorbei und Team Rot hat Punkte bekommen
+- **GIVEN** die Show geht automatisch weiter
+- **AND** die Auflösung einer Frage ist vorbei und Team Rot hat Punkte bekommen
 - **WHEN** der Zwischenstand beginnt
 - **THEN** sehen alle Teilnehmer den Punktestand beider Teams
 - **AND** die nächste Frage beginnt erst nach etwa 5 Sekunden
@@ -45,10 +52,20 @@ Das System SHALL jede Frage eines Spiels mit Fragen in dieser Reihenfolge ablauf
 #### Scenario: Anhalten in der Lesezeit
 - **GIVEN** eine Frage ist in der Lesezeit
 - **WHEN** der Raum-Admin anhält und nach einer Minute fortsetzt
-- **THEN** läuft die Lesezeit mit der verbleibenden Zeit weiter
+- **THEN** beginnt die Lesezeit von vorn, weil in der Pause niemand die Frage gesehen hat
 - **AND** die Antwortzeit beginnt danach in voller Länge
 
 #### Scenario: Gleiche Längen in allen Spielen
-- **GIVEN** ein Abend mit Mehrheit gewinnt und Wer bin ich?
+- **GIVEN** ein Abend mit Mehrheit gewinnt und Schätzduell
 - **WHEN** in beiden Spielen eine Frage abläuft
 - **THEN** dauern Lesezeit und Zwischenstand in beiden Spielen gleich lang
+
+#### Scenario: Der Raum-Admin führt weiter
+- **GIVEN** die Einstellung „Automatisch weiter“ ist aus
+- **WHEN** die Auflösung einer Frage vorbei ist
+- **THEN** bleibt der Zwischenstand stehen, bis der Raum-Admin „Weiter“ drückt
+
+#### Scenario: Niemand hat geantwortet
+- **GIVEN** im Schätzduell hat niemand geschätzt
+- **WHEN** die Antwortzeit um ist
+- **THEN** folgt die Auflösung ohne Spannung

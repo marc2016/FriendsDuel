@@ -1,8 +1,11 @@
 package de.friendsduel.round.majoritygame;
 
 import de.friendsduel.room.Team;
+import de.friendsduel.round.SuspenseView;
+import de.friendsduel.round.SuspenseView.UncoveredAnswer;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.majoritygame.MajorityPhase.Revealing;
+import de.friendsduel.round.majoritygame.MajorityPhase.Suspense;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +19,7 @@ public record MajorityGameView(
     List<String> answered,
     @Nullable String ownAnswer,
     Map<Team, Integer> roundPoints,
+    @Nullable SuspenseView suspense,
     @Nullable MajorityGameReveal reveal) {
 
   public record MajorityGamePlayer(String nickname, Team team) {}
@@ -38,6 +42,7 @@ public record MajorityGameView(
         round.answers().stream().map(answer -> answer.player().value()).toList(),
         ownAnswerOf(round, viewer),
         round.roundPoints(),
+        round.phase() instanceof Suspense suspense ? suspenseOf(round, suspense) : null,
         round.phase() instanceof Revealing revealing ? revealOf(round, revealing) : null);
   }
 
@@ -53,6 +58,16 @@ public record MajorityGameView(
     return viewer instanceof Viewer.Player player
         ? round.answerOf(player.nickname()).map(PlayerAnswer::text).orElse(null)
         : null;
+  }
+
+  private static SuspenseView suspenseOf(MajorityGame round, Suspense suspense) {
+    return SuspenseView.of(
+        suspense.timeLimit(),
+        round.answers().stream()
+            .map(answer ->
+                new UncoveredAnswer(
+                    answer.player().value(), round.teamOf(answer.player()), answer.text()))
+            .toList());
   }
 
   private static MajorityGameReveal revealOf(MajorityGame round, Revealing revealing) {

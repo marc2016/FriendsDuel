@@ -71,8 +71,19 @@ public interface RoundType<S extends Record, R> {
   }
 
   /**
+   * When the current question appeared, in round time; empty while there is none to read. The
+   * platform gives everyone a moment to read it there ({@link ShowPace#reading()}), during which
+   * the round stands still. Types that have an introduction of their own, or in which the players
+   * need nothing to read, leave it out.
+   */
+  default Optional<Instant> questionStartsAt(R state) {
+    return Optional.empty();
+  }
+
+  /**
    * When the result of the current question stops being shown, in round time; empty while no result
-   * is shown. With a room whose admin moves the show on, the platform holds there.
+   * is shown. The platform holds there for {@link ShowPace#standings()}, or until the room admin
+   * moves the show on if that is how the room is set.
    */
   default Optional<Instant> resultEndsAt(R state) {
     return Optional.empty();

@@ -13,7 +13,7 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 ## Was das für ein Spiel heißt
 
 - **Hauptbildschirm:** zeigt, was alle sehen dürfen, groß und von weitem lesbar, ohne Bedienelemente.
-- **Handy im Tisch-Modus:** zeigt vor allem, was der Spieler tun kann, und was nur er oder sein Team sehen darf. Was groß auf dem Hauptbildschirm steht, darf dort kleiner sein.
+- **Handy im Tisch-Modus:** zeigt vor allem, was der Spieler tun kann, und was nur er oder sein Team sehen darf. Was groß auf dem Hauptbildschirm steht, darf dort kleiner sein. Bei Spielen mit Frage oder Bild fehlt es dort, solange ein Hauptbildschirm zuschaut (#224, `taskPanel.onTelevision`); ein Knopf holt es aufs Handy.
 - **Gerät im Online-Modus:** muss beides allein tragen, den Inhalt der Runde und die eigene Steuerung.
 - Geheimes (verdeckte Antworten, Vorschläge eines Teams) gehört nie auf den Hauptbildschirm.
 - **Am Handy wird im Spiel nie gescrollt** (#287), auch nicht bei Abstimmungen und Auflösungen, mit zehn Spielern und mit offener Tastatur. Geprüft wird ab 360 × 640. Nur Erklärungen, Lobby und Listen außerhalb des Spiels dürfen scrollen, wenn es nicht anders geht; der wichtigste Knopf bleibt dort immer sichtbar.

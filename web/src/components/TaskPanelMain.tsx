@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react'
 import { Problem } from '@/components/Problem'
+import { Button } from '@/components/ui/button'
 import { Scoreboard } from '@/components/Scoreboard'
 import { CloseTeams } from '@/components/stage/CloseTeams'
 import { OwnTeams } from '@/components/stage/OwnTeams'
@@ -9,6 +10,7 @@ import { HostFigure } from '@/looks/host/HostFigure'
 import { playersOf } from '@/lib/roomAboveHeads'
 import { spotlitIn } from '@/lib/atTurn'
 import { useFullGameArea } from '@/lib/fullGameArea'
+import { OnTelevisionProvider, showHereToo, useShownHereToo } from '@/lib/television'
 import { useFitOnPhone } from '@/lib/useFitOnPhone'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
@@ -38,7 +40,8 @@ type TaskPanelMainProps = {
  * beside each figure tells who is done. A large screen shows both teams, a phone the own one, in one
  * line how far the other one is, and the answer field below them. Around a playing field the camera is
  * closer (issue 215): the teams stand left and right of the wall, on a phone only their points. In
- * full screen the wall takes the room of the teams as well (issue 338).
+ * full screen the wall takes the room of the teams as well (issue 338). While a television shows the
+ * room, a phone leaves the question to it and is the desk alone (issue 224).
  */
 export function TaskPanelMain({
   room,
@@ -62,6 +65,10 @@ export function TaskPanelMain({
   const spotlit = finished ? [] : spotlitIn(room)
   const notes = taskPanel.figures?.(round.content, playersOf(room.teams))
   const close = taskPanel.camera === 'close'
+  const shownHereToo = useShownHereToo()
+  const onTelevision =
+    !wide && !full && room.watched && (taskPanel.onTelevision?.(round.content) ?? false)
+  const atTheDesk = onTelevision && !shownHereToo
   useFitOnPhone(page, !wide || (full && !close), full)
   // That everybody plays at once needs no words, and beside the lit figures of a large screen the
   // names are for screen readers alone.
@@ -92,7 +99,20 @@ export function TaskPanelMain({
         aria-label="Runde"
         className={cn('flex flex-1 flex-col justify-center p-2', !close && 'md:px-8')}
       >
-        {children}
+        <OnTelevisionProvider value={atTheDesk}>{children}</OnTelevisionProvider>
+        {onTelevision && (
+          <div className="on-television">
+            {atTheDesk && <p>Schau auf den Fernseher!</p>}
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={() => showHereToo(!shownHereToo)}
+            >
+              {shownHereToo ? 'Nur am Fernseher zeigen' : 'Auch hier zeigen'}
+            </Button>
+          </div>
+        )}
       </section>
     </StudioWall>
   )
@@ -102,6 +122,7 @@ export function TaskPanelMain({
       ref={page}
       data-testid="own-studio"
       data-full={full || undefined}
+      data-at-the-desk={atTheDesk || undefined}
       className="own-studio own-game mx-auto flex min-h-[calc(var(--screen-height,100dvh)-var(--footer-height,0px))] w-full max-w-md flex-col gap-2 px-4 py-2 md:max-w-7xl md:gap-3 md:px-8 md:py-4"
     >
       {pauseNotice}

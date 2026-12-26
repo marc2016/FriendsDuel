@@ -1,8 +1,13 @@
 import type { ReactNode } from 'react'
+import { useOnTelevision } from '@/lib/television'
 import { cn } from '@/lib/utils'
 
-/** The question on the wall of the own screen; once it is answered, the result has the room. */
+/**
+ * The question on the wall of the own screen; once it is answered, the result has the room. A phone
+ * leaves it to the television, if there is one.
+ */
 export function OwnQuestion({ children, revealed }: { children: ReactNode; revealed: boolean }) {
+  if (useOnTelevision()) return null
   return (
     <h2
       className={cn(

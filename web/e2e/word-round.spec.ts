@@ -20,6 +20,7 @@ import { settled } from './helpers'
 
 test.afterEach(closeOpenDevices)
 
+const LAPTOP = { viewport: { width: 1366, height: 768 } }
 const TELEVISION = { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }
 
 async function addWordRound(page: Page) {
@@ -315,11 +316,11 @@ for (const look of ['Pixel', 'Trickfilm'] as const) {
   })
 }
 
-test('a main screen of 1920 × 1080 shows 10 players with 6 categories without scrolling, first writing and then the table with all 60 fields', async ({
+test('a main screen of 1920 × 1080 and a laptop show 10 players with 6 categories without scrolling, first writing and then all 60 fields, on the laptop a category at a time', async ({
   browser,
 }) => {
   test.setTimeout(180_000)
-  const anna = await phone(browser)
+  const anna = await (await device(browser, LAPTOP)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
   const others: Page[] = []
   for (let place = 2; place <= 10; place++) {
@@ -366,4 +367,13 @@ test('a main screen of 1920 × 1080 shows 10 players with 6 categories without s
   await expect(table.getByRole('cell').filter({ hasText: `${letter}qwort` })).toHaveCount(60)
   await settled(screen)
   await expectRoundViewWithoutScrolling(screen)
+  const pages = anna.getByRole('region', { name: 'Wörter' })
+  for (let page = 1; page <= 6; page++) {
+    await expect(pages.getByText(`${page} von 6`)).toBeVisible()
+    await expect(pages.getByRole('listitem')).toHaveCount(10)
+    expect(
+      await anna.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+    ).toBeLessThanOrEqual(0)
+    if (page < 6) await pages.getByRole('button', { name: 'Nächste Seite' }).click()
+  }
 })

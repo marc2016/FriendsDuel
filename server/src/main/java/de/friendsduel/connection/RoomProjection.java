@@ -120,6 +120,8 @@ final class RoomProjection {
         room.choice(),
         playlistView(room, viewer, now),
         roundTypeViews,
+        // Which devices are connected is known only to the participants.
+        false,
         voteView(room, viewer),
         room.match() == null ? null : matchView(room, viewer, now));
   }

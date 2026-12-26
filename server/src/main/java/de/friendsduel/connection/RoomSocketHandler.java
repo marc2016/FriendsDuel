@@ -336,11 +336,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
               inTurnOfRoomIfStillThere(seat.roomCode(), () -> leaveSeatBehind(session, seat)));
     } finally {
       participants.vacateSeatStillHeldBy(session);
-      participants.stopWatching(session);
+      Optional<String> watched = participants.stopWatching(session);
       siteAdmins.dismiss(session);
       reportDesk.forget(session);
       accountSessions.forget(session);
       participants.discardWriterOf(session);
+      watched.ifPresent(code ->
+          inTurnOfRoomIfStillThere(
+              code, () -> participants.showToEveryoneIn(rooms.find(code))));
     }
   }
 

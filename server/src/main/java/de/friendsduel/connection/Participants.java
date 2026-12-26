@@ -155,9 +155,10 @@ class Participants {
     return seats.remove(session) != null;
   }
 
+  // The players see the room anew as well: their phones leave to the television what it shows.
   void watch(WebSocketSession session, Room room) {
     roomCodesOfSpectators.put(session, room.code());
-    reply(session, RoomProjection.spectatorViewFor(room, roundTypes, clock.instant()));
+    showToEveryoneIn(room);
   }
 
   void forgetRoom(String roomCode, ServerMessage farewell) {
@@ -178,8 +179,9 @@ class Participants {
     });
   }
 
-  void stopWatching(WebSocketSession session) {
-    roomCodesOfSpectators.remove(session);
+  /** The code of the room the connection has watched until now, if any. */
+  Optional<String> stopWatching(WebSocketSession session) {
+    return Optional.ofNullable(roomCodesOfSpectators.remove(session));
   }
 
   // Closing a connection makes the server report it as closed at once, which shows the room with
@@ -191,11 +193,16 @@ class Participants {
     }
     Instant now = clock.instant();
     List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes, room.code());
-    RoomView spectatorView = RoomProjection.spectatorViewFor(room, offered, now);
+    boolean watched = roomCodesOfSpectators.containsValue(room.code());
+    RoomView spectatorView =
+        RoomProjection.spectatorViewFor(room, offered, now).shown(now.toEpochMilli(), watched);
     deliverToEveryoneIn(
         room,
         (session, seat) ->
-            unlessShown(session, RoomProjection.viewFor(room, seat.nickname(), offered, now)),
+            unlessShown(
+                session,
+                RoomProjection.viewFor(room, seat.nickname(), offered, now)
+                    .shown(now.toEpochMilli(), watched)),
         session -> unlessShown(session, spectatorView));
   }
 
@@ -213,21 +220,7 @@ class Participants {
   }
 
   private static RoomView withoutTime(RoomView view) {
-    return new RoomView(
-        view.code(),
-        view.phase(),
-        0,
-        view.teams(),
-        view.maxPlayers(),
-        view.look(),
-        view.order(),
-        view.preview(),
-        view.advance(),
-        view.choice(),
-        view.playlist(),
-        view.roundTypes(),
-        view.vote(),
-        view.match());
+    return view.shown(0, view.watched());
   }
 
   // Effects follow the view they belong to, and each participant gets only those it may know.

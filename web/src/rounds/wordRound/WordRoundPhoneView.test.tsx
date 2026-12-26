@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { CheckStatus, Team, WordRoundCell, WordRoundView } from '@/generated/messages'
+import { onLargeScreen } from '@/test/largeScreen'
 import { wordRound } from './wordRound'
 import { WordRoundPhoneView } from './WordRoundPhoneView'
 
@@ -681,5 +682,40 @@ describe('WordRoundPhoneView', () => {
 
     expect(screen.getByText('Der Katalog hatte nichts für diese Runde.')).toBeVisible()
     expect(screen.queryByText(/Durchgang/)).not.toBeInTheDocument()
+  })
+})
+
+describe('WordRoundPhoneView on a large screen', () => {
+  beforeEach(onLargeScreen)
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('shows all categories below each other with four players', () => {
+    render(<WordRoundPhoneView content={CHECKING_B} allowedActions={['SUGGEST']} act={vi.fn()} />)
+
+    for (const category of ['Stadt', 'Land', 'Fluss']) {
+      expect(screen.getByRole('list', { name: category })).toBeVisible()
+    }
+    expect(screen.queryByRole('button', { name: 'Nächste Seite' })).toBeNull()
+  })
+
+  it('shows one category at a time with five players and leads to a word without the own vote', () => {
+    const view = withBever({ status: 'CHALLENGED', invalid: 1 })
+    render(
+      <WordRoundPhoneView
+        content={{
+          ...view,
+          players: [...view.players, { nickname: 'Emil', team: 'RED', filled: 0, points: 0 }],
+        }}
+        allowedActions={['SUGGEST']}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('list', { name: 'Stadt' })).toBeVisible()
+    expect(screen.queryByRole('list', { name: 'Land' })).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Deine Stimme fehlt: Fluss' }))
+
+    expect(screen.getByRole('list', { name: 'Fluss' })).toBeVisible()
   })
 })

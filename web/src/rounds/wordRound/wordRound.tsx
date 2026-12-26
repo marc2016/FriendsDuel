@@ -63,6 +63,17 @@ const taskPanel: TaskPanel = {
   Choices: WordRoundControls,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as WordRoundEffectUnion
+  return shown.type === 'scored' && Object.values(shown.points).some((points) => points > 0)
+}
+
+// Crossed out answers are mistakes; that somebody stopped the round is none.
+function oohs(effect: RoundEffect) {
+  const shown = effect as WordRoundEffectUnion
+  return shown.type === 'decided' && !shown.valid
+}
+
 export const wordRound: RoundTypeBlocks = {
   summary: (settings) => summary(settings as WordRoundSettings),
   SettingsFields: WordRoundSettingsFields,
@@ -73,4 +84,6 @@ export const wordRound: RoundTypeBlocks = {
   SpectatorView: WordRoundSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
+  oohs,
 }

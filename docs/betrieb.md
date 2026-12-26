@@ -195,14 +195,15 @@ Im Katalog stehen nur Bilder unter einer freien Lizenz, die Zeigen und Bearbeite
 
 ### Musik und Klänge im Studio
 
-Der Fernseher spielt in der Rundenpause leise Talkshow-Musik, Applaus bei Punkten und ein
-Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien liegen fertig unter
+Der Fernseher spielt in der Rundenpause leise Talkshow-Musik, Applaus bei Punkten, ein „Oooh“
+bei Fehlern und ein Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien liegen fertig unter
 `web/public/sounds/` und brauchen im Betrieb weder Schlüssel noch Netz:
 
 | Datei                 | Herkunft                                                                         |
 | --------------------- | -------------------------------------------------------------------------------- |
 | `talk-show-music.mp3` | erzeugt mit Google Lyria über die Gemini API (enthält ein SynthID-Wasserzeichen) |
 | `applause.mp3`        | erzeugt mit Google Lyria, auf 3,5 Sekunden gekürzt                               |
+| `ooh.mp3`             | selbst synthetisiert mit `docs/ui-vorschlaege/publikum/ooh.py`                   |
 | `camera-move.mp3`     | selbst synthetisiert mit `docs/ui-vorschlaege/studio-raum/klang.py`              |
 
 Der Fernseher lädt sie erst, wenn der Ton an ist. Fehlt eine Datei, bleibt es bei den einfachen

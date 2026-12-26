@@ -283,16 +283,17 @@ Aus Records, deren Name auf `Settings`, `Choices` oder `View` endet und die unte
 
 Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_TYPE_BLOCKS` unter seiner `id`, mit diesen Bausteinen (`RoundTypeBlocks`):
 
-| Baustein         | Aufgabe                                                                                                                                         | Testrunde                                       |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist                                                                                              | „30 Punkte“                                     |
-| `SettingsFields` | Eingabefelder für die Einstellungen eines Playlist-Eintrags im Playlist-Editor des Einstellungsmenüs                                            | ein Zahlenfeld „Punkte“                         |
-| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht                                                                                     | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
-| `SpectatorView`  | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator`                                              | dieselben Sätze in Anzeigeschrift               |
-| `answerField`    | optional: `{ placeholder, maxLength, kind? }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 (siehe unten zu `kind`) | keine Angabe                                    |
-| `avatarCues`     | optional: welche Effekte Figuren erschrecken oder traurig machen (siehe [Gesichter der Figuren](#gesichter-der-figuren))                        | keine Angabe                                    |
-| `ownBuzzer`      | optional: Der `PhoneView` stellt für `BUZZ` einen eigenen Knopf, die Plattform zeigt dann ihren Buzzer nicht                                    | keine Angabe                                    |
-| `sounds`         | optional: welche Töne der Fernseher zu einem Effekt der Runde spielt (siehe [Töne der Rundentypen](#töne-der-rundentypen))                      | keine Angabe                                    |
+| Baustein           | Aufgabe                                                                                                                                         | Testrunde                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `summary`          | Kurzbeschreibung der Einstellungen in der Playlist                                                                                              | „30 Punkte“                                     |
+| `SettingsFields`   | Eingabefelder für die Einstellungen eines Playlist-Eintrags im Playlist-Editor des Einstellungsmenüs                                            | ein Zahlenfeld „Punkte“                         |
+| `PhoneView`        | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht                                                                                     | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
+| `SpectatorView`    | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator`                                              | dieselben Sätze in Anzeigeschrift               |
+| `answerField`      | optional: `{ placeholder, maxLength, kind? }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 (siehe unten zu `kind`) | keine Angabe                                    |
+| `avatarCues`       | optional: welche Effekte Figuren erschrecken oder traurig machen (siehe [Gesichter der Figuren](#gesichter-der-figuren))                        | keine Angabe                                    |
+| `applauds`, `oohs` | optional: bei welchen Effekten das Publikum klatscht oder „Oooh“ ruft (siehe [Publikum](#publikum))                                             | kein Applaus; „Oooh“ aus `avatarCues`           |
+| `ownBuzzer`        | optional: Der `PhoneView` stellt für `BUZZ` einen eigenen Knopf, die Plattform zeigt dann ihren Buzzer nicht                                    | keine Angabe                                    |
+| `sounds`           | optional: welche Töne der Fernseher zu einem Effekt der Runde spielt (siehe [Töne der Rundentypen](#töne-der-rundentypen))                      | keine Angabe                                    |
 
 Die Bausteine bekommen diese Props:
 
@@ -381,6 +382,10 @@ avatarCues: (effect) => {
 Die mitgelieferten Rundentypen geben diese Cues: Beim Umfragebrett erschreckt `struck` die Figuren des Teams, das den Strike bekommt; der Effekt nennt es in `team`, es ist das Team mit der Kontrolle, auch bei abgelaufener Zeit und beim dritten Strike vor dem Klauen. Ein gescheitertes Klauen ist kein Strike: Der Topf geht an das Team mit der Kontrolle, und dessen Punkte machen das klauende Team ohnehin traurig. Bei den Filmplakaten erschreckt `wrongTitle` die Figur des Spielers, der den falschen Titel geraten hat, und bei `unsolved` schauen die Figuren beider Teams traurig.
 
 Ohne `avatarCues` bleiben die Gesichter bei Effekten der Runde normal; Punkte bewegen sie trotzdem, weil die von der Plattform kommen. Die Testrunde braucht deshalb keine Angabe: Ihr Buzzern bringt Punkte und damit `scoreChanged`. `avatarCues` liest nur den Effekt, schickt nichts und ändert nichts. Die Funktion läuft auf jedem Gerät, das den Effekt bekommt, also für einen `ForTeam`-Effekt nur bei diesem Team.
+
+## Publikum
+
+Das Publikum im Studio reagiert auf dem Fernseher mit Bild, Ton und dem Schild „Applaus“, auf den Geräten der Spieler nur mit Bild und Schild. Am Ende einer Runde (`scoreChanged`) und beim Sieg jubelt es von selbst. Punkte in einer einzelnen Frage kennt nur der Rundentyp: `applauds(effect)` sagt, ob das Publikum zu einem Effekt etwa 3,5 Sekunden klatscht. Ein „Oooh“ gibt es von selbst, wenn `avatarCues` jemanden erschreckt oder beide Teams traurig macht; passt das nicht, entscheidet `oohs(effect)`. Kommt beides zusammen, klatscht das Publikum. Jeder neue Rundentyp mit Punkten während der Runde gibt `applauds` an, aber nicht für Punkte, die alle paar Sekunden fallen.
 
 ## Töne der Rundentypen
 

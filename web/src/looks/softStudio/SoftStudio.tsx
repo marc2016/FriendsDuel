@@ -38,6 +38,7 @@ export function SoftStudio({
   seated = [],
   standing = [],
   applause = false,
+  ooh = false,
   pace,
 }: {
   camera: Point
@@ -45,6 +46,7 @@ export function SoftStudio({
   seated?: StudioFigure[]
   standing?: StudioFigure[]
   applause?: boolean
+  ooh?: boolean
   pace: Pace
 }) {
   return (
@@ -53,6 +55,7 @@ export function SoftStudio({
       data-testid="soft-studio"
       data-pace={pace}
       data-applause={applause || undefined}
+      data-ooh={ooh || undefined}
       className="soft-studio"
       style={
         {

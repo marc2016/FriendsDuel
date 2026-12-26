@@ -69,7 +69,7 @@ describe('SoundBoard recordings', () => {
   it('loads the recordings only once', async () => {
     const { board, fetch } = boardWith()
     await Promise.all([board.load(), board.load()])
-    expect(fetch).toHaveBeenCalledTimes(3)
+    expect(fetch).toHaveBeenCalledTimes(4)
   })
 
   it('keeps its tones when a recording is missing', async () => {

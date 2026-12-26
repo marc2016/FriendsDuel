@@ -69,6 +69,14 @@ const taskPanel: TaskPanel = {
   Choices: UndercoverControls,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as UndercoverEffectUnion
+  return (
+    (shown.type === 'revealed' || shown.type === 'guessAccepted') &&
+    Object.values(shown.points).some((points) => points > 0)
+  )
+}
+
 export const undercover: RoundTypeBlocks = {
   summary: (settings) => summary(settings as UndercoverSettings),
   SettingsFields: UndercoverSettingsFields,
@@ -80,4 +88,5 @@ export const undercover: RoundTypeBlocks = {
   SpectatorView: UndercoverSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

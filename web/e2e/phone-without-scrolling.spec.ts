@@ -43,6 +43,7 @@ const GAMES = [
   'Stille Post',
   'Zeitstrahl',
   'Sockenjagd',
+  'Schneeballschlacht',
   'Ländersache',
   'Wo liegt das?',
   'Filmplakate',

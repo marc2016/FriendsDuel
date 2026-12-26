@@ -23,6 +23,7 @@ export const GAMES = [
   ['timeline', 'Zeitstrahl', 'Was war zuerst da? Ordnet Ereignisse ein, und klaut den anderen ihre Karten.'],
   ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
   ['sockHunt', 'Sockenjagd', 'Geflügelte Socken mit Wäscheklammern einfangen, am besten gleich als Paar.'],
+  ['snowballFight', 'Schneeballschlacht', 'Zwei Teams, drei Schneebälle und echte Wurfbahnen. Große Bälle wirken stärker, zerfallen aber leichter.'],
   ['sameWavelength', 'Gleiche Welle', 'Wie peinlich sind Socken in Sandalen? Ein Hinweis, ein Zeiger und viel Streit.'],
   ['countryOutlines', 'Ländersache', 'Nur ein Umriss, und die Zeit läuft. Wer erkennt das Land, bevor die Hinweise es verraten?'],
   ['confettiBomb', 'Konfetti-Bombe', 'Einer sieht die Bombe, die anderen haben die Anleitung. Redet, bevor es Konfetti regnet.'],

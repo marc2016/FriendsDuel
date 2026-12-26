@@ -34,6 +34,7 @@ const GAMES = {
   stackingTower: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
   hideAndSeek: { base: "#0c1030", ray: "#161c4a", star: "#ffd23f" },
   alienAlarm: { base: "#0b0a1e", ray: "#17163a", star: "#3fdc7a" },
+  snowballFight: { base: "#1c3f7a", ray: "#27539a", star: "#f4f0ff" },
   sockHunt: { base: "#123a5e", ray: "#1a4c78", star: "#ffd23f" },
   sameWavelength: { base: "#101044", ray: "#1a1a62", star: "#ff8a96" },
   confettiBomb: { base: "#24103a", ray: "#361a54", star: "#ff8a96" },

@@ -458,6 +458,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "snowballFight",
+    name: "Schneeballschlacht",
+    grid: fromRows([
+      "................",
+      ".bb.............",
+      "...bb...KKKK....",
+      "......KKWWWWKK..",
+      ".bbb..KWWWWWWK..",
+      "....bKWWWWWWWWK.",
+      ".....KWWWWWWWWK.",
+      "..bb.KWWWWWWWLK.",
+      ".....KWWWWWWLLK.",
+      "......KWWWWLLK..",
+      "..KK..KKLLLLKK..",
+      ".KWWK...KKKK....",
+      ".KWLK.....KK....",
+      "..KK.....KWWK...",
+      "bbbbbbbbbKWLKbbb",
+      "bbWbbbbWbbKKbbWb",
+    ]),
+  },
+  {
     id: "sockHunt",
     name: "Sockenjagd",
     grid: fromRows([

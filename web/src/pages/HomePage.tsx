@@ -4,6 +4,7 @@ import { AccountForm } from '@/components/AccountForm'
 import { LibraryLink } from '@/components/LibraryLink'
 import { Logo } from '@/components/Logo'
 import { CrtFilterSetting } from '@/components/settings/CrtFilterSetting'
+import { OwnLookSetting } from '@/components/settings/OwnLookSetting'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
 import { MusicSwitch } from '@/components/MusicSwitch'
@@ -153,6 +154,7 @@ export function HomePage({
           </div>
         </div>
         <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-lg border bg-card px-5 py-2 text-card-foreground low-window:md:py-0">
+          <OwnLookSetting withHint={false} />
           <CrtFilterSetting withHint={false} />
           <a
             href="/admin"

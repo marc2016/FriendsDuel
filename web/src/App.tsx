@@ -26,6 +26,7 @@ import { isProfileAddress } from '@/lib/profileAddress'
 import type { ClientMessageUnion } from '@/generated/messages'
 import { DEFAULT_LOOK } from '@/looks/looks'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
+import { useOwnLook } from '@/looks/ownLook'
 import { HomePage } from '@/pages/HomePage'
 import { GameDetailsPage } from '@/pages/GameDetailsPage'
 import { GameLibraryPage } from '@/pages/GameLibraryPage'
@@ -104,22 +105,25 @@ function AdminArea() {
 
 function PlayerAndSpectatorArea() {
   const connection = useRoomConnection()
+  const ownLook = useOwnLook()
   if (isProfileAddress()) {
     return (
-      <LookOfTheScreen look={DEFAULT_LOOK}>
+      <LookOfTheScreen look={ownLook ?? DEFAULT_LOOK}>
         <ProfileScreen connection={connection} />
       </LookOfTheScreen>
     )
   }
   if (isLeaderboardAddress()) {
     return (
-      <LookOfTheScreen look={DEFAULT_LOOK}>
+      <LookOfTheScreen look={ownLook ?? DEFAULT_LOOK}>
         <LeaderboardScreen connection={connection} />
       </LookOfTheScreen>
     )
   }
+  const lookOfTheRoom = connection.room?.look ?? connection.foundRoomLook ?? DEFAULT_LOOK
+  // The spectator view is the television of everyone in the room, so it keeps the look of the room.
   return (
-    <LookOfTheScreen look={connection.room?.look ?? connection.foundRoomLook ?? DEFAULT_LOOK}>
+    <LookOfTheScreen look={connection.watchedCode ? lookOfTheRoom : (ownLook ?? lookOfTheRoom)}>
       <PlayerAndSpectatorScreens connection={connection} />
     </LookOfTheScreen>
   )

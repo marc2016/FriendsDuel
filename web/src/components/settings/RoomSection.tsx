@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import type { RoomView, ShowAdvance } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
 import { LOOKS, type LookId } from '@/looks/looks'
+import { useOwnLook } from '@/looks/ownLook'
 import { CrtFilterSetting } from './CrtFilterSetting'
 import { DelayedNumberSetting } from './DelayedNumberSetting'
 import { SwitchSetting } from './fields'
@@ -82,6 +83,7 @@ type LookChoiceProps = {
 }
 
 function LookChoice({ look, onChoose }: LookChoiceProps) {
+  const ownLook = useOwnLook()
   return (
     <section aria-label="Look" className="panel flex flex-col gap-4 p-4">
       <fieldset className="flex flex-col gap-2">
@@ -104,6 +106,12 @@ function LookChoice({ look, onChoose }: LookChoiceProps) {
           ))}
         </div>
       </fieldset>
+      {ownLook && (
+        <p className="text-xs text-muted-foreground">
+          Dein Gerät zeigt weiter {LOOKS[ownLook].name}, denn du hast unter „Konto“ oder auf der
+          Startseite einen eigenen Look gewählt.
+        </p>
+      )}
       <CrtFilterSetting />
     </section>
   )

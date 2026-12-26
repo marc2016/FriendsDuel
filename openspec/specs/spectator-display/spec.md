@@ -25,6 +25,24 @@ Das System SHALL erlauben, einen bestehenden Raum über seinen Link oder Code al
 - **WHEN** ein zweites Gerät denselben Raum als Zuschaueransicht öffnet
 - **THEN** zeigen beide denselben Stand
 
+### Requirement: Handys überlassen dem Fernseher die Frage
+Das System SHALL jedem Gerät im Raum sagen, ob eine Zuschaueransicht verbunden ist. Solange eine verbunden ist, SHALL ein Handy in Spielen mit Frage oder Bild nur Eingabe, Knöpfe und das zeigen, was nur dieser Spieler sehen darf. Der Spieler MUST Frage oder Bild auf sein Handy holen können. Große Bildschirme der Spieler zeigen immer alles.
+
+#### Scenario: Fernseher kommt dazu
+- **GIVEN** ein Handy zeigt eine Frage von „Mehrheit gewinnt“ und das Eingabefeld
+- **WHEN** ein Gerät den Raum als Zuschaueransicht öffnet
+- **THEN** zeigt das Handy das Eingabefeld ohne die Frage
+
+#### Scenario: Letzter Fernseher geht weg
+- **GIVEN** ein Handy zeigt wegen einer Zuschaueransicht die Frage nicht
+- **WHEN** die letzte Zuschaueransicht des Raums die Verbindung verliert
+- **THEN** zeigt das Handy die Frage wieder
+
+#### Scenario: Frage aufs Handy holen
+- **GIVEN** ein Handy zeigt wegen einer Zuschaueransicht die Frage nicht
+- **WHEN** der Spieler „Auch hier zeigen“ antippt
+- **THEN** zeigt sein Handy die Frage, die anderen Handys nicht
+
 ### Requirement: Zuschaueransicht hat keine Spielaktionen
 Das System MUST von einer Zuschaueransicht keine Spielaktion und keinen Admin-Eingriff annehmen. Eine Zuschaueransicht zählt nicht bei der Bereitschaft in der Rundenpause.
 

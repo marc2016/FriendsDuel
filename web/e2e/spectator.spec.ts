@@ -26,6 +26,7 @@ import {
   startRoundAndWatchBand,
   scoreboardOf,
   startEvening,
+  showOnPhonesToo,
 } from './lobby'
 import {
   connectionSwitchOf,
@@ -840,6 +841,7 @@ test('the television lets the name of Anna, who stands at the front of the surve
   await watch(screen, anna)
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await startEvening(anna)
+  await showOnPhonesToo(anna)
   await expect(anna.getByText('Vorne: Anna (Rot) gegen Ben (Blau)')).toBeVisible()
 
   const nameOf = (nickname: string) =>

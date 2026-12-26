@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import {
   closeOpenDevices,
+  device,
   followInvitation,
   roomCode,
   joinRoom,
@@ -115,3 +116,24 @@ test('a visitor plays tower defense against a bot that has a field, builds and a
     timeout: 60_000,
   })
 })
+
+for (const width of [320, 390, 768]) {
+  test(`the longest names of games stay inside their panel on a screen of ${width} px`, async ({
+    browser,
+  }) => {
+    const page = await (await device(browser, { viewport: { width, height: 844 } })).newPage()
+    for (const [id, name] of [
+      ['towerDefense', 'Turmverteidigung'],
+      ['reactionRound', 'Reaktionsrunde'],
+    ]) {
+      await page.goto(`/spiele/${id}`)
+      const heading = page.getByRole('heading', { level: 1, name })
+      await expect(heading).toBeVisible()
+      const { over, scrolls } = await heading.evaluate((element) => ({
+        over: element.scrollWidth - element.clientWidth,
+        scrolls: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }))
+      expect({ over, scrolls }).toEqual({ over: 0, scrolls: 0 })
+    }
+  })
+}

@@ -25,6 +25,8 @@ const FOR_THE_PICTURES = { viewport: { width: 390, height: 844 }, deviceScaleFac
 const SNEAKS = 'Schleich dich an die Bilder!'
 const GUARDS = 'Du bist Wächter!'
 const AT_THE_CAMERAS = 'Du sitzt an den Kameras!'
+const PLAYING_WITH_BOTS =
+  /\d+ von 11 Bildern (ist|sind) draußen|^Alarm |erwischt|hinaus!$|^Stromausfall!/
 
 type Place = { x: number; y: number }
 
@@ -207,7 +209,8 @@ test('with bots around her a player turns a camera in one half and sneaks in the
       timeout: 40_000,
     })
     const sneaks = await anna.getByText(SNEAKS).isVisible()
-    await expect(screen.getByText('0 von 11 Bildern sind draußen')).toBeVisible({ timeout: 10_000 })
+    // News of the bots, such as an alarm, stand in the place of the number of pictures for seconds.
+    await expect(screen.getByText(PLAYING_WITH_BOTS)).toBeVisible({ timeout: 10_000 })
     if (sneaks) {
       await expect(anna.getByRole('button', { name: 'Strom aus' })).toBeEnabled()
       await expect(anna.getByTestId('stick')).toBeVisible()
@@ -231,7 +234,7 @@ test('with bots around her a player turns a camera in one half and sneaks in the
     }
     await shot(screen, `tv-bots-${half}`)
     await expect(screen.getByRole('region', { name: 'Ergebnis' })).toContainText(
-      `${half}. Hälfte:`,
+      new RegExp(`${half}\\. Hälfte: (Rot|Blau) holt \\d+ von 11`),
       { timeout: 45_000 },
     )
   }

@@ -227,7 +227,8 @@ class ShowMomentAcceptanceTest {
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
     screen.watchRoom(code);
-    anna.nextMessage();
+    skipViews(2, anna);
+    skipViews(1, ben);
     for (int round = 0; round < rounds; round++) {
       anna.addTestRound(10);
     }

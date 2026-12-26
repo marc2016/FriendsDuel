@@ -13,6 +13,7 @@ const room: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
+  watched: false,
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,

@@ -120,6 +120,8 @@ final class RoomProjection {
         room.choice(),
         playlistView(room, viewer, now),
         roundTypeViews,
+        // Which devices are connected is known only to the participants.
+        false,
         voteView(room, viewer),
         room.match() == null ? null : matchView(room, viewer, now));
   }
@@ -302,6 +304,7 @@ final class RoomProjection {
                 room.missingTeams(),
                 match.pauses().isForMissingTeam(),
                 room.isInIntro(),
+                room.isInReading(),
                 room.isInStandings(),
                 room.introEndsAt().map(Instant::toEpochMilli).orElse(null),
                 room.greetingStartsAt().map(Instant::toEpochMilli).orElse(null),
@@ -309,7 +312,9 @@ final class RoomProjection {
                     .map(greeting ->
                         new GreetingView(greeting.nickname().value(), greeting.sentence()))
                     .toList(),
-                room.breakEndsAt().map(Instant::toEpochMilli).orElse(null))
+                Optional.ofNullable(match.pauses().endsAt())
+                    .map(Instant::toEpochMilli)
+                    .orElse(null))
             : null,
         match.roundSkipped(),
         match.tallies().stream().map(tally -> roundTallyView(room, tally)).toList(),

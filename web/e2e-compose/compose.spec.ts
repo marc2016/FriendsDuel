@@ -129,6 +129,29 @@ test('after a restart of only the web container the phones are back in the same 
   }
 })
 
+test('the app is delivered with headers that lock out foreign content, and needs none itself', async ({
+  page,
+  request,
+}) => {
+  for (const address of ['/', '/r/ABCDE', '/favicon.svg']) {
+    const headers = (await request.get(address)).headers()
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'")
+    expect(headers['x-content-type-options']).toBe('nosniff')
+    expect(headers['referrer-policy']).toBe('same-origin')
+    // Players speak their answers into the phone.
+    expect(headers['permissions-policy']).toContain('microphone=(self)')
+  }
+  const refused: string[] = []
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy')) refused.push(message.text())
+  })
+
+  await openRoom(page, 'Anna', 'Rot')
+
+  await expect(playersIn(page, 'Rot')).toHaveText(['Anna'])
+  expect(refused).toEqual([])
+})
+
 test('two browsers play a poster over the one address until it resolves unsolved, with the poster images coming from the web container', async ({
   browser,
   request,
@@ -156,9 +179,10 @@ test('two browsers play a poster over the one address until it resolves unsolved
       timeout: 25_000,
     })
   }
+  // The solution and then the standings stay for a while, here at their real pace.
   for (const page of [anna, ben]) {
     await expect(page.getByRole('heading', { name: 'Unentschieden' })).toBeVisible({
-      timeout: 10_000,
+      timeout: 20_000,
     })
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
   }

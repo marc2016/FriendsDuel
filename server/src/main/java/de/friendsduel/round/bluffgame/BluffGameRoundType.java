@@ -384,6 +384,13 @@ class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
   }
 
   @Override
+  public Optional<Instant> questionStartsAt(BluffGame state) {
+    return state.phase() instanceof Bluffing bluffing
+        ? Optional.of(bluffing.timeLimit().start())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Instant> resultEndsAt(BluffGame state) {
     return state.phase() instanceof Revealing revealing
         ? Optional.of(revealing.timeLimit().end())

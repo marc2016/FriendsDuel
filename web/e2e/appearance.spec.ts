@@ -513,8 +513,8 @@ test('result page announces the winner in a pixel typeface and fits a 360 × 640
 
   await expectDrawnInTheShowTypeface(page.getByRole('heading', { name: 'Rot gewinnt' }))
   await expectNoHorizontalScrolling(page)
-  // Confetti falls over the text for four seconds after the result.
-  await expect(page.getByTestId('confetti')).toHaveCount(0, { timeout: 6_000 })
+  // Confetti falls over the text for four seconds after the winners got the trophy.
+  await expect(page.getByTestId('confetti')).toHaveCount(0, { timeout: 9_000 })
   await expectTextContrastOfAtLeast4_5(page)
 })
 
@@ -527,13 +527,9 @@ async function expectOnThePixelStage(onPage: Page) {
       getComputedStyle(document.documentElement).getPropertyValue('--frame-top'),
     ),
   ).toBe('#a99cff')
-  // The television shows the studio as a room drawn on a canvas, every other page a picture.
-  if ((await backdrop.getAttribute('data-scene')) === 'studio') {
-    await expect(onPage.getByTestId('studio-canvas')).toHaveCSS('image-rendering', 'pixelated')
-  } else {
-    await expect(backdrop).toHaveCSS('background-image', /^url\("data:image\/png/)
-    await expect(backdrop).toHaveCSS('image-rendering', 'pixelated')
-  }
+  // Rooms stand in the studio, every other page before the city.
+  const scene = (await backdrop.getAttribute('data-scene')) === 'studio' ? 'studio' : 'skyline'
+  await expect(onPage.getByTestId(`${scene}-canvas`)).toHaveCSS('image-rendering', 'pixelated')
   await expect(onPage.getByTestId('scanlines')).toBeVisible()
 }
 

@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 class AccountSignInGuardTest {
 
   private static final String ORIGIN = "203.0.113.1";
+  private static final String USERNAME = "marc_l";
 
   private final ArtificialTime time = new ArtificialTime();
   private final AccountSignInGuard guard = new AccountSignInGuard(time);
@@ -19,7 +20,7 @@ class AccountSignInGuardTest {
   void fiveFailedSignInsInARowLockTheOrigin() {
     failTimes(5);
 
-    assertThatThrownBy(() -> guard.requireNotLocked(ORIGIN))
+    assertThatThrownBy(() -> guard.attempt(ORIGIN, "anna"))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Zu viele Fehlversuche. Versuche es in 5 Minuten noch einmal.");
   }
@@ -27,10 +28,11 @@ class AccountSignInGuardTest {
   @Test
   void aSuccessfulSignInStartsTheCountAfresh() {
     failTimes(4);
-    guard.succeeded(ORIGIN);
+    guard.attempt(ORIGIN, USERNAME);
+    guard.succeeded(ORIGIN, USERNAME);
     failTimes(4);
 
-    assertThatCode(() -> guard.requireNotLocked(ORIGIN)).doesNotThrowAnyException();
+    assertThatCode(() -> guard.attempt(ORIGIN, USERNAME)).doesNotThrowAnyException();
   }
 
   @Test
@@ -39,20 +41,70 @@ class AccountSignInGuardTest {
 
     time.advanceBy(Duration.ofMinutes(5));
 
-    assertThatCode(() -> guard.requireNotLocked(ORIGIN)).doesNotThrowAnyException();
+    assertThatCode(() -> guard.attempt(ORIGIN, USERNAME)).doesNotThrowAnyException();
   }
 
   @Test
   void anotherOriginStaysUnaffected() {
     failTimes(5);
 
-    assertThatCode(() -> guard.requireNotLocked("203.0.113.2")).doesNotThrowAnyException();
+    assertThatCode(() -> guard.attempt("203.0.113.2", USERNAME)).doesNotThrowAnyException();
+  }
+
+  @Test
+  void failuresFromManyOriginsMakeTheUsernameWaitForAGrowingWhile() {
+    failFromTenOrigins();
+
+    expectWaitOf("MARC_L", "30 Sekunden");
+    time.advanceBy(Duration.ofSeconds(30));
+    guard.attempt("203.0.113.50", USERNAME);
+    expectWaitOf(USERNAME, "einer Minute");
+  }
+
+  @Test
+  void theWaitOfAUsernameLeavesOtherUsernamesAlone() {
+    failFromTenOrigins();
+
+    assertThatCode(() -> guard.attempt("203.0.113.50", "anna")).doesNotThrowAnyException();
+  }
+
+  @Test
+  void tryingDuringTheWaitOfTheUsernameDoesNotLockTheOriginOfTheOwner() {
+    failFromTenOrigins();
+    for (int attempt = 0; attempt < 5; attempt++) {
+      expectWaitOf(USERNAME, "30 Sekunden");
+    }
+
+    time.advanceBy(Duration.ofSeconds(30));
+
+    assertThatCode(() -> guard.attempt("203.0.113.50", USERNAME)).doesNotThrowAnyException();
+  }
+
+  @Test
+  void confirmingWithAWrongPasswordCountsForTheUsernameToo() {
+    for (int attempt = 0; attempt < 10; attempt++) {
+      guard.attemptToConfirm(USERNAME);
+    }
+
+    assertThatThrownBy(() -> guard.attemptToConfirm(USERNAME))
+        .isInstanceOf(RejectionException.class);
   }
 
   private void failTimes(int attempts) {
     for (int attempt = 0; attempt < attempts; attempt++) {
-      guard.requireNotLocked(ORIGIN);
-      guard.failed(ORIGIN);
+      guard.attempt(ORIGIN, USERNAME);
     }
+  }
+
+  private void failFromTenOrigins() {
+    for (int origin = 0; origin < 10; origin++) {
+      guard.attempt("198.51.100." + origin, USERNAME);
+    }
+  }
+
+  private void expectWaitOf(String username, String wait) {
+    assertThatThrownBy(() -> guard.attempt("203.0.113.50", username))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Zu viele Fehlversuche. Versuche es in %s noch einmal.".formatted(wait));
   }
 }

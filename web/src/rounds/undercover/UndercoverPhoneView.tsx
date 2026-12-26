@@ -2,9 +2,10 @@ import type { UndercoverView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { roomAboveHeads, useFiguresShown } from '@/lib/roomAboveHeads'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
+import { UncoveredAnswers } from '@/rounds/suspense/UncoveredAnswers'
 import { ClueList } from '@/rounds/undercover/ClueList'
 import { Reveal } from '@/rounds/undercover/Reveal'
-import { pointsOfBothTeams } from '@/rounds/undercover/teams'
+import { asVote, pointsOfBothTeams } from '@/rounds/undercover/teams'
 import { UndercoverControls } from '@/rounds/undercover/UndercoverControls'
 import { WordCard } from '@/rounds/undercover/WordCard'
 
@@ -32,6 +33,9 @@ export function UndercoverPhoneView({ content, allowedActions, act, problem }: P
       {view.phase === 'voting' && view.ownVote !== null && (
         <p className="text-center">Du hast für {view.ownVote} gestimmt.</p>
       )}
+      {view.suspense && (
+        <UncoveredAnswers suspense={view.suspense} label="Stimmen" shown={asVote} />
+      )}
       {view.reveal && <Reveal reveal={view.reveal} />}
       {!wide && (
         <UndercoverControls
@@ -41,9 +45,10 @@ export function UndercoverPhoneView({ content, allowedActions, act, problem }: P
           problem={problem}
         />
       )}
-      {view.phase !== 'revealing' && view.clues.length > 0 && !cluesAboveHeads && (
-        <ClueList view={view} />
-      )}
+      {view.phase !== 'revealing' &&
+        !view.suspense &&
+        view.clues.length > 0 &&
+        !cluesAboveHeads && <ClueList view={view} />}
       {view.reveal && (
         <p className="text-center text-sm text-muted-foreground">
           Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
@@ -63,6 +68,8 @@ function instructionFor(view: UndercoverView, self: string | undefined, canSugge
         : `${view.atClue} ist dran.`
     case 'voting':
       return 'Wer ist der Spion?'
+    case 'suspense':
+      return 'Wen habt ihr im Verdacht?'
     case 'guessing':
       return canSuggest
         ? 'Du bist entlarvt! Welches Wort hatte die Mehrheit?'

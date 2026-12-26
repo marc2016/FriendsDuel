@@ -128,6 +128,16 @@ Auch ein Schnellstart aus dem Spielkatalog (#5) ist ein Weg von der Startseite i
 
 `FakeAudioContext` bekommt, was die Musik zusätzlich nutzt: ein vorstellbares `currentTime`, `suspend()`, `linearRampToValueAtTime` (gibt es schon) und eine Kennung des Gain-Knotens „Musik“, damit Tests Musik und Show-Klänge unterscheiden. `namesOf` meldet Töne der Musik als `music`, damit bestehende Erwartungen an `playedSounds` gültig bleiben.
 
+### 9. Abweichungen bei der Umsetzung
+
+- **Puffer statt Planer:** Die Schleife wird einmal aus den Noten in einen Puffer von genau 30 s berechnet (Takt für Takt, damit die Seite bedienbar bleibt) und vom Browser selbst wiederholt. Damit gibt es keinen Timer, der im Takt bleiben muss, und die Naht ist auf das Sample genau. Das ersetzt Planer und Oszillatoren aus Entscheidung 2.
+- **Eine Klasse:** `TitleMusic` hält Ort, Wahl und Klang zusammen; `useTitleMusic` verbindet sie nur mit React. Ob das Browserfenster schon eine Nutzeraktion hatte, sagt `navigator.userActivation`.
+- **Eröffner:** Als Eröffner gilt, wer „Raum eröffnen“ oder ein schnelles Spiel gedrückt hat, nicht wer von der Startseite in die Lobby kommt; sonst zählte auch das Neuladen in der Lobby dazu.
+- **Spielebibliothek:** Sie zählt zur Startseite, die Musik läuft dort weiter. Die Abstimmung über die Spiele (`VOTE`) zählt zum Spiel.
+- **Platz des Knopfs:** oben rechts statt unten rechts, weil unten inzwischen die Leiste der Lobby steht; auf niedrigen, schmalen Fenstern der Startseite oben links neben dem Logo.
+- **Lautstärke:** 0,1, ein Drittel der Show-Klänge.
+- **Herkunft** steht in `docs/betrieb.md`, weil das README nur noch zeigt, was FriendsDuel kann.
+
 ## Risks / Trade-offs
 
 - [Die selbst komponierte Melodie klingt zufällig wie eine bekannte] → Regeln in Entscheidung 1, Vermerk im Kopf der Notentabelle; Marc hört das Stück vor dem Zusammenführen an und bestätigt es im PR der Umsetzung.

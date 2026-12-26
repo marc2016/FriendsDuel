@@ -125,6 +125,11 @@ export type TaskPanel = {
     content: RoundContent,
     players: { nickname: string; team: Team }[],
   ) => FigureNotes | undefined
+  /**
+   * Whether the phone view now leaves out what a television shows as well, such as the question
+   * (issue 224); it asks `useOnTelevision`. Without this, a phone always shows the whole wall.
+   */
+  onTelevision?: (content: RoundContent) => boolean
   /** The controls of the round bring their own field for `ANSWER`, so the platform shows none. */
   ownAnswerField?: (content: RoundContent) => boolean
   /**
@@ -156,6 +161,8 @@ export type RoundTypeBlocks = {
   /** The game played with fixed example data in a short loop, for its announcement. */
   ExampleClip: ComponentType
   answerField?: AnswerFieldSettings
+  /** Players answer in the field of the platform with words they may also speak. */
+  spokenAnswers?: boolean
   taskPanel?: TaskPanel
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
   /** Whether the audience of the studio applauds, such as for points in a question. */

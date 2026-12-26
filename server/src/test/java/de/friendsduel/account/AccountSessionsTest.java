@@ -3,8 +3,10 @@ package de.friendsduel.account;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
+import de.friendsduel.ArtificialTime;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.HexFormat;
 import java.util.Set;
@@ -14,8 +16,9 @@ import org.springframework.web.socket.WebSocketSession;
 
 class AccountSessionsTest {
 
+  private final ArtificialTime time = new ArtificialTime();
   private final InMemoryAccountStore store = new InMemoryAccountStore();
-  private final AccountSessions sessions = new AccountSessions(store);
+  private final AccountSessions sessions = new AccountSessions(store, time);
   private final Account marc =
       Account.registered(
           "marc_l",
@@ -42,8 +45,30 @@ class AccountSessionsTest {
             .formatHex(
                 MessageDigest.getInstance("SHA-256")
                     .digest(signInKey.getBytes(StandardCharsets.UTF_8)));
-    assertThat(store.withSignInKey(signInKey)).isEmpty();
-    assertThat(store.withSignInKey(hash)).contains(marc);
+    assertThat(store.withSignInKey(signInKey, time.instant())).isEmpty();
+    assertThat(store.withSignInKey(hash, time.instant())).contains(marc);
+  }
+
+  @Test
+  void aSignInKeyNotUsedForNinetyDaysExpires() {
+    store.addIfUsernameFree(marc);
+    String signInKey = sessions.signIn(mock(WebSocketSession.class), marc).signInKey();
+
+    time.advanceBy(Duration.ofDays(90));
+
+    assertThat(sessions.resume(mock(WebSocketSession.class), signInKey)).isEmpty();
+  }
+
+  @Test
+  void eachUseOfASignInKeyStartsItsTimeAnew() {
+    store.addIfUsernameFree(marc);
+    String signInKey = sessions.signIn(mock(WebSocketSession.class), marc).signInKey();
+    time.advanceBy(Duration.ofDays(89));
+    sessions.resume(mock(WebSocketSession.class), signInKey);
+
+    time.advanceBy(Duration.ofDays(89));
+
+    assertThat(sessions.resume(mock(WebSocketSession.class), signInKey)).contains(marc);
   }
 
   @Test

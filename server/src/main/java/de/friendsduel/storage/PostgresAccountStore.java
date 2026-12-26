@@ -7,6 +7,7 @@ import de.friendsduel.room.Nickname;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -116,19 +117,35 @@ class PostgresAccountStore implements AccountStore {
   }
 
   @Override
-  public void addSignInKey(String signInKeyHash, UUID accountId) {
-    jdbc.sql("INSERT INTO account_sessions (sign_in_key_hash, account_id) VALUES (?, ?)")
-        .params(signInKeyHash, accountId)
+  public void addSignInKey(String signInKeyHash, UUID accountId, Instant expiresAt) {
+    jdbc.sql(
+            "INSERT INTO account_sessions (sign_in_key_hash, account_id, expires_at)"
+                + " VALUES (?, ?, ?)")
+        .params(signInKeyHash, accountId, Timestamp.from(expiresAt))
         .update();
   }
 
   @Override
-  public Optional<Account> withSignInKey(String signInKeyHash) {
+  public void renewSignInKey(String signInKeyHash, Instant expiresAt) {
+    jdbc.sql("UPDATE account_sessions SET expires_at = ? WHERE sign_in_key_hash = ?")
+        .params(Timestamp.from(expiresAt), signInKeyHash)
+        .update();
+  }
+
+  @Override
+  public void deleteExpiredSignInKeys(Instant now) {
+    jdbc.sql("DELETE FROM account_sessions WHERE expires_at <= ?")
+        .param(Timestamp.from(now))
+        .update();
+  }
+
+  @Override
+  public Optional<Account> withSignInKey(String signInKeyHash, Instant now) {
     return jdbc.sql(
             SELECT_ACCOUNTS
                 + "JOIN account_sessions ON account_sessions.account_id = accounts.id"
-                + " WHERE sign_in_key_hash = ?")
-        .param(signInKeyHash)
+                + " WHERE sign_in_key_hash = ? AND expires_at > ?")
+        .params(signInKeyHash, Timestamp.from(now))
         .query(this::account)
         .optional();
   }

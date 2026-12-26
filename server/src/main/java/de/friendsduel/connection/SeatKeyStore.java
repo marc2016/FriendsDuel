@@ -6,7 +6,7 @@ public interface SeatKeyStore {
 
   void save(SeatKey seatKey);
 
-  void delete(String sessionKey);
+  void delete(String sessionKeyHash);
 
   void deleteKeysOfRoom(String roomCode);
 

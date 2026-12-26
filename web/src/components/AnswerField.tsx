@@ -7,6 +7,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react'
+import { Microphone } from '@/components/Microphone'
 import { Problem } from '@/components/Problem'
 import {
   caretAfterDigits,
@@ -17,6 +18,18 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
+import { useSpokenAnswer } from '@/speech/useSpokenAnswer'
+import { speaksAnswers } from '@/speech/voiceHabit'
+
+export type VoiceInput = {
+  /** Who writes down the recording, for the player to know where their voice goes. */
+  service: string
+  /** Whether the player has just buzzed: then the microphone opens at once for one who speaks. */
+  atOnce: () => boolean
+  /** Names the turn to answer. */
+  turn: string
+  longestMillis: () => number
+}
 
 type AnswerFieldProps = {
   placeholder: string
@@ -35,6 +48,15 @@ type AnswerFieldProps = {
   unit?: string
   /** Fills its place with a large field; on a phone the button stands below it. */
   large?: boolean
+  /** Lets the player speak the answer; what was understood is sent at once. */
+  voice?: VoiceInput
+}
+
+const SPEAKING = {
+  idle: '',
+  opening: 'Einen Moment …',
+  listening: 'Ich höre zu …',
+  understanding: 'Ich schreibe mit …',
 }
 
 export function AnswerField({
@@ -50,6 +72,7 @@ export function AnswerField({
   kind = 'text',
   unit,
   large = false,
+  voice,
 }: AnswerFieldProps) {
   const [text, setText] = useState('')
   const input = useRef<HTMLInputElement>(null)
@@ -115,19 +138,36 @@ export function AnswerField({
     }
   }
 
-  function send(through: (text: string) => void) {
-    setSent({ text, view, cleared: false })
-    through(text)
+  function send(through: (text: string) => void, answer = text) {
+    setSent({ text: answer, view, cleared: false })
+    through(answer)
   }
+
+  const spoken = useSpokenAnswer({
+    onAnswer: (understood) => {
+      const answer = understood.slice(0, maxLength)
+      setText(answer)
+      send(onSubmit, answer)
+    },
+    atOnce: voice?.atOnce ?? (() => false),
+    turn: voice?.turn ?? '',
+    longestMillis: voice?.longestMillis ?? (() => 0),
+  })
+  const speaking = spoken.state !== 'idle'
 
   function submit(event: FormEvent) {
     event.preventDefault()
+    if (speaking) {
+      spoken.finish()
+      return
+    }
     send(onSubmit)
   }
 
   const fieldClass = large
     ? cn('h-16 px-4 md:h-18', text === '' ? 'text-xl' : 'text-4xl font-bold', unit && 'pr-[42%]')
     : undefined
+  const besideMicrophone = voice && 'pr-14'
   const field = isNumber ? (
     <Input
       ref={input}
@@ -149,15 +189,38 @@ export function AnswerField({
       value={text}
       onChange={(event) => setText(event.target.value)}
       autoComplete="off"
-      className={fieldClass}
+      data-beside-microphone={voice && ''}
+      className={cn(fieldClass, besideMicrophone)}
     />
+  )
+  const spokenField = (
+    <p
+      role="status"
+      className={cn(
+        'flex h-12 items-center rounded-md border border-ring bg-muted px-3 pr-14',
+        large && 'h-16 px-4 pr-14 text-xl md:h-18',
+      )}
+    >
+      <span className="motion-safe:animate-pulse">{SPEAKING[spoken.state]}</span>
+    </p>
   )
 
   return (
     <form onSubmit={submit} className="flex w-full flex-col gap-2">
       <div className={cn('flex gap-2', large && 'answer-field-large flex-col gap-3 md:flex-row')}>
         <div className="relative min-w-0 flex-1">
-          {field}
+          {speaking ? spokenField : field}
+          {voice && (
+            <button
+              type="button"
+              data-microphone
+              aria-label={speaking ? 'Lieber tippen' : 'Antwort sprechen'}
+              onClick={speaking ? spoken.typeInstead : spoken.speak}
+              className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-md text-2xl text-gold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {speaking ? '✕' : <Microphone className="h-7" />}
+            </button>
+          )}
           {unit && (
             <span className="pointer-events-none absolute inset-y-0 right-4 flex max-w-[38%] items-center text-right text-lg leading-tight text-muted-foreground">
               <span className="line-clamp-2 wrap-anywhere">{unit}</span>
@@ -167,9 +230,10 @@ export function AnswerField({
         <Button
           type="submit"
           size="lg"
+          disabled={speaking && spoken.state !== 'listening'}
           className={large ? 'h-14 text-2xl md:h-18 md:px-10' : undefined}
         >
-          {text === '' && emptyLabel ? emptyLabel : submitLabel}
+          {speaking ? 'Fertig' : text === '' && emptyLabel ? emptyLabel : submitLabel}
         </Button>
         {second && (
           <Button
@@ -184,7 +248,17 @@ export function AnswerField({
           </Button>
         )}
       </div>
-      {problem && <Problem>{problem}</Problem>}
+      {problem ? (
+        <Problem>{problem}</Problem>
+      ) : (
+        spoken.failure && <Problem>{spoken.failure}</Problem>
+      )}
+      {voice && !speaking && !problem && !spoken.failure && !speaksAnswers() && (
+        <p className="text-xs text-muted-foreground">
+          Oder sprich ins Mikrofon. Die Aufnahme geht an {voice.service} und wird hier nicht
+          gespeichert.
+        </p>
+      )}
     </form>
   )
 }

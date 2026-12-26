@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.stream.IntStream;
@@ -48,6 +49,7 @@ public record Room(
   private static final int MIN_PLAYERS = 2;
   public static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
+  private static final int MAX_PLAYLIST_ENTRIES = 50;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
   private static final List<String> BOT_NAMES =
@@ -470,6 +472,10 @@ public record Room(
     requireAdmin(requester);
     if (position != null && (position < 0 || position > playlist.size())) {
       throw new RejectionException("Diese Stelle gibt es in der Playlist nicht.");
+    }
+    if (playlist.size() >= MAX_PLAYLIST_ENTRIES) {
+      throw new RejectionException(
+          "Mehr als %d Spiele passen nicht in die Playlist.".formatted(MAX_PLAYLIST_ENTRIES));
     }
     return withPlaylistEdited(entries ->
         entries.add(
@@ -917,11 +923,73 @@ public record Room(
 
   /** Whether the show stands still until the room admin moves it on with "Weiter". */
   public boolean waitsForTheRoomAdmin(Instant now) {
-    return isInStandings() || (advance == ShowAdvance.MANUAL && introIsOverAt(now));
+    return (isInStandings() && standingsEndAt().isEmpty())
+        || (advance == ShowAdvance.MANUAL && introIsOverAt(now));
   }
 
   public boolean isInStandings() {
     return eveningIsRunning() && match.pauses().isStandings();
+  }
+
+  /** When the show goes on after a result; empty while it waits for the room admin. */
+  public Optional<Instant> standingsEndAt() {
+    return isInStandings() ? Optional.ofNullable(match.pauses().endsAt()) : Optional.empty();
+  }
+
+  public RoomChange withStandingsEndedIfDue(Instant now, RoundStarter roundStarter) {
+    if (standingsEndAt().filter(end -> !now.isBefore(end)).isEmpty()) {
+      return RoomChange.withoutEffects(this);
+    }
+    return pausedIfATeamWentMissing(movedOnAt(now, roundStarter), now);
+  }
+
+  /** Whether a new question stands there to be read; its time does not run yet. */
+  public boolean isInReading() {
+    return eveningIsRunning() && match.pauses().isReading();
+  }
+
+  public Optional<Instant> readingEndsAt() {
+    return isInReading() ? Optional.ofNullable(match.pauses().endsAt()) : Optional.empty();
+  }
+
+  public RoomChange withReadingEndedIfDue(Instant now, RoundStarter roundStarter) {
+    if (readingEndsAt().filter(end -> !now.isBefore(end)).isEmpty()) {
+      return RoomChange.withoutEffects(this);
+    }
+    return pausedIfATeamWentMissing(
+        resumedWithout(match.pauses().resumedWithout(), now, roundStarter), now);
+  }
+
+  /**
+   * Gives everyone a moment to read the question if it has just appeared since {@code before}, or
+   * if a break came before any of its time had run: then nobody has had it in view meanwhile.
+   */
+  public Room withReadingTimeSince(Room before, Instant now, Duration reading) {
+    if (!reading.isPositive() || phase() != RoomPhase.ROUND || isPaused()) {
+      return this;
+    }
+    return match
+        .round()
+        .questionStartsAt()
+        .filter(start -> before.hasYetToShowTheQuestionFrom(start, match.roundIndex(), now))
+        .map(start ->
+            withMatch(
+                match
+                    .pausedAt(match.questionStartsAt().orElseThrow(), PauseCause.READING)
+                    .withPauseEndingAt(now.plus(reading), match.pauses().resumedWithout())))
+        .orElse(this);
+  }
+
+  private boolean hasYetToShowTheQuestionFrom(Instant start, int roundIndex, Instant now) {
+    boolean showsIt =
+        phase() == RoomPhase.ROUND
+            && match.roundIndex() == roundIndex
+            && match.round().questionStartsAt().equals(Optional.of(start));
+    return !showsIt || (isInBreak() && roundTimeAt(now).equals(start));
+  }
+
+  private static RoomChange pausedIfATeamWentMissing(RoomChange change, Instant now) {
+    return new RoomChange(change.room().withPauseIfATeamIsMissing(now), change.effects());
   }
 
   private RoomChange movedOnAt(Instant now, RoundStarter roundStarter) {
@@ -929,10 +997,10 @@ public record Room(
       return RoomChange.withoutEffects(
           withIntroOverAt(now).withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter));
     }
-    return withStandingsOverAt(now).withRoundEventsDueAt(now);
+    return withMomentOverAt(now).withRoundEventsDueAt(now);
   }
 
-  private Room withStandingsOverAt(Instant now) {
+  private Room withMomentOverAt(Instant now) {
     return withMatch(match.resumedAt(now, match.pauses().resumedWithout()));
   }
 
@@ -999,6 +1067,9 @@ public record Room(
 
   public Room pausedAt(Instant now) {
     requireRunningEvening();
+    if (isInAPassingMoment()) {
+      return withMatch(match.withPauseCause(PauseCause.ROOM_ADMIN));
+    }
     if (isPaused()) {
       throw new RejectionException("Das Spiel ist schon angehalten.");
     }
@@ -1045,7 +1116,12 @@ public record Room(
   }
 
   public boolean canBePaused() {
-    return eveningIsRunning() && !isPaused();
+    return eveningIsRunning() && (!isPaused() || isInAPassingMoment());
+  }
+
+  /** Whether the show only takes its time around a question and goes on by itself. */
+  public boolean isInAPassingMoment() {
+    return isInReading() || standingsEndAt().isPresent();
   }
 
   public boolean canBeResumed() {
@@ -1054,7 +1130,7 @@ public record Room(
 
   /** Whether the evening pauses for a break, not for a scene of the show itself. */
   public boolean isInBreak() {
-    return isPaused() && !isInIntro() && !isInLead() && !isInStandings();
+    return isPaused() && !isInIntro() && !isInLead() && !isInReading() && !isInStandings();
   }
 
   /** When everyone is back from the break, once the room admin has ended it. */
@@ -1066,9 +1142,9 @@ public record Room(
     if (breakEndsAt().filter(end -> !now.isBefore(end)).isEmpty()) {
       return RoomChange.withoutEffects(this);
     }
-    RoomChange resumed = resumedWithout(match.pauses().resumedWithout(), now, roundStarter);
     // A team that was lost only on the way back pauses the evening again.
-    return new RoomChange(resumed.room().withPauseIfATeamIsMissing(now), resumed.effects());
+    return pausedIfATeamWentMissing(
+        resumedWithout(match.pauses().resumedWithout(), now, roundStarter), now);
   }
 
   private RoomChange resumedWithout(List<Team> missing, Instant now, RoundStarter roundStarter) {
@@ -1085,7 +1161,7 @@ public record Room(
     if (phase() != RoomPhase.ROUND) {
       throw new RejectionException("Gerade läuft keine Runde.");
     }
-    Room playing = isInStandings() ? withStandingsOverAt(now) : this;
+    Room playing = isInStandings() || isInReading() ? withMomentOverAt(now) : this;
     return playing.withMatch(playing.match.withRoundSkipped()).withLeadOnceTheRoundIsOver(now);
   }
 
@@ -1127,56 +1203,75 @@ public record Room(
         : lobby.withPlaylist(playlist.subList(0, playlist.size() - vote.winners().size()));
   }
 
-  // A wake-up due at the same moment as the end of the time limit comes first.
   public RoomChange withRoundTimeUpIfDue(Instant now) {
-    return withRoundTimeUpIfDue(now, true);
+    return withRoundTimeUpIfDue(now, Duration.ZERO);
   }
 
-  private RoomChange withRoundTimeUpIfDue(Instant now, boolean holding) {
+  /**
+   * Tells the round that its time is up, once the show has held after a result: until the room
+   * admin moves on or, if the show goes on by itself, for {@code standings}.
+   */
+  public RoomChange withRoundTimeUpIfDue(Instant now, Duration standings) {
+    return withRoundTimeUpIfDue(now, room -> room.heldForStandingsIfDue(now, standings));
+  }
+
+  // A wake-up due at the same moment as the end of the time limit comes first.
+  private RoomChange withRoundTimeUpIfDue(Instant now, Function<Room, Optional<Room>> hold) {
     Optional<Instant> deadline = dueAt(roundDeadline(), now);
     if (deadline.isEmpty()) {
       return RoomChange.withoutEffects(this);
     }
-    RoomChange woken = withRoundWakeUpIfDue(deadline.get(), holding);
-    return inSequence(woken, woken.room().withRoundTimeUpOnlyIfDue(now, holding));
+    RoomChange woken = withRoundWakeUpIfDue(deadline.get(), hold);
+    return inSequence(woken, woken.room().withRoundTimeUpOnlyIfDue(now, hold));
   }
 
-  private RoomChange withRoundTimeUpOnlyIfDue(Instant now, boolean holding) {
+  private RoomChange withRoundTimeUpOnlyIfDue(Instant now, Function<Room, Optional<Room>> hold) {
     if (dueAt(roundDeadline(), now).isEmpty()) {
       return RoomChange.withoutEffects(this);
     }
-    return holding && holdsForStandingsAt(now)
-        ? RoomChange.withoutEffects(heldForStandings())
-        : withRoundEvent(new TimeUp(match.round().timeLimit().orElseThrow().end()), now);
+    return hold.apply(this)
+        .map(RoomChange::withoutEffects)
+        .orElseGet(
+            () -> withRoundEvent(new TimeUp(match.round().timeLimit().orElseThrow().end()), now));
   }
 
   public RoomChange withRoundWakeUpIfDue(Instant now) {
-    return withRoundWakeUpIfDue(now, true);
+    return withRoundWakeUpIfDue(now, Duration.ZERO);
   }
 
-  private RoomChange withRoundWakeUpIfDue(Instant now, boolean holding) {
+  public RoomChange withRoundWakeUpIfDue(Instant now, Duration standings) {
+    return withRoundWakeUpIfDue(now, room -> room.heldForStandingsIfDue(now, standings));
+  }
+
+  private RoomChange withRoundWakeUpIfDue(Instant now, Function<Room, Optional<Room>> hold) {
     if (dueAt(roundWakeUp(), now).isEmpty()) {
       return RoomChange.withoutEffects(this);
     }
-    return holding && holdsForStandingsAt(now)
-        ? RoomChange.withoutEffects(heldForStandings())
-        : withRoundEvent(new WakeUp(match.round().wakeUpAt().orElseThrow()), now);
+    return hold.apply(this)
+        .map(RoomChange::withoutEffects)
+        .orElseGet(() -> withRoundEvent(new WakeUp(match.round().wakeUpAt().orElseThrow()), now));
   }
 
-  // Once the room admin moved the show on, what fell due while it stood still happens at once.
+  // Once the show moved on, what fell due while it stood still happens at once.
   private RoomChange withRoundEventsDueAt(Instant now) {
-    RoomChange timedUp = withRoundTimeUpIfDue(now, false);
-    return inSequence(timedUp, timedUp.room().withRoundWakeUpIfDue(now, false));
-  }
-
-  private boolean holdsForStandingsAt(Instant now) {
-    return advance == ShowAdvance.MANUAL
-        && match.resultEndsAt().filter(end -> !now.isBefore(end)).isPresent();
+    RoomChange timedUp = withRoundTimeUpIfDue(now, room -> Optional.empty());
+    return inSequence(timedUp, timedUp.room().withRoundWakeUpIfDue(now, room -> Optional.empty()));
   }
 
   // Held exactly where the result ends, so that the next question gets its full time.
-  private Room heldForStandings() {
-    return withMatch(match.pausedAt(match.resultEndsAt().orElseThrow(), PauseCause.STANDINGS));
+  private Optional<Room> heldForStandingsIfDue(Instant now, Duration standings) {
+    if (advance == ShowAdvance.AUTOMATIC && !standings.isPositive()) {
+      return Optional.empty();
+    }
+    return match
+        .resultEndsAt()
+        .filter(end -> !now.isBefore(end))
+        .map(end -> match.pausedAt(end, PauseCause.STANDINGS))
+        .map(held ->
+            advance == ShowAdvance.MANUAL
+                ? held
+                : held.withPauseEndingAt(now.plus(standings), held.pauses().resumedWithout()))
+        .map(this::withMatch);
   }
 
   private Optional<Instant> dueAt(Optional<Instant> moment, Instant now) {
@@ -1450,7 +1545,7 @@ public record Room(
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
-    if (isInIntro() || isInLead() || breakEndsAt().isPresent()) {
+    if (isInIntro() || isInLead() || isInAPassingMoment() || breakEndsAt().isPresent()) {
       return withMatch(match.withPauseCause(PauseCause.RESTART));
     }
     return eveningIsRunning() && !isPaused()
@@ -1529,6 +1624,9 @@ public record Room(
   }
 
   private void requireNotPaused() {
+    if (isInReading()) {
+      throw new RejectionException("Lest erst die Frage. Gleich könnt ihr antworten.");
+    }
     if (isPaused()) {
       throw new RejectionException("Das Spiel ist angehalten.");
     }

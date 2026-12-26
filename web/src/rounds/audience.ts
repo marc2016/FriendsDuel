@@ -1,4 +1,5 @@
 import type { ShowMoment } from '@/connection/showMoments'
+import { celebrationDelay } from '@/looks/trophy/handover'
 import { ROUND_TYPE_BLOCKS, type RoundEffect, type RoundTypeBlocks } from '@/rounds/roundTypes'
 
 /** From the weakest to the strongest. */
@@ -44,14 +45,22 @@ export function audienceReactionTo(moment: ShowMoment): AudienceReaction | undef
   }
 }
 
+type NumberedReaction = {
+  id: number
+  reaction: AudienceReaction
+  /** So long the audience stays quiet first: the winners are cheered once they have the trophy. */
+  delayMillis: number
+}
+
 /** The strongest reaction to moments that came together, with the number of its moment. */
 export function strongestReaction(moments: { id: number; moment: ShowMoment }[]) {
   return moments
     .flatMap(({ id, moment }) => {
       const reaction = audienceReactionTo(moment)
-      return reaction ? [{ id, reaction }] : []
+      const delayMillis = moment.type === 'eveningFinished' ? celebrationDelay(moment) : 0
+      return reaction ? [{ id, reaction, delayMillis }] : []
     })
-    .reduce<{ id: number; reaction: AudienceReaction } | undefined>(
+    .reduce<NumberedReaction | undefined>(
       (strongest, next) =>
         strongest && REACTIONS.indexOf(strongest.reaction) > REACTIONS.indexOf(next.reaction)
           ? strongest

@@ -26,6 +26,7 @@ import {
   startRoundAndWatchBand,
   scoreboardOf,
   startEvening,
+  showOnPhonesToo,
 } from './lobby'
 import {
   connectionSwitchOf,
@@ -37,6 +38,22 @@ import {
 } from './helpers'
 
 test.afterEach(closeOpenDevices)
+
+test('the players see how many devices watch, until these stop', async ({ browser }) => {
+  const anna = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await anna.getByRole('button', { name: 'Admin-Menü' }).click()
+  await expect(anna.getByRole('dialog')).not.toContainText('schaut zu')
+  await anna.keyboard.press('Escape')
+
+  await watch(screen, anna)
+  await anna.getByRole('button', { name: 'Admin-Menü' }).click()
+  await expect(anna.getByRole('dialog').getByTitle('1 Gerät schaut zu')).toBeVisible()
+
+  await screen.close()
+  await expect(anna.getByRole('dialog').getByTitle('1 Gerät schaut zu')).toBeHidden()
+})
 
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 
@@ -165,8 +182,8 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   // The winners stand in the middle below the wall, the other team on its own side.
   expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(podiumOfBlue.x)
   expect(result.y + result.height).toBeLessThanOrEqual(podiumOfBlue.y)
-  // Confetti falls over the text for four seconds after the result.
-  await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
+  // Confetti falls over the text for four seconds after the winners got the trophy.
+  await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 9_000 })
   await expectTextContrastOfAtLeast4_5(screen)
 })
 
@@ -447,6 +464,11 @@ test('the win lets confetti rain over the whole television and puts the winner u
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
 
+  // Without animations Ben has the trophy at once, otherwise the host brings it first.
+  const trophyOf = (page: Page) => figureIn(page, 'Blau', 'Ben').getByTestId('trophy')
+  await expect(screen.getByTestId('farewell')).toContainText('Der Pokal für Blau!')
+  await expect(trophyOf(screen)).toHaveCount(0)
+  await expect(trophyOf(stillScreen)).toBeVisible()
   const confetti = screen.getByTestId('confetti')
   await expect(confetti).toBeVisible()
   expect(await confetti.boundingBox()).toEqual({ x: 0, y: 0, width: 1920, height: 1080 })
@@ -461,9 +483,12 @@ test('the win lets confetti rain over the whole television and puts the winner u
     await expect(blau.getByRole('img', { name: 'Pokal' })).toBeVisible()
   }
   await expect(stillScreen.getByTestId('confetti')).toBeHidden()
-  await expect(confetti).toHaveCount(0, { timeout: 6_000 })
+  await expect(trophyOf(screen)).toBeVisible()
+  await expect(confetti).toHaveCount(0, { timeout: 9_000 })
 
   await screen.reload()
+
+  await expect(trophyOf(screen)).toBeVisible()
 
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(
@@ -515,7 +540,7 @@ test('after a buzzer of the test round the figures of the scoring team rejoice o
   await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
 })
 
-test('a television asks after opening to switch the sound on, sounds the show moments live after one click, and the phones stay silent', async ({
+test('a television asks after opening to switch the sound on, sounds the show moments live after one click, and the phones play no show sounds', async ({
   browser,
 }) => {
   const anna = await (await withFakeAudio(await device(browser), { startsRunning: true })).newPage()
@@ -539,8 +564,10 @@ test('a television asks after opening to switch the sound on, sounds the show mo
   await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart', 'buzzer', 'fanfare'])
   for (const player of [anna, ben]) {
     await expect(player.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
-    expect(await soundsPlayedBy(player)).toEqual([])
   }
+  // Only the title music that the phone that opened the room played in the lobby.
+  expect(await soundsPlayedBy(anna)).toEqual(['music'])
+  expect(await soundsPlayedBy(ben)).toEqual([])
 })
 
 test('two televisions each sound a buzzer, and a television that missed a buzzer while its connection was lost does not play it afterwards', async ({
@@ -838,6 +865,7 @@ test('the television lets the name of Anna, who stands at the front of the surve
   await watch(screen, anna)
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await startEvening(anna)
+  await showOnPhonesToo(anna)
   await expect(anna.getByText('Vorne: Anna (Rot) gegen Ben (Blau)')).toBeVisible()
 
   const nameOf = (nickname: string) =>
@@ -1021,4 +1049,31 @@ test('before round 1 the players accept the card of the first game, the televisi
   await bandPlayed
   await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart'])
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+})
+
+test('the host speaks on the television and on no phone', async ({ browser }) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  const spoken: string[] = []
+  const spokenOnAPhone: string[] = []
+  screen.on('response', (response) => {
+    const line = /\/sounds\/host\/(.+)\.mp3$/.exec(response.url())
+    if (line && response.ok()) spoken.push(line[1])
+  })
+  anna.on('request', (request) => {
+    if (request.url().includes('/sounds/host/')) spokenOnAPhone.push(request.url())
+  })
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await screen.getByRole('main', { name: 'Zuschaueransicht' }).click()
+  await addTestRound(anna, 30)
+  await startEvening(anna)
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+
+  await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+  await expect.poll(() => spoken).toContain('farewell-blue')
+  expect(spokenOnAPhone).toEqual([])
 })

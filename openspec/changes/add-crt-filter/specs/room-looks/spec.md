@@ -13,7 +13,7 @@ Im Look Pixel SHALL das System das ganze Bild wie auf einem Röhrenfernseher zei
 
 #### Scenario: Kein Filter in Trickfilm
 
-- **GIVEN** der CRT-Filter ist auf einem Gerät an
+- **GIVEN** der CRT-Filter ist auf einem Gerät ohne eigenen Look an
 - **WHEN** der Raum-Admin den Look Trickfilm wählt
 - **THEN** zeigt das Gerät keinen Filter und bietet keinen Schalter dafür an
 

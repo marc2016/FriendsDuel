@@ -93,6 +93,7 @@ export function useRoomConnection() {
   const [aiProviders, setAiProviders] = useState<AiProvidersView>()
   const [checkingAiKey, setCheckingAiKey] = useState(false)
   const [report, setReport] = useState<OpenReport>()
+  const [spectators, setSpectators] = useState(0)
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
   const unansweredAction = useRef<ClientMessageUnion['type']>(undefined)
@@ -151,6 +152,7 @@ export function useRoomConnection() {
           return
         }
         setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
+        setSpectators(0)
         stageOfOwnAction.current = undefined
         stopSyncingClock()
         syncClock(connection, SAMPLES_ON_CONNECT)
@@ -223,6 +225,10 @@ export function useRoomConnection() {
           setGames(message.games)
           return
         }
+        if (message.type === 'spectatorCount') {
+          setSpectators(message.devices)
+          return
+        }
         // Comes from outside the room and answers no action either.
         if (message.type === 'noticeFromSiteAdmin') {
           setSiteAdminNotice({ ...message, id: ++siteAdminNoticesSoFar })
@@ -293,6 +299,7 @@ export function useRoomConnection() {
           setWave(message)
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
+          setSpectators(0)
         } else if (message.type === 'signedIn' || message.type === 'signedOut') {
           setAccount(rememberAccountFrom(message))
           if (message.type === 'signedOut' && answeredAction === 'deleteOwnAccount') {
@@ -414,6 +421,7 @@ export function useRoomConnection() {
     aiProviders,
     checkingAiKey,
     report,
+    spectators,
     closeReport,
     showGameCatalog,
     dismissProblem,

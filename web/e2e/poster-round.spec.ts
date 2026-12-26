@@ -19,6 +19,7 @@ import {
   switchHelpOff,
   watchOn,
   startEvening,
+  showOnPhonesToo,
 } from './lobby'
 
 test.use({ baseURL: `http://localhost:${POSTER_APP_PORT}` })
@@ -58,6 +59,7 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
     { Fernseher: screen },
   )
 
+  await showOnPhonesToo(anna, ben)
   for (const page of [anna, ben, screen]) {
     await expect(page.getByRole('img', POSTER)).toBeVisible()
     await expect(page.getByText('Plakat 1 von 1', { exact: true })).toBeVisible()
@@ -106,6 +108,7 @@ test('a wrong title locks the player out, a right title of another player scores
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
   await playOnlyWesternsWithoutHelp(anna, 0)
   await startEvening(anna)
+  await showOnPhonesToo(anna)
   await expect(anna.getByRole('img', POSTER)).toBeVisible()
 
   await anna.getByRole('button', { name: 'Buzzer' }).click()
@@ -205,6 +208,7 @@ test.describe('without a TMDB key', () => {
     await startEvening(anna)
 
     const poster = { name: 'Plakat 1 von 5' }
+    await showOnPhonesToo(anna, ben)
     for (const page of [anna, ben, screen]) {
       await expect(page.getByRole('img', poster)).toBeVisible()
       await expect(page.getByText(TMDB_NOTE)).toHaveCount(0)

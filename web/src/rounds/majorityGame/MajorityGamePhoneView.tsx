@@ -3,6 +3,7 @@ import type { MajorityGameView } from '@/generated/messages'
 import { AnswerGroups } from '@/rounds/majorityGame/AnswerGroups'
 import { pointsOfBothTeams } from '@/rounds/majorityGame/teamNames'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
+import { UncoveredAnswers } from '@/rounds/suspense/UncoveredAnswers'
 
 export function MajorityGamePhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as MajorityGameView
@@ -12,7 +13,8 @@ export function MajorityGamePhoneView({ content, allowedActions, act, problem }:
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-3">
       <OwnQuestion revealed={view.reveal !== null}>{view.question}</OwnQuestion>
-      {!view.reveal && view.ownAnswer !== null && (
+      {view.suspense && <UncoveredAnswers suspense={view.suspense} label="Antworten" />}
+      {!view.reveal && !view.suspense && view.ownAnswer !== null && (
         <OwnAnswer label="Deine Antwort">{view.ownAnswer}</OwnAnswer>
       )}
       {view.reveal && (

@@ -26,6 +26,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   ]
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as ReactionRoundEffectUnion
+  return shown.type === 'scored' && shown.winningTeams.length > 0
+}
+
 export const reactionRound: RoundTypeBlocks = {
   summary: (settings) => summary(settings as ReactionRoundSettings),
   SettingsFields: ReactionRoundSettingsFields,
@@ -34,5 +39,6 @@ export const reactionRound: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
   ownBuzzer: true,
 }

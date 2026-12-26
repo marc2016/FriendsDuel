@@ -17,6 +17,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return shown.type === 'misplaced' ? [{ mood: 'shocked', team: shown.team }] : []
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as TimelineEffectUnion
+  return shown.type === 'revealed' && shown.points > 0
+}
+
 export const timeline: RoundTypeBlocks = {
   summary: (settings) => summary(settings as TimelineSettings),
   SettingsFields: TimelineSettingsFields,
@@ -29,6 +34,7 @@ export const timeline: RoundTypeBlocks = {
     ownAnswerField: () => true,
   },
   avatarCues,
+  applauds,
   sounds: (effect) =>
     (effect as TimelineEffectUnion).type === 'misplaced' ? MISPLACED : undefined,
 }

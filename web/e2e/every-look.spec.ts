@@ -368,7 +368,7 @@ for (const look of LOOKS) {
       await playEveningOfSurveyBoardAndPosters(browser, look, async (phase, devices) => {
         const [anna] = devices.phones
         if (phase === 'Ergebnis') {
-          await expect(devices.screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
+          await expect(devices.screen.getByTestId('confetti')).toBeHidden({ timeout: 9_000 })
         }
         for (const page of allOf(devices)) {
           await settled(page)

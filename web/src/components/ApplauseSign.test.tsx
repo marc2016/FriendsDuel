@@ -46,4 +46,22 @@ describe('ApplauseSign', () => {
     act(() => vi.advanceTimersByTime(100))
     expect(screen.queryByTestId('applause-sign')).not.toBeInTheDocument()
   })
+  it('waits until the winners of the evening have the trophy', () => {
+    vi.useFakeTimers()
+    renderSign(
+      { type: 'scoreChanged', team: 'RED', points: 10 },
+      { type: 'eveningFinished', winner: 'RED' },
+    )
+
+    act(() => vi.advanceTimersByTime(2_900))
+    expect(screen.queryByTestId('applause-sign')).not.toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(100))
+    expect(screen.getByTestId('applause-sign')).toBeInTheDocument()
+  })
+
+  it('is lit at once after a draw', () => {
+    renderSign({ type: 'eveningFinished', winner: null })
+
+    expect(screen.getByTestId('applause-sign')).toBeInTheDocument()
+  })
 })

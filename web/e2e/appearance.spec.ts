@@ -513,8 +513,8 @@ test('result page announces the winner in a pixel typeface and fits a 360 × 640
 
   await expectDrawnInTheShowTypeface(page.getByRole('heading', { name: 'Rot gewinnt' }))
   await expectNoHorizontalScrolling(page)
-  // Confetti falls over the text for four seconds after the result.
-  await expect(page.getByTestId('confetti')).toHaveCount(0, { timeout: 6_000 })
+  // Confetti falls over the text for four seconds after the winners got the trophy.
+  await expect(page.getByTestId('confetti')).toHaveCount(0, { timeout: 9_000 })
   await expectTextContrastOfAtLeast4_5(page)
 })
 

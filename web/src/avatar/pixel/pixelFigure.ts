@@ -1,11 +1,19 @@
 import type { Avatar, AvatarExtra, Team } from '@/generated/messages'
 import type { AvatarMood } from '../AvatarFigure'
 import { FIXED_COLOURS, HAIR_COLOURS, SKINS, TOP_COLOURS } from '../parts'
-import { BODY_WIDTHS, bodyMask, hangingArms, raisedArms, shadowMask, topPattern } from './bodyMasks'
+import {
+  BODY_WIDTHS,
+  bodyMask,
+  hangingArms,
+  liftingArms,
+  raisedArms,
+  shadowMask,
+  topPattern,
+} from './bodyMasks'
 import { FACES } from './faces'
 import { OUTLINE, pixelsOf, solid, type Mask, type Pixel } from './grid'
 import { BEARD, FRECKLES, GLASS_FRAMES, HAIR_MASKS, HEAD, LEGS, SCARF, SUNGLASSES } from './masks'
-import { robotLayers } from './robot'
+import { LIFTING_ARM, robotLayers } from './robot'
 import { shadeOf } from './shade'
 
 export type PixelLayer = { testId: string; pixels: Pixel[] }
@@ -26,15 +34,16 @@ function layer(testId: string, pixels: Pixel[]): PixelLayer {
 
 const has = (avatar: Avatar, extra: AvatarExtra) => avatar.extras.includes(extra)
 
-// The pixels of a figure, layer by layer from back to front, each pixel with its colour role.
-export function figureLayers(avatar: Avatar, mood: AvatarMood): PixelLayer[] {
+// The pixels of a figure, layer by layer from back to front, each pixel with its colour role. The
+// arms of a figure that lifts something reach above its head.
+export function figureLayers(avatar: Avatar, mood: AvatarMood, lifting = false): PixelLayer[] {
   if (avatar.build === 'ROBOT') {
-    return robotLayers(mood)
+    return robotLayers(mood, lifting)
   }
   const width = known(BODY_WIDTHS, avatar.build) ?? BODY_WIDTHS.MEDIUM
   const hair = known(HAIR_MASKS, avatar.hair) ?? {}
   const face = pixelsOf(FACES[mood])
-  const happy = mood === 'happy'
+  const raised = mood === 'happy' && !lifting
   const arms = (masks: Mask[]) => masks.map((arm) => layer('avatar-arm', solid(arm)))
   const pattern = topPattern(avatar.top, width)
   const mouth = new Set(
@@ -46,7 +55,7 @@ export function figureLayers(avatar: Avatar, mood: AvatarMood): PixelLayer[] {
     layer('avatar-shadow', pixelsOf(shadowMask(width))),
     ...(hair.behind ? [layer('avatar-hair', solid(hair.behind))] : []),
     ...LEGS.map((leg) => layer('avatar-foot', solid(leg))),
-    ...(happy ? [] : arms(hangingArms(width, avatar.top))),
+    ...(raised || lifting ? [] : arms(hangingArms(width, avatar.top))),
     layer('avatar-body', solid(bodyMask(width))),
     layer('avatar-top', pattern ? pixelsOf(pattern) : []),
     layer('avatar-scarf', solid(SCARF)),
@@ -75,7 +84,8 @@ export function figureLayers(avatar: Avatar, mood: AvatarMood): PixelLayer[] {
         ]
       : []),
     ...(has(avatar, 'SUNGLASSES') ? [layer('avatar-extra-SUNGLASSES', pixelsOf(SUNGLASSES))] : []),
-    ...(happy ? arms(raisedArms(width, avatar.top)) : []),
+    ...(raised ? arms(raisedArms(width, avatar.top)) : []),
+    ...(lifting ? liftingArms(width, avatar.top).map((arm) => layer(LIFTING_ARM, solid(arm))) : []),
   ]
 }
 
@@ -169,9 +179,14 @@ export function runsOf(pixels: Pixel[], colourOf: (role: string) => string | und
   return runs
 }
 
-export function pixelFigure(avatar: Avatar, mood: AvatarMood, team?: Team): DrawnLayer[] {
+export function pixelFigure(
+  avatar: Avatar,
+  mood: AvatarMood,
+  team?: Team,
+  lifting = false,
+): DrawnLayer[] {
   const colourOf = paletteOf(avatar, team)
-  return figureLayers(avatar, mood).map(({ testId, pixels }) => ({
+  return figureLayers(avatar, mood, lifting).map(({ testId, pixels }) => ({
     testId,
     runs: runsOf(pixels, colourOf),
   }))

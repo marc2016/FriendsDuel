@@ -3000,7 +3000,13 @@
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
+}
+
+/* The trophy lifted by the large figures of up to four winners reaches over the lower edge of the
+   wall, so the writing there keeps clear of it. */
+.ceremony[data-winner]:not(:has([data-won='true'] li:nth-child(5))) .ceremony-wall {
+  padding-bottom: var(--trophy-clearance, 2.375rem);
 }
 
 .ceremony-crest {
@@ -3018,6 +3024,11 @@
   min-width: 0;
 }
 
+/* The trophy flies to the winners from the host and past the ends of their stage. */
+.ceremony-place > [data-size='desk'] {
+  overflow: visible;
+}
+
 .ceremony-place[data-won='true'] {
   order: -1;
 }
@@ -3027,13 +3038,70 @@
 }
 
 .ceremony-stage {
-  height: 1.5rem;
+  height: 1rem;
   border-top: calc(var(--studio-pixel) * 2) solid var(--gold);
   background: color-mix(in srgb, var(--gold) 62%, black);
 }
 
 :is(.standings, .ceremony) .speaking-host {
   display: none;
+}
+
+/* The trophy: on a phone the wall shows it first, after a tie it stands between the teams. */
+.ceremony-handover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--gold);
+}
+
+/* It takes the line of the final score, so that nothing below moves when the trophy goes on. */
+@media (width < theme(--breakpoint-md)) {
+  .ceremony-score:has(+ .ceremony-handover) {
+    display: none;
+  }
+}
+
+.ceremony-handover-trophy {
+  width: 2.0625rem;
+  margin-block: -0.5rem;
+}
+
+.ceremony-shared-trophy {
+  display: flex;
+  order: -1;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ceremony-shared-trophy-cup {
+  width: 4.125rem;
+}
+
+.ceremony-shared-trophy > .ceremony-stage {
+  width: 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trophy-sparkle {
+    animation: trophy-sparkle 1500ms step-end infinite;
+  }
+
+  .trophy-sparkle:nth-of-type(2n) {
+    animation-delay: -500ms;
+  }
+
+  .trophy-sparkle:nth-of-type(3n) {
+    animation-delay: -1000ms;
+  }
+}
+
+@keyframes trophy-sparkle {
+  60% {
+    opacity: 0;
+  }
 }
 
 /* After a tie both teams share the width of a phone. */
@@ -3124,6 +3192,28 @@
     height: max(2.5rem, 7vh);
   }
 
+  .ceremony-handover {
+    display: none;
+  }
+
+  .ceremony-shared-trophy {
+    grid-area: 2 / 2;
+    align-self: end;
+    margin-right: 45%;
+  }
+
+  .ceremony-shared-trophy-cup {
+    width: max(5.5rem, var(--studio-pixel) * 44);
+  }
+
+  .ceremony-shared-trophy > .ceremony-stage {
+    width: max(8rem, var(--studio-pixel) * 56);
+  }
+
+  .ceremony:not([data-winner]) .speaking-host {
+    margin-left: 45%;
+  }
+
   /* The points of the winners stand larger than those of the other team. */
   .ceremony .ceremony-place .podium-desk .podium-score {
     --score-size: max(2.5rem, var(--studio-pixel) * 14);
@@ -3161,7 +3251,31 @@
   }
 
   .spectator-view .ceremony {
+    --trophy-clearance: 12vh;
     --desk-name: calc(var(--studio-pixel) * 6.4);
+  }
+}
+
+/* The wall of a small screen is too low for a third line; the desks show the points anyway. */
+@media (width >= theme(--breakpoint-lg)) and ((width < 100rem) or (height < 60rem)) {
+  .spectator-view .ceremony[data-winner] {
+    --trophy-clearance: 3rem;
+  }
+
+  .spectator-view .ceremony[data-winner] .ceremony-stage {
+    height: 1.5rem;
+  }
+
+  .spectator-view .ceremony[data-winner] .ceremony-result {
+    gap: 0;
+  }
+
+  .spectator-view .ceremony[data-winner] .ceremony-score {
+    display: none;
+  }
+
+  .spectator-view .ceremony[data-winner] .ceremony-winner {
+    font-size: 4vw;
   }
 }
 

@@ -536,9 +536,7 @@ test('a television asks after opening to switch the sound on, sounds the show mo
   await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart'])
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
-  await expect
-    .poll(() => soundsPlayedBy(screen))
-    .toEqual(['roundStart', 'buzzer', 'points', 'fanfare'])
+  await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart', 'buzzer', 'fanfare'])
   for (const player of [anna, ben]) {
     await expect(player.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
     expect(await soundsPlayedBy(player)).toEqual([])
@@ -583,10 +581,10 @@ test('two televisions each sound a buzzer, and a television that missed a buzzer
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await expect
     .poll(() => soundsPlayedBy(screen))
-    .toEqual(['roundStart', 'roundStart', 'buzzer', 'points', 'fanfare'])
+    .toEqual(['roundStart', 'roundStart', 'buzzer', 'fanfare'])
   await expect
     .poll(() => soundsPlayedBy(secondScreen))
-    .toEqual(['roundStart', 'buzzer', 'points', 'roundStart', 'buzzer', 'points', 'fanfare'])
+    .toEqual(['roundStart', 'buzzer', 'points', 'roundStart', 'buzzer', 'fanfare'])
 })
 
 test('a television that played the fanfare shows the result again after a reload without playing it again', async ({

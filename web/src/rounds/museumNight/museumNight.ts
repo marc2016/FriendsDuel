@@ -38,6 +38,11 @@ export function sounds(effect: RoundEffect): Tone[] | undefined {
   }
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as MuseumNightEffectUnion
+  return shown.type === 'picturesOut'
+}
+
 export const museumNight: RoundTypeBlocks = {
   summary: (settings) => summary(settings as MuseumNightSettings),
   SettingsFields: MuseumNightSettingsFields,
@@ -46,5 +51,6 @@ export const museumNight: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
   sounds,
 }

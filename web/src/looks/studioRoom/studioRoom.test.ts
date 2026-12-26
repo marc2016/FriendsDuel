@@ -109,4 +109,24 @@ describe('paintStudio', () => {
     paintStudio(clapping, { ...scene, applause: true })
     expect(clapping.rects).not.toEqual(still.rects)
   })
+
+  it('lets the audience throw up its hands and the light towers sink during an "Oooh"', () => {
+    const paintedWith = (ooh: boolean) => {
+      const canvas = recordingCanvas()
+      paintStudio(canvas, {
+        camera: SHOTS.game,
+        time: 0.4,
+        seated: { red: [], blue: [] },
+        applause: false,
+        ooh,
+        colourOf: (fill) => fill,
+      })
+      return canvas.rects
+    }
+    const litSegments = (rects: ReturnType<typeof paintedWith>) =>
+      rects.filter(({ colour, width }) => colour === '#8accff' && width === 12).length
+
+    expect(paintedWith(true).length).toBeGreaterThan(paintedWith(false).length)
+    expect(litSegments(paintedWith(true))).toBeLessThan(litSegments(paintedWith(false)))
+  })
 })

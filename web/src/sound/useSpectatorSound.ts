@@ -129,6 +129,20 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
     return () => document.removeEventListener('click', unlock)
   }, [board, unlocked])
 
+  const speak = useCallback(
+    (line: string) => {
+      if (board?.unlocked && !muted) {
+        void board.speak(line)
+      }
+    },
+    [board, muted],
+  )
+  useEffect(() => {
+    if (muted) {
+      board?.hushHost()
+    }
+  }, [board, muted])
+
   const play = useCallback(
     (sound: Sound) => {
       if (board?.unlocked && !muted) {
@@ -141,6 +155,8 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   return {
     available: board !== undefined,
     play,
+    speak,
+    hostIsSpeaking: useCallback(() => board?.hostIsSpeaking ?? false, [board]),
     asksToUnlock,
     muted,
     // The click that switches the sound on reaches the whole view, the mute switch included.

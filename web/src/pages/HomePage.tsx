@@ -6,6 +6,7 @@ import { Logo } from '@/components/Logo'
 import { CrtFilterSetting } from '@/components/settings/CrtFilterSetting'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
+import { MusicSwitch } from '@/components/MusicSwitch'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -60,6 +61,7 @@ export function HomePage({
 
   return (
     <Stage>
+      <MusicSwitch className="absolute top-3 right-3 z-10 low-window:max-xl:right-auto low-window:max-xl:left-3" />
       {/* Every screen but a phone: the logo on top, below it code and account on the left and a new
           room on the right, all of it without scrolling (issue 178). Both columns start and end on
           the same line (issue 208). */}

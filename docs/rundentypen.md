@@ -324,6 +324,8 @@ Erlaubt ist nur Grafik: kein `<text>`, `<image>`, `<script>` oder `<foreignObjec
 
 Der Bau schlägt fehl, wenn ein registrierter Rundentyp, auch ein ausgeschalteter, keine gültige `presentation()` oder kein Motiv hat (`EveryGameIsPresentedAcceptanceTest` im Server liest dafür `web/src/rounds/<id>/cover/`), und wenn ein Motiv die Regeln verletzt (`web/src/rounds/covers.test.ts`).
 
+Jedes Spiel hat auch eine gesprochene Ansage: ein Eintrag in `SPOKEN_GAMES` (`web/src/sound/hostLines.ts`) und dazu die Aufnahme `web/public/sounds/host/game-<id>.mp3`, die `scripts/host-voice/generate.mjs` mit einem Gemini-Schlüssel erzeugt. `hostLines.test.ts` schlägt fehl, solange eins von beiden fehlt.
+
 Jedes Spiel hat außerdem ein eigenes Icon: `web/src/rounds/<id>/icon.svg`, ein 16 × 16-Pixel-Raster aus `<rect>`-Quadraten (`viewBox="0 0 16 16"`, `shape-rendering="crispEdges"`, nur Farben der Pixel-Palette). `components/GameIcon.tsx` zeigt es neben dem Namen, in der Playlist, in der Spielebibliothek und in der Rundenpause, immer in ganzen Vielfachen (16, 32, 64 oder 128 px). `web/src/rounds/icons.test.ts` schlägt fehl, wenn ein Rundentyp aus `ROUND_TYPE_BLOCKS` kein Icon hat oder ein Icon andere Elemente enthält. Für den Look Trickfilm kommt eine weiche Zeichnung dazu: `web/src/looks/softIcons/<id>.svg` (`viewBox="0 0 64 64"`, flache Farben ohne Text und Verweise); Licht und Schatten legt `looks/softIcon.ts` darüber, und `looks/SoftCover.tsx` baut daraus auch das Cover. `components/softPictures.test.tsx` prüft, dass jedes Spiel eine hat.
 
 ### Die Fernseher-Ansicht

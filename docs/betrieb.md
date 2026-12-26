@@ -206,8 +206,20 @@ bei Fehlern und ein Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien 
 | `ooh.mp3`             | selbst synthetisiert mit `docs/ui-vorschlaege/publikum/ooh.py`                   |
 | `camera-move.mp3`     | selbst synthetisiert mit `docs/ui-vorschlaege/studio-raum/klang.py`              |
 
+Die Stimme des Moderators liegt als rund 75 kurze Dateien unter `web/public/sounds/host/`, erzeugt mit
+der Sprachausgabe von Google Gemini (KI-Stimme, Wasserzeichen SynthID). Ihre Texte stehen in
+`web/src/sound/hostLines.ts`; `scripts/host-voice/generate.mjs` erzeugt fehlende Aufnahmen neu und
+hört jede gegen. Nur dafür braucht es einen Gemini-Schlüssel.
+
 Der Fernseher lädt sie erst, wenn der Ton an ist. Fehlt eine Datei, bleibt es bei den einfachen
 Tönen.
+
+### Titelmusik
+
+Die Musik der Startseite ist eine eigene Komposition für FriendsDuel und keiner bekannten Melodie
+nachgebaut. Es gibt keine Audiodatei: `web/src/sound/titleTheme.ts` enthält die Noten, und der
+Browser berechnet daraus die 30 Sekunden lange Schleife. Für sie gilt dasselbe wie für den übrigen
+Code des Projekts; Lizenzkosten oder Nennungspflichten gibt es nicht.
 
 ### KI-Bots
 

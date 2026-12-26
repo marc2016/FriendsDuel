@@ -23,6 +23,7 @@ import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { isPassingMoment, paceText } from '@/lib/showPace'
 import { cn } from '@/lib/utils'
+import { useHostVoice } from '@/sound/useHostVoice'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
 import { PlaySoundContext } from '@/sound/playSound'
 
@@ -46,6 +47,7 @@ export function SpectatorPage({
   const pause = breakIn(room.match)
   // In the break the guests sit in the talk show corner, with its music.
   const sound = useSpectatorSound(pause ? 'ROUND_BREAK' : room.phase)
+  useHostVoice(room, standings, serverClockOffset, sound.speak, sound.hostIsSpeaking)
   const full = useFullGameArea() && room.phase === 'ROUND'
   const muteSwitch = sound.available && (
     <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} onTheWall={full && !pause} />

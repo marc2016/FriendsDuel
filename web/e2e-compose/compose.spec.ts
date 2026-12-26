@@ -138,6 +138,8 @@ test('the app is delivered with headers that lock out foreign content, and needs
     expect(headers['content-security-policy']).toContain("frame-ancestors 'none'")
     expect(headers['x-content-type-options']).toBe('nosniff')
     expect(headers['referrer-policy']).toBe('same-origin')
+    // Players speak their answers into the phone.
+    expect(headers['permissions-policy']).toContain('microphone=(self)')
   }
   const refused: string[] = []
   page.on('console', (message) => {

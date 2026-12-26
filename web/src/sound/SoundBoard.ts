@@ -14,11 +14,12 @@ const MUSIC_VOLUME = 0.25
 const MUSIC_FADE_SECONDS = 1.5
 
 /** Recorded sounds under public/sounds, see docs/betrieb.md for where they come from. */
-export type Recording = 'talkShowMusic' | 'applause' | 'cameraMove'
+export type Recording = 'talkShowMusic' | 'applause' | 'ooh' | 'cameraMove'
 
 const RECORDINGS: Record<Recording, string> = {
   talkShowMusic: '/sounds/talk-show-music.mp3',
   applause: '/sounds/applause.mp3',
+  ooh: '/sounds/ooh.mp3',
   cameraMove: '/sounds/camera-move.mp3',
 }
 
@@ -122,8 +123,8 @@ export class SoundBoard {
     }
   }
 
-  /** Plays a recording once; says whether it could. */
-  playRecording(recording: Recording) {
+  /** Plays a recording once, after a delay if one is given; says whether it could. */
+  playRecording(recording: Recording, delaySeconds = 0) {
     const buffer = this.recordings.get(recording)
     if (!this.context || !buffer) {
       return false
@@ -133,7 +134,7 @@ export class SoundBoard {
     const voice = this.context.createGain()
     voice.gain.value = VOLUME
     source.connect(voice).connect(this.context.destination)
-    source.start()
+    source.start(this.context.currentTime + delaySeconds)
     return true
   }
 

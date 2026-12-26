@@ -12,9 +12,6 @@ export const VIEW = { width: 240, height: 135, scale: 2 }
 export const SHOTS = { talk: { x: 30, y: 42 }, game: { x: 340, y: 12 } } as const
 export type Shot = keyof typeof SHOTS
 export const CAMERA_MOVE_SECONDS = 2.5
-export const APPLAUSE_SECONDS = 3.5
-// The audience claps longer for the winners of the evening.
-export const FINAL_APPLAUSE_SECONDS = 12
 
 const HORIZON = 112
 export const SOFA = { red: { left: 40, width: 96 }, blue: { left: 164, width: 96 } } as const
@@ -100,6 +97,8 @@ export type StudioScene = {
   /** Figures on their feet in front of the furniture, from back to front. */
   standing?: { figure: DrawnLayer[]; at: Point; walking: boolean }[]
   applause: boolean
+  /** The audience holds its breath at a mistake. */
+  ooh?: boolean
   /** Turns a fill of a figure, such as a CSS variable, into a colour the canvas understands. */
   colourOf: (fill: string) => string
 }
@@ -214,13 +213,29 @@ function crewMember(pen: Pen, x: number, y: number, look: Extra, time: number, f
   r(4, 19, 3, 1, C.ink)
 }
 
-// One viewer seen from behind, 16 studio pixels wide, the hands up while clapping.
-function viewer(pen: Pen, x: number, y: number, place: number, clapping: boolean, time: number) {
+// One viewer seen from behind, 16 studio pixels wide, the hands up while clapping and on
+// the head during an "Oooh".
+function viewer(
+  pen: Pen,
+  x: number,
+  y: number,
+  place: number,
+  clapping: boolean,
+  ooh: boolean,
+  time: number,
+) {
   const shirt = AUDIENCE_SHIRTS[place % AUDIENCE_SHIRTS.length]
   const hair = AUDIENCE_HAIR[(place * 3) % AUDIENCE_HAIR.length]
   pen.rect(x + 2, y - 40, 12, 12, hair)
   pen.rect(x + 4, y - 40, 8, 2, C.rimLight)
   pen.rect(x, y - 28, 16, 16, shirt)
+  if (ooh) {
+    const skin = C.skin[place % C.skin.length]
+    pen.rect(x - 2, y - 40, 3, 16, shirt)
+    pen.rect(x + 15, y - 40, 3, 16, shirt)
+    pen.rect(x - 1, y - 43, 6, 4, skin)
+    pen.rect(x + 11, y - 43, 6, 4, skin)
+  }
   if (clapping && Math.floor(time * 4 + place) % 2 === 0) {
     pen.rect(x - 2, y - 44, 4, 16, shirt)
     pen.rect(x + 14, y - 44, 4, 16, shirt)
@@ -359,7 +374,7 @@ function sofaFront(pen: Pen, left: number, width: number, colour: string, dark: 
 
 // Towers of light at both ends of the game area, which rise and fall with the mood of the audience.
 // The wall with the game and the desks of the teams stand between them; the page shows both.
-function lightTowers(pen: Pen, time: number, applause: boolean) {
+function lightTowers(pen: Pen, time: number, applause: boolean, ooh: boolean) {
   const segments = 18
   for (const [x, colour, soft, dark] of [
     [344, C.red, '#ff8a96', '#3a0a18'],
@@ -368,7 +383,7 @@ function lightTowers(pen: Pen, time: number, applause: boolean) {
     [566, C.blue, '#8accff', '#08264a'],
   ] as const) {
     const swing = Math.sin(time * (applause ? 9 : 2) + x) * (applause ? 0.25 : 0.12)
-    const lit = segments * (applause ? 0.75 + swing : 0.55 + swing)
+    const lit = segments * ((applause ? 0.75 : ooh ? 0.2 : 0.55) + swing)
     pen.rect(x, 38, 8, segments * 4 + 2, C.ink)
     for (let i = 0; i < segments; i++) {
       const at = i < lit ? (i % 3 === 2 ? soft : colour) : dark
@@ -377,9 +392,9 @@ function lightTowers(pen: Pen, time: number, applause: boolean) {
   }
 }
 
-function audience(pen: Pen, time: number, clapping: boolean) {
+function audience(pen: Pen, time: number, clapping: boolean, ooh: boolean) {
   for (let place = 0; place < 40; place++) {
-    viewer(pen, place * 17 - 20, 182, place, clapping && place % 3 !== 0, time + place * 0.13)
+    viewer(pen, place * 17 - 20, 182, place, clapping && place % 3 !== 0, ooh, time + place * 0.13)
   }
 }
 
@@ -418,7 +433,7 @@ export function paintStudio(canvas: Canvas, scene: StudioScene) {
     true,
   )
   ;[60, 140, 220, 300, 380, 460, 540, 600].forEach((x, place) => spotlight(pen, x, time, place))
-  lightTowers(pen, time, scene.applause)
+  lightTowers(pen, time, scene.applause, scene.ooh ?? false)
   riser(pen)
   const sofas = [
     { side: SOFA.red, figures: scene.seated.red, colour: C.redSofa, dark: C.redSofaDark },
@@ -435,5 +450,5 @@ export function paintStudio(canvas: Canvas, scene: StudioScene) {
     const lifted = walking ? (Math.floor(time * 6) + place) % 2 : undefined
     pen.figure(figure, at.x, at.y, scene.colourOf, lifted)
   })
-  audience(pen, time, scene.applause)
+  audience(pen, time, scene.applause, scene.ooh ?? false)
 }

@@ -179,9 +179,10 @@ test('two browsers play a poster over the one address until it resolves unsolved
       timeout: 25_000,
     })
   }
+  // The solution and then the standings stay for a while, here at their real pace.
   for (const page of [anna, ben]) {
     await expect(page.getByRole('heading', { name: 'Unentschieden' })).toBeVisible({
-      timeout: 10_000,
+      timeout: 20_000,
     })
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
   }

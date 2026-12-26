@@ -191,6 +191,10 @@ Fest eingestellt sind 50 Spiele je Playlist und 150 Nachrichten pro Sekunde je V
 
 Hinter einem weiteren Proxy muss dafür `FRIENDSDUEL_PROXIES_IN_FRONT` stimmen (siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen)), sonst teilen sich alle Besucher die Grenzen eines einzigen Geräts.
 
+### Sicherheits-Header
+
+`web` liefert die Oberfläche mit einer Content-Security-Policy aus: Browser laden Skripte, Bilder und Töne nur von der Adresse des Spiels, und keine fremde Seite kann das Spiel in einem Rahmen einbinden. Ein vorgeschalteter Proxy darf keine eigenen Skripte in die Seite einfügen, sonst blockiert der Browser sie.
+
 ### Rundentyp „Filmplakate“
 
 Der Rundentyp „Filmplakate“ bringt 100 eigene Plakate mit und braucht dafür weder Schlüssel noch Verbindung nach außen. Mit einem TMDB-Schlüssel kann der Raum-Admin je Eintrag stattdessen echte Plakate von [TMDB](https://www.themoviedb.org) wählen. So richtet man ihn ein:

@@ -1,14 +1,13 @@
 package de.friendsduel.account;
 
 import de.friendsduel.room.RejectionException;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import de.friendsduel.signin.KeyHash;
 import java.security.SecureRandom;
+import java.time.Clock;
+import java.time.Duration;
 import java.util.Base64;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -23,12 +22,17 @@ public class AccountSessions {
 
   private static final int SIGN_IN_KEY_BYTES = 32;
 
+  /** Who does not come back for this long has to sign in again; each return starts it anew. */
+  private static final Duration KEPT_SIGNED_IN = Duration.ofDays(90);
+
   private final AccountStore store;
+  private final Clock clock;
   private final SecureRandom random = new SecureRandom();
   private final Map<WebSocketSession, String> signInKeyHashes = new HashMap<>();
 
-  AccountSessions(AccountStore store) {
+  AccountSessions(AccountStore store, Clock clock) {
     this.store = store;
+    this.clock = clock;
   }
 
   public record SignInGranted(String signInKey, Set<WebSocketSession> signedOutElsewhere) {}
@@ -36,8 +40,9 @@ public class AccountSessions {
   public synchronized SignInGranted signIn(WebSocketSession connection, Account account) {
     Set<WebSocketSession> signedOutElsewhere = signOut(connection);
     String signInKey = newSignInKey();
-    String hash = hashOf(signInKey);
-    store.addSignInKey(hash, account.id());
+    String hash = KeyHash.of(signInKey);
+    store.deleteExpiredSignInKeys(clock.instant());
+    store.addSignInKey(hash, account.id(), clock.instant().plus(KEPT_SIGNED_IN));
     signInKeyHashes.put(connection, hash);
     return new SignInGranted(signInKey, signedOutElsewhere);
   }
@@ -46,16 +51,21 @@ public class AccountSessions {
     if (signInKey == null) {
       return Optional.empty();
     }
-    String hash = hashOf(signInKey);
-    Optional<Account> account = store.withSignInKey(hash).filter(signedIn -> !signedIn.blocked());
-    account.ifPresent(signedIn -> signInKeyHashes.put(connection, hash));
+    String hash = KeyHash.of(signInKey);
+    Optional<Account> account = withSignInKey(hash);
+    account.ifPresent(signedIn -> {
+      store.renewSignInKey(hash, clock.instant().plus(KEPT_SIGNED_IN));
+      signInKeyHashes.put(connection, hash);
+    });
     return account;
   }
 
   public synchronized Optional<Account> signedInAccount(WebSocketSession connection) {
-    return Optional.ofNullable(signInKeyHashes.get(connection))
-        .flatMap(store::withSignInKey)
-        .filter(account -> !account.blocked());
+    return Optional.ofNullable(signInKeyHashes.get(connection)).flatMap(this::withSignInKey);
+  }
+
+  private Optional<Account> withSignInKey(String hash) {
+    return store.withSignInKey(hash, clock.instant()).filter(account -> !account.blocked());
   }
 
   public Account requireSignedIn(WebSocketSession connection) {
@@ -106,16 +116,5 @@ public class AccountSessions {
     var bytes = new byte[SIGN_IN_KEY_BYTES];
     random.nextBytes(bytes);
     return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-  }
-
-  private static String hashOf(String signInKey) {
-    try {
-      return HexFormat.of()
-          .formatHex(
-              MessageDigest.getInstance("SHA-256")
-                  .digest(signInKey.getBytes(StandardCharsets.UTF_8)));
-    } catch (NoSuchAlgorithmException missing) {
-      throw new IllegalStateException(missing);
-    }
   }
 }

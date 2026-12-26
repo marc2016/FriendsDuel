@@ -1,6 +1,7 @@
 package de.friendsduel.account;
 
 import de.friendsduel.room.Avatar;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -28,9 +29,14 @@ public interface AccountStore {
 
   void delete(UUID accountId);
 
-  void addSignInKey(String signInKeyHash, UUID accountId);
+  void addSignInKey(String signInKeyHash, UUID accountId, Instant expiresAt);
 
-  Optional<Account> withSignInKey(String signInKeyHash);
+  /** The account signed in with the key, unless the key has expired by now. */
+  Optional<Account> withSignInKey(String signInKeyHash, Instant now);
+
+  void renewSignInKey(String signInKeyHash, Instant expiresAt);
+
+  void deleteExpiredSignInKeys(Instant now);
 
   void deleteSignInKey(String signInKeyHash);
 

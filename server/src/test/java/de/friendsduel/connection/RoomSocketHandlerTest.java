@@ -27,6 +27,7 @@ import de.friendsduel.round.BotMinds;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
+import de.friendsduel.signin.KeyHash;
 import de.friendsduel.siteadmin.AdminLog;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
@@ -556,7 +557,8 @@ class RoomSocketHandlerTest {
   // A saved room that cannot be read is left out at a restart; its keys stay.
   private RoomSocketHandler handlerWithSeatKeyOfAMissingRoom() {
     var seatKeyStore = new InMemorySeatKeyStore();
-    seatKeyStore.save(new SeatKey(KEY_OF_A_MISSING_ROOM, "ZZZZZ", new Nickname("Anna"), false));
+    seatKeyStore.save(
+        new SeatKey(KeyHash.of(KEY_OF_A_MISSING_ROOM), "ZZZZZ", new Nickname("Anna"), false));
     var participantsWithKey =
         new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), seatKeyStore);
     return new RoomSocketHandler(

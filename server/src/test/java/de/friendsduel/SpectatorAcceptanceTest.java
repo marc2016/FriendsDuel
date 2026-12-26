@@ -99,6 +99,30 @@ class SpectatorAcceptanceTest {
   }
 
   @Test
+  void thePlayersAreToldWhetherAScreenIsWatchingTheirRoom() throws Exception {
+    List<BrowserConnection> players = new ArrayList<>();
+    BrowserConnection firstScreen = BrowserConnection.open(port);
+    BrowserConnection secondScreen = BrowserConnection.open(port);
+    try {
+      String code = roomWithPlayers(1, players);
+      BrowserConnection anna = players.getFirst();
+
+      assertThat(firstScreen.watchRoom(code).get("watched").asBoolean()).isTrue();
+      assertThat(anna.nextView().get("watched").asBoolean()).isTrue();
+
+      secondScreen.watchRoom(code);
+      firstScreen.close();
+      anna.addTestRound(10);
+      assertThat(anna.nextView().get("watched").asBoolean()).isTrue();
+
+      secondScreen.close();
+      assertThat(anna.nextView().get("watched").asBoolean()).isFalse();
+    } finally {
+      closeAll(players);
+    }
+  }
+
+  @Test
   void aGameActionOrInterventionSentByAScreenIsRejectedAndLeavesTheGameUnchanged()
       throws Exception {
     try (var anna = BrowserConnection.open(port);

@@ -9,6 +9,11 @@ import de.friendsduel.room.ShowAdvance;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * A room as one device sees it.
+ *
+ * @param watched whether a spectator view, such as a television, shows the room as well
+ */
 public record RoomView(
     String code,
     RoomPhase phase,
@@ -22,6 +27,28 @@ public record RoomView(
     GameChoice choice,
     List<PlaylistEntryView> playlist,
     List<RoundTypeView> roundTypes,
+    boolean watched,
     @Nullable VoteView vote,
     @Nullable MatchView match)
-    implements ServerMessage {}
+    implements ServerMessage {
+
+  /** The room at the given time of the server, on devices with or without a spectator view. */
+  public RoomView shown(long atServerTime, boolean beingWatched) {
+    return new RoomView(
+        code,
+        phase,
+        atServerTime,
+        teams,
+        maxPlayers,
+        look,
+        order,
+        preview,
+        advance,
+        choice,
+        playlist,
+        roundTypes,
+        beingWatched,
+        vote,
+        match);
+  }
+}

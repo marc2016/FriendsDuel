@@ -14,6 +14,8 @@ const ROUND_TEXT_SIZES = [
 ]
 
 const twMerge = extendTailwindMerge({
+  // A text size leaves a line height given before it in place, as it does in the style sheet.
+  override: { conflictingClassGroups: { 'font-size': [] } },
   extend: { theme: { text: ROUND_TEXT_SIZES.map((size) => `round-${size}`) } },
 })
 

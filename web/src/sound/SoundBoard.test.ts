@@ -80,6 +80,24 @@ describe('SoundBoard recordings', () => {
     expect(fetch).toHaveBeenCalledTimes(4)
   })
 
+  it('loads what is missing after it was closed while loading', async () => {
+    const { board, fetch } = boardWith()
+    fetch.mockResolvedValueOnce({ ok: false, arrayBuffer: async () => new ArrayBuffer(1) })
+    const interrupted = board.load()
+    board.close()
+    await interrupted
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(function () {
+        return fakeContext().context
+      }),
+    )
+    board.open()
+    await board.load()
+    expect(fetch).toHaveBeenCalledTimes(5)
+    expect(fetch).toHaveBeenLastCalledWith('/sounds/talk-show-music.mp3')
+  })
+
   it('lets the host say a line, loaded only when it is due', async () => {
     const { board, sources, fetch } = boardWith()
     await board.speak('game-taboo')

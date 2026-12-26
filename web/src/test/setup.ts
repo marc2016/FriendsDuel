@@ -12,3 +12,6 @@ window.matchMedia = (query: string) =>
     addEventListener: () => {},
     removeEventListener: () => {},
   }) as unknown as MediaQueryList
+
+// jsdom knows no pointer behind an event that a test fires, and refuses to capture it.
+Element.prototype.setPointerCapture = () => {}

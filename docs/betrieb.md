@@ -162,6 +162,43 @@ Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Server
 docker volume rm friendsduel_data
 ```
 
+### Betrieb mit HTTPS
+
+FriendsDuel selbst spricht nur HTTP. Im eigenen WLAN genügt das. Sobald der Server aus dem Internet erreichbar ist, gehört HTTPS davor, sonst gehen Passwörter und das Geheimnis des Admin-Bereichs unverschlüsselt durchs Netz.
+
+**Ohne eigenen Proxy:** `compose.https.yaml` stellt [Caddy](https://caddyserver.com) davor, das sich sein Zertifikat selbst holt und erneuert.
+
+1. Eine Domain auf den Rechner zeigen lassen und die Ports 80 und 443 von außen freigeben.
+2. In `.env` eintragen: `FRIENDSDUEL_DOMAIN=spiel.example.de` und `COMPOSE_FILE=compose.yaml:compose.https.yaml`.
+3. `docker compose up --detach --wait` ausführen und `https://spiel.example.de` öffnen.
+
+`web` ist dann nur noch über Caddy erreichbar, `FRIENDSDUEL_PORT` hat keine Wirkung, und die Zahl der Proxys steht schon richtig. Browser merken sich 30 Tage lang, dass die Domain nur per HTTPS zu öffnen ist.
+
+**Mit eigenem Proxy** (nginx, Traefik, Caddy, ein Tunnel):
+
+- An den Port `FRIENDSDUEL_PORT` weiterleiten, auch die WebSocket-Verbindung unter `/ws`, die ganze Abende offen bleibt.
+- Den Host der Anfrage unverändert weitergeben, sonst lehnt der Server die Spielverbindung ab.
+- `FRIENDSDUEL_PROXIES_IN_FRONT=1` in `.env` setzen (siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen)).
+- Den Port von `web` von außen sperren. Läuft der Proxy auf demselben Rechner, reicht `FRIENDSDUEL_PORT=127.0.0.1:8000`.
+
+Für nginx sieht das so aus:
+
+```
+location / {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 1h;
+}
+```
+
+### Rechte und Speicher der Container
+
+Alle Container laufen mit schreibgeschütztem Dateisystem, ohne Sonderrechte und mit begrenztem Speicher: `server` mit 1,5 GB, `db` mit 1 GB und `web` mit 256 MB. Das sind Obergrenzen, belegt wird meist viel weniger. Schreiben können sie nur in ihr Volume und in flüchtige Verzeichnisse im Arbeitsspeicher. Meldet `docker compose up` auf einem Raspberry Pi, dass der Kernel keine Speichergrenzen unterstützt, läuft alles ohne diese Grenzen.
+
 ### Sperre nach Fehlanmeldungen
 
 - **Je Gerät:** Nach 5 falschen Anmeldungen nimmt der Server von dort 5 Minuten lang keine weiteren an. Admin-Bereich und Konten zählen getrennt. Geräte hinter demselben Internetanschluss teilen sich eine Adresse und zählen als eines.
@@ -190,6 +227,10 @@ Damit ein einzelnes Gerät den Server nicht lahmlegt, gelten Grenzen, die weit �
 Fest eingestellt sind 50 Spiele je Playlist und 150 Nachrichten pro Sekunde je Verbindung; wer dauerhaft mehr schickt, wird getrennt. `web` nimmt je Gerät 100 Anfragen pro Sekunde (nach einem Schub von 2000) und 400 gleichzeitige Verbindungen an und antwortet darüber mit 429.
 
 Hinter einem weiteren Proxy muss dafür `FRIENDSDUEL_PROXIES_IN_FRONT` stimmen (siehe [Sperre nach Fehlanmeldungen](#sperre-nach-fehlanmeldungen)), sonst teilen sich alle Besucher die Grenzen eines einzigen Geräts.
+
+### Sicherheits-Header
+
+`web` liefert die Oberfläche mit einer Content-Security-Policy aus: Browser laden Skripte, Bilder und Töne nur von der Adresse des Spiels, und keine fremde Seite kann das Spiel in einem Rahmen einbinden. Ein vorgeschalteter Proxy darf keine eigenen Skripte in die Seite einfügen, sonst blockiert der Browser sie.
 
 ### Rundentyp „Filmplakate“
 

@@ -3,6 +3,7 @@ import { FooterBar } from '@/components/FooterBar'
 import { ReportFlag, ReportMenu } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
+import { ShowSoundSwitch } from '@/components/ShowSoundSwitch'
 import { SpeakingHost } from '@/components/stage/SpeakingHost'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { SpectatorCount } from '@/components/SpectatorCount'
@@ -156,6 +157,7 @@ export function VotePage({
         end={
           <>
             <SpectatorCount />
+            <ShowSoundSwitch />
             <ReportFlag />
           </>
         }

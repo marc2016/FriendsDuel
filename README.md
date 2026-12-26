@@ -21,7 +21,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 - **Antworten rufen statt tippen:** Mit einem KI-Schlüssel im Raum sprichst du deine Antwort nach dem Buzzern einfach ins Handy, beim Umfragebrett, bei Filmplakaten, Bildzoom und im Musikquiz.
 - **Vollbild:** Ein Knopf bringt in jedem Spiel den Spielbereich auf den ganzen Bildschirm, am Fernseher, Rechner und Handy.
 - **Titelmusik:** Auf der Startseite läuft leise eine eigene Spielshow-Melodie, bei dem, der den Raum eröffnet, bis zum Spielstart. Ein Knopf schaltet sie stumm.
-- **Ton auf dem Fernseher:** Der Moderator begrüßt euch, sagt jedes Spiel an und gratuliert am Ende mit eigener Stimme. Dazu kommen Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
+- **Ton auf dem Fernseher:** Der Moderator begrüßt euch, sagt jedes Spiel an und gratuliert am Ende mit eigener Stimme. Dazu kommen Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg. Spielt ihr online ohne Fernseher, schaltet jeder die Show-Klänge auf seinem eigenen Gerät ein.
 - **Nichts geht verloren:** Wer die Verbindung verliert, kehrt auf seinen Platz zurück. Auch nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.
 - **Konten und Bestenliste:** Gäste spielen ohne Konto. Wer will, registriert sich und bekommt gezählte Abende, Siegquote und einen Platz in der Bestenliste.
 

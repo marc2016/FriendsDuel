@@ -388,11 +388,11 @@ Ohne `avatarCues` bleiben die Gesichter bei Effekten der Runde normal; Punkte be
 
 ## Publikum
 
-Das Publikum im Studio reagiert auf dem Fernseher mit Bild, Ton und dem Schild „Applaus“, auf den Geräten der Spieler nur mit Bild und Schild. Am Ende einer Runde (`scoreChanged`) und beim Sieg jubelt es von selbst. Punkte in einer einzelnen Frage kennt nur der Rundentyp: `applauds(effect)` sagt, ob das Publikum zu einem Effekt etwa 3,5 Sekunden klatscht. Ein „Oooh“ gibt es von selbst, wenn `avatarCues` jemanden erschreckt oder beide Teams traurig macht; passt das nicht, entscheidet `oohs(effect)`. Kommt beides zusammen, klatscht das Publikum. Jeder neue Rundentyp mit Punkten während der Runde gibt `applauds` an, aber nicht für Punkte, die alle paar Sekunden fallen.
+Das Publikum im Studio reagiert auf dem Fernseher mit Bild, Ton und dem Schild „Applaus“, auf den Geräten der Spieler mit Bild und Schild und nur bei eingeschalteten Show-Klängen auch mit Ton. Am Ende einer Runde (`scoreChanged`) und beim Sieg jubelt es von selbst. Punkte in einer einzelnen Frage kennt nur der Rundentyp: `applauds(effect)` sagt, ob das Publikum zu einem Effekt etwa 3,5 Sekunden klatscht. Ein „Oooh“ gibt es von selbst, wenn `avatarCues` jemanden erschreckt oder beide Teams traurig macht; passt das nicht, entscheidet `oohs(effect)`. Kommt beides zusammen, klatscht das Publikum. Jeder neue Rundentyp mit Punkten während der Runde gibt `applauds` an, aber nicht für Punkte, die alle paar Sekunden fallen.
 
 ## Töne der Rundentypen
 
-Ein Rundentyp kann zu seinen Effekten Töne am Fernseher angeben: `sounds(effect)` gibt für einen `roundEffect` seiner `id` eine Liste von `Tone = { type, frequency, delay, duration }` zurück oder `undefined`. Die Zuschaueransicht spielt sie wie ihre eigenen Klänge, also erst nach dem Freischalten, nicht bei stummgeschaltetem Ton und nur für Show-Momente, die live ankommen. Handys spielen keine Töne. Die Farbfolge gibt so jedem Feld beim Aufleuchten seinen eigenen Ton.
+Ein Rundentyp kann zu seinen Effekten Töne am Fernseher angeben: `sounds(effect)` gibt für einen `roundEffect` seiner `id` eine Liste von `Tone = { type, frequency, delay, duration }` zurück oder `undefined`. Die Zuschaueransicht spielt sie wie ihre eigenen Klänge, also erst nach dem Freischalten, nicht bei stummgeschaltetem Ton und nur für Show-Momente, die live ankommen. Die Geräte der Spieler spielen sie nur, wenn der Spieler die Show-Klänge eingeschaltet hat; `usePlaySound()` klingt dort nie. Ein Ton darf deshalb nichts verraten, was der Empfänger des Effekts nicht wissen soll. Die Farbfolge gibt so jedem Feld beim Aufleuchten seinen eigenen Ton.
 
 ## Was die Spiele nicht ändern
 

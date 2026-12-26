@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ReportFlag } from '@/components/ReportProblem'
+import { ShowSoundSwitch } from '@/components/ShowSoundSwitch'
 import { SpectatorCount } from '@/components/SpectatorCount'
 import { invitationLink } from '@/lib/invitation'
 import { cn } from '@/lib/utils'
@@ -109,6 +110,7 @@ export function FooterInvitation({ code }: { code: string }) {
   return (
     <div className="flex items-center gap-4">
       <SpectatorCount />
+      <ShowSoundSwitch />
       <ReportFlag />
       <section aria-label="Mitspieler einladen" className="flex items-center gap-4">
         <p className="flex flex-col items-end text-sm leading-tight">

@@ -161,6 +161,8 @@ export type RoundTypeBlocks = {
   /** The game played with fixed example data in a short loop, for its announcement. */
   ExampleClip: ComponentType
   answerField?: AnswerFieldSettings
+  /** Players answer in the field of the platform with words they may also speak. */
+  spokenAnswers?: boolean
   taskPanel?: TaskPanel
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
   /** Whether the audience of the studio applauds, such as for points in a question. */

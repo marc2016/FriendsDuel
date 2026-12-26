@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { AnswerField } from '@/components/AnswerField'
@@ -32,6 +32,14 @@ import {
   type Act,
 } from '@/rounds/roundTypes'
 import { useWideScreen } from '@/lib/useWideScreen'
+import { prepareToListen } from '@/speech/recorder'
+import { useSpeechService } from '@/speech/spokenAnswers'
+import { speaksAnswers } from '@/speech/voiceHabit'
+
+// So much of the answer time is left over for writing down a recording.
+const MILLIS_TO_UNDERSTAND = 3000
+// The turn to answer has to follow a buzz this quickly to count as won by it.
+const JUST_BUZZED_MILLIS = 3000
 
 type MatchPageProps = {
   room: RoomView
@@ -83,7 +91,10 @@ export function MatchPage({
     onAct(action, input)
   }
   const sentFromBar = typeof sender === 'object' && sender.inBar === true
+  const buzzedAt = useRef(-Infinity)
   const buzz = () => {
+    buzzedAt.current = performance.now()
+    if (speechService && speaksAnswers()) prepareToListen()
     setSender('buzzer')
     onBuzz()
   }
@@ -94,6 +105,24 @@ export function MatchPage({
   const controlsSending = <T extends Controls>(controls: T) =>
     reportingSends(controls, () => setSender('controls'))
   const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
+  const speechService = useSpeechService(
+    round.number,
+    ROUND_TYPE_BLOCKS[round.roundType]?.spokenAnswers ?? false,
+  )
+  const voice = speechService
+    ? {
+        service: speechService,
+        atOnce: () => performance.now() - buzzedAt.current < JUST_BUZZED_MILLIS,
+        turn: `${round.number} ${round.deadline}`,
+        longestMillis: () =>
+          round.deadline === null
+            ? Infinity
+            : Math.max(
+                1000,
+                round.deadline - (Date.now() + serverClockOffset) - MILLIS_TO_UNDERSTAND,
+              ),
+      }
+    : undefined
   const taskPanel = ROUND_TYPE_BLOCKS[round.roundType]?.taskPanel
   const ownBuzzer = ROUND_TYPE_BLOCKS[round.roundType]?.ownBuzzer ?? false
   const atTurn = match.pause ? null : whoIsAtTurn(room)
@@ -132,6 +161,7 @@ export function MatchPage({
         onSubmit={answer}
         problem={problemAt('answerField')}
         unit={taskPanel.unit?.(round.content)}
+        voice={voice}
         large
       />
     </section>
@@ -292,6 +322,7 @@ export function MatchPage({
               view={round}
               onSubmit={answer}
               problem={problemAt('answerField')}
+              voice={voice}
             />
           )}
         </section>

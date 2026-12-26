@@ -18,8 +18,10 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
 - **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
 - **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit sonnigem Tal, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort. Über Pixel liegt ein Bild wie auf einem alten Röhrenfernseher; jedes Gerät kann diesen CRT-Filter für sich abstellen.
+- **Antworten rufen statt tippen:** Mit einem KI-Schlüssel im Raum sprichst du deine Antwort nach dem Buzzern einfach ins Handy, beim Umfragebrett, bei Filmplakaten, Bildzoom und im Musikquiz.
 - **Vollbild:** Ein Knopf bringt in jedem Spiel den Spielbereich auf den ganzen Bildschirm, am Fernseher, Rechner und Handy.
-- **Ton auf dem Fernseher:** Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
+- **Titelmusik:** Auf der Startseite läuft leise eine eigene Spielshow-Melodie, bei dem, der den Raum eröffnet, bis zum Spielstart. Ein Knopf schaltet sie stumm.
+- **Ton auf dem Fernseher:** Der Moderator begrüßt euch, sagt jedes Spiel an und gratuliert am Ende mit eigener Stimme. Dazu kommen Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
 - **Nichts geht verloren:** Wer die Verbindung verliert, kehrt auf seinen Platz zurück. Auch nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.
 - **Konten und Bestenliste:** Gäste spielen ohne Konto. Wer will, registriert sich und bekommt gezählte Abende, Siegquote und einen Platz in der Bestenliste.
 

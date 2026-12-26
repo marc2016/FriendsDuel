@@ -11,6 +11,7 @@ import java.util.Optional;
   @JsonSubTypes.Type(UndercoverPhase.Reading.class),
   @JsonSubTypes.Type(UndercoverPhase.Clue.class),
   @JsonSubTypes.Type(UndercoverPhase.Voting.class),
+  @JsonSubTypes.Type(UndercoverPhase.Suspense.class),
   @JsonSubTypes.Type(UndercoverPhase.Guessing.class),
   @JsonSubTypes.Type(UndercoverPhase.Revealing.class),
   @JsonSubTypes.Type(UndercoverPhase.Over.class)
@@ -56,6 +57,21 @@ sealed interface UndercoverPhase {
     @Override
     public String name() {
       return "voting";
+    }
+
+    @Override
+    public Optional<TimeLimit> limit() {
+      return Optional.of(timeLimit);
+    }
+  }
+
+  /** The votes are uncovered one by one. */
+  @JsonTypeName("suspense")
+  record Suspense(TimeLimit timeLimit) implements UndercoverPhase {
+
+    @Override
+    public String name() {
+      return "suspense";
     }
 
     @Override

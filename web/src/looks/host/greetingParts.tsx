@@ -1,11 +1,17 @@
 import { Button } from '@/components/ui/button'
 import type { Arrival } from '@/looks/redCarpet/introTimeline'
 
-/** Names the greeted guest and their team, like the lower third of a TV show. */
-export function NameBand({ guest }: { guest: Arrival }) {
+/** Names the guest in the picture and their team, like the lower third of a TV show. */
+export function NameBand({
+  guest,
+  label = 'Neu im Studio',
+}: {
+  guest: Pick<Arrival, 'nickname' | 'team' | 'teamName'>
+  label?: string
+}) {
   return (
     <p data-testid="name-band" data-team={guest.team} className="greeting-name-band">
-      <span className="greeting-name-band-label">Neu im Studio</span>
+      <span className="greeting-name-band-label">{label}</span>
       <span className="greeting-name-band-guest">
         <span>{guest.nickname}</span>
         <span aria-hidden> · </span>

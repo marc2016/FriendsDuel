@@ -27,6 +27,7 @@ const standings: PauseView = {
   missingTeams: [],
   forMissingTeam: false,
   intro: false,
+  reading: false,
   standings: true,
   introEndsAt: null,
   greetingStartsAt: null,

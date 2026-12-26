@@ -22,7 +22,9 @@ export function JoinPage({ code, onJoin, onWatch, account, problem }: JoinPagePr
           <h1 className="font-display text-5xl tracking-wide uppercase">
             Raum <span className="text-gold">{code}</span>
           </h1>
-          <p className="text-muted-foreground">Wähle deinen Spitznamen und dein Team.</p>
+          <p className="stage-caption text-muted-foreground">
+            Wähle deinen Spitznamen und dein Team.
+          </p>
         </header>
         <div className="contents md:grid md:grid-cols-2 md:gap-x-10">
           <div className="md:col-start-2 md:row-start-1 md:grid">

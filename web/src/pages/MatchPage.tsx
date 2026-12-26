@@ -224,7 +224,7 @@ export function MatchPage({
   }
 
   return (
-    <Stage>
+    <Stage still>
       {/* From md on, every screen but a phone: the game on the left, score, turn, input and own team on the
           right, so that a whole round fits without scrolling (#98). The own team stands at the
           bottom of the window in every game, whatever is above it (issue 208). */}

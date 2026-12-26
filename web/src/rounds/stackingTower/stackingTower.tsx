@@ -28,6 +28,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as StackingTowerEffectUnion
+  return shown.type === 'finished' && shown.winners.length > 0
+}
+
 export const stackingTower: RoundTypeBlocks = {
   summary: (settings) => summary(settings as StackingTowerSettings),
   SettingsFields: StackingTowerSettingsFields,
@@ -47,5 +52,6 @@ export const stackingTower: RoundTypeBlocks = {
     },
   },
   avatarCues,
+  applauds,
   ownBuzzer: true,
 }

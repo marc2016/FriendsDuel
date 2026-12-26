@@ -61,6 +61,7 @@ const introPause: PauseView = {
   missingTeams: [],
   forMissingTeam: false,
   intro: true,
+  reading: false,
   standings: false,
   introEndsAt: START + 13_500,
   greetingStartsAt: null,

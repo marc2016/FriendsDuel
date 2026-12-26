@@ -1,13 +1,7 @@
 import { useMemo } from 'react'
-import { usePlayingShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
-import {
-  APPLAUSE_SECONDS,
-  FINAL_APPLAUSE_SECONDS,
-  SHOTS,
-  VIEW,
-  type Shot,
-} from '@/looks/studioRoom/studioRoom'
+import { SHOTS, VIEW, type Shot } from '@/looks/studioRoom/studioRoom'
+import { useAudience } from '@/looks/studioRoom/useAudience'
 import { MovedGuest, guestsOnSofas } from './SoftGuests'
 import { SoftStudio } from './SoftStudio'
 
@@ -21,14 +15,7 @@ export function SoftStudioBackdrop({ room, shot }: { room: RoomView; shot: Shot 
         : [],
     [teams, phase, shot],
   )
-  const scored = usePlayingShowMoment(
-    ({ type }) => type === 'scoreChanged',
-    APPLAUSE_SECONDS * 1000,
-  )
-  const finished = usePlayingShowMoment(
-    ({ type }) => type === 'eveningFinished',
-    FINAL_APPLAUSE_SECONDS * 1000,
-  )
+  const reaction = useAudience()
   return (
     <div
       aria-hidden
@@ -43,7 +30,8 @@ export function SoftStudioBackdrop({ room, shot }: { room: RoomView; shot: Shot 
           camera={SHOTS[shot]}
           view={VIEW}
           seated={guests}
-          applause={(scored ?? finished) !== undefined}
+          applause={reaction !== undefined && reaction !== 'ooh'}
+          ooh={reaction === 'ooh'}
           pace="pan"
         />
       </div>

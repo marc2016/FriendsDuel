@@ -4982,3 +4982,101 @@ button:is(.vote-choice, .vote-back):focus-visible {
   ) {
   display: none;
 }
+
+/* The answers of all players before the result, uncovered one by one (issue 130). */
+.uncovered-answers {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.uncovered-answers[data-many] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.uncovered-answers-large {
+  flex: 1;
+  align-content: center;
+  gap: 1.2cqmin 2cqmin;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .uncovered-answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uncovered-answers[data-many] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .uncovered-answers:not(.uncovered-answers-large) {
+    font-size: 1.25rem;
+  }
+}
+
+/* Where the answer field will stand once the question is read. */
+.reading-hint {
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--gold);
+  background: var(--wall-strip);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* The sign that asks the audience to applaud hangs above everything for a moment. */
+.applause-sign {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 35;
+  padding: 0.125rem 0.875rem;
+  border: 3px solid var(--gold);
+  border-top: 0;
+  background: var(--display);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.applause-sign-large {
+  padding: 0.5rem 2rem;
+  font-size: clamp(1.75rem, 2.6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+/* Here the wall reaches the top, so the sign hangs between the crest and the wall. */
+@media (width >= 100rem) {
+  .applause-sign-large {
+    left: 11.6vw;
+    padding: 0.5rem 1.25rem;
+    font-size: 1.7vw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .applause-sign {
+    animation:
+      applause-sign-drop 0.3s ease-out,
+      applause-sign-blink 0.5s steps(1) 0.3s infinite;
+  }
+}
+
+@keyframes applause-sign-drop {
+  from {
+    transform: translate(-50%, -100%);
+  }
+}
+
+@keyframes applause-sign-blink {
+  50% {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}

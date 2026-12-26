@@ -23,6 +23,8 @@ type TaskPanelMainProps = {
   timer?: ReactNode
   /** Who is at turn, beside the time in games without lamps. */
   atTurn?: string | null
+  /** What stands there instead while the show takes its time around a question. */
+  pace?: string | null
   /** The answer field; a large screen has it in the bar at the bottom instead (issue 212). */
   input?: ReactNode
   /** Stands in the upper right corner of the wall, such as the menu of the room admin on a phone. */
@@ -45,6 +47,7 @@ export function TaskPanelMain({
   problem,
   timer,
   atTurn,
+  pace,
   input,
   corner,
   children,
@@ -64,14 +67,17 @@ export function TaskPanelMain({
   // names are for screen readers alone.
   const turn = finished || round.everyoneAtTurn ? null : atTurn
   const seen = turn !== null && turn !== undefined && !(wide && !full && spotlit.length > 0)
-  const lights = (timer || turn) && (
+  const words = pace ?? turn
+  const lights = (timer || words) && (
     <div
       className={cn(
         'light-strip-row flex flex-wrap items-center gap-x-4 px-3 py-1',
-        !timer && !seen && 'sr-only',
+        !timer && !pace && !seen && 'sr-only',
       )}
     >
-      {turn && <p className={cn('light-strip-turn wrap-anywhere', !seen && 'sr-only')}>{turn}</p>}
+      {words && (
+        <p className={cn('light-strip-turn wrap-anywhere', !pace && !seen && 'sr-only')}>{words}</p>
+      )}
       {timer && <div className="min-w-32 flex-1">{timer}</div>}
     </div>
   )

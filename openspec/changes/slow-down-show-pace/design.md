@@ -13,16 +13,18 @@ Jeder Rundentyp plant seine Zeiten heute selbst mit festen Konstanten, zum Beisp
 ## Decisions
 
 ### Eine Klasse mit den Längen
-`ShowPace` im Server (`round/ShowPace.java`) mit `READING` 4 s, `SUSPENSE` 6 s, `STANDINGS` 5 s, über `friendsduel.pace.*` für Tests verkürzbar (Browser-Tests setzen kurze Werte). Rundentypen bekommen sie über den Kontext und ersetzen ihre eigenen Intro-Konstanten.
+`ShowPace` im Server (`round/ShowPace.java`) mit Lesezeit 4 s, Spannung 6 s und Zwischenstand 5 s, über `friendsduel.pace.*` einstellbar. Die Tests setzen `0s`, was den Abschnitt abschaltet.
 
-### Abschnitte als Phasen der Runden
-Jeder Rundentyp mit Fragen bekommt die Phasen `reading` und `standings` vor und nach der Frage; `suspense` dort, wo mehrere Antworten aufgedeckt werden (Schätzduell, Mehrheit gewinnt, Stadt, Land, Fluss, Undercover-Abstimmung). Rundeninhalte tragen `phase` und `phaseEndsAt`, damit alle Geräte gleich anzeigen. Antworten in `reading` lehnt der Server mit derselben Meldung ab wie außerhalb der Antwortzeit.
+### Lesezeit und Zwischenstand macht die Plattform, nicht jeder Rundentyp
+Ein Rundentyp sagt nur, wann seine Frage begonnen hat (`questionStartsAt`) und wann seine Auflösung endet (`resultEndsAt`). Der Raum hält dort die Rundenzeit an, wie schon beim Warten auf „Weiter“ (`PauseCause.READING` und `STANDINGS`), diesmal mit einem Ende. Dadurch bekommt jede Frage danach ihre volle Zeit, Eingaben sind von selbst gesperrt, Bots warten mit, und ein neues Spiel braucht eine Methode statt eigener Phasen.
 
-### Spannung zeigt Einzelne, Auflösung bleibt
-In `suspense` deckt die Oberfläche die Antworten in gleichmäßigen Abständen auf (6 s geteilt durch Zahl der Antworten, höchstens 1,5 s je Antwort); die bisherige Auflösung folgt unverändert.
+Alternative: Phasen `reading` und `standings` in jedem Rundentyp. Verworfen, weil jeder Rundentyp dasselbe noch einmal bauen und testen müsste.
 
-### Reihenfolge der Umsetzung
-Erst `ShowPace` mit Schätzduell (größte Wirkung), dann die übrigen Spiele, je ein Commit mit Tests.
+### Anhalten in einem dieser Abschnitte
+Aus dem Abschnitt wird eine gewöhnliche Pause. Danach beginnt er von vorn: In der Pause sitzen alle auf den Sofas, und die Frage war nicht zu sehen.
+
+### Spannung ist eine Phase des Rundentyps
+Nur der Rundentyp kennt seine Antworten. Er schickt sie in der Phase `suspense` als `SuspenseView` mit; `UncoveredAnswers` deckt sie auf allen Geräten gleich auf. Punkte und Effekte entstehen erst mit der Auflösung danach. Stadt, Land, Fluss hat keine Spannung, weil dort alle die Tabelle gemeinsam prüfen, Bluffen deckt schon einzeln auf.
 
 ## Risks / Trade-offs
 

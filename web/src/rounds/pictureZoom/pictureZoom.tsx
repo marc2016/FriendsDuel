@@ -25,6 +25,11 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
   }
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as PictureZoomEffectUnion
+  return shown.type === 'solved'
+}
+
 export const pictureZoom: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PictureZoomSettings),
   SettingsFields: PictureZoomSettingsFields,
@@ -34,4 +39,5 @@ export const pictureZoom: RoundTypeBlocks = {
   taskPanel: { camera: 'close' },
   answerField: { placeholder: 'Was ist das?', maxLength: 60 },
   avatarCues,
+  applauds,
 }

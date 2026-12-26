@@ -51,6 +51,12 @@
   opacity: 0;
 }
 
+/* At an "Oooh" everyone throws up the hands to the head. */
+.soft-studio[data-ooh] .soft-studio-hands {
+  opacity: 1;
+  transform: translateY(1.5px);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .soft-studio[data-pace='pan'] {
     transition: transform 2.5s cubic-bezier(0.45, 0, 0.55, 1);
@@ -145,4 +151,8 @@
   padding-inline: 0.75em;
   border-radius: 9999px;
   background-color: var(--ink);
+}
+
+[data-look='animated'] .applause-sign {
+  border-radius: 0 0 1rem 1rem;
 }

@@ -40,6 +40,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as ColourSequenceEffectUnion
+  return shown.type === 'result' && shown.winners.length > 0
+}
+
 export const colourSequence: RoundTypeBlocks = {
   summary: (settings) => summary(settings as ColourSequenceSettings),
   SettingsFields: ColourSequenceSettingsFields,
@@ -61,5 +66,6 @@ export const colourSequence: RoundTypeBlocks = {
     },
   },
   avatarCues,
+  applauds,
   sounds,
 }

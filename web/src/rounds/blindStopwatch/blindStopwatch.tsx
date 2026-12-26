@@ -20,6 +20,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   }))
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as BlindStopwatchEffectUnion
+  return shown.type === 'revealed' && shown.winningTeams.length > 0
+}
+
 export const blindStopwatch: RoundTypeBlocks = {
   summary: (settings) => summary(settings as BlindStopwatchSettings),
   SettingsFields: BlindStopwatchSettingsFields,
@@ -28,5 +33,6 @@ export const blindStopwatch: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
   ownBuzzer: true,
 }

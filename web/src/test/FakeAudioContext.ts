@@ -48,6 +48,16 @@ export function installFakeAudioContext({ startsRunning }: FakeAudioOptions) {
     stop() {}
   }
 
+  // Only the title music is computed into a buffer; recordings need decodeAudioData, which is missing.
+  class FakeBufferSource extends FakeNode {
+    buffer?: object
+    loop = false
+    start() {
+      soundReachedBy(this)?.push('music')
+    }
+    stop() {}
+  }
+
   const destination = new FakeNode()
 
   // A sound is the gain node that leads to the speakers; every tone started into it belongs to it.
@@ -81,6 +91,16 @@ export function installFakeAudioContext({ startsRunning }: FakeAudioOptions) {
     }
     createOscillator() {
       return new FakeOscillator()
+    }
+    createBuffer(_channels: number, length: number, sampleRate: number) {
+      return { duration: length / sampleRate, copyToChannel() {} }
+    }
+    createBufferSource() {
+      return new FakeBufferSource()
+    }
+    async suspend() {
+      this.state = 'suspended'
+      this.dispatchEvent(new Event('statechange'))
     }
     async resume() {
       this.state = 'running'

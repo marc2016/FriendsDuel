@@ -26,6 +26,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   }))
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as TowerDefenseEffectUnion
+  return shown.type === 'finalWhistle' && shown.winners.length > 0
+}
+
 export const towerDefense: RoundTypeBlocks = {
   summary: (settings) => summary(settings as TowerDefenseSettings),
   SettingsFields: TowerDefenseSettingsFields,
@@ -34,4 +39,5 @@ export const towerDefense: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
 }

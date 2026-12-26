@@ -12,13 +12,18 @@ const VOLUME = 0.3
 const SILENCE = 0.001
 const MUSIC_VOLUME = 0.25
 const MUSIC_FADE_SECONDS = 1.5
+/** The music steps back while the host speaks. */
+const MUSIC_VOLUME_BELOW_VOICE = 0.07
+const DUCK_SECONDS = 0.3
+const VOICE_VOLUME = 0.8
 
 /** Recorded sounds under public/sounds, see docs/betrieb.md for where they come from. */
-export type Recording = 'talkShowMusic' | 'applause' | 'cameraMove'
+export type Recording = 'talkShowMusic' | 'applause' | 'ooh' | 'cameraMove'
 
 const RECORDINGS: Record<Recording, string> = {
   talkShowMusic: '/sounds/talk-show-music.mp3',
   applause: '/sounds/applause.mp3',
+  ooh: '/sounds/ooh.mp3',
   cameraMove: '/sounds/camera-move.mp3',
 }
 
@@ -52,6 +57,8 @@ export class SoundBoard {
   private context?: AudioContext
   private readonly recordings = new Map<Recording, AudioBuffer>()
   private music?: { source: AudioBufferSourceNode; gain: GainNode }
+  private readonly hostLines = new Map<string, AudioBuffer>()
+  private hostSpeaks?: { source?: AudioBufferSourceNode }
   private loading = false
   private musicWanted = false
   private readonly listeners = new Set<() => void>()
@@ -70,6 +77,7 @@ export class SoundBoard {
     void this.context?.close()
     this.context = undefined
     this.music = undefined
+    this.hostSpeaks = undefined
     this.tellListeners()
   }
 
@@ -122,8 +130,8 @@ export class SoundBoard {
     }
   }
 
-  /** Plays a recording once; says whether it could. */
-  playRecording(recording: Recording) {
+  /** Plays a recording once, after a delay if one is given; says whether it could. */
+  playRecording(recording: Recording, delaySeconds = 0) {
     const buffer = this.recordings.get(recording)
     if (!this.context || !buffer) {
       return false
@@ -133,7 +141,7 @@ export class SoundBoard {
     const voice = this.context.createGain()
     voice.gain.value = VOLUME
     source.connect(voice).connect(this.context.destination)
-    source.start()
+    source.start(this.context.currentTime + delaySeconds)
     return true
   }
 
@@ -150,7 +158,10 @@ export class SoundBoard {
     const gain = this.context.createGain()
     const now = this.context.currentTime
     gain.gain.setValueAtTime(SILENCE, now)
-    gain.gain.exponentialRampToValueAtTime(MUSIC_VOLUME, now + MUSIC_FADE_SECONDS)
+    gain.gain.exponentialRampToValueAtTime(
+      this.hostSpeaks ? MUSIC_VOLUME_BELOW_VOICE : MUSIC_VOLUME,
+      now + MUSIC_FADE_SECONDS,
+    )
     source.connect(gain).connect(this.context.destination)
     source.start()
     this.music = { source, gain }
@@ -169,6 +180,86 @@ export class SoundBoard {
     gain.gain.exponentialRampToValueAtTime(SILENCE, now + MUSIC_FADE_SECONDS)
     source.stop(now + MUSIC_FADE_SECONDS)
     this.music = undefined
+  }
+
+  get hostIsSpeaking() {
+    return this.hostSpeaks !== undefined
+  }
+
+  /** Lets the host say a line of HOST_LINES; a line he is still saying ends. */
+  async speak(line: string) {
+    const context = this.context
+    if (!context) {
+      return
+    }
+    this.hushHost()
+    const speaking: { source?: AudioBufferSourceNode } = {}
+    this.hostSpeaks = speaking
+    const buffer = await this.loadHostLine(context, line)
+    // Another line may have come up meanwhile, or the sound may have been switched off.
+    if (this.hostSpeaks !== speaking) {
+      return
+    }
+    if (!buffer) {
+      this.hostSpeaks = undefined
+      return
+    }
+    const source = context.createBufferSource()
+    source.buffer = buffer
+    const voice = context.createGain()
+    voice.gain.value = VOICE_VOLUME
+    source.connect(voice).connect(context.destination)
+    source.onended = () => {
+      if (this.hostSpeaks === speaking) {
+        this.hostSpeaks = undefined
+        this.fadeMusicTo(MUSIC_VOLUME)
+      }
+    }
+    speaking.source = source
+    this.fadeMusicTo(MUSIC_VOLUME_BELOW_VOICE)
+    source.start()
+  }
+
+  /** Ends what the host is saying. */
+  hushHost() {
+    const speaking = this.hostSpeaks
+    if (!speaking) {
+      return
+    }
+    this.hostSpeaks = undefined
+    speaking.source?.stop()
+    this.fadeMusicTo(MUSIC_VOLUME)
+  }
+
+  // Each line is loaded when it is first due: an evening needs only a few of them.
+  private async loadHostLine(context: AudioContext, line: string) {
+    const known = this.hostLines.get(line)
+    if (known || typeof fetch !== 'function') {
+      return known
+    }
+    try {
+      const response = await fetch(`/sounds/host/${line}.mp3`)
+      if (!response.ok) {
+        return undefined
+      }
+      const buffer = await context.decodeAudioData(await response.arrayBuffer())
+      this.hostLines.set(line, buffer)
+      return buffer
+    } catch {
+      // Without its recording the line stands in the speech bubble only.
+      return undefined
+    }
+  }
+
+  private fadeMusicTo(volume: number) {
+    if (!this.context || !this.music) {
+      return
+    }
+    const { gain } = this.music.gain
+    const now = this.context.currentTime
+    gain.cancelScheduledValues(now)
+    gain.setValueAtTime(Math.max(gain.value, SILENCE), now)
+    gain.exponentialRampToValueAtTime(volume, now + DUCK_SECONDS)
   }
 
   /** Free tones, such as the sound of a round type's field. */

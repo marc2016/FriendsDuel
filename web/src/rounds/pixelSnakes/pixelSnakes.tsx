@@ -23,6 +23,11 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as PixelSnakesEffectUnion
+  return shown.type === 'finalWhistle' && shown.winners.length > 0
+}
+
 export const pixelSnakes: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PixelSnakesSettings),
   SettingsFields: PixelSnakesSettingsFields,
@@ -31,4 +36,5 @@ export const pixelSnakes: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: { camera: 'close' },
   avatarCues,
+  applauds,
 }

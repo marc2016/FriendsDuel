@@ -28,6 +28,7 @@ const room: RoomView = {
   phase: 'ROUND_BREAK',
   serverTime: 0,
   maxPlayers: 12,
+  watched: false,
   look: 'pixel',
   order: 'FIXED',
   preview: 'SHOWN',

@@ -28,6 +28,10 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
 }
 
 const taskPanel: TaskPanel = {
+  onTelevision: (content) => {
+    const { questionCount, reveal } = content as MajorityGameView
+    return questionCount > 0 && !reveal
+  },
   progress: (content) => {
     const { questionNumber, questionCount } = content as MajorityGameView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
@@ -40,6 +44,11 @@ const taskPanel: TaskPanel = {
   },
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as MajorityGameEffectUnion
+  return shown.type === 'revealed' && Object.values(shown.points).some((points) => points > 0)
+}
+
 export const majorityGame: RoundTypeBlocks = {
   summary: (settings) => summary(settings as MajorityGameSettings),
   SettingsFields: MajorityGameSettingsFields,
@@ -50,4 +59,5 @@ export const majorityGame: RoundTypeBlocks = {
   SpectatorView: MajorityGameSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

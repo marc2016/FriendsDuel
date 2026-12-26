@@ -83,7 +83,8 @@ class PosterRoundRestartAcceptanceTest {
       anna.returnToSeat(sessionKeyOfAnna);
       ben.returnToSeat(sessionKeyOfBen);
       JsonNode viewOfScreen = reloadedScreen.watchRoom(code);
-      skipViews(1, anna);
+      skipViews(2, anna);
+      skipViews(1, ben);
 
       anna.resumeEvening();
 

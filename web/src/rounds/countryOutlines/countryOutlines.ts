@@ -67,6 +67,11 @@ export function figures(
   ])
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as CountryOutlinesEffectUnion
+  return shown.type === 'solved'
+}
+
 export const countryOutlines: RoundTypeBlocks = {
   summary: (settings) => summary(settings as CountryOutlinesSettings),
   SettingsFields: CountryOutlinesSettingsFields,
@@ -76,8 +81,13 @@ export const countryOutlines: RoundTypeBlocks = {
   answerField: { placeholder: 'Dein Tipp', maxLength: 60 },
   taskPanel: {
     camera: 'close',
+    onTelevision: (content) => {
+      const { phase, solution } = content as CountryOutlinesView
+      return phase === 'GUESSING' && !solution
+    },
     figures: (content, players) => figures(content as CountryOutlinesView, players),
   },
   avatarCues,
+  applauds,
   sounds,
 }

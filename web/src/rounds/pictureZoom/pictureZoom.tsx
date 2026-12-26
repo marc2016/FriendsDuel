@@ -1,4 +1,9 @@
-import type { PictureZoomEffectUnion, PictureZoomSettings, Team } from '@/generated/messages'
+import type {
+  PictureZoomEffectUnion,
+  PictureZoomSettings,
+  PictureZoomView,
+  Team,
+} from '@/generated/messages'
 import { PictureZoomPhoneView } from '@/rounds/pictureZoom/PictureZoomPhoneView'
 import { PictureZoomSettingsFields } from '@/rounds/pictureZoom/PictureZoomSettingsFields'
 import { PictureZoomSpectatorView } from '@/rounds/pictureZoom/PictureZoomSpectatorView'
@@ -25,6 +30,11 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
   }
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as PictureZoomEffectUnion
+  return shown.type === 'solved'
+}
+
 export const pictureZoom: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PictureZoomSettings),
   SettingsFields: PictureZoomSettingsFields,
@@ -32,7 +42,14 @@ export const pictureZoom: RoundTypeBlocks = {
   PhoneView: PictureZoomPhoneView,
   SpectatorView: PictureZoomSpectatorView,
   ExampleClip,
-  taskPanel: { camera: 'close' },
+  taskPanel: {
+    camera: 'close',
+    onTelevision: (content) => {
+      const { phase, solution } = content as PictureZoomView
+      return phase !== 'unavailable' && phase !== 'over' && !solution
+    },
+  },
   answerField: { placeholder: 'Was ist das?', maxLength: 60 },
   avatarCues,
+  applauds,
 }

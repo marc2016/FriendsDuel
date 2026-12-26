@@ -35,6 +35,11 @@ const taskPanel: TaskPanel = {
   finished: (content) => ((content as MusicQuizView).reveal ? null : undefined),
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as MusicQuizEffectUnion
+  return shown.type === 'solved' || shown.type === 'answerAccepted'
+}
+
 export const musicQuiz: RoundTypeBlocks = {
   summary: (settings) => summary(settings as MusicQuizSettings),
   SettingsFields: MusicQuizSettingsFields,
@@ -46,4 +51,5 @@ export const musicQuiz: RoundTypeBlocks = {
   ExampleClip,
   answerField: { placeholder: 'Titel des Liedes', maxLength: 100 },
   avatarCues,
+  applauds,
 }

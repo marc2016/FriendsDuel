@@ -43,6 +43,10 @@ const taskPanel: TaskPanel = {
     const { questionNumber, questionCount } = content as EstimationDuelView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
   },
+  onTelevision: (content) => {
+    const { questionCount, reveal } = content as EstimationDuelView
+    return questionCount > 0 && !reveal
+  },
   unit: (content) => (content as EstimationDuelView).unit ?? undefined,
   finished: (content) => {
     const { reveal, players, estimated } = content as EstimationDuelView
@@ -50,6 +54,11 @@ const taskPanel: TaskPanel = {
       ? null
       : Object.fromEntries(players.map(({ nickname }) => [nickname, estimated.includes(nickname)]))
   },
+}
+
+function applauds(effect: RoundEffect) {
+  const shown = effect as EstimationDuelEffectUnion
+  return shown.type === 'revealed' && shown.winners.length > 0
 }
 
 export const estimationDuel: RoundTypeBlocks = {
@@ -62,4 +71,5 @@ export const estimationDuel: RoundTypeBlocks = {
   SpectatorView: EstimationDuelSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

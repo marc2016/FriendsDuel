@@ -1,11 +1,29 @@
 import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ShowMomentsContext, type ShowMoment } from '@/connection/showMoments'
+import {
+  ShowMomentsContext,
+  type NumberedShowMoment,
+  type ShowMoment,
+} from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
+import { strongestReaction, type AudienceReaction } from '@/rounds/audience'
 import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { SoundBoard, type Sound, type Tone } from './SoundBoard'
 import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMuted'
 
 const NOTHING_TO_SUBSCRIBE = () => () => {}
+
+// When the applause starts, in seconds: one recording after the other for a longer cheer, and for
+// the winners of the evening only after the fanfare.
+const APPLAUSE_AT: Record<Exclude<AudienceReaction, 'ooh'>, number[]> = {
+  applause: [0],
+  cheer: [0, 2.6],
+  finale: [1.7, 4.3, 6.9],
+}
+// Mistakes in quick succession are one "Oooh".
+const SECONDS_BETWEEN_OOHS = 3
+// The points of the last round and the end of the evening arrive one after the other; the audience
+// waits this long, so that it cheers for both at once.
+const COLLECTING_MILLIS = 150
 
 export function useSpectatorSound(phase?: RoomView['phase']) {
   const [board] = useState(() => ('AudioContext' in window ? new SoundBoard() : undefined))
@@ -16,6 +34,8 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   const [muted, setMuted] = useState(rememberedSpectatorMuted)
   const showMoments = useContext(ShowMomentsContext)
   const lastHandled = useRef(0)
+  const lastOoh = useRef(-SECONDS_BETWEEN_OOHS)
+  const collected = useRef<NumberedShowMoment[]>([])
   const asksToUnlock = unlocked === false && !muted
 
   useEffect(() => {
@@ -56,22 +76,48 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   }, [board, muted, shot])
 
   useEffect(() => {
-    for (const { id, moment } of showMoments) {
-      if (id <= lastHandled.current) {
-        continue
-      }
-      lastHandled.current = id
+    const latest = showMoments.filter(({ id }) => id > lastHandled.current)
+    if (latest.length === 0) {
+      return
+    }
+    lastHandled.current = latest.at(-1)!.id
+    if (!board?.unlocked || muted) {
+      return
+    }
+    for (const { moment } of latest) {
       const sound = soundOf(moment)
-      const applauded =
-        sound === 'points' && board?.unlocked && !muted && board.playRecording('applause')
-      if (board?.unlocked && !muted && sound && !applauded) {
+      if (sound) {
         board.play(sound)
       }
       const tones = tonesOf(moment)
-      if (board?.unlocked && !muted && tones) {
+      if (tones) {
         board.playTones(tones)
       }
     }
+    const alreadyCollecting = collected.current.length > 0
+    collected.current.push(...latest)
+    if (alreadyCollecting) {
+      return
+    }
+    setTimeout(() => {
+      const reaction = strongestReaction(collected.current)?.reaction
+      collected.current = []
+      if (!board.unlocked || !reaction) {
+        return
+      }
+      if (reaction !== 'ooh') {
+        const applauded = APPLAUSE_AT[reaction].map((at) => board.playRecording('applause', at))
+        if (reaction !== 'finale' && !applauded[0]) {
+          board.play('points')
+        }
+        return
+      }
+      const now = performance.now() / 1000
+      if (now - lastOoh.current >= SECONDS_BETWEEN_OOHS) {
+        lastOoh.current = now
+        board.playRecording('ooh')
+      }
+    }, COLLECTING_MILLIS)
   }, [board, muted, showMoments])
 
   useEffect(() => {
@@ -82,6 +128,20 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
     document.addEventListener('click', unlock)
     return () => document.removeEventListener('click', unlock)
   }, [board, unlocked])
+
+  const speak = useCallback(
+    (line: string) => {
+      if (board?.unlocked && !muted) {
+        void board.speak(line)
+      }
+    },
+    [board, muted],
+  )
+  useEffect(() => {
+    if (muted) {
+      board?.hushHost()
+    }
+  }, [board, muted])
 
   const play = useCallback(
     (sound: Sound) => {
@@ -95,6 +155,8 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
   return {
     available: board !== undefined,
     play,
+    speak,
+    hostIsSpeaking: useCallback(() => board?.hostIsSpeaking ?? false, [board]),
     asksToUnlock,
     muted,
     // The click that switches the sound on reaches the whole view, the mute switch included.
@@ -121,8 +183,6 @@ function soundOf(moment: ShowMoment): Sound | undefined {
       return moment.effect.type === 'buzzed' ? 'buzzer' : undefined
     case 'roundStarted':
       return 'roundStart'
-    case 'scoreChanged':
-      return 'points'
     case 'eveningFinished':
       return 'fanfare'
   }

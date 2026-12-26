@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { FooterBar } from '@/components/FooterBar'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
+import { MusicSwitch } from '@/components/MusicSwitch'
 import { ReportFlag, ReportMenuButton } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
@@ -93,9 +94,13 @@ export function LobbyPage({
           room={room}
           corner={
             wide ? (
-              accountField
+              <div className="flex items-center gap-2">
+                <MusicSwitch />
+                {accountField}
+              </div>
             ) : (
               <div className="flex items-center gap-2">
+                <MusicSwitch />
                 {accountField}
                 <PhoneMenu
                   key={viewerIsAdmin ? 'admin' : 'player'}

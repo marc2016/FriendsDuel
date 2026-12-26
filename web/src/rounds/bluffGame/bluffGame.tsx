@@ -44,6 +44,8 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
 const MOST_PLAYERS_ON_THE_BROAD_WALL = 4
 
 const taskPanel: TaskPanel = {
+  // For the vote the answers need the question above them.
+  onTelevision: (content) => (content as BluffGameView).phase === 'bluffing',
   progress: (content) => {
     const { questionNumber, questionCount } = content as BluffGameView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
@@ -58,6 +60,11 @@ const taskPanel: TaskPanel = {
   Choices: BluffChoices,
 }
 
+function applauds(effect: RoundEffect) {
+  const shown = effect as BluffGameEffectUnion
+  return shown.type === 'truthShown' && Object.values(shown.points).some((points) => points > 0)
+}
+
 export const bluffGame: RoundTypeBlocks = {
   summary: (settings) => summary(settings as BluffGameSettings),
   SettingsFields: BluffGameSettingsFields,
@@ -69,4 +76,5 @@ export const bluffGame: RoundTypeBlocks = {
   SpectatorView: BluffGameSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

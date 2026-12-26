@@ -119,11 +119,24 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
 }
 
 const taskPanel: TaskPanel = {
+  onTelevision: (content) => {
+    const { phase, questionCount } = content as SurveyBoardView
+    return questionCount > 0 && phase !== 'REVEAL' && phase !== 'DONE'
+  },
   progress: (content) => {
     const { questionNumber, questionCount } = content as SurveyBoardView
     return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
   },
   Choices: SurveyBoardControls,
+}
+
+function applauds(effect: RoundEffect) {
+  const shown = effect as SurveyBoardEffectUnion
+  return (
+    shown.type === 'potWon' ||
+    shown.type === 'answerAccepted' ||
+    (shown.type === 'revealed' && shown.scored)
+  )
 }
 
 export const surveyBoard: RoundTypeBlocks = {
@@ -137,4 +150,5 @@ export const surveyBoard: RoundTypeBlocks = {
   SpectatorView: SurveyBoardSpectatorView,
   ExampleClip,
   avatarCues,
+  applauds,
 }

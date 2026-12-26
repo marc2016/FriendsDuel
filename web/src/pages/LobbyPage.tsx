@@ -7,6 +7,7 @@ import { ReportFlag, ReportMenuButton } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { CopyLink, ShareLink } from '@/components/ShareLink'
+import { SpectatorCount } from '@/components/SpectatorCount'
 import { Stage } from '@/components/Stage'
 import { LobbyHost } from '@/components/stage/LobbyHost'
 import { freeSeatsIn, lobbyLine } from '@/components/stage/lobbyLine'
@@ -145,6 +146,7 @@ export function LobbyPage({
         end={
           wide && (
             <>
+              <SpectatorCount />
               <ReportFlag />
               <Invitation code={room.code} wide />
             </>

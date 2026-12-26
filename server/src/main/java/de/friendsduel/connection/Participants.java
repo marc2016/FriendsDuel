@@ -3,14 +3,17 @@ package de.friendsduel.connection;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.ServerMessage;
+import de.friendsduel.protocol.SpectatorCount;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.signin.KeyHash;
 import java.io.IOException;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -38,13 +41,14 @@ class Participants {
   private static final int SEND_BUFFER_LIMIT_BYTES = 512 * 1024;
 
   private final Map<WebSocketSession, Seat> seats = new ConcurrentHashMap<>();
-  private final Map<String, Seat> seatsBySessionKey = new ConcurrentHashMap<>();
+  private final Map<String, Seat> seatsBySessionKeyHash = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, String> roomCodesOfSpectators = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
   // The last view of the room each connection got, without the server time.
   private final Map<WebSocketSession, RoomView> lastShown = new ConcurrentHashMap<>();
-  private final Map<String, String> roomCodesBySessionKeyOfRemovedPlayer =
-      new ConcurrentHashMap<>();
+  // How many devices watching each player was told of last; none if there never were any.
+  private final Map<WebSocketSession, Integer> spectatorsTold = new ConcurrentHashMap<>();
+  private final Map<String, String> roomCodesByKeyHashOfRemovedPlayer = new ConcurrentHashMap<>();
 
   Participants(JsonMapper json, RoundTypes roundTypes, Clock clock, SeatKeyStore seatKeyStore) {
     this.json = json;
@@ -53,36 +57,43 @@ class Participants {
     this.seatKeyStore = seatKeyStore;
     for (SeatKey saved : seatKeyStore.all()) {
       if (saved.ofRemovedPlayer()) {
-        roomCodesBySessionKeyOfRemovedPlayer.put(saved.sessionKey(), saved.roomCode());
+        roomCodesByKeyHashOfRemovedPlayer.put(saved.sessionKeyHash(), saved.roomCode());
       } else {
-        seatsBySessionKey.put(saved.sessionKey(), new Seat(saved.roomCode(), saved.nickname()));
+        seatsBySessionKeyHash.put(
+            saved.sessionKeyHash(), new Seat(saved.roomCode(), saved.nickname()));
       }
     }
   }
 
   String seatWithNewSessionKey(WebSocketSession session, Seat seat) {
     String sessionKey = UUID.randomUUID().toString();
-    seatsBySessionKey.put(sessionKey, seat);
-    seatKeyStore.save(new SeatKey(sessionKey, seat.roomCode(), seat.nickname(), false));
+    String hash = KeyHash.of(sessionKey);
+    seatsBySessionKeyHash.put(hash, seat);
+    seatKeyStore.save(new SeatKey(hash, seat.roomCode(), seat.nickname(), false));
     moveSeatTo(session, seat);
     return sessionKey;
   }
 
   Optional<Seat> seatHeldWith(String sessionKey) {
-    return Optional.ofNullable(sessionKey).map(seatsBySessionKey::get);
+    return Optional.ofNullable(sessionKey).map(KeyHash::of).map(seatsBySessionKeyHash::get);
   }
 
   boolean forgetRemovalOfPlayerWith(String sessionKey) {
-    if (sessionKey == null || roomCodesBySessionKeyOfRemovedPlayer.remove(sessionKey) == null) {
+    if (sessionKey == null) {
       return false;
     }
-    seatKeyStore.delete(sessionKey);
+    String hash = KeyHash.of(sessionKey);
+    if (roomCodesByKeyHashOfRemovedPlayer.remove(hash) == null) {
+      return false;
+    }
+    seatKeyStore.delete(hash);
     return true;
   }
 
   void moveSeatTo(WebSocketSession session, Seat seat) {
     seats.values().removeIf(seat::equals);
     seats.put(session, seat);
+    spectatorsTold.remove(session);
   }
 
   Optional<Seat> seatIfAny(WebSocketSession session) {
@@ -107,14 +118,14 @@ class Participants {
   void surrenderSeatAndSessionKeyOf(WebSocketSession session) {
     Seat seat = seats.remove(session);
     if (seat != null) {
-      sessionKeysOf(seat).forEach(this::forgetSessionKey);
+      keyHashesOf(seat).forEach(this::forgetKey);
     }
   }
 
   Optional<WebSocketSession> withdrawSeat(Seat seat) {
     Optional<WebSocketSession> holder = holderOf(seat);
     holder.ifPresent(seats::remove);
-    sessionKeysOf(seat).forEach(this::forgetSessionKey);
+    keyHashesOf(seat).forEach(this::forgetKey);
     return holder;
   }
 
@@ -122,11 +133,11 @@ class Participants {
   Optional<WebSocketSession> surrenderSeatOfRemovedPlayer(Seat seat) {
     Optional<WebSocketSession> holder = holderOf(seat);
     holder.ifPresent(seats::remove);
-    for (String sessionKey : sessionKeysOf(seat)) {
-      forgetSessionKey(sessionKey);
+    for (String keyHash : keyHashesOf(seat)) {
+      forgetKey(keyHash);
       if (holder.isEmpty()) {
-        roomCodesBySessionKeyOfRemovedPlayer.put(sessionKey, seat.roomCode());
-        seatKeyStore.save(new SeatKey(sessionKey, seat.roomCode(), seat.nickname(), true));
+        roomCodesByKeyHashOfRemovedPlayer.put(keyHash, seat.roomCode());
+        seatKeyStore.save(new SeatKey(keyHash, seat.roomCode(), seat.nickname(), true));
       }
     }
     return holder;
@@ -139,16 +150,16 @@ class Participants {
         .findFirst();
   }
 
-  private List<String> sessionKeysOf(Seat seat) {
-    return seatsBySessionKey.entrySet().stream()
+  private List<String> keyHashesOf(Seat seat) {
+    return seatsBySessionKeyHash.entrySet().stream()
         .filter(entry -> entry.getValue().equals(seat))
         .map(Map.Entry::getKey)
         .toList();
   }
 
-  private void forgetSessionKey(String sessionKey) {
-    seatsBySessionKey.remove(sessionKey);
-    seatKeyStore.delete(sessionKey);
+  private void forgetKey(String keyHash) {
+    seatsBySessionKeyHash.remove(keyHash);
+    seatKeyStore.delete(keyHash);
   }
 
   boolean vacateSeatStillHeldBy(WebSocketSession session) {
@@ -162,8 +173,8 @@ class Participants {
   }
 
   void forgetRoom(String roomCode, ServerMessage farewell) {
-    seatsBySessionKey.values().removeIf(seat -> seat.roomCode().equals(roomCode));
-    roomCodesBySessionKeyOfRemovedPlayer.values().removeIf(roomCode::equals);
+    seatsBySessionKeyHash.values().removeIf(seat -> seat.roomCode().equals(roomCode));
+    roomCodesByKeyHashOfRemovedPlayer.values().removeIf(roomCode::equals);
     seatKeyStore.deleteKeysOfRoom(roomCode);
     seats.forEach((session, seat) -> {
       if (seat.roomCode().equals(roomCode)) {
@@ -193,16 +204,21 @@ class Participants {
     }
     Instant now = clock.instant();
     List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes, room.code());
-    boolean watched = roomCodesOfSpectators.containsValue(room.code());
+    int spectators = Collections.frequency(roomCodesOfSpectators.values(), room.code());
+    boolean watched = spectators > 0;
     RoomView spectatorView =
         RoomProjection.spectatorViewFor(room, offered, now).shown(now.toEpochMilli(), watched);
     deliverToEveryoneIn(
         room,
         (session, seat) ->
-            unlessShown(
-                session,
-                RoomProjection.viewFor(room, seat.nickname(), offered, now)
-                    .shown(now.toEpochMilli(), watched)),
+            Stream.concat(
+                unlessShown(
+                    session,
+                    RoomProjection.viewFor(room, seat.nickname(), offered, now)
+                        .shown(now.toEpochMilli(), watched)),
+                spectatorsTold.getOrDefault(session, 0) == spectators
+                    ? Stream.empty()
+                    : Stream.of(new SpectatorCount(spectators))),
         session -> unlessShown(session, spectatorView));
   }
 
@@ -315,11 +331,14 @@ class Participants {
         .sendMessage(new TextMessage(json.writeValueAsString(message)));
     if (message instanceof RoomView view) {
       lastShown.put(session, withoutTime(view));
+    } else if (message instanceof SpectatorCount count) {
+      spectatorsTold.put(session, count.devices());
     }
   }
 
   void discardWriterOf(WebSocketSession session) {
     writers.remove(session);
     lastShown.remove(session);
+    spectatorsTold.remove(session);
   }
 }

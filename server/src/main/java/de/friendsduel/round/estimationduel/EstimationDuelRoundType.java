@@ -24,6 +24,7 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypePresentation;
+import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.estimationduel.EstimationDuelChoices.EstimationDuelPack;
@@ -32,6 +33,7 @@ import de.friendsduel.round.estimationduel.EstimationDuelEffect.EstimationDuelRe
 import de.friendsduel.round.estimationduel.EstimationPhase.Estimating;
 import de.friendsduel.round.estimationduel.EstimationPhase.Over;
 import de.friendsduel.round.estimationduel.EstimationPhase.Revealing;
+import de.friendsduel.round.estimationduel.EstimationPhase.Suspense;
 import de.friendsduel.round.estimationduel.QuestionResult.ScoredEstimate;
 import java.time.Duration;
 import java.time.Instant;
@@ -41,6 +43,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -59,9 +62,16 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   static final Duration REVEAL = Duration.ofSeconds(12);
 
   private final EstimationCatalog catalog;
+  private final ShowPace pace;
 
   EstimationDuelRoundType(EstimationCatalog catalog) {
+    this(catalog, ShowPace.NONE);
+  }
+
+  @Autowired
+  EstimationDuelRoundType(EstimationCatalog catalog, ShowPace pace) {
     this.catalog = catalog;
+    this.pace = pace;
   }
 
   @Override
@@ -157,7 +167,8 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
       case PlayerActed acted
           when acted.action() == RoundAction.ANSWER && state.phase() instanceof Estimating ->
           estimated(state, acted);
-      case TimeUp timeUp when state.phase() instanceof Estimating -> revealed(state, timeUp.at());
+      case TimeUp timeUp when state.phase() instanceof Estimating -> uncovered(state, timeUp.at());
+      case TimeUp timeUp when state.phase() instanceof Suspense -> revealed(state, timeUp.at());
       case TimeUp timeUp when state.phase() instanceof Revealing ->
           RoundStep.withoutEffects(
               state.isLastQuestion()
@@ -165,7 +176,7 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
                   : state.next(estimatingFrom(timeUp.at(), state.settings())));
       case PlayerLeft left when state.phase() instanceof Estimating ->
           leftWhileEstimating(state, left);
-      case PlayerLeft left when state.phase() instanceof Revealing ->
+      case PlayerLeft left when !(state.phase() instanceof Over) ->
           RoundStep.withoutEffects(state.without(left.player()));
       default -> RoundStep.withoutEffects(state);
     };
@@ -175,7 +186,7 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
     return new Estimating(new TimeLimit(at, at.plusSeconds(settings.secondsToEstimate())));
   }
 
-  private static RoundStep<EstimationDuel> estimated(EstimationDuel state, PlayerActed acted) {
+  private RoundStep<EstimationDuel> estimated(EstimationDuel state, PlayerActed acted) {
     long value = EstimateText.valueOf(Objects.requireNonNull(acted.input().text()));
     EstimationDuel withEstimate = state.with(new PlayerEstimate(acted.player(), value, acted.at()));
     RoundEffect estimatedEffect =
@@ -183,18 +194,25 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
     if (!withEstimate.everyoneEstimated()) {
       return new RoundStep<>(withEstimate, List.of(estimatedEffect));
     }
-    RoundStep<EstimationDuel> reveal = revealed(withEstimate, acted.at());
+    RoundStep<EstimationDuel> reveal = uncovered(withEstimate, acted.at());
     return new RoundStep<>(
         reveal.state(),
         Stream.concat(Stream.of(estimatedEffect), reveal.effects().stream()).toList());
   }
 
-  private static RoundStep<EstimationDuel> leftWhileEstimating(
-      EstimationDuel state, PlayerLeft left) {
+  private RoundStep<EstimationDuel> leftWhileEstimating(EstimationDuel state, PlayerLeft left) {
     EstimationDuel withoutPlayer = state.without(left.player()).withoutEstimateOf(left.player());
     return withoutPlayer.everyoneEstimated()
-        ? revealed(withoutPlayer, left.at())
+        ? uncovered(withoutPlayer, left.at())
         : RoundStep.withoutEffects(withoutPlayer);
+  }
+
+  /** Uncovers the estimates one by one before the result, if there are any. */
+  private RoundStep<EstimationDuel> uncovered(EstimationDuel state, Instant at) {
+    Duration suspense = pace.suspenseFor(state.estimates().size());
+    return suspense.isPositive()
+        ? RoundStep.withoutEffects(state.in(new Suspense(new TimeLimit(at, at.plus(suspense)))))
+        : revealed(state, at);
   }
 
   private static RoundStep<EstimationDuel> revealed(EstimationDuel state, Instant at) {
@@ -250,6 +268,7 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   public Optional<TimeLimit> timeLimit(EstimationDuel state) {
     return switch (state.phase()) {
       case Estimating estimating -> Optional.of(estimating.timeLimit());
+      case Suspense suspense -> Optional.of(suspense.timeLimit());
       case Revealing revealing -> Optional.of(revealing.timeLimit());
       case Over over -> Optional.empty();
     };
@@ -269,6 +288,13 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   public Optional<BotMove> thinkingBotMove(
       EstimationDuel state, Nickname bot, BotLevel level, BotMind mind) {
     return EstimationDuelBot.thinkingMoveOf(state, bot, level, mind);
+  }
+
+  @Override
+  public Optional<Instant> questionStartsAt(EstimationDuel state) {
+    return state.phase() instanceof Estimating estimating
+        ? Optional.of(estimating.timeLimit().start())
+        : Optional.empty();
   }
 
   @Override

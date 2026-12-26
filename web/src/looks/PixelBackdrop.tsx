@@ -1,26 +1,17 @@
-import { useState, type CSSProperties } from 'react'
-import { pixelStagePictures } from '@/looks/tvStudio'
+import { useSkylineCanvas } from '@/looks/skyline/useSkylineCanvas'
 
-let pictures: ReturnType<typeof pixelStagePictures> | undefined
-
-export function PixelBackdrop() {
-  const [stage] = useState(() =>
-    pictures === undefined ? (pictures = pixelStagePictures()) : pictures,
-  )
-  const style = stage
-    ? ({
-        '--pixel-stage-wide': `url(${stage.wide})`,
-        '--pixel-stage-tall': `url(${stage.tall})`,
-      } as CSSProperties)
-    : undefined
+export function PixelBackdrop({ still = false }: { still?: boolean }) {
+  const canvasRef = useSkylineCanvas(still)
   return (
     <div
       aria-hidden
       data-testid="look-backdrop"
       data-backdrop="pixel"
+      data-scene="skyline"
+      data-still={still}
       className="stage-backdrop pixel-backdrop"
-      style={style}
     >
+      <canvas ref={canvasRef} data-testid="skyline-canvas" className="pixel-skyline-canvas" />
       <span data-testid="scanlines" className="pixel-scanlines" />
     </div>
   )

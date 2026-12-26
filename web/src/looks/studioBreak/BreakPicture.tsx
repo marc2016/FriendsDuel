@@ -1,12 +1,13 @@
 import { useCallback, useMemo } from 'react'
 import { pixelFigure } from '@/avatar/pixel/pixelFigure'
-import type { PauseView, RoomView, Team } from '@/generated/messages'
+import type { RoomView, Team } from '@/generated/messages'
 import { hostFigure } from '@/looks/host/hostFigure'
 import { useLook } from '@/looks/lookContext'
 import { SoftBreakPicture } from '@/looks/softStudio/SoftBreakPicture'
 import { SHOTS, VIEW, paintStudio, type Point } from '@/looks/studioRoom/studioRoom'
 import { useStudioCanvas, type PaintStudio } from '@/looks/studioRoom/useStudioCanvas'
-import { breakCamera, hostAt, walkersOf, wayToTheSofas } from './breakTimeline'
+import { breakCamera, walkersOf, wayToTheSofas, type BreakPause } from './breakTimeline'
+import { hostInTheBreak } from './interview'
 
 const HOST = hostFigure()
 
@@ -16,6 +17,8 @@ export type BreakView = {
   height: number
   shots: { talk: Point; game: Point }
   hostGoal: number
+  /** The upper edge of a close-up: the head of the guest is below the scores, the host in sight. */
+  closeUpTop: number
 }
 
 /** Both sofas, for every screen but a phone. */
@@ -24,6 +27,7 @@ export const BOTH_SOFAS: BreakView = {
   // The camera stays at the height of the corner, so that everyone on foot is in the picture.
   shots: { talk: SHOTS.talk, game: { x: SHOTS.game.x, y: SHOTS.talk.y } },
   hostGoal: 100,
+  closeUpTop: 57,
 }
 
 /** The sofa of the own team, for a phone. */
@@ -34,12 +38,13 @@ export function ownSofa(team: Team): BreakView {
     height: 145,
     shots: { talk: { x: left, y: 30 }, game: { x: team === 'RED' ? 350 : 470, y: 30 } },
     hostGoal: left + (team === 'RED' ? 105 : 25),
+    closeUpTop: 51,
   }
 }
 
 type BreakPictureProps = {
   room: RoomView
-  pause: PauseView
+  pause: BreakPause
   view: BreakView
   serverClockOffset: number
 }
@@ -61,12 +66,11 @@ function PixelBreakPicture({ room, pause, view, serverClockOffset }: BreakPictur
       )
     return { red: of('RED'), blue: of('BLUE') }
   }, [room.teams])
-  const { since, endsAt } = pause
 
   const paint = useCallback<PaintStudio>(
     (context, { still, colourOf }) => {
       const serverNow = Date.now() + serverClockOffset
-      const way = still ? 1 : wayToTheSofas({ since, endsAt }, serverNow)
+      const way = still ? 1 : wayToTheSofas(pause, serverNow)
       const seated = way === 1
       const walking = way > 0 && way < 1
       const onFoot = (side: 'red' | 'blue') =>
@@ -76,18 +80,18 @@ function PixelBreakPicture({ room, pause, view, serverClockOffset }: BreakPictur
           walking,
         }))
       paintStudio(context, {
-        camera: still ? view.shots.talk : breakCamera({ since, endsAt }, view.shots, serverNow),
-        time: still ? 0 : (serverNow - since) / 1000,
+        camera: still ? view.shots.talk : breakCamera(pause, view.shots, serverNow),
+        time: still ? 0 : (serverNow - pause.since) / 1000,
         seated: seated ? figures : { red: [], blue: [] },
         standing: [
           ...(seated ? [] : [...onFoot('red'), ...onFoot('blue')]),
-          { figure: HOST, at: hostAt(view.hostGoal, way), walking },
+          { figure: HOST, ...hostInTheBreak(room, pause, view, serverNow, still) },
         ],
         applause: false,
         colourOf,
       })
     },
-    [figures, since, endsAt, view, serverClockOffset],
+    [figures, room, pause, view, serverClockOffset],
   )
   const canvasRef = useStudioCanvas(paint)
 

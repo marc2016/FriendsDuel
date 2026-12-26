@@ -89,6 +89,14 @@ public final class AttemptLimit {
     attemptsByKey.put(key, attempts);
   }
 
+  /** Like {@link #attempt}, but a subject the key has tried before does not count again. */
+  public synchronized void attemptOnceAt(String key, String subject) {
+    Attempts attempts = attemptsByKey.get(key);
+    if (attempts == null || !attempts.countBySubject.containsKey(subject)) {
+      attempt(key, subject);
+    }
+  }
+
   /** The attempts at other subjects stay: being right about one does not excuse guessing others. */
   public synchronized void succeeded(String key, String subject) {
     Attempts attempts = attemptsByKey.get(key);

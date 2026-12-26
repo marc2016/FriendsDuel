@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { PauseView, RoomView, Team } from '@/generated/messages'
+import type { RoomView, Team } from '@/generated/messages'
 import { HostFigure } from '@/looks/host/HostFigure'
 import type { BreakView } from '@/looks/studioBreak/BreakPicture'
 import {
-  WALK_MILLIS,
   breakCamera,
-  hostAt,
   walkersOf,
   wayToTheSofas,
+  type BreakPause,
 } from '@/looks/studioBreak/breakTimeline'
+import { hostInTheBreak, someoneWalks } from '@/looks/studioBreak/interview'
 import { prefersStillness } from '@/looks/studioRoom/stillness'
 import { Guest, guestsOnSofas } from './SoftGuests'
 import { HOST_SIZE, SoftStudio } from './SoftStudio'
@@ -24,7 +24,7 @@ export function SoftBreakPicture({
   serverClockOffset,
 }: {
   room: RoomView
-  pause: PauseView
+  pause: BreakPause
   view: BreakView
   serverClockOffset: number
 }) {
@@ -55,22 +55,30 @@ export function SoftBreakPicture({
         ...(seated
           ? []
           : guests.map((guest, place) => ({ ...guest, at: walkers[place], walking }))),
-        { id: 'host ', figure: HOST, at: hostAt(view.hostGoal, way), size: HOST_SIZE, walking },
+        {
+          id: 'host ',
+          figure: HOST,
+          size: HOST_SIZE,
+          ...hostInTheBreak(room, pause, view, serverNow, still),
+        },
       ]}
     />
   )
 }
 
 /** The time of the server, twelve times a second while someone walks, and at rest afterwards. */
-function useWalkingClock({ since, endsAt }: PauseView, serverClockOffset: number) {
+function useWalkingClock(pause: BreakPause, serverClockOffset: number) {
   const [serverNow, setServerNow] = useState(() => Date.now() + serverClockOffset)
   useEffect(() => {
+    let walked = true
     const ticking = setInterval(() => {
       const now = Date.now() + serverClockOffset
-      setServerNow(now)
-      if (now > (endsAt ?? since + WALK_MILLIS)) clearInterval(ticking)
+      const walks = someoneWalks(pause, now)
+      // One more picture after the last step, so that everyone stands where the way ends.
+      if (walks || walked) setServerNow(now)
+      walked = walks
     }, FRAME_MILLIS)
     return () => clearInterval(ticking)
-  }, [since, endsAt, serverClockOffset])
+  }, [pause, serverClockOffset])
   return serverNow
 }

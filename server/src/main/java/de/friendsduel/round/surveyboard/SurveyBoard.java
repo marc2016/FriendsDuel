@@ -64,7 +64,7 @@ record SurveyBoard(
       SurveyBoardOutcome outcome,
       @Nullable Integer position) {}
 
-  private static final Duration INTRO = Duration.ofSeconds(3);
+  private static final Duration INTRO = Duration.ofSeconds(4);
   static final Duration VERDICT = Duration.ofSeconds(3);
   private static final Duration REVEAL_STEP = Duration.ofMillis(1200);
   private static final Duration REVEAL_END = Duration.ofSeconds(3);

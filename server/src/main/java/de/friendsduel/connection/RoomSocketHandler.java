@@ -126,6 +126,7 @@ import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.SoloPlay;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.AdminLog;
@@ -141,6 +142,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -196,8 +198,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final ServerStatus serverStatus;
   private final ReportDesk reportDesk;
   private final ContentDesk contentDesk;
+  private final RoomCodeAttempts roomCodeAttempts;
+  private final ServerLimits limits;
   private final boolean introEnabled;
   private final Duration wayBackFromBreak;
+  private final ShowPace pace;
   private final ShowAdvance showAdvance;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
   private final Set<String> plannedBotTurns = ConcurrentHashMap.newKeySet();
@@ -224,8 +229,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
       ServerStatus serverStatus,
       ReportDesk reportDesk,
       ContentDesk contentDesk,
+      RoomCodeAttempts roomCodeAttempts,
+      ServerLimits limits,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
+      ShowPace pace,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
     this.json =
         json.rebuild()
@@ -251,8 +259,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.serverStatus = serverStatus;
     this.reportDesk = reportDesk;
     this.contentDesk = contentDesk;
+    this.roomCodeAttempts = roomCodeAttempts;
+    this.limits = limits;
     this.introEnabled = introEnabled;
     this.wayBackFromBreak = wayBackFromBreak;
+    this.pace = pace;
     this.showAdvance = showAdvance;
   }
 
@@ -288,7 +299,20 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   @Override
-  protected void handleTextMessage(WebSocketSession session, TextMessage message) {
+  public void afterConnectionEstablished(WebSocketSession session) throws Exception {
+    if (!limits.admit(session, deviceOrigins.of(session))) {
+      session.close(CloseStatus.POLICY_VIOLATION);
+    }
+  }
+
+  // Closing a connection that floods the server also gives back the seat, to which the browser
+  // returns by itself.
+  @Override
+  protected void handleTextMessage(WebSocketSession session, TextMessage message) throws Exception {
+    if (!limits.allowsMessageOf(session)) {
+      session.close(CloseStatus.POLICY_VIOLATION);
+      return;
+    }
     try {
       handle(session, readable(message));
     } catch (RejectionException rejection) {
@@ -325,6 +349,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   @Override
   public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
+    limits.release(session);
     try {
       participants
           .seatIfAny(session)
@@ -338,8 +363,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       accountSessions.forget(session);
       participants.discardWriterOf(session);
       watched.ifPresent(code ->
-          inTurnOfRoomIfStillThere(
-              code, () -> participants.showToEveryoneIn(rooms.find(code))));
+          inTurnOfRoomIfStillThere(code, () -> participants.showToEveryoneIn(rooms.find(code))));
     }
   }
 
@@ -350,6 +374,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         requireNoMaintenance();
         var nickname = new Nickname(openRoom.nickname());
         Optional<Account> account = accountSessions.signedInAccount(session);
+        requireOneMoreRoomFor(session);
         Room room =
             rooms.open(nickname, openRoom.team(), openRoom.avatar(), idOf(account), showAdvance);
         inTurnOf(
@@ -363,12 +388,12 @@ class RoomSocketHandler extends TextWebSocketHandler {
           participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
       case OpenQuickGame openQuickGame -> openQuickGame(session, openQuickGame);
       case FindRoom findRoom -> {
-        Room found = rooms.find(findRoom.code());
+        Room found = roomWithCodeTriedBy(session, findRoom.code());
         participants.reply(session, new RoomFound(found.code(), found.look()));
       }
       case JoinRoom joinRoom -> {
         participants.requireInNoRoom(session);
-        String code = rooms.find(joinRoom.code()).code();
+        String code = roomWithCodeTriedBy(session, joinRoom.code()).code();
         Optional<Account> account = accountSessions.signedInAccount(session);
         inTurnOf(code, () -> takeOrMoveSeat(session, code, joinRoom, account));
       }
@@ -387,8 +412,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case WatchRoom watchRoom -> {
         participants.requireInNoRoom(session);
-        String code = rooms.find(watchRoom.code()).code();
-        inTurnOf(code, () -> participants.watch(session, rooms.find(code)));
+        String code = roomWithCodeTriedBy(session, watchRoom.code()).code();
+        inTurnOf(
+            code,
+            () -> {
+              Room room = rooms.find(code);
+              participants.watch(session, room);
+              participants.showToEveryoneIn(room);
+            });
       }
       case ChangeTeam changeTeam ->
           changeRoomOf(
@@ -731,8 +762,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case CloseOwnRoom closeOwnRoom ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> closeOwnRoom(session));
-      case Register register ->
-          signIn(session, accounts.register(register.username(), register.password()));
+      case Register register -> {
+        limits.requireOneMoreRegistration(deviceOrigins.of(session));
+        signIn(session, accounts.register(register.username(), register.password()));
+      }
       case SignIn signInWithPassword ->
           signIn(
               session,
@@ -859,6 +892,19 @@ class RoomSocketHandler extends TextWebSocketHandler {
     }
   }
 
+  private void requireOneMoreRoomFor(WebSocketSession session) {
+    limits.requireOneMoreRoom(deviceOrigins.of(session), rooms.count());
+  }
+
+  private Room roomWithCodeTriedBy(WebSocketSession session, @Nullable String code) {
+    String origin = deviceOrigins.of(session);
+    roomCodeAttempts.requireNoWait(origin);
+    if (code != null && !code.isBlank() && !rooms.contains(code.toUpperCase(Locale.ROOT))) {
+      roomCodeAttempts.wrong(origin, code);
+    }
+    return rooms.find(code);
+  }
+
   private Room roomAdministeredBy(WebSocketSession session) {
     Seat seat = participants.seatOf(session);
     Room room = rooms.find(seat.roomCode());
@@ -888,6 +934,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       throw new RejectionException("Bots können dieses Spiel noch nicht spielen.");
     }
     Optional<Account> account = accountSessions.signedInAccount(session);
+    requireOneMoreRoomFor(session);
     Room opened =
         rooms.open(
             nickname,
@@ -1195,7 +1242,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // Runs within the turn of the room, so no other change can come between finding and storing.
   private RoomChange changeKeepingTime(String roomCode, Function<Room, RoomChange> change) {
     Room before = rooms.find(roomCode);
-    RoomChange changed = change.apply(before);
+    RoomChange changed = withReadingTimeSince(before, change.apply(before));
     if (changed.light()) {
       changeLightly(roomCode, changed.room());
     } else {
@@ -1219,6 +1266,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
         changed.room().code(),
         room -> room.withLeadEndedIfDue(clock.instant()));
     scheduleRoundChangeIfNew(
+        before.readingEndsAt(),
+        changed.room().readingEndsAt(),
+        changed.room().code(),
+        room -> room.withReadingEndedIfDue(clock.instant(), roundTypes));
+    scheduleRoundChangeIfNew(
+        before.standingsEndAt(),
+        changed.room().standingsEndAt(),
+        changed.room().code(),
+        room -> room.withStandingsEndedIfDue(clock.instant(), roundTypes));
+    scheduleRoundChangeIfNew(
         before.voteEndsAt(),
         changed.room().voteEndsAt(),
         changed.room().code(),
@@ -1239,6 +1296,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 TransitionEffects.between(before, changed.room()).stream())
             .toList(),
         changed.light());
+  }
+
+  private RoomChange withReadingTimeSince(Room before, RoomChange changed) {
+    Room reading = changed.room().withReadingTimeSince(before, clock.instant(), pace.reading());
+    return reading.equals(changed.room()) ? changed : new RoomChange(reading, changed.effects());
   }
 
   // Light changes are saved at most every SAVE_OF_LIGHT_CHANGES, so that a drawing that grows many
@@ -1263,7 +1325,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         before.roundDeadline(),
         after.roundDeadline(),
         after.code(),
-        room -> room.withRoundTimeUpIfDue(clock.instant()));
+        room -> room.withRoundTimeUpIfDue(clock.instant(), pace.standings()));
   }
 
   private void scheduleRoundWakeUpIfNew(Room before, Room after) {
@@ -1271,7 +1333,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         before.roundWakeUp(),
         after.roundWakeUp(),
         after.code(),
-        room -> room.withRoundWakeUpIfDue(clock.instant()));
+        room -> room.withRoundWakeUpIfDue(clock.instant(), pace.standings()));
   }
 
   private void scheduleRoundChangeIfNew(

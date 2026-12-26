@@ -94,7 +94,7 @@ class PostgresRoomStoreTest {
                             ANNA, "surveyBoard", ROUND_TYPES.defaultSettingsOf(SURVEY_BOARD))
                         .startedBy(ANNA, start, 7, ROUND_TYPES)
                         .withNextRoundStartedBy(ANNA, start, ROUND_TYPES)
-                        .withRoundWakeUpIfDue(start.plusSeconds(3))
+                        .withRoundWakeUpIfDue(start.plusSeconds(4))
                         .room(),
                     RoundAction.BUZZ,
                     null,

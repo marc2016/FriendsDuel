@@ -852,35 +852,23 @@
   }
 }
 
-/* The stage of Pixel: a TV studio of a few hundred pixels, drawn by tvStudio.ts and scaled up
-   without smoothing, under scanlines one stage pixel apart. Only this backdrop knows these colours. */
+/* The stage of Pixel: the city at night on a canvas of a few hundred pixels, drawn by skyline.ts and
+   scaled up without smoothing, under scanlines one stage pixel apart. Only this backdrop knows these
+   colours. */
 @layer components {
   .pixel-backdrop {
-    background-color: #0b0620;
-    background-image: var(--pixel-stage-wide);
-    background-position: center bottom;
-    background-size: cover;
-    image-rendering: pixelated;
+    background-color: #0b0a2a;
   }
 
-  @media (orientation: portrait) {
-    .pixel-backdrop {
-      background-image: var(--pixel-stage-tall);
-    }
-  }
-
-  /* A dark veil over the stage, deepest at the top where most text stands, so that the sun and the
-     city lights stay a backdrop. */
-  .pixel-backdrop::after {
-    content: '';
+  /* As high as the window without the address bar of a phone, so that the city stays in place while
+     the bar slides away. */
+  .pixel-skyline-canvas {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgb(11 7 22 / 0.55),
-      rgb(11 7 22 / 0.45) 60%,
-      rgb(11 7 22 / 0.2)
-    );
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100lvh;
+    image-rendering: pixelated;
   }
 
   .pixel-scanlines {
@@ -2825,6 +2813,93 @@
   text-wrap: balance;
 }
 
+/* Beside the card of the next game the host does not only stand (issue 198): he comes over from the
+   sofas, which are to the left, and now and then takes a few steps. His bubble stays, and he never
+   walks in front of a desk, so that names and points can always be read. */
+@media (prefers-reduced-motion: no-preference) and (width >= theme(--breakpoint-md)) {
+  :is(.studio-host, .own-studio-teams) .speaking-host-figure {
+    --host-way: -5vw;
+    animation:
+      host-comes-over 2s linear,
+      host-strolls 24s 2s linear infinite;
+  }
+
+  .studio-host .speaking-host-figure {
+    --host-way: -11vw;
+  }
+
+  :is(.studio-host, .own-studio-teams) .speaking-host-figure > * {
+    animation:
+      host-steps 0.4s ease-in-out 5,
+      host-steps-while-strolling 24s 2s linear infinite;
+  }
+}
+
+@keyframes host-comes-over {
+  from {
+    transform: translateX(var(--host-way));
+  }
+}
+
+@keyframes host-steps {
+  50% {
+    transform: translateY(-5%);
+  }
+}
+
+/* One step takes 2.5 % of the 24 seconds; the steps match the ways of host-strolls. */
+@keyframes host-steps-while-strolling {
+  0%,
+  30%,
+  32.5%,
+  35%,
+  55%,
+  57.5%,
+  60%,
+  62.5%,
+  65%,
+  85%,
+  87.5%,
+  90%,
+  100% {
+    transform: none;
+  }
+
+  31.25%,
+  33.75%,
+  56.25%,
+  58.75%,
+  61.25%,
+  63.75%,
+  86.25%,
+  88.75% {
+    transform: translateY(-5%);
+  }
+}
+
+/* To the left, to the right and back to the middle, with a rest at each place. */
+@keyframes host-strolls {
+  0%,
+  30% {
+    transform: none;
+  }
+
+  35%,
+  55% {
+    transform: translateX(-60%);
+  }
+
+  65%,
+  85% {
+    transform: translateX(60%);
+  }
+
+  90%,
+  100% {
+    transform: none;
+  }
+}
+
 .own-studio-teams > .speaking-host {
   grid-area: 1 / 2;
   padding-inline: 0.75rem;
@@ -3875,7 +3950,30 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
 .break-picture {
   position: relative;
+  overflow: hidden;
   aspect-ratio: var(--view-width) / var(--view-height);
+}
+
+/* Goes close to a guest during an interview (issue 198): BreakScene moves and enlarges it. */
+.break-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .break-camera {
+    transition: transform 2s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+}
+
+.break-name-band {
+  align-self: flex-start;
+  margin-inline: 2rem;
+}
+
+.break-name-band[data-end] {
+  align-self: flex-end;
 }
 
 .break-canvas {
@@ -4023,16 +4121,20 @@ button:is(.vote-choice, .vote-back):focus-visible {
     translate: -50% 0;
   }
 
-  /* To the right of the host, who stands at 29 % of the picture. */
+  /* Beside the host, who walks from guest to guest; BreakScene knows the side. */
   .break-bubble {
     position: absolute;
     top: 60%;
-    left: 33.5%;
-    max-width: 62%;
+    max-width: 44%;
     margin: 0;
     padding: 0.8cqw 1.4cqw;
     font-size: max(1.25rem, 2.5cqw);
     line-height: 1.1;
+  }
+
+  /* Above the name band. */
+  .break-scene[data-close-up] .break-bubble {
+    top: 56%;
   }
 
   /* Above the heads while everyone walks past. */
@@ -5032,6 +5134,49 @@ button:is(.vote-choice, .vote-back):focus-visible {
     :has(.footer-bar-start > :not(.studio-bar-controls:empty))
   ) {
   display: none;
+}
+
+/* The answers of all players before the result, uncovered one by one (issue 130). */
+.uncovered-answers {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.uncovered-answers[data-many] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.uncovered-answers-large {
+  flex: 1;
+  align-content: center;
+  gap: 1.2cqmin 2cqmin;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .uncovered-answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uncovered-answers[data-many] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .uncovered-answers:not(.uncovered-answers-large) {
+    font-size: 1.25rem;
+  }
+}
+
+/* Where the answer field will stand once the question is read. */
+.reading-hint {
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--gold);
+  background: var(--wall-strip);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-weight: 600;
 }
 
 /* The sign that asks the audience to applaud hangs above everything for a moment. */

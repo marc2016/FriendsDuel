@@ -11,6 +11,7 @@ import {
   playersIn,
   startEvening,
   watchOn,
+  showOnPhonesToo,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -120,6 +121,7 @@ test('three players and a main screen guess an outline: hints one by one, one tr
   await expectNoScrolling(carla)
   await shoot(carla, 'phone-guess')
   // The keyboard takes away the lower part of the screen: map and field stay in sight together.
+  await showOnPhonesToo(carla)
   await carla.setViewportSize({ width: 390, height: 370 })
   await carla.getByLabel('Antwort').scrollIntoViewIfNeeded()
   await expect(carla.getByTestId('country-map')).toBeInViewport({ ratio: 0.9 })

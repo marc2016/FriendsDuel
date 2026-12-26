@@ -11,14 +11,39 @@ import {
   useLatestFinalWhistle,
 } from '@/rounds/towerDefense/towerDefenseEffects'
 
+const MOST_FIELDS_IN_A_ROW = 3
+
+/**
+ * The fields of both teams with the breakthroughs and the explanations between them. On a tall wall
+ * these stand below the fields, which then fill it (issue 227), unless the fields of a team need two
+ * rows and with them the whole height.
+ */
 export function TowerDefenseSpectatorView({ content }: SpectatorViewProps) {
   const view = content as TowerDefenseView
   const whistle = useLatestFinalWhistle()
+  const below = (['RED', 'BLUE'] as const).every(
+    (team) => fieldsOf(view, team).length <= MOST_FIELDS_IN_A_ROW,
+  )
   return (
-    <div className="relative grid h-full w-full grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)_minmax(0,1fr)] gap-[1.6cqmin] p-[2cqmin]">
+    <div
+      className={cn(
+        'relative grid h-full w-full grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)_minmax(0,1fr)] gap-[1.6cqmin] p-[2cqmin]',
+        below && 'tall-wall:grid-cols-2 tall-wall:grid-rows-[minmax(0,1fr)_auto]',
+      )}
+    >
       <TeamSide view={view} team="RED" />
-      <div className="flex min-h-0 flex-col items-stretch gap-[1.6cqmin]">
-        <div className="panel-lit frame rounded-[1.4cqmin] p-[1.4cqmin] text-center">
+      <div
+        className={cn(
+          'flex min-h-0 flex-col items-stretch gap-[1.6cqmin]',
+          below && 'tall-wall:order-last tall-wall:col-span-2 tall-wall:flex-row',
+        )}
+      >
+        <div
+          className={cn(
+            'panel-lit frame rounded-[1.4cqmin] p-[1.4cqmin] text-center',
+            below && 'tall-wall:flex tall-wall:flex-1 tall-wall:flex-col tall-wall:justify-center',
+          )}
+        >
           <p className="text-round-label tracking-[0.2em] uppercase in-data-[look=animated]:tracking-normal">
             Durchbrüche
           </p>
@@ -28,7 +53,7 @@ export function TowerDefenseSpectatorView({ content }: SpectatorViewProps) {
             <span className="text-team-blue-soft">Blau</span>
           </p>
         </div>
-        <Legend view={view} />
+        <Legend view={view} below={below} />
       </div>
       <TeamSide view={view} team="BLUE" />
       {view.phase === 'finalWhistle' && (
@@ -46,10 +71,15 @@ export function TowerDefenseSpectatorView({ content }: SpectatorViewProps) {
   )
 }
 
-function Legend({ view }: { view: TowerDefenseView }) {
+function Legend({ view, below }: { view: TowerDefenseView; below: boolean }) {
   const icon = 'size-[5cqmin] shrink-0'
   return (
-    <ul className="panel flex flex-col gap-[1cqmin] rounded-[1.4cqmin] p-[1.2cqmin] text-round-caption">
+    <ul
+      className={cn(
+        'panel flex flex-col gap-[1cqmin] rounded-[1.4cqmin] p-[1.2cqmin] text-round-caption',
+        below && 'tall-wall:flex-2 tall-wall:justify-center tall-wall:text-round-detail',
+      )}
+    >
       <li className="flex items-center gap-[1cqmin]">
         <CannonIcon team="RED" className={icon} />
         <span>
@@ -72,8 +102,12 @@ function Legend({ view }: { view: TowerDefenseView }) {
   )
 }
 
+function fieldsOf(view: TowerDefenseView, team: Team) {
+  return view.fields.filter((field) => field.team === team)
+}
+
 function TeamSide({ view, team }: { view: TowerDefenseView; team: Team }) {
-  const fields = view.fields.filter((field) => field.team === team)
+  const fields = fieldsOf(view, team)
   const colours = coloursOf(view)
   if (fields.length === 0) {
     return (
@@ -111,7 +145,8 @@ function TeamSide({ view, team }: { view: TowerDefenseView; team: Team }) {
       </section>
     )
   }
-  const perRow = fields.length <= 3 ? fields.length : Math.ceil(fields.length / 2)
+  const perRow =
+    fields.length <= MOST_FIELDS_IN_A_ROW ? fields.length : Math.ceil(fields.length / 2)
   return (
     <section
       aria-label={`Team ${TEAM_NAMES[team]}`}

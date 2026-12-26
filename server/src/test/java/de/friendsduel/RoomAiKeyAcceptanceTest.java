@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import static de.friendsduel.BrowserConnection.skipViews;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.sun.net.httpserver.HttpServer;
@@ -72,7 +73,8 @@ class RoomAiKeyAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       tv.watchRoom(code);
-      anna.nextView();
+      skipViews(2, anna);
+      skipViews(1, ben);
       anna.addBot("QUIZ_ACE", null);
       assertThat(anna.nextRejection().get("message").asString())
           .isEqualTo("Für KI-Bots fehlt in diesem Raum noch ein KI-Schlüssel.");

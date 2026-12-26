@@ -42,8 +42,9 @@ class RoomLookAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       cleo.joinRoom(code, "Cleo", "RED");
       assertThat(tv.watchRoom(code).get("look").asString()).isEqualTo("pixel");
-      skipViews(2, anna);
-      skipViews(1, ben);
+      skipViews(3, anna);
+      skipViews(2, ben);
+      skipViews(1, cleo);
 
       anna.setRoomLook("animated");
 
@@ -62,7 +63,8 @@ class RoomLookAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       tv.watchRoom(code);
-      anna.nextView();
+      skipViews(2, anna);
+      skipViews(1, ben);
 
       ben.setRoomLook("animated");
 

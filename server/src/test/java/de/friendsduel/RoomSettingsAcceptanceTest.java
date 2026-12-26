@@ -265,7 +265,8 @@ class RoomSettingsAcceptanceTest {
       String code = anna.openRoom("Anna");
       marc.joinRoom(code, "Marc", "BLUE");
       tv.watchRoom(code);
-      anna.nextView();
+      skipViews(2, anna);
+      skipViews(1, marc);
 
       anna.handOverAdmin("Marc");
 
@@ -428,7 +429,8 @@ class RoomSettingsAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       tv.watchRoom(code);
-      anna.nextView();
+      skipViews(2, anna);
+      skipViews(1, ben);
 
       tv.closeOwnRoom();
       tv.handOverAdmin("Ben");

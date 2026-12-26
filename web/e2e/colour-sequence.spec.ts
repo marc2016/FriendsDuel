@@ -101,10 +101,12 @@ test('two phones repeat the growing sequence the TV shows, and the team of the l
 
   await startEvening(anna)
 
+  // Both fields are lit for half a second only, which the growing pauses of an `expect` can miss.
+  const lit = screen.waitForFunction(() => document.querySelector('[aria-label$=" leuchtet"]'))
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText('Folge · 2 Farben')).toBeVisible({ timeout: 15_000 })
   await expect(anna.getByRole('button', { name: 'Rot (Dreieck)' })).toBeVisible()
-  await expect(roundView.getByRole('img', { name: / leuchtet$/ })).toBeVisible()
+  await lit
   await shot(screen, 'tv-colour-sequence')
   const first = await sequenceOf(screen, 2)
   await expect(roundView.getByText('Jetzt nachtippen')).toBeVisible()

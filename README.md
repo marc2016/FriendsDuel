@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Einunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Zweiunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Insel-Duell, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -429,6 +429,22 @@ Rot steht links, Blau rechts, dazwischen ein verschneites Feld, so groß wie ein
 <p>
   <img src="docs/screenshots/snowball-fight/phone-aiming.png" alt="Handy beim Zielen: das Feld mit der Flugbahn, Steuerknüppel, Knopf zum Formen und drei Schneebälle" width="250">
   <img src="docs/screenshots/snowball-fight/phone-forming.png" alt="Handy beim Formen: Der neue Ball hat Größe 1 und wächst weiter" width="250">
+</p>
+
+### Insel-Duell
+
+Zwei Teams besiedeln dieselbe Insel aus Sechsecken. Wer zuerst 8 Siegpunkte hat, gewinnt.
+
+- Zwei Würfel bestimmen, welche Felder Holz, Lehm, Korn oder Stein liefern. Bei einem Pasch gibt es doppelt so viel.
+- Danach bauen beide Teams gleichzeitig: Wege, Dörfer und Burgen. Die längste Straße bringt Extrapunkte.
+- Jede Runde baut ein anderer für das Team, die übrigen zeigen ihm auf ihrem Gerät, wo sie bauen würden.
+- Drei gleiche Rohstoffe lassen sich gegen einen anderen tauschen. Bots spielen mit.
+
+![Insel-Duell auf dem Fernseher: die Insel mit Wegen und Dörfern beider Teams, daneben ihre Punkte und Vorräte](docs/screenshots/island-duel/tv-building.png)
+
+<p>
+  <img src="docs/screenshots/island-duel/phone-building.png" alt="Handy beim Bauen: die Insel mit leuchtenden Bauplätzen, darunter Vorrat und Knöpfe" width="250">
+  <img src="docs/screenshots/island-duel/phone-result.png" alt="Handy am Ende: Punkte, Dörfer, Burgen und Straßen beider Teams" width="250">
 </p>
 
 ### Gleiche Welle

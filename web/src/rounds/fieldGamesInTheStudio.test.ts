@@ -24,6 +24,7 @@ const FIELD_GAMES = [
   'timeline',
   'mapPin',
   'countryOutlines',
+  'islandDuel',
 ]
 
 describe('the games with a playing field or a picture in the studio', () => {

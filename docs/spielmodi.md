@@ -54,6 +54,7 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Alien-Alarm (#237)         | das ganze Feld mit Station, Lasern und Aliens                               | das ganze Feld klein, zum Verteidigen Steuerknüppel und Laser, zum Angreifen die Aliens      |
 | Sockenjagd (#279)          | der ganze Hof mit allen Socken und Fadenkreuzen                             | der Hof um das eigene Fadenkreuz, Steuerknüppel, Wurfknopf und Klammern; Antippen wirft auch |
 | Schneeballschlacht (#392)  | das ganze Feld mit beiden Teams, allen Bällen, Mauern und Ballons           | das ganze Feld klein: Ziehen und Loslassen wirft; Steuerknüppel, Formknopf, Bälle, Wurfart   |
+| Insel-Duell (#399)         | die ganze Insel, die Würfel und je Team Punkte und Vorrat                   | die Insel mit Bauplätzen zum Antippen, der Vorrat, Knöpfe zum Bauen und Tauschen             |
 | Gleiche Welle (#276)       | die Skala, der Hinweis und alle Zeiger, das Ziel erst am Ende               | die Skala mit Regler, für den Hinweisgeber das Ziel, für die Gegner zwei Knöpfe              |
 | Konfetti-Bombe (#273)      | nur die Rückseite mit Uhr, Lampen und Fehlern, nie die Vorderseite          | an der Bombe die Vorderseite mit Bedienung, bei allen anderen ihre Seiten der Anleitung      |
 | Pixel-Rennen (#277)        | die ganze Strecke mit allen Autos, Kisten und Fallen                        | der eigene Platz, das Extra und die Knöpfe zum Lenken, am PC die Strecke dazu                |

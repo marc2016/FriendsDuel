@@ -20,9 +20,9 @@ class MajorityCatalogAcceptanceTest {
     assertThat(catalog.packs())
         .extracting(MajorityPack::name, MajorityPack::selectableQuestions)
         .containsExactly(
-            tuple("Alltag & Zuhause", 147),
-            tuple("Essen, Trinken & Feiern", 145),
-            tuple("Freizeit, Sport & Unterwegs", 147),
-            tuple("Medien, Kindheit & Popkultur", 145));
+            tuple("Alltag & Zuhause", 190),
+            tuple("Essen, Trinken & Feiern", 192),
+            tuple("Freizeit, Sport & Unterwegs", 192),
+            tuple("Medien, Kindheit & Popkultur", 189));
   }
 }

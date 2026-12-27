@@ -38,7 +38,8 @@ class BluffMigrationRenumberingTest {
 
     assertThat(flyway.validateWithResult().validationSuccessful).isTrue();
     assertThat(
-            jdbc.sql("SELECT version FROM flyway_schema_history WHERE script LIKE '%bluff%'")
+            jdbc.sql(
+                    "SELECT version FROM flyway_schema_history WHERE script LIKE '%bluff_catalog%'")
                 .query(String.class)
                 .list())
         .containsExactlyInAnyOrder("36", "37");
@@ -59,7 +60,8 @@ class BluffMigrationRenumberingTest {
     assertThat(flyway.validateWithResult().validationSuccessful).isTrue();
     assertThat(
             JdbcClient.create(dataSource)
-                .sql("SELECT version FROM flyway_schema_history WHERE script LIKE '%bluff%'")
+                .sql(
+                    "SELECT version FROM flyway_schema_history WHERE script LIKE '%bluff_catalog%'")
                 .query(String.class)
                 .list())
         .containsExactlyInAnyOrder("36", "37");

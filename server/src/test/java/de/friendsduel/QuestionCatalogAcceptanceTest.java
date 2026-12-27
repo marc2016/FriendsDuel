@@ -20,18 +20,19 @@ class QuestionCatalogAcceptanceTest {
   @Autowired private QuestionCatalog catalog;
 
   @Test
-  void afterTheStartTheServerNamesThe8CategoriesOfTheStartQuestionsEachWithItsEnabledQuestions() {
+  void afterTheStartTheServerNamesThe9CategoriesOfTheStartQuestionsEachWithItsEnabledQuestions() {
     assertThat(catalog.categories())
         .extracting(CatalogCategory::name, CatalogCategory::selectableQuestions)
         .containsExactly(
-            tuple("Essen & Trinken", 50),
-            tuple("Feste & Feiern", 50),
-            tuple("Unterwegs & Urlaub", 49),
-            tuple("Zuhause & Familie", 50),
-            tuple("Freizeit & Sport", 50),
-            tuple("Arbeit & Schule", 50),
-            tuple("Alltag & Leute", 50),
-            tuple("IT & Nerdkram", 50));
+            tuple("Essen & Trinken", 65),
+            tuple("Feste & Feiern", 65),
+            tuple("Unterwegs & Urlaub", 64),
+            tuple("Zuhause & Familie", 65),
+            tuple("Freizeit & Sport", 65),
+            tuple("Arbeit & Schule", 65),
+            tuple("Alltag & Leute", 65),
+            tuple("IT & Nerdkram", 65),
+            tuple("Film, Musik & Medien", 51));
   }
 
   @Test
@@ -42,7 +43,7 @@ class QuestionCatalogAcceptanceTest {
     catalog.markAsked(asked);
 
     assertThat(picked).hasSize(2).allMatch(question -> question.category().equals("it"));
-    assertThat(catalog.pick(Optional.of("it"), 50, Set.of()))
+    assertThat(catalog.pick(Optional.of("it"), 65, Set.of()))
         .last()
         .extracting(CatalogQuestion::id)
         .isEqualTo(asked);

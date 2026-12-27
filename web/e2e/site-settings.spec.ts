@@ -21,7 +21,7 @@ async function testRoundSwitchOf(siteAdmin: Page) {
     .getByRole('region', { name: 'Spiele' })
     .getByRole('switch', { name: 'Testrunde' })
   await expect(testRound).toBeVisible()
-  if ((await testRound.getAttribute('aria-checked')) === 'true') {
+  if (await testRound.isChecked()) {
     await testRound.click()
   }
   await expect(testRound).not.toBeChecked()
@@ -100,7 +100,7 @@ test('with a language model set up and switched on, room admins bring in thinkin
   await model.getByRole('button', { name: 'Sprachmodell speichern' }).click()
   await expect(model).toContainText('Eingerichtet: klein bei http://localhost:9/v1')
   await expect(model.getByLabel('API-Schlüssel')).toHaveValue('')
-  if ((await thinkingBots.getAttribute('aria-checked')) !== 'true') await thinkingBots.click()
+  if (!(await thinkingBots.isChecked())) await thinkingBots.click()
   await expect(thinkingBots).toBeChecked()
   await expectNoHorizontalScrolling(siteAdmin)
   await expectTextContrastOfAtLeast4_5(siteAdmin)

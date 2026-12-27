@@ -187,7 +187,13 @@ class PostgresTabooCatalog implements TabooCatalog, ContentRules {
       Content read = json.readValue(content, Content.class);
       return Optional.of(
           new TabooCard(
-              id, pack, read.term(), read.variants(), read.forbidden(), read.difficulty()));
+              id,
+              pack,
+              read.term(),
+              read.variants(),
+              read.forbidden(),
+              read.termParts(),
+              read.difficulty()));
     } catch (DatabindException unreadable) {
       LOG.warn("Card {} could not be read", id, unreadable);
       return Optional.empty();
@@ -208,5 +214,6 @@ class PostgresTabooCatalog implements TabooCatalog, ContentRules {
       String term,
       @JsonSetter(nulls = Nulls.AS_EMPTY) List<String> variants,
       List<ForbiddenWord> forbidden,
+      @JsonSetter(nulls = Nulls.AS_EMPTY) List<String> termParts,
       String difficulty) {}
 }

@@ -58,7 +58,7 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
           "Einer erklärt seinem Team einen Begriff, ohne die verbotenen Wörter zu sagen. Die Wächter des anderen Teams buzzern bei jedem Verstoß. Jeder erratene Begriff bringt Punkte.",
           List.of(
               "Einer erklärt seinem Team einen Begriff.",
-              "Die verbotenen Wörter auf der Karte darf er dabei nicht sagen.",
+              "Die Wörter auf der Karte und Teile des Begriffs sind dabei verboten.",
               "Das andere Team passt auf und buzzert bei jedem Verstoß."),
           Lineup.TEAM_VS_TEAM,
           15);

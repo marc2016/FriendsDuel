@@ -59,6 +59,7 @@ class TabooPacksTest {
         node.get("term").asString(),
         strings(node.get("variants")),
         forbidden,
+        List.of(),
         node.get("difficulty").asString());
   }
 

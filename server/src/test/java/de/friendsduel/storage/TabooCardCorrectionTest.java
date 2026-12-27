@@ -10,7 +10,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 class TabooCardCorrectionTest {
 
-  private static final int CORRECTED_CARDS = 77;
+  private static final int CORRECTED_CARDS = 542;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final DriverManagerDataSource dataSource =
@@ -30,6 +30,11 @@ class TabooCardCorrectionTest {
 
     assertThat(contentOf("tab-al-0083")).contains("Flaschenöffner").contains("mittel");
     assertThat(contentOf("tab-al-0202")).contains("einschalten").doesNotContain("\"an\"");
+    assertThat(contentOf("tab-al-0004"))
+        .contains("\"term\": \"Staubsauger\"")
+        .contains("{\"word\": \"putzen\"")
+        .doesNotContain("{\"word\": \"Staub\"")
+        .contains("\"termParts\": [\"Staub\", \"saugen\"");
     assertThat(contentOf("tab-fr-0185")).contains("\"term\": \"Berghütte\"");
     assertThat(
             jdbc.sql(

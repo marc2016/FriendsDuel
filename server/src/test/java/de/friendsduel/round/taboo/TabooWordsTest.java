@@ -1,6 +1,7 @@
 package de.friendsduel.round.taboo;
 
 import static de.friendsduel.round.taboo.Cards.MEER;
+import static de.friendsduel.round.taboo.Cards.STAUBSAUGER;
 import static de.friendsduel.round.taboo.Cards.STRAND;
 import static de.friendsduel.round.taboo.Cards.ZAHNBUERSTE;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -29,6 +30,13 @@ class TabooWordsTest {
   @ValueSource(strings = {"Ostseestrände", "STRAND", "Strand-Korb"})
   void aHintWithTheTermOrAVariantIsRejectedWithoutNamingIt(String hint) {
     assertThat(TabooWords.problemWith(hint, STRAND)).contains("Dein Hinweis enthält den Begriff.");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"Es saugt", "Damit wird man Staub los", "Hausstaub"})
+  void aHintWithAPartOfTheTermIsRejectedThoughThePartIsNotOnTheCard(String hint) {
+    assertThat(TabooWords.problemWith(hint, STAUBSAUGER))
+        .contains("Dein Hinweis enthält einen Teil des Begriffs.");
   }
 
   @Test

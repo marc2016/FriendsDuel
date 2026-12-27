@@ -28,6 +28,23 @@ class TabooCardRulesTest {
   }
 
   @Test
+  void aCardSavedBeforeCardsHadPartsOfTheTermHasNone() {
+    assertThat(
+            new TabooCard("tab-fr-0001", "freizeit", "Strand", List.of(), FIVE, null, "leicht")
+                .termParts())
+        .isEmpty();
+  }
+
+  @Test
+  void aBlankPartOfTheTermIsInvalid() {
+    assertThat(
+            TabooCardRules.violationsOf(
+                new TabooCard(
+                    "tab-fr-0001", "freizeit", "Strand", List.of(), FIVE, List.of(" "), "leicht")))
+        .containsExactly("Ein Wort ist leer.");
+  }
+
+  @Test
   void anUnknownDifficultyIsInvalid() {
     assertThat(TabooCardRules.violationsOf(card("Strand", List.of(), FIVE, "extrem")))
         .containsExactly(
@@ -56,6 +73,7 @@ class TabooCardRulesTest {
 
   private static TabooCard card(
       String term, List<String> variants, List<ForbiddenWord> forbidden, String difficulty) {
-    return new TabooCard("tab-fr-0001", "freizeit", term, variants, forbidden, difficulty);
+    return new TabooCard(
+        "tab-fr-0001", "freizeit", term, variants, forbidden, List.of(), difficulty);
   }
 }

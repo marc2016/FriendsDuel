@@ -76,7 +76,8 @@ class PostgresContentStore implements ContentStore {
     },
     TIMELINE("timeline", "timeline_packs", "timeline_cards"),
     MAP_PIN("mapPin", "map_place_packs", "map_places"),
-    COUNTRY_OUTLINES("countryOutlines", "outline_packs", "outline_entries");
+    COUNTRY_OUTLINES("countryOutlines", "outline_packs", "outline_entries"),
+    QUIZ_CAKE("quizCake", "quiz_topics", "quiz_questions", "topic");
 
     private static final Map<String, Table> BY_GAME =
         Arrays.stream(values()).collect(Collectors.toMap(table -> table.game, Function.identity()));

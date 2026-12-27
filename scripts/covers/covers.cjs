@@ -35,6 +35,7 @@ const GAMES = {
   hideAndSeek: { base: "#0c1030", ray: "#161c4a", star: "#ffd23f" },
   alienAlarm: { base: "#0b0a1e", ray: "#17163a", star: "#3fdc7a" },
   snowballFight: { base: "#1c3f7a", ray: "#27539a", star: "#f4f0ff" },
+  cardGolf: { base: "#0f3a22", ray: "#164d2e", star: "#f4f0ff" },
   sockHunt: { base: "#123a5e", ray: "#1a4c78", star: "#ffd23f" },
   sameWavelength: { base: "#101044", ray: "#1a1a62", star: "#ff8a96" },
   confettiBomb: { base: "#24103a", ray: "#361a54", star: "#ff8a96" },
@@ -44,6 +45,7 @@ const GAMES = {
   timeline: { base: "#1c1206", ray: "#30200c", star: "#9ad8ff" },
   mapPin: { base: "#0e2a4a", ray: "#163c66", star: "#ffd23f" },
   countryOutlines: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
+  quizCake: { base: "#2a0f3a", ray: "#3e1a54", star: "#ffd23f" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 

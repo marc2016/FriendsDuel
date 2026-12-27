@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Einunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 571 Umfragen, 765 Mehrheitsfragen, 1.052 Schätzfragen, 631 Wortpaare, 1.385 Begriffe, 923 Zeichenbegriffe, 582 Sätze für die Stille Post, 10.514 Antworten für Stadt, Land, Fluss, 1.582 Tabu-Karten, 659 Bluff-Fragen, 816 Bilder, 413 Skalen für Gleiche Welle, 834 Ereignisse für den Zeitstrahl, 993 Orte für die Deutschlandkarte, 320 Umrisse von Ländern, Staaten, Kantonen und Inseln, 159 eigene Filmplakate und 1.013 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Dreiunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Quiztorte, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Kartengolf, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 571 Umfragen, 765 Mehrheitsfragen, 1.052 Schätzfragen, 631 Wortpaare, 1.385 Begriffe, 923 Zeichenbegriffe, 582 Sätze für die Stille Post, 10.514 Antworten für Stadt, Land, Fluss, 1.582 Tabu-Karten, 659 Bluff-Fragen, 816 Bilder, 413 Skalen für Gleiche Welle, 834 Ereignisse für den Zeitstrahl, 993 Orte für die Deutschlandkarte, 320 Umrisse von Ländern, Staaten, Kantonen und Inseln, 159 eigene Filmplakate und 1.013 Lieder fürs Musikquiz, auf Deutsch und geprüft. Dazu 1.092 Quizfragen in 17 Themen für die Quiztorte. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -351,6 +351,23 @@ Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Baue
   <img src="docs/screenshots/hide-and-seek/game/phone-seeking.png" alt="Handy beim Suchen: der Lichtkegel der Taschenlampe und der Knopf Erwischt!" width="250">
 </p>
 
+### Quiztorte
+
+Ein Quiz mit Themen, die ihr euch aussucht: Star Trek, Star Wars, Stargate, Technik & Computer, Weltraum, Videospiele, Filme und zehn weitere. Für richtige Antworten sammelt jedes Team Tortenstücke, eines je Thema.
+
+- Die Spieler stimmen vorher am Handy über die Themen ab, oder der Raum-Admin legt drei bis sechs fest.
+- Reihum wählt einer aus dem Team am Zug ein Thema. Alle antworten gleichzeitig, im Team zählt die Mehrheit.
+- Liegt das Team am Zug falsch und das andere richtig, geht das Tortenstück an das andere Team.
+- Eine volle Torte beendet das Spiel früher und bringt Extrapunkte.
+
+![Quiztorte auf dem Fernseher: die Frage mit vier Antworten, links und rechts die Torten der beiden Teams](docs/screenshots/quiz-cake/tv-question.png)
+
+<p>
+  <img src="docs/screenshots/quiz-cake/phone-vote.png" alt="Handy bei der Abstimmung: alle Themen als Knöpfe mit der Zahl der Stimmen" width="250">
+  <img src="docs/screenshots/quiz-cake/phone-choose.png" alt="Handy am Zug: beide Torten und die Themen, die der eigenen noch fehlen" width="250">
+  <img src="docs/screenshots/quiz-cake/phone-question.png" alt="Handy bei einer Frage: vier Antworten zum Antippen" width="250">
+</p>
+
 ### Zeitstrahl
 
 Was war zuerst da, die SMS oder Toy Story? Die Teams ordnen abwechselnd Karten mit Erfindungen, Filmen, Liedern, Sport und mehr auf einem gemeinsamen Zeitstrahl ein.
@@ -429,6 +446,22 @@ Rot steht links, Blau rechts, dazwischen ein verschneites Feld, so groß wie ein
 <p>
   <img src="docs/screenshots/snowball-fight/phone-aiming.png" alt="Handy beim Zielen: das Feld mit der Flugbahn, Steuerknüppel, Knopf zum Formen und drei Schneebälle" width="250">
   <img src="docs/screenshots/snowball-fight/phone-forming.png" alt="Handy beim Formen: Der neue Ball hat Größe 1 und wächst weiter" width="250">
+</p>
+
+### Kartengolf
+
+Golf auf Feldern, mit Fairway, Rough, Bunker und Grün. Jede Karte ist ein Schlag, und fünf Karten müssen eine Weile reichen.
+
+- Karte wählen, Feld antippen: Die Zahl sagt, wie weit der Ball fliegt, gerade oder schräg.
+- Aus dem Rough fliegt er ein Feld weniger, aus dem Bunker nur halb so weit. Auf dem Grün darf man auch kürzer spielen.
+- Neue Karten gibt es erst, wenn alle fünf gespielt sind. Der Rest geht mit zum nächsten Loch.
+- Alle spielen gleichzeitig. Das Loch gewinnt das Team, das im Schnitt weniger Schläge braucht. Bots spielen mit.
+
+![Kartengolf auf dem Fernseher: die Bahn mit allen Bällen, daneben Schläge und übrige Karten jedes Spielers](docs/screenshots/card-golf/tv-playing.png)
+
+<p>
+  <img src="docs/screenshots/card-golf/phone-choosing.png" alt="Handy: die Bahn mit den Feldern, die das Eisen erreicht, und die fünf eigenen Karten" width="250">
+  <img src="docs/screenshots/card-golf/phone-result.png" alt="Handy nach dem Loch: wer wie viele Schläge brauchte und wer die Punkte bekommt" width="250">
 </p>
 
 ### Gleiche Welle

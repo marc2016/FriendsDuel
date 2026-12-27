@@ -73,14 +73,16 @@ export function GameLibraryPage({
           className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
         >
           {found.map(({ roundType, soloPlay }) => (
-            <li key={roundType.id} className="grid">
+            <li key={roundType.id} className="grid grid-cols-1">
               <LibraryLink
                 href={addressOfGame(roundType.id)}
                 onGo={onGo}
                 className="flex flex-col gap-2 rounded-lg border bg-card p-2 text-card-foreground outline-none hover:border-primary focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <GameCover roundType={roundType.id} name={roundType.name} form="card" decorative />
-                <span className="font-display text-lg leading-tight">{roundType.name}</span>
+                <span className="font-display text-lg leading-tight wrap-break-word hyphens-auto">
+                  {roundType.name}
+                </span>
                 <LevelBadge level={roundType.level} />
                 <span className="text-sm text-muted-foreground">{factsLine(roundType)}</span>
                 <span className="mt-auto text-sm text-gold">{SOLO_PLAY[soloPlay]}</span>

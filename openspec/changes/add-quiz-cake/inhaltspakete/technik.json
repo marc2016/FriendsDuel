@@ -1,0 +1,965 @@
+{
+  "pack": "technik",
+  "name": "Technik & Computer",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-te-0001",
+      "question": "Wofür steht „WWW“?",
+      "answer": "World Wide Web",
+      "wrong": [
+        "World Wild Web",
+        "Wide World Wire",
+        "Web Without Wires"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0002",
+      "question": "Welche Firma baut das iPhone?",
+      "answer": "Apple",
+      "wrong": [
+        "Samsung",
+        "Google",
+        "Sony"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0003",
+      "question": "Wie heißt der bekannteste Mitgründer von Microsoft?",
+      "answer": "Bill Gates",
+      "wrong": [
+        "Steve Jobs",
+        "Jeff Bezos",
+        "Elon Musk"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0004",
+      "question": "Wie heißt die Taste zum Abbrechen links oben auf der Tastatur?",
+      "answer": "Esc",
+      "wrong": [
+        "Alt",
+        "Tab",
+        "Enter"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0005",
+      "question": "Mit welcher Tastenkombination kopiert man in Windows?",
+      "answer": "Strg + C",
+      "wrong": [
+        "Strg + V",
+        "Strg + X",
+        "Strg + Z"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0006",
+      "question": "Mit welcher Tastenkombination macht man etwas rückgängig?",
+      "answer": "Strg + Z",
+      "wrong": [
+        "Strg + S",
+        "Strg + P",
+        "Strg + A"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0007",
+      "question": "Aus welchen zwei Ziffern besteht das Binärsystem?",
+      "answer": "0 und 1",
+      "wrong": [
+        "1 und 2",
+        "0 und 9",
+        "1 und 10"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0008",
+      "question": "Wie viele Bit hat ein Byte?",
+      "answer": "8",
+      "wrong": [
+        "4",
+        "10",
+        "16"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0009",
+      "question": "Was misst man in Volt?",
+      "answer": "Elektrische Spannung",
+      "wrong": [
+        "Lautstärke",
+        "Gewicht",
+        "Temperatur"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0010",
+      "question": "Was misst man in Watt?",
+      "answer": "Leistung",
+      "wrong": [
+        "Spannung",
+        "Geschwindigkeit",
+        "Helligkeit"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0011",
+      "question": "Welches Gerät wandelt Sonnenlicht in Strom um?",
+      "answer": "Solarzelle",
+      "wrong": [
+        "Transformator",
+        "Generator",
+        "Batterie"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0012",
+      "question": "Welches Tier ist das Maskottchen von Linux?",
+      "answer": "Pinguin",
+      "wrong": [
+        "Fuchs",
+        "Elefant",
+        "Löwe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0013",
+      "question": "Wofür steht USB am Ende: Universal Serial …?",
+      "answer": "Bus",
+      "wrong": [
+        "Box",
+        "Board",
+        "Bit"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0014",
+      "question": "Womit verbinden sich kabellose Kopfhörer mit dem Handy?",
+      "answer": "Bluetooth",
+      "wrong": [
+        "GPS",
+        "Infrarot",
+        "DVB-T"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0015",
+      "question": "Welches System hilft dem Navi, den Standort zu finden?",
+      "answer": "GPS",
+      "wrong": [
+        "USB",
+        "HDMI",
+        "LTE"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0016",
+      "question": "Welches Betriebssystem stammt von Google?",
+      "answer": "Android",
+      "wrong": [
+        "iOS",
+        "Windows",
+        "macOS"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0017",
+      "question": "Welche Firma entwickelte den Walkman?",
+      "answer": "Sony",
+      "wrong": [
+        "Philips",
+        "Grundig",
+        "Nokia"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0018",
+      "question": "Wie nennt man unerwünschte Werbe-E-Mails?",
+      "answer": "Spam",
+      "wrong": [
+        "Ham",
+        "Cookie",
+        "Link"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0019",
+      "question": "Wie heißt die Suchmaschine mit bunten Buchstaben im Logo?",
+      "answer": "Google",
+      "wrong": [
+        "DuckDuckGo",
+        "Ecosia",
+        "Yahoo"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0020",
+      "question": "Was ist ein QR-Code?",
+      "answer": "Ein quadratisches Muster zum Scannen",
+      "wrong": [
+        "Eine Programmiersprache",
+        "Ein Passwort",
+        "Ein Funkstandard"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-te-0021",
+      "question": "Was bedeutet „CPU“ auf Deutsch?",
+      "answer": "Hauptprozessor",
+      "wrong": [
+        "Arbeitsspeicher",
+        "Grafikkarte",
+        "Netzteil"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0022",
+      "question": "Welcher Speicher verliert ohne Strom seinen Inhalt?",
+      "answer": "RAM",
+      "wrong": [
+        "SSD",
+        "DVD",
+        "USB-Stick"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0023",
+      "question": "Wer erfand das World Wide Web?",
+      "answer": "Tim Berners-Lee",
+      "wrong": [
+        "Bill Gates",
+        "Steve Wozniak",
+        "Alan Turing"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0024",
+      "question": "An welchem Forschungszentrum entstand das World Wide Web?",
+      "answer": "CERN",
+      "wrong": [
+        "NASA",
+        "DESY",
+        "MIT"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0025",
+      "question": "Wer baute 1941 den Z3, einen der ersten Computer?",
+      "answer": "Konrad Zuse",
+      "wrong": [
+        "Alan Turing",
+        "Charles Babbage",
+        "John von Neumann"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0026",
+      "question": "Wer gilt als erste Programmiererin der Welt?",
+      "answer": "Ada Lovelace",
+      "wrong": [
+        "Grace Hopper",
+        "Marie Curie",
+        "Margaret Hamilton"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0027",
+      "question": "Nach welchem König ist Bluetooth benannt?",
+      "answer": "Harald Blauzahn",
+      "wrong": [
+        "Erik der Rote",
+        "Karl der Große",
+        "Knut der Große"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0028",
+      "question": "Wer entwickelte den Kern von Linux?",
+      "answer": "Linus Torvalds",
+      "wrong": [
+        "Richard Stallman",
+        "Steve Wozniak",
+        "Dennis Ritchie"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0029",
+      "question": "Wer gründete mit Steve Jobs die Firma Apple?",
+      "answer": "Steve Wozniak",
+      "wrong": [
+        "Bill Gates",
+        "Paul Allen",
+        "Tim Cook"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0030",
+      "question": "Wie hieß der beliebte Heimcomputer von 1982 mit Spitznamen „Brotkasten“?",
+      "answer": "Commodore 64",
+      "wrong": [
+        "Amiga 500",
+        "Atari ST",
+        "Schneider CPC"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0031",
+      "question": "Wofür steht die 64 beim Commodore 64?",
+      "answer": "64 Kilobyte Speicher",
+      "wrong": [
+        "64 Farben",
+        "64 Tasten",
+        "64 Spiele"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0032",
+      "question": "Welches winzige Bauteil schaltet Strom und machte moderne Computer möglich?",
+      "answer": "Transistor",
+      "wrong": [
+        "Kondensator",
+        "Widerstand",
+        "Spule"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0033",
+      "question": "In welcher Einheit misst man elektrischen Widerstand?",
+      "answer": "Ohm",
+      "wrong": [
+        "Ampere",
+        "Volt",
+        "Farad"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0034",
+      "question": "In welcher Einheit misst man die Stromstärke?",
+      "answer": "Ampere",
+      "wrong": [
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0035",
+      "question": "Was macht ein Transformator?",
+      "answer": "Er ändert die Spannung",
+      "wrong": [
+        "Er speichert Strom",
+        "Er misst Strom",
+        "Er erzeugt Licht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0036",
+      "question": "Wie viele Kilobyte sind ein Megabyte im Dezimalsystem?",
+      "answer": "1.000",
+      "wrong": [
+        "100",
+        "10.000",
+        "500"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0037",
+      "question": "Welche Farben mischt ein Bildschirm?",
+      "answer": "Rot, Grün, Blau",
+      "wrong": [
+        "Rot, Gelb, Blau",
+        "Cyan, Magenta, Gelb",
+        "Schwarz, Weiß, Grau"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0038",
+      "question": "Welche vier Farben nutzt ein üblicher Farbdrucker?",
+      "answer": "Cyan, Magenta, Gelb, Schwarz",
+      "wrong": [
+        "Rot, Grün, Blau, Weiß",
+        "Rot, Gelb, Blau, Schwarz",
+        "Orange, Grün, Blau, Schwarz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0039",
+      "question": "Wofür steht die Abkürzung „LED“ auf Deutsch?",
+      "answer": "Leuchtdiode",
+      "wrong": [
+        "Leitungsdraht",
+        "Lichtbogen",
+        "Ladegerät"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0040",
+      "question": "Was bedeutet „Open Source“?",
+      "answer": "Der Quelltext ist offen einsehbar",
+      "wrong": [
+        "Die Software kostet viel",
+        "Das Programm läuft nur online",
+        "Der Computer hat kein Gehäuse"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0041",
+      "question": "Welche Programmiersprache ist nach einer Komikergruppe benannt?",
+      "answer": "Python",
+      "wrong": [
+        "Java",
+        "Ruby",
+        "Pascal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0042",
+      "question": "Welche Programmiersprache heißt wie ein Edelstein?",
+      "answer": "Ruby",
+      "wrong": [
+        "Swift",
+        "Go",
+        "Rust"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0043",
+      "question": "Welche Firma brachte 1994 die erste PlayStation heraus?",
+      "answer": "Sony",
+      "wrong": [
+        "Sega",
+        "Nintendo",
+        "Microsoft"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0044",
+      "question": "Was macht ein Router zu Hause?",
+      "answer": "Er verbindet Geräte mit dem Internet",
+      "wrong": [
+        "Er druckt Fotos",
+        "Er kühlt den Computer",
+        "Er lädt Akkus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0045",
+      "question": "Welcher Antrieb steckt im Elektroauto?",
+      "answer": "Elektromotor",
+      "wrong": [
+        "Dieselmotor",
+        "Zweitakter",
+        "Dampfmaschine"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0046",
+      "question": "Was gewinnt ein E-Auto beim Bremsen zurück?",
+      "answer": "Strom",
+      "wrong": [
+        "Wasser",
+        "Benzin",
+        "Luftdruck"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0047",
+      "question": "Was macht ein Katalysator im Auto?",
+      "answer": "Er reinigt Abgase",
+      "wrong": [
+        "Er kühlt den Motor",
+        "Er lädt die Batterie",
+        "Er dämpft Stöße"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0048",
+      "question": "Wer baute 1886 das erste Automobil mit Patent?",
+      "answer": "Carl Benz",
+      "wrong": [
+        "Henry Ford",
+        "Rudolf Diesel",
+        "Ferdinand Porsche"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0049",
+      "question": "Wer erfand den Buchdruck mit beweglichen Lettern in Europa?",
+      "answer": "Johannes Gutenberg",
+      "wrong": [
+        "Leonardo da Vinci",
+        "Benjamin Franklin",
+        "Adam Ries"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0050",
+      "question": "Welches 3D-Druck-Verfahren schmilzt Kunststoff-Fäden?",
+      "answer": "FDM",
+      "wrong": [
+        "SLA",
+        "CNC",
+        "LCD"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0051",
+      "question": "Wie nennt man das Kunststoffmaterial auf der Spule beim 3D-Druck?",
+      "answer": "Filament",
+      "wrong": [
+        "Granulat",
+        "Harz",
+        "Toner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0052",
+      "question": "Was ist ein Raspberry Pi?",
+      "answer": "Ein kleiner Einplatinencomputer",
+      "wrong": [
+        "Ein Kuchenautomat",
+        "Ein Virenscanner",
+        "Ein Musikdienst"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0053",
+      "question": "Welche Taste schreibt dauerhaft Großbuchstaben?",
+      "answer": "Feststelltaste",
+      "wrong": [
+        "Umschalttaste",
+        "Tabulator",
+        "Einfügen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0054",
+      "question": "Wie heißt der sprechende Dienst von Amazon?",
+      "answer": "Alexa",
+      "wrong": [
+        "Siri",
+        "Cortana",
+        "Bixby"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0055",
+      "question": "Wie heißt der Sprachassistent von Apple?",
+      "answer": "Siri",
+      "wrong": [
+        "Alexa",
+        "Cortana",
+        "Jarvis"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0056",
+      "question": "Woraus bestehen die meisten Computerchips?",
+      "answer": "Silizium",
+      "wrong": [
+        "Kupfer",
+        "Gold",
+        "Graphit"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0057",
+      "question": "Welcher Akkutyp steckt in fast allen Smartphones?",
+      "answer": "Lithium-Ionen",
+      "wrong": [
+        "Blei-Säure",
+        "Nickel-Cadmium",
+        "Zink-Kohle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0058",
+      "question": "Wofür steht „PDF“ am Anfang: Portable …?",
+      "answer": "Document Format",
+      "wrong": [
+        "Data File",
+        "Digital Folder",
+        "Design Font"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0059",
+      "question": "Was endet auf „.exe“?",
+      "answer": "Ein Windows-Programm",
+      "wrong": [
+        "Ein Bild",
+        "Ein Lied",
+        "Eine Tabelle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0060",
+      "question": "Welches Kabel überträgt Bild und Ton zum Fernseher?",
+      "answer": "HDMI",
+      "wrong": [
+        "Ethernet",
+        "SATA",
+        "Klinke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-te-0061",
+      "question": "Was war der „Bug“, den Forscher 1947 in einem Relaisrechner fanden?",
+      "answer": "Eine Motte",
+      "wrong": [
+        "Eine Spinne",
+        "Ein Käfer",
+        "Eine Ameise"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0062",
+      "question": "Welche Pionierin prägte die Programmiersprache COBOL?",
+      "answer": "Grace Hopper",
+      "wrong": [
+        "Ada Lovelace",
+        "Hedy Lamarr",
+        "Radia Perlman"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0063",
+      "question": "Wie hieß das erste Netz, aus dem das Internet hervorging?",
+      "answer": "ARPANET",
+      "wrong": [
+        "BTX",
+        "Usenet",
+        "Telnet"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0064",
+      "question": "Welche zwei Buchstaben kamen 1969 über das ARPANET an, bevor es abstürzte?",
+      "answer": "LO",
+      "wrong": [
+        "HI",
+        "OK",
+        "GO"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0065",
+      "question": "Welches Zeichen wählte Ray Tomlinson für E-Mail-Adressen?",
+      "answer": "@",
+      "wrong": [
+        "#",
+        "&",
+        "%"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0066",
+      "question": "Wie viele Zeichen kann ein normaler ASCII-Zeichensatz mit 7 Bit darstellen?",
+      "answer": "128",
+      "wrong": [
+        "256",
+        "64",
+        "100"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0067",
+      "question": "Welche Dezimalzahl ist binär 1010?",
+      "answer": "10",
+      "wrong": [
+        "8",
+        "12",
+        "5"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0068",
+      "question": "Welche Dezimalzahl ist hexadezimal FF?",
+      "answer": "255",
+      "wrong": [
+        "256",
+        "100",
+        "155"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0069",
+      "question": "Welcher Port ist üblich für HTTPS?",
+      "answer": "443",
+      "wrong": [
+        "80",
+        "22",
+        "21"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0070",
+      "question": "Wie lautet die Adresse des eigenen Rechners im Netz, „localhost“?",
+      "answer": "127.0.0.1",
+      "wrong": [
+        "192.168.0.1",
+        "255.255.255.0",
+        "8.8.8.8"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0071",
+      "question": "Was bedeutet der Fehler 404 im Web?",
+      "answer": "Seite nicht gefunden",
+      "wrong": [
+        "Kein Zugriff",
+        "Serverfehler",
+        "Zeit abgelaufen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0072",
+      "question": "Welche Antwort gibt ein Webserver laut Aprilscherz mit Code 418?",
+      "answer": "Ich bin eine Teekanne",
+      "wrong": [
+        "Ich habe Hunger",
+        "Ich schlafe gerade",
+        "Ich bin ein Toaster"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0073",
+      "question": "Was verdoppelt sich laut dem Mooreschen Gesetz regelmäßig?",
+      "answer": "Die Zahl der Transistoren",
+      "wrong": [
+        "Der Stromverbrauch",
+        "Der Preis",
+        "Die Zahl der Nutzer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0074",
+      "question": "Wer entwickelte die Programmiersprache Java?",
+      "answer": "James Gosling",
+      "wrong": [
+        "Guido van Rossum",
+        "Bjarne Stroustrup",
+        "Dennis Ritchie"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0075",
+      "question": "Wer entwickelte die Programmiersprache Python?",
+      "answer": "Guido van Rossum",
+      "wrong": [
+        "James Gosling",
+        "Larry Wall",
+        "Ken Thompson"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0076",
+      "question": "Wer entwickelte C++?",
+      "answer": "Bjarne Stroustrup",
+      "wrong": [
+        "Dennis Ritchie",
+        "James Gosling",
+        "Brian Kernighan"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0077",
+      "question": "Wie heißt das Verfahren, mit dem Git Änderungen zweier Zweige zusammenführt?",
+      "answer": "Merge",
+      "wrong": [
+        "Push",
+        "Clone",
+        "Fetch"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0078",
+      "question": "Wer schrieb Git?",
+      "answer": "Linus Torvalds",
+      "wrong": [
+        "Tim Berners-Lee",
+        "Mark Zuckerberg",
+        "Larry Page"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0079",
+      "question": "Welche Datenstruktur arbeitet nach „zuletzt rein, zuerst raus“?",
+      "answer": "Stapel",
+      "wrong": [
+        "Warteschlange",
+        "Baum",
+        "Tabelle"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0080",
+      "question": "Welches deutsche Institut entwickelte MP3 maßgeblich mit?",
+      "answer": "Fraunhofer",
+      "wrong": [
+        "Max Planck",
+        "Helmholtz",
+        "Leibniz"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0081",
+      "question": "Wie heißt der Effekt, der Solarzellen Strom liefern lässt?",
+      "answer": "Photovoltaischer Effekt",
+      "wrong": [
+        "Dopplereffekt",
+        "Treibhauseffekt",
+        "Venturi-Effekt"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0082",
+      "question": "Wie nennt man in Deutschland den schaltenden Schutz gegen Fehlerströme?",
+      "answer": "FI-Schutzschalter",
+      "wrong": [
+        "Dimmer",
+        "Trafo",
+        "Klemme"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0083",
+      "question": "Welche Frequenz hat das Stromnetz in Europa?",
+      "answer": "50 Hertz",
+      "wrong": [
+        "60 Hertz",
+        "100 Hertz",
+        "230 Hertz"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0084",
+      "question": "Welche Schauspielerin erfand ein Frequenzsprungverfahren mit?",
+      "answer": "Hedy Lamarr",
+      "wrong": [
+        "Marlene Dietrich",
+        "Greta Garbo",
+        "Audrey Hepburn"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0085",
+      "question": "Welches Bauteil macht aus Wechselstrom Gleichstrom?",
+      "answer": "Gleichrichter",
+      "wrong": [
+        "Wechselrichter",
+        "Verstärker",
+        "Oszillator"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0086",
+      "question": "Welche Firma entwickelte die erste Digitalkamera als Prototyp?",
+      "answer": "Kodak",
+      "wrong": [
+        "Canon",
+        "Nikon",
+        "Polaroid"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-te-0087",
+      "question": "Was unterscheidet eine SSD von einer klassischen Festplatte?",
+      "answer": "Sie hat keine beweglichen Teile",
+      "wrong": [
+        "Sie speichert nur mit Strom",
+        "Sie nutzt ein Magnetband",
+        "Sie schreibt mit einem Laser"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

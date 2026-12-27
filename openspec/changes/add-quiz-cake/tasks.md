@@ -19,7 +19,7 @@
 ## 4. Das Spiel in der Spielesammlung finden und pflegen
 
 - [x] 4.1 Cover, Icon, Kurzbeschreibung, Beispiel und Einstellungen.
-- [ ] 4.2 Der Moderator sagt das Spiel an.
+- [ ] 4.2 Der Moderator sagt das Spiel an (Aufnahme offen, #413).
 - [x] 4.3 Der Super-Admin bearbeitet die Fragen unter „Inhalte“, Spieler melden falsche. Prüfbar an `SiteAdminContentAcceptanceTest` und `ReportableEntriesAcceptanceTest`.
 
 ## 5. Einen Abend lang damit spielen

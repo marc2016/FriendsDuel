@@ -37,6 +37,7 @@ import { sockHunt } from '@/rounds/sockHunt/sockHunt'
 import { sameWavelength } from '@/rounds/sameWavelength/sameWavelength'
 import { pixelRace } from '@/rounds/pixelRace/pixelRace'
 import { museumNight } from '@/rounds/museumNight/museumNight'
+import { cardGolf } from '@/rounds/cardGolf/cardGolf'
 import { mapPin } from '@/rounds/mapPin/mapPin'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 import { countryOutlines } from '@/rounds/countryOutlines/countryOutlines'
@@ -218,6 +219,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   alienAlarm,
   sockHunt,
   snowballFight,
+  cardGolf,
   sameWavelength,
   confettiBomb,
   pixelRace,

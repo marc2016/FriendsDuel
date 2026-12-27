@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Einunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Zweiunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Kartengolf, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -429,6 +429,22 @@ Rot steht links, Blau rechts, dazwischen ein verschneites Feld, so groß wie ein
 <p>
   <img src="docs/screenshots/snowball-fight/phone-aiming.png" alt="Handy beim Zielen: das Feld mit der Flugbahn, Steuerknüppel, Knopf zum Formen und drei Schneebälle" width="250">
   <img src="docs/screenshots/snowball-fight/phone-forming.png" alt="Handy beim Formen: Der neue Ball hat Größe 1 und wächst weiter" width="250">
+</p>
+
+### Kartengolf
+
+Golf auf Feldern, mit Fairway, Rough, Bunker und Grün. Jede Karte ist ein Schlag, und fünf Karten müssen eine Weile reichen.
+
+- Karte wählen, Feld antippen: Die Zahl sagt, wie weit der Ball fliegt, gerade oder schräg.
+- Aus dem Rough fliegt er ein Feld weniger, aus dem Bunker nur halb so weit. Auf dem Grün darf man auch kürzer spielen.
+- Neue Karten gibt es erst, wenn alle fünf gespielt sind. Der Rest geht mit zum nächsten Loch.
+- Alle spielen gleichzeitig. Das Loch gewinnt das Team, das im Schnitt weniger Schläge braucht. Bots spielen mit.
+
+![Kartengolf auf dem Fernseher: die Bahn mit allen Bällen, daneben Schläge und übrige Karten jedes Spielers](docs/screenshots/card-golf/tv-playing.png)
+
+<p>
+  <img src="docs/screenshots/card-golf/phone-choosing.png" alt="Handy: die Bahn mit den Feldern, die das Eisen erreicht, und die fünf eigenen Karten" width="250">
+  <img src="docs/screenshots/card-golf/phone-result.png" alt="Handy nach dem Loch: wer wie viele Schläge brauchte und wer die Punkte bekommt" width="250">
 </p>
 
 ### Gleiche Welle

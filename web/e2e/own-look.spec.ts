@@ -71,6 +71,9 @@ for (const viewport of SIZES) {
       await page.goto(address)
       await expect(page.getByRole('heading').first()).toBeVisible()
       await lookOf(page).toHaveAttribute('data-look', 'animated')
+      if (address === '/spiele') {
+        await expect(page.getByRole('list', { name: 'Spiele' })).toBeVisible()
+      }
       await settled(page)
 
       await expectNoHorizontalScrolling(page)

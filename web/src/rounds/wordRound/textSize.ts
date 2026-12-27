@@ -1,5 +1,7 @@
 const MOST_PLAYERS_IN_LARGE_TEXT = 4
 const MOST_CATEGORIES_IN_LARGE_TEXT = 5
+const LONGEST_LIST_OF_ANSWERS = 45
+const LONGEST_SINGLE_ANSWER = 25
 
 export function textSizeFor(players: number) {
   return players > MOST_PLAYERS_IN_LARGE_TEXT ? 'text-round-caption' : 'text-round-tile'
@@ -31,6 +33,13 @@ export function categorySizeFor(players: number) {
   return players > MOST_PLAYERS_IN_LARGE_TEXT ? undefined : 'wide-wall:text-[0.8em]'
 }
 
+/** The likely answers that fit on two lines together; an answer too long for its place is left out. */
 export function likelyAnswersShownFor(players: number, likely: string[]) {
-  return players > MOST_PLAYERS_IN_LARGE_TEXT ? likely.slice(0, 1) : likely
+  if (players > MOST_PLAYERS_IN_LARGE_TEXT) {
+    return likely.filter((answer) => answer.length <= LONGEST_SINGLE_ANSWER).slice(0, 1)
+  }
+  return likely.reduce<string[]>((shown, answer) => {
+    const more = [...shown, answer]
+    return more.join(', ').length <= LONGEST_LIST_OF_ANSWERS ? more : shown
+  }, [])
 }

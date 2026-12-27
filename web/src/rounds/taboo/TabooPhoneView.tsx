@@ -1,4 +1,5 @@
 import type { TabooView } from '@/generated/messages'
+import { cn } from '@/lib/utils'
 import { useWideScreen } from '@/lib/useWideScreen'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { CardFace } from '@/rounds/taboo/CardFace'
@@ -52,12 +53,15 @@ export function TabooPhoneView({ content, allowedActions, act, problem }: PhoneV
             </p>
           )}
           {view.explaining === 'TYPED' && (
-            <Lines lines={view.lines} className={IN_A_ROW_ON_LARGE_SCREENS} />
+            <Lines
+              lines={view.lines}
+              className={cn(view.card && 'few-on-tight-phones', IN_A_ROW_ON_LARGE_SCREENS)}
+            />
           )}
           <DoneCards
             label="Erledigte Karten"
             cards={view.doneCards}
-            className={IN_A_ROW_ON_LARGE_SCREENS}
+            className={cn('last-on-tight-phones', IN_A_ROW_ON_LARGE_SCREENS)}
           />
         </>
       )}

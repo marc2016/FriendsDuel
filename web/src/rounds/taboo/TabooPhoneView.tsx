@@ -44,7 +44,7 @@ export function TabooPhoneView({ content, allowedActions, act, problem }: PhoneV
           )}
           {view.card && <CardFace card={view.card} />}
           {controls}
-          {view.role === 'GUARDIAN' && <p>Fällt ein verbotenes Wort? Dann buzzern!</p>}
+          {view.role === 'GUARDIAN' && <p>Verbotenes Wort oder Teil des Begriffs? Dann buzzern!</p>}
           {view.role === 'GUESSER' && (
             <p>
               {view.explaining === 'TYPED'

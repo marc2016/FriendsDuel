@@ -34,7 +34,7 @@ public final class TabooWords {
 
   /**
    * Why a hint may not be sent for this card, or nothing if it may. A hit on the term goes before a
-   * hit on a forbidden word.
+   * hit on a forbidden word, and that before a hit on a part of the term.
    */
   public static Optional<String> problemWith(String hint, TabooCard card) {
     List<String> words = words(hint);
@@ -42,11 +42,17 @@ public final class TabooWords {
     if (termForms.anyMatch(form -> contains(words, form))) {
       return Optional.of("Dein Hinweis enthält den Begriff.");
     }
-    return card.forbidden().stream()
-        .filter(forbidden -> formsOf(forbidden).anyMatch(form -> contains(words, form)))
-        .findFirst()
-        .map(forbidden ->
-            "Dein Hinweis enthält das verbotene Wort „%s“.".formatted(forbidden.word()));
+    Optional<String> forbiddenWord =
+        card.forbidden().stream()
+            .filter(forbidden -> formsOf(forbidden).anyMatch(form -> contains(words, form)))
+            .findFirst()
+            .map(forbidden ->
+                "Dein Hinweis enthält das verbotene Wort „%s“.".formatted(forbidden.word()));
+    if (forbiddenWord.isEmpty()
+        && card.termParts().stream().anyMatch(part -> contains(words, part))) {
+      return Optional.of("Dein Hinweis enthält einen Teil des Begriffs.");
+    }
+    return forbiddenWord;
   }
 
   /** Whether a guess names the term or one of its variants, allowing for typos by length. */

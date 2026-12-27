@@ -42,11 +42,11 @@ class PostgresWordCatalogTest {
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("klassiker", 7),
-            entry("essen-trinken", 5),
-            entry("alltag-zuhause", 5),
-            entry("freizeit-kultur", 4));
-    assertThat(categoriesInTheDatabase()).isEqualTo(21);
+            entry("klassiker", 10),
+            entry("essen-trinken", 8),
+            entry("alltag-zuhause", 12),
+            entry("freizeit-kultur", 11));
+    assertThat(categoriesInTheDatabase()).isEqualTo(41);
     assertThat(
             jdbc.sql(
                     """
@@ -69,7 +69,7 @@ class PostgresWordCatalogTest {
     var restarted = JdbcClient.create(database.migratedDataSource());
 
     assertThat(restarted.sql("SELECT id FROM word_categories").query(String.class).list())
-        .hasSize(21)
+        .hasSize(41)
         .contains("slf-kl-stadt", "slf-kl-pflanze", "slf-fk-hobby");
     assertThat(
             restarted
@@ -83,10 +83,10 @@ class PostgresWordCatalogTest {
   void thePacksOfTheStartCategoriesAreNamedInTheirOrderEachWithItsNumberOfCategories() {
     assertThat(catalog.packs())
         .containsExactly(
-            new WordPack("klassiker", "Klassiker", 7),
-            new WordPack("essen-trinken", "Essen & Trinken", 5),
-            new WordPack("alltag-zuhause", "Alltag & Zuhause", 5),
-            new WordPack("freizeit-kultur", "Freizeit & Kultur", 4));
+            new WordPack("klassiker", "Klassiker", 10),
+            new WordPack("essen-trinken", "Essen & Trinken", 8),
+            new WordPack("alltag-zuhause", "Alltag & Zuhause", 12),
+            new WordPack("freizeit-kultur", "Freizeit & Kultur", 11));
   }
 
   @Test
@@ -104,9 +104,9 @@ class PostgresWordCatalogTest {
 
     assertThat(catalog.allPacks())
         .containsExactly(
-            new WordPack("klassiker", "Klassiker", 7),
-            new WordPack("essen-trinken", "Essen & Trinken", 5),
-            new WordPack("alltag-zuhause", "Alltag & Zuhause", 5),
+            new WordPack("klassiker", "Klassiker", 10),
+            new WordPack("essen-trinken", "Essen & Trinken", 8),
+            new WordPack("alltag-zuhause", "Alltag & Zuhause", 12),
             new WordPack("freizeit-kultur", "Freizeit & Kultur", 0));
   }
 
@@ -117,8 +117,8 @@ class PostgresWordCatalogTest {
                 + " WHERE id = 'slf-kl-beruf'")
         .update();
 
-    assertThat(catalog.pick(Optional.empty(), 21, Set.of()))
-        .hasSize(20)
+    assertThat(catalog.pick(Optional.empty(), 41, Set.of()))
+        .hasSize(40)
         .extracting(WordCategory::id)
         .doesNotContain("slf-kl-beruf");
     assertThat(
@@ -136,8 +136,8 @@ class PostgresWordCatalogTest {
                 + " WHERE id = 'slf-kl-stadt'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 6));
-    assertThat(categoriesInTheDatabase()).isEqualTo(21);
+    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 9));
+    assertThat(categoriesInTheDatabase()).isEqualTo(41);
     assertThat(log)
         .contains("slf-kl-stadt")
         .contains("Den Buchstaben Q gibt es nicht, erlaubt sind A bis Z ohne C, Q, X und Y.");
@@ -160,7 +160,7 @@ class PostgresWordCatalogTest {
 
   @Test
   void aCategoryMadeInvalidAfterThePacksWereNamedIsNoLongerCounted() {
-    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 7));
+    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 10));
 
     jdbc.sql(
             "UPDATE word_categories"
@@ -168,13 +168,13 @@ class PostgresWordCatalogTest {
                 + " WHERE id = 'slf-kl-stadt'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 6));
+    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 9));
   }
 
   @Test
   void allReviewedStartCategoriesAreValid(CapturedOutput log) {
     assertThat(catalog.packs().stream().mapToInt(WordPack::selectableCategories).sum())
-        .isEqualTo(21);
+        .isEqualTo(41);
     assertThat(log).doesNotContain("breaks the rules");
   }
 
@@ -186,8 +186,8 @@ class PostgresWordCatalogTest {
                 + " WHERE id = 'slf-et-gericht'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WordPack("essen-trinken", "Essen & Trinken", 4));
-    assertThat(categoriesInTheDatabase()).isEqualTo(21);
+    assertThat(catalog.packs()).contains(new WordPack("essen-trinken", "Essen & Trinken", 7));
+    assertThat(categoriesInTheDatabase()).isEqualTo(41);
     assertThat(log).contains("Word category slf-et-gericht could not be read").contains("viel");
   }
 
@@ -196,7 +196,7 @@ class PostgresWordCatalogTest {
     jdbc.sql("UPDATE word_categories SET content = content - 'name' WHERE id = 'slf-et-gericht'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WordPack("essen-trinken", "Essen & Trinken", 4));
+    assertThat(catalog.packs()).contains(new WordPack("essen-trinken", "Essen & Trinken", 7));
     assertThat(log).contains("Word category slf-et-gericht could not be read");
   }
 
@@ -206,7 +206,7 @@ class PostgresWordCatalogTest {
 
     List<WordCategory> picked = pickAllSelectableOf("klassiker");
 
-    assertThat(picked).hasSize(6).allMatch(category -> category.pack().equals("klassiker"));
+    assertThat(picked).hasSize(9).allMatch(category -> category.pack().equals("klassiker"));
     assertThat(picked).extracting(WordCategory::name).doesNotContain("Pflanze");
   }
 
@@ -219,15 +219,15 @@ class PostgresWordCatalogTest {
   }
 
   @Test
-  void askedFor6CategoriesOfFreizeitKulturWithItsPack4ItDeliversThese4And2FromOtherPacks() {
-    List<WordCategory> picked = catalog.pick(Optional.of("freizeit-kultur"), 6, Set.of());
+  void askedFor13CategoriesOfFreizeitKulturWithItsPack11ItDeliversThese11And2FromOtherPacks() {
+    List<WordCategory> picked = catalog.pick(Optional.of("freizeit-kultur"), 13, Set.of());
 
-    assertThat(picked).hasSize(6).extracting(WordCategory::id).doesNotHaveDuplicates();
+    assertThat(picked).hasSize(13).extracting(WordCategory::id).doesNotHaveDuplicates();
     assertThat(picked)
         .filteredOn(category -> category.pack().equals("freizeit-kultur"))
+        .hasSize(11)
         .extracting(WordCategory::id)
-        .containsExactlyInAnyOrder(
-            "slf-fk-sportart", "slf-fk-instrument", "slf-fk-spiel", "slf-fk-hobby");
+        .contains("slf-fk-sportart", "slf-fk-instrument", "slf-fk-spiel", "slf-fk-hobby");
     assertThat(picked)
         .filteredOn(category -> !category.pack().equals("freizeit-kultur"))
         .hasSize(2);
@@ -235,7 +235,7 @@ class PostgresWordCatalogTest {
 
   @Test
   void anExcludedStadtIsNotAmongAllSelectableCategoriesOfKlassiker() {
-    List<WordCategory> picked = catalog.pick(Optional.of("klassiker"), 7, Set.of("slf-kl-stadt"));
+    List<WordCategory> picked = catalog.pick(Optional.of("klassiker"), 10, Set.of("slf-kl-stadt"));
 
     assertThat(picked).extracting(WordCategory::name).doesNotContain("Stadt");
   }
@@ -297,7 +297,7 @@ class PostgresWordCatalogTest {
     catalog.markPlayed("slf-az-werkzeug");
 
     assertThat(pickAllSelectableOf("alltag-zuhause"))
-        .hasSize(5)
+        .hasSize(12)
         .last()
         .extracting(WordCategory::name)
         .isEqualTo("Werkzeug");
@@ -322,7 +322,7 @@ class PostgresWordCatalogTest {
                     entry(row.getInt(1), row.getObject(2, OffsetDateTime.class).toInstant()))
                 .single())
         .isEqualTo(entry(2, secondTime));
-    assertThat(restartedCatalog.pick(Optional.of("alltag-zuhause"), 5, Set.of()))
+    assertThat(restartedCatalog.pick(Optional.of("alltag-zuhause"), 12, Set.of()))
         .last()
         .extracting(WordCategory::id)
         .isEqualTo("slf-az-werkzeug");
@@ -334,7 +334,7 @@ class PostgresWordCatalogTest {
 
     assertThat(jdbc.sql("SELECT count(*) FROM word_category_usage").query(Integer.class).single())
         .isZero();
-    assertThat(categoriesInTheDatabase()).isEqualTo(21);
+    assertThat(categoriesInTheDatabase()).isEqualTo(41);
   }
 
   @Test
@@ -346,7 +346,7 @@ class PostgresWordCatalogTest {
   @Test
   void aPickedCategoryComesWithAllItsLettersDifficultiesAndEntriesWithForms() {
     WordCategory picked =
-        catalog.pick(Optional.of("klassiker"), 7, Set.of()).stream()
+        catalog.pick(Optional.of("klassiker"), 10, Set.of()).stream()
             .filter(category -> category.id().equals("slf-kl-land"))
             .findFirst()
             .orElseThrow();

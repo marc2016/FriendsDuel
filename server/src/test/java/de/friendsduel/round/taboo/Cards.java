@@ -19,6 +19,7 @@ final class Cards {
               new ForbiddenWord("Sonne", List.of()),
               new ForbiddenWord("Urlaub", List.of()),
               new ForbiddenWord("baden", List.of("bade", "gebadet"))),
+          List.of(),
           "leicht");
 
   static final TabooCard ZAHNBUERSTE =
@@ -33,6 +34,7 @@ final class Cards {
               new ForbiddenWord("Mund", List.of("Münder")),
               new ForbiddenWord("Zahnpasta", List.of()),
               new ForbiddenWord("Borste", List.of("Borsten"))),
+          List.of(),
           "leicht");
 
   static final TabooCard MEER =
@@ -47,6 +49,22 @@ final class Cards {
               new ForbiddenWord("Salz", List.of()),
               new ForbiddenWord("Ozean", List.of()),
               new ForbiddenWord("Strand", List.of("Strände"))),
+          List.of(),
+          "leicht");
+
+  static final TabooCard STAUBSAUGER =
+      new TabooCard(
+          "tab-al-0002",
+          "alltag",
+          "Staubsauger",
+          List.of(),
+          List.of(
+              new ForbiddenWord("putzen", List.of("putz")),
+              new ForbiddenWord("Beutel", List.of()),
+              new ForbiddenWord("Boden", List.of()),
+              new ForbiddenWord("Teppich", List.of()),
+              new ForbiddenWord("Krümel", List.of())),
+          List.of("Staub", "saugen", "saugt"),
           "leicht");
 
   private Cards() {}
@@ -64,6 +82,7 @@ final class Cards {
             new ForbiddenWord("Drei", List.of()),
             new ForbiddenWord("Vier", List.of()),
             new ForbiddenWord("Fünf", List.of())),
+        List.of(),
         "leicht");
   }
 }

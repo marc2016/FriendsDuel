@@ -34,22 +34,24 @@ class PostgresTabooCatalogTest {
       new PostgresTabooCatalog(jdbc, JSON, time, new Random(1));
 
   @Test
-  void onTheFirstStartTheCatalogHoldsAllReviewedCardsOfThe4PacksEnabled(CapturedOutput log) {
+  void onTheFirstStartTheCatalogHoldsAllReviewedCardsOfThe5PacksEnabled(CapturedOutput log) {
     assertThat(
             jdbc.sql("SELECT pack, count(*) FROM taboo_cards WHERE enabled GROUP BY pack")
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("alltag", 340),
-            entry("freizeit", 333),
-            entry("natur-wissen", 343),
-            entry("profis", 277));
+            entry("alltag", 387),
+            entry("freizeit", 381),
+            entry("natur-wissen", 391),
+            entry("profis", 328),
+            entry("film-popkultur", 95));
     assertThat(catalog.packs())
         .containsExactly(
-            new TabooPack("alltag", "Alltag & Zuhause", 340),
-            new TabooPack("freizeit", "Freizeit, Sport & Reisen", 333),
-            new TabooPack("natur-wissen", "Natur, Tiere & Wissen", 343),
-            new TabooPack("profis", "Für Profis: Abstraktes & Redewendungen", 277));
+            new TabooPack("alltag", "Alltag & Zuhause", 387),
+            new TabooPack("freizeit", "Freizeit, Sport & Reisen", 381),
+            new TabooPack("natur-wissen", "Natur, Tiere & Wissen", 391),
+            new TabooPack("profis", "Für Profis: Abstraktes & Redewendungen", 328),
+            new TabooPack("film-popkultur", "Film, Serien & Popkultur", 95));
     assertThat(log).doesNotContain("breaks the rules");
   }
 
@@ -94,9 +96,9 @@ class PostgresTabooCatalogTest {
                 + " WHERE id = 'tab-al-0001'")
         .update();
 
-    assertThat(catalog.packs()).contains(new TabooPack("alltag", "Alltag & Zuhause", 339));
+    assertThat(catalog.packs()).contains(new TabooPack("alltag", "Alltag & Zuhause", 386));
     assertThat(jdbc.sql("SELECT count(*) FROM taboo_cards").query(Integer.class).single())
-        .isEqualTo(1293);
+        .isEqualTo(1582);
     assertThat(log).contains("tab-al-0001").contains("Die Schwierigkeit „extrem“ gibt es nicht");
   }
 
@@ -118,7 +120,7 @@ class PostgresTabooCatalogTest {
 
   @Test
   void anExcludedCardIsNotPicked() {
-    assertThat(catalog.pick(Optional.of("alltag"), 340, Set.of("tab-al-0002")))
+    assertThat(catalog.pick(Optional.of("alltag"), 387, Set.of("tab-al-0002")))
         .extracting(TabooCard::id)
         .doesNotContain("tab-al-0002");
   }
@@ -157,7 +159,7 @@ class PostgresTabooCatalogTest {
                     entry(row.getInt(1), row.getObject(2, OffsetDateTime.class).toInstant()))
                 .single())
         .isEqualTo(entry(2, secondTime));
-    assertThat(restartedCatalog.pick(Optional.of("alltag"), 340, Set.of()))
+    assertThat(restartedCatalog.pick(Optional.of("alltag"), 387, Set.of()))
         .last()
         .extracting(TabooCard::id)
         .isEqualTo("tab-al-0002");

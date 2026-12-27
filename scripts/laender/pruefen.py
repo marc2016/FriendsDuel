@@ -2,7 +2,7 @@
 import hashlib,json,re,sys,time,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 HERE=Path(__file__).parent
-FILES=[('laender.txt',5),('bundeslaender.txt',4),('us-staaten.txt',4),('inseln.txt',4)]
+FILES=[('laender.txt',5),('bundeslaender.txt',4),('us-staaten.txt',4),('inseln.txt',4),('oesterreich.txt',4),('schweiz.txt',4),('italien.txt',4)]
 rows=[(l.split('|')[0],l.split('|')[at],l.split('|')[at+1]) for f,at in FILES for l in (HERE/f).read_text().splitlines() if l and l[0]!='#']
 CACHE=Path('/tmp/wikipedia-cache');CACHE.mkdir(exist_ok=True)
 def fetched(url):

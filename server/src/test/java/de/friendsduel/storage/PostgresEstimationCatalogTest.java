@@ -25,7 +25,7 @@ import tools.jackson.databind.json.JsonMapper;
 class PostgresEstimationCatalogTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
-  private static final int ALL_QUESTIONS = 806;
+  private static final int ALL_QUESTIONS = 1052;
   private static final List<String> SWITCHED_OFF =
       List.of(
           "est-de-0052",
@@ -46,7 +46,7 @@ class PostgresEstimationCatalogTest {
           "est-wn-0180",
           "est-wn-0181");
   private static final int ENABLED_QUESTIONS = ALL_QUESTIONS - SWITCHED_OFF.size();
-  private static final int ENABLED_IN_WELT_NATUR = 196;
+  private static final int ENABLED_IN_WELT_NATUR = 251;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final JdbcClient jdbc = JdbcClient.create(database.migratedDataSource());
@@ -62,10 +62,10 @@ class PostgresEstimationCatalogTest {
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("deutschland", 202),
+            entry("deutschland", 267),
             entry("welt-natur", ENABLED_IN_WELT_NATUR),
-            entry("alltag-essen", 201),
-            entry("geschichte-technik", 190));
+            entry("alltag-essen", 265),
+            entry("geschichte-technik", 252));
     assertThat(questionsInTheDatabase()).isEqualTo(ALL_QUESTIONS);
   }
 
@@ -133,10 +133,10 @@ class PostgresEstimationCatalogTest {
   void thePacksOfTheStartQuestionsAreNamedInTheirOrderEachWithItsNumberOfQuestions() {
     assertThat(catalog.packs())
         .containsExactly(
-            new EstimationPack("deutschland", "Deutschland in Zahlen", 202),
+            new EstimationPack("deutschland", "Deutschland in Zahlen", 267),
             new EstimationPack("welt-natur", "Welt & Natur", ENABLED_IN_WELT_NATUR),
-            new EstimationPack("alltag-essen", "Alltag, Essen & Konsum", 201),
-            new EstimationPack("geschichte-technik", "Geschichte, Technik & Rekorde", 190));
+            new EstimationPack("alltag-essen", "Alltag, Essen & Konsum", 265),
+            new EstimationPack("geschichte-technik", "Geschichte, Technik & Rekorde", 252));
   }
 
   @Test

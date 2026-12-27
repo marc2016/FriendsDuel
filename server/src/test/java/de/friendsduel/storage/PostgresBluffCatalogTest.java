@@ -28,9 +28,9 @@ import tools.jackson.databind.json.JsonMapper;
 class PostgresBluffCatalogTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
-  private static final int ALL_QUESTIONS = 432;
+  private static final int ALL_QUESTIONS = 659;
   private static final int ENABLED_QUESTIONS = ALL_QUESTIONS;
-  private static final int ENABLED_IN_NATUR = 111;
+  private static final int ENABLED_IN_NATUR = 154;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final JdbcClient jdbc = JdbcClient.create(database.migratedDataSource());
@@ -45,10 +45,10 @@ class PostgresBluffCatalogTest {
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("sprache", 125),
+            entry("sprache", 170),
             entry("natur", ENABLED_IN_NATUR),
-            entry("geschichte", 80),
-            entry("alltag", 116));
+            entry("geschichte", 175),
+            entry("alltag", 160));
     assertThat(questionsInTheDatabase()).isEqualTo(ALL_QUESTIONS);
   }
 
@@ -105,10 +105,10 @@ class PostgresBluffCatalogTest {
   void thePacksOfTheStartQuestionsAreNamedInTheirOrderEachWithItsNumberOfQuestions() {
     assertThat(catalog.packs())
         .containsExactly(
-            new BluffPack("sprache", "Wörter & Sprache", 125),
+            new BluffPack("sprache", "Wörter & Sprache", 170),
             new BluffPack("natur", "Tiere, Pflanzen & Körper", ENABLED_IN_NATUR),
-            new BluffPack("geschichte", "Geschichte & Kurioses", 80),
-            new BluffPack("alltag", "Alltag, Marken & Kultur", 116));
+            new BluffPack("geschichte", "Geschichte & Kurioses", 175),
+            new BluffPack("alltag", "Alltag, Marken & Kultur", 160));
   }
 
   @Test

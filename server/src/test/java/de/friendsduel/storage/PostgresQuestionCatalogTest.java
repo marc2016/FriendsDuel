@@ -36,21 +36,22 @@ class PostgresQuestionCatalogTest {
 
   @Test
   void
-      onTheFirstStartTheCatalogHolds400QuestionsAllEnabledExceptTheOneSwitchedOffForTheContentRule() {
+      onTheFirstStartTheCatalogHolds571QuestionsAllEnabledExceptTheOneSwitchedOffForTheContentRule() {
     assertThat(
             jdbc.sql("SELECT category, count(*) FROM questions WHERE enabled GROUP BY category")
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("essen-trinken", 50),
-            entry("feste-feiern", 50),
-            entry("unterwegs-urlaub", 49),
-            entry("zuhause-familie", 50),
-            entry("freizeit-sport", 50),
-            entry("arbeit-schule", 50),
-            entry("alltag", 50),
-            entry("it", 50));
-    assertThat(questionsInTheDatabase()).isEqualTo(400);
+            entry("essen-trinken", 65),
+            entry("feste-feiern", 65),
+            entry("unterwegs-urlaub", 64),
+            entry("zuhause-familie", 65),
+            entry("freizeit-sport", 65),
+            entry("arbeit-schule", 65),
+            entry("alltag", 65),
+            entry("it", 65),
+            entry("medien-popkultur", 51));
+    assertThat(questionsInTheDatabase()).isEqualTo(571);
     assertThat(
             jdbc.sql(
                     """
@@ -84,7 +85,7 @@ class PostgresQuestionCatalogTest {
                 .query(Boolean.class)
                 .single())
         .isFalse();
-    assertThat(catalog.pick(Optional.empty(), 400, Set.of()))
+    assertThat(catalog.pick(Optional.empty(), 571, Set.of()))
         .extracting(CatalogQuestion::id)
         .doesNotContain("q0005");
   }
@@ -96,7 +97,7 @@ class PostgresQuestionCatalogTest {
     var restarted = JdbcClient.create(database.migratedDataSource());
 
     assertThat(restarted.sql("SELECT count(*) FROM questions").query(Integer.class).single())
-        .isEqualTo(400);
+        .isEqualTo(571);
     assertThat(
             restarted
                 .sql("SELECT enabled FROM questions WHERE id = 'q0001'")
@@ -106,9 +107,9 @@ class PostgresQuestionCatalogTest {
   }
 
   @Test
-  void all399EnabledStartQuestionsAreValid(CapturedOutput log) {
+  void all570EnabledStartQuestionsAreValid(CapturedOutput log) {
     assertThat(catalog.categories().stream().mapToInt(CatalogCategory::selectableQuestions).sum())
-        .isEqualTo(399);
+        .isEqualTo(570);
     assertThat(log).doesNotContain("breaks the rules");
   }
 
@@ -116,14 +117,15 @@ class PostgresQuestionCatalogTest {
   void theCategoriesOfTheStartQuestionsAreNamedInTheirOrderEachWithItsSelectableQuestions() {
     assertThat(catalog.categories())
         .containsExactly(
-            new CatalogCategory("essen-trinken", "Essen & Trinken", 50),
-            new CatalogCategory("feste-feiern", "Feste & Feiern", 50),
-            new CatalogCategory("unterwegs-urlaub", "Unterwegs & Urlaub", 49),
-            new CatalogCategory("zuhause-familie", "Zuhause & Familie", 50),
-            new CatalogCategory("freizeit-sport", "Freizeit & Sport", 50),
-            new CatalogCategory("arbeit-schule", "Arbeit & Schule", 50),
-            new CatalogCategory("alltag", "Alltag & Leute", 50),
-            new CatalogCategory("it", "IT & Nerdkram", 50));
+            new CatalogCategory("essen-trinken", "Essen & Trinken", 65),
+            new CatalogCategory("feste-feiern", "Feste & Feiern", 65),
+            new CatalogCategory("unterwegs-urlaub", "Unterwegs & Urlaub", 64),
+            new CatalogCategory("zuhause-familie", "Zuhause & Familie", 65),
+            new CatalogCategory("freizeit-sport", "Freizeit & Sport", 65),
+            new CatalogCategory("arbeit-schule", "Arbeit & Schule", 65),
+            new CatalogCategory("alltag", "Alltag & Leute", 65),
+            new CatalogCategory("it", "IT & Nerdkram", 65),
+            new CatalogCategory("medien-popkultur", "Film, Musik & Medien", 51));
   }
 
   @Test
@@ -139,7 +141,8 @@ class PostgresQuestionCatalogTest {
             "Zuhause & Familie",
             "Freizeit & Sport",
             "Arbeit & Schule",
-            "Alltag & Leute");
+            "Alltag & Leute",
+            "Film, Musik & Medien");
   }
 
   @Test
@@ -150,8 +153,8 @@ class PostgresQuestionCatalogTest {
         .update();
 
     assertThat(catalog.categories())
-        .contains(new CatalogCategory("zuhause-familie", "Zuhause & Familie", 49));
-    assertThat(questionsInTheDatabase()).isEqualTo(400);
+        .contains(new CatalogCategory("zuhause-familie", "Zuhause & Familie", 64));
+    assertThat(questionsInTheDatabase()).isEqualTo(571);
     assertThat(log)
         .contains("q0001")
         .contains("Die Punktesumme 164 liegt nicht zwischen 70 und 100.");
@@ -165,8 +168,8 @@ class PostgresQuestionCatalogTest {
         .update();
 
     assertThat(catalog.categories())
-        .contains(new CatalogCategory("essen-trinken", "Essen & Trinken", 49));
-    assertThat(questionsInTheDatabase()).isEqualTo(400);
+        .contains(new CatalogCategory("essen-trinken", "Essen & Trinken", 64));
+    assertThat(questionsInTheDatabase()).isEqualTo(571);
     assertThat(log).contains("Question q0002 could not be read").contains("viel");
   }
 
@@ -176,7 +179,7 @@ class PostgresQuestionCatalogTest {
         .update();
 
     assertThat(catalog.categories())
-        .contains(new CatalogCategory("essen-trinken", "Essen & Trinken", 49));
+        .contains(new CatalogCategory("essen-trinken", "Essen & Trinken", 64));
     assertThat(log).contains("Question q0002 could not be read");
   }
 
@@ -188,30 +191,30 @@ class PostgresQuestionCatalogTest {
         .update();
 
     assertThat(catalog.categories())
-        .contains(new CatalogCategory("essen-trinken", "Essen & Trinken", 49));
+        .contains(new CatalogCategory("essen-trinken", "Essen & Trinken", 64));
     assertThat(log).contains("Question q0002 could not be read");
   }
 
   @Test
-  void askedFor410QuestionsFromTheWholeCatalogItDeliversExactlyThe399EnabledEachOnce() {
-    List<CatalogQuestion> picked = catalog.pick(Optional.empty(), 410, Set.of());
+  void askedFor580QuestionsFromTheWholeCatalogItDeliversExactlyThe570EnabledEachOnce() {
+    List<CatalogQuestion> picked = catalog.pick(Optional.empty(), 580, Set.of());
 
-    assertThat(picked).hasSize(399);
+    assertThat(picked).hasSize(570);
     assertThat(picked).extracting(CatalogQuestion::id).doesNotHaveDuplicates();
   }
 
   @Test
-  void askedFor55QuestionsOfACategoryWith50ItFillsUpWith5FromOtherCategories() {
-    List<CatalogQuestion> picked = catalog.pick(Optional.of("it"), 55, Set.of());
+  void askedFor70QuestionsOfACategoryWith65ItFillsUpWith5FromOtherCategories() {
+    List<CatalogQuestion> picked = catalog.pick(Optional.of("it"), 70, Set.of());
 
-    assertThat(picked).hasSize(55).extracting(CatalogQuestion::id).doesNotHaveDuplicates();
-    assertThat(picked).filteredOn(question -> question.category().equals("it")).hasSize(50);
+    assertThat(picked).hasSize(70).extracting(CatalogQuestion::id).doesNotHaveDuplicates();
+    assertThat(picked).filteredOn(question -> question.category().equals("it")).hasSize(65);
     assertThat(picked).filteredOn(question -> !question.category().equals("it")).hasSize(5);
   }
 
   @Test
   void anExcludedQuestionIsNotPickedEvenWhenAllOfItsCategoryAreAskedFor() {
-    List<CatalogQuestion> picked = catalog.pick(Optional.of("it"), 50, Set.of("q0102"));
+    List<CatalogQuestion> picked = catalog.pick(Optional.of("it"), 65, Set.of("q0102"));
 
     assertThat(picked).extracting(CatalogQuestion::id).doesNotContain("q0102");
   }
@@ -229,7 +232,7 @@ class PostgresQuestionCatalogTest {
 
     List<CatalogQuestion> picked = pickAllSelectableOf("it");
 
-    assertThat(picked).hasSize(49).allMatch(question -> question.category().equals("it"));
+    assertThat(picked).hasSize(64).allMatch(question -> question.category().equals("it"));
     assertThat(picked).extracting(CatalogQuestion::id).doesNotContain("q0102");
   }
 
@@ -248,7 +251,7 @@ class PostgresQuestionCatalogTest {
                 + " WHERE id = 'q0102'")
         .update();
 
-    assertThat(catalog.pick(Optional.empty(), 400, Set.of()))
+    assertThat(catalog.pick(Optional.empty(), 571, Set.of()))
         .extracting(CatalogQuestion::id)
         .doesNotContain("q0102");
     assertThat(
@@ -292,11 +295,11 @@ class PostgresQuestionCatalogTest {
   }
 
   @Test
-  void aQuestionJustMarkedAsAskedComesLastWhenAll50OfItsCategoryArePicked() {
+  void aQuestionJustMarkedAsAskedComesLastWhenAll65OfItsCategoryArePicked() {
     catalog.markAsked("q0102");
 
-    assertThat(catalog.pick(Optional.of("it"), 50, Set.of()))
-        .hasSize(50)
+    assertThat(catalog.pick(Optional.of("it"), 65, Set.of()))
+        .hasSize(65)
         .last()
         .extracting(CatalogQuestion::id)
         .isEqualTo("q0102");
@@ -321,7 +324,7 @@ class PostgresQuestionCatalogTest {
                     entry(row.getInt(1), row.getObject(2, OffsetDateTime.class).toInstant()))
                 .single())
         .isEqualTo(entry(2, secondTime));
-    assertThat(restartedCatalog.pick(Optional.of("it"), 50, Set.of()))
+    assertThat(restartedCatalog.pick(Optional.of("it"), 65, Set.of()))
         .last()
         .extracting(CatalogQuestion::id)
         .isEqualTo("q0102");
@@ -333,7 +336,7 @@ class PostgresQuestionCatalogTest {
 
     assertThat(jdbc.sql("SELECT count(*) FROM question_usage").query(Integer.class).single())
         .isZero();
-    assertThat(questionsInTheDatabase()).isEqualTo(400);
+    assertThat(questionsInTheDatabase()).isEqualTo(571);
   }
 
   @Test

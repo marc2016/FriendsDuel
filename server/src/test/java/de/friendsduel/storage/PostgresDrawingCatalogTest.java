@@ -28,17 +28,18 @@ class PostgresDrawingCatalogTest {
       new PostgresDrawingCatalog(jdbc, JSON, time, new Random(1));
 
   @Test
-  void onTheFirstStartTheCatalogHoldsTheReviewedTermsOfThe6PacksInTheirOrder() {
+  void onTheFirstStartTheCatalogHoldsTheReviewedTermsOfThe7PacksInTheirOrder() {
     assertThat(catalog.packs())
         .containsExactly(
-            new DrawingPack("tiere", "Tiere", 125),
-            new DrawingPack("gegenstaende", "Gegenstände & Alltag", 149),
-            new DrawingPack("essen", "Essen & Trinken", 101),
-            new DrawingPack("berufe", "Berufe & Figuren", 82),
-            new DrawingPack("freizeit", "Freizeit, Orte & Fahrzeuge", 117),
-            new DrawingPack("redewendungen", "Redewendungen & Wortbilder", 89));
+            new DrawingPack("tiere", "Tiere", 154),
+            new DrawingPack("gegenstaende", "Gegenstände & Alltag", 182),
+            new DrawingPack("essen", "Essen & Trinken", 128),
+            new DrawingPack("berufe", "Berufe & Figuren", 110),
+            new DrawingPack("freizeit", "Freizeit, Orte & Fahrzeuge", 149),
+            new DrawingPack("redewendungen", "Redewendungen & Wortbilder", 122),
+            new DrawingPack("film-fantasie", "Film, Märchen & Fantasie", 78));
     DrawingTerm hund =
-        catalog.pick(Optional.empty(), Optional.empty(), 663, Set.of()).stream()
+        catalog.pick(Optional.empty(), Optional.empty(), 923, Set.of()).stream()
             .filter(term -> term.id().equals("draw-ti-0001"))
             .findFirst()
             .orElseThrow();
@@ -52,14 +53,14 @@ class PostgresDrawingCatalogTest {
   void everyTermOfTheStartIsValid() {
     List<DrawingTerm> all = catalog.pick(Optional.empty(), Optional.empty(), 1000, Set.of());
 
-    assertThat(all).hasSize(663);
+    assertThat(all).hasSize(923);
     assertThat(all).allSatisfy(term -> assertThat(DrawingTermRules.violationsOf(term)).isEmpty());
   }
 
   @Test
   void picksThePackAndDifficultyFirstThenTheRestOfThePackThenTheDifficultyElsewhere() {
     List<DrawingTerm> picked =
-        catalog.pick(Optional.of("tiere"), Optional.of("schwer"), 130, Set.of());
+        catalog.pick(Optional.of("tiere"), Optional.of("schwer"), 159, Set.of());
 
     long hardAnimals =
         picked.stream()
@@ -67,9 +68,9 @@ class PostgresDrawingCatalogTest {
             .count();
     assertThat(picked.subList(0, (int) hardAnimals))
         .allMatch(term -> term.pack().equals("tiere") && term.difficulty().equals("schwer"));
-    assertThat(picked.subList((int) hardAnimals, 125))
+    assertThat(picked.subList((int) hardAnimals, 154))
         .allMatch(term -> term.pack().equals("tiere"));
-    assertThat(picked.subList(125, 130))
+    assertThat(picked.subList(154, 159))
         .allMatch(term -> !term.pack().equals("tiere") && term.difficulty().equals("schwer"));
     assertThat(picked).extracting(DrawingTerm::id).doesNotHaveDuplicates();
   }
@@ -79,10 +80,10 @@ class PostgresDrawingCatalogTest {
     jdbc.sql("UPDATE drawing_terms SET enabled = FALSE WHERE id = 'draw-ti-0002'").update();
 
     List<DrawingTerm> picked =
-        catalog.pick(Optional.of("tiere"), Optional.empty(), 125, Set.of("draw-ti-0001"));
+        catalog.pick(Optional.of("tiere"), Optional.empty(), 154, Set.of("draw-ti-0001"));
 
     assertThat(picked).extracting(DrawingTerm::id).doesNotContain("draw-ti-0001", "draw-ti-0002");
-    assertThat(catalog.packs().getFirst().selectableTerms()).isEqualTo(124);
+    assertThat(catalog.packs().getFirst().selectableTerms()).isEqualTo(153);
   }
 
   @Test
@@ -92,7 +93,7 @@ class PostgresDrawingCatalogTest {
     catalog.markDrawn("draw-ti-0001");
     catalog.markDrawn("draw-xx-9999");
 
-    List<DrawingTerm> animals = catalog.pick(Optional.of("tiere"), Optional.empty(), 125, Set.of());
+    List<DrawingTerm> animals = catalog.pick(Optional.of("tiere"), Optional.empty(), 154, Set.of());
 
     assertThat(animals.getLast().id()).isEqualTo("draw-ti-0001");
     assertThat(

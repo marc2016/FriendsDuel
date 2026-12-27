@@ -24,10 +24,10 @@ class OwnPostersTest {
   private final OwnPosters posters = new OwnPosters(new ArtificialTime());
 
   @Test
-  void thereAreAHundredDifferentMoviesEachWithAPosterInTheFormatOfTheGame() throws IOException {
+  void thereAre159DifferentMoviesEachWithAPosterInTheFormatOfTheGame() throws IOException {
     List<Movie> movies = posters.matching(EVERY_MOVIE);
 
-    assertThat(movies).hasSize(100);
+    assertThat(movies).hasSize(159);
     assertThat(movies).extracting(Movie::id).doesNotHaveDuplicates();
     assertThat(movies).extracting(Movie::title).doesNotHaveDuplicates();
     for (Movie movie : movies) {

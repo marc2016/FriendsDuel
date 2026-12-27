@@ -20,11 +20,21 @@ test.afterEach(closeOpenDevices)
 
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 
-type Pack = { questions: { question: string; answer: string }[] }
+type Question = { question: string; answer: string }
+type Pack = { questions: Question[] }
 
-// The questions are drawn at random; the test looks up the right answer in the reviewed packs.
-const ANSWERS = new Map(
-  ['sprache', 'natur', 'geschichte', 'alltag'].flatMap((pack) =>
+const MORE_CONTENT = new URL(
+  '../../server/src/main/resources/db/migration/V74__more_bluff_content.sql',
+  import.meta.url,
+)
+const moreQuestions = [...readFileSync(MORE_CONTENT, 'utf8').matchAll(/\$q\$ (.*?) \$q\$/g)].map(
+  ([, content]) => JSON.parse(content) as Question,
+)
+
+// The questions are drawn at random; the test looks up the right answer in the reviewed packs and
+// in the migration that added more questions.
+const ANSWERS = new Map([
+  ...['sprache', 'natur', 'geschichte', 'alltag'].flatMap((pack) =>
     (
       JSON.parse(
         readFileSync(
@@ -37,7 +47,8 @@ const ANSWERS = new Map(
       ) as Pack
     ).questions.map(({ question, answer }) => [question, answer] as const),
   ),
-)
+  ...moreQuestions.map(({ question, answer }) => [question, answer] as const),
+])
 
 async function addBluffQuiz(page: Page) {
   const menu = await openSettings(page, 'Playlist')

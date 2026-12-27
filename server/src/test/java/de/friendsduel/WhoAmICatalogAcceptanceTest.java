@@ -20,10 +20,10 @@ class WhoAmICatalogAcceptanceTest {
     assertThat(catalog.packs())
         .extracting(WhoAmIPack::name, WhoAmIPack::selectableTerms)
         .containsExactly(
-            tuple("Promis & Stars", 213),
-            tuple("Köpfe der Geschichte", 129),
-            tuple("Figuren aus Film, Buch & Märchen", 199),
-            tuple("Tierreich", 190),
-            tuple("Dinge des Alltags", 287));
+            tuple("Promis & Stars", 297),
+            tuple("Köpfe der Geschichte", 169),
+            tuple("Figuren aus Film, Buch & Märchen", 325),
+            tuple("Tierreich", 230),
+            tuple("Dinge des Alltags", 352));
   }
 }

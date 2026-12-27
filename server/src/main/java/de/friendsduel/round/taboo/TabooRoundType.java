@@ -58,7 +58,7 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
           "Einer erklärt seinem Team einen Begriff, ohne die verbotenen Wörter zu sagen. Die Wächter des anderen Teams buzzern bei jedem Verstoß. Jeder erratene Begriff bringt Punkte.",
           List.of(
               "Einer erklärt seinem Team einen Begriff.",
-              "Die verbotenen Wörter auf der Karte darf er dabei nicht sagen.",
+              "Die Wörter auf der Karte und Teile des Begriffs sind dabei verboten.",
               "Das andere Team passt auf und buzzert bei jedem Verstoß."),
           Lineup.TEAM_VS_TEAM,
           15);
@@ -162,7 +162,6 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
     if (deck.isEmpty()) {
       return Taboo.over(settings, start.teams(), startingTeam);
     }
-    deck.forEach(card -> catalog.markDrawn(card.id()));
     return new Taboo(
         settings,
         start.teams(),
@@ -183,6 +182,16 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
 
   @Override
   public RoundStep<Taboo> handle(Taboo state, RoundEvent event) {
+    RoundStep<Taboo> step = stepOf(state, event);
+    // The deck holds more cards than a round can show, so only those shown count as played.
+    state
+        .deck()
+        .subList(state.nextCard(), step.state().nextCard())
+        .forEach(card -> catalog.markDrawn(card.id()));
+    return step;
+  }
+
+  private static RoundStep<Taboo> stepOf(Taboo state, RoundEvent event) {
     return switch (event) {
       case PlayerActed acted when state.phase() instanceof Ready -> begun(state, acted.at());
       case TimeUp timeUp when state.phase() instanceof Ready -> begun(state, timeUp.at());

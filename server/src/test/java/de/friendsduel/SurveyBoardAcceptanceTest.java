@@ -713,7 +713,7 @@ class SurveyBoardAcceptanceTest {
   }
 
   @Test
-  void roomAdminCanChooseTheWholeCatalogOrOneOfThe8CategoriesWithSelectableQuestionsByName()
+  void roomAdminCanChooseTheWholeCatalogOrOneOfThe9CategoriesWithSelectableQuestionsByName()
       throws Exception {
     try (var anna = BrowserConnection.open(port)) {
       JsonNode surveyBoard = surveyBoardIn(anna.openRoomSeeingView("Anna"));
@@ -728,8 +728,9 @@ class SurveyBoardAcceptanceTest {
               "Freizeit & Sport",
               "Arbeit & Schule",
               "Alltag & Leute",
-              "IT & Nerdkram");
-      assertThat(categories.findValuesAsString("id")).hasSize(8).contains("it");
+              "IT & Nerdkram",
+              "Film, Musik & Medien");
+      assertThat(categories.findValuesAsString("id")).hasSize(9).contains("it");
     }
   }
 

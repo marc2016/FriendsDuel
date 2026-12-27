@@ -9,7 +9,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 ## Was FriendsDuel kann
 
 - **Vierunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Quiztorte, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Insel-Duell, Kartengolf, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Dazu 1.092 Quizfragen in 17 Themen für die Quiztorte. Noch nie gestellte Fragen kommen zuerst dran.
+- **Tausende Inhalte dabei:** 571 Umfragen, 765 Mehrheitsfragen, 1.052 Schätzfragen, 631 Wortpaare, 1.385 Begriffe, 923 Zeichenbegriffe, 582 Sätze für die Stille Post, 10.514 Antworten für Stadt, Land, Fluss, 1.582 Tabu-Karten, 659 Bluff-Fragen, 816 Bilder, 413 Skalen für Gleiche Welle, 834 Ereignisse für den Zeitstrahl, 993 Orte für die Deutschlandkarte, 320 Umrisse von Ländern, Staaten, Kantonen und Inseln, 159 eigene Filmplakate und 1.013 Lieder fürs Musikquiz, auf Deutsch und geprüft. Dazu 1.092 Quizfragen in 17 Themen für die Quiztorte. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -181,7 +181,7 @@ Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding
 
 ### Zeichnen & Raten
 
-Einer zeichnet auf seinem Handy, die anderen raten: Tiere, Dinge, Essen, Berufe, Orte und Redewendungen aus über 600 Begriffen.
+Einer zeichnet auf seinem Handy, die anderen raten: Tiere, Dinge, Essen, Berufe, Orte, Filmfiguren und Redewendungen aus über 900 Begriffen.
 
 - Die Teams zeichnen abwechselnd, im Team reihum. Nur der Zeichner sieht den Begriff und darf ihn einmal tauschen.
 - Jeder Strich erscheint sofort auf allen Handys und dem Fernseher.
@@ -407,7 +407,7 @@ Ein Umriss leuchtet auf, und alle raten gleichzeitig: Welches Land ist das? Wer 
 - Alle zehn Sekunden kommt ein Hinweis dazu: Nachbarn und Meer, die Hauptstadt, der erste Buchstabe. Aus 4 Punkten werden 3, 2 und 1.
 - Jeder hat einen Versuch je Hinweis. Die erste richtige Antwort zählt fürs Team, das andere rät weiter.
 - Kleine Tippfehler sind erlaubt. Am Ende gibt es Flagge, Hauptstadt und einen Satz zum Staunen.
-- 265 Umrisse in sechs Paketen: Länder in drei Stufen, Bundesländer, US-Staaten und Inseln.
+- 320 Umrisse in neun Paketen: Länder in drei Stufen, Bundesländer, US-Staaten, Inseln, dazu die Bundesländer Österreichs, die Schweizer Kantone und die Regionen Italiens.
 
 ![Ländersache auf dem Fernseher: der aufgelöste Umriss mit Nachbarländern, Flagge und Hauptstadt](docs/screenshots/country-outlines/tv-reveal.jpg)
 
@@ -549,7 +549,7 @@ Ein Ort wird genannt, etwa eine Stadt, ein Berg oder ein Schloss, und alle steck
 - Die Karte zeigt Bundesländer und große Flüsse, aber keinen Namen. Wer es schwerer mag, schaltet die Ländergrenzen ab.
 - Nach 30 Sekunden zählt die Nadel dort, wo sie gerade steckt. Dann zeigt die Karte alle Nadeln und wie viele Kilometer jeder daneben lag.
 - Wer höchstens 10 Kilometer entfernt ist, holt für sein Team einen Volltreffer-Bonus.
-- 743 Orte in sechs Paketen, von großen Städten über Berge und Seen bis zu lustigen Ortsnamen wie Elend und Lederhose und „Wo kommt das her?“.
+- 993 Orte in sechs Paketen, von großen Städten über Berge und Seen bis zu lustigen Ortsnamen wie Elend und Lederhose und „Wo kommt das her?“.
 
 ![Wo liegt das? auf dem Fernseher: die Deutschlandkarte mit allen Nadeln, der Flagge am gesuchten Ort und der Rangliste nach Kilometern](docs/screenshots/map-pin/tv-reveal.jpg)
 
@@ -608,13 +608,13 @@ Der Fernseher spielt eine Folge aus vier Farbfeldern vor, mit Ton. Alle tippen s
 
 ### Filmplakate
 
-Ein Filmplakat deckt sich Quadrat für Quadrat auf. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Das Spiel bringt 100 eigene Pixel-Plakate zu bekannten Filmen mit. Mit einem kostenlosen Schlüssel von [TMDB](https://www.themoviedb.org) gibt es auf Wunsch auch echte Plakate (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
+Ein Filmplakat deckt sich Quadrat für Quadrat auf. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Das Spiel bringt 159 eigene Pixel-Plakate zu bekannten Filmen mit. Mit einem kostenlosen Schlüssel von [TMDB](https://www.themoviedb.org) gibt es auf Wunsch auch echte Plakate (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
 
 ### Musikquiz
 
 Ein Lied läuft an, erst 2 Sekunden, dann 5, 10 und 20. Wer es erkennt, buzzert und tippt den Titel; je kürzer der Ausschnitt, desto mehr Punkte. Eine falsche Antwort sperrt den Spieler für dieses Lied.
 
-- 683 Lieder in sieben Paketen, von den 80ern bis heute, Deutsches, Schlager und Filmmusik, jeweils leicht, mittel oder schwer.
+- 1.013 Lieder in acht Paketen, von den 80ern bis heute, Deutsches, Schlager und Filmmusik, jeweils leicht, mittel oder schwer.
 - Der Ton spielt auf jedem Handy oder nur am Fernseher; jedes Handy kann ihn auch selbst ausschalten.
 - Die Auflösung zeigt Titel, Interpret, Jahr und Cover und spielt die Hörprobe weiter.
 - Die Hörproben kommen von [Deezer](https://www.deezer.com), deshalb schaltet der Hauptadmin das Spiel erst ein (siehe [Betrieb](docs/betrieb.md#rundentyp-musikquiz)).

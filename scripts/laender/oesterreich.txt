@@ -1,0 +1,10 @@
+# Kürzel | Name / weitere Schreibweisen | Hauptstadt | Satz | Artikel | Stichwort
+AT-1|Burgenland|Eisenstadt|In Rust am Neusiedler See nisten Störche auf den Dächern.|Rust (Burgenland)|Störche
+AT-2|Kärnten|Klagenfurt|Auf dem zugefrorenen Weißensee laufen Niederländer um die Wette, wenn daheim das Eis fehlt.|Elfstedentocht|Weißensee
+AT-3|Niederösterreich|St. Pölten|In der Wachau blühen im Frühling die Marillenbäume.|Wachau|Marille
+AT-4|Oberösterreich|Linz|Den Ort Hallstatt gibt es in China noch einmal, als Nachbau.|Hallstatt|China
+AT-5|Salzburg/Salzburger Land/Land Salzburg|Salzburg|Die Eisriesenwelt bei Werfen ist die größte Eishöhle der Welt.|Eisriesenwelt|größte
+AT-6|Steiermark|Graz|Von hier kommt das Kürbiskernöl, das auf dem Salat grün schimmert.|Steirisches Kürbiskernöl|grün
+AT-7|Tirol|Innsbruck|Das Goldene Dachl ist mit 2657 vergoldeten Kupferschindeln gedeckt.|Goldenes Dachl|2657
+AT-8|Vorarlberg|Bregenz|Bei den Festspielen auf dem Bodensee steht die größte Seebühne der Welt.|Bregenzer Festspiele|größte Seebühne
+AT-9|Wien|Wien|Das Riesenrad im Prater dreht sich seit 1897.|Wiener Riesenrad|1897

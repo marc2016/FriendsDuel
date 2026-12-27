@@ -20,9 +20,9 @@ class WordCatalogAcceptanceTest {
     assertThat(catalog.packs())
         .extracting(WordPack::name, WordPack::selectableCategories)
         .containsExactly(
-            tuple("Klassiker", 7),
-            tuple("Essen & Trinken", 5),
-            tuple("Alltag & Zuhause", 5),
-            tuple("Freizeit & Kultur", 4));
+            tuple("Klassiker", 10),
+            tuple("Essen & Trinken", 8),
+            tuple("Alltag & Zuhause", 12),
+            tuple("Freizeit & Kultur", 11));
   }
 }

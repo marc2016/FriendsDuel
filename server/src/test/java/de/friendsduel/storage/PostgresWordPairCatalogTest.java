@@ -25,7 +25,7 @@ import tools.jackson.databind.json.JsonMapper;
 class PostgresWordPairCatalogTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
-  private static final int ALL_PAIRS = 461;
+  private static final int ALL_PAIRS = 631;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final JdbcClient jdbc = JdbcClient.create(database.migratedDataSource());
@@ -37,11 +37,11 @@ class PostgresWordPairCatalogTest {
   void onTheFirstStartTheCatalogHoldsAllReviewedPairsOfThe5PacksEnabled(CapturedOutput log) {
     assertThat(catalog.packs())
         .containsExactly(
-            new UndercoverPack("essen-trinken", "Essen & Trinken", 104),
-            new UndercoverPack("alltag", "Alltag & Zuhause", 103),
-            new UndercoverPack("tiere-natur", "Tiere, Natur & Orte", 89),
-            new UndercoverPack("freizeit", "Freizeit, Sport & Kultur", 85),
-            new UndercoverPack("knifflig", "Knifflig: feine Unterschiede", 80));
+            new UndercoverPack("essen-trinken", "Essen & Trinken", 138),
+            new UndercoverPack("alltag", "Alltag & Zuhause", 137),
+            new UndercoverPack("tiere-natur", "Tiere, Natur & Orte", 123),
+            new UndercoverPack("freizeit", "Freizeit, Sport & Kultur", 119),
+            new UndercoverPack("knifflig", "Knifflig: feine Unterschiede", 114));
     assertThat(pairsInTheDatabase()).isEqualTo(ALL_PAIRS);
     assertThat(log).doesNotContain("breaks the rules");
   }
@@ -101,7 +101,7 @@ class PostgresWordPairCatalogTest {
         .update();
 
     assertThat(catalog.packs())
-        .contains(new UndercoverPack("essen-trinken", "Essen & Trinken", 103));
+        .contains(new UndercoverPack("essen-trinken", "Essen & Trinken", 137));
     assertThat(log).contains("Undercover word pair uc-et-0001 could not be read");
   }
 
@@ -120,7 +120,7 @@ class PostgresWordPairCatalogTest {
 
   @Test
   void anExcludedPairIsNotPicked() {
-    assertThat(catalog.pick(Optional.of("essen-trinken"), 104, Set.of("uc-et-0002")))
+    assertThat(catalog.pick(Optional.of("essen-trinken"), 138, Set.of("uc-et-0002")))
         .extracting(WordPair::id)
         .doesNotContain("uc-et-0002");
   }
@@ -159,7 +159,7 @@ class PostgresWordPairCatalogTest {
                     entry(row.getInt(1), row.getObject(2, OffsetDateTime.class).toInstant()))
                 .single())
         .isEqualTo(entry(2, secondTime));
-    assertThat(restartedCatalog.pick(Optional.of("essen-trinken"), 104, Set.of()))
+    assertThat(restartedCatalog.pick(Optional.of("essen-trinken"), 138, Set.of()))
         .last()
         .extracting(WordPair::id)
         .isEqualTo("uc-et-0002");

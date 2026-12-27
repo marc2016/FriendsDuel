@@ -13,7 +13,7 @@ from PIL import Image
 from kit import H, W
 
 RESOURCES = Path(__file__).parents[2] / "server/src/main/resources/posters"
-PACKS = [f"pack{number}" for number in range(6)]
+PACKS = [f"pack{number}" for number in range(9)]
 
 
 def posters():

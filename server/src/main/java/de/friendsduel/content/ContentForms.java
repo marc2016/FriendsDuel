@@ -130,6 +130,9 @@ final class ContentForms {
                           of("word", "Wort", ContentFieldKind.LINE),
                           of("forms", "Weitere Formen", ContentFieldKind.LIST))
                       .withHint("Genau 5 Wörter"),
+                  of("termParts", "Teile des Begriffs", ContentFieldKind.LIST)
+                      .notRequired()
+                      .withHint("Auch verboten, stehen aber nicht auf der Karte"),
                   DIFFICULTY),
               AS_IT_IS),
           new ContentForm(

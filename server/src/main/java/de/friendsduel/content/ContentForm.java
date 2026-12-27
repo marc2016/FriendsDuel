@@ -61,16 +61,21 @@ record ContentForm(
             case CHOICE -> choice(field, value, place, problems);
             case NUMBER, DECIMAL -> number(field, value, place, problems);
             case SWITCH -> Boolean.TRUE.equals(value);
-            case LIST ->
-                listOf(value).stream()
-                    .filter(String.class::isInstance)
-                    .map(text -> oneLine((String) text))
-                    .filter(text -> !text.isEmpty())
-                    .toList();
+            case LIST -> lines(field, value);
             case GROUPS -> items(field, stored.get(field.name()), value, place, problems);
           });
     }
     return values;
+  }
+
+  private static @Nullable List<String> lines(ContentField field, @Nullable Object value) {
+    List<String> lines =
+        listOf(value).stream()
+            .filter(String.class::isInstance)
+            .map(text -> oneLine((String) text))
+            .filter(text -> !text.isEmpty())
+            .toList();
+    return lines.isEmpty() && field.optional() ? null : lines;
   }
 
   private static @Nullable String text(

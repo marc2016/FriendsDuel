@@ -20,8 +20,8 @@ import tools.jackson.databind.json.JsonMapper;
 @ExtendWith(OutputCaptureExtension.class)
 class PostgresTimelineCatalogTest {
 
-  private static final int ALL_CARDS = 600;
-  private static final int CARDS_IN_MUSIK = 80;
+  private static final int ALL_CARDS = 834;
+  private static final int CARDS_IN_MUSIK = 107;
 
   private final JdbcClient jdbc =
       JdbcClient.create(TestDatabase.createFresh().migratedDataSource());
@@ -30,17 +30,17 @@ class PostgresTimelineCatalogTest {
       new PostgresTimelineCatalog(jdbc, JsonMapper.builder().build(), time, new Random(1));
 
   @Test
-  void theCatalogStartsWith600ValidCardsInEightPacks(CapturedOutput log) {
+  void theCatalogStartsWith834ValidCardsInEightPacks(CapturedOutput log) {
     assertThat(catalog.packs())
         .containsExactly(
-            new TimelinePack("erfindungen", "Erfindungen & Technik", 74),
-            new TimelinePack("entdeckungen", "Entdeckungen, Bücher & Kunst", 85),
-            new TimelinePack("filme", "Filme & Serien", 80),
+            new TimelinePack("erfindungen", "Erfindungen & Technik", 106),
+            new TimelinePack("entdeckungen", "Entdeckungen, Bücher & Kunst", 114),
+            new TimelinePack("filme", "Filme & Serien", 124),
             new TimelinePack("musik", "Musik", CARDS_IN_MUSIK),
-            new TimelinePack("spiele", "Spiele & Spielzeug", 71),
-            new TimelinePack("essen", "Essen, Marken & Läden", 63),
-            new TimelinePack("sport", "Sport", 69),
-            new TimelinePack("bauwerke", "Bauwerke & Verkehr", 78));
+            new TimelinePack("spiele", "Spiele & Spielzeug", 97),
+            new TimelinePack("essen", "Essen, Marken & Läden", 88),
+            new TimelinePack("sport", "Sport", 94),
+            new TimelinePack("bauwerke", "Bauwerke & Verkehr", 104));
     assertThat(catalog.deal(Optional.empty(), ALL_CARDS)).hasSize(ALL_CARDS);
     assertThat(log).doesNotContain("breaks the rules").doesNotContain("could not be read");
   }

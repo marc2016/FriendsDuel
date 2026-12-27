@@ -19,6 +19,17 @@ const WORDS: Record<OutlineKind, Words> = {
     place: 'Hauptstadt',
   },
   ISLAND: { what: 'Insel', question: 'Welche Insel ist das?', place: 'Größter Ort' },
+  AUSTRIAN_STATE: {
+    what: 'Bundesland',
+    question: 'Welches Bundesland in Österreich ist das?',
+    place: 'Landeshauptstadt',
+  },
+  SWISS_CANTON: { what: 'Kanton', question: 'Welcher Kanton ist das?', place: 'Hauptort' },
+  ITALIAN_REGION: {
+    what: 'Region',
+    question: 'Welche Region in Italien ist das?',
+    place: 'Hauptstadt',
+  },
 }
 
 export const NOTHING_TO_GUESS = 'Gerade gibt es keine Umrisse zum Raten.'

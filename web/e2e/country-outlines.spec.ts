@@ -31,7 +31,9 @@ const MAPS = JSON.parse(readFileSync(new URL('countries/maps.json', RESOURCES), 
   string,
   { outline: string }
 >
-const SEED = readFileSync(new URL('db/migration/V59__outline_catalog_seed.sql', RESOURCES), 'utf8')
+const SEED = ['V59__outline_catalog_seed.sql', 'V80__more_outline_content.sql']
+  .map((file) => readFileSync(new URL(`db/migration/${file}`, RESOURCES), 'utf8'))
+  .join('\n')
 
 /** The name behind an outline, which the server does not send before the reveal. */
 function nameOf(outline: string) {

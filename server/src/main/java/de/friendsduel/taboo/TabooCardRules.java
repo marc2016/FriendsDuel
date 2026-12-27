@@ -37,7 +37,8 @@ public final class TabooCardRules {
     }
     List<String> texts =
         Stream.concat(
-                Stream.concat(Stream.of(card.term()), card.variants().stream()),
+                Stream.of(List.of(card.term()), card.variants(), card.termParts())
+                    .flatMap(List::stream),
                 card.forbidden().stream()
                     .flatMap(word -> Stream.concat(Stream.of(word.word()), word.forms().stream())))
             .toList();

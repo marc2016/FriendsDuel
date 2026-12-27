@@ -40,7 +40,7 @@ describe('TabooPhoneView', () => {
     render(<TabooPhoneView content={GUARDING} allowedActions={['BUZZ']} act={vi.fn()} />)
 
     expect(screen.getByText('Strand')).toBeVisible()
-    expect(screen.getByText('Fällt ein verbotenes Wort? Dann buzzern!')).toBeVisible()
+    expect(screen.getByText('Verbotenes Wort oder Teil des Begriffs? Dann buzzern!')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Richtig' })).not.toBeInTheDocument()
   })
 

@@ -480,6 +480,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "cardGolf",
+    name: "Kartengolf",
+    grid: fromRows([
+      "................",
+      "......WR........",
+      "......WRRR......",
+      "......WRRRRR....",
+      "......WRRR......",
+      "......WR........",
+      "......W.........",
+      "......W...KKKK..",
+      "......W..KWWWWK.",
+      "......W..KWWWWK.",
+      "...GGGWGGKWWLWK.",
+      ".GGGGKKKGGKWWK..",
+      "GGGGGGGGGGGKKGGG",
+      "GGGYYYGGGGGGGGGG",
+      ".GYYYYYYGGGGGGG.",
+      "...YYYY.GGGGG...",
+    ]),
+  },
+  {
     id: "sockHunt",
     name: "Sockenjagd",
     grid: fromRows([

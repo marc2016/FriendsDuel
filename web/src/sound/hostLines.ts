@@ -23,6 +23,7 @@ export const SPOKEN_GAMES: Record<string, string> = {
   alienAlarm: 'Alien-Alarm',
   blindStopwatch: 'Blind-Stoppuhr',
   bluffGame: 'Bluff-Quiz',
+  cardGolf: 'Kartengolf',
   colourSequence: 'Farbfolge',
   confettiBomb: 'Konfetti-Bombe',
   countryOutlines: 'Ländersache',

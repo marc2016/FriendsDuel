@@ -1,0 +1,1031 @@
+{
+  "pack": "star-trek",
+  "name": "Star Trek",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-st-0001",
+      "question": "Wie heißt das Raumschiff von Captain Kirk?",
+      "answer": "Enterprise",
+      "wrong": [
+        "Voyager",
+        "Defiant",
+        "Discovery"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0002",
+      "question": "Von welchem Planeten stammt Spocks Vater?",
+      "answer": "Vulkan",
+      "wrong": [
+        "Romulus",
+        "Qo'noS",
+        "Bajor"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0003",
+      "question": "Wer spielte in der ersten Serie Captain Kirk?",
+      "answer": "William Shatner",
+      "wrong": [
+        "Leonard Nimoy",
+        "Patrick Stewart",
+        "DeForest Kelley"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0004",
+      "question": "Mit welcher Technik kommt die Crew ohne Shuttle auf einen Planeten?",
+      "answer": "Beamen",
+      "wrong": [
+        "Hyperraumsprung",
+        "Sternentor",
+        "Zeitkapsel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0005",
+      "question": "Wie heißt der Antrieb, der schneller als das Licht ist?",
+      "answer": "Warp-Antrieb",
+      "wrong": [
+        "Hyperantrieb",
+        "Impulsantrieb",
+        "Raketenantrieb"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0006",
+      "question": "Welcher Captain trinkt gern „Tee, Earl Grey, heiß“?",
+      "answer": "Jean-Luc Picard",
+      "wrong": [
+        "James T. Kirk",
+        "Kathryn Janeway",
+        "Benjamin Sisko"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0007",
+      "question": "Wie heißt das Raumschiff von Captain Janeway?",
+      "answer": "Voyager",
+      "wrong": [
+        "Enterprise",
+        "Defiant",
+        "Titan"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0008",
+      "question": "Was ist Data?",
+      "answer": "Ein Androide",
+      "wrong": [
+        "Ein Vulkanier",
+        "Ein Hologramm",
+        "Ein Klingone"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0009",
+      "question": "Welcher Klingone dient auf der Enterprise von Captain Picard?",
+      "answer": "Worf",
+      "wrong": [
+        "Gowron",
+        "Martok",
+        "Kor"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0010",
+      "question": "Wie grüßen Vulkanier mit der gespreizten Hand auf Deutsch?",
+      "answer": "Lebe lang und in Frieden",
+      "wrong": [
+        "Möge die Macht mit dir sein",
+        "Widerstand ist zwecklos",
+        "Zum Mond und zurück"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0011",
+      "question": "Welche Wesen sagen „Widerstand ist zwecklos“?",
+      "answer": "Die Borg",
+      "wrong": [
+        "Die Ferengi",
+        "Die Tribbles",
+        "Die Trill"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0012",
+      "question": "Wie heißt der Raum für holografische Abenteuer?",
+      "answer": "Holodeck",
+      "wrong": [
+        "Maschinenraum",
+        "Brücke",
+        "Bereitschaftsraum"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0013",
+      "question": "Welches Gerät macht auf der Enterprise Essen und Getränke?",
+      "answer": "Replikator",
+      "wrong": [
+        "Tricorder",
+        "Transporter",
+        "Phaser"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0014",
+      "question": "Welches Handgerät misst und untersucht fast alles?",
+      "answer": "Tricorder",
+      "wrong": [
+        "Kommunikator",
+        "Hypospray",
+        "Replikator"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0015",
+      "question": "Wie heißt die Organisation, zu der die Schiffe der Serie gehören?",
+      "answer": "Sternenflotte",
+      "wrong": [
+        "Rebellenallianz",
+        "Raumpatrouille",
+        "Galaktische Garde"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0016",
+      "question": "Welche Farbe hat das Blut von Vulkaniern?",
+      "answer": "Grün",
+      "wrong": [
+        "Rot",
+        "Blau",
+        "Gelb"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0017",
+      "question": "Welcher Arzt bildet mit Kirk und Spock das berühmte Trio?",
+      "answer": "McCoy",
+      "wrong": [
+        "Bashir",
+        "Phlox",
+        "Crusher"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0018",
+      "question": "Wo liegt das Hauptquartier der Sternenflotte?",
+      "answer": "San Francisco",
+      "wrong": [
+        "New York",
+        "London",
+        "Tokio"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0019",
+      "question": "Wie heißt der Schiffsarzt auf Kirks Enterprise mit Spitznamen?",
+      "answer": "Pille",
+      "wrong": [
+        "Scotty",
+        "Nummer Eins",
+        "Spritze"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0020",
+      "question": "Was sind Tribbles?",
+      "answer": "Kleine pelzige Tiere",
+      "wrong": [
+        "Klingonische Schwerter",
+        "Vulkanische Musikinstrumente",
+        "Romulanische Raumschiffe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-st-0021",
+      "question": "Wer erschuf Star Trek?",
+      "answer": "Gene Roddenberry",
+      "wrong": [
+        "George Lucas",
+        "Joss Whedon",
+        "Steven Spielberg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0022",
+      "question": "In welchem Jahr lief die erste Folge im US-Fernsehen?",
+      "answer": "1966",
+      "wrong": [
+        "1959",
+        "1972",
+        "1977"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0023",
+      "question": "Welche Farbe haben die Uniformen der Brückenleitung in „Das nächste Jahrhundert“?",
+      "answer": "Rot",
+      "wrong": [
+        "Gelb",
+        "Blau",
+        "Grün"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0024",
+      "question": "Wer spielte Captain Picard?",
+      "answer": "Patrick Stewart",
+      "wrong": [
+        "Jonathan Frakes",
+        "Brent Spiner",
+        "Avery Brooks"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0025",
+      "question": "Wie heißt der Erste Offizier von Picard?",
+      "answer": "William Riker",
+      "wrong": [
+        "Geordi La Forge",
+        "Wesley Crusher",
+        "Miles O'Brien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0026",
+      "question": "Was trägt Geordi La Forge vor den Augen?",
+      "answer": "Einen VISOR",
+      "wrong": [
+        "Eine Sonnenbrille",
+        "Ein Monokel",
+        "Eine Tauchermaske"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0027",
+      "question": "Wer spielte Geordi La Forge?",
+      "answer": "LeVar Burton",
+      "wrong": [
+        "Michael Dorn",
+        "Tim Russ",
+        "Garrett Wang"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0028",
+      "question": "Wie heißt die Bar auf Deep Space Nine?",
+      "answer": "Quark's",
+      "wrong": [
+        "Zehn Vorne",
+        "Mos-Eisley-Bar",
+        "Sandrine's"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0029",
+      "question": "Zu welchem Volk gehört Quark?",
+      "answer": "Ferengi",
+      "wrong": [
+        "Cardassianer",
+        "Bajoraner",
+        "Talaxianer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0030",
+      "question": "In welcher Bar arbeitet Guinan auf der Enterprise?",
+      "answer": "Zehn Vorne",
+      "wrong": [
+        "Quark's",
+        "Sandrine's",
+        "Vic's"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0031",
+      "question": "Wer spielte Guinan auf der Enterprise?",
+      "answer": "Whoopi Goldberg",
+      "wrong": [
+        "Diana Ross",
+        "Oprah Winfrey",
+        "Halle Berry"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0032",
+      "question": "In welchem Quadranten strandet die Voyager?",
+      "answer": "Delta-Quadrant",
+      "wrong": [
+        "Alpha-Quadrant",
+        "Beta-Quadrant",
+        "Gamma-Quadrant"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0033",
+      "question": "Welche frühere Borg kommt auf der Voyager an Bord?",
+      "answer": "Seven of Nine",
+      "wrong": [
+        "Kes",
+        "B'Elanna Torres",
+        "Jadzia Dax"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0034",
+      "question": "Wer spielte Seven of Nine?",
+      "answer": "Jeri Ryan",
+      "wrong": [
+        "Kate Mulgrew",
+        "Terry Farrell",
+        "Nana Visitor"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0035",
+      "question": "Was ist der Doktor auf der Voyager?",
+      "answer": "Ein Hologramm",
+      "wrong": [
+        "Ein Androide",
+        "Ein Vulkanier",
+        "Ein Trill"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0036",
+      "question": "Wer erfand laut Star Trek den Warp-Antrieb der Menschen?",
+      "answer": "Zefram Cochrane",
+      "wrong": [
+        "Montgomery Scott",
+        "Noonien Soong",
+        "Jonathan Archer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0037",
+      "question": "Wer kommandiert Deep Space Nine?",
+      "answer": "Benjamin Sisko",
+      "wrong": [
+        "Kira Nerys",
+        "Jean-Luc Picard",
+        "Miles O'Brien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0038",
+      "question": "Wie heißt der Gestaltwandler auf Deep Space Nine?",
+      "answer": "Odo",
+      "wrong": [
+        "Garak",
+        "Rom",
+        "Bashir"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0039",
+      "question": "Welchen Beruf gibt Garak auf Deep Space Nine an?",
+      "answer": "Schneider",
+      "wrong": [
+        "Friseur",
+        "Koch",
+        "Juwelier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0040",
+      "question": "Wie nennt man das klingonische Schwert mit der gebogenen Klinge?",
+      "answer": "Bat'leth",
+      "wrong": [
+        "Lirpa",
+        "Katana",
+        "Excalibur"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0041",
+      "question": "Was essen Klingonen gern lebend?",
+      "answer": "Gagh, eine Art Würmer",
+      "wrong": [
+        "Tribbles am Spieß",
+        "Plomeek-Suppe",
+        "Sternenmuscheln"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0042",
+      "question": "Wie heißt die Heimat der Klingonen?",
+      "answer": "Qo'noS",
+      "wrong": [
+        "Vulkan",
+        "Cardassia Prime",
+        "Ferenginar"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0043",
+      "question": "Wie heißt Datas Katze?",
+      "answer": "Spot",
+      "wrong": [
+        "Neelix",
+        "Porthos",
+        "Tribble"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0044",
+      "question": "Welches Tier hat Captain Archer an Bord?",
+      "answer": "Einen Beagle",
+      "wrong": [
+        "Eine Katze",
+        "Einen Papagei",
+        "Einen Goldfisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0045",
+      "question": "Wie heißt der Beagle von Captain Archer?",
+      "answer": "Porthos",
+      "wrong": [
+        "Athos",
+        "Spot",
+        "Toby"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0046",
+      "question": "Wie heißt Datas „böser“ Bruder?",
+      "answer": "Lore",
+      "wrong": [
+        "Lal",
+        "Loki",
+        "Locutus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0047",
+      "question": "Wie heißt das allmächtige Wesen, das Picard gern ärgert?",
+      "answer": "Q",
+      "wrong": [
+        "K",
+        "X",
+        "Z"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0048",
+      "question": "Welches Instrument spielt Riker gern?",
+      "answer": "Posaune",
+      "wrong": [
+        "Geige",
+        "Schlagzeug",
+        "Querflöte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0049",
+      "question": "Welches Instrument spielt Data unter anderem?",
+      "answer": "Geige",
+      "wrong": [
+        "Posaune",
+        "Harfe",
+        "Trommel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0050",
+      "question": "Wer spielte Mr. Spock in der ersten Serie?",
+      "answer": "Leonard Nimoy",
+      "wrong": [
+        "Zachary Quinto",
+        "George Takei",
+        "James Doohan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0051",
+      "question": "Wie heißt der Steuermann auf Kirks Enterprise?",
+      "answer": "Sulu",
+      "wrong": [
+        "Scotty",
+        "McCoy",
+        "Tuvok"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0052",
+      "question": "Welche Aufgabe hat Uhura auf Kirks Enterprise?",
+      "answer": "Kommunikation",
+      "wrong": [
+        "Navigation",
+        "Medizin",
+        "Maschinenraum"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0053",
+      "question": "Welcher Star-Trek-Film dreht sich um die Rettung von Buckelwalen?",
+      "answer": "Zurück in die Gegenwart",
+      "wrong": [
+        "Das unentdeckte Land",
+        "Der erste Kontakt",
+        "Nemesis"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0054",
+      "question": "Wie nennt man die Regel, sich nicht in fremde Kulturen einzumischen?",
+      "answer": "Oberste Direktive",
+      "wrong": [
+        "Goldene Regel",
+        "Vulkanisches Gesetz",
+        "Erster Paragraf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0055",
+      "question": "Was bedeutet das vulkanische „Pon Farr“?",
+      "answer": "Die Paarungszeit",
+      "wrong": [
+        "Ein Festessen",
+        "Ein Schachzug",
+        "Eine Begrüßung"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0056",
+      "question": "Was fasst Spock bei der Gedankenverschmelzung an?",
+      "answer": "Das Gesicht des anderen",
+      "wrong": [
+        "Die Schulter des anderen",
+        "Die Hände des anderen",
+        "Einen Kristall"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0057",
+      "question": "Welches Spiel spielen Kirk und Spock gern?",
+      "answer": "Dreidimensionales Schach",
+      "wrong": [
+        "Poker",
+        "Backgammon",
+        "Darts"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0058",
+      "question": "Was spielen die Offiziere auf Picards Enterprise regelmäßig zusammen?",
+      "answer": "Poker",
+      "wrong": [
+        "Schach",
+        "Bowling",
+        "Monopoly"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0059",
+      "question": "Wie heißt der Kristall, der den Warp-Antrieb regelt?",
+      "answer": "Dilithium",
+      "wrong": [
+        "Kyber",
+        "Kryptonit",
+        "Naquadah"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0060",
+      "question": "Wie heißt der Koch und Reiseführer auf der Voyager?",
+      "answer": "Neelix",
+      "wrong": [
+        "Tuvok",
+        "Chakotay",
+        "Quark"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0061",
+      "question": "Wie heißt die Counselor auf Picards Enterprise?",
+      "answer": "Deanna Troi",
+      "wrong": [
+        "Beverly Crusher",
+        "Tasha Yar",
+        "Ro Laren"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0062",
+      "question": "Wer ist der Chefingenieur auf Kirks Enterprise?",
+      "answer": "Montgomery Scott",
+      "wrong": [
+        "Leonard McCoy",
+        "Hikaru Sulu",
+        "Pavel Chekov"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0063",
+      "question": "Welche Serie erzählt von den einfachen Leuten auf der U.S.S. Cerritos?",
+      "answer": "Lower Decks",
+      "wrong": [
+        "Prodigy",
+        "Discovery",
+        "Picard"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0064",
+      "question": "Wie heißt der Captain in „Strange New Worlds“?",
+      "answer": "Christopher Pike",
+      "wrong": [
+        "Gabriel Lorca",
+        "James T. Kirk",
+        "Jonathan Archer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0065",
+      "question": "Wer ist die Hauptfigur von „Star Trek: Discovery“?",
+      "answer": "Michael Burnham",
+      "wrong": [
+        "Sylvia Tilly",
+        "Philippa Georgiou",
+        "Una Chin-Riley"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-st-0066",
+      "question": "Welche Kennung trägt Kirks Enterprise?",
+      "answer": "NCC-1701",
+      "wrong": [
+        "NCC-74656",
+        "NX-01",
+        "NCC-1864"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0067",
+      "question": "Welche Kennung trägt die Voyager?",
+      "answer": "NCC-74656",
+      "wrong": [
+        "NCC-1701-D",
+        "NX-74205",
+        "NCC-1031"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0068",
+      "question": "Welche Kennung trägt Picards erste Enterprise?",
+      "answer": "NCC-1701-D",
+      "wrong": [
+        "NCC-1701-A",
+        "NCC-1701-E",
+        "NCC-1701-B"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0069",
+      "question": "In welchem Jahr treffen Menschen laut „Der erste Kontakt“ die Vulkanier?",
+      "answer": "2063",
+      "wrong": [
+        "2151",
+        "2020",
+        "2364"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0070",
+      "question": "Wie heißt der Sprachforscher, der die klingonische Sprache ausarbeitete?",
+      "answer": "Marc Okrand",
+      "wrong": [
+        "J. R. R. Tolkien",
+        "David Peterson",
+        "Paul Frommer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0071",
+      "question": "Wer schuf laut Star Trek den Androiden Data?",
+      "answer": "Noonien Soong",
+      "wrong": [
+        "Zefram Cochrane",
+        "Richard Daystrom",
+        "Leonard McCoy"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0072",
+      "question": "Wie heißt der Android, den Data als seine Tochter baut?",
+      "answer": "Lal",
+      "wrong": [
+        "Lore",
+        "Soji",
+        "B-4"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0073",
+      "question": "Wie heißt das erste Kind von Worf?",
+      "answer": "Alexander",
+      "wrong": [
+        "Kurn",
+        "Mogh",
+        "Toral"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0074",
+      "question": "Wie nennen die Borg den assimilierten Picard?",
+      "answer": "Locutus",
+      "wrong": [
+        "Hugh",
+        "Unimatrix",
+        "Tertius"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0075",
+      "question": "Wie heißt der einzelne Borg, der auf der Enterprise einen Namen bekommt?",
+      "answer": "Hugh",
+      "wrong": [
+        "Icheb",
+        "Lore",
+        "Tom"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0076",
+      "question": "Wie viele Erwerbsregeln haben die Ferengi?",
+      "answer": "285",
+      "wrong": [
+        "100",
+        "99",
+        "1001"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0077",
+      "question": "Wie lautet die erste Erwerbsregel der Ferengi sinngemäß?",
+      "answer": "Gib einmal erhaltenes Geld nie zurück",
+      "wrong": [
+        "Der Kunde ist König",
+        "Teile alles gerecht",
+        "Vertraue jedem"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0078",
+      "question": "Wie heißt das Wesen, das in Jadzia lebt?",
+      "answer": "Dax",
+      "wrong": [
+        "Odan",
+        "Kahn",
+        "Tal"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0079",
+      "question": "Welches Volk kann einen Symbionten in sich tragen?",
+      "answer": "Trill",
+      "wrong": [
+        "Bajoraner",
+        "Betazoiden",
+        "Andorianer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0080",
+      "question": "Was tragen Bajoraner als religiösen Schmuck?",
+      "answer": "Einen Ohrring",
+      "wrong": [
+        "Einen Stirnreif",
+        "Einen Nasenring",
+        "Ein Armband"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0081",
+      "question": "Welches Volk hat blaue Haut und Antennen?",
+      "answer": "Andorianer",
+      "wrong": [
+        "Bolianer",
+        "Tellariten",
+        "Talaxianer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0082",
+      "question": "Wie heißt Spocks Vater?",
+      "answer": "Sarek",
+      "wrong": [
+        "Surak",
+        "Sybok",
+        "Soval"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0083",
+      "question": "Wie heißt Spocks menschliche Mutter?",
+      "answer": "Amanda",
+      "wrong": [
+        "Christine",
+        "Helena",
+        "Winona"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0084",
+      "question": "Wer gilt als Begründer der vulkanischen Logik?",
+      "answer": "Surak",
+      "wrong": [
+        "Sarek",
+        "T'Pau",
+        "Tuvok"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0085",
+      "question": "Wie heißt das Schiff, das zu Deep Space Nine gehört und sich tarnen kann?",
+      "answer": "Defiant",
+      "wrong": [
+        "Reliant",
+        "Excelsior",
+        "Prometheus"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0086",
+      "question": "Welches Schiff kommandiert Sulu später als Captain?",
+      "answer": "Excelsior",
+      "wrong": [
+        "Reliant",
+        "Grissom",
+        "Stargazer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0087",
+      "question": "Wie hieß Picards erstes Kommando?",
+      "answer": "Stargazer",
+      "wrong": [
+        "Hood",
+        "Excelsior",
+        "Bozeman"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0088",
+      "question": "Wo wuchs Jean-Luc Picard auf?",
+      "answer": "Auf einem Weingut in Frankreich",
+      "wrong": [
+        "Auf einem Bauernhof in Iowa",
+        "In einem Dorf in Schottland",
+        "Auf einer Mondstation"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0089",
+      "question": "In welchem US-Bundesstaat wurde Kirk geboren?",
+      "answer": "Iowa",
+      "wrong": [
+        "Texas",
+        "Kalifornien",
+        "Ohio"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0090",
+      "question": "Was sagt Picard, wenn ein Befehl ausgeführt werden soll?",
+      "answer": "Energie!",
+      "wrong": [
+        "Attacke!",
+        "Abfahrt!",
+        "Los geht's!"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0091",
+      "question": "Wie heißt der Hologramm-Barsänger auf Deep Space Nine?",
+      "answer": "Vic Fontaine",
+      "wrong": [
+        "Felix Leiter",
+        "Minuet",
+        "Leonardo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0092",
+      "question": "Wie heißt die Heimatwelt der Ferengi?",
+      "answer": "Ferenginar",
+      "wrong": [
+        "Risa",
+        "Rura Penthe",
+        "Betazed"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-st-0093",
+      "question": "Welcher Planet ist in Star Trek für Urlaub bekannt?",
+      "answer": "Risa",
+      "wrong": [
+        "Vulkan",
+        "Cardassia Prime",
+        "Remus"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

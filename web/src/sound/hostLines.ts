@@ -40,6 +40,7 @@ export const SPOKEN_GAMES: Record<string, string> = {
   pixelRace: 'Pixel-Rennen',
   pixelSnakes: 'Pixel-Schlangen',
   posterRound: 'Filmplakate',
+  quizCake: 'Quiztorte',
   reactionRound: 'Reaktionsrunde',
   sameWavelength: 'Gleiche Welle',
   snowballFight: 'Schneeballschlacht',

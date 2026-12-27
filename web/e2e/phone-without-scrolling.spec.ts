@@ -56,6 +56,7 @@ const GAMES = [
   'Ländersache',
   'Wo liegt das?',
   'Filmplakate',
+  'Quiztorte',
 ]
 // The server of these tests has no songs for it.
 const NOT_OFFERED_HERE = ['Musikquiz']

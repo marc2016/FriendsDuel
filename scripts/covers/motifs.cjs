@@ -304,6 +304,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "quizCake",
+    name: "Quiztorte",
+    grid: fromRows([
+      ".......W........",
+      "....WWWW........",
+      "...WWPPP........",
+      "..WWPPPP........",
+      ".WWPPPPP......W.",
+      ".WOWWPPP....WYW.",
+      ".WOOWWPP...WYYW.",
+      "WWOOOOWWWWYYYYWW",
+      "WWOOOOWWWWYYYYWW",
+      ".WOOWWBBGGWWYYW.",
+      ".WOWWBBBGGGWWYW.",
+      ".WWBBBBBGGGGGWW.",
+      "..WWBBBBGGGGWW..",
+      "...WWBBBGGGWW...",
+      "....WWWWWWWW....",
+      ".......WW.......",
+    ]),
+  },
+  {
     id: "timeline",
     name: "Zeitstrahl",
     grid: fromRows([

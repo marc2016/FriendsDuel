@@ -1,0 +1,624 @@
+{
+  "pack": "science-fiction",
+  "name": "Science-Fiction",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-sf-0001",
+      "question": "Welches Auto ist die Zeitmaschine in „Zurück in die Zukunft“?",
+      "answer": "DeLorean",
+      "wrong": [
+        "Ferrari",
+        "Mustang",
+        "Käfer"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0002",
+      "question": "Wie heißt der Außerirdische, der nach Hause telefonieren will?",
+      "answer": "E.T.",
+      "wrong": [
+        "Alf",
+        "Yoda",
+        "Spock"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0003",
+      "question": "Welcher Außerirdische wohnt bei Familie Tanner?",
+      "answer": "Alf",
+      "wrong": [
+        "E.T.",
+        "Mork",
+        "Stitch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0004",
+      "question": "Was mag Alf besonders gern zum Essen?",
+      "answer": "Katzen",
+      "wrong": [
+        "Hunde",
+        "Fische",
+        "Vögel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0005",
+      "question": "Welche Anzüge tragen die „Men in Black“?",
+      "answer": "Schwarze",
+      "wrong": [
+        "Weiße",
+        "Rote",
+        "Silberne"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0006",
+      "question": "Womit reist Doctor Who?",
+      "answer": "Mit einer blauen Polizeizelle",
+      "wrong": [
+        "Mit einem roten Bus",
+        "Mit einem Auto",
+        "Mit einem Zug"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0007",
+      "question": "Welche Zahl ist die Antwort auf alles in „Per Anhalter durch die Galaxis“?",
+      "answer": "42",
+      "wrong": [
+        "7",
+        "13",
+        "99"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0008",
+      "question": "Welche Farbe haben die Na'vi in „Avatar“?",
+      "answer": "Blau",
+      "wrong": [
+        "Grün",
+        "Rot",
+        "Gelb"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0009",
+      "question": "Wie heißt der Mond, auf dem „Avatar“ spielt?",
+      "answer": "Pandora",
+      "wrong": [
+        "Endor",
+        "Titan",
+        "Europa"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0010",
+      "question": "Was sollte man laut „Per Anhalter durch die Galaxis“ immer dabeihaben?",
+      "answer": "Ein Handtuch",
+      "wrong": [
+        "Einen Regenschirm",
+        "Ein Messer",
+        "Eine Karte"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sf-0011",
+      "question": "Wie heißt der Erfinder in „Zurück in die Zukunft“?",
+      "answer": "Doc Brown",
+      "wrong": [
+        "Marty McFly",
+        "Biff Tannen",
+        "George McFly"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0012",
+      "question": "Wer spielte Marty McFly?",
+      "answer": "Michael J. Fox",
+      "wrong": [
+        "Christopher Lloyd",
+        "Matthew Broderick",
+        "Tom Hanks"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0013",
+      "question": "Wie viele Gigawatt braucht die Zeitmaschine in „Zurück in die Zukunft“?",
+      "answer": "1,21",
+      "wrong": [
+        "2,5",
+        "88",
+        "0,5"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0014",
+      "question": "Wie schnell muss der DeLorean für die Zeitreise fahren?",
+      "answer": "88 Meilen pro Stunde",
+      "wrong": [
+        "100 Meilen pro Stunde",
+        "55 Meilen pro Stunde",
+        "142 Meilen pro Stunde"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0015",
+      "question": "In welches Jahr reist Marty im ersten Film zurück?",
+      "answer": "1955",
+      "wrong": [
+        "1885",
+        "1965",
+        "1945"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0016",
+      "question": "Welcher Hund gehört Doc Brown 1985?",
+      "answer": "Einstein",
+      "wrong": [
+        "Kopernikus",
+        "Newton",
+        "Edison"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0017",
+      "question": "Wie heißt die Zeitmaschine von Doctor Who?",
+      "answer": "TARDIS",
+      "wrong": [
+        "DeLorean",
+        "Zeitkapsel",
+        "Serenity"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0018",
+      "question": "Was ist das Besondere am Inneren der TARDIS?",
+      "answer": "Es ist innen größer als außen",
+      "wrong": [
+        "Es ist unsichtbar",
+        "Es ist aus Wasser",
+        "Es steht auf dem Kopf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0019",
+      "question": "Welches Werkzeug benutzt der Doctor oft?",
+      "answer": "Schallschraubenzieher",
+      "wrong": [
+        "Lichtschwert",
+        "Laserpistole",
+        "Zauberstab"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0020",
+      "question": "Welche rollenden Gegner rufen „Eliminieren!“?",
+      "answer": "Daleks",
+      "wrong": [
+        "Cybermen",
+        "Borg",
+        "Zylonen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0021",
+      "question": "Wer schrieb „Per Anhalter durch die Galaxis“?",
+      "answer": "Douglas Adams",
+      "wrong": [
+        "Terry Pratchett",
+        "Isaac Asimov",
+        "Arthur C. Clarke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0022",
+      "question": "Wie heißt der depressive Roboter aus „Per Anhalter durch die Galaxis“?",
+      "answer": "Marvin",
+      "wrong": [
+        "Bender",
+        "Bishop",
+        "Robby"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0023",
+      "question": "Wer schrieb „Der Wüstenplanet“?",
+      "answer": "Frank Herbert",
+      "wrong": [
+        "Isaac Asimov",
+        "Philip K. Dick",
+        "Stanisław Lem"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0024",
+      "question": "Wie heißt der Wüstenplanet bei Frank Herbert?",
+      "answer": "Arrakis",
+      "wrong": [
+        "Tatooine",
+        "Vulcan",
+        "Caladan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0025",
+      "question": "Welcher Stoff ist auf dem Wüstenplaneten so wertvoll?",
+      "answer": "Spice",
+      "wrong": [
+        "Gold",
+        "Kristalle",
+        "Salz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0026",
+      "question": "Welche Tiere leben im Sand von Arrakis?",
+      "answer": "Riesige Würmer",
+      "wrong": [
+        "Riesige Käfer",
+        "Riesige Skorpione",
+        "Riesige Schlangen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0027",
+      "question": "Wie heißt der Computer in „2001: Odyssee im Weltraum“?",
+      "answer": "HAL 9000",
+      "wrong": [
+        "GLaDOS",
+        "Skynet",
+        "Mother"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0028",
+      "question": "Wer führte bei „2001: Odyssee im Weltraum“ Regie?",
+      "answer": "Stanley Kubrick",
+      "wrong": [
+        "Steven Spielberg",
+        "Ridley Scott",
+        "George Lucas"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0029",
+      "question": "Wie heißt der trinkfreudige Roboter aus „Futurama“?",
+      "answer": "Bender",
+      "wrong": [
+        "Marvin",
+        "Fry",
+        "Zoidberg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0030",
+      "question": "Für welche Firma arbeitet Fry in „Futurama“?",
+      "answer": "Planet Express",
+      "wrong": [
+        "Galaxy Mail",
+        "Star Cargo",
+        "Moon Post"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0031",
+      "question": "Welches Raumschiff fliegt Malcolm Reynolds in „Firefly“?",
+      "answer": "Serenity",
+      "wrong": [
+        "Galactica",
+        "Rocinante",
+        "Moya"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0032",
+      "question": "Wie heißt das Raumschiff in der deutschen Serie „Raumpatrouille“?",
+      "answer": "Orion",
+      "wrong": [
+        "Galaxis",
+        "Sojus",
+        "Hydra"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0033",
+      "question": "Welches Haushaltsgerät steckte im Steuerpult des Raumschiffs Orion?",
+      "answer": "Ein Bügeleisen",
+      "wrong": [
+        "Ein Toaster",
+        "Ein Föhn",
+        "Ein Mixer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0034",
+      "question": "Welche deutsche Heftreihe begann 1961 mit einem Flug zum Mond?",
+      "answer": "Perry Rhodan",
+      "wrong": [
+        "Jerry Cotton",
+        "John Sinclair",
+        "Lassiter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0035",
+      "question": "Welche Parodie von Bully spielt im Weltraum?",
+      "answer": "(T)Raumschiff Surprise",
+      "wrong": [
+        "Der Schuh des Manitu",
+        "Lissi und der wilde Kaiser",
+        "Buddy"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0036",
+      "question": "Welche Komödie von Mel Brooks nimmt „Star Wars“ auf den Arm?",
+      "answer": "Spaceballs",
+      "wrong": [
+        "Galaxy Quest",
+        "Men in Black",
+        "Barbarella"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0037",
+      "question": "Wer schrieb „20.000 Meilen unter dem Meer“?",
+      "answer": "Jules Verne",
+      "wrong": [
+        "H. G. Wells",
+        "Mary Shelley",
+        "Karl May"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0038",
+      "question": "Wer schrieb „Die Zeitmaschine“?",
+      "answer": "H. G. Wells",
+      "wrong": [
+        "Jules Verne",
+        "Ray Bradbury",
+        "George Orwell"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0039",
+      "question": "Wer spielt in „Interstellar“ den Piloten Cooper?",
+      "answer": "Matthew McConaughey",
+      "wrong": [
+        "Matt Damon",
+        "Christian Bale",
+        "George Clooney"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0040",
+      "question": "Welches Gemüse baut Mark Watney in „Der Marsianer“ an?",
+      "answer": "Kartoffeln",
+      "wrong": [
+        "Karotten",
+        "Tomaten",
+        "Bohnen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0041",
+      "question": "In welchem Film trifft Bruce Willis auf Leeloo?",
+      "answer": "Das fünfte Element",
+      "wrong": [
+        "Total Recall",
+        "Armageddon",
+        "Twelve Monkeys"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0042",
+      "question": "Welchen Beruf hat Korben Dallas im „Fünften Element“?",
+      "answer": "Taxifahrer",
+      "wrong": [
+        "Postbote",
+        "Lehrer",
+        "Koch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sf-0043",
+      "question": "Wer formulierte die drei Robotergesetze?",
+      "answer": "Isaac Asimov",
+      "wrong": [
+        "Arthur C. Clarke",
+        "Philip K. Dick",
+        "Karel Čapek"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0044",
+      "question": "Aus welcher Sprache stammt das Wort „Roboter“?",
+      "answer": "Tschechisch",
+      "wrong": [
+        "Russisch",
+        "Englisch",
+        "Latein"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0045",
+      "question": "Nach welchem Roman entstand „Blade Runner“?",
+      "answer": "Träumen Androiden von elektrischen Schafen?",
+      "wrong": [
+        "Ich, der Robot",
+        "Neuromancer",
+        "Solaris"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0046",
+      "question": "Wer schrieb „Solaris“?",
+      "answer": "Stanisław Lem",
+      "wrong": [
+        "Isaac Asimov",
+        "Andrzej Sapkowski",
+        "Boris Strugazki"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0047",
+      "question": "Was ist „Babylon 5“ in der gleichnamigen Serie?",
+      "answer": "Eine Raumstation",
+      "wrong": [
+        "Ein Raumschiff",
+        "Ein Planet",
+        "Ein Roboter"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0048",
+      "question": "Wer ist der Commander der „Galactica“ in der Neuauflage?",
+      "answer": "William Adama",
+      "wrong": [
+        "Gaius Baltar",
+        "Saul Tigh",
+        "Lee Adama"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0049",
+      "question": "Wie heißt das Raumschiff in „The Expanse“?",
+      "answer": "Rocinante",
+      "wrong": [
+        "Serenity",
+        "Nostromo",
+        "Discovery"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0050",
+      "question": "Was steht in „Per Anhalter durch die Galaxis“ groß auf dem Reiseführer?",
+      "answer": "Keine Panik",
+      "wrong": [
+        "Gute Reise",
+        "Bitte lächeln",
+        "Achtung, Vogonen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0051",
+      "question": "Welches Volk schreibt laut Douglas Adams besonders schlechte Gedichte?",
+      "answer": "Vogonen",
+      "wrong": [
+        "Klingonen",
+        "Dentrassi",
+        "Marsianer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0052",
+      "question": "Wie heißt das lebende Raumschiff in „Farscape“?",
+      "answer": "Moya",
+      "wrong": [
+        "Talyn",
+        "Lexx",
+        "Andromeda"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0053",
+      "question": "Welcher Film von 1927 zeigt eine Zukunftsstadt und einen Maschinenmenschen?",
+      "answer": "Metropolis",
+      "wrong": [
+        "Nosferatu",
+        "Die Frau im Mond",
+        "M"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0054",
+      "question": "Wer führte bei „Metropolis“ Regie?",
+      "answer": "Fritz Lang",
+      "wrong": [
+        "Friedrich Wilhelm Murnau",
+        "Billy Wilder",
+        "Ernst Lubitsch"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0055",
+      "question": "Welche Figur in „Doctor Who“ hat zwei Herzen?",
+      "answer": "Der Doctor",
+      "wrong": [
+        "Rose Tyler",
+        "Captain Jack",
+        "Donna Noble"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sf-0056",
+      "question": "Von welchem Planeten stammt der Doctor?",
+      "answer": "Gallifrey",
+      "wrong": [
+        "Skaro",
+        "Trenzalore",
+        "Mondas"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

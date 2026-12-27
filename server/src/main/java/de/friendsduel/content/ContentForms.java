@@ -250,7 +250,17 @@ final class ContentForms {
                   of("confusions", "Verwechslungen", ContentFieldKind.LIST),
                   of("place", "Hauptstadt oder größter Ort", ContentFieldKind.LINE),
                   of("fact", "Satz zur Auflösung", ContentFieldKind.TEXT)),
-              content -> withMainAnswer(content, "name", "accepted")));
+              content -> withMainAnswer(content, "name", "accepted")),
+          new ContentForm(
+              "quizCake",
+              List.of("question"),
+              true,
+              List.of(
+                  of("question", "Frage", ContentFieldKind.TEXT),
+                  of("answer", "Richtige Antwort", ContentFieldKind.LINE),
+                  of("wrong", "Falsche Antworten", ContentFieldKind.LIST).withHint("Genau 3"),
+                  DIFFICULTY),
+              AS_IT_IS));
 
   private ContentForms() {}
 

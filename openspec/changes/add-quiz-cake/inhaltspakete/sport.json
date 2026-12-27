@@ -1,0 +1,558 @@
+{
+  "pack": "sport",
+  "name": "Sport",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-sp-0001",
+      "question": "Wie viele Spieler stehen je Fußballteam auf dem Platz?",
+      "answer": "11",
+      "wrong": [
+        "10",
+        "9",
+        "12"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0002",
+      "question": "Wie lange dauert ein normales Fußballspiel ohne Nachspielzeit?",
+      "answer": "90 Minuten",
+      "wrong": [
+        "60 Minuten",
+        "80 Minuten",
+        "100 Minuten"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0003",
+      "question": "Wie viele Ringe hat das olympische Zeichen?",
+      "answer": "Fünf",
+      "wrong": [
+        "Vier",
+        "Sechs",
+        "Sieben"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0004",
+      "question": "In welcher Sportart gibt es Aufschlag, Rückhand und Match?",
+      "answer": "Tennis",
+      "wrong": [
+        "Golf",
+        "Handball",
+        "Rudern"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0005",
+      "question": "Alle wie viele Jahre finden Olympische Sommerspiele statt?",
+      "answer": "Vier",
+      "wrong": [
+        "Zwei",
+        "Drei",
+        "Fünf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0006",
+      "question": "Womit spielt man Eishockey?",
+      "answer": "Mit Schläger und Puck",
+      "wrong": [
+        "Mit Ball und Netz",
+        "Mit Kugel und Kegel",
+        "Mit Stein und Besen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0007",
+      "question": "Welche Farbe hat das Trikot des Führenden der Tour de France?",
+      "answer": "Gelb",
+      "wrong": [
+        "Grün",
+        "Rot",
+        "Blau"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0008",
+      "question": "In welcher Sportart zielt man auf „Bullseye“?",
+      "answer": "Darts",
+      "wrong": [
+        "Billard",
+        "Bowling",
+        "Golf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0009",
+      "question": "Wie viele Kegel stehen beim Bowling?",
+      "answer": "Zehn",
+      "wrong": [
+        "Neun",
+        "Zwölf",
+        "Acht"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0010",
+      "question": "Wie viele Figuren hat jeder Spieler beim Schach am Anfang?",
+      "answer": "16",
+      "wrong": [
+        "12",
+        "18",
+        "20"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0011",
+      "question": "Welche Schachfigur darf über andere springen?",
+      "answer": "Springer",
+      "wrong": [
+        "Läufer",
+        "Turm",
+        "Dame"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0012",
+      "question": "In welcher Sportart wirft man auf einen Korb?",
+      "answer": "Basketball",
+      "wrong": [
+        "Volleyball",
+        "Handball",
+        "Hockey"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sp-0013",
+      "question": "Wie viele Spieler hat ein Basketballteam auf dem Feld?",
+      "answer": "Fünf",
+      "wrong": [
+        "Sechs",
+        "Sieben",
+        "Vier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0014",
+      "question": "Wie viele Spieler hat ein Handballteam auf dem Feld mit Torwart?",
+      "answer": "Sieben",
+      "wrong": [
+        "Sechs",
+        "Acht",
+        "Elf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0015",
+      "question": "Wie viele Spieler hat ein Volleyballteam auf dem Feld?",
+      "answer": "Sechs",
+      "wrong": [
+        "Fünf",
+        "Sieben",
+        "Acht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0016",
+      "question": "Wie lang ist ein Marathon ungefähr?",
+      "answer": "42,195 km",
+      "wrong": [
+        "40 km",
+        "50 km",
+        "21 km"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0017",
+      "question": "In welchem Jahr wurde Deutschland zuletzt Fußball-Weltmeister der Männer?",
+      "answer": "2014",
+      "wrong": [
+        "2006",
+        "1990",
+        "2018"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0018",
+      "question": "Wer schoss das Siegtor im WM-Finale 2014?",
+      "answer": "Mario Götze",
+      "wrong": [
+        "Thomas Müller",
+        "Miroslav Klose",
+        "André Schürrle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0019",
+      "question": "Wer war der Trainer der deutschen Weltmeister 2014?",
+      "answer": "Joachim Löw",
+      "wrong": [
+        "Jürgen Klinsmann",
+        "Hansi Flick",
+        "Rudi Völler"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0020",
+      "question": "In welchem Land fand die Fußball-WM 2006 statt?",
+      "answer": "Deutschland",
+      "wrong": [
+        "Südafrika",
+        "Frankreich",
+        "Brasilien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0021",
+      "question": "Welches Land gewann am häufigsten die Fußball-WM der Männer?",
+      "answer": "Brasilien",
+      "wrong": [
+        "Deutschland",
+        "Italien",
+        "Argentinien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0022",
+      "question": "Wie heißt das Stadion des FC Bayern?",
+      "answer": "Allianz Arena",
+      "wrong": [
+        "Olympiastadion",
+        "Signal Iduna Park",
+        "Volksparkstadion"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0023",
+      "question": "Welcher Verein spielt in Schwarz-Gelb im größten Stadion Deutschlands?",
+      "answer": "Borussia Dortmund",
+      "wrong": [
+        "Schalke 04",
+        "Dynamo Dresden",
+        "Alemannia Aachen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0024",
+      "question": "Wer gewann als jüngster Spieler 1985 Wimbledon?",
+      "answer": "Boris Becker",
+      "wrong": [
+        "Michael Stich",
+        "Björn Borg",
+        "Stefan Edberg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0025",
+      "question": "Welche Deutsche gewann 22 Grand-Slam-Titel im Tennis-Einzel?",
+      "answer": "Steffi Graf",
+      "wrong": [
+        "Angelique Kerber",
+        "Sabine Lisicki",
+        "Anke Huber"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0026",
+      "question": "Auf welchem Belag spielt man in Wimbledon?",
+      "answer": "Rasen",
+      "wrong": [
+        "Sand",
+        "Hartplatz",
+        "Teppich"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0027",
+      "question": "Wie oft wurde Michael Schumacher Formel-1-Weltmeister?",
+      "answer": "Sieben",
+      "wrong": [
+        "Fünf",
+        "Vier",
+        "Neun"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0028",
+      "question": "Für welches Team holte Michael Schumacher fünf seiner Titel?",
+      "answer": "Ferrari",
+      "wrong": [
+        "Benetton",
+        "Mercedes",
+        "McLaren"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0029",
+      "question": "Wer hält den Weltrekord über 100 Meter der Männer?",
+      "answer": "Usain Bolt",
+      "wrong": [
+        "Carl Lewis",
+        "Tyson Gay",
+        "Yohan Blake"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0030",
+      "question": "Aus welchem Land kommt Usain Bolt?",
+      "answer": "Jamaika",
+      "wrong": [
+        "USA",
+        "Kuba",
+        "Trinidad"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0031",
+      "question": "In welchem Land entstand Judo?",
+      "answer": "Japan",
+      "wrong": [
+        "China",
+        "Korea",
+        "Thailand"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0032",
+      "question": "Welche Gürtelfarbe tragen Meister im Judo?",
+      "answer": "Schwarz",
+      "wrong": [
+        "Rot-Gelb",
+        "Blau",
+        "Braun"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0033",
+      "question": "Wie heißt die höchste Fußballliga in England?",
+      "answer": "Premier League",
+      "wrong": [
+        "Championship",
+        "La Liga",
+        "Serie A"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0034",
+      "question": "Wie heißt das Finale der amerikanischen Football-Liga?",
+      "answer": "Super Bowl",
+      "wrong": [
+        "World Series",
+        "Stanley Cup",
+        "Rose Bowl"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0035",
+      "question": "Welcher Sport verbindet Skilanglauf und Schießen?",
+      "answer": "Biathlon",
+      "wrong": [
+        "Triathlon",
+        "Nordische Kombination",
+        "Curling"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0036",
+      "question": "Welche drei Sportarten gehören zum Triathlon?",
+      "answer": "Schwimmen, Radfahren, Laufen",
+      "wrong": [
+        "Laufen, Reiten, Schwimmen",
+        "Rudern, Laufen, Radfahren",
+        "Skifahren, Laufen, Schwimmen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0037",
+      "question": "Bei welchem Sport wischt man das Eis?",
+      "answer": "Curling",
+      "wrong": [
+        "Eishockey",
+        "Bobfahren",
+        "Eisschnelllauf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0038",
+      "question": "Wie viele Löcher hat eine volle Golfrunde?",
+      "answer": "18",
+      "wrong": [
+        "9",
+        "12",
+        "21"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0039",
+      "question": "Wie nennt man beim Golf einen Schlag unter Par?",
+      "answer": "Birdie",
+      "wrong": [
+        "Eagle",
+        "Bogey",
+        "Albatros"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0040",
+      "question": "Wie viele Punkte bringt ein Treffer ins Bullseye bei Darts?",
+      "answer": "50",
+      "wrong": [
+        "100",
+        "25",
+        "60"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sp-0041",
+      "question": "Wie viele Punkte ist beim Darts die höchste Aufnahme mit drei Pfeilen?",
+      "answer": "180",
+      "wrong": [
+        "150",
+        "200",
+        "170"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0042",
+      "question": "Wo fanden 1896 die ersten Olympischen Spiele der Neuzeit statt?",
+      "answer": "Athen",
+      "wrong": [
+        "Paris",
+        "London",
+        "Rom"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0043",
+      "question": "Wer belebte die Olympischen Spiele der Neuzeit wieder?",
+      "answer": "Pierre de Coubertin",
+      "wrong": [
+        "Jules Rimet",
+        "Henri Desgrange",
+        "Juan Samaranch"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0044",
+      "question": "Wie hoch hängt ein Basketballkorb?",
+      "answer": "3,05 Meter",
+      "wrong": [
+        "2,43 Meter",
+        "3,50 Meter",
+        "2,75 Meter"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0045",
+      "question": "Wie breit ist ein Fußballtor?",
+      "answer": "7,32 Meter",
+      "wrong": [
+        "6,50 Meter",
+        "8,00 Meter",
+        "5,44 Meter"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0046",
+      "question": "Welche Sprungtechnik im Hochsprung führte Dick Fosbury ein?",
+      "answer": "Rückwärts über die Latte",
+      "wrong": [
+        "Schere",
+        "Salto",
+        "Hocke"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0047",
+      "question": "Wie viele Felder hat ein Schachbrett?",
+      "answer": "64",
+      "wrong": [
+        "81",
+        "100",
+        "49"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0048",
+      "question": "Wie heißt der Zug, bei dem König und Turm zugleich ziehen?",
+      "answer": "Rochade",
+      "wrong": [
+        "En passant",
+        "Gambit",
+        "Patt"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0049",
+      "question": "In welcher Stadt steht das Stadion Maracanã?",
+      "answer": "Rio de Janeiro",
+      "wrong": [
+        "Buenos Aires",
+        "São Paulo",
+        "Lissabon"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sp-0050",
+      "question": "Wie heißt das berühmte Pferderennen in England mit den vielen Hüten?",
+      "answer": "Royal Ascot",
+      "wrong": [
+        "Epsom Classic",
+        "Oxford Race",
+        "Henley Regatta"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

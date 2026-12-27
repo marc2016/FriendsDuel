@@ -1,0 +1,569 @@
+{
+  "pack": "essen",
+  "name": "Essen & Trinken",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-es-0001",
+      "question": "Aus welchem Land kommt die Pizza?",
+      "answer": "Italien",
+      "wrong": [
+        "Spanien",
+        "Griechenland",
+        "USA"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0002",
+      "question": "Woraus macht man Pommes?",
+      "answer": "Kartoffeln",
+      "wrong": [
+        "Karotten",
+        "Mais",
+        "Reis"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0003",
+      "question": "Was ist die Hauptzutat von Guacamole?",
+      "answer": "Avocado",
+      "wrong": [
+        "Gurke",
+        "Erbsen",
+        "Spinat"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0004",
+      "question": "Aus welchem Land kommt Sushi?",
+      "answer": "Japan",
+      "wrong": [
+        "China",
+        "Thailand",
+        "Vietnam"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0005",
+      "question": "Welche Frucht wird zu Wein?",
+      "answer": "Traube",
+      "wrong": [
+        "Apfel",
+        "Kirsche",
+        "Pflaume"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0006",
+      "question": "Aus welcher Frucht entsteht eine Rosine?",
+      "answer": "Weintraube",
+      "wrong": [
+        "Pflaume",
+        "Aprikose",
+        "Kirsche"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0007",
+      "question": "Welches Getreide steckt in Popcorn?",
+      "answer": "Mais",
+      "wrong": [
+        "Weizen",
+        "Reis",
+        "Hafer"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0008",
+      "question": "Woraus macht man Butter?",
+      "answer": "Aus Sahne",
+      "wrong": [
+        "Aus Eiern",
+        "Aus Mehl",
+        "Aus Öl"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0009",
+      "question": "Welche Nudelform sieht aus wie Schmetterlinge?",
+      "answer": "Farfalle",
+      "wrong": [
+        "Penne",
+        "Spaghetti",
+        "Fusilli"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0010",
+      "question": "Welche Farbe hat Kurkuma?",
+      "answer": "Gelb",
+      "wrong": [
+        "Rot",
+        "Grün",
+        "Schwarz"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0011",
+      "question": "Aus welchem Land kommen Tacos?",
+      "answer": "Mexiko",
+      "wrong": [
+        "Spanien",
+        "Brasilien",
+        "Kuba"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0012",
+      "question": "Welches Gebäck gehört zum Karneval und ist mit Marmelade gefüllt?",
+      "answer": "Berliner",
+      "wrong": [
+        "Brezel",
+        "Croissant",
+        "Waffel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-es-0013",
+      "question": "Was ist die Hauptzutat von Hummus?",
+      "answer": "Kichererbsen",
+      "wrong": [
+        "Linsen",
+        "Bohnen",
+        "Erbsen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0014",
+      "question": "Woraus macht man Tofu?",
+      "answer": "Aus Sojabohnen",
+      "wrong": [
+        "Aus Reis",
+        "Aus Kuhmilch",
+        "Aus Fisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0015",
+      "question": "Welcher Käse gehört auf eine klassische Pizza Margherita?",
+      "answer": "Mozzarella",
+      "wrong": [
+        "Gouda",
+        "Feta",
+        "Camembert"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0016",
+      "question": "Welche Farben zeigt eine Pizza Margherita wie die Flagge?",
+      "answer": "Rot, Weiß, Grün",
+      "wrong": [
+        "Blau, Weiß, Rot",
+        "Schwarz, Rot, Gelb",
+        "Rot, Gelb, Rot"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0017",
+      "question": "Aus welchem Land kommt der Feta?",
+      "answer": "Griechenland",
+      "wrong": [
+        "Türkei",
+        "Italien",
+        "Bulgarien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0018",
+      "question": "Aus welchem Land kommt der Gouda?",
+      "answer": "Niederlande",
+      "wrong": [
+        "Dänemark",
+        "Schweiz",
+        "Frankreich"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0019",
+      "question": "Aus welcher Milch macht man traditionell Roquefort?",
+      "answer": "Schafsmilch",
+      "wrong": [
+        "Kuhmilch",
+        "Ziegenmilch",
+        "Büffelmilch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0020",
+      "question": "Woraus gewinnt man Schokolade?",
+      "answer": "Kakaobohnen",
+      "wrong": [
+        "Kaffeebohnen",
+        "Haselnüsse",
+        "Vanilleschoten"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0021",
+      "question": "Welches Gewürz ist das teuerste der Welt?",
+      "answer": "Safran",
+      "wrong": [
+        "Vanille",
+        "Zimt",
+        "Kardamom"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0022",
+      "question": "Aus welcher Pflanze stammt Safran?",
+      "answer": "Aus einem Krokus",
+      "wrong": [
+        "Aus einer Rose",
+        "Aus einer Orchidee",
+        "Aus einer Lilie"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0023",
+      "question": "Aus welcher Pflanzenfamilie stammt die Vanille?",
+      "answer": "Orchideen",
+      "wrong": [
+        "Gräser",
+        "Rosen",
+        "Kakteen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0024",
+      "question": "Was gehört in Spaghetti Carbonara nach Originalrezept nicht hinein?",
+      "answer": "Sahne",
+      "wrong": [
+        "Eier",
+        "Käse",
+        "Pfeffer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0025",
+      "question": "Welcher Kuchen aus Baden enthält Kirschen, Sahne und Schokolade?",
+      "answer": "Schwarzwälder Kirschtorte",
+      "wrong": [
+        "Frankfurter Kranz",
+        "Sachertorte",
+        "Donauwelle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0026",
+      "question": "Aus welcher Stadt stammt die Sachertorte?",
+      "answer": "Wien",
+      "wrong": [
+        "Salzburg",
+        "Berlin",
+        "Zürich"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0027",
+      "question": "Womit wird eine Sachertorte bestrichen, unter der Schokolade?",
+      "answer": "Aprikosenmarmelade",
+      "wrong": [
+        "Himbeermarmelade",
+        "Nougat",
+        "Marzipan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0028",
+      "question": "Aus welchem Land stammt das Croissant in seiner heutigen Form?",
+      "answer": "Frankreich",
+      "wrong": [
+        "Belgien",
+        "Italien",
+        "Schweiz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0029",
+      "question": "Welche Stadt ist für Marzipan bekannt?",
+      "answer": "Lübeck",
+      "wrong": [
+        "Bremen",
+        "Kiel",
+        "Nürnberg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0030",
+      "question": "Welche Stadt ist für Lebkuchen bekannt?",
+      "answer": "Nürnberg",
+      "wrong": [
+        "Lübeck",
+        "Mainz",
+        "Erfurt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0031",
+      "question": "Woraus besteht Marzipan vor allem?",
+      "answer": "Mandeln und Zucker",
+      "wrong": [
+        "Nüsse und Honig",
+        "Mehl und Butter",
+        "Kokos und Milch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0032",
+      "question": "Welches Getränk entsteht aus Hopfen, Malz, Hefe und Wasser?",
+      "answer": "Bier",
+      "wrong": [
+        "Wein",
+        "Most",
+        "Whisky"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0033",
+      "question": "Welcher Kaffee besteht aus Espresso und viel aufgeschäumter Milch im Glas?",
+      "answer": "Latte macchiato",
+      "wrong": [
+        "Ristretto",
+        "Americano",
+        "Mokka"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0034",
+      "question": "Was ist ein Espresso mit wenig Milchschaum?",
+      "answer": "Espresso macchiato",
+      "wrong": [
+        "Espresso doppio",
+        "Cappuccino",
+        "Lungo"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0035",
+      "question": "Welche Nuss ist eigentlich eine Hülsenfrucht?",
+      "answer": "Erdnuss",
+      "wrong": [
+        "Haselnuss",
+        "Walnuss",
+        "Paranuss"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0036",
+      "question": "Welche schwäbische Teigtasche heißt auch „Herrgottsbscheißerle“?",
+      "answer": "Maultasche",
+      "wrong": [
+        "Ravioli",
+        "Pelmeni",
+        "Piroggen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0037",
+      "question": "Was isst man in München traditionell zur Weißwurst?",
+      "answer": "Süßen Senf",
+      "wrong": [
+        "Ketchup",
+        "Meerrettich",
+        "Mayonnaise"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0038",
+      "question": "Womit wird Miso-Suppe gewürzt?",
+      "answer": "Paste aus Sojabohnen",
+      "wrong": [
+        "Tomatenmark",
+        "Kokosmilch",
+        "Currypulver"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0039",
+      "question": "Was ist die grüne, scharfe Beilage beim Sushi?",
+      "answer": "Wasabi",
+      "wrong": [
+        "Pesto",
+        "Guacamole",
+        "Minzsoße"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-es-0040",
+      "question": "Welches Land streitet mit Australien um die Erfindung der Pavlova-Torte?",
+      "answer": "Neuseeland",
+      "wrong": [
+        "England",
+        "Russland",
+        "Kanada"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0041",
+      "question": "Welches Gemüse lässt man für Sauerkraut gären?",
+      "answer": "Weißkohl",
+      "wrong": [
+        "Wirsing",
+        "Chinakohl",
+        "Blumenkohl"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0042",
+      "question": "Wie heißt das koreanische Gericht aus vergorenem Kohl?",
+      "answer": "Kimchi",
+      "wrong": [
+        "Bibimbap",
+        "Tempura",
+        "Bulgogi"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0043",
+      "question": "Welches Obst nennt man in Österreich „Marille“?",
+      "answer": "Aprikose",
+      "wrong": [
+        "Pfirsich",
+        "Pflaume",
+        "Kirsche"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0044",
+      "question": "Was sind in Österreich „Erdäpfel“?",
+      "answer": "Kartoffeln",
+      "wrong": [
+        "Erdbeeren",
+        "Äpfel",
+        "Rüben"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0045",
+      "question": "Was sind in Österreich „Paradeiser“?",
+      "answer": "Tomaten",
+      "wrong": [
+        "Paprika",
+        "Pfirsiche",
+        "Radieschen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0046",
+      "question": "Was ist eine Quitte?",
+      "answer": "Eine Frucht",
+      "wrong": [
+        "Ein Fisch",
+        "Ein Käse",
+        "Ein Gewürz"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0047",
+      "question": "Was vom Ei kommt in klassischen Eierlikör?",
+      "answer": "Das Eigelb",
+      "wrong": [
+        "Das Eiweiß",
+        "Die Schale",
+        "Nur der Eischnee"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0048",
+      "question": "Aus welchem Land kommt der Halloumi?",
+      "answer": "Zypern",
+      "wrong": [
+        "Marokko",
+        "Portugal",
+        "Ungarn"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0049",
+      "question": "Was ist ein Rollmops?",
+      "answer": "Ein eingelegter Hering",
+      "wrong": [
+        "Eine Teigrolle",
+        "Ein kleiner Hund",
+        "Eine Wurst"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0050",
+      "question": "Welche Stadt gab der „Bolognese“ den Namen?",
+      "answer": "Bologna",
+      "wrong": [
+        "Boulogne",
+        "Barcelona",
+        "Bergamo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-es-0051",
+      "question": "Wie nennt man bissfest gekochte Nudeln?",
+      "answer": "al dente",
+      "wrong": [
+        "al forno",
+        "al pesto",
+        "alla nonna"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

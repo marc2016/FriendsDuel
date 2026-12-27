@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Zweiunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Kartengolf, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Dreiunddreißig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Quiztorte, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Schneeballschlacht, Kartengolf, Zeitstrahl, Wo liegt das?, Ländersache, Filmplakate und Turmverteidigung, dazu das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte, 265 Umrisse von Ländern, Staaten und Inseln und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Dazu 1.092 Quizfragen in 17 Themen für die Quiztorte. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -349,6 +349,23 @@ Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Baue
 <p>
   <img src="docs/screenshots/hide-and-seek/game/phone-hidden.png" alt="Handy beim Verstecken: als Gegenstand verkleidet, darunter Steuerknüppel und Kostüme" width="250">
   <img src="docs/screenshots/hide-and-seek/game/phone-seeking.png" alt="Handy beim Suchen: der Lichtkegel der Taschenlampe und der Knopf Erwischt!" width="250">
+</p>
+
+### Quiztorte
+
+Ein Quiz mit Themen, die ihr euch aussucht: Star Trek, Star Wars, Stargate, Technik & Computer, Weltraum, Videospiele, Filme und zehn weitere. Für richtige Antworten sammelt jedes Team Tortenstücke, eines je Thema.
+
+- Die Spieler stimmen vorher am Handy über die Themen ab, oder der Raum-Admin legt drei bis sechs fest.
+- Reihum wählt einer aus dem Team am Zug ein Thema. Alle antworten gleichzeitig, im Team zählt die Mehrheit.
+- Liegt das Team am Zug falsch und das andere richtig, geht das Tortenstück an das andere Team.
+- Eine volle Torte beendet das Spiel früher und bringt Extrapunkte.
+
+![Quiztorte auf dem Fernseher: die Frage mit vier Antworten, links und rechts die Torten der beiden Teams](docs/screenshots/quiz-cake/tv-question.png)
+
+<p>
+  <img src="docs/screenshots/quiz-cake/phone-vote.png" alt="Handy bei der Abstimmung: alle Themen als Knöpfe mit der Zahl der Stimmen" width="250">
+  <img src="docs/screenshots/quiz-cake/phone-choose.png" alt="Handy am Zug: beide Torten und die Themen, die der eigenen noch fehlen" width="250">
+  <img src="docs/screenshots/quiz-cake/phone-question.png" alt="Handy bei einer Frage: vier Antworten zum Antippen" width="250">
 </p>
 
 ### Zeitstrahl

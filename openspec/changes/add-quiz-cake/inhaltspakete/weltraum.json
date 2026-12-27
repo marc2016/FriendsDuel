@@ -1,0 +1,613 @@
+{
+  "pack": "weltraum",
+  "name": "Weltraum",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-wa-0001",
+      "question": "Welcher Planet ist der Sonne am nächsten?",
+      "answer": "Merkur",
+      "wrong": [
+        "Venus",
+        "Mars",
+        "Erde"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0002",
+      "question": "Welcher Planet ist der größte im Sonnensystem?",
+      "answer": "Jupiter",
+      "wrong": [
+        "Saturn",
+        "Neptun",
+        "Erde"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0003",
+      "question": "Welchen Planeten nennt man den Roten Planeten?",
+      "answer": "Mars",
+      "wrong": [
+        "Venus",
+        "Merkur",
+        "Jupiter"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0004",
+      "question": "Welcher Planet ist für seine auffälligen Ringe bekannt?",
+      "answer": "Saturn",
+      "wrong": [
+        "Mars",
+        "Venus",
+        "Merkur"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0005",
+      "question": "Wer betrat als erster Mensch den Mond?",
+      "answer": "Neil Armstrong",
+      "wrong": [
+        "Buzz Aldrin",
+        "Juri Gagarin",
+        "Michael Collins"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0006",
+      "question": "In welchem Jahr betraten Menschen zum ersten Mal den Mond?",
+      "answer": "1969",
+      "wrong": [
+        "1959",
+        "1975",
+        "1981"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0007",
+      "question": "Wer war der erste Mensch im Weltraum?",
+      "answer": "Juri Gagarin",
+      "wrong": [
+        "Neil Armstrong",
+        "John Glenn",
+        "Alan Shepard"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0008",
+      "question": "Wie heißt unsere Heimatgalaxie?",
+      "answer": "Milchstraße",
+      "wrong": [
+        "Andromeda",
+        "Pegasus",
+        "Orion"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0009",
+      "question": "Wie viele Planeten hat unser Sonnensystem?",
+      "answer": "Acht",
+      "wrong": [
+        "Sieben",
+        "Neun",
+        "Zehn"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0010",
+      "question": "Was ist die Sonne?",
+      "answer": "Ein Stern",
+      "wrong": [
+        "Ein Planet",
+        "Ein Mond",
+        "Ein Komet"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0011",
+      "question": "Wie heißt die amerikanische Raumfahrtbehörde?",
+      "answer": "NASA",
+      "wrong": [
+        "ESA",
+        "CNN",
+        "FIFA"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0012",
+      "question": "Wofür steht „ISS“ auf Deutsch?",
+      "answer": "Internationale Raumstation",
+      "wrong": [
+        "Interner Sonnensegler",
+        "Irdischer Satellitendienst",
+        "Innere Sternenstraße"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0013",
+      "question": "Wie lange braucht die Erde für einen Weg um die Sonne?",
+      "answer": "Ein Jahr",
+      "wrong": [
+        "Einen Monat",
+        "Einen Tag",
+        "Zehn Jahre"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0014",
+      "question": "Was sieht man, wenn der Mond zwischen Erde und Sonne steht?",
+      "answer": "Eine Sonnenfinsternis",
+      "wrong": [
+        "Eine Mondfinsternis",
+        "Ein Polarlicht",
+        "Einen Kometen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wa-0015",
+      "question": "Wie lange braucht das Licht von der Sonne zur Erde ungefähr?",
+      "answer": "Acht Minuten",
+      "wrong": [
+        "Acht Sekunden",
+        "Eine Stunde",
+        "Einen Tag"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0016",
+      "question": "Welcher Planet ist der heißeste?",
+      "answer": "Venus",
+      "wrong": [
+        "Merkur",
+        "Mars",
+        "Jupiter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0017",
+      "question": "Welcher Planet dreht sich fast „auf der Seite liegend“?",
+      "answer": "Uranus",
+      "wrong": [
+        "Neptun",
+        "Saturn",
+        "Mars"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0018",
+      "question": "Wie heißt der höchste Vulkan im Sonnensystem?",
+      "answer": "Olympus Mons",
+      "wrong": [
+        "Mauna Kea",
+        "Ätna",
+        "Vesuvius Mons"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0019",
+      "question": "Auf welchem Himmelskörper steht der Olympus Mons?",
+      "answer": "Mars",
+      "wrong": [
+        "Mond",
+        "Venus",
+        "Io"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0020",
+      "question": "Was ist der Große Rote Fleck auf dem Jupiter?",
+      "answer": "Ein riesiger Sturm",
+      "wrong": [
+        "Ein Vulkan",
+        "Ein Ozean",
+        "Ein Krater"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0021",
+      "question": "Wie heißen die zwei Monde des Mars?",
+      "answer": "Phobos und Deimos",
+      "wrong": [
+        "Io und Europa",
+        "Titan und Rhea",
+        "Castor und Pollux"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0022",
+      "question": "Welcher ist der größte Mond des Saturn?",
+      "answer": "Titan",
+      "wrong": [
+        "Europa",
+        "Ganymed",
+        "Triton"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0023",
+      "question": "Wer entdeckte die vier großen Monde des Jupiter?",
+      "answer": "Galileo Galilei",
+      "wrong": [
+        "Johannes Kepler",
+        "Isaac Newton",
+        "Nikolaus Kopernikus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0024",
+      "question": "Was wurde 2006 vom Planeten zum Zwergplaneten?",
+      "answer": "Pluto",
+      "wrong": [
+        "Ceres",
+        "Neptun",
+        "Merkur"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0025",
+      "question": "Wie heißt das Teleskop, das seit 1990 um die Erde kreist?",
+      "answer": "Hubble",
+      "wrong": [
+        "Kepler",
+        "Galileo",
+        "Newton"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0026",
+      "question": "Welches Weltraumteleskop startete Weihnachten 2021?",
+      "answer": "James Webb",
+      "wrong": [
+        "Hubble",
+        "Spitzer",
+        "Euclid"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0027",
+      "question": "Wie hieß der erste Satellit der Welt?",
+      "answer": "Sputnik",
+      "wrong": [
+        "Explorer",
+        "Telstar",
+        "Astra"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0028",
+      "question": "Wie hieß die Mission der ersten Mondlandung?",
+      "answer": "Apollo 11",
+      "wrong": [
+        "Apollo 8",
+        "Apollo 17",
+        "Gemini 4"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0029",
+      "question": "Wie hieß die Landefähre von Apollo 11?",
+      "answer": "Eagle",
+      "wrong": [
+        "Columbia",
+        "Falcon",
+        "Aquarius"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0030",
+      "question": "Wer war der erste Deutsche im Weltraum?",
+      "answer": "Sigmund Jähn",
+      "wrong": [
+        "Ulf Merbold",
+        "Alexander Gerst",
+        "Thomas Reiter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0031",
+      "question": "Wer war als erste Frau im Weltraum?",
+      "answer": "Walentina Tereschkowa",
+      "wrong": [
+        "Sally Ride",
+        "Samantha Cristoforetti",
+        "Mae Jemison"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0032",
+      "question": "Welcher Deutsche kommandierte 2018 die ISS?",
+      "answer": "Alexander Gerst",
+      "wrong": [
+        "Matthias Maurer",
+        "Ulf Merbold",
+        "Thomas Reiter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0033",
+      "question": "Was ist ein Lichtjahr?",
+      "answer": "Eine Entfernung",
+      "wrong": [
+        "Eine Zeitspanne",
+        "Eine Helligkeit",
+        "Eine Geschwindigkeit"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0034",
+      "question": "Wie heißt der nächste Stern nach der Sonne?",
+      "answer": "Proxima Centauri",
+      "wrong": [
+        "Sirius",
+        "Polarstern",
+        "Beteigeuze"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0035",
+      "question": "Welcher Stern zeigt die Richtung Norden?",
+      "answer": "Polarstern",
+      "wrong": [
+        "Sirius",
+        "Wega",
+        "Aldebaran"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0036",
+      "question": "Zu welchem Sternbild gehört der Große Wagen?",
+      "answer": "Großer Bär",
+      "wrong": [
+        "Orion",
+        "Schwan",
+        "Löwe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0037",
+      "question": "Aus welchen Stoffen besteht die Sonne vor allem?",
+      "answer": "Wasserstoff und Helium",
+      "wrong": [
+        "Eisen und Nickel",
+        "Sauerstoff und Kohlenstoff",
+        "Lava und Gestein"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0038",
+      "question": "Wie heißt der Marsrover, der 2021 landete?",
+      "answer": "Perseverance",
+      "wrong": [
+        "Curiosity",
+        "Opportunity",
+        "Spirit"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0039",
+      "question": "Wie hieß der kleine Hubschrauber auf dem Mars?",
+      "answer": "Ingenuity",
+      "wrong": [
+        "Discovery",
+        "Endurance",
+        "Sojourner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0040",
+      "question": "Welches Phänomen verursacht der Sonnenwind am Himmel?",
+      "answer": "Polarlichter",
+      "wrong": [
+        "Regenbogen",
+        "Gewitter",
+        "Nebel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0041",
+      "question": "Wo liegt der europäische Weltraumbahnhof?",
+      "answer": "Kourou",
+      "wrong": [
+        "Cape Canaveral",
+        "Baikonur",
+        "Bremen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wa-0042",
+      "question": "Wie heißt die Sonde, die seit 1977 fliegt und am weitesten entfernt ist?",
+      "answer": "Voyager 1",
+      "wrong": [
+        "Pioneer 10",
+        "New Horizons",
+        "Cassini"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0043",
+      "question": "Was trägt die Sonde Voyager 1 für mögliche Außerirdische?",
+      "answer": "Eine goldene Schallplatte",
+      "wrong": [
+        "Eine Flagge aus Seide",
+        "Eine Bibel",
+        "Einen Computer mit Spielen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0044",
+      "question": "Welche Raumsonde flog 2015 an Pluto vorbei?",
+      "answer": "New Horizons",
+      "wrong": [
+        "Voyager 2",
+        "Juno",
+        "Cassini"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0045",
+      "question": "Wie hieß die Landeeinheit, die 2014 auf einem Kometen aufsetzte?",
+      "answer": "Philae",
+      "wrong": [
+        "Huygens",
+        "Beagle",
+        "Hayabusa"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0046",
+      "question": "Wie heißt der größte Mond im Sonnensystem?",
+      "answer": "Ganymed",
+      "wrong": [
+        "Titan",
+        "Kallisto",
+        "Triton"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0047",
+      "question": "Welcher Planet hat den längsten Tag, länger als sein Jahr?",
+      "answer": "Venus",
+      "wrong": [
+        "Merkur",
+        "Uranus",
+        "Mars"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0048",
+      "question": "Wie heißt der Mittelpunkt der Milchstraße, ein Schwarzes Loch?",
+      "answer": "Sagittarius A*",
+      "wrong": [
+        "Cygnus X-1",
+        "Messier 87",
+        "Andromeda A"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0049",
+      "question": "Welche Galaxie ist die nächste große Nachbarin der Milchstraße?",
+      "answer": "Andromedagalaxie",
+      "wrong": [
+        "Sombrerogalaxie",
+        "Strudelgalaxie",
+        "Zigarrengalaxie"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0050",
+      "question": "Welcher Mond des Jupiter hat viele aktive Vulkane?",
+      "answer": "Io",
+      "wrong": [
+        "Europa",
+        "Ganymed",
+        "Kallisto"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0051",
+      "question": "Wie viele Menschen haben bis 2025 den Mond betreten?",
+      "answer": "12",
+      "wrong": [
+        "2",
+        "6",
+        "24"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0052",
+      "question": "Wer spielte auf dem Mond Golf?",
+      "answer": "Alan Shepard",
+      "wrong": [
+        "Buzz Aldrin",
+        "Neil Armstrong",
+        "Eugene Cernan"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0053",
+      "question": "Zwischen welchen Planeten liegt der Asteroidengürtel?",
+      "answer": "Mars und Jupiter",
+      "wrong": [
+        "Erde und Mars",
+        "Jupiter und Saturn",
+        "Venus und Erde"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0054",
+      "question": "Wer fand heraus, dass Planeten auf Ellipsen um die Sonne laufen?",
+      "answer": "Johannes Kepler",
+      "wrong": [
+        "Nikolaus Kopernikus",
+        "Albert Einstein",
+        "Claudius Ptolemäus"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wa-0055",
+      "question": "Wie heißt der schnell rotierende Rest eines Sterns, der Signale aussendet?",
+      "answer": "Pulsar",
+      "wrong": [
+        "Quasar",
+        "Nova",
+        "Komet"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

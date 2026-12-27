@@ -336,7 +336,9 @@ test('the site admin adds a sentence, corrects it and switches it off, on a phon
   await listed.click()
 
   await expect(listed).not.toBeChecked()
-  await expect(pc.getByRole('form').getByRole('button', { name: 'Einschalten' })).toBeVisible()
+  await expect(
+    pc.getByRole('form').getByRole('switch', { name: 'Eingeschaltet' }),
+  ).not.toBeChecked()
   await expectNoHorizontalScrolling(pc)
   await expectTextContrastOfAtLeast4_5(pc)
   await openArea(pc, 'Protokoll')

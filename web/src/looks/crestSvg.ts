@@ -1,10 +1,11 @@
-import { CREST_GRID_WIDTH, crestRows } from '@/components/crest/pixelCrest'
+import { CREST_GRID_WIDTH, crestRows, type CrestShape } from '@/components/crest/pixelCrest'
 import { CREST_COLOURS } from '@/looks/redCarpet/crest'
 
-// The icon of the page: the compact pixel crest in the colours of the Pixel look, one rect per
-// run of cells of one tone. public/favicon.svg holds exactly this text.
-export function crestFaviconSvg(): string {
-  const rows = crestRows('compact')
+// The pixel crest as a standalone SVG file in the colours of the Pixel look, one rect per run of
+// cells of one tone. public/logo.svg holds the full crest with the name, public/favicon.svg the
+// compact one.
+export function crestSvg(shape: CrestShape): string {
+  const rows = crestRows(shape)
   const rects: string[] = []
   rows.forEach((row, y) => {
     let x = 0

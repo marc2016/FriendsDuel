@@ -197,6 +197,10 @@ Ein neues Spiel mit Katalog braucht drei Dinge, damit seine Einträge dort ersch
 
 Eine Migration, die einen gelieferten Eintrag überschreibt, ersetzt auch dessen Korrektur aus dem Admin-Bereich.
 
+## Logo als Datei
+
+`web/public/logo.svg` ist das ganze Logo mit Schriftzug und durchsichtigem Hintergrund, `web/public/favicon.svg` das Wappen ohne Namen. Die laufende App liefert beide aus, etwa unter `/logo.svg`. Beide entstehen aus `web/src/components/crest/pixelCrest.ts` über `crestSvg()`; ein Test schlägt fehl, wenn eine Datei nicht mehr zum Logo der App passt.
+
 ## Screenshots im README
 
 Die Bilder im README liegen in `docs/screenshots/`. Bei lokal laufendem Server ohne Testrunde und laufender Oberfläche spielt `node scripts/readme-screenshots.cjs <ordner>` einen Abend mit vier Handys und einem Fernseher durch, legt dabei zwei Konten an und nimmt alle Bilder neu auf.

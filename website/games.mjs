@@ -52,6 +52,11 @@ export const GAMES = [
     "Erfinde eine Antwort, die so echt klingt, dass die anderen darauf hereinfallen.",
   ],
   [
+    "quizCake",
+    "Quiztorte",
+    "Star Trek, Technik oder Musik? Wählt eure Themen und sammelt für jedes ein Tortenstück.",
+  ],
+  [
     "pictureZoom",
     "Bildzoom",
     "Ein winziger Ausschnitt zoomt langsam heraus. Wer erkennt das Bild zuerst?",

@@ -1,0 +1,1042 @@
+{
+  "pack": "stargate",
+  "name": "Stargate",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-sg-0001",
+      "question": "Was ist ein Stargate?",
+      "answer": "Ein Tor zu anderen Planeten",
+      "wrong": [
+        "Ein Raumschiff",
+        "Eine Raumstation",
+        "Eine Zeitmaschine"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0002",
+      "question": "Welche Form hat das Stargate?",
+      "answer": "Ein Ring",
+      "wrong": [
+        "Ein Dreieck",
+        "Ein Quadrat",
+        "Eine Kugel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0003",
+      "question": "Woran erinnert die Oberfläche des offenen Sternentors?",
+      "answer": "An Wasser",
+      "wrong": [
+        "An Feuer",
+        "An Sand",
+        "An Rauch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0004",
+      "question": "Wie heißt das Team von Jack O'Neill?",
+      "answer": "SG-1",
+      "wrong": [
+        "SG-7",
+        "A-Team",
+        "Alpha 1"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0005",
+      "question": "In welchem Land wurde das Stargate im Film gefunden?",
+      "answer": "Ägypten",
+      "wrong": [
+        "Mexiko",
+        "Griechenland",
+        "China"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0006",
+      "question": "Wie heißt der Archäologe von SG-1?",
+      "answer": "Daniel Jackson",
+      "wrong": [
+        "Rodney McKay",
+        "John Sheppard",
+        "Jonas Quinn"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0007",
+      "question": "Wer spielte Jack O'Neill in der Serie?",
+      "answer": "Richard Dean Anderson",
+      "wrong": [
+        "Kurt Russell",
+        "Ben Browder",
+        "Joe Flanigan"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0008",
+      "question": "Durch welche andere Serie wurde Richard Dean Anderson berühmt?",
+      "answer": "MacGyver",
+      "wrong": [
+        "Knight Rider",
+        "Das A-Team",
+        "Magnum"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0009",
+      "question": "Wie heißt die Physikerin von SG-1?",
+      "answer": "Samantha Carter",
+      "wrong": [
+        "Elizabeth Weir",
+        "Vala Mal Doran",
+        "Janet Fraiser"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0010",
+      "question": "Zu welchem Volk gehört Teal'c?",
+      "answer": "Jaffa",
+      "wrong": [
+        "Asgard",
+        "Nox",
+        "Wraith"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0011",
+      "question": "Was trägt Teal'c auf der Stirn?",
+      "answer": "Ein goldenes Zeichen",
+      "wrong": [
+        "Ein Stirnband",
+        "Eine Narbe",
+        "Einen Edelstein"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0012",
+      "question": "Welches Wort sagt Teal'c besonders gern?",
+      "answer": "In der Tat",
+      "wrong": [
+        "Hurra",
+        "Vielleicht",
+        "Faszinierend"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0013",
+      "question": "Wie sehen die Asgard aus?",
+      "answer": "Wie kleine graue Außerirdische",
+      "wrong": [
+        "Wie große Wikinger",
+        "Wie Echsen",
+        "Wie leuchtende Kugeln"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0014",
+      "question": "Welcher Asgard ist ein guter Freund von SG-1?",
+      "answer": "Thor",
+      "wrong": [
+        "Loki",
+        "Odin",
+        "Baldur"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0015",
+      "question": "Wie heißt die Serie, die in einer Stadt in der Pegasus-Galaxie spielt?",
+      "answer": "Stargate Atlantis",
+      "wrong": [
+        "Stargate Universe",
+        "Stargate Infinity",
+        "Stargate Origins"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0016",
+      "question": "Wie heißt der Gegner in „Stargate Atlantis“, der bleich ist und lange Haare hat?",
+      "answer": "Wraith",
+      "wrong": [
+        "Goa'uld",
+        "Ori",
+        "Asuraner"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0017",
+      "question": "Wie viele Symbole wählt man für eine normale Adresse in unserer Galaxie?",
+      "answer": "Sieben",
+      "wrong": [
+        "Drei",
+        "Zehn",
+        "Zwölf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0018",
+      "question": "Was ist ein Goa'uld in seiner eigentlichen Gestalt?",
+      "answer": "Ein schlangenartiges Wesen",
+      "wrong": [
+        "Ein Roboter",
+        "Ein Vogel",
+        "Eine Pflanze"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0019",
+      "question": "Aus welcher Mythologie haben viele Goa'uld ihre Namen?",
+      "answer": "Aus der ägyptischen",
+      "wrong": [
+        "Aus der nordischen",
+        "Aus der japanischen",
+        "Aus der keltischen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0020",
+      "question": "Wo steht das irdische Stargate in der Serie?",
+      "answer": "In einem Berg in Colorado",
+      "wrong": [
+        "In einer Höhle in Alaska",
+        "Unter dem Weißen Haus",
+        "In der Wüste Gobi"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sg-0021",
+      "question": "Wie heißt der Berg, in dem das Stargate-Kommando sitzt?",
+      "answer": "Cheyenne Mountain",
+      "wrong": [
+        "Mount Rushmore",
+        "Mount Whitney",
+        "Pikes Peak"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0022",
+      "question": "Wer drehte den Kinofilm „Stargate“?",
+      "answer": "Roland Emmerich",
+      "wrong": [
+        "George Lucas",
+        "James Cameron",
+        "Ridley Scott"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0023",
+      "question": "In welchem Jahr kam der Kinofilm „Stargate“ heraus?",
+      "answer": "1994",
+      "wrong": [
+        "1989",
+        "1997",
+        "2001"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0024",
+      "question": "Wer spielte Jack O'Neil im Kinofilm?",
+      "answer": "Kurt Russell",
+      "wrong": [
+        "Richard Dean Anderson",
+        "Bruce Willis",
+        "Mel Gibson"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0025",
+      "question": "Wer spielte Daniel Jackson im Kinofilm?",
+      "answer": "James Spader",
+      "wrong": [
+        "Michael Shanks",
+        "Jeff Goldblum",
+        "David Hewlett"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0026",
+      "question": "Wer spielte Daniel Jackson in der Serie?",
+      "answer": "Michael Shanks",
+      "wrong": [
+        "James Spader",
+        "Corin Nemec",
+        "Joe Flanigan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0027",
+      "question": "Wer spielte Samantha Carter?",
+      "answer": "Amanda Tapping",
+      "wrong": [
+        "Claudia Black",
+        "Torri Higginson",
+        "Teryl Rothery"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0028",
+      "question": "Wer spielte Teal'c?",
+      "answer": "Christopher Judge",
+      "wrong": [
+        "Tony Amendola",
+        "Jason Momoa",
+        "Rainbow Francks"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0029",
+      "question": "Wie viele Staffeln hat „Stargate SG-1“?",
+      "answer": "Zehn",
+      "wrong": [
+        "Fünf",
+        "Sieben",
+        "Zwölf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0030",
+      "question": "Wie viele Staffeln hat „Stargate Atlantis“?",
+      "answer": "Fünf",
+      "wrong": [
+        "Drei",
+        "Sieben",
+        "Zehn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0031",
+      "question": "Wie heißt der General, der das Stargate-Kommando in den ersten Staffeln leitet?",
+      "answer": "George Hammond",
+      "wrong": [
+        "Hank Landry",
+        "Jack O'Neill",
+        "Robert Kinsey"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0032",
+      "question": "Welches Metall steckt im Stargate und liefert viel Energie?",
+      "answer": "Naquadah",
+      "wrong": [
+        "Trinium",
+        "Dilithium",
+        "Vibranium"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0033",
+      "question": "Wie heißt das Gerät, mit dem man das Stargate anwählt?",
+      "answer": "DHD",
+      "wrong": [
+        "GPS",
+        "ZPM",
+        "MALP"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0034",
+      "question": "Welches fahrbare Gerät schickt man oft zuerst durchs Tor?",
+      "answer": "MALP",
+      "wrong": [
+        "DHD",
+        "ZPM",
+        "TARDIS"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0035",
+      "question": "Womit ist das Stargate der Erde vor ungebetenen Gästen geschützt?",
+      "answer": "Mit einer Iris",
+      "wrong": [
+        "Mit einem Vorhang",
+        "Mit einem Wassergraben",
+        "Mit einer Glaskuppel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0036",
+      "question": "Wer hat die Stargates gebaut?",
+      "answer": "Die Antiker",
+      "wrong": [
+        "Die Goa'uld",
+        "Die Asgard",
+        "Die Menschen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0037",
+      "question": "Wie nennt man die Energiequelle von Atlantis?",
+      "answer": "ZPM",
+      "wrong": [
+        "MALP",
+        "DHD",
+        "GDO"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0038",
+      "question": "Wer kommandiert das wichtigste Team in „Stargate Atlantis“?",
+      "answer": "John Sheppard",
+      "wrong": [
+        "Cameron Mitchell",
+        "Everett Young",
+        "Jack O'Neill"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0039",
+      "question": "Wer spielt John Sheppard?",
+      "answer": "Joe Flanigan",
+      "wrong": [
+        "Ben Browder",
+        "Jason Momoa",
+        "Paul McGillion"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0040",
+      "question": "Welche Frucht verträgt Rodney McKay überhaupt nicht?",
+      "answer": "Zitronen",
+      "wrong": [
+        "Bananen",
+        "Erdbeeren",
+        "Äpfel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0041",
+      "question": "Wer spielt Rodney McKay?",
+      "answer": "David Hewlett",
+      "wrong": [
+        "David Nykl",
+        "Robert Picardo",
+        "Robert Carlyle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0042",
+      "question": "Welcher spätere „Aquaman“ spielte in „Stargate Atlantis“ mit?",
+      "answer": "Jason Momoa",
+      "wrong": [
+        "Chris Hemsworth",
+        "Henry Cavill",
+        "Dave Bautista"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0043",
+      "question": "Wie heißt die Figur von Jason Momoa in „Stargate Atlantis“?",
+      "answer": "Ronon Dex",
+      "wrong": [
+        "Teyla Emmagan",
+        "Aiden Ford",
+        "Radek Zelenka"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0044",
+      "question": "Welcher schottische Arzt gehört zum Team von Atlantis?",
+      "answer": "Carson Beckett",
+      "wrong": [
+        "Rodney McKay",
+        "Radek Zelenka",
+        "Nicholas Rush"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0045",
+      "question": "Aus welchem Land stammt Radek Zelenka?",
+      "answer": "Tschechien",
+      "wrong": [
+        "Polen",
+        "Russland",
+        "Ungarn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0046",
+      "question": "Welche Diebin schließt sich später SG-1 an?",
+      "answer": "Vala Mal Doran",
+      "wrong": [
+        "Teyla Emmagan",
+        "Samantha Carter",
+        "Adria"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0047",
+      "question": "Wer spielt Vala Mal Doran?",
+      "answer": "Claudia Black",
+      "wrong": [
+        "Amanda Tapping",
+        "Morena Baccarin",
+        "Lexa Doig"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0048",
+      "question": "Wer spielt Cameron Mitchell?",
+      "answer": "Ben Browder",
+      "wrong": [
+        "Joe Flanigan",
+        "Michael Shanks",
+        "Beau Bridges"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0049",
+      "question": "In welcher anderen Serie spielten Ben Browder und Claudia Black zusammen?",
+      "answer": "Farscape",
+      "wrong": [
+        "Firefly",
+        "Babylon 5",
+        "Andromeda"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0050",
+      "question": "Wie heißt das Schiff in „Stargate Universe“?",
+      "answer": "Destiny",
+      "wrong": [
+        "Daedalus",
+        "Prometheus",
+        "Odyssey"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0051",
+      "question": "Wer spielt Dr. Nicholas Rush in „Stargate Universe“?",
+      "answer": "Robert Carlyle",
+      "wrong": [
+        "Robert Picardo",
+        "David Hewlett",
+        "Louis Ferreira"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0052",
+      "question": "Was macht das große Schiff in „Stargate Universe“ besonders?",
+      "answer": "Es fliegt von selbst",
+      "wrong": [
+        "Es kann tauchen",
+        "Es ist unsichtbar",
+        "Es ist aus Holz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0053",
+      "question": "Wie heißt der erste große Gegner von SG-1, der Teal'cs Herr war?",
+      "answer": "Apophis",
+      "wrong": [
+        "Ra",
+        "Anubis",
+        "Baal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0054",
+      "question": "Wie heißt der Gegner im Kinofilm?",
+      "answer": "Ra",
+      "wrong": [
+        "Apophis",
+        "Osiris",
+        "Hathor"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0055",
+      "question": "Wie heißt der Planet aus dem Kinofilm?",
+      "answer": "Abydos",
+      "wrong": [
+        "Chulak",
+        "Dakara",
+        "Langara"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0056",
+      "question": "Wie heißen die friedlichen Goa'uld-Verwandten, die mit ihrem Wirt zusammenarbeiten?",
+      "answer": "Tok'ra",
+      "wrong": [
+        "Tollaner",
+        "Tau'ri",
+        "Replikatoren"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0057",
+      "question": "Wie nennen Jaffa und Goa'uld die Menschen der Erde?",
+      "answer": "Tau'ri",
+      "wrong": [
+        "Tok'ra",
+        "Terraner",
+        "Gadmeer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0058",
+      "question": "Wer sind die Replikatoren?",
+      "answer": "Maschinen aus vielen kleinen Bausteinen",
+      "wrong": [
+        "Köche aus der Zukunft",
+        "Doppelgänger aus Eis",
+        "Außerirdische Händler"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0059",
+      "question": "Wer ersetzt Daniel Jackson eine Zeit lang im Team?",
+      "answer": "Jonas Quinn",
+      "wrong": [
+        "Cameron Mitchell",
+        "Harry Maybourne",
+        "Aiden Ford"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0060",
+      "question": "In welcher Galaxie liegt Atlantis zu Beginn der Serie?",
+      "answer": "Pegasus",
+      "wrong": [
+        "Andromeda",
+        "Milchstraße",
+        "Ida"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0061",
+      "question": "Was macht die Stadt Atlantis besonders?",
+      "answer": "Sie kann fliegen und tauchen",
+      "wrong": [
+        "Sie steht auf Rädern",
+        "Sie ist unsichtbar klein",
+        "Sie besteht aus Sand"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0062",
+      "question": "Wie heißt die Frau, die die Atlantis-Expedition anfangs leitet?",
+      "answer": "Elizabeth Weir",
+      "wrong": [
+        "Samantha Carter",
+        "Teyla Emmagan",
+        "Jennifer Keller"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sg-0063",
+      "question": "Wie viele Symbole hat das Stargate der Milchstraße auf dem Ring?",
+      "answer": "39",
+      "wrong": [
+        "36",
+        "24",
+        "52"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0064",
+      "question": "Wie viele Chevrons hat ein Stargate?",
+      "answer": "Neun",
+      "wrong": [
+        "Sieben",
+        "Zwölf",
+        "Fünf"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0065",
+      "question": "Wie viele Chevrons braucht man für eine andere Galaxie?",
+      "answer": "Acht",
+      "wrong": [
+        "Sieben",
+        "Neun",
+        "Zehn"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0066",
+      "question": "Wie viele Chevrons braucht man, um die Destiny zu erreichen?",
+      "answer": "Neun",
+      "wrong": [
+        "Acht",
+        "Zehn",
+        "Sieben"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0067",
+      "question": "Wie lange bleibt ein Wurmloch normalerweise höchstens offen?",
+      "answer": "38 Minuten",
+      "wrong": [
+        "10 Minuten",
+        "60 Minuten",
+        "24 Stunden"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0068",
+      "question": "Wie heißt Teal'cs Sohn?",
+      "answer": "Rya'c",
+      "wrong": [
+        "Bra'tac",
+        "Skaara",
+        "Cronus"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0069",
+      "question": "Wie heißt Teal'cs alter Lehrmeister?",
+      "answer": "Bra'tac",
+      "wrong": [
+        "Rya'c",
+        "Gerak",
+        "Kasuf"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0070",
+      "question": "Von welchem Planeten stammt Teal'c?",
+      "answer": "Chulak",
+      "wrong": [
+        "Abydos",
+        "Dakara",
+        "Hebridan"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0071",
+      "question": "Wie heißt Daniels Frau von Abydos?",
+      "answer": "Sha're",
+      "wrong": [
+        "Sarah",
+        "Vala",
+        "Drey'auc"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0072",
+      "question": "Wie heißt Sha'res Bruder?",
+      "answer": "Skaara",
+      "wrong": [
+        "Kasuf",
+        "Klorel",
+        "Narim"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0073",
+      "question": "Von welchem Planeten stammt Jonas Quinn?",
+      "answer": "Langara",
+      "wrong": [
+        "Chulak",
+        "Tollana",
+        "Edora"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0074",
+      "question": "In welcher Folge von SG-1 erleben O'Neill und Teal'c denselben Tag immer wieder?",
+      "answer": "Kein Ende in Sicht",
+      "wrong": [
+        "Zweihundert",
+        "Die Seuche",
+        "1969"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0075",
+      "question": "Was üben O'Neill und Teal'c in der Zeitschleife?",
+      "answer": "Jonglieren",
+      "wrong": [
+        "Tanzen",
+        "Kochen",
+        "Zaubern"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0076",
+      "question": "Was schlägt O'Neill in der Zeitschleife durch das Sternentor?",
+      "answer": "Golfbälle",
+      "wrong": [
+        "Tennisbälle",
+        "Baseballs",
+        "Tomaten"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0077",
+      "question": "Welche Freizeitbeschäftigung liebt O'Neill an seiner Hütte?",
+      "answer": "Angeln",
+      "wrong": [
+        "Jagen",
+        "Malen",
+        "Segeln"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0078",
+      "question": "Welche Zeichentrickserie mag Jack O'Neill besonders?",
+      "answer": "Die Simpsons",
+      "wrong": [
+        "Tom und Jerry",
+        "South Park",
+        "Familie Feuerstein"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0079",
+      "question": "Wie heißt die Fernsehserie, die sich in SG-1 über SG-1 lustig macht?",
+      "answer": "Wormhole X-Treme!",
+      "wrong": [
+        "Star Portal",
+        "Galaxy Quest",
+        "Gate Patrol"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0080",
+      "question": "Wie heißen die friedlichen Waldbewohner, die sich unsichtbar machen können?",
+      "answer": "Nox",
+      "wrong": [
+        "Asgard",
+        "Unas",
+        "Tollaner"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0081",
+      "question": "Welche vier Völker bildeten die große Allianz?",
+      "answer": "Antiker, Asgard, Nox und Furlinger",
+      "wrong": [
+        "Goa'uld, Jaffa, Tok'ra und Nox",
+        "Wraith, Ori, Asgard und Antiker",
+        "Menschen, Jaffa, Nox und Unas"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0082",
+      "question": "Welches Volk der großen Allianz bekommt man in SG-1 fast nie zu sehen?",
+      "answer": "Furlinger",
+      "wrong": [
+        "Asgard",
+        "Nox",
+        "Antiker"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0083",
+      "question": "Wie heißt das erste große Raumschiff der Erde in SG-1?",
+      "answer": "Prometheus",
+      "wrong": [
+        "Daedalus",
+        "Odyssey",
+        "Apollo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0084",
+      "question": "Wie heißt das Raumschiff der Erde, das regelmäßig nach Atlantis fliegt?",
+      "answer": "Daedalus",
+      "wrong": [
+        "Prometheus",
+        "Destiny",
+        "Korolev"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0085",
+      "question": "Wer kommandiert die Daedalus?",
+      "answer": "Steven Caldwell",
+      "wrong": [
+        "Everett Young",
+        "Hank Landry",
+        "Marshall Sumner"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0086",
+      "question": "Welcher „Star Trek“-Schauspieler leitet später Atlantis?",
+      "answer": "Robert Picardo",
+      "wrong": [
+        "Patrick Stewart",
+        "Tim Russ",
+        "Brent Spiner"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0087",
+      "question": "Wie heißt Robert Picardos Figur in Stargate?",
+      "answer": "Richard Woolsey",
+      "wrong": [
+        "Robert Kinsey",
+        "Hank Landry",
+        "Carson Beckett"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0088",
+      "question": "Wie heißt das Computergenie, das in „Stargate Universe“ ein Rätselspiel löst?",
+      "answer": "Eli Wallace",
+      "wrong": [
+        "Matthew Scott",
+        "Ronald Greer",
+        "Rodney McKay"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0089",
+      "question": "Wer kommandiert die Leute auf der Destiny?",
+      "answer": "Everett Young",
+      "wrong": [
+        "John Sheppard",
+        "Steven Caldwell",
+        "George Hammond"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0090",
+      "question": "Wie heißen die Prediger, die den Glauben der Ori verbreiten?",
+      "answer": "Priore",
+      "wrong": [
+        "Prims",
+        "Pharaonen",
+        "Orakel"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0091",
+      "question": "In welches Jahr reist SG-1 versehentlich durch das Sternentor zurück?",
+      "answer": "1969",
+      "wrong": [
+        "1947",
+        "1985",
+        "1914"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0092",
+      "question": "Wie heißt die Waffe, die Fans kurz „Zat“ nennen?",
+      "answer": "Zat'nik'tel",
+      "wrong": [
+        "Zat'ma'keth",
+        "Zatarc",
+        "Zatoichi"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0093",
+      "question": "Wie heißt die Heimatgalaxie der Asgard?",
+      "answer": "Ida",
+      "wrong": [
+        "Pegasus",
+        "Andromeda",
+        "Triangulum"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sg-0094",
+      "question": "Wie heißt das Mädchen, das Janet Fraiser bei sich aufnimmt?",
+      "answer": "Cassandra",
+      "wrong": [
+        "Merrin",
+        "Nirrti",
+        "Lya"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

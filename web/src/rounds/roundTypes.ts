@@ -45,6 +45,7 @@ import { countryOutlines } from '@/rounds/countryOutlines/countryOutlines'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
 import { pictureWhispers } from '@/rounds/pictureWhispers/pictureWhispers'
 import { timeline } from '@/rounds/timeline/timeline'
+import { quizCake } from '@/rounds/quizCake/quizCake'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
@@ -230,6 +231,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   mapPin,
   countryOutlines,
   islandDuel,
+  quizCake,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

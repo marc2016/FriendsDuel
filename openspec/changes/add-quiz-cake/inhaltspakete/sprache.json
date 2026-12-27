@@ -1,0 +1,569 @@
+{
+  "pack": "sprache",
+  "name": "Bücher & Sprache",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-bu-0001",
+      "question": "Wer schrieb „Faust“?",
+      "answer": "Johann Wolfgang von Goethe",
+      "wrong": [
+        "Friedrich Schiller",
+        "Heinrich Heine",
+        "Theodor Fontane"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0002",
+      "question": "Wer schrieb „Romeo und Julia“?",
+      "answer": "William Shakespeare",
+      "wrong": [
+        "Oscar Wilde",
+        "Charles Dickens",
+        "Molière"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0003",
+      "question": "Wer schrieb „Pippi Langstrumpf“?",
+      "answer": "Astrid Lindgren",
+      "wrong": [
+        "Enid Blyton",
+        "Erich Kästner",
+        "Selma Lagerlöf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0004",
+      "question": "Wer sammelte „Hänsel und Gretel“ und „Schneewittchen“?",
+      "answer": "Die Brüder Grimm",
+      "wrong": [
+        "Hans Christian Andersen",
+        "Wilhelm Busch",
+        "Wilhelm Hauff"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0005",
+      "question": "Wer schrieb „Max und Moritz“?",
+      "answer": "Wilhelm Busch",
+      "wrong": [
+        "Heinrich Hoffmann",
+        "Janosch",
+        "Christian Morgenstern"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0006",
+      "question": "Wie heißt der Freund von Winnetou?",
+      "answer": "Old Shatterhand",
+      "wrong": [
+        "Buffalo Bill",
+        "Robin Hood",
+        "Lederstrumpf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0007",
+      "question": "Wie heißt der Detektiv aus der Baker Street?",
+      "answer": "Sherlock Holmes",
+      "wrong": [
+        "Hercule Poirot",
+        "Philip Marlowe",
+        "Kommissar Maigret"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0008",
+      "question": "Wie viele Buchstaben hat das Alphabet ohne Umlaute und ß?",
+      "answer": "26",
+      "wrong": [
+        "24",
+        "28",
+        "30"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0009",
+      "question": "Was ist das Gegenteil von „Synonym“?",
+      "answer": "Antonym",
+      "wrong": [
+        "Pseudonym",
+        "Homonym",
+        "Akronym"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0010",
+      "question": "Wie heißt der kleine Gallier mit dem Zaubertrank?",
+      "answer": "Asterix",
+      "wrong": [
+        "Obelix",
+        "Idefix",
+        "Miraculix"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0011",
+      "question": "Wie heißt der kleine Hund von Obelix?",
+      "answer": "Idefix",
+      "wrong": [
+        "Struppi",
+        "Rantanplan",
+        "Snoopy"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0012",
+      "question": "Welche Frucht ist giftig im Märchen von Schneewittchen?",
+      "answer": "Apfel",
+      "wrong": [
+        "Birne",
+        "Kirsche",
+        "Pflaume"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-bu-0013",
+      "question": "Wer schrieb „Emil und die Detektive“?",
+      "answer": "Erich Kästner",
+      "wrong": [
+        "Otfried Preußler",
+        "Michael Ende",
+        "Hans Fallada"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0014",
+      "question": "Wer schrieb „Momo“?",
+      "answer": "Michael Ende",
+      "wrong": [
+        "Erich Kästner",
+        "Cornelia Funke",
+        "Max Kruse"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0015",
+      "question": "Wer schrieb „Der kleine Prinz“?",
+      "answer": "Antoine de Saint-Exupéry",
+      "wrong": [
+        "Jules Verne",
+        "Victor Hugo",
+        "Albert Camus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0016",
+      "question": "Was bittet der kleine Prinz den Piloten zu zeichnen?",
+      "answer": "Ein Schaf",
+      "wrong": [
+        "Einen Hut",
+        "Eine Rose",
+        "Einen Fuchs"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0017",
+      "question": "Wer schrieb „Winnetou“?",
+      "answer": "Karl May",
+      "wrong": [
+        "Jack London",
+        "Friedrich Gerstäcker",
+        "James Fenimore Cooper"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0018",
+      "question": "Wer schrieb „Buddenbrooks“?",
+      "answer": "Thomas Mann",
+      "wrong": [
+        "Heinrich Mann",
+        "Hermann Hesse",
+        "Theodor Fontane"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0019",
+      "question": "Wer schrieb „Der Steppenwolf“?",
+      "answer": "Hermann Hesse",
+      "wrong": [
+        "Thomas Mann",
+        "Franz Kafka",
+        "Stefan Zweig"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0020",
+      "question": "In was verwandelt sich Gregor Samsa bei Kafka?",
+      "answer": "In ein Ungeziefer",
+      "wrong": [
+        "In einen Hund",
+        "In einen Baum",
+        "In einen Raben"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0021",
+      "question": "Wer erfand Sherlock Holmes?",
+      "answer": "Arthur Conan Doyle",
+      "wrong": [
+        "Agatha Christie",
+        "Edgar Wallace",
+        "Edgar Allan Poe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0022",
+      "question": "Wer erfand Miss Marple und Hercule Poirot?",
+      "answer": "Agatha Christie",
+      "wrong": [
+        "Dorothy L. Sayers",
+        "Patricia Highsmith",
+        "P. D. James"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0023",
+      "question": "Welches Land ist die Heimat von Hercule Poirot?",
+      "answer": "Belgien",
+      "wrong": [
+        "Frankreich",
+        "Schweiz",
+        "Luxemburg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0024",
+      "question": "Wer schrieb „Moby-Dick“?",
+      "answer": "Herman Melville",
+      "wrong": [
+        "Mark Twain",
+        "Ernest Hemingway",
+        "Jack London"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0025",
+      "question": "Was für ein Tier ist Moby Dick?",
+      "answer": "Ein weißer Wal",
+      "wrong": [
+        "Ein Hai",
+        "Ein Riesenkrake",
+        "Ein Delfin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0026",
+      "question": "Wer schrieb „Tom Sawyer“?",
+      "answer": "Mark Twain",
+      "wrong": [
+        "Charles Dickens",
+        "Jack London",
+        "Robert Louis Stevenson"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0027",
+      "question": "Wer schrieb „Die Schatzinsel“?",
+      "answer": "Robert Louis Stevenson",
+      "wrong": [
+        "Daniel Defoe",
+        "Jules Verne",
+        "Jonathan Swift"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0028",
+      "question": "Wie heißt der Gefährte von Robinson Crusoe?",
+      "answer": "Freitag",
+      "wrong": [
+        "Montag",
+        "Samstag",
+        "Sonntag"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0029",
+      "question": "Wer kämpft in dem berühmten Roman gegen Windmühlen?",
+      "answer": "Don Quijote",
+      "wrong": [
+        "D'Artagnan",
+        "Ivanhoe",
+        "Robin Hood"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0030",
+      "question": "Wie heißt der Begleiter von Don Quijote?",
+      "answer": "Sancho Panza",
+      "wrong": [
+        "Rocinante",
+        "Pancho Villa",
+        "Figaro"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0031",
+      "question": "Wie heißt der Reporter mit dem Hund Struppi?",
+      "answer": "Tim",
+      "wrong": [
+        "Tom",
+        "Gaston",
+        "Spirou"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0032",
+      "question": "Welcher Cowboy schießt schneller als sein Schatten?",
+      "answer": "Lucky Luke",
+      "wrong": [
+        "Billy the Kid",
+        "Old Shatterhand",
+        "Buffalo Bill"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0033",
+      "question": "In welcher Stadt lebt Donald Duck?",
+      "answer": "Entenhausen",
+      "wrong": [
+        "Gänseburg",
+        "Quakenbrück",
+        "Metropolis"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0034",
+      "question": "Wer war die langjährige deutsche Übersetzerin von Donald Duck?",
+      "answer": "Erika Fuchs",
+      "wrong": [
+        "Cornelia Funke",
+        "Else Ury",
+        "Gudrun Penndorf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0035",
+      "question": "Aus welcher Sprache stammt das Wort „Sauna“?",
+      "answer": "Finnisch",
+      "wrong": [
+        "Schwedisch",
+        "Russisch",
+        "Norwegisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0036",
+      "question": "Aus welcher Sprache stammt „Tsunami“?",
+      "answer": "Japanisch",
+      "wrong": [
+        "Chinesisch",
+        "Hawaiianisch",
+        "Koreanisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0037",
+      "question": "Aus welcher Sprache stammt das Wort „Kindergarten“ im Englischen?",
+      "answer": "Deutsch",
+      "wrong": [
+        "Niederländisch",
+        "Dänisch",
+        "Französisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0038",
+      "question": "Was bedeutet „Carpe diem“?",
+      "answer": "Nutze den Tag",
+      "wrong": [
+        "Ich kam, sah und siegte",
+        "Im Wein liegt Wahrheit",
+        "Die Würfel sind gefallen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0039",
+      "question": "Was bedeutet „Hakuna Matata“?",
+      "answer": "Kein Problem",
+      "wrong": [
+        "Guten Morgen",
+        "Viel Glück",
+        "Danke schön"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0040",
+      "question": "Wie heißt ein Wort, das vorwärts und rückwärts gleich ist?",
+      "answer": "Palindrom",
+      "wrong": [
+        "Anagramm",
+        "Akronym",
+        "Reim"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0041",
+      "question": "Welches Wort ist ein Palindrom?",
+      "answer": "Rentner",
+      "wrong": [
+        "Lehrer",
+        "Bäcker",
+        "Kellner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0042",
+      "question": "Was heißt „danke“ auf Italienisch?",
+      "answer": "Grazie",
+      "wrong": [
+        "Gracias",
+        "Obrigado",
+        "Merci"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0043",
+      "question": "Was heißt „guten Tag“ auf Spanisch?",
+      "answer": "Buenos días",
+      "wrong": [
+        "Bom dia",
+        "Buongiorno",
+        "Bonjour"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-bu-0044",
+      "question": "Wie heißt die Plansprache, die Ludwik Zamenhof erfand?",
+      "answer": "Esperanto",
+      "wrong": [
+        "Volapük",
+        "Klingonisch",
+        "Ido"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-bu-0045",
+      "question": "Welche Sprache hat die meisten Muttersprachler?",
+      "answer": "Mandarin-Chinesisch",
+      "wrong": [
+        "Englisch",
+        "Spanisch",
+        "Hindi"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-bu-0046",
+      "question": "Wie heißt die Angst vor engen Räumen?",
+      "answer": "Klaustrophobie",
+      "wrong": [
+        "Agoraphobie",
+        "Arachnophobie",
+        "Akrophobie"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-bu-0047",
+      "question": "Welcher Dichter schrieb „Die Bürgschaft“ und „Das Lied von der Glocke“?",
+      "answer": "Friedrich Schiller",
+      "wrong": [
+        "Johann Wolfgang von Goethe",
+        "Heinrich Heine",
+        "Eduard Mörike"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-bu-0048",
+      "question": "In welcher Stadt stehen Goethe und Schiller als Denkmal vor dem Theater?",
+      "answer": "Weimar",
+      "wrong": [
+        "Frankfurt",
+        "Marbach",
+        "Jena"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-bu-0049",
+      "question": "In welcher Stadt wurde Goethe geboren?",
+      "answer": "Frankfurt am Main",
+      "wrong": [
+        "Weimar",
+        "Leipzig",
+        "Straßburg"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-bu-0050",
+      "question": "Wer schrieb „Frankenstein“?",
+      "answer": "Mary Shelley",
+      "wrong": [
+        "Bram Stoker",
+        "Jane Austen",
+        "Emily Brontë"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-bu-0051",
+      "question": "Wie heißt das Land der Riesen in „Gullivers Reisen“?",
+      "answer": "Brobdingnag",
+      "wrong": [
+        "Liliput",
+        "Laputa",
+        "Auenland"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "pack": "star-wars",
+  "name": "Star Wars",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-sw-0001",
+      "question": "Wie heißt der Satz der Jedi?",
+      "answer": "Möge die Macht mit dir sein",
+      "wrong": [
+        "Lebe lang und in Frieden",
+        "Widerstand ist zwecklos",
+        "Bis zur Unendlichkeit"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0002",
+      "question": "Welche Farbe hat Yodas Haut?",
+      "answer": "Grün",
+      "wrong": [
+        "Blau",
+        "Gelb",
+        "Orange"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0003",
+      "question": "Wie heißt der pelzige Copilot von Han Solo?",
+      "answer": "Chewbacca",
+      "wrong": [
+        "Jabba",
+        "Lando",
+        "Wicket"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0004",
+      "question": "Wie heißt das Schiff von Han Solo?",
+      "answer": "Millennium Falke",
+      "wrong": [
+        "Sternenzerstörer",
+        "X-Flügler",
+        "Enterprise"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0005",
+      "question": "Wer ist der Vater von Luke Skywalker?",
+      "answer": "Darth Vader",
+      "wrong": [
+        "Obi-Wan Kenobi",
+        "Han Solo",
+        "Boba Fett"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0006",
+      "question": "Wie heißt die Waffe der Jedi?",
+      "answer": "Lichtschwert",
+      "wrong": [
+        "Phaser",
+        "Zauberstab",
+        "Bat'leth"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0007",
+      "question": "Wie heißt der goldene Droide, der viele Sprachen spricht?",
+      "answer": "C-3PO",
+      "wrong": [
+        "R2-D2",
+        "BB-8",
+        "K-2SO"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0008",
+      "question": "Wie heißt der kleine blau-weiße Droide, der piept?",
+      "answer": "R2-D2",
+      "wrong": [
+        "C-3PO",
+        "BB-8",
+        "IG-11"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0009",
+      "question": "Wer erfand Star Wars?",
+      "answer": "George Lucas",
+      "wrong": [
+        "Gene Roddenberry",
+        "Steven Spielberg",
+        "James Cameron"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0010",
+      "question": "Wie heißt die Schwester von Luke Skywalker?",
+      "answer": "Leia",
+      "wrong": [
+        "Padmé",
+        "Rey",
+        "Ahsoka"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0011",
+      "question": "Welcher Droide rollt wie ein Ball?",
+      "answer": "BB-8",
+      "wrong": [
+        "R2-D2",
+        "C-3PO",
+        "K-2SO"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0012",
+      "question": "Auf welchem Wüstenplaneten wächst Luke auf?",
+      "answer": "Tatooine",
+      "wrong": [
+        "Hoth",
+        "Endor",
+        "Naboo"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0013",
+      "question": "Wie heißen die kleinen pelzigen Bewohner des Waldmonds Endor?",
+      "answer": "Ewoks",
+      "wrong": [
+        "Jawas",
+        "Gungans",
+        "Porgs"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0014",
+      "question": "Wer spielte Han Solo in den ersten Filmen?",
+      "answer": "Harrison Ford",
+      "wrong": [
+        "Mark Hamill",
+        "Tom Cruise",
+        "Kurt Russell"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0015",
+      "question": "Wer spielte Luke Skywalker?",
+      "answer": "Mark Hamill",
+      "wrong": [
+        "Harrison Ford",
+        "Hayden Christensen",
+        "Ewan McGregor"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0016",
+      "question": "Welche Farbe hat das Lichtschwert von Darth Vader?",
+      "answer": "Rot",
+      "wrong": [
+        "Blau",
+        "Grün",
+        "Lila"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0017",
+      "question": "Wie nennt man die geheimnisvolle Kraft der Jedi?",
+      "answer": "Die Macht",
+      "wrong": [
+        "Die Energie",
+        "Die Aura",
+        "Der Zauber"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0018",
+      "question": "Wer spielte Prinzessin Leia?",
+      "answer": "Carrie Fisher",
+      "wrong": [
+        "Natalie Portman",
+        "Daisy Ridley",
+        "Sigourney Weaver"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0019",
+      "question": "Wie nennen Fans das Kind aus „The Mandalorian“?",
+      "answer": "Baby Yoda",
+      "wrong": [
+        "Mini Vader",
+        "Klein Luke",
+        "Junior Jedi"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0020",
+      "question": "Womit beginnt jeder Film der Hauptreihe?",
+      "answer": "Mit einem gelben Lauftext",
+      "wrong": [
+        "Mit einem Lied",
+        "Mit einem Traum",
+        "Mit einer Landkarte"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-sw-0021",
+      "question": "Wie heißt das Kind in „The Mandalorian“ wirklich?",
+      "answer": "Grogu",
+      "wrong": [
+        "Yaddle",
+        "Wicket",
+        "Din"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0022",
+      "question": "Wie heißt der Mandalorianer mit bürgerlichem Namen?",
+      "answer": "Din Djarin",
+      "wrong": [
+        "Boba Fett",
+        "Jango Fett",
+        "Paz Vizsla"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0023",
+      "question": "In welchem Jahr kam der erste Film in die US-Kinos?",
+      "answer": "1977",
+      "wrong": [
+        "1971",
+        "1980",
+        "1983"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0024",
+      "question": "Wer schrieb die Filmmusik zu Star Wars?",
+      "answer": "John Williams",
+      "wrong": [
+        "Hans Zimmer",
+        "Ennio Morricone",
+        "Danny Elfman"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0025",
+      "question": "Wie heißt der Eisplanet mit der Rebellenbasis?",
+      "answer": "Hoth",
+      "wrong": [
+        "Endor",
+        "Dagobah",
+        "Bespin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0026",
+      "question": "Auf welchem Planeten lebt Yoda im Sumpf?",
+      "answer": "Dagobah",
+      "wrong": [
+        "Kashyyyk",
+        "Naboo",
+        "Tatooine"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0027",
+      "question": "Wie heißt der schneckenartige Gangsterboss auf Tatooine?",
+      "answer": "Jabba",
+      "wrong": [
+        "Greedo",
+        "Watto",
+        "Sebulba"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0028",
+      "question": "Von welchem Volk ist Chewbacca?",
+      "answer": "Wookiee",
+      "wrong": [
+        "Ewok",
+        "Hutte",
+        "Gungan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0029",
+      "question": "Wie heißt die Heimat der Wookiees?",
+      "answer": "Kashyyyk",
+      "wrong": [
+        "Kamino",
+        "Mustafar",
+        "Coruscant"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0030",
+      "question": "Wie heißt der Freund von Han Solo, der die Wolkenstadt leitet?",
+      "answer": "Lando Calrissian",
+      "wrong": [
+        "Wedge Antilles",
+        "Poe Dameron",
+        "Jango Fett"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0031",
+      "question": "Woraus befreit Leia Han Solo in Jabbas Palast?",
+      "answer": "Aus Karbonit",
+      "wrong": [
+        "Aus Eis",
+        "Aus einem Käfig",
+        "Aus Bernstein"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0032",
+      "question": "Wer spielte den jungen Obi-Wan in den Episoden I bis III?",
+      "answer": "Ewan McGregor",
+      "wrong": [
+        "Liam Neeson",
+        "Hayden Christensen",
+        "Christian Bale"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0033",
+      "question": "Wer spielte den alten Obi-Wan im ersten Film?",
+      "answer": "Alec Guinness",
+      "wrong": [
+        "Christopher Lee",
+        "Peter Cushing",
+        "Ian McKellen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0034",
+      "question": "Wer spielte Padmé Amidala?",
+      "answer": "Natalie Portman",
+      "wrong": [
+        "Keira Knightley",
+        "Carrie Fisher",
+        "Felicity Jones"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0035",
+      "question": "Wie heißt der tollpatschige Gungan aus Episode I?",
+      "answer": "Jar Jar Binks",
+      "wrong": [
+        "Boss Nass",
+        "Sebulba",
+        "Watto"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0036",
+      "question": "Mit welchem Fahrzeug gewinnt der kleine Anakin ein Rennen?",
+      "answer": "Podrenner",
+      "wrong": [
+        "Landgleiter",
+        "Düsenschlitten",
+        "X-Flügler"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0037",
+      "question": "Welche Farbe hat das Lichtschwert von Mace Windu?",
+      "answer": "Lila",
+      "wrong": [
+        "Grün",
+        "Gelb",
+        "Weiß"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0038",
+      "question": "Wer spielte Mace Windu?",
+      "answer": "Samuel L. Jackson",
+      "wrong": [
+        "Denzel Washington",
+        "Forest Whitaker",
+        "Laurence Fishburne"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0039",
+      "question": "Wer trägt ein Lichtschwert mit zwei Klingen?",
+      "answer": "Darth Maul",
+      "wrong": [
+        "Count Dooku",
+        "Kylo Ren",
+        "Yoda"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0040",
+      "question": "Was ist besonders am Lichtschwert von Kylo Ren?",
+      "answer": "Es hat zwei kleine Querklingen",
+      "wrong": [
+        "Es ist unsichtbar",
+        "Es ist blau und rot",
+        "Es ist gebogen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0041",
+      "question": "Wer sind die Eltern von Kylo Ren?",
+      "answer": "Han Solo und Leia",
+      "wrong": [
+        "Luke und Mara",
+        "Anakin und Padmé",
+        "Lando und Jyn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0042",
+      "question": "Wer spielt Rey?",
+      "answer": "Daisy Ridley",
+      "wrong": [
+        "Felicity Jones",
+        "Emilia Clarke",
+        "Rosario Dawson"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0043",
+      "question": "Wovon lebt Rey zu Beginn auf Jakku?",
+      "answer": "Vom Sammeln von Schrott",
+      "wrong": [
+        "Vom Fischen",
+        "Von der Musik",
+        "Vom Kochen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0044",
+      "question": "Was war Finn, bevor er zum Widerstand kam?",
+      "answer": "Sturmtruppler",
+      "wrong": [
+        "Pilot",
+        "Schmuggler",
+        "Mechaniker"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0045",
+      "question": "Wie heißen die kleinen Vögel auf Lukes Insel?",
+      "answer": "Porgs",
+      "wrong": [
+        "Ewoks",
+        "Tauntauns",
+        "Banthas"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0046",
+      "question": "Auf welchen Tieren reiten die Rebellen auf dem Eisplaneten?",
+      "answer": "Tauntauns",
+      "wrong": [
+        "Banthas",
+        "Dewbacks",
+        "Porgs"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0047",
+      "question": "Wie heißt der Planet, der ganz aus Stadt besteht?",
+      "answer": "Coruscant",
+      "wrong": [
+        "Naboo",
+        "Alderaan",
+        "Corellia"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0048",
+      "question": "Wie heißt die Mutter von Anakin?",
+      "answer": "Shmi",
+      "wrong": [
+        "Beru",
+        "Padmé",
+        "Mon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0049",
+      "question": "Wie heißen Lukes Onkel und Tante?",
+      "answer": "Owen und Beru",
+      "wrong": [
+        "Han und Leia",
+        "Bail und Breha",
+        "Cliegg und Shmi"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0050",
+      "question": "Wie heißen die kleinen Schrottsammler in braunen Kutten?",
+      "answer": "Jawas",
+      "wrong": [
+        "Ewoks",
+        "Gungans",
+        "Ugnaughts"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0051",
+      "question": "Welchen Satz hört man in fast jedem Star-Wars-Film?",
+      "answer": "Ich hab da ein ganz mieses Gefühl",
+      "wrong": [
+        "Beam mich hoch",
+        "Houston, wir haben ein Problem",
+        "Ich komme wieder"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0052",
+      "question": "Welcher Kopfgeldjäger trägt eine grüne Mandalorianer-Rüstung?",
+      "answer": "Boba Fett",
+      "wrong": [
+        "Greedo",
+        "Bossk",
+        "Dengar"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0053",
+      "question": "Welche Schülerin hatte Anakin in „The Clone Wars“?",
+      "answer": "Ahsoka Tano",
+      "wrong": [
+        "Barriss Offee",
+        "Asajj Ventress",
+        "Rey"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0054",
+      "question": "Wie nennt man Schüler eines Jedi-Ritters?",
+      "answer": "Padawan",
+      "wrong": [
+        "Kadett",
+        "Knappe",
+        "Novize"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0055",
+      "question": "Wie heißen die Bösen, die die dunkle Seite nutzen?",
+      "answer": "Sith",
+      "wrong": [
+        "Borg",
+        "Hutten",
+        "Klone"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0056",
+      "question": "Wie spricht Yoda?",
+      "answer": "Mit verdrehter Satzstellung",
+      "wrong": [
+        "Nur in Reimen",
+        "Sehr schnell",
+        "Nur flüsternd"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0057",
+      "question": "Wie heißt der Droide aus „Rogue One“, der trocken kommentiert?",
+      "answer": "K-2SO",
+      "wrong": [
+        "BB-8",
+        "C-3PO",
+        "HK-47"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0058",
+      "question": "Wer spielt Cassian Andor?",
+      "answer": "Diego Luna",
+      "wrong": [
+        "Pedro Pascal",
+        "Oscar Isaac",
+        "Riz Ahmed"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0059",
+      "question": "Wer spielt den Mandalorianer?",
+      "answer": "Pedro Pascal",
+      "wrong": [
+        "Diego Luna",
+        "Temuera Morrison",
+        "Adam Driver"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0060",
+      "question": "Welche blaue Flüssigkeit trinkt Luke bei Onkel und Tante?",
+      "answer": "Blaue Milch",
+      "wrong": [
+        "Blauen Tee",
+        "Blaue Limonade",
+        "Blaue Suppe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-sw-0061",
+      "question": "Welcher Schauspieler steckte in den ersten Filmen in Darth Vaders Kostüm?",
+      "answer": "David Prowse",
+      "wrong": [
+        "James Earl Jones",
+        "Peter Mayhew",
+        "Anthony Daniels"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0062",
+      "question": "Wer sprach Darth Vader im englischen Original?",
+      "answer": "James Earl Jones",
+      "wrong": [
+        "David Prowse",
+        "Morgan Freeman",
+        "Christopher Lee"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0063",
+      "question": "Wer spielte C-3PO in allen Filmen der Hauptreihe?",
+      "answer": "Anthony Daniels",
+      "wrong": [
+        "Kenny Baker",
+        "Peter Mayhew",
+        "Warwick Davis"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0064",
+      "question": "Wer steckte in den ersten Filmen in R2-D2?",
+      "answer": "Kenny Baker",
+      "wrong": [
+        "Anthony Daniels",
+        "Warwick Davis",
+        "Frank Oz"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0065",
+      "question": "Wer gab Yoda im Original seine Stimme?",
+      "answer": "Frank Oz",
+      "wrong": [
+        "Jim Henson",
+        "Mel Blanc",
+        "Andy Serkis"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0066",
+      "question": "In welchem Land wurden viele Tatooine-Szenen gedreht?",
+      "answer": "Tunesien",
+      "wrong": [
+        "Ägypten",
+        "Mexiko",
+        "Australien"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0067",
+      "question": "In welchem Land liegt der See, an dem Anakin und Padmé heiraten?",
+      "answer": "Italien",
+      "wrong": [
+        "Schweiz",
+        "Österreich",
+        "Spanien"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0068",
+      "question": "Auf welcher irischen Insel lebt Luke in den neuen Filmen?",
+      "answer": "Skellig Michael",
+      "wrong": [
+        "Achill Island",
+        "Inishmore",
+        "Valentia Island"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0069",
+      "question": "Wie heißt der Ewok, der sich mit Leia anfreundet?",
+      "answer": "Wicket",
+      "wrong": [
+        "Logray",
+        "Chirpa",
+        "Teebo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0070",
+      "question": "Wer spielte den Ewok Wicket?",
+      "answer": "Warwick Davis",
+      "wrong": [
+        "Kenny Baker",
+        "Peter Dinklage",
+        "Verne Troyer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0071",
+      "question": "Wie alt wird Yoda ungefähr?",
+      "answer": "900 Jahre",
+      "wrong": [
+        "300 Jahre",
+        "120 Jahre",
+        "2000 Jahre"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0072",
+      "question": "Aus welcher Welt stammt Han Solo?",
+      "answer": "Corellia",
+      "wrong": [
+        "Tatooine",
+        "Bespin",
+        "Kashyyyk"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0073",
+      "question": "Wer verlor den Millennium Falken im Spiel an Han Solo?",
+      "answer": "Lando Calrissian",
+      "wrong": [
+        "Jabba",
+        "Boba Fett",
+        "Greedo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0074",
+      "question": "Welche Kristalle stecken in Lichtschwertern?",
+      "answer": "Kyberkristalle",
+      "wrong": [
+        "Dilithiumkristalle",
+        "Bergkristalle",
+        "Naquadah-Kristalle"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0075",
+      "question": "Wie heißt der Wasserplanet, auf dem die Klone gezüchtet werden?",
+      "answer": "Kamino",
+      "wrong": [
+        "Naboo",
+        "Scarif",
+        "Mon Cala"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0076",
+      "question": "Wie heißt der Vulkanplanet, auf dem Vaders Burg steht?",
+      "answer": "Mustafar",
+      "wrong": [
+        "Dathomir",
+        "Geonosis",
+        "Jakku"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0077",
+      "question": "Wie heißt die Bar-Band in Mos Eisley, die Fans kennen?",
+      "answer": "Modal Nodes",
+      "wrong": [
+        "Max Rebo Band",
+        "Sith Tones",
+        "Cantina Kings"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0078",
+      "question": "Welches Instrument spielt der blaue Max Rebo?",
+      "answer": "Eine Art Orgel",
+      "wrong": [
+        "Trompete",
+        "Schlagzeug",
+        "Geige"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0079",
+      "question": "Wie viele Kommunikationsformen beherrscht C-3PO nach eigener Aussage?",
+      "answer": "Über sechs Millionen",
+      "wrong": [
+        "Über sechstausend",
+        "Genau hundert",
+        "Über sechzig"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0080",
+      "question": "In welcher Einheit prahlt Han Solo mit dem Kessel-Flug?",
+      "answer": "Parsec",
+      "wrong": [
+        "Lichtjahre",
+        "Minuten",
+        "Knoten"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0081",
+      "question": "In weniger als wie vielen Parsec schaffte der Falke den Kessel-Flug?",
+      "answer": "Zwölf",
+      "wrong": [
+        "Zwanzig",
+        "Sieben",
+        "Hundert"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0082",
+      "question": "Wie hieß die Prinzessin mit vollem Namen?",
+      "answer": "Leia Organa",
+      "wrong": [
+        "Leia Amidala",
+        "Leia Antilles",
+        "Leia Mothma"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0083",
+      "question": "Welcher Planet ist Padmés Heimat?",
+      "answer": "Naboo",
+      "wrong": [
+        "Alderaan",
+        "Coruscant",
+        "Corellia"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0084",
+      "question": "Wie heißt das Schiff des Mandalorianers in den ersten Staffeln?",
+      "answer": "Razor Crest",
+      "wrong": [
+        "Slave I",
+        "Ghost",
+        "Tantive IV"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0085",
+      "question": "Welcher Satz gehört zur Mandalorianer-Kultur?",
+      "answer": "Das ist der Weg",
+      "wrong": [
+        "So sei es",
+        "Immer voran",
+        "Für die Ehre"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0086",
+      "question": "An welchem Tag feiern Fans den Star-Wars-Tag?",
+      "answer": "4. Mai",
+      "wrong": [
+        "1. April",
+        "21. Oktober",
+        "5. Dezember"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0087",
+      "question": "Warum ist der Star-Wars-Tag am 4. Mai?",
+      "answer": "Wegen des Wortspiels „May the Fourth“",
+      "wrong": [
+        "Es ist der Geburtstag von George Lucas",
+        "Da startete der erste Film",
+        "Da wurde Yoda erfunden"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0088",
+      "question": "Welcher Regisseur drehte „Das Imperium schlägt zurück“?",
+      "answer": "Irvin Kershner",
+      "wrong": [
+        "George Lucas",
+        "Richard Marquand",
+        "Steven Spielberg"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0089",
+      "question": "Welcher Film erschien als vierter in den Kinos?",
+      "answer": "Die dunkle Bedrohung",
+      "wrong": [
+        "Angriff der Klonkrieger",
+        "Das Erwachen der Macht",
+        "Rogue One"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-sw-0090",
+      "question": "Welches Tier lieferte die Grundlage für Chewbaccas Stimme?",
+      "answer": "Ein Bär",
+      "wrong": [
+        "Ein Hund",
+        "Ein Löwe",
+        "Ein Pferd"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

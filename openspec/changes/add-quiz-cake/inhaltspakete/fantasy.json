@@ -1,0 +1,690 @@
+{
+  "pack": "fantasy",
+  "name": "Fantasy & Magie",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-fa-0001",
+      "question": "Wie heißt die Zauberschule von Harry Potter?",
+      "answer": "Hogwarts",
+      "wrong": [
+        "Durmstrang",
+        "Beauxbatons",
+        "Narnia"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0002",
+      "question": "Welche Form hat Harry Potters Narbe?",
+      "answer": "Ein Blitz",
+      "wrong": [
+        "Ein Stern",
+        "Ein Kreuz",
+        "Ein Mond"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0003",
+      "question": "Wie heißen Harry Potters beste Freunde?",
+      "answer": "Ron und Hermine",
+      "wrong": [
+        "Draco und Ginny",
+        "Neville und Luna",
+        "Fred und George"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0004",
+      "question": "In welchem Haus wohnt Harry Potter in Hogwarts?",
+      "answer": "Gryffindor",
+      "wrong": [
+        "Slytherin",
+        "Ravenclaw",
+        "Hufflepuff"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0005",
+      "question": "Welches Tier ist Hedwig?",
+      "answer": "Eine Eule",
+      "wrong": [
+        "Eine Katze",
+        "Eine Kröte",
+        "Eine Ratte"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0006",
+      "question": "Wer trägt den Ring in „Der Herr der Ringe“ nach Mordor?",
+      "answer": "Frodo",
+      "wrong": [
+        "Gandalf",
+        "Aragorn",
+        "Legolas"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0007",
+      "question": "Zu welchem Volk gehört Frodo?",
+      "answer": "Hobbits",
+      "wrong": [
+        "Zwerge",
+        "Elben",
+        "Orks"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0008",
+      "question": "Wie heißt der Zauberer mit dem grauen Hut in „Der Herr der Ringe“?",
+      "answer": "Gandalf",
+      "wrong": [
+        "Dumbledore",
+        "Merlin",
+        "Catweazle"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0009",
+      "question": "Wie heißt der Zauberer von König Artus?",
+      "answer": "Merlin",
+      "wrong": [
+        "Gandalf",
+        "Saruman",
+        "Rasputin"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0010",
+      "question": "Wie heißt das Schwert von König Artus?",
+      "answer": "Excalibur",
+      "wrong": [
+        "Stich",
+        "Andúril",
+        "Balmung"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0011",
+      "question": "Durch welches Möbelstück gelangt man nach Narnia?",
+      "answer": "Einen Schrank",
+      "wrong": [
+        "Ein Bett",
+        "Eine Truhe",
+        "Einen Tisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0012",
+      "question": "Welches Tier ist Aslan in „Die Chroniken von Narnia“?",
+      "answer": "Ein Löwe",
+      "wrong": [
+        "Ein Bär",
+        "Ein Adler",
+        "Ein Wolf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0013",
+      "question": "Worauf fliegt man beim Quidditch?",
+      "answer": "Auf Besen",
+      "wrong": [
+        "Auf Teppichen",
+        "Auf Drachen",
+        "Auf Regenschirmen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0014",
+      "question": "Wie heißt der Glücksdrache in „Die unendliche Geschichte“?",
+      "answer": "Fuchur",
+      "wrong": [
+        "Smaug",
+        "Atréju",
+        "Elliot"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fa-0015",
+      "question": "Wer schrieb „Die unendliche Geschichte“?",
+      "answer": "Michael Ende",
+      "wrong": [
+        "Otfried Preußler",
+        "Cornelia Funke",
+        "Erich Kästner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0016",
+      "question": "Wer schrieb „Der Herr der Ringe“?",
+      "answer": "J. R. R. Tolkien",
+      "wrong": [
+        "C. S. Lewis",
+        "J. K. Rowling",
+        "George R. R. Martin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0017",
+      "question": "Wer schrieb „Die Chroniken von Narnia“?",
+      "answer": "C. S. Lewis",
+      "wrong": [
+        "J. R. R. Tolkien",
+        "Roald Dahl",
+        "Lewis Carroll"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0018",
+      "question": "Wer schrieb „Tintenherz“?",
+      "answer": "Cornelia Funke",
+      "wrong": [
+        "Michael Ende",
+        "Kirsten Boie",
+        "Kerstin Gier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0019",
+      "question": "Wer schrieb „Krabat“?",
+      "answer": "Otfried Preußler",
+      "wrong": [
+        "Michael Ende",
+        "James Krüss",
+        "Janosch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0020",
+      "question": "Wie heißt der Drache in „Der Hobbit“?",
+      "answer": "Smaug",
+      "wrong": [
+        "Fafnir",
+        "Drogon",
+        "Fuchur"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0021",
+      "question": "Wie heißt der Held von „Der Hobbit“?",
+      "answer": "Bilbo Beutlin",
+      "wrong": [
+        "Frodo Beutlin",
+        "Samweis Gamdschie",
+        "Thorin Eichenschild"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0022",
+      "question": "Wie nennt Gollum den Ring?",
+      "answer": "Mein Schatz",
+      "wrong": [
+        "Mein Gold",
+        "Mein Glück",
+        "Mein Freund"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0023",
+      "question": "Wie heißt Frodos treuer Gärtner und Freund?",
+      "answer": "Sam",
+      "wrong": [
+        "Merry",
+        "Pippin",
+        "Gimli"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0024",
+      "question": "Welche Waffe nutzt der Elb Legolas?",
+      "answer": "Pfeil und Bogen",
+      "wrong": [
+        "Axt",
+        "Speer",
+        "Hammer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0025",
+      "question": "Zu welchem Volk gehört Gimli?",
+      "answer": "Zwerge",
+      "wrong": [
+        "Hobbits",
+        "Elben",
+        "Menschen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0026",
+      "question": "Wie heißt die Heimat der Hobbits?",
+      "answer": "Auenland",
+      "wrong": [
+        "Rohan",
+        "Gondor",
+        "Bruchtal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0027",
+      "question": "Wie heißen die lebenden Baumhirten bei Tolkien?",
+      "answer": "Ents",
+      "wrong": [
+        "Trolle",
+        "Orks",
+        "Wargs"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0028",
+      "question": "Auf welchem Gleis fährt der Zug nach Hogwarts?",
+      "answer": "9 ¾",
+      "wrong": [
+        "7 ½",
+        "13",
+        "10 ¼"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0029",
+      "question": "Wie heißt der Wildhüter von Hogwarts?",
+      "answer": "Hagrid",
+      "wrong": [
+        "Filch",
+        "Snape",
+        "Lupin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0030",
+      "question": "Wie heißt der Hauself, der Socken liebt?",
+      "answer": "Dobby",
+      "wrong": [
+        "Kreacher",
+        "Winky",
+        "Griphook"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0031",
+      "question": "Welches Fach unterrichtet Snape zuerst?",
+      "answer": "Zaubertränke",
+      "wrong": [
+        "Verwandlung",
+        "Kräuterkunde",
+        "Wahrsagen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0032",
+      "question": "Welcher Zauberspruch lässt Dinge schweben?",
+      "answer": "Wingardium Leviosa",
+      "wrong": [
+        "Expelliarmus",
+        "Lumos",
+        "Alohomora"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0033",
+      "question": "Welcher Zauberspruch macht Licht am Zauberstab?",
+      "answer": "Lumos",
+      "wrong": [
+        "Nox",
+        "Accio",
+        "Alohomora"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0034",
+      "question": "Welcher Zauberspruch öffnet Schlösser?",
+      "answer": "Alohomora",
+      "wrong": [
+        "Lumos",
+        "Accio",
+        "Riddikulus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0035",
+      "question": "Welche Gestalt hat Harry Potters Patronus?",
+      "answer": "Ein Hirsch",
+      "wrong": [
+        "Ein Otter",
+        "Ein Phönix",
+        "Ein Hund"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0036",
+      "question": "Wie heißt der Phönix von Dumbledore?",
+      "answer": "Fawkes",
+      "wrong": [
+        "Hedwig",
+        "Krummbein",
+        "Norbert"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0037",
+      "question": "Wie heißt die Zeitung der Zauberer?",
+      "answer": "Tagesprophet",
+      "wrong": [
+        "Hexenblatt",
+        "Zauberbote",
+        "Eulenpost"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0038",
+      "question": "Wie heißt die Bank der Zauberer?",
+      "answer": "Gringotts",
+      "wrong": [
+        "Ollivanders",
+        "Honigtopf",
+        "Winkelgasse"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0039",
+      "question": "Was fängt der Sucher beim Quidditch?",
+      "answer": "Den Goldenen Schnatz",
+      "wrong": [
+        "Den Quaffel",
+        "Den Klatscher",
+        "Den Feuerkelch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0040",
+      "question": "Wer erfand die Scheibenwelt?",
+      "answer": "Terry Pratchett",
+      "wrong": [
+        "Douglas Adams",
+        "Neil Gaiman",
+        "Terry Brooks"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0041",
+      "question": "Auf wie vielen Elefanten ruht die Scheibenwelt?",
+      "answer": "Vier",
+      "wrong": [
+        "Zwei",
+        "Sechs",
+        "Acht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0042",
+      "question": "Auf welchem Tier stehen die Elefanten der Scheibenwelt?",
+      "answer": "Auf einer Schildkröte",
+      "wrong": [
+        "Auf einem Wal",
+        "Auf einer Schlange",
+        "Auf einem Drachen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0043",
+      "question": "Welcher Sessel steht in „Game of Thrones“ im Mittelpunkt?",
+      "answer": "Der Eiserne Thron",
+      "wrong": [
+        "Der Goldene Stuhl",
+        "Der Drachensitz",
+        "Der Steinerne Thron"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0044",
+      "question": "Wer ist die „Mutter der Drachen“ in „Game of Thrones“?",
+      "answer": "Daenerys Targaryen",
+      "wrong": [
+        "Cersei Lannister",
+        "Sansa Stark",
+        "Arya Stark"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0045",
+      "question": "Was sagt Haus Stark?",
+      "answer": "Der Winter naht",
+      "wrong": [
+        "Feuer und Blut",
+        "Hört mich brüllen",
+        "Wir säen nicht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0046",
+      "question": "Welcher Zauberer lebt in der Smaragdstadt?",
+      "answer": "Der Zauberer von Oz",
+      "wrong": [
+        "Merlin",
+        "Catweazle",
+        "Gandalf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0047",
+      "question": "Welche Farbe haben Dorothys Schuhe im Film „Der Zauberer von Oz“?",
+      "answer": "Rubinrot",
+      "wrong": [
+        "Silbern",
+        "Smaragdgrün",
+        "Gold"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0048",
+      "question": "Welches Fabeltier ist halb Mensch, halb Pferd?",
+      "answer": "Zentaur",
+      "wrong": [
+        "Einhorn",
+        "Greif",
+        "Minotaurus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0049",
+      "question": "Welches Fabeltier ist halb Adler, halb Löwe?",
+      "answer": "Greif",
+      "wrong": [
+        "Pegasus",
+        "Basilisk",
+        "Sphinx"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0050",
+      "question": "Welches Fabelwesen verbrennt und steht aus der Asche wieder auf?",
+      "answer": "Phönix",
+      "wrong": [
+        "Drache",
+        "Einhorn",
+        "Greif"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0051",
+      "question": "Welches Fabelwesen hat einen Stierkopf und lebte im Labyrinth?",
+      "answer": "Minotaurus",
+      "wrong": [
+        "Zyklop",
+        "Zentaur",
+        "Sphinx"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0052",
+      "question": "Wie viele Augen hat ein Zyklop?",
+      "answer": "Eins",
+      "wrong": [
+        "Drei",
+        "Zwei",
+        "Hundert"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fa-0053",
+      "question": "Wie heißt das vierte Haus neben Gryffindor, Slytherin und Ravenclaw?",
+      "answer": "Hufflepuff",
+      "wrong": [
+        "Durmstrang",
+        "Hogsmeade",
+        "Gringotts"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0054",
+      "question": "Wie heißt Hermines Kater?",
+      "answer": "Krummbein",
+      "wrong": [
+        "Trevor",
+        "Krätze",
+        "Mrs. Norris"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0055",
+      "question": "Wie heißt die Kröte von Neville?",
+      "answer": "Trevor",
+      "wrong": [
+        "Krummbein",
+        "Errol",
+        "Fang"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0056",
+      "question": "Wie viele Zwerge begleiten Bilbo auf die Reise?",
+      "answer": "13",
+      "wrong": [
+        "7",
+        "9",
+        "12"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0057",
+      "question": "Welche Sprache erfand Tolkien für die Elben unter anderem?",
+      "answer": "Sindarin",
+      "wrong": [
+        "Dothraki",
+        "Na'vi",
+        "Esperanto"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0058",
+      "question": "Welchen Beruf hatte Tolkien?",
+      "answer": "Professor für Sprachen",
+      "wrong": [
+        "Arzt",
+        "Lehrer für Physik",
+        "Pfarrer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0059",
+      "question": "Wie heißt das Pferd, das Gandalf reitet?",
+      "answer": "Schattenfell",
+      "wrong": [
+        "Plötze",
+        "Epona",
+        "Fury"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0060",
+      "question": "Welchen Stein suchten Alchemisten, um Gold zu machen?",
+      "answer": "Den Stein der Weisen",
+      "wrong": [
+        "Den Stein von Rosette",
+        "Den Mondstein",
+        "Den Runenstein"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0061",
+      "question": "Wie heißt die berühmte Doppelstadt der Scheibenwelt?",
+      "answer": "Ankh-Morpork",
+      "wrong": [
+        "Lankhmar",
+        "Minas Tirith",
+        "Königsmund"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fa-0062",
+      "question": "In welcher Schrift redet Tod in den Scheibenwelt-Romanen?",
+      "answer": "In Großbuchstaben",
+      "wrong": [
+        "In Kursiv",
+        "In Runen",
+        "In Spiegelschrift"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

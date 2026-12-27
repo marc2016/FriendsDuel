@@ -57,7 +57,8 @@ class ReportableEntriesAcceptanceTest {
           "pictureWhispers",
           "timeline",
           "mapPin",
-          "countryOutlines");
+          "countryOutlines",
+          "quizCake");
 
   @Autowired private RoundTypes roundTypes;
   @Autowired private ContentStore contents;
@@ -92,9 +93,9 @@ class ReportableEntriesAcceptanceTest {
     throw new AssertionError("The round never ends");
   }
 
-  // Before the first card of a turn is drawn nothing is in play.
+  // Before the first card of a turn is drawn and the first topic chosen nothing is in play.
   private static boolean mayBeBetweenEntries(String game) {
-    return game.equals("taboo");
+    return game.equals("taboo") || game.equals("quizCake");
   }
 
   private static RoundEvent nextDue(Round<?> round) {

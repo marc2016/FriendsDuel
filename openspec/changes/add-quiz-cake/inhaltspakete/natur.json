@@ -1,0 +1,668 @@
+{
+  "pack": "natur",
+  "name": "Tiere & Natur",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-na-0001",
+      "question": "Welches Tier ist das größte der Welt?",
+      "answer": "Blauwal",
+      "wrong": [
+        "Elefant",
+        "Walhai",
+        "Giraffe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0002",
+      "question": "Welches Landtier ist das schnellste?",
+      "answer": "Gepard",
+      "wrong": [
+        "Löwe",
+        "Pferd",
+        "Gazelle"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0003",
+      "question": "Welches Tier hat den längsten Hals?",
+      "answer": "Giraffe",
+      "wrong": [
+        "Strauß",
+        "Kamel",
+        "Schwan"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0004",
+      "question": "Wie viele Beine hat eine Spinne?",
+      "answer": "Acht",
+      "wrong": [
+        "Sechs",
+        "Zehn",
+        "Vier"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0005",
+      "question": "Wie viele Beine hat ein Insekt?",
+      "answer": "Sechs",
+      "wrong": [
+        "Acht",
+        "Vier",
+        "Zehn"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0006",
+      "question": "Was machen Bienen aus Nektar?",
+      "answer": "Honig",
+      "wrong": [
+        "Milch",
+        "Seide",
+        "Marmelade"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0007",
+      "question": "Was frisst ein Panda fast nur?",
+      "answer": "Bambus",
+      "wrong": [
+        "Eukalyptus",
+        "Gras",
+        "Fisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0008",
+      "question": "Was frisst ein Koala fast nur?",
+      "answer": "Eukalyptus",
+      "wrong": [
+        "Bambus",
+        "Nüsse",
+        "Insekten"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0009",
+      "question": "Wie nennt man ein junges Pferd?",
+      "answer": "Fohlen",
+      "wrong": [
+        "Kalb",
+        "Lamm",
+        "Ferkel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0010",
+      "question": "Wie heißt ein männliches Schaf?",
+      "answer": "Bock",
+      "wrong": [
+        "Hengst",
+        "Eber",
+        "Erpel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0011",
+      "question": "Aus welcher Larve wird ein Schmetterling?",
+      "answer": "Raupe",
+      "wrong": [
+        "Made",
+        "Kaulquappe",
+        "Engerling"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0012",
+      "question": "Was wird aus einer Kaulquappe?",
+      "answer": "Ein Frosch",
+      "wrong": [
+        "Ein Fisch",
+        "Eine Schlange",
+        "Eine Schnecke"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0013",
+      "question": "Welcher Baum trägt Eicheln?",
+      "answer": "Eiche",
+      "wrong": [
+        "Buche",
+        "Ahorn",
+        "Kastanie"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0014",
+      "question": "Welcher Vogel kann nicht fliegen, aber gut schwimmen?",
+      "answer": "Pinguin",
+      "wrong": [
+        "Ente",
+        "Schwan",
+        "Möwe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0015",
+      "question": "Welches Tier baut Dämme in Flüssen?",
+      "answer": "Biber",
+      "wrong": [
+        "Otter",
+        "Bisamratte",
+        "Dachs"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0016",
+      "question": "Welches Tier schläft kopfüber hängend?",
+      "answer": "Fledermaus",
+      "wrong": [
+        "Igel",
+        "Eichhörnchen",
+        "Eule"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-na-0017",
+      "question": "Wie viele Herzen hat ein Oktopus?",
+      "answer": "Drei",
+      "wrong": [
+        "Eins",
+        "Zwei",
+        "Acht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0018",
+      "question": "Wie viele Arme hat ein Oktopus?",
+      "answer": "Acht",
+      "wrong": [
+        "Zehn",
+        "Sechs",
+        "Zwölf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0019",
+      "question": "Welches Tier hat einen Fingerabdruck fast wie ein Mensch?",
+      "answer": "Koala",
+      "wrong": [
+        "Hund",
+        "Bär",
+        "Katze"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0020",
+      "question": "Welche Säugetiere legen Eier?",
+      "answer": "Schnabeltiere",
+      "wrong": [
+        "Kängurus",
+        "Fledermäuse",
+        "Delfine"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0021",
+      "question": "Was für ein Tier ist ein Wal?",
+      "answer": "Säugetier",
+      "wrong": [
+        "Fisch",
+        "Reptil",
+        "Amphibie"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0022",
+      "question": "Bei welchem Tier trägt das Männchen den Nachwuchs im Bauch?",
+      "answer": "Seepferdchen",
+      "wrong": [
+        "Pinguin",
+        "Känguru",
+        "Krokodil"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0023",
+      "question": "Welches Tier kann seinen Kopf am weitesten drehen?",
+      "answer": "Eule",
+      "wrong": [
+        "Giraffe",
+        "Papagei",
+        "Katze"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0024",
+      "question": "Welcher Vogel legt seine Eier in fremde Nester?",
+      "answer": "Kuckuck",
+      "wrong": [
+        "Star",
+        "Specht",
+        "Elster"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0025",
+      "question": "Welcher Vogel legt die größten Eier?",
+      "answer": "Strauß",
+      "wrong": [
+        "Emu",
+        "Albatros",
+        "Schwan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0026",
+      "question": "Welcher Vogel kann rückwärts fliegen?",
+      "answer": "Kolibri",
+      "wrong": [
+        "Schwalbe",
+        "Falke",
+        "Spatz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0027",
+      "question": "Welcher Vogel ist im Sturzflug der schnellste?",
+      "answer": "Wanderfalke",
+      "wrong": [
+        "Steinadler",
+        "Mauersegler",
+        "Kolibri"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0028",
+      "question": "Warum sind Flamingos rosa?",
+      "answer": "Wegen ihrer Nahrung",
+      "wrong": [
+        "Wegen der Sonne",
+        "Wegen ihres Alters",
+        "Wegen kalten Wassers"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0029",
+      "question": "Wo leben Eisbären?",
+      "answer": "In der Arktis",
+      "wrong": [
+        "In der Antarktis",
+        "In den Alpen",
+        "In Feuerland"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0030",
+      "question": "Wo leben Pinguine fast ausschließlich?",
+      "answer": "Auf der Südhalbkugel",
+      "wrong": [
+        "Auf der Nordhalbkugel",
+        "Am Nordpol",
+        "In Grönland"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0031",
+      "question": "Wie heißt das Gehäuse, in dem sich viele Raupen verwandeln?",
+      "answer": "Kokon",
+      "wrong": [
+        "Wabe",
+        "Nest",
+        "Kobel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0032",
+      "question": "Wie heißt das Nest eines Eichhörnchens?",
+      "answer": "Kobel",
+      "wrong": [
+        "Bau",
+        "Horst",
+        "Burg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0033",
+      "question": "Wie nennt man das Nest eines Adlers?",
+      "answer": "Horst",
+      "wrong": [
+        "Kobel",
+        "Burg",
+        "Bau"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0034",
+      "question": "Wie nennt man die Wohnung des Fuchses?",
+      "answer": "Bau",
+      "wrong": [
+        "Kobel",
+        "Horst",
+        "Burg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0035",
+      "question": "Wie heißt das Weibchen vom Wildschwein?",
+      "answer": "Bache",
+      "wrong": [
+        "Ricke",
+        "Kuh",
+        "Fähe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0036",
+      "question": "Wie heißt das Junge vom Wildschwein?",
+      "answer": "Frischling",
+      "wrong": [
+        "Kitz",
+        "Welpe",
+        "Ferkelchen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0037",
+      "question": "Wie heißt das Junge vom Reh?",
+      "answer": "Kitz",
+      "wrong": [
+        "Kalb",
+        "Frischling",
+        "Lamm"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0038",
+      "question": "Was hält ein Igel im Winter?",
+      "answer": "Winterschlaf",
+      "wrong": [
+        "Winterruhe",
+        "Kältestarre",
+        "Winterreise"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0039",
+      "question": "Welcher heimische Nadelbaum verliert im Winter seine Nadeln?",
+      "answer": "Lärche",
+      "wrong": [
+        "Fichte",
+        "Tanne",
+        "Kiefer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0040",
+      "question": "Woran erkennt man das Alter eines gefällten Baums?",
+      "answer": "An den Jahresringen",
+      "wrong": [
+        "An der Rinde",
+        "An den Wurzeln",
+        "An der Höhe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0041",
+      "question": "Welches Gas nehmen Pflanzen aus der Luft für die Photosynthese auf?",
+      "answer": "Kohlendioxid",
+      "wrong": [
+        "Sauerstoff",
+        "Stickstoff",
+        "Helium"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0042",
+      "question": "Wie heißt der grüne Farbstoff in Blättern?",
+      "answer": "Chlorophyll",
+      "wrong": [
+        "Karotin",
+        "Melanin",
+        "Indigo"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0043",
+      "question": "Welche Blume dreht ihre jungen Köpfe zur Sonne?",
+      "answer": "Sonnenblume",
+      "wrong": [
+        "Tulpe",
+        "Rose",
+        "Nelke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0044",
+      "question": "Welcher Pilz ist rot mit weißen Punkten?",
+      "answer": "Fliegenpilz",
+      "wrong": [
+        "Steinpilz",
+        "Pfifferling",
+        "Champignon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0045",
+      "question": "Welches Tier hat schwarze und weiße Streifen?",
+      "answer": "Zebra",
+      "wrong": [
+        "Okapi",
+        "Tapir",
+        "Gnu"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0046",
+      "question": "Wie viele Höcker hat ein Dromedar?",
+      "answer": "Einen",
+      "wrong": [
+        "Zwei",
+        "Drei",
+        "Keinen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0047",
+      "question": "Was ist im Höcker eines Kamels gespeichert?",
+      "answer": "Fett",
+      "wrong": [
+        "Wasser",
+        "Milch",
+        "Luft"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0048",
+      "question": "Welches Tier schläft am Tag bis zu 20 Stunden?",
+      "answer": "Koala",
+      "wrong": [
+        "Giraffe",
+        "Elefant",
+        "Pferd"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0049",
+      "question": "Welcher Bestandteil macht Chilis scharf?",
+      "answer": "Capsaicin",
+      "wrong": [
+        "Koffein",
+        "Menthol",
+        "Senföl"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0050",
+      "question": "Welche Katze hat keinen langen Schwanz und Pinselohren?",
+      "answer": "Luchs",
+      "wrong": [
+        "Leopard",
+        "Puma",
+        "Gepard"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-na-0051",
+      "question": "Welche Farbe hat das Blut eines Oktopus?",
+      "answer": "Blau",
+      "wrong": [
+        "Rot",
+        "Grün",
+        "Durchsichtig"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0052",
+      "question": "Was tut ein Opossum bei Gefahr?",
+      "answer": "Es stellt sich tot",
+      "wrong": [
+        "Es singt",
+        "Es wechselt die Farbe",
+        "Es bläst sich auf"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0053",
+      "question": "Welche Form hat der Kot des Wombats?",
+      "answer": "Würfel",
+      "wrong": [
+        "Kugeln",
+        "Sterne",
+        "Spiralen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0054",
+      "question": "Welches Tier hat das größte Auge?",
+      "answer": "Koloss-Kalmar",
+      "wrong": [
+        "Blauwal",
+        "Strauß",
+        "Elefant"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0055",
+      "question": "Welches winzige Tier hat sogar einen Ausflug ins Weltall überlebt?",
+      "answer": "Bärtierchen",
+      "wrong": [
+        "Wasserfloh",
+        "Ameise",
+        "Regenwurm"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0056",
+      "question": "Welcher Hai ist der größte Fisch der Welt?",
+      "answer": "Walhai",
+      "wrong": [
+        "Weißer Hai",
+        "Hammerhai",
+        "Tigerhai"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0057",
+      "question": "Wie viele Kammern hat der Magen einer Kuh?",
+      "answer": "Vier",
+      "wrong": [
+        "Zwei",
+        "Drei",
+        "Eine"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0058",
+      "question": "Welche Baumart wird am höchsten?",
+      "answer": "Küstenmammutbaum",
+      "wrong": [
+        "Eiche",
+        "Rotbuche",
+        "Ahorn"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0059",
+      "question": "Welche Pflanze wächst am schnellsten, manche Arten fast einen Meter am Tag?",
+      "answer": "Bambus",
+      "wrong": [
+        "Efeu",
+        "Mais",
+        "Sonnenblume"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-na-0060",
+      "question": "Was ist eine Banane, botanisch gesehen?",
+      "answer": "Eine Beere",
+      "wrong": [
+        "Eine Nuss",
+        "Eine Hülse",
+        "Ein Kernobst"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

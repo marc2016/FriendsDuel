@@ -59,7 +59,8 @@ class SiteAdminContentAcceptanceTest {
         "pictureWhispers",
         "timeline",
         "mapPin",
-        "countryOutlines"
+        "countryOutlines",
+        "quizCake"
       })
   void theFormOfEveryGameSavesADeliveredEntryWithoutChangingItAndAddsACopy(String game) {
     List<Entry> delivered =
@@ -215,7 +216,7 @@ class SiteAdminContentAcceptanceTest {
       siteAdmin.signInAsSiteAdmin(SECRET);
 
       JsonNode catalogs = ask(siteAdmin, "{\"type\":\"showContentCatalogs\"}", "contentCatalogs");
-      assertThat(catalogs.get("catalogs")).hasSize(16);
+      assertThat(catalogs.get("catalogs")).hasSize(17);
       assertThat(catalogs.get("catalogs").get(0).get("name").asString()).isEqualTo("Umfragebrett");
 
       JsonNode results =

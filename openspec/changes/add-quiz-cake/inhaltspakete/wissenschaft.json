@@ -1,0 +1,624 @@
+{
+  "pack": "wissenschaft",
+  "name": "Wissenschaft",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-wi-0001",
+      "question": "Welche chemische Formel hat Wasser?",
+      "answer": "H₂O",
+      "wrong": [
+        "CO₂",
+        "NaCl",
+        "O₃"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0002",
+      "question": "Bei wie viel Grad Celsius gefriert Wasser?",
+      "answer": "0",
+      "wrong": [
+        "10",
+        "-10",
+        "4"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0003",
+      "question": "Bei wie viel Grad Celsius kocht Wasser auf Meereshöhe?",
+      "answer": "100",
+      "wrong": [
+        "90",
+        "120",
+        "80"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0004",
+      "question": "Welche Kraft zieht Dinge zum Boden?",
+      "answer": "Schwerkraft",
+      "wrong": [
+        "Reibung",
+        "Magnetkraft",
+        "Fliehkraft"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0005",
+      "question": "Welches Gas brauchen Menschen zum Atmen?",
+      "answer": "Sauerstoff",
+      "wrong": [
+        "Helium",
+        "Kohlendioxid",
+        "Wasserstoff"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0006",
+      "question": "Welches Organ pumpt das Blut durch den Körper?",
+      "answer": "Herz",
+      "wrong": [
+        "Lunge",
+        "Leber",
+        "Niere"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0007",
+      "question": "Welche Farbe hat ein Regenbogen ganz außen?",
+      "answer": "Rot",
+      "wrong": [
+        "Violett",
+        "Grün",
+        "Blau"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0008",
+      "question": "Wer stellte die Formel E = mc² auf?",
+      "answer": "Albert Einstein",
+      "wrong": [
+        "Isaac Newton",
+        "Niels Bohr",
+        "Max Planck"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0009",
+      "question": "Welches Metall zieht ein Magnet an?",
+      "answer": "Eisen",
+      "wrong": [
+        "Gold",
+        "Kupfer",
+        "Aluminium"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0010",
+      "question": "Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?",
+      "answer": "32",
+      "wrong": [
+        "28",
+        "24",
+        "36"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0011",
+      "question": "Wie heißt das Gerät zum Messen der Temperatur?",
+      "answer": "Thermometer",
+      "wrong": [
+        "Barometer",
+        "Tachometer",
+        "Kompass"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0012",
+      "question": "Welches Gas lässt Ballons nach oben steigen?",
+      "answer": "Helium",
+      "wrong": [
+        "Sauerstoff",
+        "Kohlendioxid",
+        "Argon"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-wi-0013",
+      "question": "Welches ist das größte Organ des Menschen?",
+      "answer": "Haut",
+      "wrong": [
+        "Leber",
+        "Lunge",
+        "Darm"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0014",
+      "question": "Wie viele Knochen hat ein erwachsener Mensch ungefähr?",
+      "answer": "206",
+      "wrong": [
+        "150",
+        "300",
+        "412"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0015",
+      "question": "Wo sitzt der kleinste Knochen des Menschen?",
+      "answer": "Im Ohr",
+      "wrong": [
+        "In der Nase",
+        "Im kleinen Zeh",
+        "In der Hand"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0016",
+      "question": "Welches chemische Zeichen hat Gold?",
+      "answer": "Au",
+      "wrong": [
+        "Go",
+        "Ag",
+        "Gd"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0017",
+      "question": "Welches chemische Zeichen hat Eisen?",
+      "answer": "Fe",
+      "wrong": [
+        "Ei",
+        "Ir",
+        "En"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0018",
+      "question": "Welches chemische Zeichen hat Silber?",
+      "answer": "Ag",
+      "wrong": [
+        "Si",
+        "Au",
+        "Sb"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0019",
+      "question": "Welches Element hat das Zeichen K?",
+      "answer": "Kalium",
+      "wrong": [
+        "Kohlenstoff",
+        "Kalzium",
+        "Krypton"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0020",
+      "question": "Welches Metall ist bei Zimmertemperatur flüssig?",
+      "answer": "Quecksilber",
+      "wrong": [
+        "Blei",
+        "Zink",
+        "Zinn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0021",
+      "question": "Woraus besteht ein Diamant?",
+      "answer": "Kohlenstoff",
+      "wrong": [
+        "Silizium",
+        "Kalk",
+        "Quarz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0022",
+      "question": "Welches Gas ist in der Luft am häufigsten?",
+      "answer": "Stickstoff",
+      "wrong": [
+        "Sauerstoff",
+        "Kohlendioxid",
+        "Argon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0023",
+      "question": "Was misst ein Barometer?",
+      "answer": "Luftdruck",
+      "wrong": [
+        "Luftfeuchtigkeit",
+        "Windstärke",
+        "Temperatur"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0024",
+      "question": "Was misst ein Seismograf?",
+      "answer": "Erdbeben",
+      "wrong": [
+        "Regen",
+        "Wind",
+        "Licht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0025",
+      "question": "Wer entdeckte das Penicillin?",
+      "answer": "Alexander Fleming",
+      "wrong": [
+        "Louis Pasteur",
+        "Robert Koch",
+        "Marie Curie"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0026",
+      "question": "Wer entdeckte die Röntgenstrahlen?",
+      "answer": "Wilhelm Conrad Röntgen",
+      "wrong": [
+        "Heinrich Hertz",
+        "Marie Curie",
+        "Max Planck"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0027",
+      "question": "Wer erhielt als erste Frau einen Nobelpreis?",
+      "answer": "Marie Curie",
+      "wrong": [
+        "Lise Meitner",
+        "Rosalind Franklin",
+        "Bertha von Suttner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0028",
+      "question": "In wie vielen Fächern gewann Marie Curie den Nobelpreis?",
+      "answer": "Zwei",
+      "wrong": [
+        "Eins",
+        "Drei",
+        "Vier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0029",
+      "question": "Wer entwickelte die Theorie der Evolution durch natürliche Auslese?",
+      "answer": "Charles Darwin",
+      "wrong": [
+        "Gregor Mendel",
+        "Alexander von Humboldt",
+        "Carl von Linné"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0030",
+      "question": "Mit welchen Pflanzen erforschte Gregor Mendel die Vererbung?",
+      "answer": "Erbsen",
+      "wrong": [
+        "Bohnen",
+        "Tulpen",
+        "Rosen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0031",
+      "question": "Welche Zahl beginnt mit 3,14159?",
+      "answer": "Pi",
+      "wrong": [
+        "Die Eulersche Zahl",
+        "Der Goldene Schnitt",
+        "Wurzel aus 3"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0032",
+      "question": "Wie viele Grad haben die Winkel eines Dreiecks zusammen?",
+      "answer": "180",
+      "wrong": [
+        "360",
+        "90",
+        "270"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0033",
+      "question": "Was ist die kleinste Primzahl?",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "3",
+        "0"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0034",
+      "question": "Was ist die Quadratwurzel aus 144?",
+      "answer": "12",
+      "wrong": [
+        "14",
+        "11",
+        "16"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0035",
+      "question": "Wie viel ist zwei hoch zehn?",
+      "answer": "1.024",
+      "wrong": [
+        "1.000",
+        "512",
+        "2.048"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0036",
+      "question": "Wie schnell ist Licht ungefähr?",
+      "answer": "300.000 km pro Sekunde",
+      "wrong": [
+        "3.000 km pro Sekunde",
+        "30 km pro Sekunde",
+        "300 km pro Stunde"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0037",
+      "question": "Wie schnell ist Schall in der Luft ungefähr?",
+      "answer": "340 Meter pro Sekunde",
+      "wrong": [
+        "34 Meter pro Sekunde",
+        "3.400 Meter pro Sekunde",
+        "1.000 Meter pro Sekunde"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0038",
+      "question": "Welcher pH-Wert ist neutral?",
+      "answer": "7",
+      "wrong": [
+        "0",
+        "14",
+        "5"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0039",
+      "question": "Welche Farbe zeigt Lackmus bei Säure?",
+      "answer": "Rot",
+      "wrong": [
+        "Blau",
+        "Grün",
+        "Gelb"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0040",
+      "question": "Wie heißt der Wissenschaftler mit dem Apfel und der Schwerkraft?",
+      "answer": "Isaac Newton",
+      "wrong": [
+        "Galileo Galilei",
+        "Albert Einstein",
+        "Blaise Pascal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0041",
+      "question": "Welches Vitamin bildet die Haut mit Hilfe der Sonne?",
+      "answer": "Vitamin D",
+      "wrong": [
+        "Vitamin C",
+        "Vitamin A",
+        "Vitamin B12"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0042",
+      "question": "Welche Blutgruppe gilt bei Blutkonserven als Universalspender?",
+      "answer": "0 negativ",
+      "wrong": [
+        "AB positiv",
+        "A positiv",
+        "B negativ"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0043",
+      "question": "Was erforscht ein Paläontologe?",
+      "answer": "Lebewesen der Urzeit",
+      "wrong": [
+        "Vulkane",
+        "Sprachen",
+        "Sterne"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0044",
+      "question": "Was erforscht ein Meteorologe?",
+      "answer": "Das Wetter",
+      "wrong": [
+        "Meteoriten",
+        "Metalle",
+        "Mieten"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0045",
+      "question": "Wie nennt man Tiere und Pflanzen, die als Stein erhalten sind?",
+      "answer": "Fossilien",
+      "wrong": [
+        "Kristalle",
+        "Mineralien",
+        "Mumien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-wi-0046",
+      "question": "Welches Element hat die Ordnungszahl 1?",
+      "answer": "Wasserstoff",
+      "wrong": [
+        "Helium",
+        "Sauerstoff",
+        "Kohlenstoff"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0047",
+      "question": "Welches Element ist das zweithäufigste im Universum?",
+      "answer": "Helium",
+      "wrong": [
+        "Sauerstoff",
+        "Kohlenstoff",
+        "Eisen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0048",
+      "question": "Welches Element ist nach Polen benannt?",
+      "answer": "Polonium",
+      "wrong": [
+        "Radium",
+        "Curium",
+        "Francium"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0049",
+      "question": "Wie heißt der absolute Nullpunkt in Grad Celsius?",
+      "answer": "-273,15",
+      "wrong": [
+        "-100",
+        "-459,67",
+        "-196"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0050",
+      "question": "Welches Tier steckt in Schrödingers Gedankenexperiment?",
+      "answer": "Katze",
+      "wrong": [
+        "Hund",
+        "Maus",
+        "Schildkröte"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0051",
+      "question": "Wessen Hund ist aus der Forschung bekannt für seinen Speichel?",
+      "answer": "Pawlow",
+      "wrong": [
+        "Darwin",
+        "Freud",
+        "Skinner"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0052",
+      "question": "Welcher Teil der Zelle gilt als ihr Kraftwerk?",
+      "answer": "Mitochondrium",
+      "wrong": [
+        "Zellkern",
+        "Ribosom",
+        "Membran"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0053",
+      "question": "Wie nennt man den Übergang von fest direkt zu gasförmig?",
+      "answer": "Sublimation",
+      "wrong": [
+        "Kondensation",
+        "Schmelzen",
+        "Verdunstung"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0054",
+      "question": "Welche Folge beginnt 1, 1, 2, 3, 5, 8?",
+      "answer": "Fibonacci-Folge",
+      "wrong": [
+        "Primzahlfolge",
+        "Quadratzahlen",
+        "Binärfolge"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0055",
+      "question": "Wie heißt der dickste Nerv im menschlichen Körper?",
+      "answer": "Ischiasnerv",
+      "wrong": [
+        "Sehnerv",
+        "Hörnerv",
+        "Vagusnerv"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-wi-0056",
+      "question": "Wie heißt das härteste natürliche Mineral?",
+      "answer": "Diamant",
+      "wrong": [
+        "Quarz",
+        "Topas",
+        "Korund"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "pack": "videospiele",
+  "name": "Videospiele",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-vi-0001",
+      "question": "Wie heißt der Bruder von Super Mario?",
+      "answer": "Luigi",
+      "wrong": [
+        "Wario",
+        "Toad",
+        "Yoshi"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0002",
+      "question": "Wie heißt die Prinzessin, die Mario oft rettet?",
+      "answer": "Peach",
+      "wrong": [
+        "Zelda",
+        "Daisy",
+        "Rosalina"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0003",
+      "question": "Wie heißt der gelbe Kreis, der Punkte frisst?",
+      "answer": "Pac-Man",
+      "wrong": [
+        "Kirby",
+        "Bomberman",
+        "Q*bert"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0004",
+      "question": "Welche Farbe hat der Igel Sonic?",
+      "answer": "Blau",
+      "wrong": [
+        "Rot",
+        "Grün",
+        "Gelb"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0005",
+      "question": "Womit baut man in Minecraft?",
+      "answer": "Mit Blöcken",
+      "wrong": [
+        "Mit Karten",
+        "Mit Knete",
+        "Mit Legosteinen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0006",
+      "question": "Welches Pokémon ist das gelbe Maskottchen der Reihe?",
+      "answer": "Pikachu",
+      "wrong": [
+        "Glumanda",
+        "Schiggy",
+        "Mauzi"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0007",
+      "question": "In welchem Spiel lässt man fallende Steine Reihen bilden?",
+      "answer": "Tetris",
+      "wrong": [
+        "Snake",
+        "Pong",
+        "Breakout"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0008",
+      "question": "Womit fängt man Pokémon?",
+      "answer": "Mit Pokébällen",
+      "wrong": [
+        "Mit Netzen",
+        "Mit Angeln",
+        "Mit Fallen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0009",
+      "question": "Auf welchem Reittier sitzt Mario gern?",
+      "answer": "Yoshi",
+      "wrong": [
+        "Toad",
+        "Birdo",
+        "Epona"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0010",
+      "question": "Was wirft man in „Mario Kart“ hinter sich, damit andere ausrutschen?",
+      "answer": "Bananenschalen",
+      "wrong": [
+        "Äpfel",
+        "Tomaten",
+        "Eiswürfel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0011",
+      "question": "Wie heißt die Hauptfigur der Zelda-Spiele?",
+      "answer": "Link",
+      "wrong": [
+        "Zelda",
+        "Ganon",
+        "Epona"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0012",
+      "question": "Welche Firma machte Mario und Zelda?",
+      "answer": "Nintendo",
+      "wrong": [
+        "Sega",
+        "Sony",
+        "Atari"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0013",
+      "question": "In welchem Spiel baut man Häuser und steuert das Leben kleiner Menschen?",
+      "answer": "Die Sims",
+      "wrong": [
+        "SimCity",
+        "Anno",
+        "Tropico"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0014",
+      "question": "Welches Wesen explodiert in Minecraft gern neben dem Spieler?",
+      "answer": "Creeper",
+      "wrong": [
+        "Enderman",
+        "Zombie",
+        "Schaf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0015",
+      "question": "Welches Spiel war auf alten Nokia-Handys sehr beliebt?",
+      "answer": "Snake",
+      "wrong": [
+        "Tetris",
+        "Candy Crush",
+        "Angry Birds"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0016",
+      "question": "Womit schießt man in „Angry Birds“ die Vögel ab?",
+      "answer": "Mit einer Schleuder",
+      "wrong": [
+        "Mit einer Kanone",
+        "Mit einem Bogen",
+        "Mit einem Blasrohr"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-vi-0017",
+      "question": "Wer erfand Mario, Donkey Kong und Zelda?",
+      "answer": "Shigeru Miyamoto",
+      "wrong": [
+        "Hideo Kojima",
+        "Satoru Iwata",
+        "Gunpei Yokoi"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0018",
+      "question": "Wer erfand Tetris?",
+      "answer": "Alexei Paschitnow",
+      "wrong": [
+        "Shigeru Miyamoto",
+        "Markus Persson",
+        "Sid Meier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0019",
+      "question": "Aus welchem Land kommt der Erfinder von Tetris?",
+      "answer": "Russland",
+      "wrong": [
+        "Japan",
+        "Polen",
+        "Finnland"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0020",
+      "question": "In welchem Spiel hatte Mario seinen ersten Auftritt?",
+      "answer": "Donkey Kong",
+      "wrong": [
+        "Super Mario Bros.",
+        "Mario Kart",
+        "Dr. Mario"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0021",
+      "question": "Wer erfand Minecraft?",
+      "answer": "Markus Persson",
+      "wrong": [
+        "John Carmack",
+        "Tim Schafer",
+        "Gabe Newell"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0022",
+      "question": "Aus welchem Land stammt Minecraft?",
+      "answer": "Schweden",
+      "wrong": [
+        "USA",
+        "Finnland",
+        "Kanada"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0023",
+      "question": "Wie heißt die Abenteurerin aus „Tomb Raider“?",
+      "answer": "Lara Croft",
+      "wrong": [
+        "Samus Aran",
+        "Jill Valentine",
+        "Aloy"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0024",
+      "question": "Wer steckt im Anzug des Helden von „Metroid“?",
+      "answer": "Samus Aran",
+      "wrong": [
+        "Lara Croft",
+        "Master Chief",
+        "Link"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0025",
+      "question": "Wie heißt das Pferd von Link?",
+      "answer": "Epona",
+      "wrong": [
+        "Plötze",
+        "Agro",
+        "Rocinante"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0026",
+      "question": "Wie heißt das Pferd von Geralt aus „The Witcher“?",
+      "answer": "Plötze",
+      "wrong": [
+        "Epona",
+        "Agro",
+        "Schattenfell"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0027",
+      "question": "Aus welchem Land kommt „The Witcher“?",
+      "answer": "Polen",
+      "wrong": [
+        "Tschechien",
+        "Deutschland",
+        "Schweden"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0028",
+      "question": "Wie heißt der Möchtegern-Pirat aus „Monkey Island“?",
+      "answer": "Guybrush Threepwood",
+      "wrong": [
+        "Jack Sparrow",
+        "LeChuck",
+        "Bernard Bernoulli"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0029",
+      "question": "Welches Tier-Gummiding hilft in „Monkey Island“ oft beim Rätseln?",
+      "answer": "Gummihuhn",
+      "wrong": [
+        "Gummiente",
+        "Gummibär",
+        "Gummischlange"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0030",
+      "question": "Welche deutsche Aufbauspiel-Reihe heißt wie ihre fleißigen Bewohner?",
+      "answer": "Die Siedler",
+      "wrong": [
+        "Civilization",
+        "Age of Empires",
+        "Tropico"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0031",
+      "question": "Welche Zahlen ergeben die Jahreszahlen der „Anno“-Spiele als Quersumme?",
+      "answer": "9",
+      "wrong": [
+        "7",
+        "13",
+        "21"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0032",
+      "question": "Wie heißt der Kuchen-Spruch aus „Portal“?",
+      "answer": "The cake is a lie",
+      "wrong": [
+        "Let them eat cake",
+        "Piece of cake",
+        "Cake or nothing"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0033",
+      "question": "Wie heißt die Computerstimme aus „Portal“?",
+      "answer": "GLaDOS",
+      "wrong": [
+        "HAL",
+        "SHODAN",
+        "Cortana"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0034",
+      "question": "Welche Firma betreibt die Plattform Steam?",
+      "answer": "Valve",
+      "wrong": [
+        "Epic Games",
+        "Ubisoft",
+        "Blizzard"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0035",
+      "question": "Wie heißt der Waschbär-Händler aus „Animal Crossing“?",
+      "answer": "Tom Nook",
+      "wrong": [
+        "Rocky",
+        "Sly",
+        "Melinda"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0036",
+      "question": "Wie heißen die kleinen Wesen, die in den 1990ern Rettung vor dem Abgrund brauchten?",
+      "answer": "Lemminge",
+      "wrong": [
+        "Worms",
+        "Pikmin",
+        "Minions"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0037",
+      "question": "Welche Tiere spielen in „Worms“ gegeneinander?",
+      "answer": "Würmer",
+      "wrong": [
+        "Schnecken",
+        "Raupen",
+        "Käfer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0038",
+      "question": "Welche Farbe hat die gefürchtete Muschel, die in „Mario Kart“ den Ersten trifft?",
+      "answer": "Blau",
+      "wrong": [
+        "Rot",
+        "Grün",
+        "Gelb"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0039",
+      "question": "Welche rosa Kugel saugt ihre Gegner ein?",
+      "answer": "Kirby",
+      "wrong": [
+        "Pummeluff",
+        "Birdo",
+        "Yoshi"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0040",
+      "question": "Wie heißt das Spiel, in dem Autos riesige Fußbälle spielen?",
+      "answer": "Rocket League",
+      "wrong": [
+        "Need for Speed",
+        "Trackmania",
+        "Burnout"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0041",
+      "question": "Wie heißt die Spielfigur mit Fuchsschwänzen an Sonics Seite?",
+      "answer": "Tails",
+      "wrong": [
+        "Knuckles",
+        "Shadow",
+        "Amy"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0042",
+      "question": "Welches Bauernhofspiel entwickelte Eric Barone allein?",
+      "answer": "Stardew Valley",
+      "wrong": [
+        "Harvest Moon",
+        "FarmVille",
+        "Hay Day"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0043",
+      "question": "In welchem Spiel sucht man den „Impostor“ im Raumschiff?",
+      "answer": "Among Us",
+      "wrong": [
+        "Fall Guys",
+        "Fortnite",
+        "Dead Cells"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0044",
+      "question": "Wie heißt das Spiel von 1972 mit zwei Schlägern und einem Ball?",
+      "answer": "Pong",
+      "wrong": [
+        "Breakout",
+        "Asteroids",
+        "Space Invaders"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-vi-0045",
+      "question": "Welche Firma brachte „Pong“ heraus?",
+      "answer": "Atari",
+      "wrong": [
+        "Nintendo",
+        "Sega",
+        "Commodore"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0046",
+      "question": "Wie hieß Mario in seinem ersten Spiel?",
+      "answer": "Jumpman",
+      "wrong": [
+        "Plumber",
+        "Redcap",
+        "Mr. Jump"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0047",
+      "question": "Wie heißen die vier Geister bei Pac-Man: Blinky, Pinky, Inky und …?",
+      "answer": "Clyde",
+      "wrong": [
+        "Bonnie",
+        "Dinky",
+        "Boo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0048",
+      "question": "Wie viele Pokémon gab es in der ersten Generation?",
+      "answer": "151",
+      "wrong": [
+        "150",
+        "100",
+        "251"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0049",
+      "question": "Welches Pokémon trägt die Nummer 1?",
+      "answer": "Bisasam",
+      "wrong": [
+        "Pikachu",
+        "Glumanda",
+        "Mew"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0050",
+      "question": "Womit handelte Nintendo ursprünglich?",
+      "answer": "Spielkarten",
+      "wrong": [
+        "Regenschirme",
+        "Holzspielzeug",
+        "Reis"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0051",
+      "question": "In welcher Stadt sitzt Nintendo?",
+      "answer": "Kyoto",
+      "wrong": [
+        "Tokio",
+        "Osaka",
+        "Sapporo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0052",
+      "question": "Wie heißt das Königreich in den Zelda-Spielen?",
+      "answer": "Hyrule",
+      "wrong": [
+        "Azeroth",
+        "Tamriel",
+        "Temeria"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0053",
+      "question": "In welcher Welt spielt „The Elder Scrolls“?",
+      "answer": "Tamriel",
+      "wrong": [
+        "Hyrule",
+        "Azeroth",
+        "Thedas"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0054",
+      "question": "In welcher Welt spielt „World of Warcraft“?",
+      "answer": "Azeroth",
+      "wrong": [
+        "Tamriel",
+        "Hyrule",
+        "Sanktuario"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0055",
+      "question": "Welche deutsche Stadt ist Sitz der Messe Gamescom?",
+      "answer": "Köln",
+      "wrong": [
+        "Leipzig",
+        "Berlin",
+        "Frankfurt"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0056",
+      "question": "Wer entwickelte die Reihe „Civilization“?",
+      "answer": "Sid Meier",
+      "wrong": [
+        "Will Wright",
+        "Peter Molyneux",
+        "Ron Gilbert"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0057",
+      "question": "Wer entwickelte „SimCity“ und „Die Sims“?",
+      "answer": "Will Wright",
+      "wrong": [
+        "Sid Meier",
+        "Gabe Newell",
+        "Tim Schafer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0058",
+      "question": "Wie heißt die Tastenfolge „hoch, hoch, runter, runter …“?",
+      "answer": "Konami-Code",
+      "wrong": [
+        "Nintendo-Trick",
+        "Sega-Schlüssel",
+        "Atari-Kombi"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-vi-0059",
+      "question": "Wie heißt der Tentakel, der im Adventure von 1993 die Welt erobern will?",
+      "answer": "Purpur-Tentakel",
+      "wrong": [
+        "Grüner Tentakel",
+        "Roter Tentakel",
+        "Blauer Tentakel"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

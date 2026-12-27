@@ -1,0 +1,657 @@
+{
+  "pack": "erdkunde",
+  "name": "Erdkunde",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-er-0001",
+      "question": "Wie heißt die Hauptstadt von Frankreich?",
+      "answer": "Paris",
+      "wrong": [
+        "Lyon",
+        "Marseille",
+        "Nizza"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0002",
+      "question": "Wie heißt der höchste Berg der Erde?",
+      "answer": "Mount Everest",
+      "wrong": [
+        "K2",
+        "Kilimandscharo",
+        "Mont Blanc"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0003",
+      "question": "Welcher Ozean ist der größte?",
+      "answer": "Pazifik",
+      "wrong": [
+        "Atlantik",
+        "Indischer Ozean",
+        "Arktischer Ozean"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0004",
+      "question": "Auf welchem Kontinent liegt Ägypten zum größten Teil?",
+      "answer": "Afrika",
+      "wrong": [
+        "Asien",
+        "Europa",
+        "Südamerika"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0005",
+      "question": "Welches Land hat die Form eines Stiefels?",
+      "answer": "Italien",
+      "wrong": [
+        "Spanien",
+        "Griechenland",
+        "Norwegen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0006",
+      "question": "Wie heißt der höchste Berg Deutschlands?",
+      "answer": "Zugspitze",
+      "wrong": [
+        "Watzmann",
+        "Brocken",
+        "Feldberg"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0007",
+      "question": "Welcher Fluss fließt durch Köln?",
+      "answer": "Rhein",
+      "wrong": [
+        "Main",
+        "Elbe",
+        "Donau"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0008",
+      "question": "Welches ist das kleinste Land der Welt?",
+      "answer": "Vatikanstadt",
+      "wrong": [
+        "Monaco",
+        "San Marino",
+        "Malta"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0009",
+      "question": "Wie viele Bundesländer hat Deutschland?",
+      "answer": "16",
+      "wrong": [
+        "15",
+        "12",
+        "18"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0010",
+      "question": "In welcher Stadt steht der schiefe Turm?",
+      "answer": "Pisa",
+      "wrong": [
+        "Rom",
+        "Florenz",
+        "Venedig"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0011",
+      "question": "In welchem Land liegen die Pyramiden von Gizeh?",
+      "answer": "Ägypten",
+      "wrong": [
+        "Mexiko",
+        "Sudan",
+        "Peru"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0012",
+      "question": "In welcher Stadt steht die Freiheitsstatue?",
+      "answer": "New York",
+      "wrong": [
+        "Washington",
+        "Boston",
+        "Miami"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0013",
+      "question": "Welche Stadt ist für ihre Kanäle und Gondeln bekannt?",
+      "answer": "Venedig",
+      "wrong": [
+        "Neapel",
+        "Mailand",
+        "Genua"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0014",
+      "question": "Welches große Land hat ein Ahornblatt auf der Flagge?",
+      "answer": "Kanada",
+      "wrong": [
+        "USA",
+        "Schweden",
+        "Neuseeland"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0015",
+      "question": "Auf welchem Kontinent leben Kängurus wild?",
+      "answer": "Australien",
+      "wrong": [
+        "Afrika",
+        "Asien",
+        "Südamerika"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-er-0016",
+      "question": "Wie heißt die Hauptstadt von Australien?",
+      "answer": "Canberra",
+      "wrong": [
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0017",
+      "question": "Wie heißt die Hauptstadt von Kanada?",
+      "answer": "Ottawa",
+      "wrong": [
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0018",
+      "question": "Wie heißt die Hauptstadt der Türkei?",
+      "answer": "Ankara",
+      "wrong": [
+        "Istanbul",
+        "Izmir",
+        "Antalya"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0019",
+      "question": "Wie heißt die Hauptstadt von Brasilien?",
+      "answer": "Brasília",
+      "wrong": [
+        "Rio de Janeiro",
+        "São Paulo",
+        "Salvador"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0020",
+      "question": "Welche Stadt ist Regierungssitz der Schweiz?",
+      "answer": "Bern",
+      "wrong": [
+        "Zürich",
+        "Genf",
+        "Basel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0021",
+      "question": "Wie heißt die Hauptstadt von Island?",
+      "answer": "Reykjavík",
+      "wrong": [
+        "Oslo",
+        "Helsinki",
+        "Tórshavn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0022",
+      "question": "Wie heißt die Hauptstadt von Neuseeland?",
+      "answer": "Wellington",
+      "wrong": [
+        "Auckland",
+        "Christchurch",
+        "Dunedin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0023",
+      "question": "Wie heißt die Hauptstadt von Marokko?",
+      "answer": "Rabat",
+      "wrong": [
+        "Casablanca",
+        "Marrakesch",
+        "Fès"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0024",
+      "question": "Wie heißt die Landeshauptstadt von Hessen?",
+      "answer": "Wiesbaden",
+      "wrong": [
+        "Frankfurt",
+        "Kassel",
+        "Darmstadt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0025",
+      "question": "Wie heißt die Landeshauptstadt von Rheinland-Pfalz?",
+      "answer": "Mainz",
+      "wrong": [
+        "Koblenz",
+        "Trier",
+        "Kaiserslautern"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0026",
+      "question": "Wie heißt die Landeshauptstadt von Mecklenburg-Vorpommern?",
+      "answer": "Schwerin",
+      "wrong": [
+        "Rostock",
+        "Stralsund",
+        "Wismar"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0027",
+      "question": "Welche Stadt liegt auf zwei Kontinenten?",
+      "answer": "Istanbul",
+      "wrong": [
+        "Kairo",
+        "Athen",
+        "Moskau"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0028",
+      "question": "Welcher See grenzt an Deutschland, Österreich und die Schweiz?",
+      "answer": "Bodensee",
+      "wrong": [
+        "Chiemsee",
+        "Gardasee",
+        "Genfer See"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0029",
+      "question": "Welcher ist der größte See ganz in Deutschland?",
+      "answer": "Müritz",
+      "wrong": [
+        "Bodensee",
+        "Chiemsee",
+        "Starnberger See"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0030",
+      "question": "Welcher Kanal verbindet Mittelmeer und Rotes Meer?",
+      "answer": "Sueskanal",
+      "wrong": [
+        "Panamakanal",
+        "Nord-Ostsee-Kanal",
+        "Ärmelkanal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0031",
+      "question": "Welches Gebirge trennt Spanien und Frankreich?",
+      "answer": "Pyrenäen",
+      "wrong": [
+        "Alpen",
+        "Karpaten",
+        "Vogesen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0032",
+      "question": "Welches Gebirge zieht sich durch Südamerika?",
+      "answer": "Anden",
+      "wrong": [
+        "Rocky Mountains",
+        "Ural",
+        "Appalachen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0033",
+      "question": "Welche Wüste bedeckt einen großen Teil Nordafrikas?",
+      "answer": "Sahara",
+      "wrong": [
+        "Gobi",
+        "Namib",
+        "Kalahari"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0034",
+      "question": "In welchem Land liegt Machu Picchu?",
+      "answer": "Peru",
+      "wrong": [
+        "Mexiko",
+        "Bolivien",
+        "Chile"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0035",
+      "question": "In welchem Land liegt der Tadsch Mahal?",
+      "answer": "Indien",
+      "wrong": [
+        "Pakistan",
+        "Iran",
+        "Bangladesch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0036",
+      "question": "In welchem Land steht der Kilimandscharo?",
+      "answer": "Tansania",
+      "wrong": [
+        "Kenia",
+        "Uganda",
+        "Äthiopien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0037",
+      "question": "Welche Insel ist die größte der Erde?",
+      "answer": "Grönland",
+      "wrong": [
+        "Madagaskar",
+        "Borneo",
+        "Neuguinea"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0038",
+      "question": "Zu welchem Land gehört Grönland?",
+      "answer": "Dänemark",
+      "wrong": [
+        "Norwegen",
+        "Island",
+        "Kanada"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0039",
+      "question": "Zu welchem Land gehören die Azoren?",
+      "answer": "Portugal",
+      "wrong": [
+        "Spanien",
+        "Frankreich",
+        "Italien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0040",
+      "question": "Zu welchem Land gehört Kreta?",
+      "answer": "Griechenland",
+      "wrong": [
+        "Türkei",
+        "Italien",
+        "Zypern"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0041",
+      "question": "An welchem Fluss liegt Hamburg?",
+      "answer": "Elbe",
+      "wrong": [
+        "Weser",
+        "Oder",
+        "Ems"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0042",
+      "question": "An welchem Fluss liegt Wien?",
+      "answer": "Donau",
+      "wrong": [
+        "Inn",
+        "Elbe",
+        "Moldau"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0043",
+      "question": "An welchem Fluss liegt Prag?",
+      "answer": "Moldau",
+      "wrong": [
+        "Donau",
+        "Oder",
+        "Weichsel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0044",
+      "question": "An welchem Fluss liegt London?",
+      "answer": "Themse",
+      "wrong": [
+        "Severn",
+        "Seine",
+        "Mersey"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0045",
+      "question": "Welche Sprache spricht man in Brasilien?",
+      "answer": "Portugiesisch",
+      "wrong": [
+        "Spanisch",
+        "Brasilianisch",
+        "Italienisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0046",
+      "question": "Womit bezahlt man in Japan?",
+      "answer": "Yen",
+      "wrong": [
+        "Won",
+        "Yuan",
+        "Baht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0047",
+      "question": "Womit bezahlt man in Polen?",
+      "answer": "Złoty",
+      "wrong": [
+        "Euro",
+        "Krone",
+        "Forint"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0048",
+      "question": "Welcher Teil Großbritanniens hat einen Drachen auf der Flagge?",
+      "answer": "Wales",
+      "wrong": [
+        "Schottland",
+        "England",
+        "Cornwall"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-er-0049",
+      "question": "Welches Land hat keine rechteckige Flagge?",
+      "answer": "Nepal",
+      "wrong": [
+        "Bhutan",
+        "Laos",
+        "Sri Lanka"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0050",
+      "question": "Wie heißt der tiefste See der Erde?",
+      "answer": "Baikalsee",
+      "wrong": [
+        "Tanganjikasee",
+        "Kaspisches Meer",
+        "Oberer See"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0051",
+      "question": "Wie heißt die Hauptstadt von Kasachstan?",
+      "answer": "Astana",
+      "wrong": [
+        "Almaty",
+        "Taschkent",
+        "Bischkek"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0052",
+      "question": "Wie heißt die Hauptstadt von Bhutan?",
+      "answer": "Thimphu",
+      "wrong": [
+        "Kathmandu",
+        "Dhaka",
+        "Lhasa"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0053",
+      "question": "Wie heißt die Hauptstadt von Slowenien?",
+      "answer": "Ljubljana",
+      "wrong": [
+        "Bratislava",
+        "Zagreb",
+        "Maribor"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0054",
+      "question": "Wie heißt die Hauptstadt der Slowakei?",
+      "answer": "Bratislava",
+      "wrong": [
+        "Ljubljana",
+        "Brünn",
+        "Košice"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0055",
+      "question": "Welches Land hat die meisten Zeitzonen, mit seinen Überseegebieten?",
+      "answer": "Frankreich",
+      "wrong": [
+        "Russland",
+        "USA",
+        "China"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0056",
+      "question": "Welches Land ist ganz von Südafrika umgeben?",
+      "answer": "Lesotho",
+      "wrong": [
+        "Eswatini",
+        "Botsuana",
+        "Namibia"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0057",
+      "question": "Welcher Bundesstaat der USA ist der größte?",
+      "answer": "Alaska",
+      "wrong": [
+        "Texas",
+        "Kalifornien",
+        "Montana"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0058",
+      "question": "Wie heißt die Meerenge zwischen Spanien und Marokko?",
+      "answer": "Straße von Gibraltar",
+      "wrong": [
+        "Bosporus",
+        "Ärmelkanal",
+        "Skagerrak"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-er-0059",
+      "question": "Welches Land grenzt nicht an Deutschland?",
+      "answer": "Italien",
+      "wrong": [
+        "Luxemburg",
+        "Tschechien",
+        "Dänemark"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "pack": "musik",
+  "name": "Musik",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-mu-0001",
+      "question": "Wie viele Tasten hat ein normales Klavier?",
+      "answer": "88",
+      "wrong": [
+        "66",
+        "76",
+        "100"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0002",
+      "question": "Wie viele Saiten hat eine normale Gitarre?",
+      "answer": "Sechs",
+      "wrong": [
+        "Vier",
+        "Acht",
+        "Zwölf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0003",
+      "question": "Aus welcher Stadt kamen die Beatles?",
+      "answer": "Liverpool",
+      "wrong": [
+        "London",
+        "Manchester",
+        "Dublin"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0004",
+      "question": "Wer sang „Thriller“?",
+      "answer": "Michael Jackson",
+      "wrong": [
+        "Prince",
+        "Stevie Wonder",
+        "Lionel Richie"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0005",
+      "question": "Aus welchem Land kommt die Gruppe ABBA?",
+      "answer": "Schweden",
+      "wrong": [
+        "Norwegen",
+        "Dänemark",
+        "Finnland"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0006",
+      "question": "Wer sang „99 Luftballons“?",
+      "answer": "Nena",
+      "wrong": [
+        "Ideal",
+        "Nina Hagen",
+        "Spliff"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0007",
+      "question": "Wer war der Sänger von Queen?",
+      "answer": "Freddie Mercury",
+      "wrong": [
+        "Brian May",
+        "Mick Jagger",
+        "David Bowie"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0008",
+      "question": "Wer sang „Atemlos durch die Nacht“?",
+      "answer": "Helene Fischer",
+      "wrong": [
+        "Andrea Berg",
+        "Beatrice Egli",
+        "Vanessa Mai"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0009",
+      "question": "Welches Instrument spielt man mit einem Bogen?",
+      "answer": "Geige",
+      "wrong": [
+        "Flöte",
+        "Trompete",
+        "Klavier"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0010",
+      "question": "Wer ist der „King of Rock ’n’ Roll“?",
+      "answer": "Elvis Presley",
+      "wrong": [
+        "Chuck Berry",
+        "Buddy Holly",
+        "Bill Haley"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0011",
+      "question": "Wer komponierte „Die Zauberflöte“?",
+      "answer": "Wolfgang Amadeus Mozart",
+      "wrong": [
+        "Ludwig van Beethoven",
+        "Johann Sebastian Bach",
+        "Richard Wagner"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0012",
+      "question": "Aus welcher Familie ist die Trompete?",
+      "answer": "Blechblasinstrumente",
+      "wrong": [
+        "Holzblasinstrumente",
+        "Streichinstrumente",
+        "Schlaginstrumente"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0013",
+      "question": "Welche Band sang „We Will Rock You“?",
+      "answer": "Queen",
+      "wrong": [
+        "AC/DC",
+        "Kiss",
+        "Deep Purple"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0014",
+      "question": "Wie heißt der europäische Gesangswettbewerb mit „12 Points“?",
+      "answer": "Eurovision Song Contest",
+      "wrong": [
+        "Grammy",
+        "Echo",
+        "The Voice"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0015",
+      "question": "Wer sang „Männer“ und „Bochum“?",
+      "answer": "Herbert Grönemeyer",
+      "wrong": [
+        "Marius Müller-Westernhagen",
+        "Udo Lindenberg",
+        "Peter Maffay"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-mu-0016",
+      "question": "Wer gewann 2010 für Deutschland den Eurovision Song Contest?",
+      "answer": "Lena",
+      "wrong": [
+        "Nicole",
+        "Max Mutzke",
+        "Roman Lob"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0017",
+      "question": "Mit welchem Lied gewann Nicole 1982 den Grand Prix?",
+      "answer": "Ein bißchen Frieden",
+      "wrong": [
+        "Wunder gibt es immer wieder",
+        "Johnny Blue",
+        "Theater"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0018",
+      "question": "Mit welchem Lied gewann ABBA 1974 den Grand Prix?",
+      "answer": "Waterloo",
+      "wrong": [
+        "Dancing Queen",
+        "Mamma Mia",
+        "Fernando"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0019",
+      "question": "Welche Band spielt „Highway to Hell“?",
+      "answer": "AC/DC",
+      "wrong": [
+        "Metallica",
+        "Iron Maiden",
+        "Motörhead"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0020",
+      "question": "Wer trägt bei AC/DC auf der Bühne eine Schuluniform?",
+      "answer": "Angus Young",
+      "wrong": [
+        "Bon Scott",
+        "Brian Johnson",
+        "Malcolm Young"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0021",
+      "question": "Welche deutsche Band spielt „Wind of Change“?",
+      "answer": "Scorpions",
+      "wrong": [
+        "Rammstein",
+        "Die Toten Hosen",
+        "Tokio Hotel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0022",
+      "question": "Aus welcher Stadt kommen die Scorpions?",
+      "answer": "Hannover",
+      "wrong": [
+        "Hamburg",
+        "Köln",
+        "Berlin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0023",
+      "question": "Aus welcher Stadt kommen Die Toten Hosen?",
+      "answer": "Düsseldorf",
+      "wrong": [
+        "Köln",
+        "Berlin",
+        "Hannover"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0024",
+      "question": "Aus welcher Stadt kommen Die Ärzte?",
+      "answer": "Berlin",
+      "wrong": [
+        "Hamburg",
+        "München",
+        "Düsseldorf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0025",
+      "question": "Welche Band brachte „Autobahn“ und „Das Model“ heraus?",
+      "answer": "Kraftwerk",
+      "wrong": [
+        "Tangerine Dream",
+        "Can",
+        "Modern Talking"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0026",
+      "question": "Wer war das Duo Modern Talking?",
+      "answer": "Dieter Bohlen und Thomas Anders",
+      "wrong": [
+        "Klaus und Klaus",
+        "Cindy und Bert",
+        "Marianne und Michael"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0027",
+      "question": "Wer komponierte die „Ode an die Freude“?",
+      "answer": "Ludwig van Beethoven",
+      "wrong": [
+        "Johannes Brahms",
+        "Joseph Haydn",
+        "Franz Schubert"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0028",
+      "question": "Wie viele Sinfonien vollendete Beethoven?",
+      "answer": "Neun",
+      "wrong": [
+        "Fünf",
+        "Zwölf",
+        "Sieben"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0029",
+      "question": "Woran litt Beethoven später?",
+      "answer": "Er wurde taub",
+      "wrong": [
+        "Er wurde blind",
+        "Er konnte nicht sprechen",
+        "Er vergaß Noten"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0030",
+      "question": "Wer komponierte „Die vier Jahreszeiten“?",
+      "answer": "Antonio Vivaldi",
+      "wrong": [
+        "Giuseppe Verdi",
+        "Georg Friedrich Händel",
+        "Joseph Haydn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0031",
+      "question": "Wer komponierte „An der schönen blauen Donau“?",
+      "answer": "Johann Strauss (Sohn)",
+      "wrong": [
+        "Franz Lehár",
+        "Wolfgang Amadeus Mozart",
+        "Anton Bruckner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0032",
+      "question": "Wer komponierte das Ballett „Schwanensee“?",
+      "answer": "Pjotr Tschaikowski",
+      "wrong": [
+        "Igor Strawinsky",
+        "Sergei Prokofjew",
+        "Frédéric Chopin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0033",
+      "question": "In welcher Stadt finden die Wagner-Festspiele statt?",
+      "answer": "Bayreuth",
+      "wrong": [
+        "Salzburg",
+        "Leipzig",
+        "Dresden"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0034",
+      "question": "Wie heißt die Abfolge der Töne nach „do, re, mi“?",
+      "answer": "fa, sol, la, si",
+      "wrong": [
+        "la, fa, sol, si",
+        "sol, si, fa, la",
+        "si, la, sol, fa"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0035",
+      "question": "Was bedeutet „forte“ in den Noten?",
+      "answer": "Laut",
+      "wrong": [
+        "Leise",
+        "Schnell",
+        "Langsam"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0036",
+      "question": "Was bedeutet „piano“ in den Noten?",
+      "answer": "Leise",
+      "wrong": [
+        "Laut",
+        "Fröhlich",
+        "Langsam"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0037",
+      "question": "Was gibt ein Metronom an?",
+      "answer": "Das Tempo",
+      "wrong": [
+        "Die Lautstärke",
+        "Die Tonhöhe",
+        "Die Tonart"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0038",
+      "question": "Wie viele Saiten hat eine Geige?",
+      "answer": "Vier",
+      "wrong": [
+        "Sechs",
+        "Fünf",
+        "Drei"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0039",
+      "question": "Welches Instrument spielte Louis Armstrong?",
+      "answer": "Trompete",
+      "wrong": [
+        "Saxofon",
+        "Klavier",
+        "Posaune"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0040",
+      "question": "Welches Instrument erfand Adolphe Sax?",
+      "answer": "Saxofon",
+      "wrong": [
+        "Klarinette",
+        "Tuba",
+        "Akkordeon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0041",
+      "question": "Aus welchem Land kommt der Reggae?",
+      "answer": "Jamaika",
+      "wrong": [
+        "Kuba",
+        "Brasilien",
+        "Bahamas"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0042",
+      "question": "Wer sang „No Woman, No Cry“?",
+      "answer": "Bob Marley",
+      "wrong": [
+        "Jimmy Cliff",
+        "Peter Tosh",
+        "Eddy Grant"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0043",
+      "question": "Aus welchem Land kommt die Gruppe a-ha?",
+      "answer": "Norwegen",
+      "wrong": [
+        "Schweden",
+        "Island",
+        "Dänemark"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0044",
+      "question": "Wie heißt der größte Hit von a-ha?",
+      "answer": "Take On Me",
+      "wrong": [
+        "The Final Countdown",
+        "The Look",
+        "Africa"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0045",
+      "question": "Welche Band sang „The Final Countdown“?",
+      "answer": "Europe",
+      "wrong": [
+        "Roxette",
+        "Toto",
+        "Asia"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0046",
+      "question": "Aus welchem Land kommt U2?",
+      "answer": "Irland",
+      "wrong": [
+        "Schottland",
+        "England",
+        "Wales"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0047",
+      "question": "Wer sang „Purple Rain“?",
+      "answer": "Prince",
+      "wrong": [
+        "David Bowie",
+        "Michael Jackson",
+        "Seal"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0048",
+      "question": "Wer sang „Like a Virgin“?",
+      "answer": "Madonna",
+      "wrong": [
+        "Cyndi Lauper",
+        "Kylie Minogue",
+        "Whitney Houston"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0049",
+      "question": "Wer sang den Weihnachtshit „Last Christmas“?",
+      "answer": "Wham!",
+      "wrong": [
+        "Band Aid",
+        "Take That",
+        "Chris Rea"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0050",
+      "question": "Wer sang „Rolling in the Deep“?",
+      "answer": "Adele",
+      "wrong": [
+        "Amy Winehouse",
+        "Duffy",
+        "Dido"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0051",
+      "question": "Wie nennen sich die Fans von Taylor Swift?",
+      "answer": "Swifties",
+      "wrong": [
+        "Taylorinas",
+        "Swiftlers",
+        "Swans"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-mu-0052",
+      "question": "Wie hieß der Sänger Freddie Mercury bei seiner Geburt?",
+      "answer": "Farrokh Bulsara",
+      "wrong": [
+        "Reginald Dwight",
+        "David Jones",
+        "Gordon Sumner"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0053",
+      "question": "Wie heißt Elton John mit Geburtsnamen?",
+      "answer": "Reginald Dwight",
+      "wrong": [
+        "Farrokh Bulsara",
+        "Stevland Judkins",
+        "Robert Zimmerman"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0054",
+      "question": "Wie heißt Sting mit bürgerlichem Namen?",
+      "answer": "Gordon Sumner",
+      "wrong": [
+        "Paul Hewson",
+        "David Evans",
+        "Reginald Dwight"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0055",
+      "question": "Wie heißt das Anwesen von Elvis in Memphis?",
+      "answer": "Graceland",
+      "wrong": [
+        "Neverland",
+        "Paisley Park",
+        "Sunset House"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0056",
+      "question": "Welches Beatles-Album zeigt die Band auf dem Zebrastreifen?",
+      "answer": "Abbey Road",
+      "wrong": [
+        "Revolver",
+        "Help!",
+        "Let It Be"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0057",
+      "question": "Welcher Beatle war der Schlagzeuger?",
+      "answer": "Ringo Starr",
+      "wrong": [
+        "George Harrison",
+        "Paul McCartney",
+        "Pete Best"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0058",
+      "question": "In welcher Stadt wurde Mozart geboren?",
+      "answer": "Salzburg",
+      "wrong": [
+        "Wien",
+        "Prag",
+        "Linz"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0059",
+      "question": "In welcher Stadt wurde Beethoven geboren?",
+      "answer": "Bonn",
+      "wrong": [
+        "Wien",
+        "Köln",
+        "Leipzig"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0060",
+      "question": "In welcher Kirche in Leipzig war Bach Kantor?",
+      "answer": "Thomaskirche",
+      "wrong": [
+        "Nikolaikirche",
+        "Frauenkirche",
+        "Marienkirche"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0061",
+      "question": "Wie viele Tasten einer Oktave auf dem Klavier sind schwarz?",
+      "answer": "Fünf",
+      "wrong": [
+        "Sieben",
+        "Vier",
+        "Sechs"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-mu-0062",
+      "question": "Auf welchen Kammerton stimmt man Instrumente üblicherweise?",
+      "answer": "440 Hertz",
+      "wrong": [
+        "100 Hertz",
+        "261 Hertz",
+        "1.000 Hertz"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

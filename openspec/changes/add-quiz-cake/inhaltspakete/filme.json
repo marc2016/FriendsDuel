@@ -1,0 +1,668 @@
+{
+  "pack": "filme",
+  "name": "Filme & Serien",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-fi-0001",
+      "question": "Wie heißt der Clownfisch, den sein Vater sucht?",
+      "answer": "Nemo",
+      "wrong": [
+        "Dorie",
+        "Marlin",
+        "Khan"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0002",
+      "question": "Wie heißt der Cowboy aus „Toy Story“?",
+      "answer": "Woody",
+      "wrong": [
+        "Buzz",
+        "Rex",
+        "Andy"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0003",
+      "question": "Welche Farbe haben die Minions?",
+      "answer": "Gelb",
+      "wrong": [
+        "Blau",
+        "Grün",
+        "Orange"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0004",
+      "question": "Wie heißt der grüne Oger, der im Sumpf lebt?",
+      "answer": "Shrek",
+      "wrong": [
+        "Hulk",
+        "Grinch",
+        "Fiona"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0005",
+      "question": "Wer sagt „Ich komme wieder“ im „Terminator“?",
+      "answer": "Arnold Schwarzenegger",
+      "wrong": [
+        "Sylvester Stallone",
+        "Bruce Willis",
+        "Dolph Lundgren"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0006",
+      "question": "Welche Nummer hat James Bond?",
+      "answer": "007",
+      "wrong": [
+        "008",
+        "707",
+        "001"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0007",
+      "question": "Welches Tier ist Dumbo?",
+      "answer": "Ein Elefant",
+      "wrong": [
+        "Eine Maus",
+        "Ein Hase",
+        "Ein Bär"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0008",
+      "question": "Wie heißt das Löwenjunge in „Der König der Löwen“?",
+      "answer": "Simba",
+      "wrong": [
+        "Mufasa",
+        "Scar",
+        "Pumbaa"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0009",
+      "question": "In welcher Stadt spielt die Serie „Friends“?",
+      "answer": "New York",
+      "wrong": [
+        "Los Angeles",
+        "Chicago",
+        "Boston"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0010",
+      "question": "Wie heißt der Pirat, den Johnny Depp spielt?",
+      "answer": "Jack Sparrow",
+      "wrong": [
+        "Will Turner",
+        "Barbossa",
+        "Davy Jones"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0011",
+      "question": "Welches Lied singt Elsa in „Die Eiskönigin“ auf Deutsch?",
+      "answer": "Lass jetzt los",
+      "wrong": [
+        "Willst du einen Schneemann bauen?",
+        "Zum ersten Mal",
+        "Im Sommer"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0012",
+      "question": "Wie heißt der Schneemann in „Die Eiskönigin“?",
+      "answer": "Olaf",
+      "wrong": [
+        "Sven",
+        "Kristoff",
+        "Frosty"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0013",
+      "question": "Welche Farbe hat die Haut der Simpsons?",
+      "answer": "Gelb",
+      "wrong": [
+        "Orange",
+        "Rosa",
+        "Grün"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0014",
+      "question": "Wie heißt der Vater der Familie Simpson?",
+      "answer": "Homer",
+      "wrong": [
+        "Bart",
+        "Ned",
+        "Moe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0015",
+      "question": "Welcher Film handelt von einem Jungen, der Weihnachten allein zu Hause ist?",
+      "answer": "Kevin – Allein zu Haus",
+      "wrong": [
+        "Der Grinch",
+        "Stirb langsam",
+        "Elf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0016",
+      "question": "Wen ruft man laut Filmsong, wenn es im Haus spukt?",
+      "answer": "Ghostbusters",
+      "wrong": [
+        "Men in Black",
+        "Die Avengers",
+        "Die Minions"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-fi-0017",
+      "question": "Wer spielte Forrest Gump?",
+      "answer": "Tom Hanks",
+      "wrong": [
+        "Tom Cruise",
+        "Robin Williams",
+        "Kevin Costner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0018",
+      "question": "Womit vergleicht Forrest Gump das Leben?",
+      "answer": "Mit einer Schachtel Pralinen",
+      "wrong": [
+        "Mit einer Busfahrt",
+        "Mit einem Buch",
+        "Mit einem Garnelenboot"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0019",
+      "question": "Wer führte bei „E.T.“ und „Jurassic Park“ Regie?",
+      "answer": "Steven Spielberg",
+      "wrong": [
+        "George Lucas",
+        "James Cameron",
+        "Ridley Scott"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0020",
+      "question": "Woraus stammt das Dino-Blut in „Jurassic Park“?",
+      "answer": "Aus Mücken im Bernstein",
+      "wrong": [
+        "Aus Eisblöcken",
+        "Aus Muscheln",
+        "Aus alten Knochen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0021",
+      "question": "Wer spielte Indiana Jones?",
+      "answer": "Harrison Ford",
+      "wrong": [
+        "Sean Connery",
+        "Tom Selleck",
+        "Kevin Costner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0022",
+      "question": "Wovor fürchtet sich Indiana Jones?",
+      "answer": "Schlangen",
+      "wrong": [
+        "Spinnen",
+        "Höhe",
+        "Ratten"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0023",
+      "question": "Wie heißt das Café in „Friends“?",
+      "answer": "Central Perk",
+      "wrong": [
+        "Monk's",
+        "Café Nervosa",
+        "MacLaren's"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0024",
+      "question": "Welchen Beruf hat Ross in „Friends“?",
+      "answer": "Paläontologe",
+      "wrong": [
+        "Koch",
+        "Schauspieler",
+        "Anwalt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0025",
+      "question": "Wie heißt die Nachbarin von Sheldon und Leonard in „The Big Bang Theory“?",
+      "answer": "Penny",
+      "wrong": [
+        "Amy",
+        "Bernadette",
+        "Leslie"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0026",
+      "question": "Was sagt Sheldon nach einem Scherz?",
+      "answer": "Bazinga!",
+      "wrong": [
+        "Heureka!",
+        "Kawumm!",
+        "Yabba Dabba Doo!"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0027",
+      "question": "Wer spielte Neo in „Matrix“?",
+      "answer": "Keanu Reeves",
+      "wrong": [
+        "Brad Pitt",
+        "Will Smith",
+        "Johnny Depp"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0028",
+      "question": "Welche Farbe hat die Pille, die Neo nimmt?",
+      "answer": "Rot",
+      "wrong": [
+        "Blau",
+        "Grün",
+        "Gelb"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0029",
+      "question": "Wer schrieb die Musik zu „Fluch der Karibik“ maßgeblich mit?",
+      "answer": "Hans Zimmer",
+      "wrong": [
+        "John Williams",
+        "Ennio Morricone",
+        "Howard Shore"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0030",
+      "question": "Wie heißt die dänische Filmbande mit Egon, Benny und Kjeld?",
+      "answer": "Olsenbande",
+      "wrong": [
+        "Panzerknacker",
+        "Dalton-Brüder",
+        "Ocean's Eleven"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0031",
+      "question": "Worauf reisen die Gäste in der ZDF-Reihe „Das Traumschiff“?",
+      "answer": "Auf einem Kreuzfahrtschiff",
+      "wrong": [
+        "Auf einem Floß",
+        "In einem Zeppelin",
+        "Auf einem Hausboot"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0032",
+      "question": "Welcher Inspektor trägt einen zerknitterten Trenchcoat und hat „noch eine Frage“?",
+      "answer": "Columbo",
+      "wrong": [
+        "Kojak",
+        "Matlock",
+        "Maigret"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0033",
+      "question": "Wie heißt die Stadt der Simpsons?",
+      "answer": "Springfield",
+      "wrong": [
+        "Shelbyville",
+        "South Park",
+        "Quahog"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0034",
+      "question": "Welches Schwein will in einem Film Schäferhund sein?",
+      "answer": "Babe",
+      "wrong": [
+        "Ferkel",
+        "Miss Piggy",
+        "Wilbur"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0035",
+      "question": "Wer spielte Mr. Bean?",
+      "answer": "Rowan Atkinson",
+      "wrong": [
+        "John Cleese",
+        "Hugh Laurie",
+        "Stephen Fry"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0036",
+      "question": "Was sitzt oft neben Mr. Bean?",
+      "answer": "Ein Teddybär",
+      "wrong": [
+        "Ein Papagei",
+        "Eine Puppe",
+        "Ein Hund"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0037",
+      "question": "Wie heißt die kochende Ratte in „Ratatouille“?",
+      "answer": "Remy",
+      "wrong": [
+        "Linguini",
+        "Gusteau",
+        "Émile"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0038",
+      "question": "Wie heißt der Roboter, der auf der Erde Müll aufräumt?",
+      "answer": "WALL·E",
+      "wrong": [
+        "EVE",
+        "R2-D2",
+        "Nummer 5"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0039",
+      "question": "Womit fliegt das Haus in „Oben“?",
+      "answer": "Mit Luftballons",
+      "wrong": [
+        "Mit Propellern",
+        "Mit Vögeln",
+        "Mit Raketen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0040",
+      "question": "Wer spielt Iron Man im Marvel-Kino?",
+      "answer": "Robert Downey Jr.",
+      "wrong": [
+        "Chris Evans",
+        "Chris Hemsworth",
+        "Mark Ruffalo"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0041",
+      "question": "Wie heißt der Hammer von Thor?",
+      "answer": "Mjölnir",
+      "wrong": [
+        "Gungnir",
+        "Excalibur",
+        "Sturmbrecher"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0042",
+      "question": "Aus welchem fiktiven Land kommt Black Panther?",
+      "answer": "Wakanda",
+      "wrong": [
+        "Latveria",
+        "Genosha",
+        "Sokovia"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0043",
+      "question": "Wie heißt Batmans Butler?",
+      "answer": "Alfred",
+      "wrong": [
+        "James",
+        "Jarvis",
+        "Niles"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0044",
+      "question": "In welcher Stadt lebt Batman?",
+      "answer": "Gotham City",
+      "wrong": [
+        "Metropolis",
+        "Star City",
+        "New York"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0045",
+      "question": "Welcher Stoff schwächt Superman?",
+      "answer": "Kryptonit",
+      "wrong": [
+        "Vibranium",
+        "Adamantium",
+        "Silber"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0046",
+      "question": "Welchen Beruf hat Superman als Clark Kent?",
+      "answer": "Reporter",
+      "wrong": [
+        "Lehrer",
+        "Fotograf",
+        "Arzt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0047",
+      "question": "Welcher Film gewann als erster Zeichentrickfilm eine Oscar-Nominierung als bester Film?",
+      "answer": "Die Schöne und das Biest",
+      "wrong": [
+        "Der König der Löwen",
+        "Schneewittchen",
+        "Aladdin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0048",
+      "question": "Wer führte bei „Der Schuh des Manitu“ Regie?",
+      "answer": "Michael Herbig",
+      "wrong": [
+        "Til Schweiger",
+        "Sönke Wortmann",
+        "Otto Waalkes"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-fi-0049",
+      "question": "Wie viele Oscars gewann „Der Herr der Ringe: Die Rückkehr des Königs“?",
+      "answer": "11",
+      "wrong": [
+        "7",
+        "9",
+        "13"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0050",
+      "question": "Wer führte bei „Avatar“ Regie?",
+      "answer": "James Cameron",
+      "wrong": [
+        "Steven Spielberg",
+        "Peter Jackson",
+        "Christopher Nolan"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0051",
+      "question": "Wie hieß der erste abendfüllende Zeichentrickfilm von Disney?",
+      "answer": "Schneewittchen und die sieben Zwerge",
+      "wrong": [
+        "Bambi",
+        "Pinocchio",
+        "Dumbo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0052",
+      "question": "Wie hieß der erste computeranimierte Kinofilm in voller Länge?",
+      "answer": "Toy Story",
+      "wrong": [
+        "Das große Krabbeln",
+        "Shrek",
+        "Antz"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0053",
+      "question": "In welchem Jahr fand die erste Oscar-Verleihung statt?",
+      "answer": "1929",
+      "wrong": [
+        "1919",
+        "1939",
+        "1949"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0054",
+      "question": "Wer spielte James Bond zuerst im Kino?",
+      "answer": "Sean Connery",
+      "wrong": [
+        "Roger Moore",
+        "George Lazenby",
+        "David Niven"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0055",
+      "question": "Wie trinkt James Bond seinen Wodka Martini?",
+      "answer": "Geschüttelt, nicht gerührt",
+      "wrong": [
+        "Gerührt, nicht geschüttelt",
+        "Mit viel Eis",
+        "Mit Orangensaft"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0056",
+      "question": "In welchem Land wurde „Der Herr der Ringe“ gedreht?",
+      "answer": "Neuseeland",
+      "wrong": [
+        "Irland",
+        "Kanada",
+        "Island"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0057",
+      "question": "Welcher Regisseur tritt in seinen Filmen kurz selbst auf und drehte „Die Vögel“?",
+      "answer": "Alfred Hitchcock",
+      "wrong": [
+        "Stanley Kubrick",
+        "Billy Wilder",
+        "Orson Welles"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0058",
+      "question": "Wie heißt das Hotel in „Shining“?",
+      "answer": "Overlook Hotel",
+      "wrong": [
+        "Bates Motel",
+        "Grand Budapest",
+        "Hotel California"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0059",
+      "question": "In welchem Film erlebt Bill Murray immer wieder denselben Tag?",
+      "answer": "Und täglich grüßt das Murmeltier",
+      "wrong": [
+        "Lost in Translation",
+        "Ghostbusters",
+        "Die Geister, die ich rief"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-fi-0060",
+      "question": "Welche Stadt in Pennsylvania zeigt „Und täglich grüßt das Murmeltier“?",
+      "answer": "Punxsutawney",
+      "wrong": [
+        "Pittsburgh",
+        "Scranton",
+        "Hershey"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

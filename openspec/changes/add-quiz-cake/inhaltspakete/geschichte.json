@@ -1,0 +1,525 @@
+{
+  "pack": "geschichte",
+  "name": "Geschichte & Kultur",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "quiz-ge-0001",
+      "question": "Wer malte die „Mona Lisa“?",
+      "answer": "Leonardo da Vinci",
+      "wrong": [
+        "Michelangelo",
+        "Raffael",
+        "Vincent van Gogh"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0002",
+      "question": "In welcher Stadt hängt die „Mona Lisa“?",
+      "answer": "Paris",
+      "wrong": [
+        "Rom",
+        "Florenz",
+        "London"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0003",
+      "question": "Welcher Seefahrer erreichte 1492 Amerika?",
+      "answer": "Christoph Kolumbus",
+      "wrong": [
+        "Vasco da Gama",
+        "Ferdinand Magellan",
+        "James Cook"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0004",
+      "question": "Welches Volk baute die Pyramiden von Gizeh?",
+      "answer": "Ägypter",
+      "wrong": [
+        "Römer",
+        "Griechen",
+        "Azteken"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0005",
+      "question": "Wie hießen die Könige im alten Ägypten?",
+      "answer": "Pharaonen",
+      "wrong": [
+        "Zaren",
+        "Kaiser",
+        "Schahs"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0006",
+      "question": "Wer trug im Mittelalter eine Rüstung aus Metall?",
+      "answer": "Ritter",
+      "wrong": [
+        "Mönch",
+        "Bauer",
+        "Müller"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0007",
+      "question": "In welcher Stadt steht das Brandenburger Tor?",
+      "answer": "Berlin",
+      "wrong": [
+        "Potsdam",
+        "Brandenburg",
+        "Dresden"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0008",
+      "question": "Womit schrieb man im Mittelalter meist?",
+      "answer": "Mit einer Gänsefeder",
+      "wrong": [
+        "Mit einem Kugelschreiber",
+        "Mit Kreide",
+        "Mit einem Bleistift"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0009",
+      "question": "Welche Sprache sprachen die alten Römer?",
+      "answer": "Latein",
+      "wrong": [
+        "Griechisch",
+        "Italienisch",
+        "Etruskisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0010",
+      "question": "In welchem Jahr wurde Deutschland wiedervereinigt?",
+      "answer": "1990",
+      "wrong": [
+        "1989",
+        "1991",
+        "1985"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "quiz-ge-0011",
+      "question": "In welchem Jahr öffnete sich die Berliner Mauer?",
+      "answer": "1989",
+      "wrong": [
+        "1990",
+        "1987",
+        "1991"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0012",
+      "question": "An welchem Tag feiert Deutschland die Einheit?",
+      "answer": "3. Oktober",
+      "wrong": [
+        "9. November",
+        "17. Juni",
+        "1. Mai"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0013",
+      "question": "Wer war der erste Bundeskanzler der Bundesrepublik?",
+      "answer": "Konrad Adenauer",
+      "wrong": [
+        "Ludwig Erhard",
+        "Willy Brandt",
+        "Theodor Heuss"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0014",
+      "question": "Wer war die erste Bundeskanzlerin?",
+      "answer": "Angela Merkel",
+      "wrong": [
+        "Annegret Kramp-Karrenbauer",
+        "Ursula von der Leyen",
+        "Rita Süssmuth"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0015",
+      "question": "Welche Stadt war bis zum Umzug Regierungssitz der Bundesrepublik?",
+      "answer": "Bonn",
+      "wrong": [
+        "Frankfurt",
+        "Köln",
+        "München"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0016",
+      "question": "Wer malte die „Sternennacht“?",
+      "answer": "Vincent van Gogh",
+      "wrong": [
+        "Claude Monet",
+        "Paul Gauguin",
+        "Gustav Klimt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0017",
+      "question": "Wer malte „Der Kuss“ mit viel Gold?",
+      "answer": "Gustav Klimt",
+      "wrong": [
+        "Egon Schiele",
+        "Edvard Munch",
+        "Auguste Rodin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0018",
+      "question": "Wer malte „Der Schrei“?",
+      "answer": "Edvard Munch",
+      "wrong": [
+        "Vincent van Gogh",
+        "Pablo Picasso",
+        "Salvador Dalí"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0019",
+      "question": "Wer malte zerfließende Uhren?",
+      "answer": "Salvador Dalí",
+      "wrong": [
+        "René Magritte",
+        "Joan Miró",
+        "Pablo Picasso"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0020",
+      "question": "Wer bemalte die Decke der Sixtinischen Kapelle?",
+      "answer": "Michelangelo",
+      "wrong": [
+        "Leonardo da Vinci",
+        "Raffael",
+        "Botticelli"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0021",
+      "question": "Wer machte Suppendosen zu Kunst?",
+      "answer": "Andy Warhol",
+      "wrong": [
+        "Roy Lichtenstein",
+        "Keith Haring",
+        "Joseph Beuys"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0022",
+      "question": "Welches Tier säugte der Sage nach Romulus und Remus?",
+      "answer": "Eine Wölfin",
+      "wrong": [
+        "Eine Bärin",
+        "Eine Löwin",
+        "Eine Hirschkuh"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0023",
+      "question": "Wie heißen die sagenhaften Gründer Roms?",
+      "answer": "Romulus und Remus",
+      "wrong": [
+        "Castor und Pollux",
+        "Max und Moritz",
+        "Hänsel und Gretel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0024",
+      "question": "Wie heißt der höchste griechische Gott?",
+      "answer": "Zeus",
+      "wrong": [
+        "Apollon",
+        "Poseidon",
+        "Hermes"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0025",
+      "question": "Wie heißt der griechische Gott des Meeres?",
+      "answer": "Poseidon",
+      "wrong": [
+        "Zeus",
+        "Hades",
+        "Ares"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0026",
+      "question": "Wie heißt der germanische Gott mit dem Hammer?",
+      "answer": "Thor",
+      "wrong": [
+        "Odin",
+        "Loki",
+        "Balder"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0027",
+      "question": "Welcher Wochentag ist nach dem Gott Thor/Donar benannt?",
+      "answer": "Donnerstag",
+      "wrong": [
+        "Dienstag",
+        "Freitag",
+        "Mittwoch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0028",
+      "question": "Wie nannte man die Schrift der alten Ägypter?",
+      "answer": "Hieroglyphen",
+      "wrong": [
+        "Runen",
+        "Keilschrift",
+        "Kyrillisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0029",
+      "question": "Welches Material benutzten die Ägypter zum Schreiben?",
+      "answer": "Papyrus",
+      "wrong": [
+        "Pergament",
+        "Birkenrinde",
+        "Seide"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0030",
+      "question": "Welcher Kontinent war die Heimat der Inka?",
+      "answer": "Südamerika",
+      "wrong": [
+        "Nordamerika",
+        "Afrika",
+        "Asien"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0031",
+      "question": "Wie heißt das berühmte Schloss Ludwigs II. im Allgäu?",
+      "answer": "Neuschwanstein",
+      "wrong": [
+        "Sanssouci",
+        "Hohenzollern",
+        "Charlottenburg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0032",
+      "question": "Welcher König ließ das Schloss Versailles groß ausbauen?",
+      "answer": "Ludwig XIV.",
+      "wrong": [
+        "Ludwig XVI.",
+        "Heinrich IV.",
+        "Franz I."
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0033",
+      "question": "In welcher Stadt steht das Schloss Sanssouci?",
+      "answer": "Potsdam",
+      "wrong": [
+        "Berlin",
+        "Dresden",
+        "Weimar"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0034",
+      "question": "Welche Stadt gehörte zur Hanse und hat ein Holstentor?",
+      "answer": "Lübeck",
+      "wrong": [
+        "Bremen",
+        "Rostock",
+        "Stralsund"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0035",
+      "question": "Wer übersetzte die Bibel auf der Wartburg ins Deutsche?",
+      "answer": "Martin Luther",
+      "wrong": [
+        "Philipp Melanchthon",
+        "Thomas Müntzer",
+        "Johannes Gutenberg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0036",
+      "question": "Wann beginnt das Oktoberfest meist?",
+      "answer": "Im September",
+      "wrong": [
+        "Im Oktober",
+        "Im August",
+        "Im November"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0037",
+      "question": "Wer baute den Turm in Paris zur Weltausstellung 1889?",
+      "answer": "Gustave Eiffel",
+      "wrong": [
+        "Georges-Eugène Haussmann",
+        "Le Corbusier",
+        "Antoni Gaudí"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0038",
+      "question": "Wer entwarf die Sagrada Família in Barcelona?",
+      "answer": "Antoni Gaudí",
+      "wrong": [
+        "Gustave Eiffel",
+        "Santiago Calatrava",
+        "Norman Foster"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "quiz-ge-0039",
+      "question": "Wer berichtete im 13. Jahrhundert von seiner Reise nach China?",
+      "answer": "Marco Polo",
+      "wrong": [
+        "Vasco da Gama",
+        "James Cook",
+        "Heinrich der Seefahrer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0040",
+      "question": "Was half, die Hieroglyphen zu entziffern?",
+      "answer": "Der Stein von Rosette",
+      "wrong": [
+        "Die Himmelsscheibe von Nebra",
+        "Der Codex Hammurapi",
+        "Die Tafeln von Lascaux"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0041",
+      "question": "Wie alt ist die Himmelsscheibe von Nebra ungefähr?",
+      "answer": "Mehr als 3.500 Jahre",
+      "wrong": [
+        "Etwa 500 Jahre",
+        "Etwa 1.000 Jahre",
+        "Mehr als 20.000 Jahre"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0042",
+      "question": "Wie hieß die Währung in Deutschland vor dem Euro?",
+      "answer": "Deutsche Mark",
+      "wrong": [
+        "Gulden",
+        "Taler",
+        "Schilling"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0043",
+      "question": "Seit wann gibt es den Euro als Bargeld?",
+      "answer": "2002",
+      "wrong": [
+        "1999",
+        "2000",
+        "2005"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0044",
+      "question": "Welche Kunstschule gründete Walter Gropius 1919 in Weimar?",
+      "answer": "Bauhaus",
+      "wrong": [
+        "Blauer Reiter",
+        "Die Brücke",
+        "Werkbund"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0045",
+      "question": "Wer war der erste Bundespräsident?",
+      "answer": "Theodor Heuss",
+      "wrong": [
+        "Heinrich Lübke",
+        "Konrad Adenauer",
+        "Gustav Heinemann"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0046",
+      "question": "Welches Bauwerk der sieben Weltwunder steht noch?",
+      "answer": "Die Pyramiden von Gizeh",
+      "wrong": [
+        "Der Koloss von Rhodos",
+        "Der Leuchtturm von Alexandria",
+        "Die Hängenden Gärten"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "quiz-ge-0047",
+      "question": "Welche Farbe war im alten Rom besonders teuer?",
+      "answer": "Purpur",
+      "wrong": [
+        "Grün",
+        "Gelb",
+        "Braun"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

@@ -42,12 +42,12 @@ class PostgresWhoAmICatalogTest {
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("promis", 213),
-            entry("geschichte", 129),
-            entry("figuren", 199),
-            entry("tiere", 190),
-            entry("dinge", 287));
-    assertThat(termsInTheDatabase()).isEqualTo(1030);
+            entry("promis", 297),
+            entry("geschichte", 169),
+            entry("figuren", 325),
+            entry("tiere", 230),
+            entry("dinge", 352));
+    assertThat(termsInTheDatabase()).isEqualTo(1385);
     assertThat(
             jdbc.sql(
                     """
@@ -84,7 +84,7 @@ class PostgresWhoAmICatalogTest {
 
     assertThat(jdbc.sql("SELECT id FROM whoami_terms WHERE NOT enabled").query(String.class).list())
         .containsExactlyInAnyOrderElementsOf(switchedOff);
-    assertThat(catalog.pick(Optional.empty(), 1030, Set.of()))
+    assertThat(catalog.pick(Optional.empty(), 1385, Set.of()))
         .extracting(WhoAmITerm::id)
         .doesNotContainAnyElementsOf(switchedOff);
   }
@@ -96,7 +96,7 @@ class PostgresWhoAmICatalogTest {
     var restarted = JdbcClient.create(database.migratedDataSource());
 
     assertThat(restarted.sql("SELECT count(*) FROM whoami_terms").query(Integer.class).single())
-        .isEqualTo(1030);
+        .isEqualTo(1385);
     assertThat(
             restarted
                 .sql("SELECT enabled FROM whoami_terms WHERE id = 'wer-pr-0001'")
@@ -108,7 +108,7 @@ class PostgresWhoAmICatalogTest {
   @Test
   void allEnabledStartTermsAreValid(CapturedOutput log) {
     assertThat(catalog.packs().stream().mapToInt(WhoAmIPack::selectableTerms).sum())
-        .isEqualTo(1018);
+        .isEqualTo(1373);
     assertThat(log).doesNotContain("breaks the rules");
   }
 
@@ -116,11 +116,11 @@ class PostgresWhoAmICatalogTest {
   void thePacksOfTheStartTermsAreNamedInTheirOrderEachWithItsNumberOfTerms() {
     assertThat(catalog.packs())
         .containsExactly(
-            new WhoAmIPack("promis", "Promis & Stars", 213),
-            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 129),
-            new WhoAmIPack("figuren", "Figuren aus Film, Buch & Märchen", 199),
-            new WhoAmIPack("tiere", "Tierreich", 190),
-            new WhoAmIPack("dinge", "Dinge des Alltags", 287));
+            new WhoAmIPack("promis", "Promis & Stars", 297),
+            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 169),
+            new WhoAmIPack("figuren", "Figuren aus Film, Buch & Märchen", 325),
+            new WhoAmIPack("tiere", "Tierreich", 230),
+            new WhoAmIPack("dinge", "Dinge des Alltags", 352));
   }
 
   @Test
@@ -142,11 +142,11 @@ class PostgresWhoAmICatalogTest {
 
     assertThat(catalog.allPacks())
         .containsExactly(
-            new WhoAmIPack("promis", "Promis & Stars", 213),
-            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 129),
-            new WhoAmIPack("figuren", "Figuren aus Film, Buch & Märchen", 199),
+            new WhoAmIPack("promis", "Promis & Stars", 297),
+            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 169),
+            new WhoAmIPack("figuren", "Figuren aus Film, Buch & Märchen", 325),
             new WhoAmIPack("tiere", "Tierreich", 0),
-            new WhoAmIPack("dinge", "Dinge des Alltags", 287));
+            new WhoAmIPack("dinge", "Dinge des Alltags", 352));
   }
 
   @Test
@@ -156,8 +156,8 @@ class PostgresWhoAmICatalogTest {
                 + " WHERE id = 'wer-ti-0001'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 189));
-    assertThat(termsInTheDatabase()).isEqualTo(1030);
+    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 229));
+    assertThat(termsInTheDatabase()).isEqualTo(1385);
     assertThat(log).contains("wer-ti-0001").contains("Die Kategorie „Pflanze“ gibt es nicht");
   }
 
@@ -166,7 +166,7 @@ class PostgresWhoAmICatalogTest {
     jdbc.sql("UPDATE whoami_terms SET content = content - 'accepted' WHERE id = 'wer-ti-0001'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 189));
+    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 229));
     assertThat(log).contains("Term wer-ti-0001 could not be read");
   }
 
@@ -181,8 +181,8 @@ class PostgresWhoAmICatalogTest {
                 + " WHERE id = 'wer-ti-0002'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 190));
-    assertThat(catalog.pick(Optional.of("tiere"), 190, Set.of()))
+    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 230));
+    assertThat(catalog.pick(Optional.of("tiere"), 230, Set.of()))
         .filteredOn(term -> Set.of("wer-ti-0001", "wer-ti-0002").contains(term.id()))
         .extracting(WhoAmITerm::traits)
         .containsExactly(Map.of(), Map.of());
@@ -195,7 +195,7 @@ class PostgresWhoAmICatalogTest {
                 + " WHERE id = 'wer-ti-0001'")
         .update();
 
-    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 189));
+    assertThat(catalog.packs()).contains(new WhoAmIPack("tiere", "Tierreich", 229));
     assertThat(log).contains("Term wer-ti-0001 could not be read");
   }
 
@@ -205,7 +205,7 @@ class PostgresWhoAmICatalogTest {
 
     List<WhoAmITerm> picked = pickAllSelectableOf("tiere");
 
-    assertThat(picked).hasSize(189).allMatch(term -> term.pack().equals("tiere"));
+    assertThat(picked).hasSize(229).allMatch(term -> term.pack().equals("tiere"));
     assertThat(picked).extracting(WhoAmITerm::id).doesNotContain("wer-ti-0002");
   }
 
@@ -224,8 +224,8 @@ class PostgresWhoAmICatalogTest {
                 + " WHERE id = 'wer-ti-0002'")
         .update();
 
-    assertThat(catalog.pick(Optional.empty(), 1030, Set.of()))
-        .hasSize(1017)
+    assertThat(catalog.pick(Optional.empty(), 1385, Set.of()))
+        .hasSize(1372)
         .extracting(WhoAmITerm::id)
         .doesNotContain("wer-ti-0002");
     assertThat(
@@ -254,7 +254,7 @@ class PostgresWhoAmICatalogTest {
 
   @Test
   void anExcludedTermIsNotAmongAllSelectableTermsOfTierreich() {
-    List<WhoAmITerm> picked = catalog.pick(Optional.of("tiere"), 190, Set.of("wer-ti-0002"));
+    List<WhoAmITerm> picked = catalog.pick(Optional.of("tiere"), 230, Set.of("wer-ti-0002"));
 
     assertThat(picked).extracting(WhoAmITerm::id).doesNotContain("wer-ti-0002");
   }
@@ -316,7 +316,7 @@ class PostgresWhoAmICatalogTest {
     catalog.markPlayed("wer-ti-0002");
 
     assertThat(pickAllSelectableOf("tiere"))
-        .hasSize(190)
+        .hasSize(230)
         .last()
         .extracting(WhoAmITerm::id)
         .isEqualTo("wer-ti-0002");
@@ -341,7 +341,7 @@ class PostgresWhoAmICatalogTest {
                     entry(row.getInt(1), row.getObject(2, OffsetDateTime.class).toInstant()))
                 .single())
         .isEqualTo(entry(2, secondTime));
-    assertThat(restartedCatalog.pick(Optional.of("tiere"), 190, Set.of()))
+    assertThat(restartedCatalog.pick(Optional.of("tiere"), 230, Set.of()))
         .last()
         .extracting(WhoAmITerm::id)
         .isEqualTo("wer-ti-0002");
@@ -353,7 +353,7 @@ class PostgresWhoAmICatalogTest {
 
     assertThat(jdbc.sql("SELECT count(*) FROM whoami_usage").query(Integer.class).single())
         .isZero();
-    assertThat(termsInTheDatabase()).isEqualTo(1030);
+    assertThat(termsInTheDatabase()).isEqualTo(1385);
   }
 
   @Test

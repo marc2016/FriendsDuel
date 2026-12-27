@@ -29,14 +29,14 @@ class PostgresWavelengthCatalogTest {
       new PostgresWavelengthCatalog(jdbc, JsonMapper.builder().build(), time, new Random(1));
 
   @Test
-  void theCatalogStartsWith62ScalesInEachOfItsFivePacks(CapturedOutput log) {
+  void theCatalogStartsWithItsFivePacksOfMoreThan80Scales(CapturedOutput log) {
     assertThat(catalog.allPacks())
         .containsExactly(
-            new WavelengthPack("essen", "Essen & Trinken", 62),
-            new WavelengthPack("alltag", "Alltag & Zuhause", 62),
-            new WavelengthPack("popkultur", "Popkultur & Freizeit", 62),
-            new WavelengthPack("gefuehle", "Gefühle & Miteinander", 62),
-            new WavelengthPack("quatsch", "Quatsch & Fantasie", 62));
+            new WavelengthPack("essen", "Essen & Trinken", 82),
+            new WavelengthPack("alltag", "Alltag & Zuhause", 83),
+            new WavelengthPack("popkultur", "Popkultur & Freizeit", 82),
+            new WavelengthPack("gefuehle", "Gefühle & Miteinander", 83),
+            new WavelengthPack("quatsch", "Quatsch & Fantasie", 83));
     assertThat(log).doesNotContain("breaks the rules");
   }
 
@@ -68,14 +68,14 @@ class PostgresWavelengthCatalogTest {
   @Test
   void drawnScalesComeAgainOnlyAfterAllOthers() {
     Set<String> drawn = new HashSet<>();
-    for (int evening = 0; evening < 31; evening++) {
+    for (int evening = 0; evening < 42; evening++) {
       List<WavelengthScale> picked = catalog.pick(Optional.empty(), 10);
       picked.forEach(scale -> catalog.markDrawn(scale.id()));
       picked.forEach(scale -> drawn.add(scale.id()));
       time.advanceBy(Duration.ofMinutes(1));
     }
 
-    assertThat(drawn).hasSize(310);
+    assertThat(drawn).hasSize(413);
   }
 
   @Test
@@ -85,7 +85,7 @@ class PostgresWavelengthCatalogTest {
                 + " WHERE id = 'wel-es-0001'")
         .update();
 
-    assertThat(catalog.allPacks()).contains(new WavelengthPack("essen", "Essen & Trinken", 61));
+    assertThat(catalog.allPacks()).contains(new WavelengthPack("essen", "Essen & Trinken", 81));
     assertThat(log).contains("wel-es-0001").contains("Ein Ende der Skala fehlt.");
   }
 

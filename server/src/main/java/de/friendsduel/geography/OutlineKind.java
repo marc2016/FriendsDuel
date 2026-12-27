@@ -4,5 +4,8 @@ public enum OutlineKind {
   COUNTRY,
   GERMAN_STATE,
   US_STATE,
-  ISLAND
+  ISLAND,
+  AUSTRIAN_STATE,
+  SWISS_CANTON,
+  ITALIAN_REGION
 }

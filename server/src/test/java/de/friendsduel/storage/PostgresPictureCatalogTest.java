@@ -21,7 +21,7 @@ import tools.jackson.databind.json.JsonMapper;
 @ExtendWith(OutputCaptureExtension.class)
 class PostgresPictureCatalogTest {
 
-  private static final int START_PICTURES = 558;
+  private static final int START_PICTURES = 816;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final JdbcClient jdbc = JdbcClient.create(database.migratedDataSource());
@@ -34,7 +34,7 @@ class PostgresPictureCatalogTest {
   }
 
   @Test
-  void onTheFirstStartAllStartPicturesAreThereValidAndEnabledInTheir5Packs(CapturedOutput log) {
+  void onTheFirstStartAllStartPicturesAreThereValidAndEnabledInTheir6Packs(CapturedOutput log) {
     assertThat(catalog.packs())
         .extracting(PicturePack::name)
         .containsExactly(
@@ -42,7 +42,8 @@ class PostgresPictureCatalogTest {
             "Tiere",
             "Sehenswürdigkeiten",
             "Logos & Zeichen",
-            "Berühmte Persönlichkeiten");
+            "Berühmte Persönlichkeiten",
+            "Essen & Trinken");
     assertThat(selectable()).isEqualTo(START_PICTURES);
     assertThat(log).doesNotContain("breaks the rules");
     assertThat(catalog.pick(Optional.empty(), START_PICTURES, Set.of()))

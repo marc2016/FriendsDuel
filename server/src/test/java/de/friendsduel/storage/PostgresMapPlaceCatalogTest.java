@@ -33,11 +33,11 @@ class PostgresMapPlaceCatalogTest {
     assertThat(catalog.allPacks())
         .containsExactly(
             new MapPlacePack("grossstaedte", "Große Städte", 100),
-            new MapPlacePack("staedte", "Kleine und mittlere Städte", 167),
-            new MapPlacePack("wahrzeichen", "Sehenswürdigkeiten", 108),
-            new MapPlacePack("natur", "Berge, Seen und Inseln", 115),
-            new MapPlacePack("ortsnamen", "Kuriose Ortsnamen", 136),
-            new MapPlacePack("woher", "Woher kommt das?", 117));
+            new MapPlacePack("staedte", "Kleine und mittlere Städte", 217),
+            new MapPlacePack("wahrzeichen", "Sehenswürdigkeiten", 163),
+            new MapPlacePack("natur", "Berge, Seen und Inseln", 158),
+            new MapPlacePack("ortsnamen", "Kuriose Ortsnamen", 179),
+            new MapPlacePack("woher", "Woher kommt das?", 176));
     assertThat(log).doesNotContain("breaks the rules");
   }
 

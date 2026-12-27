@@ -1,0 +1,27 @@
+# Kürzel | Name / weitere Schreibweisen | Hauptort | Satz | Artikel | Stichwort
+CH-ZH|Zürich/Kanton Zürich|Zürich|Die Kirche St. Peter hat das größte Turmzifferblatt Europas.|St. Peter (Zürich)|Zifferblatt
+CH-BE|Bern/Kanton Bern|Bern|Aus dem Emmental kommt der Käse mit den großen Löchern.|Emmentaler|Löcher
+CH-LU|Luzern/Kanton Luzern|Luzern|Die Kapellbrücke ist eine der ältesten überdachten Holzbrücken Europas.|Kapellbrücke|älteste
+CH-UR|Uri/Kanton Uri|Altdorf|Hier liegt das Nordportal des längsten Eisenbahntunnels der Welt.|Gotthard-Basistunnel|Erstfeld
+CH-SZ|Schwyz/Kanton Schwyz|Schwyz|Nach diesem Kanton ist das ganze Land benannt.|Kanton Schwyz|Namen
+CH-OW|Obwalden/Kanton Obwalden|Sarnen|Auf der Älggi-Alp liegt der geografische Mittelpunkt des Landes.|Älggialp|Mittelpunkt
+CH-NW|Nidwalden/Kanton Nidwalden|Stans|Aufs Stanserhorn fährt eine Seilbahn mit offenem Oberdeck.|Stanserhorn|Cabrio
+CH-GL|Glarus/Kanton Glarus|Glarus|Von hier kommt der Schabziger, ein grünlicher Käse mit Kräutern.|Schabziger|grün
+CH-ZG|Zug/Kanton Zug|Zug|Die Spezialität ist eine Torte, die mit viel Kirschwasser getränkt wird.|Zuger Kirschtorte|Kirsch
+CH-FR|Freiburg/Fribourg/Kanton Freiburg|Freiburg|Das Städtchen Greyerz gab einem berühmten Käse seinen Namen.|Greyerzer|Freiburg
+CH-SO|Solothurn/Kanton Solothurn|Solothurn|Die Elf ist die Lieblingszahl im Hauptort: Dort geht sogar eine Uhr mit nur elf Stunden.|Solothurn|elf Stunden
+CH-BS|Basel-Stadt/Basel Stadt/Basel/Kanton Basel-Stadt|Basel|Um vier Uhr früh beginnt hier mit dem Morgestraich die Fasnacht.|Morgestraich|4.00 Uhr
+CH-BL|Basel-Landschaft/Basel Landschaft/Baselland/Basel-Land/Baselbiet/Kanton Basel-Landschaft|Liestal|Beim Chienbäse ziehen eiserne Wagen voll brennendem Holz durch das Stadttor.|Chienbäse|Feuerwagen
+CH-SH|Schaffhausen/Kanton Schaffhausen|Schaffhausen|Der Rheinfall gehört zu den größten Wasserfällen Europas.|Rheinfall|grössten
+CH-AR|Appenzell Ausserrhoden/Ausserrhoden/Kanton Appenzell Ausserrhoden|Herisau|Die Silvesterchläuse ziehen hier auch am 13. Januar noch einmal von Haus zu Haus.|Silvesterklausen|13. Januar
+CH-AI|Appenzell Innerrhoden/Innerrhoden/Kanton Appenzell Innerrhoden|Appenzell|In keinem Kanton leben weniger Menschen.|Kanton Appenzell Innerrhoden|Einwohner
+CH-SG|St. Gallen/Sankt Gallen/Kanton St. Gallen|St. Gallen|In der Stiftsbibliothek liegt das älteste erhaltene deutsche Buch, der Abrogans.|Stiftsbibliothek St. Gallen|Abrogans
+CH-GR|Graubünden/Bünden/Kanton Graubünden|Chur|Der einzige Kanton mit drei Amtssprachen, darunter Rätoromanisch.|Kanton Graubünden|Amtssprachen
+CH-AG|Aargau/Kanton Aargau|Aarau|Hier steht die Burg, nach der die Habsburger heißen.|Habsburg (Burg)|Aargau
+CH-TG|Thurgau/Kanton Thurgau|Frauenfeld|Wegen der vielen Obstbäume heißt der Kanton im Volksmund Mostindien.|Mostindien|Thurgau
+CH-TI|Tessin/Ticino/Kanton Tessin|Bellinzona|In Melide steht das halbe Land im Kleinformat, im Miniaturpark Swissminiatur.|Swissminiatur|Melide
+CH-VD|Waadt/Waadtland/Vaud/Kanton Waadt|Lausanne|Am Genfersee hat das Internationale Olympische Komitee seinen Sitz.|Internationales Olympisches Komitee|Lausanne
+CH-VS|Wallis/Valais/Kanton Wallis|Sitten|Am Fuß des Matterhorns liegt das autofreie Zermatt.|Zermatt|autofrei
+CH-NE|Neuenburg/Neuchâtel/Kanton Neuenburg|Neuenburg|La Chaux-de-Fonds und Le Locle gehören als Städte der Uhrmacher zum Welterbe.|La Chaux-de-Fonds|Welterbe
+CH-GE|Genf/Genève/Geneva/Kanton Genf|Genf|Der Springbrunnen Jet d’eau schießt sein Wasser rund 140 Meter hoch.|Jet d’eau|140
+CH-JU|Jura/Kanton Jura|Delsberg|Der jüngste Kanton des Landes ist erst seit 1979 dabei.|Kanton Jura|1979

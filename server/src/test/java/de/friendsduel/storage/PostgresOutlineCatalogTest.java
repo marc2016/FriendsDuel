@@ -41,7 +41,10 @@ class PostgresOutlineCatalogTest {
             new OutlinePack("laender-schwer", "Länder: schwer", 50),
             new OutlinePack("bundeslaender", "Bundesländer", 16),
             new OutlinePack("us-staaten", "US-Bundesstaaten", 50),
-            new OutlinePack("inseln", "Inseln", 47));
+            new OutlinePack("inseln", "Inseln", 47),
+            new OutlinePack("oesterreich", "Österreichs Bundesländer", 9),
+            new OutlinePack("schweiz", "Schweizer Kantone", 26),
+            new OutlinePack("italien", "Regionen Italiens", 20));
     assertThat(log).doesNotContain("breaks the rules");
   }
 

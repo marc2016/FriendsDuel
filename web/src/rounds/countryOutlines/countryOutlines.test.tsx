@@ -87,6 +87,9 @@ describe('the main screen', () => {
     ['GERMAN_STATE', 'Welches Bundesland ist das?', 'Landeshauptstadt'],
     ['US_STATE', 'Welcher US-Staat ist das?', 'Hauptstadt'],
     ['ISLAND', 'Welche Insel ist das?', 'Größter Ort'],
+    ['AUSTRIAN_STATE', 'Welches Bundesland in Österreich ist das?', 'Landeshauptstadt'],
+    ['SWISS_CANTON', 'Welcher Kanton ist das?', 'Hauptort'],
+    ['ITALIAN_REGION', 'Welche Region in Italien ist das?', 'Hauptstadt'],
   ] as const)('has its own words for %s', (kind, question, place) => {
     render(<CountryOutlinesSpectatorView content={outlineView(0, { kind })} />)
 

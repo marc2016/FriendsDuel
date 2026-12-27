@@ -42,7 +42,7 @@ async function playWithCategories(page: Page, categories: number) {
   await closeSettings(page)
 }
 
-/** The pack has exactly five categories, so a turn with five always draws its long ones. */
+/** The pack with the longest names, such as „Gegenstand im Haushalt“. */
 async function playWithLongCategories(page: Page) {
   await openSettings(page, 'Playlist')
   const round = await entrySettingsOf(page, 0)
@@ -228,7 +228,6 @@ test('a main screen of 1920 × 1080 shows letter, categories and the progress of
   await expect(
     roundView.getByRole('list', { name: 'Kategorien' }).getByRole('listitem'),
   ).toHaveCount(5)
-  await expect(roundView.getByText('Gegenstand im Haushalt')).toBeVisible()
   const annasWords = Array.from({ length: 5 }, (_, index) => `${letter}qanna${index}`)
   await writeAll(anna, (category) => annasWords[category])
   await writeAll(ben, (category) => `${letter}qben${category}`)

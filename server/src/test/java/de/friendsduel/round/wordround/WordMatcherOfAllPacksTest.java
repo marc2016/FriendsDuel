@@ -37,7 +37,7 @@ class WordMatcherOfAllPacksTest {
                                         misplaced(category, letter, entry, form).stream()))))
             .toList();
 
-    assertThat(categories).hasSize(21);
+    assertThat(categories).hasSize(41);
     assertThat(misplaced).isEmpty();
   }
 

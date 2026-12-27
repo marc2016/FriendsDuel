@@ -28,7 +28,7 @@ final class CountryOutlinesBot {
   static final String GAME =
       """
       Spiel "Ländersache": Alle sehen den Umriss eines Landes, eines Bundeslandes, eines \
-      US-Bundesstaats oder einer Insel und raten, wie es heißt.\
+      US-Bundesstaats, eines Kantons, einer Region oder einer Insel und raten, wie es heißt.\
       """;
 
   /** The share of its hit chance a bot has with none, one, two and three hints. */
@@ -105,6 +105,9 @@ final class CountryOutlinesBot {
           case GERMAN_STATE -> "ein deutsches Bundesland.";
           case US_STATE -> "ein Bundesstaat der USA.";
           case ISLAND -> "eine Insel.";
+          case AUSTRIAN_STATE -> "ein Bundesland in Österreich.";
+          case SWISS_CANTON -> "ein Kanton der Schweiz.";
+          case ITALIAN_REGION -> "eine Region in Italien.";
         });
     situation.append(" Das Bild zeigt seinen Umriss in Gelb");
     situation.append(hints >= 1 ? ", dazu Nachbarn in Grau und Meer in Blau." : ".");

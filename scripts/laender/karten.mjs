@@ -4,9 +4,10 @@
  *   node scripts/laender/karten.mjs <folder with the GeoJSON files of Natural Earth> [<target folder>]
  *
  * Each map is a grid of COLUMNS × ROWS cells: the outline to guess, all land around it, and the
- * borders between the neighbours. Lines around disputed areas are left out.
+ * borders between the neighbours. Lines around disputed areas are left out. A map that is already in
+ * maps.json stays as it is; to draw it again, take it out of the file first.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [source, target = join(import.meta.dirname, '../../server/src/main/resources/countries')] = process.argv.slice(2)
@@ -126,12 +127,16 @@ const codeOf = (f) => f.properties.ISO_A2_EH === '-99' ? f.properties.ADM0_A3 : 
 const world = parts(countries, codeOf)
 const disputed = parts(read('ne_10m_admin_0_disputed_areas').filter((f) => !HARMLESS.test(f.properties.NAME_DE)), () => 'open')
 const states = read('ne_10m_admin_1_states_provinces_lakes')
-const unitsOf = (iso) => [...world.filter((p) => p.id !== iso), ...parts(states.filter((f) => f.properties.iso_a2 === iso), (f) => f.properties.iso_3166_2)]
-const german = unitsOf('DE'), american = unitsOf('US')
+/** Italy comes in provinces, which are put together to regions. */
+const unitOf = ({ properties: p }) => (p.iso_a2 === 'IT' ? p.region_cod : p.iso_3166_2)
+const unitsOf = (iso) => [...world.filter((p) => p.id !== iso), ...parts(states.filter((f) => f.properties.iso_a2 === iso), unitOf)]
+const UNITS = Object.fromEntries(['DE', 'US', 'AT', 'CH', 'IT'].map((iso) => [iso, unitsOf(iso)]))
 const landPieces = parts([...read('ne_10m_land'), ...read('ne_10m_minor_islands')], () => 'island')
 const towns = read('ne_10m_populated_places').map((f) => ({ ...f.properties, at: f.geometry.coordinates }))
 
-const problems = [], maps = {}
+const file = join(target, 'maps.json')
+const problems = [], maps = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
+const missing = (name) => lines(name).filter(([code]) => !maps[code])
 function placeOf(code, name, iso, own) {
   if (PLACES[code]) return PLACES[code]
   const same = (a) => a && a.toLowerCase() === name.toLowerCase()
@@ -152,20 +157,21 @@ function add(code, pieces, around, place) {
   if (![-2, -1, 0, 1, 2].some((a) => [-2, -1, 0, 1, 2].some((b) => m.outline[(y + b) * COLUMNS + x + a]))) problems.push(`${code}: Ort liegt nicht im Umriss (${x}, ${y})`)
   maps[code] = { outline: encoded(m.outline), land: encoded(m.land), borders: encoded(m.borders), placeX: x, placeY: y }
 }
-for (const [code, , , place] of lines('laender.txt')) {
+for (const [code, , , place] of missing('laender.txt')) {
   const own = world.filter((p) => p.id === code)
   if (own.length) add(code, belonging(own, REACH[code] ?? REACH.DEFAULT), world, placeOf(code, place, code, own)); else problems.push(`${code}: fehlt`)
 }
-for (const [file, around, iso] of [['bundeslaender.txt', german, 'DE'], ['us-staaten.txt', american, 'US']])
-  for (const [code, , place] of lines(file)) {
+for (const [list, iso] of [['bundeslaender.txt', 'DE'], ['us-staaten.txt', 'US'], ['oesterreich.txt', 'AT'], ['schweiz.txt', 'CH'], ['italien.txt', 'IT']])
+  for (const [code, , place] of missing(list)) {
+    const around = UNITS[iso]
     const own = around.filter((p) => p.id === code)
     if (own.length) add(code, belonging(own, REACH[code] ?? 0.5), around, placeOf(code, place, iso, own)); else problems.push(`${code}: fehlt`)
   }
-for (const [code, , place, , , , lon, lat] of lines('inseln.txt')) {
+for (const [code, , place, , , , lon, lat] of missing('inseln.txt')) {
   const at = [Number(lon), Number(lat)]
   const own = landPieces.filter((p) => angle(p.middle, vector(at)) < p.radius && contains(p, at)).sort((a, b) => areaOf(a) - areaOf(b)).slice(0, 1)
   add(code, own, world, PLACES[code] ?? at)
   if (!PLACES[code]) problems.push(`${code}: Ort ${place} fehlt`)
 }
-writeFileSync(join(target, 'maps.json'), '{\n' + Object.entries(maps).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n}\n')
+writeFileSync(file, '{\n' + Object.entries(maps).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n}\n')
 console.log(Object.keys(maps).length, 'Karten'); if (problems.length) { console.log(problems.join('\n')); process.exitCode = 1 }

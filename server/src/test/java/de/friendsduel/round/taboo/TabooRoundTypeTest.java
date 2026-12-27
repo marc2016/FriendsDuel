@@ -117,7 +117,7 @@ class TabooRoundTypeTest {
   }
 
   @Test
-  void oneTurnPerTeamOf60SecondsDraws24CardsAndMarksThemAsDrawn() {
+  void oneTurnPerTeamOf60SecondsDraws24CardsAndMarksNoneBeforeItIsShown() {
     catalog.offers(deck(30));
 
     Taboo round =
@@ -128,7 +128,21 @@ class TabooRoundTypeTest {
     assertThat(catalog.pickedCount).isEqualTo(24);
     assertThat(catalog.pickedPack).contains("alltag");
     assertThat(round.deck()).hasSize(24);
-    assertThat(catalog.markedAsDrawn).hasSize(24);
+    assertThat(catalog.markedAsDrawn).isEmpty();
+  }
+
+  @Test
+  void onlyTheCardsShownAreMarkedAsDrawnEachOnce() {
+    Taboo running = go(started(SPOKEN), START_AT).state();
+    assertThat(catalog.markedAsDrawn).containsExactly(running.deck().get(0).id());
+
+    running = suggest(running, ANNA, TabooRoundType.RIGHT, START_AT.plusSeconds(5)).state();
+    running = suggest(running, ANNA, TabooRoundType.SKIP, START_AT.plusSeconds(9)).state();
+    taboo.handle(running, new TimeUp(START_AT.plusSeconds(60)));
+
+    assertThat(catalog.markedAsDrawn)
+        .containsExactlyElementsOf(
+            running.deck().subList(0, 3).stream().map(TabooCard::id).toList());
   }
 
   @Test

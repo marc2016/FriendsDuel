@@ -26,12 +26,12 @@ class PostgresWhisperCatalogTest {
   void onTheFirstStartTheCatalogHoldsTheReviewedSentencesOfThe6PacksInTheirOrder() {
     assertThat(catalog.packs())
         .containsExactly(
-            new WhisperPack("tiere", "Tiere", 72),
-            new WhisperPack("alltag", "Alltag", 72),
-            new WhisperPack("quatsch", "Quatsch", 72),
-            new WhisperPack("berufe", "Berufe", 72),
-            new WhisperPack("freizeit", "Freizeit", 72),
-            new WhisperPack("maerchen", "Märchen & Fantasie", 72));
+            new WhisperPack("tiere", "Tiere", 97),
+            new WhisperPack("alltag", "Alltag", 97),
+            new WhisperPack("quatsch", "Quatsch", 97),
+            new WhisperPack("berufe", "Berufe", 97),
+            new WhisperPack("freizeit", "Freizeit", 97),
+            new WhisperPack("maerchen", "Märchen & Fantasie", 97));
   }
 
   @Test
@@ -49,9 +49,9 @@ class PostgresWhisperCatalogTest {
     WhisperSentence offered = catalog.pick(Optional.empty(), 1).getFirst();
     catalog.markOffered(offered.id());
 
-    List<WhisperSentence> all = catalog.pick(Optional.empty(), 432);
+    List<WhisperSentence> all = catalog.pick(Optional.empty(), 582);
 
-    assertThat(all).hasSize(432);
+    assertThat(all).hasSize(582);
     assertThat(all.getLast()).isEqualTo(offered);
   }
 
@@ -63,25 +63,25 @@ class PostgresWhisperCatalogTest {
     time.advanceBy(Duration.ofMinutes(1));
     catalog.markOffered("whisper-ti-0001");
 
-    assertThat(catalog.pick(Optional.empty(), 432).subList(430, 432))
+    assertThat(catalog.pick(Optional.empty(), 582).subList(580, 582))
         .extracting(WhisperSentence::id)
         .containsExactly("whisper-ti-0002", "whisper-ti-0001");
   }
 
   @Test
   void sentencesOfTheChosenPackComeFirstAndTheOtherPacksFillUp() {
-    List<WhisperSentence> picked = catalog.pick(Optional.of("berufe"), 74);
+    List<WhisperSentence> picked = catalog.pick(Optional.of("berufe"), 99);
 
-    assertThat(picked.subList(0, 72)).allMatch(sentence -> sentence.pack().equals("berufe"));
-    assertThat(picked.subList(72, 74)).noneMatch(sentence -> sentence.pack().equals("berufe"));
+    assertThat(picked.subList(0, 97)).allMatch(sentence -> sentence.pack().equals("berufe"));
+    assertThat(picked.subList(97, 99)).noneMatch(sentence -> sentence.pack().equals("berufe"));
   }
 
   @Test
   void switchedOffSentencesAreNeverPicked() {
     jdbc.sql("UPDATE whisper_sentences SET enabled = FALSE WHERE id = 'whisper-ti-0001'").update();
 
-    assertThat(catalog.pick(Optional.empty(), 432))
-        .hasSize(431)
+    assertThat(catalog.pick(Optional.empty(), 582))
+        .hasSize(581)
         .extracting(WhisperSentence::id)
         .doesNotContain("whisper-ti-0001");
   }
@@ -100,7 +100,7 @@ class PostgresWhisperCatalogTest {
         .param("a".repeat(61))
         .update();
 
-    assertThat(catalog.pick(Optional.empty(), 432)).hasSize(431);
-    assertThat(catalog.packs().getFirst().selectableSentences()).isEqualTo(71);
+    assertThat(catalog.pick(Optional.empty(), 582)).hasSize(581);
+    assertThat(catalog.packs().getFirst().selectableSentences()).isEqualTo(96);
   }
 }

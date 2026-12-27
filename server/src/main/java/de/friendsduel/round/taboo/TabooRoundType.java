@@ -162,7 +162,6 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
     if (deck.isEmpty()) {
       return Taboo.over(settings, start.teams(), startingTeam);
     }
-    deck.forEach(card -> catalog.markDrawn(card.id()));
     return new Taboo(
         settings,
         start.teams(),
@@ -183,6 +182,16 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
 
   @Override
   public RoundStep<Taboo> handle(Taboo state, RoundEvent event) {
+    RoundStep<Taboo> step = stepOf(state, event);
+    // The deck holds more cards than a round can show, so only those shown count as played.
+    state
+        .deck()
+        .subList(state.nextCard(), step.state().nextCard())
+        .forEach(card -> catalog.markDrawn(card.id()));
+    return step;
+  }
+
+  private static RoundStep<Taboo> stepOf(Taboo state, RoundEvent event) {
     return switch (event) {
       case PlayerActed acted when state.phase() instanceof Ready -> begun(state, acted.at());
       case TimeUp timeUp when state.phase() instanceof Ready -> begun(state, timeUp.at());

@@ -1,0 +1,21 @@
+# Kürzel | Name / weitere Schreibweisen | Hauptstadt | Satz | Artikel | Stichwort
+IT-21|Piemont/Piemonte|Turin|Aus den Hügeln um Alba kommen berühmte weiße Trüffeln.|Alba (Piemont)|Trüffel
+IT-23|Aostatal/Valle d’Aosta/Aosta-Tal|Aosta|Die kleinste Region des Landes liegt am höchsten Berg der Alpen.|Aostatal|kleinste
+IT-25|Lombardei/Lombardia|Mailand|Der Weihnachtskuchen Panettone stammt aus Mailand.|Panettone|Mailand
+IT-32|Trentino-Südtirol/Trentino-Alto Adige/Südtirol/Trentino|Trient|Die Seiser Alm ist die größte Hochalm Europas.|Seiser Alm|größte
+IT-34|Venetien/Veneto|Venedig|In Verona wird in einem römischen Amphitheater Oper gespielt.|Arena di Verona|Oper
+IT-36|Friaul-Julisch Venetien/Friaul/Friuli/Friuli-Venezia Giulia|Triest|Die Stadt Palmanova hat den Grundriss eines neunzackigen Sterns.|Palmanova|Stern
+IT-42|Ligurien/Liguria|Genua|Die fünf Dörfer der Cinque Terre hängen an der Steilküste.|Cinque Terre|fünf Dörfer
+IT-45|Emilia-Romagna/Emilia Romagna|Bologna|Hier sind Ferrari, Lamborghini und der Parmesan zu Hause.|Emilia-Romagna|Ferrari
+IT-52|Toskana/Toscana|Florenz|Hier steht der Schiefe Turm von Pisa.|Schiefer Turm von Pisa|schief
+IT-55|Umbrien/Umbria|Perugia|Die einzige Region auf dem Stiefel ohne Küste und ohne Grenze zu einem anderen Staat.|Umbrien|Meer
+IT-57|Marken/Marche|Ancona|In Urbino wurde der Maler Raffael geboren.|Raffael|Urbino
+IT-62|Latium/Lazio|Rom|Mitten in dieser Region liegt der kleinste Staat der Welt.|Vatikanstadt|kleinste
+IT-65|Abruzzen/Abruzzo|L’Aquila|In den Bergen lebt der seltene Marsische Braunbär.|Marsischer Braunbär|Abruzzen
+IT-67|Molise|Campobasso|Die jüngste Region des Landes gibt es erst seit 1963.|Molise|1963
+IT-72|Kampanien/Campania|Neapel|Aus dieser Region kommt Mozzarella aus Büffelmilch.|Mozzarella|Kampanien
+IT-75|Apulien/Puglia|Bari|In Alberobello stehen ganze Viertel aus runden Häusern mit spitzem Steindach, den Trulli.|Alberobello|Trulli
+IT-77|Basilikata/Basilicata|Potenza|Die alten Höhlenwohnungen von Matera gehören zum Welterbe.|Matera|Höhlen
+IT-78|Kalabrien/Calabria|Catanzaro|Die Region ist die Fußspitze des italienischen Stiefels.|Kalabrien|Stiefel
+IT-82|Sizilien/Sicilia|Palermo|Hier steht mit dem Ätna der höchste aktive Vulkan Europas.|Ätna|höchste
+IT-88|Sardinien/Sardegna|Cagliari|Von hier kommt das hauchdünne Fladenbrot Pane Carasau.|Pane carasau|Sardinien

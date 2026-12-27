@@ -55,3 +55,43 @@ export function cakePaths(cake: CakeState): [colour: string, path: string][] {
   }
   return [...paths]
 }
+
+const MIDDLE = CAKE_GRID / 2
+const ROUND_CRUST = 12.4
+
+function onCircle(radius: number, turn: number) {
+  const angle = turn * FULL_TURN - Math.PI / 2
+  return `${(MIDDLE + radius * Math.cos(angle)).toFixed(2)} ${(MIDDLE + radius * Math.sin(angle)).toFixed(2)}`
+}
+
+function disc(radius: number) {
+  return `M${onCircle(radius, 0)}A${radius} ${radius} 0 1 1 ${onCircle(radius, 0.5)}A${radius} ${radius} 0 1 1 ${onCircle(radius, 0)}z`
+}
+
+/** The same cake with smooth edges; later paths lie on top of earlier ones. */
+export function roundCakePaths({
+  pieces,
+  owned,
+  current,
+}: CakeState): [colour: string, path: string][] {
+  const gap = 0.006
+  const slice = (piece: number, radius: number) => {
+    const from = piece / pieces + gap
+    const to = (piece + 1) / pieces - gap
+    return `M${MIDDLE} ${MIDDLE}L${onCircle(radius, from)}A${radius} ${radius} 0 0 1 ${onCircle(radius, to)}z`
+  }
+  const paths: [string, string][] = [[OUTLINE, disc(OUTER)]]
+  for (let piece = 0; piece < pieces; piece++) {
+    if (owned.includes(piece)) {
+      paths.push(
+        [CREAM, slice(piece, OUTER - 0.7)],
+        [PIECE_COLOURS[piece], slice(piece, ROUND_CRUST)],
+      )
+    } else {
+      paths.push([EMPTY, slice(piece, OUTER - 0.7)])
+      // The piece in play shows its colour as a smaller slice.
+      if (piece === current) paths.push([PIECE_COLOURS[piece], slice(piece, OUTER / 2)])
+    }
+  }
+  return [...paths, [CREAM, disc(CORE)]]
+}

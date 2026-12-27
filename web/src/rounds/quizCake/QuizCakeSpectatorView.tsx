@@ -28,7 +28,7 @@ export function QuizCakeSpectatorView({ content }: SpectatorViewProps) {
         {[progress(view), asked ? stakeLine(view) : undefined].filter(Boolean).join(' · ')}
       </WallCaption>
       {asked && (
-        <WallQuestion size="heading" className="text-[4.2cqmin]">
+        <WallQuestion size={reveal ? 'line' : 'heading'} className="text-[4.2cqmin]">
           {view.question}
         </WallQuestion>
       )}
@@ -128,11 +128,11 @@ function Vote({ view }: { view: QuizCakeView }) {
           <li
             key={name}
             className={cn(
-              'flex items-center justify-between gap-[0.5em] px-[0.7em] py-[0.3em] leading-tight',
+              'flex items-center justify-between gap-[0.3em] px-[0.5em] py-[0.3em] leading-tight',
               wishes > 0 ? 'panel-lit' : 'panel-quiet',
             )}
           >
-            <span className="min-w-0 wrap-anywhere">{name}</span>
+            <span className="min-w-0 wrap-break-word">{name}</span>
             {wishes > 0 && (
               <span className="shrink-0 text-gold" aria-label={`${wishes} Stimmen`}>
                 ♥{wishes}

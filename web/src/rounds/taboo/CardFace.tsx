@@ -14,7 +14,7 @@ export function CardFace({ card }: { card: TabooCardView }) {
       </span>
       <ul
         aria-label="Verbotene Wörter"
-        className="panel-quiet flex flex-col gap-x-[1.5em] gap-y-[0.25em] md:flex-row md:flex-wrap md:justify-center rounded-lg border-2 border-destructive px-[0.75em] py-[0.5em] text-foreground"
+        className="panel-quiet in-a-row-on-tight-phones flex flex-col gap-x-[1.5em] gap-y-[0.25em] md:flex-row md:flex-wrap md:justify-center rounded-lg border-2 border-destructive px-[0.75em] py-[0.5em] text-foreground"
       >
         {card.forbidden.map((word) => (
           <li key={word} className="text-[1.25em] font-bold wrap-anywhere">

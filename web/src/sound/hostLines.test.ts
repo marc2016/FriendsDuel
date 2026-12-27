@@ -8,7 +8,7 @@ const RECORDINGS = Object.keys(import.meta.glob('../../public/sounds/host/*.mp3'
 
 // Games may go in before their announcement is recorded, see issues #410 and #413. Until then it stands in the
 // speech bubble only. Whoever adds the recording takes its line out here.
-const OPEN_RECORDINGS = ['game-cardGolf', 'game-quizCake']
+const OPEN_RECORDINGS = ['game-cardGolf', 'game-islandDuel', 'game-quizCake']
 
 describe('the spoken lines of the host', () => {
   it('each have their recording, made with scripts/host-voice/generate.mjs, or are listed as open', () => {

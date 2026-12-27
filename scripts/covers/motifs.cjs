@@ -502,6 +502,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "islandDuel",
+    name: "Insel-Duell",
+    grid: fromRows([
+      "................",
+      "....KK..........",
+      "...KRRK.....KR..",
+      "..KRRRRK....KRR.",
+      ".KRRRRRRK...K...",
+      "..KWWWWK..K.K.K.",
+      "..KWKWYK..KbKbK.",
+      "..KWKWWK..KbbbK.",
+      ".KKKKKKKKKKbKbK.",
+      ".KGGGNKYYYYKKKK.",
+      "KGNGGGGKYOYYYYK.",
+      "KGGGGNGKYYYOYYK.",
+      "KGGNGGGKYOYYYYK.",
+      ".KGGGGKNKYYYYK..",
+      "..KKKKNNNKKKK...",
+      ".bbbbbbbbbbbbbb.",
+    ]),
+  },
+  {
     id: "cardGolf",
     name: "Kartengolf",
     grid: fromRows([

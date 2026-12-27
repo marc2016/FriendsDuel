@@ -39,6 +39,7 @@ import { pixelRace } from '@/rounds/pixelRace/pixelRace'
 import { museumNight } from '@/rounds/museumNight/museumNight'
 import { cardGolf } from '@/rounds/cardGolf/cardGolf'
 import { mapPin } from '@/rounds/mapPin/mapPin'
+import { islandDuel } from '@/rounds/islandDuel/islandDuel'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 import { countryOutlines } from '@/rounds/countryOutlines/countryOutlines'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
@@ -229,6 +230,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   timeline,
   mapPin,
   countryOutlines,
+  islandDuel,
   quizCake,
 }
 

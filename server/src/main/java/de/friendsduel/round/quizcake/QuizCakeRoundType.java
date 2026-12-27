@@ -163,7 +163,7 @@ class QuizCakeRoundType implements RoundType<QuizCakeSettings, QuizCake> {
             List.of(),
             -1,
             new Over(),
-            Map.of(),
+            List.of(),
             Set.of(),
             List.of(),
             Map.of(),
@@ -255,9 +255,8 @@ class QuizCakeRoundType implements RoundType<QuizCakeSettings, QuizCake> {
         new ArrayList<>(IntStream.range(0, state.offered().size()).boxed().toList());
     Collections.shuffle(order, chanceOf(state));
     Map<Integer, Long> wishes =
-        state.votes().values().stream()
-            .flatMap(Set::stream)
-            .collect(Collectors.groupingBy(topic -> topic, Collectors.counting()));
+        state.wishes().stream()
+            .collect(Collectors.groupingBy(QuizWish::topic, Collectors.counting()));
     List<QuizPiece> chosen =
         order.stream()
             .sorted((one, other) ->

@@ -111,10 +111,7 @@ public record QuizCakeView(
             .mapToObj(topic ->
                 new QuizCakeWishedTopic(
                     round.offered().get(topic).name(),
-                    (int)
-                        round.votes().values().stream()
-                            .filter(wished -> wished.contains(topic))
-                            .count()))
+                    (int) round.wishes().stream().filter(wish -> wish.topic() == topic).count()))
             .toList(),
         viewer instanceof Viewer.Player player
             ? round.votesOf(player.nickname()).stream().sorted().toList()

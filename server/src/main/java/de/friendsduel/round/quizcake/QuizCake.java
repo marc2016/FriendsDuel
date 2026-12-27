@@ -10,8 +10,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -31,7 +29,7 @@ import java.util.stream.Stream;
  * @param asked all questions so far; the last one is the current one once its topic is chosen
  * @param optionsShown the four answers of the current question in the order they are shown
  * @param topic the number of the piece the current question is about, or -1 before it is chosen
- * @param votes the topics each player would like, by their place among the offered ones
+ * @param wishes the topics the players would like
  * @param finished the players who are done with their vote
  * @param cakes the numbers of the pieces each team already has
  */
@@ -47,7 +45,7 @@ record QuizCake(
     List<String> optionsShown,
     int topic,
     QuizCakePhase phase,
-    Map<Nickname, Set<Integer>> votes,
+    List<QuizWish> wishes,
     Set<Nickname> finished,
     List<QuizPick> picks,
     Map<Team, Set<Integer>> cakes,
@@ -107,7 +105,10 @@ record QuizCake(
   }
 
   Set<Integer> votesOf(Nickname player) {
-    return votes.getOrDefault(player, Set.of());
+    return wishes.stream()
+        .filter(wish -> wish.player().equals(player))
+        .map(QuizWish::topic)
+        .collect(Collectors.toUnmodifiableSet());
   }
 
   boolean everyoneVoted() {
@@ -182,7 +183,7 @@ record QuizCake(
         optionsShown,
         topic,
         next,
-        votes,
+        wishes,
         finished,
         picks,
         cakes,
@@ -192,20 +193,19 @@ record QuizCake(
 
   /** Takes a topic among the wishes of a player, or takes it back. */
   QuizCake withVote(Nickname player, int choice) {
-    Set<Integer> wished = new LinkedHashSet<>(votesOf(player));
-    if (!wished.remove(choice)) {
-      wished.add(choice);
+    var wish = new QuizWish(player, choice);
+    List<QuizWish> changed = new ArrayList<>(wishes);
+    if (!changed.remove(wish)) {
+      changed.add(wish);
     }
-    Map<Nickname, Set<Integer>> changed = new HashMap<>(votes);
-    changed.put(player, Set.copyOf(wished));
-    return voted(changed, finished);
+    return voted(List.copyOf(changed), finished);
   }
 
   QuizCake withFinished(Nickname player) {
-    return voted(votes, with(finished, player));
+    return voted(wishes, with(finished, player));
   }
 
-  private QuizCake voted(Map<Nickname, Set<Integer>> changed, Set<Nickname> done) {
+  private QuizCake voted(List<QuizWish> changed, Set<Nickname> done) {
     return new QuizCake(
         settings,
         teams,
@@ -218,7 +218,7 @@ record QuizCake(
         optionsShown,
         topic,
         phase,
-        Map.copyOf(changed),
+        changed,
         done,
         picks,
         cakes,
@@ -239,7 +239,7 @@ record QuizCake(
         optionsShown,
         topic,
         phase,
-        votes,
+        wishes,
         finished,
         picks,
         cakes,
@@ -262,7 +262,7 @@ record QuizCake(
         options,
         piece,
         phase,
-        votes,
+        wishes,
         finished,
         List.of(),
         cakes,
@@ -287,7 +287,7 @@ record QuizCake(
         optionsShown,
         topic,
         phase,
-        votes,
+        wishes,
         finished,
         changed,
         cakes,
@@ -296,7 +296,8 @@ record QuizCake(
   }
 
   QuizCake withPieceFor(Team team) {
-    Map<Team, Set<Integer>> changed = new EnumMap<>(cakes);
+    Map<Team, Set<Integer>> changed = new EnumMap<>(Team.class);
+    changed.putAll(cakes);
     changed.put(team, with(cakeOf(team), topic));
     return new QuizCake(
         settings,
@@ -310,7 +311,7 @@ record QuizCake(
         optionsShown,
         topic,
         phase,
-        votes,
+        wishes,
         finished,
         picks,
         Map.copyOf(changed),
@@ -319,7 +320,8 @@ record QuizCake(
   }
 
   QuizCake scoring(Map<Team, Integer> points) {
-    Map<Team, Integer> sum = new EnumMap<>(roundPoints);
+    Map<Team, Integer> sum = new EnumMap<>(Team.class);
+    sum.putAll(roundPoints);
     points.forEach((team, scored) -> sum.merge(team, scored, Integer::sum));
     return new QuizCake(
         settings,
@@ -333,7 +335,7 @@ record QuizCake(
         optionsShown,
         topic,
         phase,
-        votes,
+        wishes,
         finished,
         picks,
         cakes,
@@ -354,7 +356,7 @@ record QuizCake(
         List.of(),
         -1,
         phase,
-        votes,
+        wishes,
         finished,
         List.of(),
         cakes,
@@ -363,8 +365,6 @@ record QuizCake(
   }
 
   QuizCake without(Nickname player) {
-    Map<Nickname, Set<Integer>> votesLeft = new HashMap<>(votes);
-    votesLeft.remove(player);
     return new QuizCake(
         settings,
         teams,
@@ -377,7 +377,7 @@ record QuizCake(
         optionsShown,
         topic,
         phase,
-        Map.copyOf(votesLeft),
+        wishes.stream().filter(wish -> !wish.player().equals(player)).toList(),
         finished,
         picks.stream().filter(pick -> !pick.player().equals(player)).toList(),
         cakes,

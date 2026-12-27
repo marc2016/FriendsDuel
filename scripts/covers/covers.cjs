@@ -44,6 +44,7 @@ const GAMES = {
   timeline: { base: "#1c1206", ray: "#30200c", star: "#9ad8ff" },
   mapPin: { base: "#0e2a4a", ray: "#163c66", star: "#ffd23f" },
   countryOutlines: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
+  quizCake: { base: "#2a0f3a", ray: "#3e1a54", star: "#ffd23f" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 

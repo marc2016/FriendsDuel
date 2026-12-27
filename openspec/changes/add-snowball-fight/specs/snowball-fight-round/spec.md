@@ -8,11 +8,11 @@ Das System SHALL den Rundentyp „Schneeballschlacht“ für zwei Teams anbieten
 - **THEN** dauert sie 90 Sekunden, bringt 10 Punkte und hat Riesenschneebälle
 
 ### Requirement: Aufstellung
-Das Feld SHALL rechteckig und 24 × 11 Meter groß sein. Ein Team SHALL links stehen, das andere rechts, die Spieler eines Teams nebeneinander. Der Zufall SHALL die Seiten bestimmen. Vor dem Start SHALL jeder Spieler 5 Sekunden lang lesen können, auf welcher Seite er steht. Alle SHALL gleichzeitig spielen.
+Das Feld SHALL rechteckig und 24 × 11 Meter groß sein. Team Rot SHALL links stehen, Team Blau rechts, die Spieler eines Teams nebeneinander. Vor dem Start SHALL jeder Spieler 5 Sekunden lang lesen können, auf welcher Seite er steht. Alle SHALL gleichzeitig spielen.
 
-#### Scenario: Seiten nach Zufall
-- **WHEN** viele Schneeballschlachten beginnen
-- **THEN** steht Rot mal links und mal rechts
+#### Scenario: Feste Seiten
+- **WHEN** eine Schneeballschlacht beginnt
+- **THEN** steht Team Rot links und Team Blau rechts, wie ihre Punktetafeln am Fernseher
 
 ### Requirement: Bewegung
 Spieler SHALL sich mit 0,5 Metern je Sekunde und nur auf ihrer Seite hinter der eigenen Mauer bewegen. Beim Wurf und bis der eigene Ball gelandet, zerfallen oder aufgeschlagen ist, SHALL ein Spieler still stehen und nicht noch einmal werfen können.

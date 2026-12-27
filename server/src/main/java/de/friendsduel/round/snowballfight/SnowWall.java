@@ -13,11 +13,11 @@ import java.util.List;
  */
 public record SnowWall(int id, Team team, double x, double z, int left) {
 
-  static List<SnowWall> of(Team leftTeam) {
+  static List<SnowWall> all() {
     List<SnowWall> walls = new ArrayList<>();
     for (Team team : Team.values()) {
       double x =
-          team == leftTeam
+          team == SnowballFightRules.LEFT
               ? SnowballFightRules.WALL_FROM_EDGE
               : SnowballFightRules.LENGTH - SnowballFightRules.WALL_FROM_EDGE;
       for (int place = 0; place < SnowballFightRules.WALLS; place++) {

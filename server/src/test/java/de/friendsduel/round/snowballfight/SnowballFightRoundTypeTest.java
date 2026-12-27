@@ -55,13 +55,7 @@ class SnowballFightRoundTypeTest {
   private SnowballFight playing() {
     Map<Team, List<Nickname>> teams =
         Map.of(Team.RED, List.of(ANNA, BEN), Team.BLUE, List.of(CARLA));
-    SnowballFight ready =
-        LongStream.range(0, 50)
-            .mapToObj(seed -> started(seed, teams))
-            .filter(round -> round.left() == Team.RED)
-            .findFirst()
-            .orElseThrow();
-    return type.handle(ready, new TimeUp(FIGHT)).state();
+    return type.handle(started(7, teams), new TimeUp(FIGHT)).state();
   }
 
   /** A field without walls and balloons, on which Carla stands straight across from Anna. */
@@ -176,14 +170,14 @@ class SnowballFightRoundTypeTest {
   }
 
   @Test
-  void chanceDecidesWhichTeamStandsOnWhichSide() {
+  void redAlwaysStandsOnTheLeftAndBlueOnTheRight() {
     Map<Team, List<Nickname>> teams = Map.of(Team.RED, List.of(ANNA), Team.BLUE, List.of(CARLA));
 
-    long redOnTheLeft =
-        LongStream.range(0, 200).filter(seed -> started(seed, teams).left() == Team.RED).count();
-
-    assertThat(redOnTheLeft).isBetween(60L, 140L);
-    assertThat(started(7, teams)).isEqualTo(started(7, teams));
+    assertThat(LongStream.range(0, 50).mapToObj(seed -> started(seed, teams)))
+        .allSatisfy(round -> {
+          assertThat(placed(round, ANNA).walk().leftSide()).isTrue();
+          assertThat(placed(round, CARLA).walk().leftSide()).isFalse();
+        });
   }
 
   @Test

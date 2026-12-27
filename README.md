@@ -416,7 +416,7 @@ Die Waschmaschine steht offen, und alle Socken sind mit kleinen Flügeln ausgeb�
 
 ### Schneeballschlacht
 
-Zwei Teams stehen sich auf einem verschneiten Feld gegenüber, so groß wie ein Tennisplatz. Alle werfen gleichzeitig, 90 Sekunden lang.
+Rot steht links, Blau rechts, dazwischen ein verschneites Feld, so groß wie ein Tennisplatz. Alle werfen gleichzeitig, 90 Sekunden lang.
 
 - Zurückziehen, zielen, loslassen, wie bei einer Schleuder. Flache Würfe sind schnell, hohe fliegen über die Schneemauern.
 - Jeder beginnt mit drei Schneebällen. Neue formt man geduckt: Je länger man hält, desto größer wird der Ball.
@@ -428,7 +428,7 @@ Zwei Teams stehen sich auf einem verschneiten Feld gegenüber, so groß wie ein 
 
 <p>
   <img src="docs/screenshots/snowball-fight/phone-aiming.png" alt="Handy beim Zielen: das Feld mit der Flugbahn, Steuerknüppel, Knopf zum Formen und drei Schneebälle" width="250">
-  <img src="docs/screenshots/snowball-fight/phone-forming.png" alt="Handy beim Formen: Der neue Ball hat schon Größe 4" width="250">
+  <img src="docs/screenshots/snowball-fight/phone-forming.png" alt="Handy beim Formen: Der neue Ball hat Größe 1 und wächst weiter" width="250">
 </p>
 
 ### Gleiche Welle

@@ -56,7 +56,6 @@ export function snowballFightView(changes: Partial<SnowballFightView> = {}): Sno
   return {
     phase: 'playing',
     me: null,
-    left: 'RED',
     throwers: [
       thrower('Anna'),
       thrower('Carla', {

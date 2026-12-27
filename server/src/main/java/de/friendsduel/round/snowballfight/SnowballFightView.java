@@ -17,13 +17,11 @@ import org.jspecify.annotations.Nullable;
  *
  * @param phase {@code ready}, {@code playing}, {@code result} or {@code over}
  * @param me the viewer's nickname, only for a player of the round
- * @param left the team on the left side
  * @param roundPoints what the fight brings each team, once it is over
  */
 public record SnowballFightView(
     String phase,
     @Nullable String me,
-    Team left,
     List<SeenThrower> throwers,
     List<Snowball> flying,
     List<SnowWall> walls,
@@ -46,7 +44,6 @@ public record SnowballFightView(
                 .map(Nickname::value)
                 .orElse(null)
             : null,
-        round.left(),
         round.throwers().stream().map(SeenThrower::of).toList(),
         round.flying(),
         round.walls(),

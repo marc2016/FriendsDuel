@@ -34,21 +34,13 @@ function ballsOf(page: Page) {
 }
 
 /** Pulls away from the other team, so that the ball flies straight across. */
-async function pull(page: Page, part: number) {
+async function pull(page: Page, side: 'left' | 'right', part: number) {
   const box = (await fieldOf(page).boundingBox())!
-  const leftSide = await page.evaluate(() => document.body.dataset.side !== 'right')
   const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   await page.mouse.move(from.x, from.y)
   await page.mouse.down()
-  const far = (box.width / 480) * 130 * part * (leftSide ? -1 : 1)
+  const far = (box.width / 480) * 130 * part * (side === 'left' ? -1 : 1)
   await page.mouse.move(from.x + far, from.y, { steps: 4 })
-}
-
-async function rememberSide(page: Page) {
-  const headline = page.getByText(/^Du stehst (links|rechts)!$/)
-  await expect(headline).toBeVisible({ timeout: 20_000 })
-  const right = (await headline.textContent())!.includes('rechts')
-  await page.evaluate((side) => (document.body.dataset.side = side), right ? 'right' : 'left')
 }
 
 test('two players throw snowballs with mouse and thumb while the TV shows the field', async ({
@@ -71,8 +63,8 @@ test('two players throw snowballs with mouse and thumb while the TV shows the fi
   await closeSettings(anna)
   await startEvening(anna)
 
-  await rememberSide(anna)
-  await rememberSide(ben)
+  await expect(anna.getByText('Du stehst links!')).toBeVisible({ timeout: 20_000 })
+  await expect(ben.getByText('Du stehst rechts!')).toBeVisible({ timeout: 20_000 })
   await expect(screen.getByText('Gleich fliegt der Schnee!')).toBeVisible()
   await expect(screen.locator('canvas').first()).toBeVisible()
   await expect(ballsOf(ben)).toHaveCount(3)
@@ -80,7 +72,7 @@ test('two players throw snowballs with mouse and thumb while the TV shows the fi
   await expect(anna.getByText('0 Punkte', { exact: true })).toBeVisible({ timeout: 15_000 })
 
   // Ben pulls on his phone, lets go and stands still until his ball is gone.
-  await pull(ben, 0.6)
+  await pull(ben, 'right', 0.6)
   await shot(ben, 'phone-aiming')
   await ben.mouse.up()
   await expect(ballsOf(ben)).toHaveCount(2)
@@ -105,7 +97,7 @@ test('two players throw snowballs with mouse and thumb while the TV shows the fi
       await anna.waitForTimeout(900)
       await anna.keyboard.up('Space')
     }
-    await pull(anna, 0.5 + 0.02 * (await ballsOf(anna).count()))
+    await pull(anna, 'left', 0.5 + 0.02 * (await ballsOf(anna).count()))
     await shot(anna, 'desktop-aiming')
     await anna.mouse.up()
     await expect(anna.getByText(/^[1-9]\d* Punkte?$|getroffen!/)).toBeVisible({ timeout: 3_500 })

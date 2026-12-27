@@ -1,5 +1,6 @@
 package de.friendsduel.round.snowballfight;
 
+import de.friendsduel.room.Team;
 import java.time.Duration;
 import java.time.Instant;
 
@@ -14,6 +15,9 @@ final class SnowballFightRules {
   static final double LENGTH = 24;
 
   static final double WIDTH = 11;
+
+  /** The team on the left; its scoreboard hangs on the left of the television too. */
+  static final Team LEFT = Team.RED;
 
   /** Where the players stand in the beginning, from the edge of their side. */
   static final double START = 5;

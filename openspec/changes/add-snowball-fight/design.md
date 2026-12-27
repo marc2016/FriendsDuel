@@ -17,7 +17,7 @@ Beide Teams handeln gleichzeitig und auf Geräten mit verschieden schneller Verb
 3. **Der Server prüft Treffer nur, solange Bälle fliegen.** Weil ein Ziel weggehen oder sich ducken kann, steht das Ende eines Balls nicht schon beim Wurf fest. Geprüft wird in so kleinen Schritten, dass kein Ball durch eine Mauer springt.
 4. **Die Bilder zeigen Bälle einen Augenblick später.** Dann ist die Nachricht vom Treffer schon da, und kein Ball fliegt durch einen Getroffenen hindurch.
 5. **Das eigene Handeln läuft auf dem Gerät voraus.** Der Server nimmt den genannten Zeitpunkt nur kurz rückwirkend an und berichtigt mit seiner Antwort.
-6. **Der Zufall steckt im Startwert der Runde.** Seiten, Ballons und das Zerfallen folgen daraus. Nach einem Neustart des Servers geht die Schlacht gleich weiter.
+6. **Der Zufall steckt im Startwert der Runde.** Ballons und das Zerfallen folgen daraus. Nach einem Neustart des Servers geht die Schlacht gleich weiter.
 7. **Schleuder statt zweitem Steuerknüppel.** Ein Zug legt Richtung und Kraft in einer Bewegung fest und geht mit Maus und Daumen. Die Höhe ist eine von zwei Wurfarten, damit niemand drei Werte zugleich steuern muss.
 8. **Durchschnitt je Spieler,** damit ungleich große Teams gerecht verglichen werden.
 9. **Phaser zeichnet das Feld** wie bei den anderen Spielen mit Spielfeld. Keine neue Bibliothek.

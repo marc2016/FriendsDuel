@@ -15,7 +15,6 @@ import java.util.stream.Stream;
 /**
  * A round of the snowball fight.
  *
- * @param left the team on the left side, drawn by chance
  * @param throwers the players, without those the room admin removed
  * @param flying the balls in the air
  * @param seed for what is left to chance in each throw
@@ -24,7 +23,6 @@ import java.util.stream.Stream;
  */
 record SnowballFight(
     SnowballFightSettings settings,
-    Team left,
     List<Thrower> throwers,
     List<Snowball> flying,
     List<SnowWall> walls,
@@ -37,11 +35,10 @@ record SnowballFight(
   static SnowballFight of(
       SnowballFightSettings settings, RoundStart start, SnowballFightPhase phase) {
     SplittableRandom random = new SplittableRandom(start.seed());
-    Team left = random.nextBoolean() ? Team.RED : Team.BLUE;
     List<Thrower> throwers = new ArrayList<>();
     for (Team team : Team.values()) {
       List<Nickname> players = start.teams().getOrDefault(team, List.of());
-      boolean leftSide = team == left;
+      boolean leftSide = team == SnowballFightRules.LEFT;
       double x =
           leftSide
               ? SnowballFightRules.START
@@ -55,10 +52,9 @@ record SnowballFight(
     }
     return new SnowballFight(
         settings,
-        left,
         List.copyOf(throwers),
         List.of(),
-        SnowWall.of(left),
+        SnowWall.all(),
         settings.giants() ? GiantBalloon.of(random, settings.seconds()) : List.of(),
         start.seed(),
         0,
@@ -72,7 +68,7 @@ record SnowballFight(
 
   /** 1 if the team throws to the right, -1 if to the left. */
   int direction(Team team) {
-    return team == left ? 1 : -1;
+    return team == SnowballFightRules.LEFT ? 1 : -1;
   }
 
   /** Whether a ball of this player is still on its way; until then the player stands still. */
@@ -140,7 +136,6 @@ record SnowballFight(
       SnowballFightPhase nextPhase) {
     return new SnowballFight(
         settings,
-        left,
         nextThrowers,
         nextFlying,
         nextWalls,

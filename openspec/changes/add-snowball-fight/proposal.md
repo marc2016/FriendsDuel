@@ -8,7 +8,7 @@ Christian wünscht sich eine Schneeballschlacht. Bisher fehlt ein Spiel, in dem 
 
 ## What Changes
 
-- **Neuer Rundentyp „Schneeballschlacht“:** Zwei Teams stehen sich 90 Sekunden lang auf einem rechteckigen Feld gegenüber, das etwa so groß ist wie ein Tennisplatz. Der Zufall bestimmt, wer links und wer rechts steht. Alle spielen gleichzeitig.
+- **Neuer Rundentyp „Schneeballschlacht“:** Zwei Teams stehen sich 90 Sekunden lang auf einem rechteckigen Feld gegenüber, das etwa so groß ist wie ein Tennisplatz. Rot steht links, Blau rechts, wie die Punktetafeln am Fernseher. Alle spielen gleichzeitig.
 - **Schneebälle der Größe 1 bis 5:** Jeder beginnt mit drei Bällen der Größe 2 und formt neue. Größere bringen mehr Punkte und frieren länger ein, zerfallen aber öfter im Flug und fallen dann wirkungslos senkrecht zu Boden.
 - **Ballistische Flugbahnen,** flach oder hoch geworfen.
 - **Sehr langsames Gehen:** Beim Werfen und solange der eigene Ball fliegt, steht man ganz still.

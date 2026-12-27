@@ -36,7 +36,7 @@ Das System SHALL je Playlist-Eintrag die Zahl der Fragen (Standard 12, gerade, 4
 - **AND** es gibt keine Abstimmung
 
 ### Requirement: Abstimmung über die Themen
-Stimmen die Spieler ab, SHALL jeder 40 Sekunden lang bis zu drei Themen wünschen, Wünsche zurücknehmen und sich fertig melden können. Alle SHALL die Zahl der Wünsche je Thema sehen. Sind alle fertig oder ist die Zeit um, SHALL die Torte aus den sechs Themen mit den meisten Wünschen bestehen; unter gleich beliebten SHALL das Los entscheiden. Stehen nur drei Themen zur Wahl, SHALL die Abstimmung entfallen.
+Stimmen die Spieler ab, SHALL jeder 40 Sekunden lang bis zu drei Themen wünschen, Wünsche zurücknehmen und sich fertig melden können. Alle SHALL die Zahl der Wünsche je Thema sehen. Sind alle fertig oder ist die Zeit um, SHALL die Torte aus den sechs Themen mit den meisten Wünschen bestehen; unter gleich beliebten SHALL das Los entscheiden. Stehen weniger als sechs zur Wahl, SHALL sie aus allen bestehen. Stehen nur drei Themen zur Wahl, SHALL die Abstimmung entfallen.
 
 #### Scenario: Die beliebtesten Themen
 - **GIVEN** Stargate hat zwei Wünsche und fünf andere Themen haben je einen
@@ -53,7 +53,7 @@ Stimmen die Spieler ab, SHALL jeder 40 Sekunden lang bis zu drei Themen wünsche
 - **THEN** besteht die Torte aus sechs ausgelosten Themen
 
 ### Requirement: Themenwahl des Teams am Zug
-Die Teams SHALL abwechselnd am Zug sein, das erste wird ausgelost. In jedem Team SHALL reihum ein anderer Spieler der Wähler sein. Er SHALL 20 Sekunden lang ein Thema wählen können, dessen Stück der eigenen Torte fehlt. Danach SHALL das Los eines davon bestimmen.
+Die Teams SHALL abwechselnd am Zug sein, das erste wird ausgelost. In jedem Team SHALL reihum ein anderer Spieler der Wähler sein; gehen Spieler, darf sich die Reihenfolge verschieben. Er SHALL 20 Sekunden lang ein Thema wählen können, dessen Stück der eigenen Torte fehlt. Danach SHALL das Los eines davon bestimmen.
 
 #### Scenario: Thema schon in der Torte
 - **GIVEN** Rot hat das Stück Star Trek
@@ -70,12 +70,17 @@ Die Teams SHALL abwechselnd am Zug sein, das erste wird ausgelost. In jedem Team
 - **THEN** kommt eine Frage aus einem ausgelosten Thema, das Rot fehlt
 
 ### Requirement: Antworten im Team
-Das System SHALL allen Spielern dieselbe Frage mit vier Antworten in derselben Reihenfolge zeigen. Jeder SHALL seine Antwort bis zum Ende ändern können. Haben alle geantwortet oder ist die Zeit um, SHALL je Team die Antwort mit den meisten Stimmen gelten, bei Gleichstand die mit der frühesten Stimme. In einer Runde SHALL keine Frage zweimal vorkommen, solange das Thema noch andere hat.
+Das System SHALL allen Spielern dieselbe Frage mit vier Antworten in derselben Reihenfolge zeigen. Die erste Antwort eines Spielers SHALL gelten, ändern kann er sie nicht. Die Antworten des eigenen Teams SHALL er sofort sehen. Haben alle geantwortet oder ist die Zeit um, SHALL je Team die Antwort mit den meisten Stimmen gelten, bei Gleichstand die mit der frühesten Stimme. In einer Runde SHALL keine Frage zweimal vorkommen, solange das Thema noch andere hat.
 
 #### Scenario: Gleichstand im Team
 - **GIVEN** Anna hat zuerst „Voyager“ gewählt, danach Ben „Defiant“
 - **WHEN** alle geantwortet haben
 - **THEN** gilt für Rot „Voyager“
+
+#### Scenario: Zweite Antwort
+- **GIVEN** Anna hat „Voyager“ gewählt
+- **WHEN** sie danach „Defiant“ wählen will
+- **THEN** wird das abgelehnt
 
 #### Scenario: Niemand antwortet
 - **WHEN** die Zeit abläuft und niemand aus Blau geantwortet hat
@@ -101,7 +106,7 @@ Liegt das Team am Zug richtig, SHALL es das Stück und die eingestellten Punkte 
 - **THEN** bekommt niemand Punkte oder ein Stück
 
 ### Requirement: Ende der Runde
-Die Runde SHALL nach der eingestellten Zahl der Fragen enden oder früher, sobald eine Torte voll ist. Hatte das andere Team dann einen Zug weniger, SHALL es diesen noch bekommen.
+Die Runde SHALL nach der eingestellten Zahl der Fragen enden oder früher, sobald eine Torte voll ist. Hatte das andere Team dann einen Zug weniger, SHALL es diesen noch bekommen. Hat das gewählte Thema keine eingeschaltete Frage mehr, SHALL die Runde mit dem Punktestand bis dahin enden.
 
 #### Scenario: Rot ist zuerst fertig
 - **GIVEN** Rot hat begonnen
@@ -109,16 +114,21 @@ Die Runde SHALL nach der eingestellten Zahl der Fragen enden oder früher, sobal
 - **THEN** ist Blau noch einmal am Zug
 - **AND** danach endet die Runde
 
+#### Scenario: Thema während der Runde abgeschaltet
+- **GIVEN** der Super-Admin hat alle Fragen zu Musik abgeschaltet
+- **WHEN** Anna Musik wählt
+- **THEN** endet die Runde mit dem Punktestand bis dahin
+
 ### Requirement: Geheimhaltung
-Das System SHALL die richtige Antwort und die Wahl der anderen Spieler erst bei der Auflösung an ein Gerät senden, auch an Zuschauer und an Sprachmodelle denkender Bots. Vorher SHALL man nur sehen, wer schon geantwortet hat.
+Das System SHALL die richtige Antwort erst bei der Auflösung an ein Gerät senden, auch an Zuschauer und an Sprachmodelle denkender Bots. Was ein Spieler gewählt hat, SHALL vorher nur sein eigenes Team erfahren; alle anderen und Zuschauer SHALL nur sehen, wer schon geantwortet hat.
 
 #### Scenario: Mitlesen
 - **GIVEN** eine Frage läuft
-- **WHEN** jemand die Nachrichten an ein beliebiges Gerät mitliest
-- **THEN** findet er weder die richtige Antwort noch die Wahl eines anderen Spielers
+- **WHEN** jemand die Nachrichten an ein Gerät von Blau oder an den Fernseher mitliest
+- **THEN** findet er weder die richtige Antwort noch die Wahl eines Spielers von Rot
 
 ### Requirement: Spieler gehen
-Das System SHALL die Runde weiterspielen, wenn Spieler gehen. Geht der Wähler, SHALL der Nächste seines Teams wählen. Hat ein Team niemanden mehr, SHALL das andere dessen Züge übernehmen. Ist niemand mehr da, SHALL die Runde enden.
+Das System SHALL die Runde weiterspielen, wenn Spieler gehen. Geht der Wähler, SHALL ein anderer Spieler seines Teams wählen. Hat ein Team niemanden mehr, SHALL das andere dessen Züge übernehmen. Ist niemand mehr da, SHALL die Runde enden.
 
 #### Scenario: Die Wählerin geht
 - **GIVEN** Anna ist die Wählerin
@@ -130,6 +140,11 @@ Das System SHALL die Runde weiterspielen, wenn Spieler gehen. Geht der Wähler, 
 - **WHEN** er den Raum verlässt
 - **THEN** folgt sofort die Auflösung
 
+#### Scenario: Das ganze Team am Zug geht
+- **GIVEN** Rot ist am Zug
+- **WHEN** Anna und Ben den Raum verlassen
+- **THEN** wählt Blau ein Thema, das Blau fehlt
+
 ### Requirement: Bots
 Bots SHALL Themen wünschen, als Wähler ein Thema wählen und Fragen beantworten. Bots nach Regeln SHALL um so öfter richtig liegen, je höher ihre Stufe ist.
 
@@ -138,8 +153,13 @@ Bots SHALL Themen wünschen, als Wähler ein Thema wählen und Fragen beantworte
 - **WHEN** die Themenwahl beginnt
 - **THEN** wählt er ein Thema, das Blau fehlt
 
+#### Scenario: Denkender Bot ohne brauchbare Antwort
+- **GIVEN** das Sprachmodell eines denkenden Bots antwortet nicht oder unbrauchbar
+- **WHEN** seine Wartezeit um ist
+- **THEN** spielt er nach den Regeln
+
 ### Requirement: Sichten
-Der Fernseher und jedes Gerät eines Spielers SHALL Frage, Antworten und beide Torten zeigen, das Handy die Torten nur bei der Themenwahl und am Ende. Auf Handys ab 360 × 640 Punkten SHALL während der Runde nichts zu scrollen sein. Die Stücke SHALL nicht nur an der Farbe erkennbar sein.
+Der Fernseher SHALL Frage, Antworten und beide Torten zeigen. Die Geräte der Spieler SHALL Frage und Antworten zeigen, die Torten bei der Themenwahl und am Ende. Auf Handys ab 360 × 640 Punkten SHALL während der Runde nichts zu scrollen sein. Jede Torte SHALL ihre Stücke auch als Text für Vorleseprogramme nennen.
 
 #### Scenario: Am Tisch
 - **GIVEN** ein Fernseher zeigt den Raum

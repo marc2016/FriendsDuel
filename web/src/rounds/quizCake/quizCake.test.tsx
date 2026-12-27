@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { QuizCakeSettings, QuizCakeView, RoundAction } from '@/generated/messages'
-import { cakePaths, PIECE_COLOURS, roundCakePaths } from '@/rounds/quizCake/cakeShape'
+import { cakePaths, PIECE_COLOURS, roundCakePaths } from '@/looks/quizCake/cakeShape'
 import { ANSWERING, CHOOSING, REVEALED, VOTING } from '@/rounds/quizCake/fixtures'
 import { avatarCues, quizCake } from '@/rounds/quizCake/quizCake'
 import { QuizCakePhoneView } from '@/rounds/quizCake/QuizCakePhoneView'

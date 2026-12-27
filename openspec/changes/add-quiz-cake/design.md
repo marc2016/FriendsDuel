@@ -11,7 +11,7 @@
 7. **Das Los kommt aus dem Startwert der Runde.** Gleichstand der Themen, die Reihenfolge der Antworten und die Ersatzwahl nach Ablauf der Zeit sind damit nachvollziehbar und in Tests vorhersagbar.
 8. **Fragen werden erst beim Stellen gezogen,** weil das Thema vorher nicht feststeht. Die in dieser Runde gestellten sind ausgenommen, lange nicht gestellte kommen zuerst.
 9. **Listen statt Zuordnungen mit Anzeigenamen als Schlüssel.** Der Zustand wird als JSON gespeichert, und ein Record als Schlüssel überlebt das nicht. Wünsche und Antworten liegen deshalb als Listen im Zustand.
-10. **Geheimes bleibt auf dem Server.** Die Sicht enthält die richtige Antwort und die Wahl der anderen erst bei der Auflösung. Denkende Bots bekommen nur Frage und Antworten.
+10. **Geheimes bleibt auf dem Server.** Die Sicht enthält die richtige Antwort und die Wahl des anderen Teams erst bei der Auflösung; das eigene Team sieht seine Antworten sofort und kann sich absprechen. Denkende Bots bekommen nur Frage und Antworten.
 11. **Katalog wie bei den anderen Spielen:** Inhalt als JSON in der Tabelle, beim Lesen geprüft, Fragen einzeln abschaltbar, Nutzung getrennt gezählt, bearbeitbar unter „Inhalte“.
 12. **Torte als SVG.** Im Look Pixel aus Kästchen auf einem Raster, im Look Trickfilm mit glatten Bögen. Beide zeigen denselben Zustand.
 13. **Tests auf drei Ebenen:** Regeln und Bots gegen einen geplanten Katalog, Katalog und Neustart gegen eine echte Datenbank, die Sichten einzeln und eine ganze Frage im Browser mit Fernseher, Handy und Rechner.

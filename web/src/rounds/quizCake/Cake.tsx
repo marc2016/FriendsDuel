@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import type { QuizCakeView, Team } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import { useLook } from '@/looks/lookContext'
-import { CAKE_GRID, cakePaths, PIECE_COLOURS, roundCakePaths } from '@/rounds/quizCake/cakeShape'
+import { CAKE_GRID, cakePaths, PIECE_COLOURS, roundCakePaths } from '@/looks/quizCake/cakeShape'
 import { TEAM_NAMES } from '@/rounds/quizCake/quizCakeText'
 
 /** The cake of a team; its text names the pieces, so that colours are not the only sign. */

@@ -88,10 +88,12 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      # Without a cache the downloads can take longer than Playwright waits for the server to start.
-      - name: Download the server's libraries and compile it
-        working-directory: server
-        run: ./mvnw -B -q compile
+      # Playwright waits two minutes for the servers, which a slow download would use up.
+      - name: Fetch what the servers of the tests need
+        run: |
+          docker compose -f web/e2e/compose.db.yaml pull --quiet
+          cd server
+          ./mvnw -B -q compile spring-boot:help
 
       - name: Browser tests
         working-directory: web

@@ -117,12 +117,14 @@ function receive(message: ServerMessageUnion) {
   act(() => FakeWebSocket.latest.receive(message))
 }
 
-function lastSent() {
-  return FakeWebSocket.latest.sent.at(-1)
-}
-
 function sentOf(type: string) {
   return FakeWebSocket.latest.sent.filter((sent) => (sent as { type: string }).type === type)
+}
+
+// The search that waits for a pause in typing may be sent at any moment, also right after another
+// message. So a test never asks for the last message of all, but for the last one of its type.
+function lastSentOf(type: string) {
+  return sentOf(type).at(-1)
 }
 
 function openDesk(opened?: ContentAddress) {
@@ -176,7 +178,9 @@ describe('Contents', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Mehr anzeigen' }))
 
-    await waitFor(() => expect(lastSent()).toMatchObject({ type: 'searchContent', limit: 100 }))
+    await waitFor(() =>
+      expect(lastSentOf('searchContent')).toMatchObject({ type: 'searchContent', limit: 100 }),
+    )
   })
 
   it('searches once typing pauses, by game, pack and state', async () => {
@@ -188,7 +192,7 @@ describe('Contents', () => {
     await userEvent.selectOptions(screen.getByLabelText('Stand'), 'Ausgeschaltet')
 
     await waitFor(() =>
-      expect(lastSent()).toEqual({
+      expect(lastSentOf('searchContent')).toEqual({
         type: 'searchContent',
         text: 'Berg',
         game: 'estimationDuel',
@@ -205,7 +209,7 @@ describe('Contents', () => {
 
     await userEvent.click(screen.getByRole('switch', { name: 'Wie hoch ist die Zugspitze?' }))
 
-    expect(lastSent()).toEqual({
+    expect(lastSentOf('switchContentEntry')).toEqual({
       type: 'switchContentEntry',
       game: 'estimationDuel',
       entry: 'est-1',
@@ -217,7 +221,7 @@ describe('Contents', () => {
 
   it('corrects an entry with every kind of field and says that it is saved', async () => {
     await openZugspitze()
-    expect(lastSent()).toEqual({
+    expect(lastSentOf('openContentEntry')).toEqual({
       type: 'openContentEntry',
       game: 'estimationDuel',
       entry: 'est-1',
@@ -233,7 +237,7 @@ describe('Contents', () => {
     await userEvent.selectOptions(form.getByLabelText('Schwierigkeit'), 'schwer')
     await userEvent.click(form.getByRole('button', { name: 'Speichern' }))
 
-    expect(lastSent()).toEqual({
+    expect(lastSentOf('saveContentEntry')).toEqual({
       type: 'saveContentEntry',
       game: 'estimationDuel',
       entry: 'est-1',
@@ -261,7 +265,9 @@ describe('Contents', () => {
     fireEvent.change(screen.getByLabelText('Richtige Zahl'), { target: { value: 'viel' } })
     fireEvent.change(screen.getByLabelText('Breitengrad (freiwillig)'), { target: { value: '' } })
     await userEvent.click(screen.getByRole('button', { name: 'Speichern' }))
-    expect(lastSent()).toMatchObject({ content: { answer: 'viel', latitude: null } })
+    expect(lastSentOf('saveContentEntry')).toMatchObject({
+      content: { answer: 'viel', latitude: null },
+    })
 
     receive({ type: 'contentNotSaved', problems: ['„Richtige Zahl“ braucht eine ganze Zahl.'] })
 
@@ -295,7 +301,7 @@ describe('Contents', () => {
     await userEvent.type(screen.getByLabelText('Richtige Zahl'), '7')
     await userEvent.click(screen.getByRole('button', { name: 'Eintrag anlegen' }))
 
-    expect(lastSent()).toMatchObject({
+    expect(lastSentOf('saveContentEntry')).toMatchObject({
       type: 'saveContentEntry',
       entry: null,
       version: null,
@@ -306,7 +312,10 @@ describe('Contents', () => {
     expect(screen.getByRole('form', { name: 'Eintrag bearbeiten' })).toHaveTextContent('eigen-1')
 
     await userEvent.click(screen.getByRole('button', { name: 'Ausschalten' }))
-    expect(lastSent()).toMatchObject({ type: 'switchContentEntry', entry: 'eigen-1' })
+    expect(lastSentOf('switchContentEntry')).toMatchObject({
+      type: 'switchContentEntry',
+      entry: 'eigen-1',
+    })
   })
 
   it('starts with the entry it is opened on and sends only the letters that changed', async () => {
@@ -324,7 +333,7 @@ describe('Contents', () => {
     await userEvent.click(screen.getByRole('button', { name: '+ D' }))
     await userEvent.click(screen.getByRole('button', { name: 'Speichern' }))
 
-    expect(lastSent()).toMatchObject({
+    expect(lastSentOf('saveContentEntry')).toMatchObject({
       content: {
         letters: [
           {
@@ -342,7 +351,7 @@ describe('Contents', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Buchstabe D (0) entfernen' }))
     await userEvent.click(screen.getByRole('button', { name: 'Wort 1: Aare entfernen' }))
     await userEvent.click(screen.getByRole('button', { name: 'Speichern' }))
-    expect(lastSent()).toMatchObject({
+    expect(lastSentOf('saveContentEntry')).toMatchObject({
       content: { letters: [{ letter: 'A', entries: [{ text: 'Aller' }] }] },
     })
   })

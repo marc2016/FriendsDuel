@@ -311,7 +311,7 @@ describe('Contents', () => {
     receive({ type: 'contentSaved', entry: { ...ZUGSPITZE, entry: 'eigen-1' } })
     expect(screen.getByRole('form', { name: 'Eintrag bearbeiten' })).toHaveTextContent('eigen-1')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Ausschalten' }))
+    await userEvent.click(screen.getByRole('switch', { name: 'Eingeschaltet' }))
     expect(lastSentOf('switchContentEntry')).toMatchObject({
       type: 'switchContentEntry',
       entry: 'eigen-1',

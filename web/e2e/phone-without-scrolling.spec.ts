@@ -53,6 +53,7 @@ const GAMES = [
   'Sockenjagd',
   'Schneeballschlacht',
   'Insel-Duell',
+  'Kartengolf',
   'Ländersache',
   'Wo liegt das?',
   'Filmplakate',

@@ -3,6 +3,7 @@ import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
+import { Switch } from '@/components/ui/switch'
 import type { ContentCatalogView, ContentEntryView } from '@/generated/messages'
 import { CARD } from '@/pages/siteAdmin/card'
 import { ContentFields } from '@/pages/siteAdmin/ContentFields'
@@ -31,6 +32,7 @@ export function ContentEditor({
   const [draft, setDraft] = useState(() => draftOf(catalog.fields, entry?.content ?? {}))
   const [pack, setPack] = useState(entry?.pack ?? firstPack ?? catalog.packs[0]?.id ?? '')
   const packId = useId()
+  const enabledId = useId()
   const heading = useRef<HTMLHeadingElement>(null)
 
   // On a phone the form takes the place of the list, so the page starts at its top again.
@@ -51,11 +53,7 @@ export function ContentEditor({
         <h3 ref={heading} tabIndex={-1} className="font-display text-xl break-words outline-none">
           {catalog.name}: {entry ? 'Eintrag bearbeiten' : 'Neuer Eintrag'}
         </h3>
-        {entry && (
-          <p className="text-sm text-muted-foreground">
-            {entry.entry} · {entry.enabled ? 'An' : 'Aus'}
-          </p>
-        )}
+        {entry && <p className="text-sm text-muted-foreground">{entry.entry}</p>}
       </div>
       {entry && entry.problems.length > 0 && (
         <p className="border border-gold p-3 text-sm">
@@ -88,19 +86,20 @@ export function ContentEditor({
         }}
       />
       {problems.length > 0 && <Problem>{problems.join(' ')}</Problem>}
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <Button type="submit" disabled={!connected}>
           {entry ? 'Speichern' : 'Eintrag anlegen'}
         </Button>
         {entry && (
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={!connected}
-            onClick={() => onSwitch(!entry.enabled)}
-          >
-            {entry.enabled ? 'Ausschalten' : 'Einschalten'}
-          </Button>
+          <div className="flex items-center gap-3">
+            <Switch
+              id={enabledId}
+              checked={entry.enabled}
+              disabled={!connected}
+              onSwitch={onSwitch}
+            />
+            <Label htmlFor={enabledId}>Eingeschaltet</Label>
+          </div>
         )}
       </div>
     </form>

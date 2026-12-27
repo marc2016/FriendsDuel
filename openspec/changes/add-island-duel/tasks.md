@@ -14,7 +14,7 @@
 ## 3. Der Raum-Admin findet das Spiel und stellt es ein
 
 - [x] 3.1 Cover, Icon, Kurzbeschreibung, Beispiel, Einstellungen und Klänge. Prüfbar an `islandDuel.test.tsx` und den Tests für Cover, Icons und Beispiele.
-- [ ] 3.2 Der Moderator sagt den Namen des Spiels an. Dafür fehlt die Aufnahme `game-islandDuel.mp3`.
+- [ ] 3.2 Der Moderator sagt den Namen des Spiels an. Dafür fehlt die Aufnahme `game-islandDuel.mp3`. Bis dahin steht sie in Issue #410 und im Test als offen.
 
 ## 4. Das Spiel macht auf echten Geräten Spaß
 

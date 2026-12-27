@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
+import { Switch } from '@/components/ui/switch'
 import { addressKey, type ContentAddress, type ContentDesk } from '@/connection/useContentDesk'
 import type { ContentCatalogView, ContentState, ContentSummaryView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
@@ -326,16 +327,12 @@ function Found({
             .join(' · ')}
         </span>
       </button>
-      <Button
-        role="switch"
-        aria-checked={found.enabled}
+      <Switch
         aria-labelledby={titleId}
-        variant="secondary"
+        checked={found.enabled}
         disabled={!connected}
-        onClick={() => onSwitch(!found.enabled)}
-      >
-        {found.enabled ? 'An' : 'Aus'}
-      </Button>
+        onSwitch={onSwitch}
+      />
     </li>
   )
 }

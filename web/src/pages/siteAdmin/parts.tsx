@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 import { CARD } from '@/pages/siteAdmin/card'
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -44,25 +45,16 @@ export function SwitchCard({
   onSwitch: (on: boolean) => void
   children?: ReactNode
 }) {
-  const titleId = useId()
+  const id = useId()
   return (
     <div className={`flex items-center justify-between gap-4 ${CARD}`}>
       <div className="flex min-w-0 flex-col gap-1">
-        <p id={titleId} className="font-semibold">
+        <label htmlFor={id} className="font-semibold">
           {title}
-        </p>
+        </label>
         {children && <p className="text-sm text-muted-foreground">{children}</p>}
       </div>
-      <Button
-        role="switch"
-        aria-checked={on}
-        aria-labelledby={titleId}
-        variant="secondary"
-        disabled={disabled}
-        onClick={() => onSwitch(!on)}
-      >
-        {on ? 'An' : 'Aus'}
-      </Button>
+      <Switch id={id} checked={on} disabled={disabled} onSwitch={onSwitch} />
     </div>
   )
 }

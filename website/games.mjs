@@ -117,6 +117,11 @@ export const GAMES = [
     "Geflügelte Socken mit Wäscheklammern einfangen, am besten gleich als Paar.",
   ],
   [
+    "islandDuel",
+    "Insel-Duell",
+    "Zwei Teams besiedeln eine Insel. Würfeln, Rohstoffe sammeln, Wege, Dörfer und Burgen bauen.",
+  ],
+  [
     "snowballFight",
     "Schneeballschlacht",
     "Zwei Teams, drei Schneebälle und echte Wurfbahnen. Große Bälle wirken stärker, zerfallen aber leichter.",

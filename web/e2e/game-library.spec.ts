@@ -63,13 +63,13 @@ test('a visitor finds games by level and name, also after a look at one of them'
 
   await anna.goto('/spiele')
   await anna.getByRole('button', { name: 'Experte' }).click()
-  await expect(cards).toHaveCount(1)
-  await expect(cards).toContainText('Turmverteidigung')
+  await expect(cards).toHaveCount(2)
+  await expect(cards.filter({ hasText: 'Insel-Duell' })).toBeVisible()
 
-  await cards.getByRole('link').click()
+  await cards.filter({ hasText: 'Turmverteidigung' }).getByRole('link').click()
   await expect(anna.getByRole('region', { name: 'Über das Spiel' })).toContainText('Experte')
   await anna.getByRole('link', { name: 'Alle Spiele' }).click()
-  await expect(cards).toHaveCount(1)
+  await expect(cards).toHaveCount(2)
 
   await anna.getByRole('button', { name: 'Alle', exact: true }).click()
   await anna.getByRole('searchbox', { name: 'Spiel suchen' }).fill('schatz')

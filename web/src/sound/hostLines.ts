@@ -31,6 +31,7 @@ export const SPOKEN_GAMES: Record<string, string> = {
   estimationDuel: 'Schätzduell',
   hideAndSeek: 'Versteckspiel',
   hotPotato: 'Heiße Kartoffel',
+  islandDuel: 'Insel-Duell',
   majorityGame: 'Mehrheit gewinnt',
   mapPin: 'Wo liegt das?',
   museumNight: 'Nacht im Museum',

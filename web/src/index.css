@@ -2542,6 +2542,26 @@
     font-size: 1.25rem;
   }
 
+  /* A title that needs the whole width has the number of the round below it. */
+  .own-studio .studio-wall-head[data-long-title] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+
+  .own-studio .studio-wall-head[data-long-title] .studio-wall-title {
+    font-size: 1.125rem;
+    letter-spacing: 0;
+  }
+
+  .own-studio .studio-wall-head[data-long-title] .studio-wall-round {
+    grid-area: 2 / 1;
+    font-size: 0.875rem;
+  }
+
+  .own-studio .studio-wall-head[data-long-title] .studio-wall-counts {
+    grid-area: 1 / 2 / span 2;
+  }
+
   .own-studio .studio-wall-number:not(:last-child) {
     @apply sr-only;
   }

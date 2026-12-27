@@ -32,6 +32,7 @@ import { tapRace } from '@/rounds/tapRace/tapRace'
 import { pixelSnakes } from '@/rounds/pixelSnakes/pixelSnakes'
 import { hideAndSeek } from '@/rounds/hideAndSeek/hideAndSeek'
 import { alienAlarm } from '@/rounds/alienAlarm/alienAlarm'
+import { snowballFight } from '@/rounds/snowballFight/snowballFight'
 import { sockHunt } from '@/rounds/sockHunt/sockHunt'
 import { sameWavelength } from '@/rounds/sameWavelength/sameWavelength'
 import { pixelRace } from '@/rounds/pixelRace/pixelRace'
@@ -216,6 +217,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   hideAndSeek,
   alienAlarm,
   sockHunt,
+  snowballFight,
   sameWavelength,
   confettiBomb,
   pixelRace,

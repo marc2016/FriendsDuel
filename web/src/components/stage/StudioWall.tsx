@@ -15,13 +15,21 @@ type StudioWallProps = {
   children: ReactNode
 }
 
+/** A word this long leaves no room beside it in the head on a phone. */
+const LONG_WORD = 17
+
 /** The LED wall of the studio: a frame with bulbs, a head with round and game, and the game itself. */
 export function StudioWall({ round, roundTypes, progress, corner, children }: StudioWallProps) {
   const roundType = roundTypeOf(roundTypes, round.roundType)
+  const longTitle = roundType?.name.split(' ').some((word) => word.length >= LONG_WORD)
   return (
     <div data-testid="studio-wall" className="studio-wall">
       {/* The band announcing the round lies over this head alone, which is tall enough for it. */}
-      <header data-testid="round-head" className="studio-wall-head">
+      <header
+        data-testid="round-head"
+        className="studio-wall-head"
+        data-long-title={longTitle || undefined}
+      >
         <p className="studio-wall-round">
           <span className="studio-wall-number">
             Runde {round.number} von {round.count}

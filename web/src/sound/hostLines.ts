@@ -41,6 +41,7 @@ export const SPOKEN_GAMES: Record<string, string> = {
   posterRound: 'Filmplakate',
   reactionRound: 'Reaktionsrunde',
   sameWavelength: 'Gleiche Welle',
+  snowballFight: 'Schneeballschlacht',
   sockHunt: 'Sockenjagd',
   stackingTower: 'Stapelturm',
   surveyBoard: 'Umfragebrett',

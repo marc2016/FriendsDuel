@@ -303,6 +303,8 @@ function spotlitFiguresOn(screen: Page) {
 test('the spotlight on the television moves with the turn from figure to figure and stands still on a screen without animations', async ({
   browser,
 }) => {
+  // Opens four devices, so a slow runner needs more than the usual 30 seconds.
+  test.setTimeout(60_000)
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()

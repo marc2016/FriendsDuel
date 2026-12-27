@@ -109,7 +109,7 @@ record IslandDuel(
   boolean isDecided() {
     return round >= settings.rounds()
         || Arrays.stream(Team.values())
-            .anyMatch(team -> island.pointsOf(team) >= settings.target());
+            .anyMatch(team -> island.pointsOf(team) >= settings.pointsToWin());
   }
 
   IslandDuel in(IslandDuelPhase next) {

@@ -91,7 +91,7 @@ public record IslandDuelView(
         nameOf(duel.phase()),
         duel.round(),
         duel.settings().rounds(),
-        duel.settings().target(),
+        duel.settings().pointsToWin(),
         island.fields(),
         island.houses(),
         island.roads(),

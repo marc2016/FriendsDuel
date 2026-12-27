@@ -6,17 +6,17 @@ import de.friendsduel.room.RejectionException;
  * The settings of one island duel entry.
  *
  * @param rounds after so many rounds the duel is over at the latest
- * @param target the victory points with which a team wins earlier
+ * @param pointsToWin the victory points with which a team wins earlier
  * @param secondsToBuild how long the teams build in each round
  * @param points for the team that wins, for both when it is a draw
  */
-public record IslandDuelSettings(int rounds, int target, int secondsToBuild, int points) {
+public record IslandDuelSettings(int rounds, int pointsToWin, int secondsToBuild, int points) {
 
   public IslandDuelSettings {
     if (rounds < 4 || rounds > 25) {
       throw new RejectionException("Es müssen zwischen 4 und 25 Runden sein.");
     }
-    if (target < 5 || target > 20) {
+    if (pointsToWin < 5 || pointsToWin > 20) {
       throw new RejectionException("Das Ziel muss zwischen 5 und 20 Siegpunkten liegen.");
     }
     if (secondsToBuild < 15 || secondsToBuild > 120) {

@@ -209,7 +209,7 @@ describe('the picture', () => {
 
 describe('the show', () => {
   it('sums up the settings', () => {
-    expect(summary({ rounds: 12, target: 8, secondsToBuild: 40, points: 20 })).toBe(
+    expect(summary({ rounds: 12, pointsToWin: 8, secondsToBuild: 40, points: 20 })).toBe(
       '12 Runden · bis 8 Siegpunkte · 40 s · 20 Punkte',
     )
   })

@@ -3,7 +3,7 @@ import type { IslandDuelSettings } from '@/generated/messages'
 import type { SettingsFieldsProps } from '@/rounds/roundTypes'
 
 export function IslandDuelSettingsFields({ settings, onChange, idPrefix }: SettingsFieldsProps) {
-  const { rounds, target, secondsToBuild, points } = settings as IslandDuelSettings
+  const { rounds, pointsToWin, secondsToBuild, points } = settings as IslandDuelSettings
   return (
     <SettingsGroups>
       <NumberSetting
@@ -15,12 +15,12 @@ export function IslandDuelSettingsFields({ settings, onChange, idPrefix }: Setti
         onChange={(value) => onChange({ ...settings, rounds: value })}
       />
       <NumberSetting
-        id={`${idPrefix}-target`}
+        id={`${idPrefix}-pointsToWin`}
         label="Siegpunkte zum Gewinnen"
         min={5}
         max={20}
-        value={target}
-        onChange={(value) => onChange({ ...settings, target: value })}
+        value={pointsToWin}
+        onChange={(value) => onChange({ ...settings, pointsToWin: value })}
       />
       <NumberSetting
         id={`${idPrefix}-seconds-to-build`}

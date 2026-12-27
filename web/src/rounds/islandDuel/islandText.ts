@@ -40,8 +40,8 @@ export function pointsText(points: number) {
   return points === 1 ? '1 Punkt' : `${points} Punkte`
 }
 
-export function summary({ rounds, target, secondsToBuild, points }: IslandDuelSettings) {
-  return `${rounds} Runden · bis ${target} Siegpunkte · ${secondsToBuild} s · ${pointsText(points)}`
+export function summary({ rounds, pointsToWin, secondsToBuild, points }: IslandDuelSettings) {
+  return `${rounds} Runden · bis ${pointsToWin} Siegpunkte · ${secondsToBuild} s · ${pointsText(points)}`
 }
 
 export function priceOf({ prices }: IslandDuelView, building: IslandBuilding) {

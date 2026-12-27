@@ -4873,6 +4873,18 @@ button:is(.vote-choice, .vote-back):focus-visible {
       align-items: start;
     }
 
+    /* The card of Tabu needs the room: its forbidden words share lines, and beside it stay the
+       done card from just now and the two latest hints, in the last step only one. */
+    .in-a-row-on-tight-phones {
+      flex-flow: row wrap;
+      justify-content: center;
+    }
+
+    .last-on-tight-phones > li:not(:last-child),
+    .few-on-tight-phones > li:not(:nth-last-child(-n + 2)) {
+      display: none;
+    }
+
     /* Half as wide, a step of a chain has its name above the drawing. */
     .chain-drawing {
       flex-direction: column;
@@ -4924,6 +4936,10 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
   .own-game[data-fit='8'] [aria-label='Runde'] {
     zoom: 0.68;
+  }
+
+  .own-game[data-fit='8'] .few-on-tight-phones > li:not(:last-child) {
+    display: none;
   }
 
   .phone-invitation {

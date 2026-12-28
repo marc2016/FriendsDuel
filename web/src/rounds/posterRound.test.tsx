@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
-import { ADMIN_CHOOSES, ignoredSettingsControls } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ignoredSettingsControls } from '@/test/rooms'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type {
@@ -542,6 +542,8 @@ describe('posterRound', () => {
           preview: 'SHOWN' as const,
           advance: 'AUTOMATIC' as const,
           choice: ADMIN_CHOOSES,
+          ratings: NOT_RATED,
+          rating: null,
           vote: null,
           match: null,
           roundTypes: [

@@ -11,6 +11,7 @@ import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMo
 import { MatchPage } from '@/pages/MatchPage'
 import {
   ADMIN_CHOOSES,
+  NOT_RATED,
   ANY_AVATAR,
   ignoredInterventions,
   ignoredSettingsControls,
@@ -124,6 +125,8 @@ function renderMatchSeenBy(
     preview: 'SHOWN' as const,
     advance: 'AUTOMATIC' as const,
     choice: ADMIN_CHOOSES,
+    ratings: NOT_RATED,
+    rating: null,
     vote: null,
     playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1, hidden: false }],
     roundTypes: [],

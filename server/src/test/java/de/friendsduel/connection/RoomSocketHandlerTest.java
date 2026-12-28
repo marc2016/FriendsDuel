@@ -32,6 +32,7 @@ import de.friendsduel.siteadmin.AdminLog;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.stats.Evenings;
+import de.friendsduel.stats.Ratings;
 import de.friendsduel.stats.Usage;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -114,6 +115,7 @@ class RoomSocketHandlerTest {
           mock(RoomAiKeySettings.class),
           mock(AdminLog.class),
           mock(Usage.class),
+          mock(Ratings.class),
           mock(ServerStatus.class),
           mock(ReportDesk.class),
           mock(ContentDesk.class),
@@ -580,6 +582,7 @@ class RoomSocketHandlerTest {
         mock(RoomAiKeySettings.class),
         mock(AdminLog.class),
         mock(Usage.class),
+        mock(Ratings.class),
         mock(ServerStatus.class),
         mock(ReportDesk.class),
         mock(ContentDesk.class),

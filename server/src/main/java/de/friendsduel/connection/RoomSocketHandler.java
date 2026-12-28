@@ -38,6 +38,7 @@ import de.friendsduel.protocol.OpenQuickGame;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
 import de.friendsduel.protocol.PauseRoom;
+import de.friendsduel.protocol.RateGame;
 import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemoveAiKey;
@@ -75,6 +76,7 @@ import de.friendsduel.protocol.SetGameChoice;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
+import de.friendsduel.protocol.SetRatingSettings;
 import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.SetShowAdvance;
 import de.friendsduel.protocol.SetSuperAdmin;
@@ -136,6 +138,8 @@ import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.siteadmin.SiteSettingsChanged;
 import de.friendsduel.stats.Evenings;
+import de.friendsduel.stats.GameScore;
+import de.friendsduel.stats.Ratings;
 import de.friendsduel.stats.Usage;
 import java.time.Clock;
 import java.time.Duration;
@@ -195,6 +199,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final RoomAiKeySettings aiKeySettings;
   private final AdminLog adminLog;
   private final Usage usage;
+  private final Ratings ratings;
   private final ServerStatus serverStatus;
   private final ReportDesk reportDesk;
   private final ContentDesk contentDesk;
@@ -226,6 +231,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       RoomAiKeySettings aiKeySettings,
       AdminLog adminLog,
       Usage usage,
+      Ratings ratings,
       ServerStatus serverStatus,
       ReportDesk reportDesk,
       ContentDesk contentDesk,
@@ -256,6 +262,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.aiKeySettings = aiKeySettings;
     this.adminLog = adminLog;
     this.usage = usage;
+    this.ratings = ratings;
     this.serverStatus = serverStatus;
     this.reportDesk = reportDesk;
     this.contentDesk = contentDesk;
@@ -548,6 +555,17 @@ class RoomSocketHandler extends TextWebSocketHandler {
               session,
               (room, requester) ->
                   room.withGameChoiceSetBy(requester, requireValue(setGameChoice.choice())));
+      case SetRatingSettings setRatingSettings ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withRatingSettingsSetBy(
+                      requester, requireValue(setRatingSettings.ratings())));
+      case RateGame rateGame ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withGameRatedBy(requester, rateGame.stars(), clock.instant(), roundTypes));
       case CastVotes castVotes ->
           changeRoomOf(
               session,
@@ -1126,6 +1144,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   private void replyWithSiteSettings(WebSocketSession session) {
+    Map<String, GameScore> scores = ratings.scoresByGame();
     participants.reply(
         session,
         new SiteSettingsView(
@@ -1138,12 +1157,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
             siteSettings.thinkingBotsEnabled(),
             siteSettings.maintenance(),
             roundTypes.available().stream()
-                .map(game ->
-                    new SiteGameView(
-                        game.id(),
-                        game.name(),
-                        !siteSettings.isSwitchedOff(game.id()),
-                        game.offered() ? null : game.notOfferedReason()))
+                .map(game -> {
+                  GameScore score = scores.get(game.id());
+                  return new SiteGameView(
+                      game.id(),
+                      game.name(),
+                      !siteSettings.isSwitchedOff(game.id()),
+                      game.offered() ? null : game.notOfferedReason(),
+                      score == null ? null : score.average(),
+                      score == null ? 0 : score.ratings());
+                })
                 .toList()));
   }
 
@@ -1287,6 +1310,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
         room ->
             room.withVotedEveningStartedIfDue(
                 clock.instant(), ThreadLocalRandom.current().nextLong(), roundTypes, introEnabled));
+    scheduleRoundChangeIfNew(
+        before.ratingEndsAt(),
+        changed.room().ratingEndsAt(),
+        changed.room().code(),
+        room -> room.withRatingClosedIfDue(clock.instant(), roundTypes));
     scheduleViewIfNew(before.leadLandsAt(), changed.room().leadLandsAt(), changed.room().code());
     scheduleBotTurns(changed.room());
     return new RoomChange(

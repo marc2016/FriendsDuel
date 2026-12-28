@@ -9,19 +9,33 @@ import {
   type SettingsFieldsProps,
 } from '@/rounds/roundTypes'
 import type { PlaylistControls } from './PlaylistSection'
+import { RatingSetting, type RatingControls } from './RatingSetting'
 
 type GamesSectionProps = {
   room: RoomView
-  controls: Pick<PlaylistControls, 'onSetPlaylistEntrySettings'>
+  controls: Pick<PlaylistControls, 'onSetPlaylistEntrySettings'> & RatingControls
   round: number
   onShowRound: (position: number) => void
+}
+
+/** What applies to every game, then the settings of the rounds. */
+export function GamesSection(props: GamesSectionProps) {
+  return (
+    <div className="flex flex-col gap-4">
+      <RatingSetting
+        ratings={props.room.ratings}
+        onSetRatingSettings={props.controls.onSetRatingSettings}
+      />
+      <RoundsSettings {...props} />
+    </div>
+  )
 }
 
 /**
  * The settings of every round of the playlist, one round at a time: the rounds as numbered chips,
  * then the chosen round with its name, what it is about and its settings in groups.
  */
-export function GamesSection({ room, controls, round, onShowRound }: GamesSectionProps) {
+function RoundsSettings({ room, controls, round, onShowRound }: GamesSectionProps) {
   const entries = room.playlist
   if (entries.length === 0) {
     return (

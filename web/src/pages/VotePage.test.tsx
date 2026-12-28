@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { GameChoice, PlayerView, RoomView, VoteView } from '@/generated/messages'
 import { SpectatorPage } from '@/pages/SpectatorPage'
-import { ADMIN_CHOOSES, ANY_AVATAR, seenBy } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ANY_AVATAR, seenBy } from '@/test/rooms'
 import { VotePage } from './VotePage'
 
 function player(nickname: string, changes: Partial<PlayerView> = {}): PlayerView {
@@ -49,6 +49,8 @@ function roomWith(vote: Partial<VoteView> = {}, choice: Partial<GameChoice> = {}
     preview: 'SHOWN',
     advance: 'MANUAL',
     choice: { ...ADMIN_CHOOSES, chooser: 'PLAYERS', ...choice },
+    ratings: NOT_RATED,
+    rating: null,
     vote: { ...OPEN, ...vote },
     match: null,
     playlist: [],

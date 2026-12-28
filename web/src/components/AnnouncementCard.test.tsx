@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import type { PlayerView, RoomView } from '@/generated/messages'
-import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ANY_AVATAR } from '@/test/rooms'
 import { AnnouncementCard, announcedIn } from './AnnouncementCard'
 
 const player = (nickname: string, changes: Partial<PlayerView> = {}): PlayerView => ({
@@ -34,6 +34,8 @@ const room: RoomView = {
   preview: 'SHOWN',
   advance: 'AUTOMATIC',
   choice: ADMIN_CHOOSES,
+  ratings: NOT_RATED,
+  rating: null,
   vote: null,
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   roundTypes: [],

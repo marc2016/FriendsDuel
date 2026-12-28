@@ -1,5 +1,5 @@
 import type { MatchView, RoomView, RoundView } from '@/generated/messages'
-import { ADMIN_CHOOSES } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED } from '@/test/rooms'
 
 /** A room in the middle of a round without a round type of its own. */
 export function roomInRound(
@@ -18,6 +18,8 @@ export function roomInRound(
     preview: 'SHOWN' as const,
     advance: 'AUTOMATIC' as const,
     choice: ADMIN_CHOOSES,
+    ratings: NOT_RATED,
+    rating: null,
     vote: null,
     playlist: [],
     roundTypes: [],

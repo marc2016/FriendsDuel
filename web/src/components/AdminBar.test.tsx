@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ADMIN_CHOOSES, ANY_AVATAR, ignoredInterventions } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ANY_AVATAR, ignoredInterventions } from '@/test/rooms'
 import { AdminBar } from './AdminBar'
 import { onLargeScreen } from '@/test/largeScreen'
 import { inMenu } from '@/test/phoneMenu'
@@ -19,6 +19,8 @@ const roomInRound: RoomView = {
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
   choice: ADMIN_CHOOSES,
+  ratings: NOT_RATED,
+  rating: null,
   vote: null,
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   roundTypes: [

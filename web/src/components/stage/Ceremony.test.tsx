@@ -4,7 +4,7 @@ import type { PlayerView, RoomView, Team } from '@/generated/messages'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import type { LookId } from '@/looks/looks'
 import { prefersStillness } from '@/looks/studioRoom/stillness'
-import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ANY_AVATAR } from '@/test/rooms'
 import { Ceremony } from './Ceremony'
 
 vi.mock('@/looks/studioRoom/stillness', () => ({ prefersStillness: vi.fn(() => false) }))
@@ -31,6 +31,8 @@ function resultFor(winner: Team | null, reds = ['Anna', 'Ben', 'Eva']): RoomView
     preview: 'SHOWN',
     advance: 'AUTOMATIC',
     choice: ADMIN_CHOOSES,
+    ratings: NOT_RATED,
+    rating: null,
     vote: null,
     playlist: [],
     roundTypes: [],

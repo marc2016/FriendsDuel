@@ -1,4 +1,4 @@
-import { ADMIN_CHOOSES } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED } from '@/test/rooms'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import type { RoomView } from '@/generated/messages'
 import { GamesSection, SAVE_DELAY_MS } from './GamesSection'
@@ -31,6 +31,8 @@ const lobby: RoomView = {
   preview: 'SHOWN',
   advance: 'AUTOMATIC',
   choice: ADMIN_CHOOSES,
+  ratings: NOT_RATED,
+  rating: null,
   vote: null,
   match: null,
   roundTypes: [TEST_ROUND],
@@ -50,7 +52,7 @@ function renderSection(room: RoomView = lobby, round = 0) {
   const view = render(
     <GamesSection
       room={room}
-      controls={{ onSetPlaylistEntrySettings: onSave }}
+      controls={{ onSetPlaylistEntrySettings: onSave, onSetRatingSettings: vi.fn() }}
       round={round}
       onShowRound={onShowRound}
     />,
@@ -119,7 +121,7 @@ describe('GamesSection', () => {
     view.rerender(
       <GamesSection
         room={changed}
-        controls={{ onSetPlaylistEntrySettings: vi.fn() }}
+        controls={{ onSetPlaylistEntrySettings: vi.fn(), onSetRatingSettings: vi.fn() }}
         round={0}
         onShowRound={vi.fn()}
       />,

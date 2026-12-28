@@ -137,6 +137,8 @@ const ESTIMATION: SiteGameView = {
   name: 'Schätzduell',
   switchedOn: true,
   obstacle: null,
+  averageRating: null,
+  ratings: 0,
 }
 
 const NO_KEY_AND_TEST_ROUND_OFF: SiteSettingsView = {
@@ -1355,8 +1357,17 @@ describe('SiteAdminPage', () => {
             name: 'Filmplakate',
             switchedOn: true,
             obstacle: 'Es fehlt der Schlüssel.',
+            averageRating: null,
+            ratings: 0,
           },
-          { id: 'musicQuiz', name: 'Musikquiz', switchedOn: true, obstacle: null },
+          {
+            id: 'musicQuiz',
+            name: 'Musikquiz',
+            switchedOn: true,
+            obstacle: null,
+            averageRating: null,
+            ratings: 0,
+          },
         ],
       },
     })
@@ -1366,6 +1377,26 @@ describe('SiteAdminPage', () => {
     expect(screen.getByText('Wird nicht angeboten: Es fehlt der Schlüssel.')).toBeInTheDocument()
     await user.click(screen.getByRole('switch', { name: 'Schätzduell' }))
     expect(onSwitchGame).toHaveBeenCalledExactlyOnceWith('estimation', false)
+  })
+
+  it('shows how the players rated each game, on average', () => {
+    renderSignedIn({
+      siteSettings: {
+        ...NO_KEY_AND_TEST_ROUND_OFF,
+        games: [
+          { ...ESTIMATION, averageRating: 4.25, ratings: 12 },
+          { ...ESTIMATION, id: 'taboo', name: 'Tabu', averageRating: 5, ratings: 1 },
+          { ...ESTIMATION, id: 'musicQuiz', name: 'Musikquiz' },
+        ],
+      },
+    })
+    openArea('Spiele')
+
+    expect(screen.getByText('4,3 von 5').parentElement).toHaveTextContent(
+      '4,3 von 5 (12 Bewertungen)',
+    )
+    expect(screen.getByText('5,0 von 5').parentElement).toHaveTextContent('5,0 von 5 (1 Bewertung)')
+    expect(screen.getByText('Noch keine Bewertung')).toBeInTheDocument()
   })
 
   it('switches the maintenance mode, which every other area then points to', async () => {

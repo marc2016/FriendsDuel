@@ -44,7 +44,9 @@ public record Room(
     EveningPreview preview,
     ShowAdvance advance,
     GameChoice choice,
-    @Nullable GameVote vote) {
+    @Nullable GameVote vote,
+    RatingSettings ratings,
+    @Nullable GameRating rating) {
 
   private static final int MIN_PLAYERS = 2;
   public static final int MAX_PLAYERS = 12;
@@ -105,6 +107,10 @@ public record Room(
     if (choice == null) {
       choice = GameChoice.DEFAULT;
     }
+    // Rooms saved before the players could rate the games do not ask them to.
+    if (ratings == null) {
+      ratings = RatingSettings.DEFAULT;
+    }
     if (match != null) {
       match = match.withOrderIfMissing(playlist.size());
     }
@@ -135,6 +141,8 @@ public record Room(
         EveningPreview.SHOWN,
         ShowAdvance.AUTOMATIC,
         GameChoice.DEFAULT,
+        null,
+        RatingSettings.DEFAULT,
         null);
   }
 
@@ -154,7 +162,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   Room withLastActivityAt(Instant moment) {
@@ -173,7 +183,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -274,7 +286,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   public Room withLookSetBy(Nickname requester, RoomLook changedLook) {
@@ -294,7 +308,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -324,7 +340,8 @@ public record Room(
         withPlayerChanged(nickname, player -> player.withConnected(false))
             .withPauseIfATeamIsMissing(now)
             .withAbandonmentNoted(now)
-            .withVoteClosedIfEveryoneIsDone(now);
+            .withVoteClosedIfEveryoneIsDone(now)
+            .withRatingClosedIfEveryoneIsDone(now);
     return isAdmin(nickname)
         ? withPlayerAway.withAdminHandoverAt(now.plus(ADMIN_ABSENCE_LIMIT))
         : withPlayerAway;
@@ -409,6 +426,7 @@ public record Room(
             .withRunningEveningChanged(evening -> evening.withoutPlayer(removed))
             .withPauseIfATeamIsMissing(now)
             .withVoteClosedIfEveryoneIsDone(now)
+            .withRatingClosedIfEveryoneIsDone(now)
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
     RoomChange afterwards =
         isAtTurn(removed) && told.room().mayActInTheRound(removed)
@@ -447,6 +465,7 @@ public record Room(
   Room restartedAt(Instant stopped, Instant now) {
     Room restarted =
         withoutRunningVote()
+            .withoutRatingOfTheLastGame()
             .withPauseOfARunningEveningAt(stopped)
             .withAdminHandoverPostponedBy(Duration.between(stopped, now));
     for (Player player : players) {
@@ -501,7 +520,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   public Room withEveningPreviewSetBy(Nickname requester, EveningPreview changed) {
@@ -522,7 +543,9 @@ public record Room(
         changed,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   /** The room as opened, with how the show goes on as the server sets it for new rooms. */
@@ -542,7 +565,9 @@ public record Room(
         preview,
         changed,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   /**
@@ -656,7 +681,9 @@ public record Room(
         preview,
         advance,
         changed,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   /** Whether the room admin starting the evening first opens the vote for its games. */
@@ -749,6 +776,12 @@ public record Room(
     return phase() == RoomPhase.VOTE ? withVote(null) : this;
   }
 
+  // After the last game nothing waits for the rating. Between games it ends once the evening goes
+  // on.
+  private Room withoutRatingOfTheLastGame() {
+    return phase() == RoomPhase.RESULT ? withRating(ratings, null) : this;
+  }
+
   private void requireVote() {
     if (phase() != RoomPhase.VOTE) {
       throw new RejectionException("Gerade läuft keine Abstimmung.");
@@ -777,7 +810,104 @@ public record Room(
         preview,
         advance,
         choice,
-        changed);
+        changed,
+        ratings,
+        rating);
+  }
+
+  // ---- The rating of a game by its players, right after it.
+
+  /** The room admin may change it at any time; it applies from the end of the next game on. */
+  public Room withRatingSettingsSetBy(Nickname requester, RatingSettings changed) {
+    requireAdmin(requester);
+    changed.check();
+    return withRating(changed, rating);
+  }
+
+  /** Whether the players can rate the game that is just over. */
+  public boolean isRatingOpen() {
+    return rating != null && !rating.closed();
+  }
+
+  /** Whether this player can still rate the game; whoever did not play it cannot. */
+  public boolean mayRate(Nickname player) {
+    return isRatingOpen()
+        && !isPaused()
+        && match.takesPartInTheRound(player)
+        && !rating.hasAnswerOf(player);
+  }
+
+  /** When the time to rate the game is up; empty while the evening is paused. */
+  public Optional<Instant> ratingEndsAt() {
+    return isRatingOpen() && !isPaused() ? Optional.of(rating.endsAt()) : Optional.empty();
+  }
+
+  /** Without stars the player does not want to rate the game. */
+  public Room withGameRatedBy(
+      Nickname player, @Nullable Integer stars, Instant now, RoundStarter roundStarter) {
+    if (!mayRate(player)) {
+      throw new RejectionException("Gerade kannst du kein Spiel bewerten.");
+    }
+    return withRating(ratings, rating.withAnswer(player, stars))
+        .withRatingClosedIfEveryoneIsDone(now)
+        .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
+  }
+
+  public RoomChange withRatingClosedIfDue(Instant now, RoundStarter roundStarter) {
+    return RoomChange.withoutEffects(
+        ratingEndsAt().filter(end -> !now.isBefore(end)).isPresent()
+            ? withRatingClosed(now).withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter)
+            : this);
+  }
+
+  // Asks only if the game was played to its end by someone who is still there.
+  private Room withRatingOpenedAfter(PlaylistEntry entry, Instant now) {
+    if (!ratings.asked() || !match.isOver()) {
+      return this;
+    }
+    Room asking = withRating(ratings, GameRating.openedAt(now, entry.roundType(), ratings));
+    return asking.raters().findAny().isPresent() ? asking : this;
+  }
+
+  // Bots and players who are away hold nobody up.
+  private Room withRatingClosedIfEveryoneIsDone(Instant now) {
+    return isRatingOpen()
+            && !isPaused()
+            && raters().allMatch(player -> rating.hasAnswerOf(player.nickname()))
+        ? withRatingClosed(now)
+        : this;
+  }
+
+  private Stream<Player> raters() {
+    return players.stream()
+        .filter(Room::isConnectedHuman)
+        .filter(player -> match.takesPartInTheRound(player.nickname()));
+  }
+
+  // The wheel or the reveal of the next game waited for the players to rate this one.
+  private Room withRatingClosed(Instant now) {
+    return withRating(ratings, rating.closedNow()).withLeadOnceTheRoundIsOver(now);
+  }
+
+  private Room withRating(RatingSettings changedSettings, @Nullable GameRating changedRating) {
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        look,
+        order,
+        preview,
+        advance,
+        choice,
+        vote,
+        changedSettings,
+        changedRating);
   }
 
   // ---- The lead before a round: the wheel spins, then the next game is revealed.
@@ -788,6 +918,10 @@ public record Room(
 
   private Match withLeadIfNeeded(Match started, Instant now) {
     return hasLeads() ? started.pausedAt(now, PauseCause.LEAD) : started;
+  }
+
+  private boolean leadWaitsForTheRating() {
+    return hasLeads() && isRatingOpen();
   }
 
   public boolean isInLead() {
@@ -852,6 +986,7 @@ public record Room(
   public boolean upcomingIsRevealed(Instant now) {
     return phase() == RoomPhase.ROUND_BREAK
         && !isInIntro()
+        && !leadWaitsForTheRating()
         && leadLandsAt().filter(lands -> now.isBefore(lands)).isEmpty();
   }
 
@@ -1048,7 +1183,10 @@ public record Room(
   }
 
   public Room withNextRoundIfEveryConnectedPlayerIsReady(Instant now, RoundStarter roundStarter) {
-    return phase() == RoomPhase.ROUND_BREAK && !isPaused() && everyConnectedPlayerIsReady()
+    return phase() == RoomPhase.ROUND_BREAK
+            && !isPaused()
+            && !isRatingOpen()
+            && everyConnectedPlayerIsReady()
         ? withNextRound(now, roundStarter)
         : this;
   }
@@ -1057,7 +1195,7 @@ public record Room(
     requireAdmin(requester);
     requireRoundBreak();
     requireNotPaused();
-    return withNextRound(now, roundStarter);
+    return leadWaitsForTheRating() ? withRatingClosed(now) : withNextRound(now, roundStarter);
   }
 
   public Room pausedBy(Nickname requester, Instant now) {
@@ -1197,7 +1335,7 @@ public record Room(
       throw new RejectionException(
           "Ein neuer Abend lässt sich erst nach dem Ergebnis vorbereiten.");
     }
-    Room lobby = withMatch(null).withVote(null);
+    Room lobby = withRating(ratings, null).withMatch(null).withVote(null);
     return vote == null
         ? lobby
         : lobby.withPlaylist(playlist.subList(0, playlist.size() - vote.winners().size()));
@@ -1396,13 +1534,13 @@ public record Room(
     PlaylistEntry entry = entryOfRound(match.roundIndex());
     RoundStep<Match> step = match.after(event, entry.multiplier());
     return new RoomChange(
-        withMatch(step.state()).withLeadOnceTheRoundIsOver(now),
+        withMatch(step.state()).withRatingOpenedAfter(entry, now).withLeadOnceTheRoundIsOver(now),
         effectsOf(entry, step, step.state()),
         step.light());
   }
 
   private Room withLeadOnceTheRoundIsOver(Instant now) {
-    return phase() == RoomPhase.ROUND_BREAK && !isPaused()
+    return phase() == RoomPhase.ROUND_BREAK && !isPaused() && !isRatingOpen()
         ? withMatch(withLeadIfNeeded(match, now))
         : this;
   }
@@ -1428,12 +1566,13 @@ public record Room(
   }
 
   private Room withNextRound(Instant now, RoundStarter roundStarter) {
-    return withMatch(
-        match.withNextRound(
-            entryOfRound(upcomingIndex()),
-            playsIn(entryOfRound(upcomingIndex()), roundStarter),
-            now,
-            roundStarter));
+    return withRating(ratings, null)
+        .withMatch(
+            match.withNextRound(
+                entryOfRound(upcomingIndex()),
+                playsIn(entryOfRound(upcomingIndex()), roundStarter),
+                now,
+                roundStarter));
   }
 
   private Room withPauseIfATeamIsMissing(Instant now) {
@@ -1470,7 +1609,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   private Room without(Nickname nickname) {
@@ -1522,7 +1663,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
@@ -1541,7 +1684,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
@@ -1579,7 +1724,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -1608,7 +1755,9 @@ public record Room(
         preview,
         advance,
         choice,
-        vote);
+        vote,
+        ratings,
+        rating);
   }
 
   public void requireAdmin(Nickname requester) {

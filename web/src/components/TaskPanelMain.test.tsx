@@ -11,6 +11,7 @@ import { HAMBURG, HAMBURG_REVEALED } from '@/rounds/estimationDuel/fixtures'
 import { snakesView } from '@/rounds/pixelSnakes/fixtures'
 import {
   ADMIN_CHOOSES,
+  NOT_RATED,
   ANY_AVATAR,
   ignoredInterventions,
   ignoredSettingsControls,
@@ -40,6 +41,8 @@ function roomWith(content: EstimationDuelView): RoomView {
     preview: 'SHOWN',
     advance: 'AUTOMATIC',
     choice: ADMIN_CHOOSES,
+    ratings: NOT_RATED,
+    rating: null,
     vote: null,
     playlist: [],
     roundTypes: [],

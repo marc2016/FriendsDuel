@@ -3,6 +3,7 @@ package de.friendsduel.protocol;
 import de.friendsduel.room.EveningOrder;
 import de.friendsduel.room.EveningPreview;
 import de.friendsduel.room.GameChoice;
+import de.friendsduel.room.RatingSettings;
 import de.friendsduel.room.RoomLook;
 import de.friendsduel.room.RoomPhase;
 import de.friendsduel.room.ShowAdvance;
@@ -13,6 +14,7 @@ import org.jspecify.annotations.Nullable;
  * A room as one device sees it.
  *
  * @param watched whether a spectator view, such as a television, shows the room as well
+ * @param rating the game the player at this device can rate now
  */
 public record RoomView(
     String code,
@@ -25,10 +27,12 @@ public record RoomView(
     EveningPreview preview,
     ShowAdvance advance,
     GameChoice choice,
+    RatingSettings ratings,
     List<PlaylistEntryView> playlist,
     List<RoundTypeView> roundTypes,
     boolean watched,
     @Nullable VoteView vote,
+    @Nullable GameRatingView rating,
     @Nullable MatchView match)
     implements ServerMessage {
 
@@ -45,10 +49,12 @@ public record RoomView(
         preview,
         advance,
         choice,
+        ratings,
         playlist,
         roundTypes,
         beingWatched,
         vote,
+        rating,
         match);
   }
 }

@@ -3,6 +3,7 @@ package de.friendsduel.connection;
 import de.friendsduel.protocol.CatalogGame;
 import de.friendsduel.protocol.EveningFinished;
 import de.friendsduel.protocol.GameCatalog;
+import de.friendsduel.protocol.GameRatingView;
 import de.friendsduel.protocol.GreetingView;
 import de.friendsduel.protocol.LeadView;
 import de.friendsduel.protocol.MatchView;
@@ -118,11 +119,13 @@ final class RoomProjection {
         room.preview(),
         room.advance(),
         room.choice(),
+        room.ratings(),
         playlistView(room, viewer, now),
         roundTypeViews,
         // Which devices are connected is known only to the participants.
         false,
         voteView(room, viewer),
+        ratingView(room, viewer),
         room.match() == null ? null : matchView(room, viewer, now));
   }
 
@@ -150,6 +153,17 @@ final class RoomProjection {
         vote.isClosed(),
         vote.isClosed() && seesTheWinners ? vote.winners() : null,
         room.votedEveningStartsAt().map(Instant::toEpochMilli).orElse(null));
+  }
+
+  private static @Nullable GameRatingView ratingView(Room room, Optional<Nickname> viewer) {
+    return viewer
+        .filter(room::mayRate)
+        .map(player ->
+            new GameRatingView(
+                room.rating().game(),
+                room.rating().startedAt().toEpochMilli(),
+                room.rating().endsAt().toEpochMilli()))
+        .orElse(null);
   }
 
   private static boolean isAdmin(Room room, Nickname nickname) {

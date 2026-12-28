@@ -2,7 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextUp } from '@/components/NextUp'
 import type { LeadView, MatchView, RoomView, WheelFieldView } from '@/generated/messages'
-import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ANY_AVATAR } from '@/test/rooms'
 import { EveningLead } from './EveningLead'
 import { Wheel } from './Wheel'
 import { middleOfField, restingRotation, rotationAt } from './wheelMotion'
@@ -80,6 +80,8 @@ const room: RoomView = {
   preview: 'SHOWN',
   advance: 'AUTOMATIC',
   choice: ADMIN_CHOOSES,
+  ratings: NOT_RATED,
+  rating: null,
   vote: null,
   playlist: [],
   roundTypes: [testRound],

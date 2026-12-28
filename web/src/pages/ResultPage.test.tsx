@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ANY_AVATAR, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { ResultPage } from './ResultPage'
 import { inMenu } from '@/test/phoneMenu'
 
@@ -48,6 +48,8 @@ const roomWithResult: RoomView = {
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
   choice: ADMIN_CHOOSES,
+  ratings: NOT_RATED,
+  rating: null,
   vote: null,
   playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1, hidden: false }],
   roundTypes: [

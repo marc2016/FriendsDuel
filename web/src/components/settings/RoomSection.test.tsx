@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, NOT_RATED, ANY_AVATAR } from '@/test/rooms'
 import { RoomSection } from './RoomSection'
 
 const lobbySeenByItsAdmin: RoomView = {
@@ -17,6 +17,8 @@ const lobbySeenByItsAdmin: RoomView = {
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
   choice: ADMIN_CHOOSES,
+  ratings: NOT_RATED,
+  rating: null,
   vote: null,
   match: null,
   roundTypes: [],

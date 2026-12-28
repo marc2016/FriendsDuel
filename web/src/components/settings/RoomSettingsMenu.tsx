@@ -10,9 +10,14 @@ import { PixelIcon, type PixelIconName } from './PixelIcon'
 import { PlayersSection, type PlayerControls } from './PlayersSection'
 import { PointsSection, type ScoreControls } from './PointsSection'
 import { PlaylistSection, type PlaylistControls } from './PlaylistSection'
+import type { RatingControls } from './RatingSetting'
 import { RoomSection, type RoomControls } from './RoomSection'
 
-export type SettingsControls = RoomControls & PlaylistControls & PlayerControls & ScoreControls
+export type SettingsControls = RoomControls &
+  PlaylistControls &
+  RatingControls &
+  PlayerControls &
+  ScoreControls
 
 type RoomSettingsMenuProps = {
   room: RoomView

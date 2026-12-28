@@ -1,6 +1,7 @@
 import { EveningLead } from '@/components/wheel/EveningLead'
 import { useCallback, useEffect, useState } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
+import { GameRatingPopup } from '@/components/GameRatingPopup'
 import { ReportDialog } from '@/components/ReportDialog'
 import { RoomAccountField } from '@/components/RoomAccountField'
 import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
@@ -264,6 +265,7 @@ function ScreenOfTheMoment({
       onSetEveningOrder: (order) => send({ type: 'setEveningOrder', order }),
       onSetEveningPreview: (preview) => send({ type: 'setEveningPreview', preview }),
       onSetGameChoice: (choice) => send({ type: 'setGameChoice', choice }),
+      onSetRatingSettings: (ratings) => send({ type: 'setRatingSettings', ratings }),
       onRemovePlaylistEntry: (position) => send({ type: 'removePlaylistEntry', position }),
       onMovePlaylistEntry: (from, to) => send({ type: 'movePlaylistEntry', from, to }),
       onSetMultiplier: (position, multiplier) =>
@@ -385,6 +387,11 @@ function ScreenOfTheMoment({
                           problem={problem}
                         />
                       )}
+                      <GameRatingPopup
+                        room={room}
+                        serverClockOffset={serverClockOffset}
+                        onRate={(stars) => send({ type: 'rateGame', stars })}
+                      />
                       {report && (
                         <ReportDialog
                           aboutContent={report.aboutContent}

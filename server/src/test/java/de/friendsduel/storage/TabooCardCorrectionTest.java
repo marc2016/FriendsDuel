@@ -11,6 +11,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 class TabooCardCorrectionTest {
 
   private static final int CORRECTED_CARDS = 542;
+  private static final int CARDS_WITH_ONE_PART = 316;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final DriverManagerDataSource dataSource =
@@ -43,6 +44,31 @@ class TabooCardCorrectionTest {
                 .query(Integer.class)
                 .single())
         .isEqualTo(CORRECTED_CARDS + 1);
+  }
+
+  @Test
+  void theLastPartsOfTheTermAreReplacedExceptOnACardTheSuperAdminEdited() {
+    Flyway.configure().dataSource(dataSource).target("81").load().migrate();
+    jdbc.sql("CREATE TABLE cards_before AS SELECT id, content FROM taboo_cards").update();
+    jdbc.sql(
+            "UPDATE taboo_cards SET content = jsonb_set(content, '{difficulty}', '\"schwer\"')"
+                + " WHERE id = 'tab-al-0002'")
+        .update();
+
+    Flyway.configure().dataSource(dataSource).target("82").load().migrate();
+
+    assertThat(contentOf("tab-al-0002")).contains("schwer").doesNotContain("termParts");
+    assertThat(contentOf("tab-al-0001"))
+        .contains("{\"word\": \"Bad\"")
+        .doesNotContain("{\"word\": \"Zahn\"")
+        .contains("\"termParts\": [\"Zahn\"");
+    assertThat(
+            jdbc.sql(
+                    "SELECT count(*) FROM taboo_cards JOIN cards_before USING (id)"
+                        + " WHERE taboo_cards.content <> cards_before.content")
+                .query(Integer.class)
+                .single())
+        .isEqualTo(CARDS_WITH_ONE_PART);
   }
 
   private String contentOf(String id) {

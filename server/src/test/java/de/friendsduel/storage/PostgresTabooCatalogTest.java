@@ -56,14 +56,15 @@ class PostgresTabooCatalogTest {
   }
 
   @Test
-  void zahnbuersteIsInAlltagWithTheForbiddenWordZahnAndItsFormZaehne() {
+  void zahnbuersteIsInAlltagWithAForbiddenWordAndItsFormsAndThePartsOfTheTerm() {
     jdbc.sql("UPDATE taboo_cards SET enabled = false WHERE id <> 'tab-al-0001'").update();
 
     TabooCard picked = catalog.pick(Optional.empty(), 1, Set.of()).getFirst();
 
     assertThat(picked.pack()).isEqualTo("alltag");
     assertThat(picked.term()).isEqualTo("Zahnbürste");
-    assertThat(picked.forbidden()).contains(new ForbiddenWord("Zahn", List.of("Zähne")));
+    assertThat(picked.forbidden()).contains(new ForbiddenWord("Mund", List.of("Münder")));
+    assertThat(picked.termParts()).containsExactly("Zahn", "Zähne");
   }
 
   @Test

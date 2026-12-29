@@ -18,7 +18,8 @@ jobs:
   server:
     name: Server tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    # The same tests take 24 to 39 minutes, depending on the machine.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 

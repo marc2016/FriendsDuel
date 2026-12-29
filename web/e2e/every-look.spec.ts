@@ -253,7 +253,10 @@ function seatOf(page: Page, nickname: string) {
 async function expectBadgeShown(seat: Locator, name: string, phase: string) {
   const badge = seat.getByTestId('badge').filter({ hasText: name })
   await expect(badge, phase).toBeVisible()
-  expect((await badge.boundingBox())!.width, phase).toBeGreaterThan(16)
+  // The stage may just be drawn anew, then there is no box for a moment.
+  await expect
+    .poll(async () => (await badge.boundingBox())?.width ?? 0, { message: phase })
+    .toBeGreaterThan(16)
 }
 
 async function inEverySectionOfTheRoomMenu(page: Page, check: (menu: Locator) => Promise<void>) {

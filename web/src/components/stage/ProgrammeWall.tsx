@@ -14,7 +14,7 @@ type ProgrammeWallProps = {
 /** The LED wall in the lobby: the crest and the games of the evening. */
 export function ProgrammeWall({ room, brief, corner }: ProgrammeWallProps) {
   return (
-    <div data-testid="studio-wall" className="studio-wall programme-wall">
+    <div data-testid="studio-wall" data-stage-part="wall" className="studio-wall programme-wall">
       <Logo className="programme-crest" />
       {corner && <div className="programme-corner">{corner}</div>}
       <Playlist room={room} brief={brief} />

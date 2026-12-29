@@ -30,7 +30,7 @@ type VoteWallProps = {
 export function VoteWall({ room, votes, corner }: VoteWallProps) {
   const vote = room.vote!
   return (
-    <div data-testid="studio-wall" className="studio-wall vote-wall">
+    <div data-testid="studio-wall" data-stage-part="wall" className="studio-wall vote-wall">
       <header className="vote-head">
         <h1 className="programme-title">{vote.closed ? 'Das spielen wir' : 'Was spielen wir?'}</h1>
         <p className="vote-rule">{voteLine(room.choice)}</p>

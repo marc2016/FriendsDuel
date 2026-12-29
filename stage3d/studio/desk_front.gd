@@ -27,7 +27,7 @@ func _draw() -> void:
 		_line(str(points if points != null else 0), Rect2(0, size.y * 0.34, size.x, size.y * 0.6), size.y * 0.56, Color.WHITE, StudioLook.title_font())
 		return
 	var with_points: bool = points != null and not points_elsewhere
-	var many := players.size() > 2 * _columns()
+	var many := players.size() > 2 * _columns() or (size.x <= 420 and players.size() == 3)
 	var names_from := size.y * (0.56 if with_points else 0.24 if many else 0.34)
 	if with_points:
 		_line(title.to_upper(), Rect2(size.x * 0.03, 0, size.x * 0.42, names_from), size.y * 0.3, StudioLook.GOLD, StudioLook.title_font())
@@ -41,7 +41,8 @@ func _names(area: Rect2) -> void:
 	if players.is_empty():
 		_line("Noch keine Spieler", area, area.size.y * 0.3, Color.WHITE, StudioLook.text_font())
 		return
-	var columns := mini(players.size(), _columns())
+	# On the narrow desk of the close shot three names stand below each other, so that long ones stay readable.
+	var columns := 1 if size.x <= 420 and players.size() <= 3 else mini(players.size(), _columns())
 	var rows := ceili(players.size() / float(columns))
 	var cell := Vector2(area.size.x / columns, area.size.y / rows)
 	for i in players.size():

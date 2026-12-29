@@ -1,6 +1,6 @@
 ## The city at night behind the window: real towers in three rows, so that they shift against each
 ## other when the camera moves. Everything glows by itself and belongs to one mesh.
-class_name CitySkyline
+class_name CornerSkyline
 extends RefCounted
 
 const SKY_HIGH := Color("#1a1650")

@@ -2,6 +2,7 @@
 class_name CornerPeople
 extends Node3D
 
+const MOVES := {"happy": "cheer", "shocked": "shocked", "sad": "sad"}
 const FASTEST_PACE := 7.0
 ## How quickly the steps follow the speed, so that they do not stutter with the frames.
 const PACE_PER_SECOND := 8.0
@@ -67,18 +68,21 @@ func host_place() -> Vector3:
 	return _host.position
 
 
-## Puts everyone where they belong at `now`. `delta` softens turning; 0 turns at once.
-func place_all(props: Dictionary, now: float, delta: float) -> void:
+## Puts everyone where they belong at `now`. `delta` softens turning; 0 turns at once. `moods` are
+## the faces of guests who have just won or lost points.
+func place_all(props: Dictionary, moods: Dictionary, now: float, delta: float) -> void:
 	var way: Array = props.get("way", [])
 	var share := CornerTiming.share_at(way, now)
 	var direction := CornerTiming.direction_at(way, now)
-	var waving: Variant = props.get("waving")
 	for nickname: String in _guests:
-		_place_guest(nickname, share, direction, nickname == waving, delta)
+		var seated: String = MOVES.get(moods.get(nickname), "sit")
+		if props.get("waving") == nickname:
+			seated = "wave"
+		_place_guest(nickname, share, direction, seated, delta)
 	_place_host(props, share, direction, now, delta)
 
 
-func _place_guest(nickname: String, share: float, direction: int, waves: bool, delta: float) -> void:
+func _place_guest(nickname: String, share: float, direction: int, seated: String, delta: float) -> void:
 	var guest: Dictionary = _guests[nickname]
 	var figure: Figure = guest.figure
 	var seat := seat_of(nickname)
@@ -87,9 +91,11 @@ func _place_guest(nickname: String, share: float, direction: int, waves: bool, d
 		# Turn around in front of the sofa and sit down.
 		var down := inverse_lerp(CornerLayout.SITS_FROM, 1.0, share)
 		_move(figure, Transform3D(seat.basis, walked[-1].lerp(seat.origin, down)), delta)
-		if _played.get(figure) not in ["sit", "wave"]:
+		# Only who sits already can wave from the sofa.
+		if _played.get(figure, "walk") in ["walk", "stand"]:
 			_play(figure, "sit")
-		_play(figure, "wave" if waves and share >= 1.0 else "sit")
+		elif share >= 1.0:
+			_play(figure, seated)
 		return
 	var at := CornerLayout.along_way(walked, share / CornerLayout.SITS_FROM)
 	_walk(figure, at, direction, delta)
@@ -101,7 +107,7 @@ func _place_host(
 	var host: Dictionary = props.get("host", {})
 	var goal := host_spot(host.get("to"))
 	if share < 1.0:
-		_walk(_host, CornerLayout.along_way(_layout.host_way_from_desk(goal), share), direction, delta)
+		_walk(_host, CornerLayout.along_way(CornerLayout.host_way_from_the_desks(goal), share), direction, delta)
 		return
 	var step := CornerTiming.progress(host.get("startedAt", 0.0), host.get("millis", 0.0), now)
 	var from := host_spot(host.get("from"))

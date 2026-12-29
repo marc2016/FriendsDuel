@@ -16,6 +16,14 @@ static func sofas(layout: CornerLayout, aspect: float) -> Dictionary:
 	return _looking(Vector3(0.0, 1.45 + back * 0.07, back), Vector3(0.0, 1.0 + back * 0.045, 0.0), FOV)
 
 
+## The right end of the corner, where everyone comes in from the desks and leaves again. The studio
+## is a scene of its own, so the camera begins and ends here.
+static func entrance(layout: CornerLayout, aspect: float) -> Dictionary:
+	var shot := sofas(layout, aspect)
+	shot.transform.origin += Vector3(5.5, 0.0, 0.0)
+	return shot
+
+
 ## The guest and the host, seen from the front of the sofa.
 static func guest(seat: Transform3D, host: Vector3, aspect: float) -> Dictionary:
 	var between := seat.origin.lerp(host, 0.42)

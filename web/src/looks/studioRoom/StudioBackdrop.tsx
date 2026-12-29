@@ -6,6 +6,7 @@ import { announcedIn } from '@/components/AnnouncementCard'
 import type { RoomView, Team } from '@/generated/messages'
 import { useLook } from '@/looks/lookContext'
 import { Stage3dBackdrop } from '@/looks/stage3d/Stage3dBackdrop'
+import { useStage3dCovered } from '@/looks/stage3d/covered'
 import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { sceneOf } from '@/looks/stage3d/stageState'
 import { SoftStudioBackdrop } from '@/looks/softStudio/SoftStudioBackdrop'
@@ -95,7 +96,9 @@ export function StudioBackdrop({
 }) {
   const look = useLook()
   const scene = sceneOf(room, shot, standings)
+  const covered = useStage3dCovered()
   if (useStage3dScene(scene)) {
+    if (covered) return null
     return (
       <Stage3dBackdrop
         scene={scene}

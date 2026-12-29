@@ -1,24 +1,18 @@
 ## The talk show corner of the 3D-Show (#427): both teams on their sofas in front of the window to
 ## the city, and the host who goes from guest to guest. It shows the greeting, the break with its
 ## interviews and the walk over to the desks. The page decides who sits where and when a walk
-## starts (web/src/looks/studioBreak/sofaPlan.ts); this scene only moves everyone in between.
+## starts (web/src/looks/studioBreak/sofaPlan.ts); without a plan everyone just sits there. This scene only moves everyone in between.
 class_name SofaCorner
 extends StageSet
 
-## In the hall, left of the game area.
-const PLACE := Vector3(-18.0, 0.0, 0.0)
 const PLACES_PER_SECOND := 10.0
-
-## Shows the desks of the game, where the camera comes from and goes back to.
-var game_shot := {
-	"transform": Transform3D(Basis.IDENTITY, Vector3(18.0, 2.6, 16.0)), "fov": 40.0
-}
 
 var _layout: CornerLayout
 var _set: CornerSet
 var _people: CornerPeople
 var _camera := Camera3D.new()
 var _props := {}
+var _moods := {}
 var _still := false
 var _told := ""
 var _tells_in := 0.0
@@ -26,6 +20,7 @@ var _tells_in := 0.0
 
 func _init() -> void:
 	name = "SofaCorner"
+	add_child(CornerLight.new())
 	add_child(_camera)
 	_furnish(CornerLayout.FEWEST_SEATS)
 
@@ -38,6 +33,7 @@ func show_state(state: Dictionary) -> void:
 	if CornerLayout.new(most).seats != _layout.seats:
 		_furnish(most)
 	_people.invite(teams)
+	_moods = state.get("moods", {})
 	_still = state.get("still", false)
 	_props = state.get("props", {})
 	if _still:
@@ -53,9 +49,8 @@ func camera() -> Camera3D:
 
 
 func _process(delta: float) -> void:
-	if is_visible_in_tree() and not _props.is_empty():
-		_update(delta)
-		_tell_places(delta)
+	_update(delta)
+	_tell_places(delta)
 
 
 func _furnish(most_guests: int) -> void:
@@ -71,7 +66,7 @@ func _furnish(most_guests: int) -> void:
 
 func _update(delta: float) -> void:
 	var now: float = INF if _still else Page.server_now()
-	_people.place_all(_props, now, delta)
+	_people.place_all(_props, _moods, now, delta)
 	var move: Dictionary = _props.get("shot", {})
 	var share := CornerTiming.progress(move.get("startedAt", 0.0), move.get("millis", 0.0), now)
 	var to := _shot(move.get("to", {}))
@@ -87,7 +82,7 @@ func _shot(wanted: Dictionary) -> Dictionary:
 	var aspect := size.x / maxf(size.y, 1.0)
 	var guest: Variant = wanted.get("guest")
 	if wanted.get("name") == "game" and not _still:
-		return game_shot
+		return CornerShots.entrance(_layout, aspect)
 	if _people.has_guest(guest):
 		return CornerShots.guest(_people.seat_of(guest), _people.host_spot(guest), aspect)
 	return CornerShots.sofas(_layout, aspect)

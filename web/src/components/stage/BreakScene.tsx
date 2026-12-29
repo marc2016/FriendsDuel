@@ -12,6 +12,10 @@ import { bubbleBeside } from '@/looks/host/hostWay'
 import { breakLine } from '@/looks/studioBreak/breakSentences'
 import { wayToTheSofas } from '@/looks/studioBreak/breakTimeline'
 import { WHOLE_PICTURE, closeUpIn, hostGoalIn, zoomTo } from '@/looks/studioBreak/interview'
+import { SeatNames3d, SofaCorner3d, useSofaPlaces } from '@/looks/studioBreak/SofaCorner3d'
+import { bubbleBesideTheHost } from '@/looks/studioBreak/sofaPlaces'
+import { sofaPlanOfTheBreak } from '@/looks/studioBreak/sofaPlan'
+import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { nameOfRoundType } from '@/rounds/roundTypes'
 
 /**
@@ -38,6 +42,8 @@ export function BreakScene({
   bar?: ReactNode
 }) {
   const serverNow = useServerNow(serverClockOffset)
+  const in3d = useStage3dScene('sofas')
+  const places = useSofaPlaces()
   const wide = useWideScreen()
   const ownId = ownTeam?.id
   const view = useMemo(() => (wide || !ownId ? BOTH_SOFAS : ownSofa(ownId)), [wide, ownId])
@@ -46,6 +52,8 @@ export function BreakScene({
   const shown = closeUp?.shown ?? WHOLE_PICTURE
   const bubblePlace =
     wide && seated ? bubbleBeside(hostGoalIn(room, pause, view, serverNow), view, shown) : undefined
+  const bubbleStyle =
+    in3d && seated && places ? bubbleBesideTheHost(places, closeUp?.guest.nickname) : bubblePlace
 
   return (
     <section
@@ -54,8 +62,16 @@ export function BreakScene({
       data-screen={ownTeam ? 'own' : 'tv'}
       data-walking={!seated || undefined}
       data-close-up={closeUp?.guest.nickname}
+      data-in-3d={in3d || undefined}
       className="break-scene stage fixed inset-0 z-30"
     >
+      {in3d && (
+        <SofaCorner3d
+          room={room}
+          plan={sofaPlanOfTheBreak(room, pause, serverNow)}
+          serverClockOffset={serverClockOffset}
+        />
+      )}
       <p role="status" className="sr-only">
         {pauseSentence(pause, room.teams)}
       </p>
@@ -64,28 +80,32 @@ export function BreakScene({
         style={{ '--view-width': view.width, '--view-height': view.height } as CSSProperties}
       >
         <div className="break-picture">
-          <div className="break-camera" style={{ transform: zoomTo(shown) }}>
-            <BreakPicture
-              room={room}
-              pause={pause}
-              view={view}
-              serverClockOffset={serverClockOffset}
-            />
-            {/* The name band tells who is in the close-up, except on a phone, which has no room. */}
-            {seated && !(closeUp && wide) && (
-              <SeatNames
-                teams={room.teams}
+          {in3d ? (
+            seated && !closeUp && places && <SeatNames3d teams={room.teams} places={places} />
+          ) : (
+            <div className="break-camera" style={{ transform: zoomTo(shown) }}>
+              <BreakPicture
+                room={room}
+                pause={pause}
                 view={view}
-                onlyTeam={wide ? undefined : ownId}
-                highlighted={closeUp?.guest.nickname}
+                serverClockOffset={serverClockOffset}
               />
-            )}
-          </div>
+              {/* The name band tells who is in the close-up, except on a phone, which has no room. */}
+              {seated && !(closeUp && wide) && (
+                <SeatNames
+                  teams={room.teams}
+                  view={view}
+                  onlyTeam={wide ? undefined : ownId}
+                  highlighted={closeUp?.guest.nickname}
+                />
+              )}
+            </div>
+          )}
           <p aria-hidden="true" className="break-sign">
             Pause
           </p>
         </div>
-        <p data-testid="break-sentence" className="break-bubble" style={bubblePlace}>
+        <p data-testid="break-sentence" className="break-bubble" style={bubbleStyle}>
           {breakLine(room, pause, serverNow).says}
         </p>
       </div>
@@ -100,7 +120,7 @@ export function BreakScene({
       <div className="break-bottom">
         {closeUp && wide && (
           // On the side of the speech bubble, so that it does not cover the host.
-          <div className="break-name-band" data-end={'left' in bubblePlace! || undefined}>
+          <div className="break-name-band" data-end={'left' in bubbleStyle! || undefined}>
             <NameBand guest={closeUp.guest} label="Im Interview" />
           </div>
         )}

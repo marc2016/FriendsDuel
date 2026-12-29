@@ -36,6 +36,7 @@ export function RedCarpetIntro({ room, ...rest }: RedCarpetIntroProps) {
     return (
       <IntroPlaying
         pause={pause}
+        room={room}
         teams={room.teams}
         advance={room.advance}
         onGreet={setLastGreeted}
@@ -56,14 +57,15 @@ export function RedCarpetIntro({ room, ...rest }: RedCarpetIntroProps) {
   return null
 }
 
-type IntroProps = Omit<RedCarpetIntroProps, 'room'> & {
+type IntroProps = RedCarpetIntroProps & {
   teams: TeamView[]
   // With the room admin moving the show on, the last guest waits on the stage for "Weiter".
   advance?: ShowAdvance
   onGreet: (nickname: string) => void
 }
 
-function IntroPlaying({ pause, serverClockOffset, ...rest }: IntroProps & { pause: PauseView }) {
+function IntroPlaying({ pause, ...rest }: IntroProps & { pause: PauseView }) {
+  const { serverClockOffset } = rest
   const [serverNow, setServerNow] = useState(() => Date.now() + serverClockOffset)
   useEffect(() => {
     const ticking = setInterval(() => setServerNow(Date.now() + serverClockOffset), FRAME_MILLIS)
@@ -77,11 +79,13 @@ function IntroPlaying({ pause, serverClockOffset, ...rest }: IntroProps & { paus
   )
 }
 
-type PartProps = Omit<IntroProps, 'serverClockOffset'> & { serverNow: number }
+type PartProps = IntroProps & { serverNow: number }
 
 function GreetingPart({
   pause,
   serverNow,
+  room,
+  serverClockOffset,
   teams,
   advance,
   onGreet,
@@ -110,6 +114,8 @@ function GreetingPart({
       <GreetingScene
         greeting={greeting}
         teams={teams}
+        room={room}
+        serverClockOffset={serverClockOffset}
         waving={isWaving(wave, greeting.nickname, serverNow)}
         viewerNickname={current && viewerNickname}
         onWave={onWave}

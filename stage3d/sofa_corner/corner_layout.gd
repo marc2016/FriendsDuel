@@ -1,5 +1,5 @@
-## Where everything in the sofa corner stands: seats, the lane of the host and the ways to the
-## desks. Only numbers, no nodes, in metres from the middle of the corner; the camera is at +z.
+## Where everything in the sofa corner stands: seats, the places of the host and the ways to
+## the desks. Only numbers, no nodes, in metres from the middle of the corner; the camera is at +z.
 class_name CornerLayout
 extends RefCounted
 
@@ -17,6 +17,10 @@ const HALF_GAP := 0.75
 const FEET := 0.48
 const HOST_BESIDE := 0.52
 const HOST_IN_FRONT := 1.12
+## Everyone comes from the desks, which are to the right, out of the picture: the first of each team
+## and the host. Behind them the others follow.
+const COMES_FROM := {"RED": 10.0, "BLUE": 11.5, "HOST": 9.5}
+const FOLLOWS := 0.9
 const HOST_WAITS := Vector3(0.0, 0.0, 0.1)
 ## The way along the front of the corner, between the table and the camera.
 const AISLE := 2.5
@@ -24,12 +28,6 @@ const AISLE := 2.5
 const SITS_FROM := 0.9
 
 var seats := FEWEST_SEATS
-## Where the middle of the desk of each team is, and how far its players stand apart
-## in the studio (#425). The studio replaces these places by its own.
-var desks := {"RED": Vector3(14.4, 0.0, 5.0), "BLUE": Vector3(21.6, 0.0, 5.0)}
-var desk_distance := 0.8
-var host_desk := Vector3(18.0, 0.0, 3.0)
-
 
 func _init(most_guests := 0) -> void:
 	seats = clampi(most_guests, FEWEST_SEATS, MOST_SEATS)
@@ -67,24 +65,25 @@ func beside(team: String, place: int, count: int) -> Vector3:
 	return sofa(team) * Vector3(along, 0.0, HOST_IN_FRONT)
 
 
-## The way from a desk to a seat: out to the aisle, along it and in front of the sofa.
+## The way to a seat: along the aisle and in front of the sofa.
 func way_to_seat(team: String, place: int, count: int) -> PackedVector3Array:
 	var goal := seat(team, place, count)
 	var in_front := goal * Vector3(0.0, 0.0, 0.35)
-	var from := desk(team, place, count)
 	var aisle := AISLE + 0.45 * (place % 2) + (0.0 if team == "RED" else 0.2)
+	var from: float = COMES_FROM[team] + place * FOLLOWS
 	return PackedVector3Array(
-		[from, Vector3(from.x - 1.5, 0.0, aisle), Vector3(in_front.x + 0.8, 0.0, aisle), in_front]
+		[Vector3(from, 0.0, aisle), Vector3(in_front.x + 0.8, 0.0, aisle), in_front]
 	)
 
 
-func desk(team: String, place: int, count: int) -> Vector3:
-	return desks[team] + Vector3((place - (count - 1) / 2.0) * desk_distance, 0.0, 0.0)
-
-
-func host_way_from_desk(goal: Vector3) -> PackedVector3Array:
+## The host follows the red team on the side of the camera.
+static func host_way_from_the_desks(goal: Vector3) -> PackedVector3Array:
 	return PackedVector3Array(
-		[host_desk, Vector3(host_desk.x - 1.5, 0.0, AISLE + 0.9), Vector3(goal.x + 1.2, 0.0, AISLE), goal]
+		[
+			Vector3(COMES_FROM.HOST, 0.0, AISLE + 0.9),
+			Vector3(goal.x + 1.2, 0.0, AISLE),
+			goal,
+		]
 	)
 
 

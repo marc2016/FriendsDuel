@@ -5,7 +5,9 @@ extends Node3D
 
 const WALL_Z := -2.7
 const WALL_HEIGHT := 7.6
-const WALL_HALF := 8.6
+const WALL_LEFT := -9.2
+## Farther to the right, where the camera follows everyone to the desks.
+const WALL_RIGHT := 15.8
 const WINDOW_LOW := 1.15
 const WINDOW_HIGH := 4.35
 const WINDOW_HALF := 5.3
@@ -40,7 +42,7 @@ func _init(layout: CornerLayout) -> void:
 	for side: float in [-1.0, 1.0]:
 		_lamp(solid, bright, Vector3(side * 5.8, 0.0, -2.1))
 		_plant(solid, Vector3(side * 6.75, 0.0, -1.9))
-	CitySkyline.build_into(bright, WALL_Z - 1.0)
+	CornerSkyline.build_into(bright, WALL_Z - 1.0)
 	_show(solid.build(CornerMesh.lit()), "Furniture", true)
 	_show(bright.build(CornerMesh.glowing()), "Glowing", false)
 
@@ -55,12 +57,11 @@ func _show(mesh: Mesh, title: String, shadow: bool) -> void:
 
 
 func _wall(mesh: CornerMesh) -> void:
-	var beside := (WALL_HALF - WINDOW_HALF) / 2.0
 	var depth := 0.3
-	for side: float in [-1.0, 1.0]:
+	for side: Array in [[WALL_LEFT, -WINDOW_HALF], [WINDOW_HALF, WALL_RIGHT]]:
 		mesh.box(
-			Vector3(side * (WINDOW_HALF + beside), WALL_HEIGHT / 2.0, WALL_Z),
-			Vector3(beside * 2.0, WALL_HEIGHT, depth), WALL, 0.0
+			Vector3((side[0] + side[1]) / 2.0, WALL_HEIGHT / 2.0, WALL_Z),
+			Vector3(side[1] - side[0], WALL_HEIGHT, depth), WALL, 0.0
 		)
 	mesh.box(
 		Vector3(0.0, WINDOW_LOW / 2.0, WALL_Z), Vector3(WINDOW_HALF * 2.0, WINDOW_LOW, depth), WALL, 0.0
@@ -70,16 +71,13 @@ func _wall(mesh: CornerMesh) -> void:
 		Vector3(WINDOW_HALF * 2.0, WALL_HEIGHT - WINDOW_HIGH, depth), WALL, 0.0
 	)
 	# Padded panels below the window and beside it.
-	for panel in 17:
-		var x := panel - 8.0
+	for x in range(-8, 16):
 		mesh.box(Vector3(x, 0.55, WALL_Z + 0.16), Vector3(0.92, 0.86, 0.12), WALL_LOW, 0.06)
-	for side: float in [-1.0, 1.0]:
+	for x: float in [-7.75, -6.25, 6.25, 7.75, 9.25, 10.75, 12.25, 13.75, 15.25]:
 		for row in 5:
-			for column in 2:
-				mesh.box(
-					Vector3(side * (6.25 + column * 1.5), 1.75 + row * 1.2, WALL_Z + 0.16),
-					Vector3(1.4, 1.1, 0.12), WALL_LOW, 0.06
-				)
+			mesh.box(
+				Vector3(x, 1.75 + row * 1.2, WALL_Z + 0.16), Vector3(1.4, 1.1, 0.12), WALL_LOW, 0.06
+			)
 	var middle := (WINDOW_LOW + WINDOW_HIGH) / 2.0
 	var height := WINDOW_HIGH - WINDOW_LOW
 	for y: float in [WINDOW_LOW, WINDOW_HIGH]:

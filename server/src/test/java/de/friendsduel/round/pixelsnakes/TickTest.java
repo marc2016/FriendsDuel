@@ -50,7 +50,7 @@ class TickTest {
   private static PixelSnakes round(List<Spot> coins, Snake... snakes) {
     return new PixelSnakes(
         new PixelSnakesSettings(120, 20, 5),
-        Map.of(Team.RED, List.of(ANNA), Team.BLUE, List.of(CARLA)),
+        Map.of(Team.RED, List.of(ANNA, BEN), Team.BLUE, List.of(CARLA)),
         7,
         Map.of("Anna", "pink", "Carla", "lime"),
         new Arena(840, 560),
@@ -166,6 +166,16 @@ class TickTest {
     assertThat(crashesIn(round, 20))
         .extracting(Crash::player, Crash::cause)
         .containsExactly(tuple(ANNA, Crash.Cause.HEAD), tuple(CARLA, Crash.Cause.HEAD));
+  }
+
+  @Test
+  void teammatesDriveThroughEachOther() {
+    PixelSnakes intoTheBody =
+        round(COINS, snake(ANNA, 200, 160, DOWN), snake(BEN, 200, 200, RIGHT));
+    PixelSnakes headToHead = round(COINS, snake(ANNA, 200, 200, RIGHT), snake(BEN, 260, 203, LEFT));
+
+    assertThat(crashesIn(intoTheBody, 40)).isEmpty();
+    assertThat(crashesIn(headToHead, 40)).isEmpty();
   }
 
   @Test

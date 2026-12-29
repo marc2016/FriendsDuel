@@ -124,6 +124,33 @@ public record Match(
     return withTurnOrder(turnOrder.withLateJoiner(player, team), ready);
   }
 
+  /** Lets the player into the running round, if it still takes someone. */
+  Match withLatePlayerInTheRound(Nickname player, Team team) {
+    if (isOver() || takesPartInTheRound(player)) {
+      return this;
+    }
+    return round
+        .withLatePlayer(player, team)
+        .map(joined -> withRound(joined, turnOrder.withPlayerInTheRound(player, team)))
+        .orElse(this);
+  }
+
+  private Match withRound(Round<?> changedRound, TurnOrder changedTurnOrder) {
+    return new Match(
+        scores,
+        roundIndex,
+        changedRound,
+        seed,
+        changedTurnOrder,
+        ready,
+        pauses,
+        roundSkipped,
+        tallies,
+        corrections,
+        evening,
+        order);
+  }
+
   Match withoutPlayer(Nickname player) {
     return withTurnOrder(turnOrder.without(player), TurnOrder.withoutPlayer(ready, player));
   }

@@ -83,7 +83,7 @@ test('the survey board is played in the 3D studio on television, while phones sh
 
   // What is seen comes from Godot: an accepted answer opens its place in the picture as well.
   await ben.getByRole('button', { name: 'Buzzer' }).click()
-  await ben.getByLabel('Antwort').fill('Quatsch mit Soße')
+  await ben.getByLabel('Antwort').fill('Zzzz Quatsch')
   await ben.keyboard.press('Enter')
   await expect(screen.getByRole('status').first()).toContainText('nicht auf dem Brett')
   const place = board.getByRole('listitem').first()

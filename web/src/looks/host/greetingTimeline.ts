@@ -2,7 +2,7 @@ import type { GreetingView, PauseView, Waved } from '@/generated/messages'
 import { HOST_WALK_SECONDS } from './hostWay'
 
 // The same length as the server gives each greeting in the intro pause.
-const GREETING_MILLIS = 4_000
+export const GREETING_MILLIS = 4_000
 const WAVE_MILLIS = 1_500
 
 // The red carpet runs until the greeting begins, the greeting until the intro pause ends.

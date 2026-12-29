@@ -5,10 +5,13 @@ import type { PauseView, RoomView, ShowAdvance, TeamView, Waved } from '@/genera
 import { GreetingScene } from '@/looks/host/GreetingScene'
 import { greetingAt, greetingHasBegun, hostWalkTo, isWaving } from '@/looks/host/greetingTimeline'
 import { useLook } from '@/looks/lookContext'
+import { Stage3dBackdrop } from '@/looks/stage3d/Stage3dBackdrop'
+import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { WayToTheDesks } from '@/looks/studioBreak/WayToTheDesks'
 import { prefersStillness } from '@/looks/studioRoom/stillness'
 import { arrivalsIn, introDurationMillis, introMomentAt } from './introTimeline'
 import { RedCarpetScene } from './RedCarpetScene'
+import { RedCarpetTitles } from './RedCarpetTitles'
 import { SOFT_INTRO_BACKGROUND, SoftRedCarpetScene } from './SoftRedCarpetScene'
 
 const FRAME_MILLIS = 40
@@ -75,7 +78,11 @@ function IntroPlaying({ pause, ...rest }: IntroProps & { pause: PauseView }) {
   return greetingHasBegun(pause, serverNow) ? (
     <GreetingPart pause={pause} serverNow={serverNow} {...rest} />
   ) : (
-    <RedCarpetPart since={pause.since} serverNow={serverNow} {...rest} />
+    <RedCarpetPart
+      since={pause.since}
+      serverNow={serverNow}
+      {...rest}
+    />
   )
 }
 
@@ -133,10 +140,19 @@ function GreetingPart({
   )
 }
 
-function RedCarpetPart({ since, serverNow, teams, onSkip }: PartProps & { since: number }) {
+function RedCarpetPart({
+  since,
+  serverNow,
+  serverClockOffset,
+  room,
+  teams,
+  onSkip,
+}: PartProps & { since: number }) {
+  const in3d = useStage3dScene('arrival')
   const soft = useLook() === 'animated'
   const Scene = soft ? SoftRedCarpetScene : RedCarpetScene
   const arrivals = useMemo(() => arrivalsIn(teams), [teams])
+  const props3d = useMemo(() => ({ since, arrivals }), [since, arrivals])
   // Until the greeting begins or the server ends the pause, the last frame stays.
   const elapsed = Math.min(serverNow - since, introDurationMillis(arrivals.length) - 1)
   const moment = introMomentAt(elapsed, arrivals.length)
@@ -156,12 +172,24 @@ function RedCarpetPart({ since, serverNow, teams, onSkip }: PartProps & { since:
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0418]"
       style={soft ? { backgroundColor: SOFT_INTRO_BACKGROUND } : undefined}
     >
-      <Scene
-        moment={moment}
-        elapsed={elapsed}
-        arrivals={arrivals}
-        flashesLightTheScreen={!prefersStillness()}
-      />
+      {in3d ? (
+        <>
+          <Stage3dBackdrop
+            scene="arrival"
+            room={room}
+            serverClockOffset={serverClockOffset}
+            props={props3d}
+          />
+          <RedCarpetTitles moment={moment} arrivals={arrivals} />
+        </>
+      ) : (
+        <Scene
+          moment={moment}
+          elapsed={elapsed}
+          arrivals={arrivals}
+          flashesLightTheScreen={!prefersStillness()}
+        />
+      )}
       <p role="status" className="sr-only">
         {caption}
       </p>

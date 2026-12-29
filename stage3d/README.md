@@ -40,8 +40,9 @@ On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in fro
 | `bridge/page.gd`     | Autoload `Page`: `server_now()`, `tell(type, data)`, `give_up(reason)`           |
 | `studio/`            | The studio during a round                                                        |
 | `sofa_corner/`       | The sofas for greeting, break and interviews; the page plans the times (`web/src/looks/studioBreak/sofaPlan.ts`) and gets the places of guests and host back for its texts |
+| `arrival/`           | The guests' arrival by limousine; every frame follows from the time since the intro began |
 | `games/`             | `GameBoard`, the base of a game on the wall; `Games.BOARDS` lists them           |
-| `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text) |
+| `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text), `MeshKit` (rounded models from outlines, joined to few surfaces) |
 | `figures/`           | The players and the host                                                         |
 | `web/src/looks/stage3d/` | The side of the page: engine, state, layout, style sheet                     |
 

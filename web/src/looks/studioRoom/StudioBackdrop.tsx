@@ -96,8 +96,12 @@ export function StudioBackdrop({
 }) {
   const look = useLook()
   const scene = sceneOf(room, shot, standings)
+  const drawn = useStage3dScene(scene)
+  // There is one canvas for the 3D show. During the intro it belongs to the arrival, which lies
+  // above the whole page, and later to the sofas while they lie above it.
   const covered = useStage3dCovered()
-  if (useStage3dScene(scene)) {
+  if (useStage3dScene('arrival') && room.match?.pause?.intro) return null
+  if (drawn) {
     if (covered) return null
     return (
       <Stage3dBackdrop

@@ -6,10 +6,11 @@ var _failures := 0
 
 
 func _initialize() -> void:
+	await process_frame
 	_test_pace()
 	_test_places()
 	_test_shares()
-	_test_stage()
+	await _test_stage()
 	print("finale: %s" % ("ok" if _failures == 0 else "%d failed" % _failures))
 	quit(mini(_failures, 1))
 
@@ -87,7 +88,10 @@ func _test_stage() -> void:
 	_check("first the host has the trophy", stage.trophy().position == stage.host_hands)
 	state["trophyAt"] = 1
 	stage.show_state(state)
-	_check("then the winners", stage.trophy().position != stage.host_hands)
+	_check("then the winners lift it", stage.trophy().get_parent() is BoneAttachment3D)
+	state["trophyAt"] = 0
+	stage.show_state(state)
+	_check("one after the other", stage.trophy().get_parent() is BoneAttachment3D)
 	stage.celebrate(true)
 	_check("without movement no confetti falls", not stage.confetti().visible)
 	stage.celebrate()
@@ -98,3 +102,4 @@ func _test_stage() -> void:
 	stage.show_state({})
 	_check("an empty state clears the stage", stage.trophy() == null)
 	stage.free()
+	await process_frame

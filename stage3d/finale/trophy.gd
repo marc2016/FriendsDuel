@@ -43,18 +43,21 @@ func _init() -> void:
 	_paint_base()
 
 
-## Flies in a bow to a new place, both in the space of the parent.
-func fly_to(target: Vector3, still := false) -> void:
+## Flies in a bow to a new place, both in the space of the parent. Calls
+## [param landed] when it is there, unless another flight replaces this one.
+func fly_to(target: Vector3, still: bool, landed: Callable) -> void:
 	if _flight:
 		_flight.kill()
 	if still or not is_inside_tree():
 		position = target
+		landed.call()
 		return
 	var start := position
 	_flight = create_tween()
 	_flight.tween_method(
 		func(way: float) -> void: position = bow(start, target, way), 0.0, 1.0, FLIGHT_SECONDS
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_flight.tween_callback(landed)
 
 
 static func bow(start: Vector3, target: Vector3, way: float) -> Vector3:

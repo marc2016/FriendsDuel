@@ -21,12 +21,11 @@ const LOSER_X := 4.75
 const LOSER_WIDTH := 3.6
 const GOLDEN_STAGE_STEPS := [Vector2(2.65, 0.22), Vector2(2.4, 0.44), Vector2(2.15, 0.66)]
 const SMALL_STAGE_STEPS := [Vector2(0.95, 0.22), Vector2(0.7, 0.44)]
-const LIFTED := Vector3(0, 1.72, 0.12)
+## Where the hands of a figure are that lifts something, see figures/README.md.
+const LIFTED := Vector3(0, 1.76, 0.1)
+const TROPHY_IN_HANDS := 0.8
+const TROPHY_ON_STAGE := 1.9
 
-## Makes the figure of a player: takes the player and the team, gives a Node3D of about 1.6 m that
-## stands on its origin and looks along +z. It may have [code]set_pose(name: String)[/code] with the
-## poses "idle", "cheer", "sad" and "lift".
-var figure_maker: Callable = FinaleDummy.for_player
 var font: Font
 ## The place of the trophy in the hands of the host, in the space of this stage.
 var host_hands := Vector3(-3.1, 1.25, 1.2)
@@ -38,6 +37,7 @@ var _winner := ""
 var _platforms := {}
 var _figures := {}
 var _trophy: FinaleTrophy
+var _holder: Figure
 var _confetti := FinaleConfetti.new()
 var _bursts := {}
 var _beams: Array[Node3D] = []
@@ -89,6 +89,7 @@ func clear() -> void:
 	_figures.clear()
 	_beams.clear()
 	_trophy = null
+	_holder = null
 	_confetti.stop()
 	for child in _set.get_children():
 		_set.remove_child(child)
@@ -164,7 +165,7 @@ func _build_ceremony(teams: Array) -> void:
 			_add_figures(team, _set, 0.66, 3.9, "cheer")
 		else:
 			var side := Vector3(TEAM_SIDES[id] * LOSER_X, 0, -0.1)
-			var here := _add_platform(team, side, "cheer" if _winner.is_empty() else "idle", LOSER_WIDTH)
+			var here := _add_platform(team, side, "cheer" if _winner.is_empty() else "sad", LOSER_WIDTH)
 			# The points are known by now, so nothing counts up here.
 			here.rise(0.0, int(team["points"]), true)
 	if _winner.is_empty():
@@ -177,18 +178,40 @@ func _hand_trophy(place: int, fresh: bool, still: bool) -> void:
 	if _winner.is_empty():
 		# Nobody wins alone, so the trophy stands between the teams.
 		_trophy.position = Vector3(0, SMALL_STAGE_STEPS[-1].y, 0)
-		_trophy.scale = Vector3.ONE * 1.9
+		_trophy.scale = Vector3.ONE * TROPHY_ON_STAGE
 		return
 	var winners: Array = _figures.get(_winner, [])
-	var holds := place >= 0 and place < winners.size()
-	for index in winners.size():
-		_pose(winners[index], "lift" if holds and index == place else "cheer")
-	var target: Vector3 = winners[place].position + LIFTED if holds else host_hands
-	_trophy.fly_to(target, still or fresh)
+	var next: Figure = winners[place] if place >= 0 and place < winners.size() else null
+	if next == _holder and not fresh:
+		return
+	_take_trophy_back()
+	_holder = next
+	_trophy.scale = Vector3.ONE * TROPHY_IN_HANDS
+	if not next:
+		_trophy.position = host_hands
+		return
+	next.play("lift")
+	_trophy.fly_to(next.position + LIFTED, still or fresh, _put_into_hands.bind(next))
+
+
+func _put_into_hands(winner: Figure) -> void:
+	winner.hold(_trophy)
+	_trophy.scale = Vector3.ONE * TROPHY_IN_HANDS
+
+
+func _take_trophy_back() -> void:
+	if not _holder:
+		return
+	if _trophy.get_parent() != _set:
+		var here := _set.to_local(_trophy.global_position)
+		_holder.hold(null)
+		_set.add_child(_trophy)
+		_trophy.transform = Transform3D(Basis.IDENTITY, here)
+	_holder.play("cheer")
 
 
 func _add_platform(
-	team: Dictionary, place: Vector3, pose := "idle", width := FinalePlatform.FULL_WIDTH
+	team: Dictionary, place: Vector3, pose := "stand", width := FinalePlatform.FULL_WIDTH
 ) -> FinalePlatform:
 	var here := FinalePlatform.new(team["id"], width)
 	if font:
@@ -203,7 +226,7 @@ func _add_platform(
 
 func _add_figures(team: Dictionary, on: Node3D, floor_height: float, width: float, pose: String) -> void:
 	var players: Array = team.get("players", [])
-	var standing: Array[Node3D] = []
+	var standing: Array[Figure] = []
 	if FinalePlatform.has_back_row(players.size()):
 		var bench := BoxMesh.new()
 		bench.size = Vector3(width - 0.5, FinalePlatform.BACK_ROW_STEP, 0.7)
@@ -213,12 +236,12 @@ func _add_figures(team: Dictionary, on: Node3D, floor_height: float, width: floa
 		step.position = Vector3(0, floor_height + FinalePlatform.BACK_ROW_STEP / 2.0, -0.45)
 		on.add_child(step)
 	for place in players.size():
-		var figure: Node3D = figure_maker.call(players[place], team["id"])
+		var figure := Figure.of_avatar(players[place].get("avatar", {}), team["id"])
 		figure.position = (
 			FinalePlatform.place_of(place, players.size(), width) + Vector3.UP * floor_height
 		)
 		on.add_child(figure)
-		_pose(figure, pose)
+		figure.play(pose, 0.0)
 		standing.append(figure)
 		_add_nickname(players[place], figure.position, place, players.size(), width, on)
 	_figures[team["id"]] = standing
@@ -250,11 +273,6 @@ func _add_nickname(
 		# On the round stage the row stands farther behind the edge.
 		text.position = Vector3(feet.x, feet.y - 0.12, 2.2 if on == _set else 1.15)
 	on.add_child(text)
-
-
-func _pose(figure: Node3D, pose: String) -> void:
-	if figure.has_method("set_pose"):
-		figure.call("set_pose", pose)
 
 
 func _add_golden_stage(steps: Array) -> void:

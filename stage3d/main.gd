@@ -29,6 +29,7 @@ func _on_state(state: Dictionary) -> void:
 		_set = SCENES[wanted].new() if SCENES.has(wanted) else null
 		if _set:
 			add_child(_set)
+	Figure.still = state.get("still", false)
 	if _set:
 		_set.show_state(state)
 		var camera := _set.camera()

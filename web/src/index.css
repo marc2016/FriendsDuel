@@ -4506,64 +4506,11 @@ button:is(.vote-choice, .vote-back):focus-visible {
   font-synthesis-weight: none;
 }
 
-/* The film runs before a sunny valley; text on its sky and hills sits on a soft pill of the deep
-   blue, as if the camera kept it in focus. */
+/* The film runs before a city at dusk (trickfilm/skyline.css); text straight on it sits on a soft pill
+   of the deep blue, as if the camera kept it in focus. */
 @layer components {
   .animated-backdrop {
     background-color: #1b3a8a;
-  }
-
-  .animated-valley {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* A soft veil, deepest at the top where most text stands, so the clouds and the sun stay a
-     backdrop behind the panels. */
-  .animated-backdrop::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgb(16 20 70 / 0.2),
-      rgb(16 20 70 / 0.08) 55%,
-      rgb(16 20 70 / 0)
-    );
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .animated-clouds-slow {
-      animation: animated-drift 70s ease-in-out infinite alternate;
-    }
-
-    .animated-clouds-fast {
-      animation: animated-drift 45s ease-in-out infinite alternate-reverse;
-    }
-
-    .animated-lights {
-      animation: animated-glimmer 4s ease-in-out infinite alternate;
-    }
-  }
-
-  @keyframes animated-drift {
-    from {
-      transform: translateX(-60px);
-    }
-    to {
-      transform: translateX(60px);
-    }
-  }
-
-  @keyframes animated-glimmer {
-    from {
-      opacity: 0.55;
-    }
-    to {
-      opacity: 1;
-    }
   }
 }
 
@@ -4634,7 +4581,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   border-radius: 9999px;
 }
 
-/* An outlined button on the valley gets a body of deep glass, so its text never stands on a cloud. */
+/* An outlined button on the city gets a body of deep glass, so its text never stands on a cloud. */
 /* As specific as the rule for all buttons above. */
 [data-look='animated'] li > .golf-card.golf-card {
   border-radius: 1rem;
@@ -4778,7 +4725,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
     0 14px 24px -10px rgb(10 8 50 / 0.6);
 }
 
-/* Text that stands straight on the valley sits on a soft pill of deep blue. */
+/* Text that stands straight on the city sits on a soft pill of deep blue. */
 [data-look='animated']
   :is(.broadcast-kicker, .stage-caption, [data-testid='nickname']:not([data-spotlit])) {
   width: fit-content;
@@ -4787,7 +4734,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   background-color: var(--ink);
 }
 
-/* Text of a round on the phone stands on soft deep glass, so the valley shows only around it. */
+/* Text of a round on the phone stands on soft deep glass, so the city shows only around it. */
 [data-look='animated'] :is(.match-round-line, .match-round > *) {
   border-radius: 1rem;
   background-color: var(--glass);
@@ -4798,7 +4745,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   padding-inline: 0.5rem;
 }
 
-/* Figures keep their pixels, but they stand in the soft light of the valley. */
+/* Figures keep their pixels, but they stand in the soft light of the evening. */
 [data-look='animated'] .pixel-figure {
   image-rendering: auto;
 }

@@ -120,6 +120,7 @@ function renderMatchSeenBy(
     serverTime: 1_000_000,
     maxPlayers: 12,
     watched: false,
+    directors: [],
     look: 'pixel',
     order: 'FIXED' as const,
     preview: 'SHOWN' as const,

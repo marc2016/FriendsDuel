@@ -27,6 +27,7 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   watched: false,
+  directors: [],
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
@@ -357,6 +358,7 @@ describe('App', () => {
         serverTime: 0,
         maxPlayers: 12,
         watched: false,
+        directors: [],
         look: 'pixel',
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
@@ -390,6 +392,25 @@ describe('App', () => {
 
     expect(screen.getByText('K7PQM')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Raum eröffnen' })).not.toBeInTheDocument()
+  })
+
+  it('opens a room it only runs and shows its lobby like a television, with surprises hidden', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('checkbox', { name: 'Ich spiele selbst mit' }))
+    await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'openRoomWithoutPlaying', game: null }])
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody'),
+        directors: [{ nickname: 'Regie', admin: true, self: true, connected: true }],
+      }),
+    )
+    expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Abend starten' }))
+    expect(FakeWebSocket.latest.sent.at(-1)).toEqual({ type: 'startMatch' })
   })
 
   it('reports a problem from the room and shows why the server refuses it', async () => {

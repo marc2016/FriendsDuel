@@ -40,9 +40,12 @@ export function SpectatorPage({
   room,
   serverClockOffset,
   standings = false,
+  directorBar,
 }: SpectatorPageProps & {
   /** Shows the points of both teams instead of the announcement, right after a game. */
   standings?: boolean
+  /** The buttons of a room admin who runs the evening from this screen. */
+  directorBar?: (compact: boolean) => ReactNode
 }) {
   const pause = breakIn(room.match)
   // In the break the guests sit in the talk show corner, with its music.
@@ -52,6 +55,7 @@ export function SpectatorPage({
   const muteSwitch = sound.available && (
     <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} onTheWall={full && !pause} />
   )
+  const besideTheWall = full && !pause
   return (
     <Stage
       backdrop={
@@ -83,7 +87,17 @@ export function SpectatorPage({
                 room={room}
                 serverClockOffset={serverClockOffset}
                 standings={standings}
-                corner={full && !pause && muteSwitch}
+                corner={
+                  besideTheWall &&
+                  (directorBar ? (
+                    <div className="flex items-center gap-2">
+                      {directorBar(true)}
+                      {muteSwitch}
+                    </div>
+                  ) : (
+                    muteSwitch
+                  ))
+                }
               />
             </PlaySoundContext>
           </SpectatorStage>
@@ -97,8 +111,13 @@ export function SpectatorPage({
           top={<BroadcastBar code={room.code} />}
         />
       )}
-      {sound.asksToUnlock && <SoundUnlockBand />}
-      {(!full || pause) && (
+      {directorBar && !besideTheWall && (
+        <section aria-label="Raum steuern" className="director-bar">
+          {directorBar(false)}
+        </section>
+      )}
+      {sound.asksToUnlock && <SoundUnlockBand aboveTheBar={directorBar !== undefined} />}
+      {!besideTheWall && (
         <>
           <CrtFilterSwitch besideUnlockBand={sound.asksToUnlock} />
           {muteSwitch}
@@ -123,9 +142,14 @@ export function SpectatorWaitingPage({ code }: { code: string }) {
 
 // On a phone the band takes the width left of the speaker switch and small text, so it stays at
 // two lines even in a wide system font and fits the space the page keeps free below the round.
-function SoundUnlockBand() {
+function SoundUnlockBand({ aboveTheBar }: { aboveTheBar: boolean }) {
   return (
-    <p className="pointer-events-none fixed right-20 bottom-4 left-4 z-40 mx-auto w-fit rounded-2xl border-2 border-gold bg-ink px-4 py-2 text-center text-sm font-semibold shadow-glow lg:inset-x-0 lg:bottom-8 lg:max-w-[calc(100%-16rem)] lg:rounded-full lg:px-10 lg:py-4 lg:text-3xl">
+    <p
+      className={cn(
+        'pointer-events-none fixed right-20 bottom-4 left-4 z-40 mx-auto w-fit rounded-2xl border-2 border-gold bg-ink px-4 py-2 text-center text-sm font-semibold shadow-glow lg:inset-x-0 lg:bottom-8 lg:max-w-[calc(100%-16rem)] lg:rounded-full lg:px-10 lg:py-4 lg:text-3xl',
+        aboveTheBar && 'bottom-24 lg:bottom-32',
+      )}
+    >
       <span aria-hidden="true">🔊 </span>Ton an – einmal klicken oder tippen
     </p>
   )

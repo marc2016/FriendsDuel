@@ -10,9 +10,11 @@ Jedes Spiel in FriendsDuel soll, wo es irgendwie geht, auf zwei Arten spielbar s
 
 Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, wenn jemand die Zuschaueransicht öffnet; er ist kein Mitspieler und keine Voraussetzung.
 
+Der Hauptbildschirm kann den Raum auch selbst eröffnen und führen (#455): Mit ausgeschaltetem „Ich spiele selbst mit“ ist er Raum-Admin ohne Platz und Team. Er zeigt dann die Zuschaueransicht und unten die Knöpfe des Raum-Admins. Was in einem Spiel nur der Raum-Admin darf, etwa eine Antwort nachträglich gelten lassen, muss deshalb auch dort gehen.
+
 ## Was das für ein Spiel heißt
 
-- **Hauptbildschirm:** zeigt, was alle sehen dürfen, groß und von weitem lesbar, ohne Bedienelemente.
+- **Hauptbildschirm:** zeigt, was alle sehen dürfen, groß und von weitem lesbar, ohne Bedienelemente außer der Leiste des Raum-Admins, der nicht mitspielt.
 - **Handy im Tisch-Modus:** zeigt vor allem, was der Spieler tun kann, und was nur er oder sein Team sehen darf. Was groß auf dem Hauptbildschirm steht, darf dort kleiner sein. Bei Spielen mit Frage oder Bild fehlt es dort, solange ein Hauptbildschirm zuschaut (#224, `taskPanel.onTelevision`); ein Knopf holt es aufs Handy.
 - **Gerät im Online-Modus:** muss beides allein tragen, den Inhalt der Runde und die eigene Steuerung.
 - Geheimes (verdeckte Antworten, Vorschläge eines Teams) gehört nie auf den Hauptbildschirm.

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Browser, type BrowserContextOptions, type Page } from '@playwright/test'
 import {
   chooseLook,
   closeOpenDevices,
@@ -48,11 +48,20 @@ const FIELDS: Field[] = [
 const wallOf = (page: Page) => page.locator("[data-stage-part='wall']")
 const fieldOf = (page: Page) => wallOf(page).getByRole('img').first()
 
+/** Software graphics are too slow for the show; without this the device would change to Trickfilm. */
+async function withFixedQuality(browser: Browser, options: BrowserContextOptions) {
+  const context = await device(browser, options)
+  await context.addInitScript(() =>
+    window.localStorage.setItem('friendsduel.stage3d-quality', 'fixed'),
+  )
+  return context.newPage()
+}
+
 test('the playing fields are drawn in 3D and played to their end', async ({ browser }) => {
   const played = FIELDS.filter(({ always }) => always || SHOTS)
   test.setTimeout(120_000 + played.length * 150_000)
-  const anna = await (await device(browser, PLAYER)).newPage()
-  const screen = await (await device(browser, TELEVISION)).newPage()
+  const anna = await withFixedQuality(browser, PLAYER)
+  const screen = await withFixedQuality(browser, TELEVISION)
   const both = [screen, anna]
   const errors: string[] = []
   for (const page of both) {

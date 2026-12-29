@@ -63,6 +63,9 @@ drawing of the page lies on the wall without a gap on every screen.
      metres. `place_spots()` is called when one has come, gone or moved.
    - What only this device knows, such as a chosen place: `useStage3dDetail({ place })` in the view,
      `detail.get("place")` on the board. Each change calls `show_view` again.
+   - A game with many controls around a playing field sets `pageAroundField: true` in its
+     `taskPanel`, marks the field with `data-stage-spot="field"` and extends `DrawnBoard`. On own
+     screens the page then keeps its texts and buttons, and the board draws only its `field`.
    - `GameBoard` itself draws the frame around the control that the keyboard is on.
 
 ## Adding a scene

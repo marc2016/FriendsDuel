@@ -15,7 +15,7 @@ export function FinishedTask({ task }: { task: PictureWhispersTask }) {
       {task.strokes ? (
         <OwnAnswer label="Deine Beschreibung">{task.ownText}</OwnAnswer>
       ) : (
-        <div className="studio-field" style={SHEET}>
+        <div data-stage-spot="field" className="studio-field" style={SHEET}>
           <DrawingBoard strokes={strokesOf(task.ownStrokes)} />
         </div>
       )}

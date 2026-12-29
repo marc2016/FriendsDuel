@@ -20,20 +20,43 @@
   opacity: 0;
 }
 
-[data-stage3d-wall='godot'] .studio-wall {
+[data-stage3d-wall]:not([data-stage3d-wall='page']) .studio-wall {
   border-color: transparent;
   background: none;
   box-shadow: none;
 }
 
-[data-stage3d-wall='godot'] .studio-wall::before,
-[data-stage3d-wall='godot'] .studio-wall::after {
+[data-stage3d-wall]:not([data-stage3d-wall='page']) .studio-wall::before,
+[data-stage3d-wall]:not([data-stage3d-wall='page']) .studio-wall::after {
   content: none;
 }
 
 [data-stage3d-wall='godot'] .studio-wall > :not(.studio-wall-head),
-[data-stage3d-wall='godot'] :is(.studio-wall-round, .studio-wall-title) {
+[data-stage3d-wall]:not([data-stage3d-wall='page']) :is(.studio-wall-round, .studio-wall-title) {
   opacity: 0;
+}
+
+/* 'field': the page draws the texts and buttons on the wall, Godot the field between them. Buttons
+   on the field stay visible, so the rest is unseen piece by piece. The looks style the fields with
+   strong selectors, hence !important. */
+[data-stage3d-wall='field'] [data-stage-spot='field'],
+[data-stage3d-wall='field'] [data-stage-spot='field'] :not(button, button *) {
+  border-color: transparent !important;
+  outline-color: transparent !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: transparent !important;
+}
+
+[data-stage3d-wall='field'] [data-stage-spot='field'] :is(canvas, svg):not(button *) {
+  opacity: 0;
+}
+
+/* The cards of a chain have their buttons in the corner that Godot leaves free. */
+[data-stage3d-wall='field'] [data-stage-spot='field'] li button {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
 }
 
 .stage3d-frame-rate {

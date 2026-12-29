@@ -3009,7 +3009,7 @@ describe('look of the screens', () => {
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'setRoomLook', look: 'animated' }])
   })
 
-  it('puts the screens of a room in Trickfilm in front of the sunny valley of Trickfilm', () => {
+  it('puts the screens of a room in Trickfilm in front of the backdrop of Trickfilm', () => {
     render(<App />)
 
     act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))

@@ -102,15 +102,16 @@ async function phoneWithReceivedData(browser: Parameters<typeof phone>[0]) {
   return { page, received }
 }
 
+// The categories are drawn, and one can be part of another, like „Spiel“ of „Schauspielstar“.
 async function write(page: Page, category: string, word: string) {
-  const field = page.getByRole('textbox', { name: category })
+  const field = page.getByRole('textbox', { name: category, exact: true })
   await field.fill(word)
   await field.press('Enter')
   await expect(field).toHaveAccessibleDescription('✓ Gespeichert')
 }
 
 function cellsOf(page: Page, category: string) {
-  return page.getByRole('list', { name: category }).getByRole('listitem')
+  return page.getByRole('list', { name: category, exact: true }).getByRole('listitem')
 }
 
 test('three phones without a main screen write a turn of Stadt, Land, Fluss, stop it, challenge and vote on a field and see the points, and no phone receives a foreign answer or a word list before the reveal', async ({

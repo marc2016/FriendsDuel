@@ -20,6 +20,7 @@ const room = {
   serverTime: 0,
   maxPlayers: 12,
   watched: false,
+  directors: [],
   look: 'show3d',
   order: 'FIXED',
   preview: 'SHOWN',

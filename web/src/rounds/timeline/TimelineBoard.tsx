@@ -17,14 +17,17 @@ type TimelineBoardProps = {
   view: TimelineView
   /** Without it the gaps only show the tips. */
   onChoose?: (gap: number) => void
+  /** The 3D show draws the cards of the own screen where they are here, below the buttons. */
+  own?: boolean
 }
 
 /**
  * The line with its cards on a large screen, as on the television. The gaps lie between the cards;
  * a gap somebody is for is marked, and on the own screen a click chooses it.
  */
-export function TimelineBoard({ view, onChoose }: TimelineBoardProps) {
+export function TimelineBoard({ view, onChoose, own }: TimelineBoardProps) {
   const { line } = view
+  const spots = own && !view.reveal
   const upright = useMediaQuery(UPRIGHT)
   const rows = upright ? Math.ceil(line.length / CARDS_PER_ROW_UPRIGHT) : isLong(line) ? 2 : 1
   const perRow = Math.ceil(line.length / rows)
@@ -39,13 +42,14 @@ export function TimelineBoard({ view, onChoose }: TimelineBoardProps) {
             aria-label={rows === 1 ? 'Zeitstrahl' : `Zeitstrahl, Reihe ${row + 1}`}
             className="relative flex items-stretch justify-center pb-[2.6cqh] before:absolute before:inset-x-0 before:bottom-[0.9cqh] before:h-[0.6cqh] before:bg-gold"
           >
-            {row === 0 && <Gap view={view} gap={0} onChoose={onChoose} />}
+            {row === 0 && <Gap view={view} gap={0} onChoose={onChoose} spots={spots} />}
             {line.slice(first, first + perRow).map((card, index) => {
               const position = first + index
               return [
                 <li
                   key={card.title}
                   data-testid="line-card"
+                  data-stage-spot={spots ? `card-${position}` : undefined}
                   style={{ maxWidth: `${Math.min(WIDEST_CARD, room / perRow)}cqw` }}
                   className={cn(
                     'relative flex min-w-0 flex-1 flex-col items-center border-[0.4cqmin] bg-card px-[0.5cqw] py-[0.8cqh] text-center',
@@ -89,6 +93,7 @@ export function TimelineBoard({ view, onChoose }: TimelineBoardProps) {
                   view={view}
                   gap={position + 1}
                   onChoose={onChoose}
+                  spots={spots}
                 />,
               ]
             })}
@@ -103,9 +108,10 @@ type GapProps = {
   view: TimelineView
   gap: number
   onChoose?: (gap: number) => void
+  spots?: boolean
 }
 
-function Gap({ view, gap, onChoose }: GapProps) {
+function Gap({ view, gap, onChoose, spots }: GapProps) {
   const wrong = view.wrongGap === gap
   const tippers = tippersOf(view, gap)
   const mark = (
@@ -134,6 +140,7 @@ function Gap({ view, gap, onChoose }: GapProps) {
         onChoose ? 'w-[3.4cqw]' : view.reveal ? 'w-[0.9cqw]' : 'w-[2.4cqw]',
       )}
       data-testid={`gap-${gap}`}
+      data-stage-spot={spots ? `gap-${gap}` : undefined}
     >
       {onChoose && !wrong ? (
         <button

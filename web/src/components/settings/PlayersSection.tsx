@@ -69,9 +69,40 @@ export function PlayersSection({ room, controls }: PlayersSectionProps) {
           </section>
         )
       })}
+      <Directors room={room} onHandOverAdmin={controls.onHandOverAdmin} />
       {room.phase === 'LOBBY' && <AddBot room={room} onAddBot={controls.onAddBot} />}
       <AiKeysSection controls={controls.aiKeys} />
     </div>
+  )
+}
+
+// Whoever runs the room without playing, such as the television, can get the role back.
+function Directors({
+  room,
+  onHandOverAdmin,
+}: { room: RoomView } & Pick<PlayerControls, 'onHandOverAdmin'>) {
+  const others = room.directors.filter((director) => !director.self)
+  if (others.length === 0) return null
+  return (
+    <section aria-label="Ohne Mitspielen dabei" className="flex flex-col gap-2">
+      <h3 className="font-display text-xl tracking-wide uppercase">Ohne Mitspielen dabei</h3>
+      <ul className="flex flex-col gap-2">
+        {others.map((director) => (
+          <li key={director.nickname} className="flex flex-wrap items-center gap-2">
+            <span className="min-w-0 flex-1 font-medium">{director.nickname}</span>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={!director.connected}
+              aria-label={`${director.nickname} zum Raum-Admin machen`}
+              onClick={() => onHandOverAdmin(director.nickname)}
+            >
+              Zum Raum-Admin machen
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

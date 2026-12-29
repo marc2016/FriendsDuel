@@ -6,6 +6,7 @@ import { FigureField } from '@/components/FigureField'
 import { GameCover } from '@/components/GameCover'
 import { LevelBadge } from '@/components/LevelBadge'
 import { LibraryLink } from '@/components/LibraryLink'
+import { PlayAlongSwitch, usePlayAlong } from '@/components/PlayAlongSwitch'
 import { Problem } from '@/components/Problem'
 import { NumberSetting } from '@/components/settings/fields'
 import { MusicSwitch } from '@/components/MusicSwitch'
@@ -34,6 +35,7 @@ type GameDetailsPageProps = {
   games?: CatalogGame[]
   onShowCatalog: () => void
   onStart: StartQuickGame
+  onStartWithoutPlaying: () => void
   onGo: (address: string) => void
   account?: SignedInPlayer
   problem?: string
@@ -47,6 +49,7 @@ export function GameDetailsPage({
   games,
   onShowCatalog,
   onStart,
+  onStartWithoutPlaying,
   onGo,
   account,
   problem,
@@ -71,7 +74,13 @@ export function GameDetailsPage({
         {game ? (
           <div className="flex flex-col gap-4 md:grid md:grid-cols-[3fr_2fr]">
             <AboutTheGame game={game} />
-            <PlayNow game={game} onStart={onStart} account={account} problem={problem} />
+            <PlayNow
+              game={game}
+              onStart={onStart}
+              onStartWithoutPlaying={onStartWithoutPlaying}
+              account={account}
+              problem={problem}
+            />
           </div>
         ) : (
           <>
@@ -147,11 +156,13 @@ function AboutTheGame({ game: { roundType } }: { game: CatalogGame }) {
 type PlayNowProps = {
   game: CatalogGame
   onStart: StartQuickGame
+  onStartWithoutPlaying: () => void
   account?: SignedInPlayer
   problem?: string
 }
 
-function PlayNow({ game, onStart, account, problem }: PlayNowProps) {
+function PlayNow({ game, onStart, onStartWithoutPlaying, account, problem }: PlayNowProps) {
+  const [playing, setPlaying] = usePlayAlong()
   // What the player changed here wins over the account, which may be resumed only later.
   const [ownNickname, setOwnNickname] = useState<string>()
   const [ownAvatar, setOwnAvatar] = useState<Avatar>()
@@ -166,6 +177,15 @@ function PlayNow({ game, onStart, account, problem }: PlayNowProps) {
   if (started && problem) setStarted(false)
   const starting = started && !problem
 
+  function open() {
+    if (playing) {
+      start(null)
+      return
+    }
+    setStarted(true)
+    onStartWithoutPlaying()
+  }
+
   function start(bots: number | null) {
     if (ownNickname !== undefined) {
       rememberNickname(ownNickname)
@@ -178,28 +198,37 @@ function PlayNow({ game, onStart, account, problem }: PlayNowProps) {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <section aria-label="Du spielst als" className={cn(PANEL, 'flex flex-col gap-4')}>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="nickname">Du spielst als</Label>
-          <Input
-            id="nickname"
-            value={nickname}
-            onChange={(event) => setOwnNickname(event.target.value)}
-            autoComplete="off"
-          />
-        </div>
-        <FigureField avatar={avatar} team="RED" onChange={setOwnAvatar} />
+        <PlayAlongSwitch playing={playing} onChange={setPlaying} />
+        {playing && (
+          <>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="nickname">Du spielst als</Label>
+              <Input
+                id="nickname"
+                value={nickname}
+                onChange={(event) => setOwnNickname(event.target.value)}
+                autoComplete="off"
+              />
+            </div>
+            <FigureField avatar={avatar} team="RED" onChange={setOwnAvatar} />
+          </>
+        )}
         {problem && <Problem>{problem}</Problem>}
       </section>
       <section aria-labelledby="with-friends" className={cn(PANEL, 'flex flex-col gap-3')}>
         <h2 id="with-friends" className="font-display text-xl">
           Mit Freunden
         </h2>
-        <p className="text-sm">Du bekommst einen Link, den du verschicken kannst.</p>
-        <Button size="lg" disabled={starting} onClick={() => start(null)}>
+        <p className="text-sm">
+          {playing
+            ? 'Du bekommst einen Link, den du verschicken kannst.'
+            : 'Hier steht dann ein QR-Code, den alle mit dem Handy scannen.'}
+        </p>
+        <Button size="lg" disabled={starting} onClick={open}>
           Schnelles Spiel eröffnen
         </Button>
       </section>
-      <AloneNow soloPlay={game.soloPlay} starting={starting} onStart={start} />
+      {playing && <AloneNow soloPlay={game.soloPlay} starting={starting} onStart={start} />}
     </div>
   )
 }

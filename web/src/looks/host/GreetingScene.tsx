@@ -1,11 +1,15 @@
 import { useCallback, useMemo, useRef, type CSSProperties } from 'react'
 import { pixelFigure } from '@/avatar/pixel/pixelFigure'
-import type { GreetingView, Team, TeamView } from '@/generated/messages'
+import type { GreetingView, RoomView, Team, TeamView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { useLook } from '@/looks/lookContext'
 import { arrivalsIn } from '@/looks/redCarpet/introTimeline'
 import { SoftSofaPicture } from '@/looks/softStudio/SoftSofaPicture'
 import { BOTH_SOFAS, ownSofa, type BreakView } from '@/looks/studioBreak/BreakPicture'
+import { SeatNames3d, SofaCorner3d, useSofaPlaces } from '@/looks/studioBreak/SofaCorner3d'
+import { bubbleAboveTheHost } from '@/looks/studioBreak/sofaPlaces'
+import { sofaPlanOfTheGreeting, type HostWalk } from '@/looks/studioBreak/sofaPlan'
+import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { SeatNames } from '@/looks/studioBreak/SeatNames'
 import { VIEW, paintStudio } from '@/looks/studioRoom/studioRoom'
 import { useStudioCanvas, type PaintStudio } from '@/looks/studioRoom/useStudioCanvas'
@@ -21,6 +25,8 @@ const SOFA_OF = { RED: ownSofa('RED'), BLUE: ownSofa('BLUE') }
 export type GreetingSceneProps = {
   greeting: GreetingView
   teams: TeamView[]
+  /** What the look 3D-Show needs besides. */
+  for3d?: { room: RoomView; serverClockOffset: number; host: HostWalk }
   waving?: boolean
   viewerNickname?: string
   onWave?: () => void
@@ -33,36 +39,58 @@ export type GreetingSceneProps = {
 export function GreetingScene({
   greeting,
   teams,
+  for3d,
   waving = false,
   viewerNickname,
   onWave,
 }: GreetingSceneProps) {
   const wide = useWideScreen()
+  const godotHasIt = useStage3dScene('sofas')
+  const places = useSofaPlaces()
   const guest = arrivalsIn(teams).find(({ nickname }) => nickname === greeting.nickname)
   const host = hostBeside(teams, greeting.nickname)
   if (!guest || host === undefined) {
     return null
   }
   const view = wide ? BOTH_SOFAS : SOFA_OF[guest.team]
+  const in3d = godotHasIt ? for3d : undefined
   return (
-    <div data-testid="greeting-scene" data-place="sofas" className="break-scene sofa-greeting">
+    <div
+      data-testid="greeting-scene"
+      data-place="sofas"
+      data-in-3d={in3d ? true : undefined}
+      className="break-scene sofa-greeting"
+    >
+      {in3d && (
+        <SofaCorner3d
+          room={in3d.room}
+          plan={sofaPlanOfTheGreeting(in3d.host, waving)}
+          serverClockOffset={in3d.serverClockOffset}
+        />
+      )}
       <div
         className="break-set"
         style={{ '--view-width': view.width, '--view-height': view.height } as CSSProperties}
       >
         <div className="break-picture">
-          <SofaPicture
-            teams={teams}
-            view={view}
-            host={host}
-            waving={waving ? guest.nickname : undefined}
-          />
-          <SeatNames
-            teams={teams}
-            view={view}
-            onlyTeam={wide ? undefined : guest.team}
-            highlighted={guest.nickname}
-          />
+          {in3d ? (
+            places && <SeatNames3d teams={teams} places={places} highlighted={guest.nickname} />
+          ) : (
+            <>
+              <SofaPicture
+                teams={teams}
+                view={view}
+                host={host}
+                waving={waving ? guest.nickname : undefined}
+              />
+              <SeatNames
+                teams={teams}
+                view={view}
+                onlyTeam={wide ? undefined : guest.team}
+                highlighted={guest.nickname}
+              />
+            </>
+          )}
           {/* The picture shows both figures; screen readers hear who they are. */}
           <span role="img" aria-label="Moderator" className="sr-only" />
           <span
@@ -75,7 +103,13 @@ export function GreetingScene({
         <p
           data-testid="speech-bubble"
           className="break-bubble"
-          style={wide ? bubbleBeside(host, view) : undefined}
+          style={
+            in3d && places
+              ? bubbleAboveTheHost(places)
+              : wide
+                ? bubbleBeside(host, view)
+                : undefined
+          }
         >
           {greetingSentence(greeting.sentence, guest.nickname, guest.teamName)}
         </p>

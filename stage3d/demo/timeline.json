@@ -1,0 +1,717 @@
+[
+ {
+  "type": "state",
+  "state": {
+   "scene": "studio",
+   "serverClockOffset": 0,
+   "still": false,
+   "standings": false,
+   "wall": "godot",
+   "layout": {
+    "width": 1920,
+    "height": 1080,
+    "wall": [
+     0.24,
+     0.09,
+     0.52,
+     0.72
+    ],
+    "teams": {
+     "RED": [
+      0.02,
+      0.3,
+      0.2,
+      0.6
+     ],
+     "BLUE": [
+      0.78,
+      0.3,
+      0.2,
+      0.6
+     ]
+    }
+   },
+   "spotlit": [
+    "Anna"
+   ],
+   "finished": {},
+   "moods": {},
+   "notes": {},
+   "turn": "Anna ist am Zug",
+   "props": {},
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "timeline",
+      "name": "Zeitstrahl"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "timeline",
+      "content": {
+       "cardNumber": 6,
+       "cardCount": 12,
+       "phase": "placing",
+       "card": {
+        "title": "Erste SMS",
+        "event": "in Großbritannien verschickt",
+        "icon": "phone"
+       },
+       "line": [
+        {
+         "title": "Buchdruck",
+         "event": "erschienen",
+         "year": 1450,
+         "icon": "book",
+         "about": true
+        },
+        {
+         "title": "Eiffelturm",
+         "event": "erschienen",
+         "year": 1889,
+         "icon": "tower",
+         "about": false
+        },
+        {
+         "title": "Mondlandung",
+         "event": "erschienen",
+         "year": 1969,
+         "icon": "moon",
+         "about": false
+        },
+        {
+         "title": "Toy Story",
+         "event": "erschienen",
+         "year": 1995,
+         "icon": "film",
+         "about": false
+        },
+        {
+         "title": "Erstes iPhone",
+         "event": "erschienen",
+         "year": 2007,
+         "icon": "phone",
+         "about": false
+        }
+       ],
+       "teamAtTurn": "RED",
+       "wrongGap": null,
+       "points": 10,
+       "countsTwice": false,
+       "players": [
+        {
+         "nickname": "Anna",
+         "team": "RED"
+        },
+        {
+         "nickname": "Ben",
+         "team": "RED"
+        },
+        {
+         "nickname": "Eva",
+         "team": "RED"
+        },
+        {
+         "nickname": "Carla",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Dennis",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Finn",
+         "team": "BLUE"
+        }
+       ],
+       "tips": [
+        {
+         "nickname": "Anna",
+         "gap": 3,
+         "locked": true
+        },
+        {
+         "nickname": "Ben",
+         "gap": 4,
+         "locked": false
+        }
+       ],
+       "me": null,
+       "reveal": null,
+       "roundPoints": {
+        "RED": 40,
+        "BLUE": 30
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 2
+ },
+ {
+  "type": "state",
+  "state": {
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "timeline",
+      "name": "Zeitstrahl"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "timeline",
+      "content": {
+       "cardNumber": 6,
+       "cardCount": 12,
+       "phase": "stealing",
+       "card": {
+        "title": "Erste SMS",
+        "event": "in Großbritannien verschickt",
+        "icon": "phone"
+       },
+       "line": [
+        {
+         "title": "Buchdruck",
+         "event": "erschienen",
+         "year": 1450,
+         "icon": "book",
+         "about": true
+        },
+        {
+         "title": "Eiffelturm",
+         "event": "erschienen",
+         "year": 1889,
+         "icon": "tower",
+         "about": false
+        },
+        {
+         "title": "Mondlandung",
+         "event": "erschienen",
+         "year": 1969,
+         "icon": "moon",
+         "about": false
+        },
+        {
+         "title": "Toy Story",
+         "event": "erschienen",
+         "year": 1995,
+         "icon": "film",
+         "about": false
+        },
+        {
+         "title": "Erstes iPhone",
+         "event": "erschienen",
+         "year": 2007,
+         "icon": "phone",
+         "about": false
+        }
+       ],
+       "teamAtTurn": "BLUE",
+       "wrongGap": 4,
+       "points": 5,
+       "countsTwice": false,
+       "players": [
+        {
+         "nickname": "Anna",
+         "team": "RED"
+        },
+        {
+         "nickname": "Ben",
+         "team": "RED"
+        },
+        {
+         "nickname": "Eva",
+         "team": "RED"
+        },
+        {
+         "nickname": "Carla",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Dennis",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Finn",
+         "team": "BLUE"
+        }
+       ],
+       "tips": [
+        {
+         "nickname": "Carla",
+         "gap": 3,
+         "locked": false
+        }
+       ],
+       "me": null,
+       "reveal": null,
+       "roundPoints": {
+        "RED": 40,
+        "BLUE": 30
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 2
+ },
+ {
+  "type": "state",
+  "state": {
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "timeline",
+      "name": "Zeitstrahl"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "timeline",
+      "content": {
+       "cardNumber": 6,
+       "cardCount": 12,
+       "phase": "revealing",
+       "card": {
+        "title": "Erste SMS",
+        "event": "in Großbritannien verschickt",
+        "icon": "phone"
+       },
+       "line": [
+        {
+         "title": "Buchdruck",
+         "event": "erschienen",
+         "year": 1450,
+         "icon": "book",
+         "about": true
+        },
+        {
+         "title": "Eiffelturm",
+         "event": "erschienen",
+         "year": 1889,
+         "icon": "tower",
+         "about": false
+        },
+        {
+         "title": "Mondlandung",
+         "event": "erschienen",
+         "year": 1969,
+         "icon": "moon",
+         "about": false
+        },
+        {
+         "title": "Erste SMS",
+         "event": "in Großbritannien verschickt",
+         "year": 1992,
+         "icon": "phone",
+         "about": false
+        },
+        {
+         "title": "Toy Story",
+         "event": "erschienen",
+         "year": 1995,
+         "icon": "film",
+         "about": false
+        },
+        {
+         "title": "Erstes iPhone",
+         "event": "erschienen",
+         "year": 2007,
+         "icon": "phone",
+         "about": false
+        }
+       ],
+       "teamAtTurn": null,
+       "wrongGap": null,
+       "points": 10,
+       "countsTwice": false,
+       "players": [
+        {
+         "nickname": "Anna",
+         "team": "RED"
+        },
+        {
+         "nickname": "Ben",
+         "team": "RED"
+        },
+        {
+         "nickname": "Eva",
+         "team": "RED"
+        },
+        {
+         "nickname": "Carla",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Dennis",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Finn",
+         "team": "BLUE"
+        }
+       ],
+       "tips": [],
+       "me": null,
+       "reveal": {
+        "position": 3,
+        "fact": "Der Text lautete „Merry Christmas“.",
+        "source": "Wikipedia: Short Message Service",
+        "placer": "RED",
+        "scorer": "BLUE",
+        "points": 5
+       },
+       "roundPoints": {
+        "RED": 40,
+        "BLUE": 35
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,422 @@
+[
+ {
+  "type": "state",
+  "state": {
+   "scene": "studio",
+   "serverClockOffset": 0,
+   "still": false,
+   "standings": false,
+   "wall": "godot",
+   "layout": {
+    "width": 1920,
+    "height": 1080,
+    "wall": [
+     0.24,
+     0.09,
+     0.52,
+     0.72
+    ],
+    "teams": {
+     "RED": [
+      0.02,
+      0.3,
+      0.2,
+      0.6
+     ],
+     "BLUE": [
+      0.78,
+      0.3,
+      0.2,
+      0.6
+     ]
+    }
+   },
+   "spotlit": [
+    "Anna"
+   ],
+   "finished": {},
+   "moods": {},
+   "notes": {},
+   "turn": "Anna ist am Zug",
+   "props": {},
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "mapPin",
+      "name": "Wo liegt das?"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "mapPin",
+      "content": {
+       "placeNumber": 1,
+       "placeCount": 5,
+       "question": "Kassel",
+       "showStates": true,
+       "players": [
+        {
+         "nickname": "Anna",
+         "team": "RED"
+        },
+        {
+         "nickname": "Ben",
+         "team": "RED"
+        },
+        {
+         "nickname": "Carla",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Dirk",
+         "team": "BLUE"
+        }
+       ],
+       "locked": [
+        "Anna",
+        "Carla"
+       ],
+       "ownPin": null,
+       "roundPoints": {
+        "RED": 0,
+        "BLUE": 0
+       },
+       "reveal": null
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 2
+ },
+ {
+  "type": "state",
+  "state": {
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "mapPin",
+      "name": "Wo liegt das?"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "mapPin",
+      "content": {
+       "placeNumber": 1,
+       "placeCount": 5,
+       "question": "Kassel",
+       "showStates": true,
+       "players": [
+        {
+         "nickname": "Anna",
+         "team": "RED"
+        },
+        {
+         "nickname": "Ben",
+         "team": "RED"
+        },
+        {
+         "nickname": "Carla",
+         "team": "BLUE"
+        },
+        {
+         "nickname": "Dirk",
+         "team": "BLUE"
+        }
+       ],
+       "locked": [
+        "Anna",
+        "Ben",
+        "Carla",
+        "Dirk"
+       ],
+       "ownPin": null,
+       "roundPoints": {
+        "RED": 0,
+        "BLUE": 10
+       },
+       "reveal": {
+        "answer": "Kassel",
+        "region": "Hessen",
+        "source": "Wikipedia: Kassel",
+        "latitude": 51.3158,
+        "longitude": 9.4979,
+        "pins": [
+         {
+          "nickname": "Dirk",
+          "team": "BLUE",
+          "latitude": 51.1,
+          "longitude": 9.8,
+          "kilometres": 32,
+          "closest": true,
+          "bullseye": false
+         },
+         {
+          "nickname": "Anna",
+          "team": "RED",
+          "latitude": 50.6,
+          "longitude": 9,
+          "kilometres": 87,
+          "closest": false,
+          "bullseye": false
+         },
+         {
+          "nickname": "Carla",
+          "team": "BLUE",
+          "latitude": 52.4,
+          "longitude": 10.4,
+          "kilometres": 136,
+          "closest": false,
+          "bullseye": false
+         },
+         {
+          "nickname": "Ben",
+          "team": "RED",
+          "latitude": 49.6,
+          "longitude": 11.2,
+          "kilometres": 226,
+          "closest": false,
+          "bullseye": false
+         }
+        ],
+        "winners": [
+         "BLUE"
+        ],
+        "points": {
+         "RED": 0,
+         "BLUE": 10
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+]

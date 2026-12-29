@@ -49,6 +49,7 @@ var _is_host := false
 var _seated := false
 var _movement := ""
 var _before := ""
+var _mood_before := "idle"
 var _once_left := 0.0
 var _blink_in := randf_range(1.0, 5.0)
 var _blinking := false
@@ -104,6 +105,7 @@ func play_once(movement: String) -> void:
 	# A second movement during the first still goes back to the lasting one.
 	if _once_left <= 0.0:
 		_before = _movement
+		_mood_before = mood
 	_start(movement, 0.2)
 	_once_left = _player.current_animation_length / _player.speed_scale
 
@@ -128,6 +130,7 @@ func _process(delta: float) -> void:
 		if _once_left <= 0.0:
 			var done := _movement
 			_start(_before if _before else "stand", 0.25)
+			mood = _mood_before
 			finished.emit(done)
 	_blink_in -= delta
 	if _blink_in <= 0.0:

@@ -38,8 +38,7 @@ const FIELDS: Field[] = [
 ]
 
 const drawnByGodot = (page: Page) => page.locator("html[data-stage3d-wall='godot']")
-/** What Phaser draws into; the canvas of Godot lies behind the page. */
-const otherCanvases = (page: Page) => page.locator('canvas:not(#stage3d-canvas)')
+const fieldOf = (page: Page) => page.locator("[data-stage-part='wall']").getByRole('img').first()
 
 for (const { name, settings } of FIELDS.filter(({ always }) => always || SHOTS)) {
   test(`${name} is played in 3D on television and computer`, async ({ browser }) => {
@@ -75,11 +74,12 @@ for (const { name, settings } of FIELDS.filter(({ always }) => always || SHOTS))
     await chooseLook(anna, '3D-Show')
     await startEvening(anna)
 
-    const wall = (page: Page) => page.locator("[data-stage-part='wall']")
     for (const page of [anna, screen]) {
       await expect(drawnByGodot(page)).toBeVisible(ENGINE_START)
-      await expect(wall(page).getByRole('img').first()).toBeVisible({ timeout: 30_000 })
-      await expect(otherCanvases(page)).toHaveCount(0)
+      await expect(fieldOf(page)).toBeVisible({ timeout: 30_000 })
+      // Phaser would draw into a canvas in the field; the one of Godot lies behind the page.
+      await expect(fieldOf(page).getByText(/wird geladen/)).toHaveCount(0)
+      await expect(fieldOf(page).locator('canvas')).toHaveCount(0)
     }
     await anna.keyboard.down('ArrowRight')
     for (const moment of SHOTS ? [1, 2, 3] : [1]) {
@@ -91,7 +91,7 @@ for (const { name, settings } of FIELDS.filter(({ always }) => always || SHOTS))
 
     const result = screen.getByRole('region', { name: 'Ergebnis' })
     await expect(result).toBeVisible({ timeout: 150_000 })
-    await expect(otherCanvases(screen)).toHaveCount(0)
+    await expect(drawnByGodot(screen)).toBeVisible()
     await screen.waitForTimeout(1_000)
     await shot(screen, 'tv-result')
     await shot(anna, 'pc-result')

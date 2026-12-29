@@ -85,9 +85,8 @@ func _hit(part: Vector2) -> Vector2:
 	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
 	if not camera:
 		return (part - Vector2(0.5, 0.5)) * Vector2(area.x, -area.y)
-	var at := part * get_viewport().get_visible_rect().size
-	var origin := to_local(camera.project_ray_origin(at))
-	var way := global_basis.inverse() * camera.project_ray_normal(at)
+	var origin := to_local(camera.global_position)
+	var way := to_local(_behind_screen(camera, part, 1.0)) - origin
 	var far := (DEPTH - origin.z) / way.z if way.z else 0.0
 	return Vector2(origin.x + way.x * far, origin.y + way.y * far)
 

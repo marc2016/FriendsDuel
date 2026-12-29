@@ -33,16 +33,16 @@ On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in fro
 
 ## How it is put together
 
-| Place                | What                                                                             |
-| -------------------- | -------------------------------------------------------------------------------- |
-| `main.gd`            | Shows the scene the page asks for; `SCENES` lists what Godot draws               |
-| `stage_set.gd`       | `StageSet`, the base of every scene, with the keys of the state                  |
-| `bridge/page.gd`     | Autoload `Page`: `server_now()`, `tell(type, data)`, `give_up(reason)`           |
-| `studio/`            | The studio during a round                                                        |
-| `games/`             | `GameBoard`, the base of a game on the wall; `Games.BOARDS` lists them           |
-| `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text) |
-| `figures/`           | The players and the host                                                         |
-| `web/src/looks/stage3d/` | The side of the page: engine, state, layout, style sheet                     |
+| Place                    | What                                                                                |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| `main.gd`                | Shows the scene the page asks for; `SCENES` lists what Godot draws                  |
+| `stage_set.gd`           | `StageSet`, the base of every scene, with the keys of the state                     |
+| `bridge/page.gd`         | Autoload `Page`: `server_now()`, `tell(type, data)`, `give_up(reason)`              |
+| `studio/`                | The studio during a round                                                           |
+| `games/`                 | `GameBoard`, the base of a game on the wall; `Games.BOARDS` lists them              |
+| `kit/`                   | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text) |
+| `figures/`               | The players and the host                                                            |
+| `web/src/looks/stage3d/` | The side of the page: engine, state, layout, style sheet                            |
 
 The page sends JSON: `state` (everything, on each change), `moment` (a live effect, once), `sleep`
 and `wake`. The type `StageState` in `web/src/looks/stage3d/stageState.ts` describes the state.
@@ -65,6 +65,9 @@ drawing of the page lies on the wall without a gap on every screen.
    - What only this device knows, such as a chosen place: `useStage3dDetail({ place })` in the view,
      `detail.get("place")` on the board. Each change calls `show_view` again.
    - `GameBoard` itself draws the frame around the control that the keyboard is on.
+
+Games on a playing field, in which everything moves at once, share more: see
+[games/field/README.md](games/field/README.md).
 
 ## Adding a scene
 

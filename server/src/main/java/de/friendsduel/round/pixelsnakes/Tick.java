@@ -31,7 +31,7 @@ final class Tick {
     List<Snake> playing = moved.stream().filter(snake -> !snake.trail().isEmpty()).toList();
     Map<Nickname, Crash> crashes =
         playing.stream()
-            .flatMap(snake -> crashOf(snake, playing, arena).stream())
+            .flatMap(snake -> crashOf(snake, playing, state).stream())
             .collect(Collectors.toMap(Crash::player, crash -> crash));
     List<Snake> safe =
         playing.stream().filter(snake -> !crashes.containsKey(snake.player())).toList();
@@ -72,14 +72,14 @@ final class Tick {
             .toList());
   }
 
-  /** A snake may cross its own body, but neither a wall nor another snake. */
-  private static Optional<Crash> crashOf(Snake snake, List<Snake> playing, Arena arena) {
+  /** A snake may cross itself and its teammates, but neither a wall nor an opponent. */
+  private static Optional<Crash> crashOf(Snake snake, List<Snake> playing, PixelSnakes state) {
     Spot head = snake.head();
-    if (!arena.holds(head, PixelSnakesRules.HALF_WIDTH)) {
+    if (!state.arena().holds(head, PixelSnakesRules.HALF_WIDTH)) {
       return Optional.of(new Crash(snake.player(), Crash.Cause.WALL, head));
     }
     for (Snake other : playing) {
-      if (other == snake) {
+      if (other == snake || state.areTeammates(snake.player(), other.player())) {
         continue;
       }
       if (isInFront(snake, other.head())) {

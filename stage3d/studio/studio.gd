@@ -5,6 +5,8 @@ extends StageSet
 ## StudioLayout. How a game gets onto the wall is written in README.md.
 
 const SLIDE_SECONDS := 1.4
+## Crest and room code of the page take this part of the height above the teams.
+const PAGE_HEAD := 0.105
 
 var wall := LedWall.new()
 ## For a game with real 3D parts: middle of the wall, z pointing to the camera, in metres.
@@ -27,6 +29,7 @@ var _still := false
 var _audience_does: Variant = null
 var _measured := {}
 var _seen_canvas := Vector2.ZERO
+var _with_notes := false
 var _from: StudioLayout
 var _to: StudioLayout
 var _now: StudioLayout
@@ -137,13 +140,15 @@ func _layout() -> StudioLayout:
 
 
 func _measure(measured: Dictionary) -> void:
+	var with_notes := not _dictionary("notes").is_empty()
 	var canvas := _canvas()
-	if measured == _measured and canvas == _seen_canvas and _to:
+	if measured == _measured and canvas == _seen_canvas and with_notes == _with_notes and _to:
 		return
 	var same_canvas := canvas == _seen_canvas
 	_measured = measured
+	_with_notes = with_notes
 	_seen_canvas = canvas
-	var next := StudioLayout.from_page(measured, measured.get("width", canvas.x) / maxf(measured.get("height", canvas.y), 1.0))
+	var next := StudioLayout.from_page(measured, measured.get("width", canvas.x) / maxf(measured.get("height", canvas.y), 1.0), with_notes)
 	# Only a new shot slides. A window that changes its size, or a longer text, is followed at once,
 	# because the drawing of the page is already there.
 	var slides := _now != null and same_canvas and next.shot != _now.shot and not _still
@@ -168,7 +173,7 @@ func _place(layout: StudioLayout) -> void:
 	for team in StudioLayout.TEAMS:
 		_desks[team].position = Vector3(layout.desk_x[team], 0, layout.desk_z)
 		var sign_at := layout.behind_desk(team, sign_z)
-		sign_at.y = layout.height_at(layout.wall_centre.y + layout.wall_size.y / 2 - 0.5, sign_z)
+		sign_at.y = layout.height_at(minf(layout.wall_centre.y + layout.wall_size.y / 2 - 0.5, layout.frame.end.y - layout.frame.size.y * PAGE_HEAD - 0.6), sign_z)
 		_desks[team].fit(layout.desk_width[team], layout.shot == "close", sign_at - _desks[team].position, sharpness)
 		_desks[team].visible = layout.shot != "full"
 		_teams[team].visible = layout.shot != "full"
@@ -191,9 +196,9 @@ func _seat_teams() -> void:
 
 
 func _show_teams() -> void:
-	var room: Dictionary = _state.get("room") if _state.get("room") is Dictionary else {}
-	var finished: Dictionary = _state.get("finished") if _state.get("finished") is Dictionary else {}
-	var notes: Dictionary = _state.get("notes") if _state.get("notes") is Dictionary else {}
+	var room: Dictionary = _dictionary("room")
+	var finished: Dictionary = _dictionary("finished")
+	var notes: Dictionary = _dictionary("notes")
 	var spotlit: Array = _state.get("spotlit") if _state.get("spotlit") is Array else []
 	for team: Dictionary in room.get("teams", []):
 		var id: String = team["id"]
@@ -202,11 +207,11 @@ func _show_teams() -> void:
 			shown["own"] = player["nickname"] == _state.get("viewer")
 			shown["lamp"] = finished.get(player["nickname"])
 			return shown)
-		var free := int(_state.get("free", {}).get(id, 0)) if _state.get("free") is Dictionary else 0
+		var free := int(_dictionary("free").get(id, 0))
 		_desks[id].show_team(team.get("name", ""), _points_of(room, id), players, spotlit)
 		_teams[id].show_players(players, free, spotlit)
 		_teams[id].show_notes(notes)
-		_teams[id].show_moods(_state.get("moods") if _state.get("moods") is Dictionary else {}, _still)
+		_teams[id].show_moods(_dictionary("moods"), _still)
 	_seat_teams()
 
 
@@ -264,6 +269,11 @@ func _team_of(nickname: String) -> String:
 		if team.players.any(func(player: Dictionary) -> bool: return player.nickname == nickname):
 			return team.id
 	return ""
+
+
+# The page leaves out or empties what a scene does not have.
+func _dictionary(key: String) -> Dictionary:
+	return _state[key] if _state.get(key) is Dictionary else {}
 
 
 func _points_of(room: Dictionary, team: String) -> Variant:

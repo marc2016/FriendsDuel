@@ -32,9 +32,10 @@ var host_x := 0.0
 var host_scale := 0.0
 
 
-static func from_page(layout: Dictionary, aspect: float) -> StudioLayout:
+## With notes above the heads the teams need more height, so the camera stands a little further away.
+static func from_page(layout: Dictionary, aspect: float, with_notes := false) -> StudioLayout:
 	var result := StudioLayout.new()
-	result._read(layout, maxf(aspect, 0.2))
+	result._read(layout, maxf(aspect, 0.2), FIGURE_HEIGHT + (0.6 if with_notes else 0.0))
 	return result
 
 
@@ -125,7 +126,7 @@ func _scale(z: float) -> float:
 	return eye.z / (eye.z - z)
 
 
-func _read(layout: Dictionary, aspect: float) -> void:
+func _read(layout: Dictionary, aspect: float, figure_height: float) -> void:
 	var wall := _rect(layout.get("wall"), Rect2(0.15, 0.05, 0.7, 0.47))
 	var teams: Dictionary = layout.get("teams") if layout.get("teams") is Dictionary else {}
 	var places := {}
@@ -143,7 +144,7 @@ func _read(layout: Dictionary, aspect: float) -> void:
 	desk_z = set_up["desk"]
 	var s := _scale(desk_z)
 	var tallest := maxf(places["RED"].size.y, 0.05)
-	var width := clampf(FIGURE_HEIGHT * s * aspect / tallest, NARROWEST, WIDEST) if shot == "wide" else 14.4
+	var width := clampf(figure_height * s * aspect / tallest, NARROWEST, WIDEST) if shot == "wide" else 14.4
 	var height := width / aspect
 	# The floor under the desks lies at the lower edge of the rectangle of the teams.
 	var bottom := maxf(places["RED"].end.y, places["BLUE"].end.y)

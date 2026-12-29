@@ -65,7 +65,7 @@ Wer aus dem eigenen Arbeitsstand bauen will, nimmt `compose.build.yaml` dazu. Si
 docker compose -f compose.yaml -f compose.build.yaml up --detach --build --wait
 ```
 
-Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrigen Befehle dieses Abschnitts gelten dann ebenso, jeweils mit `-f compose.yaml -f compose.build.yaml`; bequemer ist `COMPOSE_FILE=compose.yaml:compose.build.yaml` in `.env`.
+Der erste Bau lädt Maven- und npm-Pakete und Godot für den Look „3D-Show“ (etwa 76 MB von GitHub) und dauert einige Minuten. Alle übrigen Befehle dieses Abschnitts gelten dann ebenso, jeweils mit `-f compose.yaml -f compose.build.yaml`; bequemer ist `COMPOSE_FILE=compose.yaml:compose.build.yaml` in `.env`.
 
 ### Einstellungen im Compose-Betrieb
 
@@ -232,7 +232,7 @@ Hinter einem weiteren Proxy muss dafür `FRIENDSDUEL_PROXIES_IN_FRONT` stimmen (
 
 ### Sicherheits-Header
 
-`web` liefert die Oberfläche mit einer Content-Security-Policy aus: Browser laden Skripte, Bilder und Töne nur von der Adresse des Spiels, und keine fremde Seite kann das Spiel in einem Rahmen einbinden. Ein vorgeschalteter Proxy darf keine eigenen Skripte in die Seite einfügen, sonst blockiert der Browser sie.
+`web` liefert die Oberfläche mit einer Content-Security-Policy aus: Browser laden Skripte, Bilder und Töne nur von der Adresse des Spiels, und keine fremde Seite kann das Spiel in einem Rahmen einbinden. Für die 3D-Engine des Looks „3D-Show“ erlaubt sie zusätzlich WebAssembly (`wasm-unsafe-eval`). Diese Engine ist 32 MB groß, gepackt 9,6 MB, und nur Geräte, die den Look zeigen, laden sie. Ein vorgeschalteter Proxy darf keine eigenen Skripte in die Seite einfügen, sonst blockiert der Browser sie.
 
 ### Rundentyp „Filmplakate“
 

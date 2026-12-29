@@ -12,10 +12,13 @@ extends StageSet
 ## trophy, -1 for the host), `celebrates` (a tie was just announced) and `lines` (the writing on
 ## the wall: [small, large, small]).
 
-const WALL_DISTANCE := 12.0
 const LEAST_WALL := 0.36
-const STAGE_DISTANCE := 8.8
-const HOST_DISTANCE := 9.0
+## How far platforms and host stand in front of the wall, as far as the desks in the wide shot.
+const STAGE_Z: float = StudioLayout.WIDE["desk"]
+const HOST_Z := STAGE_Z - 0.2
+## The height of what the camera shows of the plane of the wall.
+const SHOWN_HEIGHT := 9.0
+const AUDIENCE_LOWER := 0.15
 const STEPS := [0.22, 0.44, 0.66]
 const PLAQUE_HEIGHT := 0.46
 const TROPHY_IN_HANDS := 0.85
@@ -24,8 +27,10 @@ const TROPHY_ON_STAGE := 2.0
 const LIFTED := Vector3(0, 1.76, 0.1)
 
 var _camera := Camera3D.new()
-var _room := StudioRoom.new()
-var _wall := StudioWall.new()
+var _studio := StudioSet.new()
+var _wall := LedWall.new()
+var _audience := Audience.new()
+var _audience_does: Variant = null
 var _host := Figure.host()
 var _set := Node3D.new()
 var _confetti := FinaleConfetti.new()
@@ -35,15 +40,11 @@ var _trophy: FinaleTrophy
 var _holder: Figure
 var _built := []
 var _winner := ""
-var _floor_line := -2.5
-var _canvas := Vector2(1920, 1080)
+var _view := StudioLayout.new()
 
 
 func _init() -> void:
-	_camera.fov = Studio.CAMERA_ANGLE
-	_camera.near = 0.5
-	_camera.far = 60.0
-	for part: Node in [_camera, _room, _wall, _host, _set, _confetti]:
+	for part: Node in [Studio.surroundings(), Studio.sun(), _camera, _studio, _wall, _audience, _host, _set, _confetti]:
 		add_child(part)
 
 
@@ -60,7 +61,9 @@ func show_state(state: Dictionary) -> void:
 	var props: Dictionary = state.get("props", {})
 	var named: Variant = match_now.get("winner")
 	_winner = named if finale and named is String else ""
-	_room.still = still
+	for part in [_studio, _wall, _audience]:
+		part.set_still(still)
+	_show_audience(state.get("audience"), still)
 	var points := {}
 	for score: Dictionary in match_now.scores:
 		points[score.team] = int(score.points)
@@ -86,11 +89,6 @@ func show_state(state: Dictionary) -> void:
 			_platforms[team].rise(shares[team], points.get(team, 0), still)
 
 
-## What the audience does, as in the studio.
-func react(reaction: String) -> void:
-	_room.reaction = reaction
-
-
 func platform(team: String) -> FinalePlatform:
 	return _platforms.get(team)
 
@@ -113,6 +111,15 @@ static func shares_of(points: Dictionary) -> Dictionary:
 	return shares
 
 
+# Each reaction plays once, as in the studio.
+func _show_audience(reaction: Variant, still: bool) -> void:
+	if reaction == _audience_does:
+		return
+	_audience_does = reaction
+	if reaction != null:
+		_audience.react("ooh" if reaction == "ooh" else "clap", 2.5, still)
+
+
 static func _who(team: Dictionary) -> Array:
 	return [team.id, team.name, team.players.map(func(player):
 		return [player.nickname, player.avatar, player.get("connected", true)])]
@@ -132,48 +139,71 @@ func _clear() -> void:
 
 
 func _arrange(layout: Dictionary, finale: bool) -> void:
-	_canvas = Vector2(layout.get("width", 1920.0), layout.get("height", 1080.0))
-	var place := _in_the_studio(layout.get("wall"), WALL_DISTANCE)
+	_look_at(layout)
+	var place := _in_the_studio(layout.get("wall"), 0.0)
 	if not place.has_area():
-		place = _in_the_studio([0.17, 0.02, 0.66, 0.5], WALL_DISTANCE)
+		place = _in_the_studio([0.17, 0.02, 0.66, 0.5], 0.0)
 	# On small screens the teams leave the page little room for the result; here the wall can go on
 	# behind them.
-	var least := _in_the_studio([0, 0, 1, LEAST_WALL], WALL_DISTANCE).size.y
+	var least := SHOWN_HEIGHT * LEAST_WALL
 	if finale and place.size.y < least:
 		place = Rect2(place.position.x, place.end.y - least, place.size.x, least)
-	_wall.position = Vector3(place.get_center().x, place.get_center().y, -WALL_DISTANCE)
-	_wall.build(place.size)
+	_view.wall_centre = Vector3(place.get_center().x, place.get_center().y, 0)
+	_view.wall_size = place.size
+	_view.aim(_camera)
+	_studio.follow(_view)
+	_audience.follow(_view)
+	# Lower than in the studio, or the heads would cover the points on the platforms.
+	_audience.position.y -= AUDIENCE_LOWER
+	_wall.position = _view.wall_centre
+	_wall.fit(place.size, Vector2(16, 16), 1.0)
+	_wall.settle()
 	_wall.show_head({}, null)
-	# In the standings the page lays its own wall over this one.
-	_wall.visible = finale
-	var teams: Dictionary = layout.get("teams", {})
-	_floor_line = INF
-	for team: String in ["RED", "BLUE"]:
-		var room := _in_the_studio(teams.get(team), STAGE_DISTANCE)
-		if room.has_area():
-			_floor_line = minf(_floor_line, room.position.y)
-	if _floor_line == INF:
-		_floor_line = _in_the_studio([0, 0, 1, 0.95], STAGE_DISTANCE).position.y
-	_room.build(_floor_line, place)
-	var host_place := _in_the_studio(layout.get("host"), HOST_DISTANCE)
+	var host_place := _in_the_studio(layout.get("host"), HOST_Z)
 	_host.visible = host_place.has_area()
 	if _host.visible:
-		_host.position = Vector3(host_place.get_center().x, _floor_line, -HOST_DISTANCE)
+		_host.position = Vector3(host_place.get_center().x, 0, HOST_Z)
 		_host.scale = Vector3.ONE * clampf(host_place.size.y / 1.9, 0.5, 1.2)
 
 
-# A place on the screen, [left, top, width, height] as parts of the canvas, in metres at a distance.
-func _in_the_studio(part: Variant, distance: float) -> Rect2:
+# The camera stands as in the wide shot of the studio. The floor under the front of the platforms
+# lies at the lower edge of the places the page keeps for the teams.
+func _look_at(layout: Dictionary) -> void:
+	_view = StudioLayout.new()
+	_view.eye = StudioLayout.WIDE["eye"]
+	_view.desk_z = STAGE_Z
+	var aspect: float = layout.get("width", 1920.0) / maxf(layout.get("height", 1080.0), 1.0)
+	var size := Vector2(SHOWN_HEIGHT * aspect, SHOWN_HEIGHT)
+	var teams: Dictionary = layout.get("teams", {})
+	var lowest := 0.0
+	for team in StudioLayout.TEAMS:
+		if teams.get(team) is Array:
+			lowest = maxf(lowest, teams[team][1] + teams[team][3])
+	if lowest == 0.0:
+		lowest = 0.95
+	var top := _view.eye.y * (1.0 - _nearer(STAGE_Z)) + lowest * size.y
+	_view.frame = Rect2(-size.x / 2.0, top - size.y, size.x, size.y)
+	for team in StudioLayout.TEAMS:
+		var place := _in_the_studio(teams.get(team), STAGE_Z)
+		_view.desk_x[team] = place.get_center().x
+		_view.desk_width[team] = place.size.x
+
+
+# How much larger something is on the screen at depth `z` than at the wall.
+func _nearer(z: float) -> float:
+	return _view.eye.z / (_view.eye.z - z)
+
+
+# A place on the screen, [left, top, width, height] as parts of the canvas, in metres at depth `z`.
+func _in_the_studio(part: Variant, z: float) -> Rect2:
 	if not part is Array:
 		return Rect2()
-	var height := 2.0 * distance * tan(deg_to_rad(Studio.CAMERA_ANGLE / 2.0))
-	var seen := Vector2(height * _canvas.x / _canvas.y, height)
-	return Rect2(
-		(part[0] - 0.5) * seen.x,
-		(0.5 - part[1] - part[3]) * seen.y,
-		part[2] * seen.x,
-		part[3] * seen.y
+	var size := Vector2(part[2], part[3]) * _view.frame.size
+	var corner := Vector2(
+		_view.frame.position.x + part[0] * _view.frame.size.x, _view.frame.end.y - part[1] * _view.frame.size.y - size.y
 	)
+	var eye := Vector2(_view.eye.x, _view.eye.y)
+	return Rect2(eye + (corner - eye) / _nearer(z), size / _nearer(z))
 
 
 func _build_standings(teams: Array, layout: Dictionary) -> void:
@@ -182,11 +212,11 @@ func _build_standings(teams: Array, layout: Dictionary) -> void:
 
 
 func _add_platform(team: Dictionary, layout: Dictionary, movement: String, rises: bool) -> void:
-	var room := _in_the_studio(layout.get("teams", {}).get(team.id), STAGE_DISTANCE)
+	var room := _in_the_studio(layout.get("teams", {}).get(team.id), STAGE_Z)
 	if not room.has_area():
 		return
 	var here := FinalePlatform.new(team, room.size, movement, rises)
-	here.position = Vector3(room.get_center().x, _floor_line, -STAGE_DISTANCE - here.front())
+	here.position = Vector3(room.get_center().x, 0.0, STAGE_Z - here.front())
 	_set.add_child(here)
 	_platforms[team.id] = here
 
@@ -209,7 +239,7 @@ func _build_finale(teams: Array, points: Dictionary, layout: Dictionary, lines: 
 
 # The result on the wall. Its lower part stays free for the trophy above the heads.
 func _write(lines: Array) -> void:
-	var size := _wall.size - Vector2.ONE * Studio.FRAME * 2.0
+	var size := _view.wall_size - Vector2.ONE * LedWall.INSET * 2.0
 	var free := 0.8 if _winner else 1.0
 	var rows := [[0.12, 0.13, Look.SOFT], [0.42, 0.34, Look.GOLD], [0.74, 0.14, Look.WHITE]]
 	for i in mini(lines.size(), rows.size()):
@@ -222,7 +252,7 @@ func _write(lines: Array) -> void:
 
 
 func _add_golden_stage(team: Dictionary, points: int, layout: Dictionary) -> void:
-	var room := _in_the_studio(layout.get("teams", {}).get(team.id), STAGE_DISTANCE)
+	var room := _in_the_studio(layout.get("teams", {}).get(team.id), STAGE_Z)
 	if not room.has_area():
 		return
 	var top: float = STEPS[-1]
@@ -233,7 +263,7 @@ func _add_golden_stage(team: Dictionary, points: int, layout: Dictionary) -> voi
 	var shallow := (_winners.deep() / 2.0 + 0.35) / radius
 	# The front edge stands on the lower edge of the place, the rest behind it.
 	stage.scale = Vector3.ONE * _winners.fitting
-	stage.position = Vector3(room.get_center().x, _floor_line, -STAGE_DISTANCE - (radius + 0.5) * shallow * _winners.fitting)
+	stage.position = Vector3(room.get_center().x, 0.0, STAGE_Z - (radius + 0.5) * shallow * _winners.fitting)
 	_set.add_child(stage)
 	_add_steps(stage, radius, shallow)
 	var upper := Node3D.new()
@@ -276,11 +306,11 @@ func _add_steps(stage: Node3D, radius: float, shallow: float) -> void:
 
 
 func _add_trophy_stage(layout: Dictionary) -> void:
-	var room := _in_the_studio(layout.get("spots", {}).get("trophy"), STAGE_DISTANCE)
+	var room := _in_the_studio(layout.get("spots", {}).get("trophy"), STAGE_Z)
 	var at := room.get_center().x if room.has_area() else 0.0
 	var size := clampf(room.size.y / 2.2, 0.5, 1.2) if room.has_area() else 0.8
 	var stage := Node3D.new()
-	stage.position = Vector3(at, _floor_line, -STAGE_DISTANCE - 0.9 * size)
+	stage.position = Vector3(at, 0.0, STAGE_Z - 0.9 * size)
 	stage.scale = Vector3.ONE * size
 	_set.add_child(stage)
 	_add_steps(stage, 0.75, 0.7)
@@ -331,11 +361,11 @@ func _put_into_hands(figure: Figure) -> void:
 func _celebrate(still: bool) -> void:
 	if still or _confetti.visible:
 		return
-	var top := _in_the_studio([0, 0, 1, 1], STAGE_DISTANCE)
-	_confetti.position = Vector3(0, _floor_line, -STAGE_DISTANCE)
+	var top := _in_the_studio([0, 0, 1, 1], STAGE_Z)
+	_confetti.position = Vector3(0, 0, STAGE_Z)
 	_confetti.rain(
 		["RED", "BLUE"] if _winner.is_empty() else [_winner],
-		Vector3(top.size.x * 1.05, top.end.y - _floor_line + 0.5, 5.0)
+		Vector3(top.size.x * 1.05, top.end.y + 0.5, 5.0)
 	)
 
 
@@ -344,8 +374,8 @@ func _add_beams() -> void:
 	var colours: Array = [Look.GOLD, Look.TEAM_SOFT.get(_winner, Look.GOLD), Look.GOLD]
 	if _winner.is_empty():
 		colours = [Look.RED, Look.GOLD, Look.BLUE]
-	var top := _in_the_studio([0, 0, 1, 1], STAGE_DISTANCE)
-	var long := top.end.y - _floor_line + 1.0
+	var top := _in_the_studio([0, 0, 1, 1], STAGE_Z)
+	var long := top.end.y + 1.0
 	for i in 3:
 		var cone := CylinderMesh.new()
 		cone.top_radius = 0.08
@@ -358,7 +388,7 @@ func _add_beams() -> void:
 		material.shader = preload("res://finale/beam.gdshader")
 		material.set_shader_parameter("colour", colours[i])
 		var hinge := Node3D.new()
-		hinge.position = Vector3((i - 1) * 3.6, top.end.y + 1.0, -STAGE_DISTANCE - 1.2)
+		hinge.position = Vector3((i - 1) * 3.6, top.end.y + 1.0, STAGE_Z - 1.2)
 		hinge.rotation.z = -(i - 1) * 0.42
 		hinge.add_to_group(QualityKeeper.EXTRAS)
 		hinge.add_child(Shapes.node(cone, material, Vector3(0, -long / 2.0, 0)))

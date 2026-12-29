@@ -164,6 +164,8 @@ npm run stage3d
 
 Das exportiert die 3D-Show nach `web/public/stage3d` und lädt beim ersten Mal Godot (etwa 76 MB); installieren muss man nichts. Nach jeder Änderung in `stage3d/` den Befehl wiederholen und die Seite neu laden. Ohne diesen Export, ohne WebGL 2, auf Handys und nach einem Fehler zeigt der Look Trickfilm. Szenen und Spiele, die Godot noch nicht zeichnet, stehen ebenfalls in Trickfilm da, Spiele dabei auf der Wand des 3D-Studios.
 
+Das Studio für Lobby, Abstimmung, Ankündigung und Spiele liegt in `stage3d/studio/`; [stage3d/studio/README.md](../stage3d/studio/README.md) beschreibt die LED-Wand, die beiden Kameras und wie es bei wenigen Zeichenaufrufen bleibt. Die Seite misst, wo Wand und Teams stehen (`data-stage-part`), und das Studio stellt sich genau danach auf.
+
 `?bildrate` in der Adresse zeigt am oberen Rand, wie viele Bilder je Sekunde das Gerät schafft, zum Beispiel bei einem Fernseher in der Zuschaueransicht.
 
 ## Prüfen

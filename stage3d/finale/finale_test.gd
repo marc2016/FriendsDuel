@@ -93,3 +93,16 @@ func test_tie() -> void:
 	equal(stage.trophy().team, "", "the trophy has both colours")
 	check(stage.confetti().visible, "a tie is celebrated at once")
 	stage.free()
+
+
+func test_confetti_at_the_desk() -> void:
+	await tree.process_frame
+	var studio := Studio.new()
+	tree.root.add_child(studio)
+	studio.show_state(_state("studio", 4, 4, {"still": false}))
+	var burst: FinaleConfetti = studio.find_children("*", "FinaleConfetti", true, false)[0]
+	studio.play({"type": "scoreChanged", "team": "RED", "points": 3})
+	check(not burst.visible, "no confetti for lost points")
+	studio.play({"type": "scoreChanged", "team": "RED", "points": 6})
+	check(burst.visible, "confetti at the desk of the team that scored")
+	studio.free()

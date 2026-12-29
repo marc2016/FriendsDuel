@@ -3,6 +3,8 @@ extends Node
 
 ## Every scene that Godot draws. The page keeps the Trickfilm drawing of all others.
 const SCENES := {
+	"lobby": preload("res://studio/studio.gd"),
+	"vote": preload("res://studio/studio.gd"),
 	"studio": preload("res://studio/studio.gd"),
 	"standings": preload("res://finale/finale_set.gd"),
 	"finale": preload("res://finale/finale_set.gd"),
@@ -32,13 +34,16 @@ func _ready() -> void:
 func _on_state(state: Dictionary) -> void:
 	var wanted: String = state.get("scene", "")
 	if wanted != _name:
-		if _set:
-			_set.queue_free()
+		# Lobby, vote and games play in the same studio, which stays when only the scene changes.
+		var same: bool = _set != null and SCENES.get(wanted) == SCENES.get(_name)
 		_name = wanted
-		_set = SCENES[wanted].new() if SCENES.has(wanted) else null
-		if _set:
-			add_child(_set)
-		_quality.scene_changed()
+		if not same:
+			if _set:
+				_set.queue_free()
+			_set = SCENES[wanted].new() if SCENES.has(wanted) else null
+			if _set:
+				add_child(_set)
+			_quality.scene_changed()
 	Figure.still = state.get("still", false)
 	if _set:
 		_set.show_state(state)

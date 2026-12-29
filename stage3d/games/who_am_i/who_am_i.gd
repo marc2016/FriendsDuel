@@ -81,17 +81,20 @@ func _build_turn(place: Rect2) -> void:
 # Returns where the next line begins.
 func _build_question(turn: Dictionary, top: float, place: Rect2) -> float:
 	var h := area.y
-	var bubble := Rect2(place.position.x, top + h * 0.02, place.size.x, h * 0.21)
+	var bubble := Rect2(place.position.x, top + h * 0.02, place.size.x, h * (0.26 if _broad() else 0.21))
 	var part := group("question", bubble)
 	var tail := Shapes.node(Shapes.box(Vector3(h * 0.07, h * 0.07, 0.06)), Look.matte(Look.GOLD))
 	tail.rotation.z = PI / 4.0
 	put(tail, Rect2(bubble.position + Vector2(h * 0.32, -h * 0.035), Vector2.ONE * h * 0.07), part, 0.0)
 	plate(bubble, Look.GOLD, part)
-	write(question_text(turn), bubble.grow(-h * 0.02), h * 0.09, Look.INK, part, HORIZONTAL_ALIGNMENT_CENTER, 2)
+	write(question_text(turn), bubble.grow(-h * 0.02), h * 0.105, Look.INK, part, HORIZONTAL_ALIGNMENT_CENTER, 2)
 	top = bubble.end.y + h * 0.025
 	if view.ownVote != null:
 		write("Deine Stimme: %s" % VOTES[view.ownVote], Rect2(place.position.x, top, place.size.x, h * 0.06), h * 0.055, Look.GOLD)
 		top += h * 0.07
+	# On a broad wall the lamps at the desks say who has voted, as on the page.
+	if _broad():
+		return top
 	var voters: Array = view.players.filter(func(player): return player.nickname != turn.player)
 	var columns := mini(4, voters.size())
 	var height := h * 0.06
@@ -113,7 +116,7 @@ func _build_question(turn: Dictionary, top: float, place: Rect2) -> float:
 # The newest questions, as many as there is room for.
 func _build_history(title: String, entries: Array, place: Rect2) -> void:
 	var h := area.y
-	var row := h * 0.075
+	var row := h * 0.085
 	var most := floori((place.size.y - h * 0.055) / row)
 	if entries.is_empty() or most < 1:
 		return
@@ -122,7 +125,7 @@ func _build_history(title: String, entries: Array, place: Rect2) -> void:
 	for i in shown.size():
 		var at := Rect2(place.position + Vector2(0, h * 0.055 + i * row), Vector2(place.size.x, row * 0.9))
 		plate(at, Look.PANEL_QUIET, null, 0.03, 0.04)
-		write(entry_text(shown[i]), at.grow_individual(-h * 0.02, 0, -h * 0.02, 0), h * 0.047, Look.WHITE, null, HORIZONTAL_ALIGNMENT_LEFT, 1, 0.07)
+		write(entry_text(shown[i]), at.grow_individual(-h * 0.02, 0, -h * 0.02, 0), h * 0.055, Look.WHITE, null, HORIZONTAL_ALIGNMENT_LEFT, 1, 0.07)
 
 
 func _build_standings(place: Rect2) -> void:
@@ -149,7 +152,7 @@ func _build_reveal(place: Rect2) -> void:
 	var h := area.y
 	var terms: Array = view.reveal.terms
 	var list := place.grow_individual(0, 0, 0, -h * 0.13)
-	var places := grid(list, terms.size(), 2 if terms.size() > 4 else 1, h * 0.02, h * 0.17)
+	var places := grid(list, terms.size(), 2 if terms.size() > 4 and _broad() else 1, h * 0.02, h * 0.2)
 	for i in terms.size():
 		var entry: Dictionary = terms[i]
 		var at := places[i]
@@ -157,10 +160,14 @@ func _build_reveal(place: Rect2) -> void:
 		plate(at, Look.PANEL_QUIET, row)
 		var pad := at.size.y * 0.2
 		var width := at.size.x - pad * 2.0
-		write(entry.player, Rect2(at.position + Vector2(pad, 0), Vector2(width * 0.27, at.size.y)), at.size.y * 0.42, Look.TEAM_SOFT[entry.team], row, HORIZONTAL_ALIGNMENT_LEFT)
-		write(str(entry.term), Rect2(at.position + Vector2(pad + width * 0.29, 0), Vector2(width * 0.49, at.size.y)), at.size.y * 0.52, Look.GOLD, row, HORIZONTAL_ALIGNMENT_CENTER, 2)
+		write(entry.player, Rect2(at.position + Vector2(pad, 0), Vector2(width * 0.29, at.size.y * 0.9)), at.size.y * 0.36, Look.TEAM_SOFT[entry.team], row, HORIZONTAL_ALIGNMENT_LEFT, 2)
+		write(str(entry.term), Rect2(at.position + Vector2(pad + width * 0.31, at.size.y * 0.07), Vector2(width * 0.47, at.size.y * 0.8)), at.size.y * 0.42, Look.GOLD, row, HORIZONTAL_ALIGNMENT_CENTER, 2)
 		write("%d Punkte" % entry.points, Rect2(at.position + Vector2(pad + width * 0.8, 0), Vector2(width * 0.2, at.size.y)), at.size.y * 0.4, Look.WHITE, row, HORIZONTAL_ALIGNMENT_RIGHT)
 	write("Punkte der Runde: %s" % both_teams(view.reveal.teamPoints), Rect2(place.position.x, place.end.y - h * 0.1, place.size.x, h * 0.1), h * 0.075, Look.WHITE)
+
+
+func _broad() -> bool:
+	return area.x > area.y * 1.6
 
 
 func _player(nickname: String) -> Dictionary:

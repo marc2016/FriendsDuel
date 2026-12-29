@@ -29,7 +29,8 @@ func build() -> void:
 	var instruction := instruction_of(view)
 	if instruction:
 		write(instruction, Rect2(w * 0.05, h * 0.265, w * 0.9, h * 0.065), h * 0.055, Look.GOLD)
-	var body := Rect2(w * 0.03, h * 0.35, w * 0.94, h * 0.62)
+	var top := h * (0.345 if instruction else 0.285)
+	var body := Rect2(w * 0.03, top, w * 0.94, h * 0.97 - top)
 	match view.phase:
 		"EXPLAINING":
 			_build_turn(body)
@@ -98,16 +99,16 @@ func _build_face(place: Rect2) -> void:
 	plate(place, PAPER, card, 0.0, 0.1)
 	var pad := place.size.y * 0.05
 	var inner := place.grow(-pad)
-	write("Begriff", Rect2(inner.position, Vector2(inner.size.x, inner.size.y * 0.09)), inner.size.y * 0.08, PAPER_INK, card)
+	write("Begriff", Rect2(inner.position, Vector2(inner.size.x, inner.size.y * 0.09)), inner.size.y * 0.09, PAPER_INK, card)
 	write(str(view.card.term), Rect2(inner.position + Vector2(0, inner.size.y * 0.09), Vector2(inner.size.x, inner.size.y * 0.23)), inner.size.y * 0.2, PAPER_INK, card)
 	var red := Rect2(inner.position + Vector2(0, inner.size.y * 0.36), Vector2(inner.size.x, inner.size.y * 0.64))
 	plate(red, Look.RED, card, 0.045, 0.04)
 	write("Verboten", Rect2(red.position + Vector2(0, red.size.y * 0.03), Vector2(red.size.x, red.size.y * 0.14)), red.size.y * 0.12, Look.WHITE, card, HORIZONTAL_ALIGNMENT_CENTER, 1, 0.08)
 	var words: Array = view.card.forbidden
-	var list := Rect2(red.position + Vector2(pad, red.size.y * 0.19), Vector2(red.size.x - pad * 2.0, red.size.y * 0.78))
-	var places := grid(list, words.size(), 1, 0.0)
+	var list := Rect2(red.position + Vector2(pad, red.size.y * 0.19), Vector2(red.size.x - pad * 2.0, red.size.y * 0.74))
+	var places := grid(list, words.size(), 2 if place.size.x > place.size.y * 1.1 else 1, pad * 0.5)
 	for i in words.size():
-		write(str(words[i]), places[i], places[i].size.y * 0.8, Look.WHITE, card, HORIZONTAL_ALIGNMENT_CENTER, 1, 0.08)
+		write(str(words[i]), places[i], places[i].size.y * 0.72, Look.WHITE, card, HORIZONTAL_ALIGNMENT_CENTER, 1, 0.08)
 
 
 # The cards from behind: whoever guesses must not see the term.

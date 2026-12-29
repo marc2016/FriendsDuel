@@ -12,6 +12,7 @@ var _dial: WavelengthDial
 var _pointers := []
 var _legend: Node3D
 var _legend_place := Rect2()
+var _radius := 0.0
 
 
 func changed(before: Dictionary) -> void:
@@ -33,30 +34,44 @@ func build() -> void:
 		_drop_dial()
 		write(TOO_FEW, Rect2(w * 0.08, h * 0.3, w * 0.84, h * 0.4), h * 0.12, Look.WHITE, null, HORIZONTAL_ALIGNMENT_CENTER, 3)
 		return
-	write(caption_of(view), Rect2(w * 0.04, h * 0.02, w * 0.92, h * 0.05), h * 0.045, Look.SOFT)
-	var place := Rect2(w * 0.04, h * 0.085, w * 0.92, h * 0.12)
+	var stands := _dial_place()
+	var radius := stands.z
+	var hub := stands.y
+	var over := hub - radius * WavelengthDial.RIM
+	write(caption_of(view), Rect2(w * 0.04, over * 0.08, w * 0.92, over * 0.24), h * 0.045, Look.SOFT)
+	var place := Rect2(w * 0.04, over * 0.36, w * 0.92, over * 0.54)
 	var headline := group("headline", place)
 	plate(place, Look.PANEL, headline)
-	write(headline_of(view), place.grow(-h * 0.012), h * 0.08, Look.WHITE, headline)
-	var radius := minf(w * 0.42, h * 0.5)
-	var hub := h * 0.24 + radius * 1.045
-	# On a tall wall the dial stands in the middle of its place.
-	hub += maxf(0.0, h * 0.77 - hub) / 2.0
+	write(headline_of(view), place.grow(-over * 0.05), minf(h * 0.08, place.size.y * 0.7), Look.WHITE, headline)
+	if not is_equal_approx(radius, _radius):
+		_drop_dial()
 	var fresh := _dial == null
 	if fresh:
+		_radius = radius
 		_dial = WavelengthDial.new()
 		_dial.still = still
 		_dial.build(radius)
 		add_child(_dial)
-		_dial.position = Vector3(0, h / 2.0 - hub, 0.0)
+	_dial.position = Vector3(stands.x - w / 2.0, h / 2.0 - hub, 0.0)
 	_dial.still = still
 	_dial.show_target(view.target)
 	var half := w * 0.44
-	var line := hub + radius * 0.09
-	write(str(view.left), Rect2(w * 0.04, line, half, h * 0.085), h * 0.075, LEFT, null, HORIZONTAL_ALIGNMENT_LEFT)
-	write(str(view.right), Rect2(w * 0.96 - half, line, half, h * 0.085), h * 0.075, RIGHT, null, HORIZONTAL_ALIGNMENT_RIGHT)
-	_build_foot(Rect2(w * 0.04, h * 0.865, w * 0.92, h * 0.12))
+	var line := hub + radius * (WavelengthDial.BAR + 0.02)
+	var below := h * 0.985 - line
+	write(str(view.left), Rect2(w * 0.04, line, half, below * 0.38), h * 0.075, LEFT, null, HORIZONTAL_ALIGNMENT_LEFT)
+	write(str(view.right), Rect2(w * 0.96 - half, line, half, below * 0.38), h * 0.075, RIGHT, null, HORIZONTAL_ALIGNMENT_RIGHT)
+	_build_foot(Rect2(w * 0.04, line + below * 0.4, w * 0.92, below * 0.6))
 	_show_pointers(fresh)
+
+
+func place_spots() -> void:
+	if view:
+		_build_anew()
+
+
+func detail_changed() -> void:
+	if view.left != null:
+		_show_pointers(false)
 
 
 func play(effect: Dictionary) -> void:
@@ -110,8 +125,8 @@ func _build_legend() -> void:
 		put(Shapes.node(Shapes.ball(size * 0.26), Look.matte(colour_of(i), 0.3)), Rect2(at.position, Vector2(size * 0.7, size)), _legend, 0.04)
 		var name_place := at.grow_individual(-size * 0.75, 0, 0, 0)
 		if pointer.locked:
-			put(WordSigns.tick(size * 0.55), Rect2(at.end.x - size * 0.6, at.position.y, size * 0.6, size), _legend, 0.05)
-			name_place = name_place.grow_individual(0, 0, -size * 0.65, 0)
+			put(WordSigns.tick(size * 0.55), Rect2(name_place.position, Vector2(size * 0.6, size)), _legend, 0.05)
+			name_place = name_place.grow_individual(-size * 0.75, 0, 0, 0)
 		write(pointer.player, name_place, size * 0.7, Look.WHITE, _legend, HORIZONTAL_ALIGNMENT_LEFT)
 
 
@@ -127,7 +142,24 @@ func _show_pointers(at_once: bool) -> void:
 			needle = float(_pointers[i].position)
 		else:
 			dots[_pointers[i].player] = [_pointers[i].position, colour_of(i)]
+	# The own hand is faster than the answer of the server.
+	var own: Variant = detail.get("pointer")
+	if adjusting and own != null:
+		needle = float(own)
 	_dial.point(needle, dots, at_once)
+
+
+# The hub in metres from the upper left corner, and the radius as z. Where the pointer can be dragged,
+# the page has its own dial, unseen, and this one stands exactly there.
+func _dial_place() -> Vector3:
+	var own := spot("dial")
+	if own.has_area():
+		# As the drawing of the page: 240 by 126, the hub at 120, 118, the radius 108.
+		return Vector3(area.x / 2.0 + own.get_center().x, area.y / 2.0 - own.end.y + own.size.y * 118.0 / 126.0, own.size.x * 108.0 / 240.0)
+	var radius := minf(area.x * 0.42, area.y * 0.47)
+	var hub := area.y * 0.225 + radius * WavelengthDial.RIM
+	# On a tall wall the dial stands in the middle of its place.
+	return Vector3(area.x / 2.0, hub + maxf(0.0, area.y * 0.72 - hub) / 2.0, radius)
 
 
 func _own_locked() -> bool:

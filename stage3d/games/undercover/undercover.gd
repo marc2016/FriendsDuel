@@ -36,19 +36,24 @@ func build() -> void:
 	if view.passCount == 0:
 		write(TOO_FEW, Rect2(w * 0.08, h * 0.3, w * 0.84, h * 0.4), h * 0.12, Look.WHITE, null, HORIZONTAL_ALIGNMENT_CENTER, 3)
 		return
-	write(caption_of(view), Rect2(w * 0.04, h * 0.02, w * 0.92, h * 0.06), h * 0.055, Look.SOFT)
+	# On the own screen the secret word stands beside the headline; a television never gets it.
+	var own: bool = view.ownWord != null and not view.reveal
+	var left := w * (0.33 if own else 0.04)
+	var caption := caption_of(view)
+	if view.ownVote != null and view.phase == "voting":
+		caption = "Du hast für %s gestimmt." % view.ownVote
+	write(caption, Rect2(left, h * 0.02, w * 0.96 - left, h * 0.06), h * 0.055, Look.SOFT)
 	if view.reveal:
 		_build_reveal(Rect2(w * 0.03, h * 0.1, w * 0.94, h * 0.87))
 		return
-	var place := Rect2(w * 0.04, h * 0.1, w * 0.92, h * 0.15)
+	if own:
+		_build_own_word(Rect2(w * 0.03, h * 0.03, w * 0.28, h * 0.22))
+	var place := Rect2(left, h * 0.1, w * 0.96 - left, h * 0.15)
 	var headline := group("headline", place)
 	if view.phase == "guessing":
 		plate(place, Look.RED, headline)
-	write(headline_of(view, me, may("SUGGEST")), place.grow(-h * 0.01), h * 0.1, Look.WHITE, headline, HORIZONTAL_ALIGNMENT_CENTER, 2 if view.phase == "guessing" else 1)
-	var top := h * 0.29
-	if view.ownWord != null:
-		top = _build_own_word(top)
-	var body := Rect2(w * 0.03, top, w * 0.94, h * 0.97 - top)
+	write(headline_of(view, me, may("SUGGEST")), place.grow(-h * 0.01), h * 0.1, Look.WHITE, headline, HORIZONTAL_ALIGNMENT_CENTER, 2)
+	var body := Rect2(w * 0.03, h * 0.28, w * 0.94, h * 0.69)
 	if view.suspense:
 		_build_votes(body)
 	else:
@@ -76,19 +81,12 @@ func play(effect: Dictionary) -> void:
 			pop("points")
 
 
-# On the own screen: the secret word, which a television never gets.
-func _build_own_word(top: float) -> float:
-	var h := area.y
-	var place := Rect2(area.x * 0.27, top - h * 0.02, area.x * 0.46, h * 0.13)
+func _build_own_word(place: Rect2) -> void:
 	var card := group("word", place)
 	plate(place, PAPER, card)
-	write("Dein Wort", Rect2(place.position + Vector2(0, h * 0.008), Vector2(place.size.x, h * 0.035)), h * 0.035, PAPER_INK, card)
-	write(str(view.ownWord), Rect2(place.position + Vector2(h * 0.02, h * 0.04), Vector2(place.size.x - h * 0.04, h * 0.085)), h * 0.08, PAPER_INK, card)
-	top = place.end.y + h * 0.02
-	if view.ownVote != null and view.phase == "voting":
-		write("Du hast für %s gestimmt." % view.ownVote, Rect2(area.x * 0.1, top, area.x * 0.8, h * 0.055), h * 0.05, Look.GOLD)
-		top += h * 0.07
-	return top
+	var height := place.size.y
+	write("Dein Wort", Rect2(place.position + Vector2(0, height * 0.1), Vector2(place.size.x, height * 0.2)), height * 0.2, PAPER_INK, card)
+	write(str(view.ownWord), Rect2(place.position + Vector2(height * 0.1, height * 0.33), Vector2(place.size.x - height * 0.2, height * 0.6)), height * 0.42, PAPER_INK, card, HORIZONTAL_ALIGNMENT_CENTER, 2)
 
 
 func _build_players(body: Rect2) -> void:
@@ -104,14 +102,14 @@ func _build_players(body: Rect2) -> void:
 		var caught: bool = view.unmasked == player.nickname
 		var card := group("player %s" % player.nickname, at, 0.12 if lit else 0.05)
 		plate(at, Look.GOLD if lit else Look.RED if caught else Look.PANEL_QUIET, card)
-		var row := at.size.y / (1.25 + maxi(1, clues.size()))
+		var row := at.size.y / (1.25 + clues.size())
 		var pad := minf(at.size.x * 0.06, row * 0.3)
 		var name_place := Rect2(at.position + Vector2(pad, row * 0.08), Vector2(at.size.x - pad * 2.0, row))
 		if player.nickname in view.voted:
 			var size := row * 0.62
 			put(WordSigns.tick(size), Rect2(name_place.end.x - size, name_place.position.y, size, row), card, 0.07)
 			name_place = name_place.grow_individual(-size * 1.15, 0, -size * 1.15, 0)
-		write(player.nickname, name_place, row * 0.66, Look.INK if lit else Look.WHITE if caught else Look.TEAM_SOFT[player.team], card)
+		write(player.nickname, name_place, row * (0.66 if clues else 0.42), Look.INK if lit else Look.WHITE if caught else Look.TEAM_SOFT[player.team], card, HORIZONTAL_ALIGNMENT_CENTER, 2)
 		for turn in clues.size():
 			var clue: Variant = clue_of(clues[turn], player.nickname)
 			var line := Rect2(at.position + Vector2(pad, row * (1.12 + turn)), Vector2(at.size.x - pad * 2.0, row * 0.9))
@@ -123,7 +121,7 @@ func _build_players(body: Rect2) -> void:
 func _build_votes(body: Rect2) -> void:
 	var answers: Array = view.suspense.answers
 	var many := answers.size() > 4
-	var places := grid(body, answers.size(), 2 if many else 1, area.y * 0.02, area.y * 0.13)
+	var places := grid(body, answers.size(), 2 if many else 1, area.y * 0.02, area.y * 0.18)
 	for i in answers.size():
 		var vote: Dictionary = answers[i]
 		var at := places[i]
@@ -131,7 +129,7 @@ func _build_votes(body: Rect2) -> void:
 		var part := group("vote %d" % i, at)
 		plate(at, Look.PANEL if open else Look.PANEL_QUIET, part)
 		var pad := at.size.y * 0.25
-		write(vote.nickname, Rect2(at.position + Vector2(pad, 0), Vector2(at.size.x * 0.45 - pad, at.size.y)), at.size.y * 0.55, Look.TEAM_SOFT[vote.team], part, HORIZONTAL_ALIGNMENT_LEFT)
+		write(vote.nickname, Rect2(at.position + Vector2(pad, 0), Vector2(at.size.x * 0.45 - pad, at.size.y * 0.9)), at.size.y * 0.5, Look.TEAM_SOFT[vote.team], part, HORIZONTAL_ALIGNMENT_LEFT, 2)
 		write("für %s" % vote.text if open else "?", Rect2(at.position + Vector2(at.size.x * 0.48, 0), Vector2(at.size.x * 0.52 - pad, at.size.y)), at.size.y * 0.6, Look.GOLD if open else Look.SOFT, part, HORIZONTAL_ALIGNMENT_RIGHT)
 
 

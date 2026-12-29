@@ -35,18 +35,25 @@ func show_view(new_view: Dictionary, new_room: Dictionary) -> void:
 	var shown := [new_view, own, _allowed_in(new_room)]
 	# The page sends the state on every change of the room, most of which leave the game as it is.
 	if shown == _shown:
+		detail_changed()
 		return
 	_shown = shown.duplicate(true)
 	var before := view
 	view = new_view
 	room = new_room
 	me = own
-	changed(before)
+	if before != view:
+		changed(before)
 	_build_anew()
 
 
 ## Draws the view. Everything drawn before is gone already.
 func build() -> void:
+	pass
+
+
+## Called when at most `detail` differs, which nobody sends but the own hand.
+func detail_changed() -> void:
 	pass
 
 

@@ -10,6 +10,9 @@ const FAN := ["2a5aa8", "35549f", "464a92", "5a3f84", "733672", "8b2f63", "a02a5
 const OPENING_SECONDS := 0.7
 const STEPS_PER_UNIT := 0.6
 const DEPTH := 0.12
+## The height of the bar below the hub, and how far the rim reaches, as parts of the radius.
+const BAR := 0.13
+const RIM := 1.045
 
 var still := false
 var _radius := 1.0
@@ -27,7 +30,7 @@ func build(radius: float) -> void:
 	_radius = radius
 	var fan := SurfaceTool.new()
 	fan.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_sector(fan, 0, 100, radius, radius * 1.045, DEPTH + 0.05, Color("c9bff0"))
+	_sector(fan, 0, 100, radius, radius * RIM, DEPTH + 0.05, Color("c9bff0"))
 	for part in FAN.size():
 		_sector(fan, part * 12.5, (part + 1) * 12.5, 0.0, radius, DEPTH, Color(FAN[part]))
 	for mark in 7:
@@ -44,7 +47,7 @@ func build(radius: float) -> void:
 	var hub := Shapes.node(Shapes.rod(radius * 0.1, radius * 0.12, 0.12), Look.matte(Color("ff3b4f")), Vector3(0, 0, DEPTH + 0.13))
 	hub.rotation.x = PI / 2.0
 	add_child(hub)
-	add_child(Shapes.node(Shapes.plate(Vector3(radius * 2.2, radius * 0.07, 0.4), radius * 0.03, 0.02), Look.matte(Look.PANEL), Vector3(0, -radius * 0.035, 0.2)))
+	add_child(Shapes.node(Shapes.plate(Vector3(radius * 2.2, radius * BAR, 0.4), radius * 0.05, 0.02), Look.matte(Look.PANEL), Vector3(0, -radius * BAR / 2.0, 0.2)))
 
 
 ## `dots` maps a player to [position, colour]. The needle and the dots glide to a new place.

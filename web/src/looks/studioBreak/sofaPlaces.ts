@@ -7,26 +7,39 @@ export type Place = [left: number, top: number]
 export type SofaPlaces = { names: Record<string, Place>; host: Place }
 
 const GAP = 0.045
+// Close to a guest the head of the host is larger.
+const CLOSE_GAP = 0.1
 const EDGE = 0.02
-const LOWEST_BUBBLE = 0.6
+const LEAST_ROOM = 0.22
+const BELOW_THE_SCORES = 0.25
 
 const percent = (share: number) => `${Math.round(share * 1000) / 10}%`
 
 /**
- * The speech bubble beside the head of the host: on the side away from the guest whom the host talks
- * to, else where there is more room.
+ * The speech bubble of the host, on the side away from the guest whom the host talks to, else where
+ * there is more room. With everyone in the picture it hangs above the heads; close to a guest it is
+ * beside the head of the host.
  */
-export function bubbleBesideTheHost({ names, host }: SofaPlaces, guest?: string): CSSProperties {
+export function bubbleBesideTheHost(
+  { names, host }: SofaPlaces,
+  { guest, closeUp = false }: { guest?: string; closeUp?: boolean } = {},
+): CSSProperties {
   const [left, top] = host
+  const gap = closeUp ? CLOSE_GAP : GAP
+  const roomOnTheRight = 1 - left - gap - EDGE
+  const roomOnTheLeft = left - gap - EDGE
   const guestAt = guest === undefined ? undefined : names[guest]?.[0]
-  const toTheRight = guestAt === undefined ? left < 0.5 : guestAt < left
-  const room = toTheRight ? 1 - left - GAP - EDGE : left - GAP - EDGE
+  const awayFromTheGuest = guestAt === undefined ? left < 0.5 : guestAt < left
+  const enough = (awayFromTheGuest ? roomOnTheRight : roomOnTheLeft) >= LEAST_ROOM
+  const toTheRight = awayFromTheGuest === enough
   return {
     ...(toTheRight
-      ? { left: percent(left + GAP), right: 'auto' }
-      : { left: 'auto', right: percent(1 - left + GAP) }),
-    top: percent(Math.min(LOWEST_BUBBLE, Math.max(0.2, top))),
-    maxWidth: percent(Math.min(0.44, room)),
+      ? { left: percent(left + gap), right: 'auto' }
+      : { left: 'auto', right: percent(1 - left + gap) }),
+    ...(closeUp
+      ? { top: percent(Math.max(BELOW_THE_SCORES, top)) }
+      : { top: 'auto', bottom: percent(1 - top) }),
+    maxWidth: percent(Math.min(0.44, toTheRight ? roomOnTheRight : roomOnTheLeft)),
   }
 }
 

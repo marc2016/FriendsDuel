@@ -108,7 +108,7 @@ export function GreetingScene({
           className="break-bubble"
           style={
             in3d && places
-              ? bubbleBesideTheHost(places, guest.nickname)
+              ? bubbleBesideTheHost(places, { guest: guest.nickname })
               : wide
                 ? bubbleBeside(host, view)
                 : undefined

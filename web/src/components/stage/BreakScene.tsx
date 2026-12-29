@@ -53,7 +53,9 @@ export function BreakScene({
   const bubblePlace =
     wide && seated ? bubbleBeside(hostGoalIn(room, pause, view, serverNow), view, shown) : undefined
   const bubbleStyle =
-    in3d && seated && places ? bubbleBesideTheHost(places, closeUp?.guest.nickname) : bubblePlace
+    in3d && seated && places
+      ? bubbleBesideTheHost(places, { guest: closeUp?.guest.nickname, closeUp: Boolean(closeUp) })
+      : bubblePlace
 
   return (
     <section

@@ -11,13 +11,25 @@ describe('the texts over the 3D sofa corner', () => {
     expect(bubbleBesideTheHost(places(0.7))).toMatchObject({ left: 'auto', right: '34.5%' })
   })
 
+  it('hangs above the heads while everyone is in the picture', () => {
+    expect(bubbleBesideTheHost(places(0.5))).toMatchObject({ top: 'auto', bottom: '60%' })
+  })
+
   it('never puts the bubble over the guest whom the host asks', () => {
     // Close to a guest on the red sofa the host stands right of the middle, the guest left of it.
-    expect(bubbleBesideTheHost(places(0.57, { Anna: 0.4 }), 'Anna')).toMatchObject({
-      left: '61.5%',
-      maxWidth: '36.5%',
+    const close = { guest: 'Anna', closeUp: true }
+    expect(bubbleBesideTheHost(places(0.57, { Anna: 0.4 }), close)).toMatchObject({
+      left: '67%',
+      top: '40%',
+      maxWidth: '31%',
     })
-    expect(bubbleBesideTheHost(places(0.43, { Ben: 0.6 }), 'Ben')).toMatchObject({ right: '61.5%' })
+    expect(bubbleBesideTheHost(places(0.43, { Anna: 0.6 }), close)).toMatchObject({ right: '67%' })
+  })
+
+  it('takes the other side at the edge of the picture', () => {
+    expect(bubbleBesideTheHost(places(0.2, { Ben: 0.25 }), { guest: 'Ben' })).toMatchObject({
+      left: '24.5%',
+    })
   })
 
   it('keeps names on a full sofa apart', () => {

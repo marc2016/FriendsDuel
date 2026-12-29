@@ -13,7 +13,7 @@ static func sofas(layout: CornerLayout, aspect: float) -> Dictionary:
 	# The outer ends of the sofas stand closer to the camera.
 	var nearest := layout.sofa("RED") * Vector3(-layout.sofa_width() / 2.0, 0.0, 0.5)
 	var back := half / _half_width(FOV, aspect) + nearest.z
-	return _looking(Vector3(0.0, 1.45 + back * 0.07, back), Vector3(0.0, 1.0 + back * 0.045, 0.0), FOV)
+	return _looking(Vector3(0.0, 1.45 + back * 0.07, back), Vector3(0.0, 0.75 + back * 0.01, 0.0), FOV)
 
 
 ## The right end of the corner, where everyone comes in from the desks and leaves again. The studio
@@ -27,9 +27,10 @@ static func entrance(layout: CornerLayout, aspect: float) -> Dictionary:
 ## The guest and the host, seen from the front of the sofa.
 static func guest(seat: Transform3D, host: Vector3, aspect: float) -> Dictionary:
 	var between := seat.origin.lerp(host, 0.42)
-	var middle := Vector3(between.x, 1.02, between.z)
+	# A little above the shoulders, so that the heads stay below the scores of the page.
+	var middle := Vector3(between.x, 1.16, between.z)
 	var from := (seat.basis.z * 0.5 + Vector3.BACK).normalized()
-	var back := 1.45 / _half_width(CLOSE_FOV, aspect)
+	var back := 1.75 / _half_width(CLOSE_FOV, aspect)
 	return _looking(middle + from * back + Vector3.UP * 0.35, middle, CLOSE_FOV)
 
 

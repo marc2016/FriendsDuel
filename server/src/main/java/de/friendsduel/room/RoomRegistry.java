@@ -82,8 +82,9 @@ public class RoomRegistry implements AutoCloseable {
   }
 
   /** Opens a room whose room admin does not play. */
-  public Room openForDirector(ShowAdvance advance, UnaryOperator<Room> preparation) {
-    return open(Room::openedByDirector, advance, preparation);
+  public Room openForDirector(
+      @Nullable UUID account, ShowAdvance advance, UnaryOperator<Room> preparation) {
+    return open(code -> Room.openedByDirector(code, account), advance, preparation);
   }
 
   private Room open(

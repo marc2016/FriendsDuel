@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type FormEvent } from 'react'
 import type { SignedInPlayer } from '@/account/account'
 import { randomAvatar } from '@/avatar/randomAvatar'
 import { AccountForm } from '@/components/AccountForm'
+import { OwnRooms, type OwnRoomsControls } from '@/components/OwnRooms'
 import { FigureField } from '@/components/FigureField'
 import { Problem } from '@/components/Problem'
 import { Stage } from '@/components/Stage'
@@ -11,7 +12,7 @@ import { Label } from '@/components/ui/label'
 import { FOOTER_LINK } from '@/lib/footerLink'
 import type { Avatar, Outcome, PastEveningView, ProfileView } from '@/generated/messages'
 
-type ProfilePageProps = {
+type ProfilePageProps = OwnRoomsControls & {
   onShowProfile: () => void
   onSaveProfile: (nickname: string, avatar: Avatar) => void
   onRegister: (username: string, password: string) => void
@@ -31,13 +32,19 @@ export function ProfilePage({
   onSignIn,
   onChangePassword,
   onDeleteOwnAccount,
+  ownRooms,
+  onShowOwnRooms,
+  onEnterRoom,
+  onCloseRoom,
   account,
   profile,
   problem,
   notice,
 }: ProfilePageProps) {
   const signedInAs = account?.username
-  const [lastAsked, setLastAsked] = useState<'profile' | 'password' | 'deletion'>('profile')
+  const [lastAsked, setLastAsked] = useState<'profile' | 'password' | 'deletion' | 'rooms'>(
+    'profile',
+  )
 
   useEffect(() => {
     if (signedInAs) {
@@ -84,6 +91,21 @@ export function ProfilePage({
                 />
               </div>
               <div className="flex flex-col gap-8 md:gap-6">
+                <OwnRooms
+                  account={account}
+                  ownRooms={ownRooms}
+                  onShowOwnRooms={onShowOwnRooms}
+                  onEnterRoom={(code) => {
+                    setLastAsked('rooms')
+                    onEnterRoom(code)
+                  }}
+                  onCloseRoom={(code) => {
+                    setLastAsked('rooms')
+                    onCloseRoom(code)
+                  }}
+                  problem={lastAsked === 'rooms' ? problem : undefined}
+                  shownWithoutRooms
+                />
                 <Evenings profile={profile} />
                 {profile.history.length > 0 && <History evenings={profile.history} />}
                 <OwnAccountDeletion

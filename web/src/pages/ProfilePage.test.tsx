@@ -18,6 +18,9 @@ const ACTIONS = {
   onSignIn: vi.fn(),
   onChangePassword: vi.fn(),
   onDeleteOwnAccount: vi.fn(),
+  onShowOwnRooms: vi.fn(),
+  onEnterRoom: vi.fn(),
+  onCloseRoom: vi.fn(),
 }
 
 const PROFILE_OF_MARC: ProfileView = {

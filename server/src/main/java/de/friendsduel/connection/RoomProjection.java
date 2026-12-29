@@ -11,10 +11,12 @@ import de.friendsduel.protocol.MatchView;
 import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.PlaylistEntryView;
+import de.friendsduel.protocol.RoomOfAccountView;
 import de.friendsduel.protocol.RoomOverview;
 import de.friendsduel.protocol.RoomSeatView;
 import de.friendsduel.protocol.RoomSummaryView;
 import de.friendsduel.protocol.RoomView;
+import de.friendsduel.protocol.RoomsOfAccount;
 import de.friendsduel.protocol.RoundEffectOccurred;
 import de.friendsduel.protocol.RoundStarted;
 import de.friendsduel.protocol.RoundTallyView;
@@ -54,9 +56,11 @@ import de.friendsduel.round.Viewer;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.IntStream;
 import org.jspecify.annotations.Nullable;
 
@@ -229,6 +233,37 @@ final class RoomProjection {
                     player.admin(),
                     player.isBot()))
             .toList());
+  }
+
+  static RoomsOfAccount roomsOf(UUID account, Collection<Room> rooms, RoundTypes roundTypes) {
+    return new RoomsOfAccount(
+        rooms.stream()
+            .filter(room -> !room.placesOf(account).isEmpty())
+            .sorted(Comparator.comparing(Room::lastActivityAt).reversed())
+            .map(room -> roomOfAccountView(room, room.placesOf(account), roundTypes))
+            .toList());
+  }
+
+  private static RoomOfAccountView roomOfAccountView(
+      Room room, List<Nickname> places, RoundTypes roundTypes) {
+    return new RoomOfAccountView(
+        room.code(),
+        room.phase(),
+        room.phase() == RoomPhase.ROUND
+            ? roundTypes
+                .roundType(
+                    room.playlist()
+                        .get(room.match().positionOf(room.match().roundIndex()))
+                        .roundType())
+                .name()
+            : null,
+        room.players().stream()
+            .map(Player::nickname)
+            .filter(nickname -> !places.contains(nickname))
+            .map(Nickname::value)
+            .toList(),
+        room.lastActivityAt().toEpochMilli(),
+        places.stream().anyMatch(room::isAdmin));
   }
 
   static Optional<ServerMessage> effectFor(MatchEffect effect, Room room, Nickname viewer) {

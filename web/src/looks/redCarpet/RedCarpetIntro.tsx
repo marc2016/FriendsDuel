@@ -78,11 +78,7 @@ function IntroPlaying({ pause, ...rest }: IntroProps & { pause: PauseView }) {
   return greetingHasBegun(pause, serverNow) ? (
     <GreetingPart pause={pause} serverNow={serverNow} {...rest} />
   ) : (
-    <RedCarpetPart
-      since={pause.since}
-      serverNow={serverNow}
-      {...rest}
-    />
+    <RedCarpetPart since={pause.since} serverNow={serverNow} {...rest} />
   )
 }
 

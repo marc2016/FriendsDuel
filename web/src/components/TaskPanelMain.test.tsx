@@ -111,7 +111,7 @@ describe('the game page of a round with a task panel', () => {
     expect(input.getByText('Brücken')).toBeVisible()
   })
 
-  it('names round and question on top and leaves out turn and account', () => {
+  it('names round and question on top and leaves out the turn, with the account in the menu', () => {
     renderMatch(HAMBURG)
 
     expect(screen.getByText(/^Runde 1 von 3/)).toBeInTheDocument()
@@ -119,6 +119,26 @@ describe('the game page of a round with a task panel', () => {
     expect(screen.getByText('Zählt ×2')).toBeVisible()
     expect(screen.queryByText(/^Am Zug/)).toBeNull()
     expect(screen.queryByRole('button', { name: 'Konto' })).toBeNull()
+  })
+
+  it('offers the account on a phone in the menu, to players and to the room admin', () => {
+    const { unmount } = renderMatch(HAMBURG)
+    fireEvent.click(screen.getByRole('button', { name: 'Menü' }))
+    expect(screen.getByRole('button', { name: 'Konto' })).toBeVisible()
+    unmount()
+
+    const room = roomWith(HAMBURG)
+    renderMatch(HAMBURG, {
+      room: {
+        ...room,
+        teams: room.teams.map((team) => ({
+          ...team,
+          players: team.players.map((one) => ({ ...one, admin: one.self })),
+        })),
+      },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Admin-Menü' }))
+    expect(screen.getByRole('button', { name: 'Konto' })).toBeVisible()
   })
 
   it('shows on a phone the own team and how far the other one is', () => {
@@ -132,6 +152,17 @@ describe('the game page of a round with a task panel', () => {
     expect(screen.getByRole('group', { name: 'Rot 10' })).toBeVisible()
     expect(screen.queryByRole('region', { name: 'Team Blau' })).toBeNull()
     expect(screen.getByText('1 von 2 fertig')).toBeVisible()
+  })
+
+  it('offers the account on a large screen on the wall', () => {
+    onLargeScreen()
+    renderMatch(HAMBURG, { smallAccountField: <button type="button">Kleines Konto</button> })
+
+    expect(
+      within(screen.getByTestId('studio-wall')).getByRole('button', { name: 'Kleines Konto' }),
+    ).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Konto' })).toBeNull()
+    vi.unstubAllGlobals()
   })
 
   it('shows both teams on a large screen, and the field in the bar at the bottom', () => {

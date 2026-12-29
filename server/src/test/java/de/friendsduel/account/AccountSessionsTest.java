@@ -50,11 +50,11 @@ class AccountSessionsTest {
   }
 
   @Test
-  void aSignInKeyNotUsedForNinetyDaysExpires() {
+  void aSignInKeyNotUsedForAYearExpires() {
     store.addIfUsernameFree(marc);
     String signInKey = sessions.signIn(mock(WebSocketSession.class), marc).signInKey();
 
-    time.advanceBy(Duration.ofDays(90));
+    time.advanceBy(Duration.ofDays(365));
 
     assertThat(sessions.resume(mock(WebSocketSession.class), signInKey)).isEmpty();
   }
@@ -63,10 +63,10 @@ class AccountSessionsTest {
   void eachUseOfASignInKeyStartsItsTimeAnew() {
     store.addIfUsernameFree(marc);
     String signInKey = sessions.signIn(mock(WebSocketSession.class), marc).signInKey();
-    time.advanceBy(Duration.ofDays(89));
+    time.advanceBy(Duration.ofDays(364));
     sessions.resume(mock(WebSocketSession.class), signInKey);
 
-    time.advanceBy(Duration.ofDays(89));
+    time.advanceBy(Duration.ofDays(364));
 
     assertThat(sessions.resume(mock(WebSocketSession.class), signInKey)).contains(marc);
   }

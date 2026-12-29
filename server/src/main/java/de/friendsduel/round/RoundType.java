@@ -122,6 +122,14 @@ public interface RoundType<S extends Record, R> {
   }
 
   /**
+   * The round with a player who comes back or joins while it runs, such as one whose phone was
+   * locked when it began. Empty means that the player takes part from the next round on.
+   */
+  default Optional<R> withLatePlayer(R state, Nickname player, Team team) {
+    return Optional.empty();
+  }
+
+  /**
    * The settings for a single player against bots, where bots cannot play with the default ones.
    */
   default S settingsAgainstBots() {

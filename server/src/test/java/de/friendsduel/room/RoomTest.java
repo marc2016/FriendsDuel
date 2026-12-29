@@ -675,6 +675,45 @@ class RoomTest {
   }
 
   @Test
+  void whoWasAwayWhenTheRoundBeganGetsIntoItOnceBackIfTheRoundTakesLatePlayers() {
+    Room running = recordingRoundWithoutBen(Map.of("takesLatePlayers", true));
+    assertThat(running.match().takesPartInTheRound(BEN)).isFalse();
+
+    Room back = running.withPlayerBack(BEN);
+
+    assertThat(back.match().turnOrder().lineUp().get(Team.BLUE)).containsExactly(CLEO, BEN);
+    assertThat(((RecordingRound.State) back.match().round().state()).teams().get(Team.BLUE))
+        .containsExactly(CLEO, BEN);
+    assertThat(back.withPlayerAway(BEN, Instant.EPOCH).withPlayerBack(BEN).match().round())
+        .isEqualTo(back.match().round());
+  }
+
+  @Test
+  void whoJoinsDuringARoundThatTakesLatePlayersPlaysAtOnce() {
+    Room joined =
+        recordingRoundWithoutBen(Map.of("takesLatePlayers", true)).joinedBy(DORA, Team.RED);
+
+    assertThat(joined.match().takesPartInTheRound(DORA)).isTrue();
+  }
+
+  @Test
+  void whoWasAwayWhenTheRoundBeganSitsItOutOtherwise() {
+    Room back = recordingRoundWithoutBen(Map.of()).withPlayerBack(BEN);
+
+    assertThat(back.match().takesPartInTheRound(BEN)).isFalse();
+  }
+
+  private static Room recordingRoundWithoutBen(Map<String, Object> settings) {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .joinedBy(CLEO, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "recordingRound", settings)
+        .withPlayerAway(BEN, Instant.EPOCH)
+        .startedBy(ANNA, Instant.EPOCH, 7, RecordingRound::start)
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, RecordingRound::start);
+  }
+
+  @Test
   void aPlayerWhoJoinedDuringARoundIsARegularPlayerAtTheEndOfTheOrderOfTheTeamFromTheNextRound() {
     Room cleoJoinedDuringTheFirstRound =
         Room.openedBy("ABCDE", ANNA, Team.RED)

@@ -5,6 +5,7 @@ import {
   closeOpenDevices,
   closeSettings,
   device,
+  entrySettingsOf,
   followInvitation,
   joinRoom,
   openRoom,
@@ -26,7 +27,7 @@ async function shoot(page: Page, name: string) {
 }
 
 /** Anna at a computer and Ben on a phone play this game in the 3D show. */
-async function play(browser: Browser, game: string) {
+async function play(browser: Browser, game: string, seconds?: { label: string; most: number }) {
   const anna = await (await device(browser, COMPUTER)).newPage()
   const ben = await phone(browser)
   const errors: string[] = []
@@ -39,6 +40,11 @@ async function play(browser: Browser, game: string) {
   await joinRoom(ben, 'Ben', 'Blau')
   const menu = await openSettings(anna, 'Playlist')
   await menu.getByRole('button', { name: `${game} hinzufügen` }).click()
+  if (seconds) {
+    // Slow graphics must not use up the time for the choice.
+    const settings = await entrySettingsOf(anna, 0)
+    await settings.getByLabel(seconds.label).fill(String(seconds.most))
+  }
   await closeSettings(anna)
   await chooseLook(anna, '3D-Show')
   await startEvening(anna)
@@ -70,8 +76,11 @@ async function stillPictureAt(page: Page, point: { x: number; y: number }) {
 test('on a computer the needle sticks in the 3D map where the player clicks', async ({
   browser,
 }) => {
-  test.setTimeout(150_000)
-  const { anna, ben, errors } = await play(browser, 'Wo liegt das?')
+  test.setTimeout(200_000)
+  const { anna, ben, errors } = await play(browser, 'Wo liegt das?', {
+    label: 'Sekunden je Ort',
+    most: 120,
+  })
   const map = (await anna.getByTestId('pin-board').boundingBox())!
   const point = { x: map.x + map.width * 0.4, y: map.y + map.height * 0.6 }
   const before = await stillPictureAt(anna, point)
@@ -79,7 +88,8 @@ test('on a computer the needle sticks in the 3D map where the player clicks', as
   await anna.mouse.click(point.x, point.y)
   await expect.poll(() => pictureAt(anna, point)).not.toBe(before)
   await shoot(anna, 'pc-map-needle')
-  await anna.getByRole('button', { name: 'Hier liegt’s!' }).click()
+  // By keyboard: a click waits for the button to stand still, which takes many slow frames.
+  await anna.getByRole('button', { name: 'Hier liegt’s!' }).press('Enter')
   await ben.getByTestId('pin-board').click()
   await ben.getByRole('button', { name: 'Hier liegt’s!' }).click()
   await expect(anna.getByRole('list', { name: 'Entfernungen' })).toBeAttached()
@@ -91,8 +101,11 @@ test('on a computer the needle sticks in the 3D map where the player clicks', as
 test('on a computer a click between two cards of the 3D timeline chooses the gap', async ({
   browser,
 }) => {
-  test.setTimeout(150_000)
-  const { anna, ben, errors } = await play(browser, 'Zeitstrahl')
+  test.setTimeout(200_000)
+  const { anna, ben, errors } = await play(browser, 'Zeitstrahl', {
+    label: 'Sekunden zum Einordnen',
+    most: 120,
+  })
   const lockIn = anna.getByRole('button', { name: 'Einloggen' })
   const lockInOfBen = ben.getByRole('button', { name: 'Einloggen' })
   // Whoever is not at turn may place the next card.
@@ -109,7 +122,7 @@ test('on a computer a click between two cards of the 3D timeline chooses the gap
   await expect(anna.getByText(/^Dein Tipp: vor /)).toBeVisible()
   await expect.poll(() => pictureAt(anna, point)).not.toBe(before)
   await shoot(anna, 'pc-timeline-tip')
-  await lockIn.click()
+  await lockIn.press('Enter')
   await anna.waitForTimeout(1500)
   await shoot(anna, 'pc-timeline-after')
   expect(errors).toEqual([])

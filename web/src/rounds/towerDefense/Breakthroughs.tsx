@@ -7,6 +7,7 @@ export function Breakthroughs({ view, className }: { view: TowerDefenseView; cla
   const latest = useLatestBreakthrough()
   return (
     <p
+      data-stage-spot="breakthroughs"
       aria-label={`Durchbrüche: Rot ${view.breakthroughs.RED ?? 0}, Blau ${view.breakthroughs.BLUE ?? 0}`}
       className={cn('flex items-baseline justify-center gap-[0.4em] font-display', className)}
     >

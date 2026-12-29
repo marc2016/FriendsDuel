@@ -43,7 +43,7 @@ func build() -> void:
 		solid.add_child(guest)
 		_guests[player.nickname] = guest
 		var below := Rect2(row.position.x + width * (index + 0.03), row.position.y, width * 0.94, row.size.y * 0.14)
-		write(player.nickname, below, Look.TEAM_SOFT[player.team], CENTRE, 1, 0.1)
+		write(player.nickname, below, Look.TEAM_SOFT[player.team], CENTRE, 2 if player.nickname.contains("-") or player.nickname.contains(" ") else 1, 0.1)
 	_above = tall * 1.42
 	_build_potato(tall * 0.42)
 	_bar = null

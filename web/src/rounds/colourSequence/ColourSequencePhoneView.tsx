@@ -6,6 +6,7 @@ import { PadGrid, padClasses } from '@/rounds/colourSequence/PadGrid'
 import { PadSymbol } from '@/rounds/colourSequence/PadSymbol'
 import { ResultLine } from '@/rounds/colourSequence/ResultLine'
 import { useFiguresShown } from '@/lib/roomAboveHeads'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { cn } from '@/lib/utils'
 import { watchLine } from '@/rounds/colourSequence/colourSequenceText'
 
@@ -24,6 +25,7 @@ export function ColourSequencePhoneView({ content, allowedActions, act, problem 
   const taps = sent.length > view.myTaps.length ? sent : view.myTaps
   const mayTap =
     view.phase === 'repeating' && allowedActions.includes('SUGGEST') && taps.length < view.length
+  useStage3dDetail({ taps })
 
   function tap(pad: Pad) {
     const now = performance.now()

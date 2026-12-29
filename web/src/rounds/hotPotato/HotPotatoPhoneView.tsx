@@ -36,9 +36,11 @@ export function HotPotatoPhoneView({ content, allowedActions, act }: PhoneViewPr
         <span>{passLine(view)}</span>
         <span>{popsLine(view)}</span>
       </p>
-      <OnTheWall rest={holds ? 16 : 9}>
-        {(size) => <PlayerRow view={view} size={size} effect={effect} momentId={moment?.id} />}
-      </OnTheWall>
+      <div data-stage-spot="picture">
+        <OnTheWall rest={holds ? 16 : 9}>
+          {(size) => <PlayerRow view={view} size={size} effect={effect} momentId={moment?.id} />}
+        </OnTheWall>
+      </div>
       {view.phase === 'holding' && effect?.type === 'jumped' && (
         <p key={moment?.id} className="text-center text-sm text-gold">
           {JUMP_LINE}
@@ -161,6 +163,7 @@ function ThrowButton({
   return (
     <Button
       variant="secondary"
+      data-stage-spot={`throw-${player.nickname}`}
       disabled={!enabled}
       onClick={onThrow}
       className="h-auto w-full flex-col gap-1 py-2 md:flex-row md:py-1"

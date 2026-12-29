@@ -29,6 +29,8 @@ type FieldGridProps = {
   preview?: BuildPreview
   onPick?: (place: number) => void
   flash?: number
+  /** Lets the 3D show draw the field at this place. */
+  onStage?: boolean
   className?: string
   style?: CSSProperties
 }
@@ -341,6 +343,7 @@ export const FieldGrid = memo(function FieldGrid({
   preview,
   onPick,
   flash,
+  onStage = false,
   className,
   style,
 }: FieldGridProps) {
@@ -355,6 +358,7 @@ export const FieldGrid = memo(function FieldGrid({
       style={style}
       data-testid={`field-${field.id}`}
       data-size={size}
+      data-stage-spot={onStage ? `field-${field.id}` : undefined}
     >
       <svg
         viewBox={`0 0 ${width * tile} ${ROWS * TILE}`}

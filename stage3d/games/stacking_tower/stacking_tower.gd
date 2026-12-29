@@ -24,7 +24,7 @@ func build() -> void:
 		_sites[tower.team] = _site(tower.team, part(0.02 if tower.team == "RED" else 0.51, 0.02, 0.47, 0.95 if ended or alone else 0.85))
 	if ended:
 		var results: Array = view.towers.map(func(tower: Dictionary) -> String: return result_of(tower, view.points))
-		pop(banner(winners_line(view.winners, "Gleich hoch: beide Teams gewinnen"), "   ".join(results)))
+		pop(banner(winners_line(view.winners, "Gleich hoch: beide Teams gewinnen"), "\n".join(results)))
 	elif not alone:
 		write(RULE, part(0.03, 0.89, 0.94, 0.1), Look.SOFT, CENTRE, 2)
 

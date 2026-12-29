@@ -93,7 +93,9 @@ func write(text: String, place: Rect2, colour := Look.WHITE, alignment := CENTRE
 
 
 func plate(place: Rect2, colour: Color, depth := 0.08, z := 0.0, parent: Node3D = solid) -> MeshInstance3D:
-	var radius := minf(place.size.x, place.size.y) * 0.16
+	# Large plates keep small corners; one that is drawn in a scale of its own has other metres.
+	var most := area.y * 0.035 / parent.scale.y
+	var radius := minf(minf(place.size.x, place.size.y) * 0.16, most)
 	var middle := place.get_center()
 	var body := Shapes.node(Shapes.plate(Vector3(place.size.x, place.size.y, depth), radius, 0.025), Look.matte(colour), Vector3(middle.x, middle.y, z + depth / 2.0))
 	parent.add_child(body)
@@ -182,7 +184,7 @@ func ranking(entries: Array, place: Rect2, most_rows := 6) -> Array[Node3D]:
 	return rows
 
 
-## A message in front of everything, such as who has won.
+## A message in front of everything, such as who has won; `more` may have several lines.
 func banner(text: String, more := "") -> Node3D:
 	var card := Node3D.new()
 	card.position = Vector3(0, 0, 0.42)
@@ -194,7 +196,11 @@ func banner(text: String, more := "") -> Node3D:
 	var inner := here.grow(-area.y * 0.035)
 	if more:
 		write(text, Rect2(inner.position + Vector2(0, inner.size.y * 0.42), inner.size * Vector2(1, 0.58)), Look.GOLD, CENTRE, 1, 0.05, card)
-		write(more, Rect2(inner.position, inner.size * Vector2(1, 0.38)), Look.WHITE, CENTRE, 2, 0.05, card)
+		var lines := more.split("\n")
+		var height := inner.size.y * 0.4 / lines.size()
+		for index in lines.size():
+			var line := Rect2(inner.position + Vector2(0, height * (lines.size() - 1 - index)), Vector2(inner.size.x, height))
+			write(lines[index], line, Look.WHITE, CENTRE, 1, 0.05, card)
 	else:
 		write(text, inner, Look.GOLD, CENTRE, 1, 0.05, card)
 	return card

@@ -3,6 +3,7 @@ import { InBar } from '@/components/InBar'
 import { Problem } from '@/components/Problem'
 import type { ConfettiBombView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { BombClock } from '@/rounds/confettiBomb/BombClock'
 import { BombControls } from '@/rounds/confettiBomb/BombControls'
 import { BombReviewView } from '@/rounds/confettiBomb/BombReviewView'
@@ -69,6 +70,7 @@ function Manual({ view }: { view: ConfettiBombView }) {
   const page =
     view.pages.find(({ module }) => module === wanted) ??
     view.pages.find(({ module }) => module === view.module)
+  useStage3dDetail({ page: page?.module ?? null })
   if (!page) {
     return (
       <p className="text-center">

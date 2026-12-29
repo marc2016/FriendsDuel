@@ -31,7 +31,9 @@ func build(step: Dictionary, number: int, size: Vector2, roomy: bool, letters: f
 		_votes_away.y = size.y - sign_size.y - 0.16
 	var caption := caption_of(step, number)
 	if not drawn:
-		_say(caption, Vector2(0, inner.y / 2.0 - letters * 0.75), Vector2(inner.x * 0.92, letters), Look.TEAM_SOFT[step.team], HORIZONTAL_ALIGNMENT_CENTER)
+		# On the left, so that a long name leaves room for the votes.
+		var line := Vector2(inner.x * 0.95 - sign_size.x, letters)
+		_say(caption, Vector2((line.x - inner.x * 0.93) / 2.0, inner.y / 2.0 - letters * 0.75), line, Look.TEAM_SOFT[step.team], HORIZONTAL_ALIGNMENT_LEFT)
 		var room := Vector2(inner.x * 0.92, (inner.y - letters * 1.6 - button) * 0.86)
 		var sentence := Words.make(room, letters * (1.7 if roomy else 1.3), Look.WHITE, 3)
 		sentence.position = Vector3(0, -letters * 0.55 + button / 2.0, 0.1)

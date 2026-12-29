@@ -126,3 +126,13 @@ func test_names_years_and_gaps() -> void:
 	equal(Timeline.year_text({"year": 1992, "about": false}), "1992", "year")
 	var line := [{"year": 1889, "about": false}, {"year": 1969, "about": false}]
 	equal(range(3).map(func(gap): return Timeline.gap_in_words(line, gap)), ["vor 1889", "zwischen 1889 und 1969", "nach 1969"], "gaps")
+
+
+func test_breaks_a_long_word_only_at_its_hyphen() -> void:
+	var parent := Node3D.new()
+	var place := Vector2(1.0, 0.8)
+	var words := PictureGame.write(parent, Vector2.ZERO, place, "Guggenheim-Museum in New York", Look.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 4)
+	equal(words.text, "Guggenheim-\nMuseum in New York", "a word too wide for a line")
+	words = PictureGame.write(parent, Vector2.ZERO, Vector2(3.0, 0.3), "Toy-Story hier", Look.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 2)
+	equal(words.text, "Toy-Story hier", "a word with room enough")
+	parent.free()

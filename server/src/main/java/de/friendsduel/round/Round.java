@@ -23,6 +23,10 @@ public record Round<R>(RoundType<?, R> type, R state) {
     type.checkInput(state, player, action, input);
   }
 
+  public Optional<Round<R>> withLatePlayer(Nickname player, Team team) {
+    return type.withLatePlayer(state, player, team).map(joined -> new Round<>(type, joined));
+  }
+
   public Record viewFor(Viewer viewer) {
     return type.viewFor(state, viewer);
   }

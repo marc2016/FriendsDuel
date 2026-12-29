@@ -67,11 +67,12 @@ export function SeatForm({
     onSubmit(nickname, team, avatar)
   }
 
+  // On a small laptop the parts move closer together, so that the start page needs no scrolling.
   return (
     <form
       aria-label={submitLabel}
       onSubmit={submit}
-      className="flex flex-col gap-6 rounded-lg border bg-card p-5 text-card-foreground"
+      className="flex flex-col gap-6 rounded-lg border bg-card p-5 text-card-foreground md:[@media(height<50rem)]:gap-3 md:[@media(height<50rem)]:p-4"
     >
       {onSubmitWithoutPlaying && <PlayAlongSwitch playing={playing} onChange={setPlayAlong} />}
       {playing && (
@@ -103,7 +104,7 @@ export function SeatForm({
                 <label
                   key={choice.id}
                   className={cn(
-                    'relative flex h-14 items-center justify-center rounded-md border-2 font-semibold has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-ring',
+                    'relative flex h-14 md:[@media(height<50rem)]:h-12 items-center justify-center rounded-md border-2 font-semibold has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-ring',
                     TEAM_COLOURS[choice.id].choice,
                   )}
                 >

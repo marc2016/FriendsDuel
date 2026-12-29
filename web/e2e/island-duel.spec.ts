@@ -42,6 +42,11 @@ async function press(button: Locator) {
   await button.click({ timeout: 1000 }).catch(() => undefined)
 }
 
+async function isChosen(button: Locator) {
+  const pressed = button.getAttribute('aria-pressed', { timeout: 500 }).catch(() => null)
+  return (await pressed) === 'true'
+}
+
 /** Does the next useful thing on this device, if it is its turn. */
 async function play(page: Page) {
   const roll = page.getByRole('button', { name: 'Würfeln!' })
@@ -51,7 +56,8 @@ async function play(page: Page) {
   for (const name of [/^Burg für/, /^Dorf für/, /^Weg für/]) {
     const button = buttons.getByRole('button', { name })
     if (!(await button.isEnabled({ timeout: 500 }).catch(() => false))) continue
-    await press(button)
+    // Pressing a chosen building once more would put it away again, places and all.
+    if (!(await isChosen(button))) await press(button)
     return press(placesOf(page).last())
   }
   await press(page.getByRole('button', { name: 'Fertig' }))
@@ -147,7 +153,7 @@ test('two teams settle the island on a laptop and phones while the TV shows it',
       ] as const) {
         const road = page.getByRole('button', { name: /^Weg für/ })
         if ((await road.isVisible()) && (await road.isEnabled())) {
-          await press(road)
+          if (!(await isChosen(road))) await press(road)
           await once(page, name)
           await once(screen, 'tv-building')
         }

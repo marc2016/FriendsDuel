@@ -23,6 +23,7 @@ static func font_of_the_show() -> FontVariation:
 		_font.fallbacks = [
 			preload("res://fonts/fredoka-latin-ext-wght-normal.woff2"),
 			preload("res://fonts/nunito-cyrillic-wght-normal.woff2"),
+			preload("res://fonts/signs.woff2"),
 		]
 	return _font
 

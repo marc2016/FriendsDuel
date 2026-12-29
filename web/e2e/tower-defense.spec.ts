@@ -114,7 +114,8 @@ test('two phones and a main screen play a minute of tower defense with team fiel
 test('the main screen shows twelve own fields side by side without scrolling', async ({
   browser,
 }) => {
-  test.setTimeout(150_000)
+  // Thirteen devices on one machine: in CI this takes between one and two and a half minutes.
+  test.setTimeout(300_000)
   const names = [
     'Anna',
     'Ben',

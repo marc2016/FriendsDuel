@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import org.jspecify.annotations.Nullable;
@@ -77,10 +78,21 @@ public class RoomRegistry implements AutoCloseable {
       @Nullable UUID account,
       ShowAdvance advance,
       UnaryOperator<Room> preparation) {
+    return open(code -> Room.openedBy(code, nickname, team, avatar, account), advance, preparation);
+  }
+
+  /** Opens a room whose room admin does not play. */
+  public Room openForDirector(ShowAdvance advance, UnaryOperator<Room> preparation) {
+    return open(Room::openedByDirector, advance, preparation);
+  }
+
+  private Room open(
+      Function<String, Room> opened, ShowAdvance advance, UnaryOperator<Room> preparation) {
     while (true) {
       Room room =
           preparation.apply(
-              Room.openedBy(codeSource.get(), nickname, team, avatar, account)
+              opened
+                  .apply(codeSource.get())
                   .withShowAdvance(advance)
                   .withOpenedAndLastActiveAt(clock.instant()));
       if (!store.holds(room.code()) && roomsByCode.putIfAbsent(room.code(), room) == null) {

@@ -7,7 +7,7 @@ import type { SceneName } from '@/looks/stage3d/stageState'
 export const Stage3dChosenContext = createContext(false)
 
 // Television, PC and tablet. Phones keep Trickfilm, also when they lie on their side.
-const LARGE = '(min-width: 48rem) and (min-height: 30rem)'
+export const LARGE = '(min-width: 48rem) and (min-height: 30rem)'
 
 /** Whether Godot draws this scene here. Starts the engine where the look asks for it. */
 export function useStage3dScene(scene: SceneName) {

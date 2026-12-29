@@ -6,6 +6,10 @@ extends Node
 
 signal state_changed(state: Dictionary)
 signal moment_played(moment: Dictionary)
+## Where everything on a playing field is, for every picture on the screen (games/field/).
+signal picture_shown(message: Dictionary)
+## The words that the page has around a playing field.
+signal writing_shown(message: Dictionary)
 
 ## The difference between the clock of the server and of this device, in milliseconds.
 var clock_offset := 0.0
@@ -53,6 +57,10 @@ func receive(message: Dictionary) -> void:
 			state_changed.emit(message.state)
 		"moment":
 			moment_played.emit(message.moment)
+		"picture":
+			picture_shown.emit(message)
+		"writing":
+			writing_shown.emit(message)
 		"sleep":
 			_set_awake(false)
 		"wake":

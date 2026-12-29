@@ -47,6 +47,16 @@ export type Stage3d = {
 type Message =
   | { type: 'state'; state: StageState }
   | { type: 'moment'; moment: ShowMoment }
+  /** A playing field at this moment, see fields.ts. */
+  | {
+      type: 'picture'
+      game: string
+      part: string
+      scenery?: Record<string, unknown>
+      picture: Record<string, unknown> | null
+    }
+  /** The words around a playing field, see writing.ts. */
+  | { type: 'writing'; parts: Record<string, unknown>[] }
   | { type: 'sleep' }
   | { type: 'wake' }
 
@@ -188,6 +198,13 @@ export function sizeStage3d() {
   const height = Math.round(clientHeight * scale)
   if (canvas.width !== width) canvas.width = width
   if (canvas.height !== height) canvas.height = height
+}
+
+/** Where the canvas is on the page, if a page shows it. */
+export function canvasBox() {
+  return canvas?.isConnected && canvas.parentElement !== wings
+    ? canvas.getBoundingClientRect()
+    : undefined
 }
 
 function watch(watcher: () => void) {

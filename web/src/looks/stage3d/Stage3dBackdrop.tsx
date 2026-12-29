@@ -9,6 +9,7 @@ import { sendToStage3d, showStage3dIn, sizeStage3d, useStage3d } from '@/looks/s
 import { FrameRate } from '@/looks/stage3d/FrameRate'
 import { layoutOf } from '@/looks/stage3d/layout'
 import { figuresIn, freeIn, type SceneName, type StageLayout } from '@/looks/stage3d/stageState'
+import { useWritingIn3d } from '@/looks/stage3d/writing'
 import { useAudience } from '@/looks/studioRoom/useAudience'
 
 type Stage3dBackdropProps = {
@@ -42,6 +43,7 @@ export function Stage3dBackdrop({
   const audience = useAudience()
   const roundType = room.phase === 'ROUND' ? room.match?.round?.roundType : undefined
   const wall = roundType !== undefined && games.includes(roundType) ? 'godot' : 'page'
+  useWritingIn3d(wall === 'godot')
   const tellMood = useCallback(
     (nickname: string, mood: AvatarMood) =>
       setMoods((known) => (known[nickname] === mood ? known : { ...known, [nickname]: mood })),

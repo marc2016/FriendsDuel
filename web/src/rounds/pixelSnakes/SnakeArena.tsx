@@ -3,7 +3,9 @@ import { cn } from '@/lib/utils'
 import { useLook } from '@/looks/lookContext'
 import type { SnakesGame } from './arena/SnakesGame'
 import type { Direction, SnakesWatch } from './arena/SnakesWatch'
+import { startSnakes as startSnakes3d } from './arena/snakes3d'
 import { loadSnakesGame } from './loadSnakesGame'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
 
 type SnakeArenaProps = {
   watch: SnakesWatch
@@ -16,13 +18,14 @@ type SnakeArenaProps = {
 /** The arena with the snakes. Phaser draws it and is loaded only for this. */
 export function SnakeArena({ watch, close = false, direction, className }: SnakeArenaProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('pixelSnakes')
   const place = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'loading' | 'shown' | 'failed'>('loading')
 
   useEffect(() => {
     let left = false
     let game: SnakesGame | undefined
-    void loadSnakesGame().then(
+    void (in3d ? Promise.resolve({ startSnakes: startSnakes3d }) : loadSnakesGame()).then(
       ({ startSnakes }) => {
         if (!left && place.current) {
           game = startSnakes(place.current, watch, close, direction)
@@ -35,7 +38,7 @@ export function SnakeArena({ watch, close = false, direction, className }: Snake
       left = true
       game?.stop()
     }
-  }, [look, watch, close, direction])
+  }, [look, in3d, watch, close, direction])
 
   return (
     <div

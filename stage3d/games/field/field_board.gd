@@ -1,0 +1,165 @@
+class_name FieldBoard
+extends GameBoard
+## The base of the games on a playing field. The page works out for every picture on the screen
+## where everything is (its Watch classes go ahead of the server and even out the steps) and sends
+## it; the board only draws it. See README.md in this folder.
+
+const DEPTH := 0.04
+
+var space: FieldSpace
+var room := {}
+var writing: FieldWriting
+var windows := {}
+## Milliseconds that the wall has shown this game, for everything that moves by itself.
+var time := 0.0
+
+var _world: World3D
+var _scenery := ""
+
+
+## The name of the round type.
+func game() -> String:
+	return ""
+
+
+## The angle from which the camera looks at the field; 0 for an upright scene.
+func tilt() -> float:
+	return 50.0
+
+
+## Builds what does not move. `scenery` is what the page sends once.
+func build_scenery(_scenery_now: Dictionary) -> void:
+	pass
+
+
+## Shows a part of the field, usually "main", as the page sees it now.
+func draw(_part: String, _picture: Dictionary) -> void:
+	pass
+
+
+func _init() -> void:
+	writing = FieldWriting.new(self)
+	add_child(writing)
+
+
+func _ready() -> void:
+	Page.picture_shown.connect(_on_picture)
+	Page.writing_shown.connect(_on_writing)
+	# The page may have sent it before this board was there.
+	Page.tell("fieldWanted")
+
+
+func _process(delta: float) -> void:
+	time += delta * 1000.0
+
+
+func show_view(_view: Dictionary, room_now: Dictionary) -> void:
+	room = room_now
+
+
+func avatar_of(nickname: String) -> Dictionary:
+	for team: Dictionary in room.get("teams", []):
+		for player: Dictionary in team.players:
+			if player.nickname == nickname:
+				return {"avatar": player.avatar, "team": team.id}
+	return {}
+
+
+## A place on the canvas, [left, top, width, height] as parts of it, on the wall in metres.
+func on_the_wall(part: Array) -> Rect2:
+	var from := _hit(Vector2(part[0], part[1] + part[3]))
+	var to := _hit(Vector2(part[0] + part[2], part[1]))
+	return Rect2(from, to - from)
+
+
+func _hit(part: Vector2) -> Vector2:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if not camera:
+		return (part - Vector2(0.5, 0.5)) * Vector2(area.x, -area.y)
+	var at := part * get_viewport().get_visible_rect().size
+	var origin := to_local(camera.project_ray_origin(at))
+	var way := global_basis.inverse() * camera.project_ray_normal(at)
+	var far := (DEPTH - origin.z) / way.z if way.z else 0.0
+	return Vector2(origin.x + way.x * far, origin.y + way.y * far)
+
+
+func _on_writing(message: Dictionary) -> void:
+	writing.show_parts(message.parts, room)
+
+
+func _on_picture(message: Dictionary) -> void:
+	if message.game != game():
+		return
+	var part: String = message.part
+	if message.picture == null:
+		if windows.has(part):
+			windows[part].map(func(window): window.queue_free())
+			windows.erase(part)
+		return
+	if message.has("scenery"):
+		var scenery := JSON.stringify(message.scenery)
+		if scenery != _scenery:
+			_scenery = scenery
+			_begin(message.scenery)
+	if not space:
+		return
+	_show_windows(part, message.picture.windows)
+	draw(part, message.picture)
+
+
+func _begin(scenery: Dictionary) -> void:
+	FieldLight.day()
+	for each: Array in windows.values():
+		each.map(func(window): window.free())
+	windows.clear()
+	if space:
+		space.free()
+	if not _world:
+		_world = FieldSpace.world()
+	space = FieldSpace.new(tilt())
+	_stage().add_child(space)
+	build_scenery(scenery)
+
+
+# The nodes of the field live in a viewport of their own, so that no window takes them along.
+var _home: SubViewport
+
+
+func _stage() -> SubViewport:
+	if not _home:
+		_home = SubViewport.new()
+		_home.world_3d = _world
+		_home.size = Vector2i(2, 2)
+		_home.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(_home)
+	return _home
+
+
+# Each window has a `place` on the canvas and `seen`: the middle and the height of what it shows.
+func _show_windows(part: String, wanted: Array) -> void:
+	var known: Array = windows.get(part, [])
+	while known.size() > wanted.size():
+		known.pop_back().queue_free()
+	while known.size() < wanted.size():
+		var window := FieldWindow.new(_world, space)
+		add_child(window)
+		known.append(window)
+		window_opened(part, window)
+	windows[part] = known
+	var canvas := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1920, 1080)
+	for i in wanted.size():
+		var place: Array = wanted[i].place
+		var seen: Array = wanted[i].seen
+		var before := 0.0 if part == "main" else 0.02
+		known[i].fit(on_the_wall(place), Vector2(place[2], place[3]) * canvas, DEPTH + before)
+		known[i].look(seen[0] , seen[1], seen[2])
+
+
+## For windows that show less or more than the others, such as a map.
+func window_opened(_part: String, _window: FieldWindow) -> void:
+	pass
+
+
+## How much the field shakes now; reduced motion keeps it still.
+func shake(strength: float) -> Vector2:
+	return Vector2.ZERO if still else Vector2.from_angle(randf() * TAU) * strength

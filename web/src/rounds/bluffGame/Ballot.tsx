@@ -77,7 +77,11 @@ export function Ballot({
           isTruth && 'motion-safe:animate-pop',
         )
         return (
-          <li key={answer.number} className="min-w-0">
+          <li
+            key={answer.number}
+            data-stage-spot={onChoose && `answer-${answer.number}`}
+            className="min-w-0"
+          >
             {onChoose && !answer.own ? (
               <button
                 type="button"

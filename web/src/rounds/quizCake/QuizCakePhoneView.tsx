@@ -52,7 +52,7 @@ function Vote({ view, allowedActions, act, problem }: PhaseProps) {
         {vote.topics.map(({ name, wishes }, topic) => {
           const wished = vote.own.includes(topic)
           return (
-            <li key={name}>
+            <li key={name} data-stage-spot={open ? `topic-${topic}` : undefined}>
               <button
                 type="button"
                 aria-pressed={wished}
@@ -79,7 +79,11 @@ function Vote({ view, allowedActions, act, problem }: PhaseProps) {
       </p>
       {problem && <Problem>{problem}</Problem>}
       {open && (
-        <Button className="md:mx-auto md:px-12" onClick={() => act('ANSWER')}>
+        <Button
+          data-stage-spot="done"
+          className="md:mx-auto md:px-12"
+          onClick={() => act('ANSWER')}
+        >
           Fertig
         </Button>
       )}
@@ -94,11 +98,11 @@ function TopicChoice({ view, allowedActions, act, problem }: PhaseProps) {
       <p className="text-xl leading-tight font-bold md:text-3xl">
         {mayChoose ? `${view.chooser}, wähle ein Thema!` : `${view.chooser} wählt ein Thema …`}
       </p>
-      <Cakes view={view} />
+      <Cakes view={view} onStage={mayChoose} />
       {mayChoose && (
         <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 md:text-xl">
           {missingPieces(view).map((piece) => (
-            <li key={piece}>
+            <li key={piece} data-stage-spot={`piece-${piece}`}>
               <button
                 type="button"
                 onClick={() => act('ANSWER', { choice: piece })}
@@ -156,11 +160,16 @@ function Question({ view, allowedActions, act, problem }: PhaseProps) {
   )
 }
 
-function Cakes({ view }: { view: QuizCakeView }) {
+/** `onStage`: the 3D show draws them beside the topics to choose. */
+function Cakes({ view, onStage = false }: { view: QuizCakeView; onStage?: boolean }) {
   return (
     <div className="flex justify-center gap-8 md:gap-16">
       {TEAMS.map((team) => (
-        <figure key={team} className="flex flex-col items-center gap-1">
+        <figure
+          key={team}
+          data-stage-spot={onStage ? `cake-${team}` : undefined}
+          className="flex flex-col items-center gap-1"
+        >
           <Cake view={view} team={team} className="size-24 md:size-40" />
           <figcaption className="text-sm md:text-lg">
             {TEAM_NAMES[team]} {view.cakes[team]?.length ?? 0} von {view.topics.length}

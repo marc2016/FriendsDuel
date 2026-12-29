@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { MusicQuizView } from '@/generated/messages'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { Equalizer } from '@/rounds/musicQuiz/Equalizer'
 import { SoundSwitch, SoundUnlock } from '@/rounds/musicQuiz/SoundControls'
@@ -17,6 +18,7 @@ export function MusicQuizPhoneView({ content, allowedActions, act, problem }: Ph
   const view = content as MusicQuizView
   const [soundOn, setSoundOn] = useSoundOnThisDevice(view)
   const sound = useSnippetPlayer(view, soundOn)
+  useStage3dDetail({ soundOn, snippetFailed: sound.snippet === 'failed' })
   if (view.phase === 'unavailable' || view.songCount === 0) {
     return (
       <div className="flex flex-col gap-3">
@@ -124,6 +126,7 @@ function PhoneReveal({
               <div key={index} className="flex flex-col gap-1">
                 <Button
                   type="button"
+                  data-stage-spot={`accept-${index}`}
                   variant="secondary"
                   onClick={() => {
                     setAccepting(index)

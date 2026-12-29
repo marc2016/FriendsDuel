@@ -87,6 +87,15 @@ shadows into `SHADOW_LAMPS`, and multiplies numbers of small pieces by
      `detail.get("place")` on the board. Each change calls `show_view` again.
    - `GameBoard` itself draws the frame around the control that the keyboard is on.
 
+For a game made of a question, cards and names, `games/question_kit/` has a base, `QuestionBoard`:
+it builds the whole picture anew on each change, and movements go by the time since the step began.
+It also has the lamps of the players who are done, the answers that open one by one, and the places
+of the page's controls as rectangles.
+
+Where the page keeps something of its own visible on the wall, such as the text fields of the word
+round, that element gets `data-stage3d-seen`, and `useStage3dDetail({ onPage: true })` tells the
+board to leave the place empty.
+
 ## Adding a scene
 
 1. A class that extends `StageSet`, in a folder of its own, listed in `SCENES` of `main.gd`. The

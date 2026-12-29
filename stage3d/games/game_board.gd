@@ -77,11 +77,17 @@ func _follow_the_page() -> void:
 
 
 func _on_board(place: Array, camera: Camera3D) -> Rect2:
-	var canvas := get_viewport().get_visible_rect().size
 	var depth := -(camera.global_transform.affine_inverse() * global_position).z
-	var from := to_local(camera.project_position(Vector2(place[0], place[1] + place[3]) * canvas, depth))
-	var to := to_local(camera.project_position(Vector2(place[0] + place[2], place[1]) * canvas, depth))
+	var from := to_local(_behind_screen(camera, Vector2(place[0], place[1] + place[3]), depth))
+	var to := to_local(_behind_screen(camera, Vector2(place[0] + place[2], place[1]), depth))
 	return Rect2(from.x, from.y, to.x - from.x, to.y - from.y)
+
+
+## The point `depth` metres in front of the camera that is seen at this fraction of the screen.
+## Camera3D.project_position leaves out the shifted lens of the studio camera (Godot 4.8).
+static func _behind_screen(camera: Camera3D, at: Vector2, depth: float) -> Vector3:
+	var seen := camera.get_camera_projection().inverse() * Vector4(at.x * 2.0 - 1.0, 1.0 - at.y * 2.0, 0.0, 1.0)
+	return camera.global_transform * (Vector3(seen.x, seen.y, seen.z) * (depth / -seen.z))
 
 
 func _show_focus() -> void:

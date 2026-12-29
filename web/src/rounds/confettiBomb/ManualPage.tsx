@@ -19,7 +19,7 @@ export function ManualPage({ page, howTo = true }: { page: BombPage; howTo?: boo
     <article
       aria-label={`Anleitung: ${KIND_NAMES[page.kind]}`}
       data-stage-spot="manual"
-      className="mx-auto w-full max-w-[26em] border-l-[0.7em] border-bomb-paper-ink/40 bg-bomb-paper p-[0.7em] text-left text-bomb-paper-ink"
+      className="mx-auto w-full max-w-[26em] sideways:max-w-none border-l-[0.7em] border-bomb-paper-ink/40 bg-bomb-paper p-[0.7em] text-left text-bomb-paper-ink"
     >
       <h3 className="flex justify-between gap-2 border-b-2 border-bomb-paper-ink/50 font-display text-[1.15em]">
         <span>{KIND_NAMES[page.kind]}</span>

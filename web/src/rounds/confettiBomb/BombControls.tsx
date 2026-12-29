@@ -42,7 +42,10 @@ export function BombControls({ front, enabled, act, clockEnd }: ControlsProps) {
           <p aria-live="polite" className="text-center" data-stage-spot="entered">
             {front.entered} von {front.lights.length} richtig gedrückt
           </p>
-          <ul aria-label="Farben drücken" className="grid grid-cols-3 gap-[0.4em]">
+          <ul
+            aria-label="Farben drücken"
+            className="grid grid-cols-3 gap-[0.4em] sideways:grid-cols-6"
+          >
             {COLOURS.map((colour, choice) => (
               <li key={colour}>
                 <button
@@ -71,7 +74,7 @@ function Wires({ front, enabled, act }: Omit<ControlsProps, 'clockEnd'>) {
   useStage3dDetail({ wire: selected })
   const colour = selected === null ? undefined : front.wires[selected]
   return (
-    <>
+    <div className="flex flex-col gap-3 sideways:flex-row sideways:items-center sideways:gap-2">
       <BombFrontPanel front={front} selectedWire={selected} onWire={setSelected} />
       {/* Right below the wires: in the bar a small phone would push it off the screen. */}
       <Button
@@ -83,13 +86,13 @@ function Wires({ front, enabled, act }: Omit<ControlsProps, 'clockEnd'>) {
           act('SUGGEST', { text: 'cut', choice: selected })
           setSelected(null)
         }}
-        className="mx-auto h-12 w-full text-base whitespace-normal md:h-14 md:w-96 md:text-xl"
+        className="mx-auto h-12 w-full text-base whitespace-normal sideways:h-24 sideways:w-36 sideways:px-2 md:h-14 md:w-96 md:text-xl"
       >
         {selected === null || !colour
           ? 'Tippe auf einen Draht'
           : `Draht ${selected + 1} (${COLOUR_NAMES[colour]}) durchschneiden`}
       </Button>
-    </>
+    </div>
   )
 }
 
@@ -150,7 +153,7 @@ function HoldButton({ front, enabled, act, clockEnd }: ControlsProps) {
         onBlur={stopHolding}
         onContextMenu={(event) => event.preventDefault()}
         className={cn(
-          'frame-danger mx-auto flex size-[8em] items-center justify-center bg-danger font-display text-[1.25em] text-danger-foreground select-none [touch-action:none] [-webkit-touch-callout:none] disabled:opacity-50',
+          'frame-danger mx-auto flex size-[8em] sideways:size-[5.5em] items-center justify-center bg-danger font-display text-[1.25em] text-danger-foreground select-none [touch-action:none] [-webkit-touch-callout:none] disabled:opacity-50',
           down ? 'translate-y-1 brightness-125' : 'shadow-gloss-danger',
         )}
       >

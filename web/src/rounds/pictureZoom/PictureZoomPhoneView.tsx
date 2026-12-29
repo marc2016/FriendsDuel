@@ -35,7 +35,7 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
   }
   const { solution } = view
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="beside-the-field flex flex-col items-center gap-2">
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">{pictureName(view)}</p>
         <PhaseBadge view={view} className="text-sm" />
@@ -44,7 +44,7 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
         <ZoomImage
           view={view}
           className={cn(
-            'h-[clamp(6rem,calc(100dvh-var(--footer-height,0px)-29rem),50vh)]',
+            'picture-beside h-[clamp(6rem,calc(100dvh-var(--footer-height,0px)-29rem),50vh)]',
             // The solution and the wrong answers need several lines below the picture.
             solution
               ? 'md:h-[max(10rem,calc(var(--field-room,60vh)-19rem))]'

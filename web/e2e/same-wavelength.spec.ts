@@ -25,6 +25,20 @@ const TEAM_OF: Record<string, 'Rot' | 'Blau'> = {
   Dirk: 'Blau',
 }
 
+const atAComputer = (name: string) => name === 'Eva' || name === 'Dirk'
+
+// The bar holds the controls of the game and, at its end, those of the room (issue 462).
+async function expectClearOfTheEndOfTheBar(page: Page, control: string | RegExp) {
+  const size = page.viewportSize()!
+  for (const width of [1024, 1280, 1600]) {
+    await page.setViewportSize({ width, height: size.height })
+    const button = (await page.getByRole('button', { name: control }).boundingBox())!
+    const leave = (await page.getByRole('button', { name: 'Raum verlassen' }).boundingBox())!
+    expect(button.x + button.width, `at ${width} pixels`).toBeLessThanOrEqual(leave.x)
+  }
+  await page.setViewportSize(size)
+}
+
 // Set to a folder to keep pictures of the round there, for the pull request and the README.
 async function shoot(page: Page, name: string) {
   const folder = process.env.WAVELENGTH_SHOTS
@@ -117,6 +131,10 @@ test('five players and a main screen play a turn: a hint, pointers that everybod
   await expect(stage.getByRole('img', { name: `Zeiger bei ${own} von 100` })).toBeVisible()
   for (const name of guessers) await shoot(players[name], `guesser-${name}`)
   await shoot(screen, 'tv-adjusting')
+  // Who gives the hint is drawn, so a guesser sits at a computer only in some rounds.
+  for (const name of guessers.filter(atAComputer)) {
+    await expectClearOfTheEndOfTheBar(players[name], 'Hier einloggen')
+  }
   for (const name of guessers) {
     await players[name].getByRole('button', { name: 'Hier einloggen' }).click()
   }
@@ -127,6 +145,10 @@ test('five players and a main screen play a turn: a hint, pointers that everybod
   }
   expect(sent[giver].length).toBeGreaterThan(0)
 
+  // The other team always has somebody at a computer.
+  for (const name of opponents.filter(atAComputer)) {
+    await expectClearOfTheEndOfTheBar(players[name], /Rechts/)
+  }
   for (const name of opponents) {
     await players[name].getByRole('button', { name: /Rechts/ }).click()
   }

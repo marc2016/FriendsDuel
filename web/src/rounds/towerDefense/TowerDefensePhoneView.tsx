@@ -72,12 +72,15 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
   const others = view.fields.filter((field) => field.id !== own.id && field.id !== opponent?.id)
 
   return (
-    <div className="flex flex-col gap-3">
-      <Breakthroughs view={view} className="text-[1.6em]" />
+    <div className="flex flex-col gap-3 sideways:gap-1">
+      <Breakthroughs
+        view={view}
+        className="text-[1.6em] sideways:text-[1.2em] sideways:leading-none"
+      />
       <div
         ref={fieldsPlace}
         className={cn(
-          'studio-field flex flex-col-reverse items-center gap-2 md:flex-row md:items-start',
+          'studio-field flex flex-col-reverse items-center gap-2 sideways:flex-row sideways:justify-center md:flex-row md:items-start',
           wide && 'field-wide justify-center md:items-center',
         )}
         style={
@@ -89,7 +92,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
       >
         <div
           className={cn(
-            'w-full min-w-0 max-w-[calc((100dvh-29rem)*var(--own-ratio))] rounded-md p-1 md:w-auto md:max-w-none md:flex-[2]',
+            'w-full min-w-0 max-w-[calc((100dvh-29rem)*var(--own-ratio))] rounded-md p-1 sideways:max-w-[calc((var(--field-room)-4.5rem)*var(--own-ratio))] md:w-auto md:max-w-none md:flex-[2]',
             wideFields && 'md:flex-none',
             TEAM_COLOURS[own.team].glass,
           )}
@@ -114,7 +117,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
         </div>
         <div
           className={cn(
-            'grid w-full min-w-0 grid-cols-2 items-center gap-2 md:flex md:w-auto md:flex-1 md:flex-col md:items-stretch',
+            'grid w-full min-w-0 grid-cols-2 items-center gap-2 sideways:w-32 sideways:shrink-0 sideways:grid-cols-1 md:flex md:w-auto md:flex-1 md:flex-col md:items-stretch',
             wideFields && 'md:flex-none',
           )}
           style={wideFields && { width: wideFields.side }}

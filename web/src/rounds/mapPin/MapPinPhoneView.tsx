@@ -128,8 +128,9 @@ function Layout({
 }) {
   return (
     <div
+      style={FIELD}
       className={cn(
-        'grid gap-x-3 gap-y-1 text-center md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:grid-rows-[1fr_auto_1fr] md:gap-x-8 md:gap-y-4',
+        'beside-the-field grid gap-x-3 gap-y-1 text-center md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:grid-rows-[1fr_auto_1fr] md:gap-x-8 md:gap-y-4',
         beside && 'grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
       )}
     >

@@ -7,6 +7,17 @@
 /* The wall beside up to four figures at the desks, too narrow for three columns with a square field. */
 @custom-variant tall-wall (@container round-view (max-aspect-ratio: 8/5));
 
+/* A phone held sideways (issue 468) is as wide as a tablet, but too low for anything a large screen
+   shows. It counts as a phone: md, lg and xl need some height as well, here, in the media queries
+   below and in useWideScreen. What only this position needs has the variant sideways. */
+@custom-variant max-md (@media (width < 48rem) or (height < 30rem));
+@custom-variant max-lg (@media (width < 64rem) or (height < 30rem));
+@custom-variant max-xl (@media (width < 80rem) or (height < 30rem));
+@custom-variant md (@media (width >= 48rem) and (height >= 30rem));
+@custom-variant lg (@media (width >= 64rem) and (height >= 30rem));
+@custom-variant xl (@media (width >= 80rem) and (height >= 30rem));
+@custom-variant sideways (@media (width >= 35rem) and (height < 30rem));
+
 /* A window with little height, such as that of a small laptop. */
 @custom-variant low-window (@media (height < 50rem));
 
@@ -1194,7 +1205,7 @@
     8px 8px 0 4px rgb(0 0 0 / 0.55);
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   [data-look='pixel'] [data-size='tv'] .podium-desk {
     display: flex;
     flex-wrap: wrap;
@@ -1556,7 +1567,7 @@
 }
 
 /* From md on both teams stand at their desks below, where a lamp beside each figure says so. */
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .announcement-acceptances {
     display: none;
   }
@@ -1613,7 +1624,7 @@
 }
 
 /* On the wall of the TV the steps say what the description does, so they have its room. */
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .spectator-view .announcement-example > p {
     display: none;
   }
@@ -1707,7 +1718,7 @@
 /* On a phone the bar at the bottom steps aside while the keyboard is open for a field (issue 202,
    FooterBar sets the class). It only moves out of view and keeps its size, so that nothing on the
    page moves. A bar that holds a problem stays, since the problem answers what was just sent. */
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .footer-bar-typing:not(:has([role='alert'])) {
     visibility: hidden;
     transform: translateY(100%);
@@ -1753,7 +1764,7 @@
   display: none;
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .studio-round {
     min-height: 0;
     grid-template-columns: minmax(0, 22%) minmax(0, 1fr) minmax(0, 22%);
@@ -1914,7 +1925,7 @@
   text-align: right;
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .studio-wall-head {
     min-height: calc(var(--studio-pixel) * 17);
   }
@@ -1937,7 +1948,7 @@
 
 /* Names and badges of both teams take the same room, so that figures and desks of both sides stand
    on one line (issue 208), whether or not a figure wears a badge. */
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   :is(.studio-round, .own-studio-side, .platform, .ceremony-place)
     [data-size='tv']
     .podium-seat-front {
@@ -2030,7 +2041,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .score-sign {
     flex-direction: column;
     justify-content: center;
@@ -2202,7 +2213,7 @@
 }
 
 /* Two rows beside the tall wall have to fit a laptop of 768 px in height. */
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .own-studio-side [data-stacked] .podium-figure {
     max-width: 11dvh;
   }
@@ -2246,7 +2257,7 @@
   gap: 0.5rem;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .own-studio-close {
     --field-room: calc(100dvh - var(--footer-height, 0px) - 11.25rem);
     display: grid;
@@ -2295,7 +2306,7 @@
   height: clamp(14rem, 100svh - 23.5rem, 34rem);
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .snake-arena {
     height: calc(var(--field-room, 72vh) - var(--field-rest));
   }
@@ -2352,7 +2363,7 @@
   background: transparent;
 }
 
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .golf-field {
     max-width: calc((100dvh - var(--footer-height, 0px) - 14rem) * var(--field-ratio));
   }
@@ -2416,7 +2427,7 @@
 
 /* An upright tablet is too narrow for teams beside the wall: they stand side by side below it, and
    the controls of the game have a row of their own in the bar. */
-@media (width >= theme(--breakpoint-md)) and (orientation: portrait) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) and (orientation: portrait) {
   .own-studio-close {
     --field-room: calc(100dvh - var(--footer-height, 0px) - var(--teams-below));
     --teams-below: 25rem;
@@ -2540,11 +2551,10 @@
   display: none;
 }
 
-/* The room code alone is enough beside them, so that all of it stays in one row. */
-@media (width < 100rem) {
-  :has(.studio-bar-controls[data-beside-buttons]:not(:empty)) > * .invitation-link {
-    display: none;
-  }
+/* The room code alone is enough beside them, so that all of it stays in one row. The bar grows no
+   wider than 80rem, so this holds for every screen. */
+:has(.studio-bar-controls:not(:empty)) > * .invitation-link {
+  display: none;
 }
 
 /* On a short phone the points go below the buzzer and the controls, which have to stay in sight. */
@@ -2599,7 +2609,7 @@
 }
 
 /* On a phone the head of the wall has room for the game and the question number alone. */
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .own-studio .studio-wall-head {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
@@ -2658,7 +2668,7 @@
   width: 100%;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .studio-bar-question {
     width: 44rem;
     max-width: 100%;
@@ -2918,7 +2928,7 @@
 /* Beside the card of the next game the host does not only stand (issue 198): he comes over from the
    sofas, which are to the left, and now and then takes a few steps. His bubble stays, and he never
    walks in front of a desk, so that names and points can always be read. */
-@media (prefers-reduced-motion: no-preference) and (width >= theme(--breakpoint-md)) {
+@media (prefers-reduced-motion: no-preference) and (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   :is(.studio-host, .own-studio-teams) .speaking-host-figure {
     --host-way: -5vw;
     animation:
@@ -3046,14 +3056,14 @@
   right: calc(var(--studio-pixel) * 4);
 }
 
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .standings-wall:has(> .programme-corner) {
     padding-top: 3.5rem;
   }
 }
 
 /* With or without a badge, the figures of both teams stand on one line (issue 208). */
-@media (width < theme(--breakpoint-lg)) {
+@media (width < theme(--breakpoint-lg)) or (height < 30rem) {
   :is(.platform, .ceremony-place) [data-size='tv'] .podium-seat-front {
     min-height: 2.75rem;
   }
@@ -3159,7 +3169,7 @@
 }
 
 /* It takes the line of the final score, so that nothing below moves when the trophy goes on. */
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .ceremony-score:has(+ .ceremony-handover) {
     display: none;
   }
@@ -3221,7 +3231,7 @@
   align-self: end;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .standings {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
@@ -3339,7 +3349,7 @@
   }
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .spectator-view .ceremony-score {
     font-size: clamp(1.5rem, 2.5vw, 3rem);
   }
@@ -3359,7 +3369,7 @@
 }
 
 /* The wall of a small screen is too low for a third line; the desks show the points anyway. */
-@media (width >= theme(--breakpoint-lg)) and ((width < 100rem) or (height < 60rem)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) and ((width < 100rem) or (height < 60rem)) {
   .spectator-view .ceremony[data-winner] {
     --trophy-clearance: 3rem;
   }
@@ -3501,7 +3511,7 @@
   line-height: 0.9;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .own-lobby {
     height: calc(100dvh - var(--footer-height, 0px));
   }
@@ -3512,7 +3522,7 @@
 }
 
 /* From here on the crest stands beside the games, and more than five games in two columns. */
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .programme-wall {
     display: grid;
     grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);
@@ -3711,7 +3721,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   }
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .own-vote {
     height: calc(100dvh - var(--footer-height, 0px));
   }
@@ -3734,7 +3744,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 /* On a phone the time stays in view while the games scroll past. */
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .own-vote-time {
     position: sticky;
     z-index: 10;
@@ -3751,7 +3761,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   }
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .studio-vote .programme-title {
     font-size: calc(var(--studio-pixel) * 12.8);
   }
@@ -3847,7 +3857,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 /* Between a phone and the wide picture height is short: the QR code stands beside code and address. */
-@media (width >= theme(--breakpoint-md)) and (width < 100rem) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) and (width < 100rem) {
   .invitation-sign {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -3909,7 +3919,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   height: calc(var(--studio-pixel) * 8);
 }
 
-@media (width >= theme(--breakpoint-lg)) and (width < 100rem) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) and (width < 100rem) {
   .studio-lobby .programme-crest {
     display: none;
   }
@@ -4015,7 +4025,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
     0 0 0 3px var(--ink);
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .studio-bar-suggestion {
     width: 25rem;
   }
@@ -4026,7 +4036,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   font-size: 1.25rem;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .taboo-button {
     height: 3rem;
   }
@@ -4178,7 +4188,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   color: var(--muted-foreground);
 }
 
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .break-scene .break-bar {
     border: 0;
     background: none;
@@ -4192,7 +4202,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   }
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .break-scene {
     overflow: hidden;
   }
@@ -4313,7 +4323,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   pointer-events: auto;
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .director-bar {
     inset: auto 8rem 2rem;
     min-height: 5rem;
@@ -4322,7 +4332,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 /* Read and pressed from the sofa. */
-@media (width >= theme(--breakpoint-xl)) {
+@media (width >= theme(--breakpoint-xl)) and (height >= 30rem) {
   .director-bar button {
     height: 3.5rem;
     padding-inline: 1.5rem;
@@ -4356,7 +4366,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   padding-inline: 1rem;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .sofa-greeting {
     padding-bottom: 0;
   }
@@ -4378,7 +4388,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 /* An upright tablet has room below the picture, where nothing covers the studio. */
-@media (width >= theme(--breakpoint-md)) and (orientation: portrait) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) and (orientation: portrait) {
   .sofa-greeting-band,
   .sofa-greeting-turn {
     position: static;
@@ -4806,7 +4816,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
 /* The round typefaces of Trickfilm reach further above and below their line than the arcade one, so
    the big points of a score sign get a taller line and stay inside their sign. */
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   [data-look='animated'] .score-sign-points {
     line-height: 1.4;
   }
@@ -4818,6 +4828,8 @@ button:is(.vote-choice, .vote-back):focus-visible {
 .phone-menu {
   display: flex;
   flex-direction: column;
+  max-height: 100dvh;
+  overflow-y: auto;
   gap: 0.75rem;
   padding: 0.75rem 1rem max(1rem, env(safe-area-inset-bottom));
 }
@@ -4828,6 +4840,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 .phone-menu > button {
+  flex-shrink: 0;
   width: 100%;
   height: 3rem;
   font-size: 1rem;
@@ -4840,7 +4853,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   gap: 0.5rem;
 }
 
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .own-game:not([data-fit='0']) {
     gap: 0.375rem;
     padding-block: 0.25rem;
@@ -5097,7 +5110,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 /* The name of the game keeps clear of the number of the question and the buttons beside it. */
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .own-game .studio-wall-head {
     gap: 0.5rem;
   }
@@ -5117,7 +5130,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   }
 }
 
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   .guesses-beside-sheet {
     height: 2rem;
     overflow: hidden;
@@ -5143,11 +5156,12 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 /* The controls below the wall keep the edges of a phone. */
-.own-game[data-full] > :not(.studio-wall, .own-studio-close, .light-strip-row) {
+.own-game[data-full] > :not(.studio-wall, .own-studio-close, .light-strip-row, .studio-notices),
+.own-game[data-full] > .studio-notices > * {
   margin: 0.5rem 1rem;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .own-game[data-full] .own-studio-close {
     --field-room: calc(
       100dvh - var(--footer-height, 0px) - 4rem - var(--studio-pixel) * 10 -
@@ -5216,7 +5230,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   padding-block: 0.25rem;
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .spectator-view .full-screen-button {
     width: calc(var(--studio-pixel) * 14);
     height: calc(var(--studio-pixel) * 14);
@@ -5228,7 +5242,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   }
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .phone-menu {
     max-width: 28rem;
     margin-inline: auto;
@@ -5258,7 +5272,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   gap: 1.2cqmin 2cqmin;
 }
 
-@media (width >= theme(--breakpoint-md)) {
+@media (width >= theme(--breakpoint-md)) and (height >= 30rem) {
   .uncovered-answers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -5337,5 +5351,301 @@ button:is(.vote-choice, .vote-back):focus-visible {
   50% {
     background: var(--gold);
     color: var(--ink);
+  }
+}
+
+.studio-notices {
+  display: contents;
+}
+
+/* A phone held sideways (issue 468): the wall has the whole height in the middle, and everything
+   else stands beside it. A game with a stick has it under the left thumb and its buttons under the
+   right one (class `thumbs`: the first part goes to the left); other games need the right side
+   alone. */
+@media (width >= 35rem) and (height < 30rem) {
+  .own-game {
+    --sideways-height: var(--screen-height, 100dvh);
+    /* Without the head of the wall and its frame. */
+    --field-room: calc(var(--sideways-height) - 3.25rem);
+    --side: clamp(10rem, 27vw, 16rem);
+    display: grid;
+    max-width: none;
+    min-height: var(--sideways-height);
+    grid-template:
+      'left wall corner' 2.75rem
+      'left wall lights' auto
+      'left wall teams' auto
+      'thumb wall controls' minmax(0, 1fr) / auto minmax(0, 1fr) var(--side);
+    gap: 0.375rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .own-game:has(.thumbs) {
+    --side: clamp(8.5rem, 22vw, 13rem);
+    grid-template-columns: 8.5rem minmax(0, 1fr) var(--side);
+  }
+
+  .own-game :is(.own-studio-close, .own-studio-centre),
+  .own-game > .studio-controls:has(> .thumbs),
+  .own-game > .studio-controls > .thumbs {
+    display: contents;
+  }
+
+  .own-game .studio-wall {
+    min-height: 0;
+    grid-area: wall;
+    padding: calc(var(--studio-pixel) * 3);
+  }
+
+  /* The bar with the time and the bulbs around the wall leave the picture as much as they can. */
+  main.own-studio.own-game .light-strip-row {
+    flex-wrap: wrap;
+    grid-area: lights;
+    align-self: start;
+    padding: 0.125rem 0.375rem;
+  }
+
+  .own-game .light-strip-row > .min-w-32 {
+    min-width: 5rem;
+  }
+
+  .own-game > :is(.own-teams, [aria-label='Punktestand']),
+  .own-game .own-studio-close > [aria-label='Punktestand'] {
+    align-self: start;
+    grid-area: teams;
+  }
+
+  .own-game [aria-label='Punktestand'] {
+    gap: 0.375rem;
+  }
+
+  .own-game:has(.thumbs) .own-studio-close > [aria-label='Punktestand'] {
+    grid-area: left;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .own-game .score-sign {
+    gap: 0.25rem;
+    padding: 1px 0.5rem;
+    border-width: 2px;
+  }
+
+  .own-game .score-sign-name {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .own-game .score-sign-points {
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .own-game > :is([aria-label='Eingabe'], .studio-controls, .reading-hint),
+  .own-game > .studio-controls > .thumbs > * {
+    min-width: 0;
+    min-height: 0;
+    align-self: end;
+    grid-area: controls;
+  }
+
+  .own-game > .studio-controls > .thumbs > :first-child {
+    grid-area: thumb;
+  }
+
+  /* The place that the points leave on the right side. */
+  .own-game > .studio-controls > .thumbs > .thumb-extra {
+    align-self: start;
+    grid-area: teams;
+  }
+
+  .own-game .studio-controls [data-testid='stick'] {
+    width: 8.5rem;
+    height: 8.5rem;
+  }
+
+  main.own-studio.own-game > section .answer-field-large {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  main.own-studio.own-game
+    > section
+    .answer-field-large
+    :is(input, [role='status'], button:not([data-microphone])) {
+    width: 100%;
+    height: 3rem;
+    padding-inline: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  main.own-studio.own-game > section .answer-field-large input:placeholder-shown {
+    font-size: 1rem;
+  }
+
+  .own-game > .studio-controls form > .flex {
+    flex-direction: column;
+  }
+
+  /* Over the wall: while the show waits, nobody plays on it. */
+  .own-game > .studio-notices {
+    z-index: 20;
+    display: grid;
+    grid-area: wall;
+    align-self: center;
+    gap: 0.25rem;
+    padding-inline: 1rem;
+  }
+
+  /* A notice while playing covers the head of the wall alone. */
+  .own-game > .studio-notices:has(> [role='alert']:only-child) {
+    align-self: start;
+    padding-inline: 0;
+  }
+
+  .own-game > .studio-notices > [role='alert'] {
+    background: var(--wall-strip);
+    padding: 0.25rem 0.5rem;
+    text-align: center;
+  }
+
+  /* The head is one low line; its buttons stand in the corner of the screen, above the side. */
+  .own-game .studio-wall .studio-wall-head {
+    min-height: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .own-game .studio-wall .studio-wall-head .studio-wall-title {
+    @apply truncate;
+    grid-area: 1 / 1;
+    font-size: 1.125rem;
+  }
+
+  .own-game .studio-wall .studio-wall-head .studio-wall-round {
+    grid-area: 1 / 2;
+    font-size: 0.875rem;
+  }
+
+  .own-game .studio-wall .studio-wall-head .studio-wall-counts {
+    position: fixed;
+    top: 0.25rem;
+    right: 0.5rem;
+  }
+
+  .own-game [data-testid='round-start-band'] {
+    padding-block: 0;
+    font-size: 1.125rem;
+  }
+
+  .own-game .full-screen-button {
+    margin-block: 0;
+  }
+
+  .own-game [aria-label='Runde'] {
+    min-height: 0;
+    padding: 0.125rem 0.25rem;
+  }
+
+  /* One line of text above it; `field-with-lines` has one below it as well. */
+  main.own-studio.own-game .studio-field {
+    --field-rest: 2.5rem !important;
+    width: 100%;
+    max-width: calc((var(--field-room) - var(--field-rest)) * var(--field-ratio));
+    margin-inline: auto;
+  }
+
+  main.own-studio.own-game .field-with-lines {
+    --field-rest: 4.5rem !important;
+  }
+
+  /* A picture that needs every bit of the height has the words of the game beside it, not above. */
+  .beside-the-field:has(.studio-field, .picture-beside) {
+    --field-rest: 0.5rem;
+    display: grid;
+    grid-template-rows: repeat(7, auto) 1fr;
+    grid-template-columns:
+      minmax(6.5rem, 1fr)
+      minmax(0, calc((var(--field-room) - 0.5rem) * var(--field-ratio, 1.2)));
+    align-items: start;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .beside-the-field:has(.studio-field, .picture-beside) > * {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .beside-the-field > .parts-beside-the-field {
+    display: contents;
+  }
+
+  .beside-the-field > .parts-beside-the-field > * {
+    min-width: 0;
+    grid-column: 1;
+  }
+
+  .beside-the-field > :is(.studio-field, .picture-beside, :has(> .studio-field)),
+  .beside-the-field > .parts-beside-the-field > .studio-field {
+    width: 100%;
+    grid-row: 1 / span 8;
+    grid-column: 2;
+  }
+
+  main.own-studio.own-game .beside-the-field .studio-field {
+    --field-rest: 0.5rem !important;
+  }
+
+  main.own-studio.own-game .answer-field-large {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .own-game .guesses-beside-sheet {
+    height: auto;
+    max-height: 6rem;
+  }
+
+  .own-game .guesses-beside-sheet > li {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .own-game .picture-beside {
+    height: calc(var(--field-room) - 0.5rem);
+    max-height: none;
+  }
+
+  .own-game .studio-buzzer .buzzer {
+    height: 6rem;
+    font-size: 2.25rem;
+    letter-spacing: 0;
+  }
+
+  .own-game .drawing-tools > button:not([class*='size-']) {
+    height: 2.25rem;
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .own-game :is(.field-wide, .snake-arena) {
+    height: calc(var(--field-room) - var(--field-rest));
+    max-width: none;
+    aspect-ratio: auto;
+  }
+
+  .own-game:not([data-fit='0']) [aria-label='Runde'] > .flex-col {
+    gap: 0.375rem;
+  }
+
+  .own-game[data-fit='8'] .last-on-tight-phones {
+    display: none;
+  }
+
+  .own-game[data-fit='8'] [aria-label='Runde'] > .flex-col {
+    gap: 0.1875rem;
+  }
+
+  .own-game[data-full] > * {
+    margin: 0;
   }
 }

@@ -55,7 +55,7 @@ export function SameWavelengthPhoneView({
   const side = sideTextOf(view)
   const needle = adjusting ? ownPosition : middleOf(pointers.map(({ position }) => position))
   return (
-    <div className="flex flex-col gap-2 text-center">
+    <div className="beside-the-field flex flex-col gap-2 text-center" style={SCALE}>
       <p className="text-sm text-muted-foreground">{captionOf(view)}</p>
       <p className="font-display text-xl leading-tight wrap-anywhere md:text-3xl">
         {view.role === 'GIVER' && view.phase === 'HINTING'

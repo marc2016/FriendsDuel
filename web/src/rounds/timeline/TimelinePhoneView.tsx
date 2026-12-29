@@ -2,7 +2,7 @@ import { InBar } from '@/components/InBar'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { TimelineView } from '@/generated/messages'
-import { useWideScreen } from '@/lib/useWideScreen'
+import { usePhoneSideways, useWideScreen } from '@/lib/useWideScreen'
 import { OnTheWall } from '@/rounds/OnTheWall'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { GapList } from '@/rounds/timeline/GapList'
@@ -19,6 +19,8 @@ import { RoundPoints, TimelineWall } from '@/rounds/timeline/TimelineWall'
 export function TimelinePhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as TimelineView
   const wide = useWideScreen()
+  // A phone held sideways has more room for the gaps on the wall than beside it.
+  const sideways = usePhoneSideways()
   if (view.cardCount === 0) {
     return <p className="text-center">{NO_CARDS}</p>
   }
@@ -53,6 +55,7 @@ export function TimelinePhoneView({ content, allowedActions, act, problem }: Pho
               <OpenCard view={view} size="small" />
               <RevealText view={view} size="small" />
               <RoundPoints view={view} className="spare-on-phones text-center text-sm" />
+              {sideways && <GapList view={view} onChoose={choose} />}
             </div>
           )
         }
@@ -80,7 +83,7 @@ export function TimelinePhoneView({ content, allowedActions, act, problem }: Pho
               </p>
               <p className="spare-on-phones text-sm text-muted-foreground">{stakeLine(view)}</p>
             </div>
-            <GapList view={view} onChoose={choose} />
+            {!sideways && <GapList view={view} onChoose={choose} />}
             {choosing && (
               <div className="sticky bottom-(--footer-height,0px) z-10 w-full bg-background py-2">
                 <p className="truncate pb-1 text-center text-sm">

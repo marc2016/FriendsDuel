@@ -354,7 +354,7 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
     />
   )
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="beside-the-field flex flex-col items-center gap-2">
       {poster.phase === 'unavailable' && (
         <p className="text-center text-xl font-bold">{UNAVAILABLE_NOTICE}</p>
       )}
@@ -366,7 +366,7 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
       )}
       {showsPoster(poster) && (
         <>
-          <div className="flex w-full items-baseline justify-between gap-2">
+          <div className="flex w-full items-baseline justify-between gap-2 sideways:flex-col">
             <p className="text-sm text-muted-foreground">
               <span>{posterName(poster)}</span> · <span>{roundScores(poster)}</span>
             </p>
@@ -380,7 +380,7 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
             <PosterImage
               url={poster.imageUrl}
               name={posterName(poster)}
-              className="max-h-[clamp(5.5rem,calc(100dvh-var(--footer-height,0px)-31rem),50vh)] md:max-h-[calc(var(--field-room,60vh)-13rem)]"
+              className="picture-beside max-h-[clamp(5.5rem,calc(100dvh-var(--footer-height,0px)-31rem),50vh)] md:max-h-[calc(var(--field-room,60vh)-13rem)]"
             />
           )}
           {poster.solution && <Solution solution={poster.solution} className="text-2xl" />}

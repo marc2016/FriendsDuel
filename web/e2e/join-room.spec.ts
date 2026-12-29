@@ -119,7 +119,7 @@ test('a figure built when joining appears on the phone of another player and on 
     expect(await drawingOf(figureOfBen)).toBe(builtFigure)
   }
 
-  await pressInMenu(ben, 'Raum verlassen')
+  await ben.getByRole('button', { name: 'Raum verlassen' }).click()
   const dora = await phone(browser)
   await openRoom(dora, 'Dora', 'Rot')
   const nextEvening = await deviceOfBen.newPage()
@@ -150,6 +150,30 @@ test('a made-up code, typed or in a link, is answered with a message that leaves
   )
   await expect(page.getByLabel('Raum-Code')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
+})
+
+test('a phone with a seat in a quick game follows the link of another room, and each link leads back to its own seat', async ({
+  browser,
+}) => {
+  const marc = await phone(browser)
+  await marc.goto('/spiele/estimationDuel')
+  await marc.getByRole('textbox', { name: 'Du spielst als' }).fill('Marc')
+  await marc.getByRole('button', { name: 'Schnelles Spiel eröffnen' }).click()
+  const quickGame = (await invitationLink(marc).textContent())!
+  const { anna, code } = await openRoomAsAnna(browser)
+
+  await followInvitation(marc, anna)
+
+  await expect(marc.getByRole('heading', { name: `Raum ${code}` })).toBeVisible()
+  await joinRoom(marc, 'Marc', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Marc'])
+  await marc.goto(quickGame)
+  await expect(playersIn(marc, 'Rot')).toHaveText(['Marc'])
+  await expect(marc.getByRole('button', { name: 'Raum verlassen' })).toBeInViewport()
+  await marc.getByRole('button', { name: 'Raum verlassen' }).click()
+  await expect(marc.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
+  await marc.goto((await invitationLink(anna).textContent())!)
+  await expect(playersIn(marc, 'Blau')).toHaveText(['Marc'])
 })
 
 const NAME_TAKEN = 'Dieser Name ist schon vergeben.'
@@ -191,7 +215,7 @@ test('a change of team and leaving the room show up in the other browser at once
   await expect(playersIn(anna, 'Blau')).toHaveCount(0)
   await expect(playersIn(ben, 'Rot')).toHaveText(['Anna', 'Ben'])
 
-  await pressInMenu(ben, 'Raum verlassen')
+  await ben.getByRole('button', { name: 'Raum verlassen' }).click()
 
   await expect(anna.getByTestId('nickname')).toHaveText(['Anna'])
   await expect(ben.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()

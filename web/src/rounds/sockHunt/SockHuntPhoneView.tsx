@@ -110,7 +110,7 @@ function Controls({ watch, enabled }: { watch: HuntWatch; enabled: boolean }) {
   }, [watch])
 
   return (
-    <div className="flex w-full items-center justify-center gap-4">
+    <div className="thumbs flex w-full items-center justify-center gap-4">
       <div className="hidden shrink-0 max-md:block pointer-coarse:block">
         <Stick onSteer={(tilt) => watch.steer(tilt)} />
       </div>

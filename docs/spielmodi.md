@@ -18,7 +18,7 @@ Der Hauptbildschirm kann den Raum auch selbst eröffnen und führen (#455): Mit 
 - **Handy im Tisch-Modus:** zeigt vor allem, was der Spieler tun kann, und was nur er oder sein Team sehen darf. Was groß auf dem Hauptbildschirm steht, darf dort kleiner sein. Bei Spielen mit Frage oder Bild fehlt es dort, solange ein Hauptbildschirm zuschaut (#224, `taskPanel.onTelevision`); ein Knopf holt es aufs Handy.
 - **Gerät im Online-Modus:** muss beides allein tragen, den Inhalt der Runde und die eigene Steuerung.
 - Geheimes (verdeckte Antworten, Vorschläge eines Teams) gehört nie auf den Hauptbildschirm.
-- **Am Handy wird im Spiel nie gescrollt** (#287), auch nicht bei Abstimmungen und Auflösungen, mit zehn Spielern und mit offener Tastatur. Geprüft wird ab 360 × 640. Nur Erklärungen, Lobby und Listen außerhalb des Spiels dürfen scrollen, wenn es nicht anders geht; der wichtigste Knopf bleibt dort immer sichtbar.
+- **Am Handy wird im Spiel nie gescrollt** (#287), auch nicht bei Abstimmungen und Auflösungen, mit zehn Spielern und mit offener Tastatur. Geprüft wird ab 360 × 640. Das gilt nur beim Spielen: Menüs, Lobby, Erklärungen und Listen dürfen scrollen. Dort wird nichts Wichtiges versteckt, nur damit die Seite kürzer wird; der wichtigste Knopf bleibt sichtbar, und „Raum verlassen“ steht in der Lobby offen (#462).
 
 ### Vollbild (#338)
 
@@ -35,8 +35,16 @@ Der Hauptbildschirm kann den Raum auch selbst eröffnen und führen (#455): Mit 
 
 - `TaskPanelMain` passt die Seite des Spielers von selbst an: Ist sie zu lang, setzt `useFitOnPhone` am `main` Schritt für Schritt `data-fit` von 1 bis 8, und die Regeln in `web/src/index.css` („Phones (issue 287)“) nehmen zuerst Schmuck, dann Punktestände weg und machen zuletzt alles kleiner. Was in einem neuen Spiel zuerst weichen soll, bekommt dort eine eigene Regel.
 - Was auch so nicht passt, etwa eine Tabelle mit allen Antworten, wird mit `PhonePages` in Seiten zum Blättern geteilt.
-- Die Knöpfe des Raum-Admins stehen am Handy im Menü hinter der Krone (`PhoneMenu`), nicht auf der Seite.
+- Die Knöpfe des Raum-Admins stehen am Handy beim Spielen im Menü hinter der Krone (`PhoneMenu`), nicht auf der Seite. In jedem dieser Menüs steht auch „Raum verlassen“ (`LeaveRoomButton`).
 - Jedes neue Spiel kommt in die Liste `GAMES` in `web/e2e/phone-without-scrolling.spec.ts`. Der Test schlägt fehl, solange es fehlt.
+
+### Handy im Querformat (#468)
+
+- Ein quer gehaltenes Handy ist so breit wie ein Tablet, aber nur 300 bis 430 px hoch. Es zählt deshalb als Handy: `md`, `lg` und `xl` gelten erst ab 30rem Höhe, in den Klassen, in den Media Queries und in `useWideScreen`. Eine Media Query nur auf die Breite ist ein Fehler, der Test `web/breakpoints.test.ts` findet sie.
+- Alles Übrige für diese Lage steht am Ende von `web/src/index.css` und in der Variante `sideways:`. Die Wand hat die ganze Höhe, daneben stehen rechts Zeit, Punkte und Eingabe.
+- Steuert ein Spiel mit beiden Daumen, bekommt die Leiste in `InBar` die Klasse `thumbs`: Das erste Element steht dann links neben der Wand, das zweite rechts, ein Element mit `thumb-extra` rechts darüber.
+- Braucht ein Bild oder Feld die ganze Höhe, bekommt der Behälter die Klasse `beside-the-field`: Der Text steht dann links vom Bild statt darüber. Das Bild ist ein `studio-field` oder trägt `picture-beside`. Ein Feld mit einer Zeile darunter bekommt `field-with-lines`.
+- `web/e2e/phone-without-scrolling.spec.ts` prüft jedes Spiel auch quer mit 640 × 300 px, auch auf abgeschnittene Knöpfe.
 
 ## Beispiele
 

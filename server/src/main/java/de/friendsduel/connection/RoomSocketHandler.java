@@ -16,6 +16,7 @@ import de.friendsduel.protocol.BlockAccount;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.CancelVote;
 import de.friendsduel.protocol.CastVotes;
+import de.friendsduel.protocol.ChangeGame;
 import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
@@ -119,6 +120,7 @@ import de.friendsduel.protocol.UseAiProvider;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.protocol.Wave;
 import de.friendsduel.room.Avatar;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.BotTurn;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
@@ -398,6 +400,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case ShowGameCatalog showGameCatalog ->
           participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
       case OpenQuickGame openQuickGame -> openQuickGame(session, openQuickGame);
+      case ChangeGame changeGame -> {
+        RoundType<?, ?> game = requireOnOffer(session, changeGame.game());
+        changeRoomOf(session, (room, requester) -> withGameChanged(room, requester, game));
+      }
       case OpenRoomWithoutPlaying opening -> openRoomWithoutPlaying(session, opening.game());
       case StopPlaying stopPlaying ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> stopPlaying(session));
@@ -423,6 +429,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
         Optional<String> roomCode = participants.seatHeldWith(sessionKey).map(Seat::roomCode);
         if (roomCode.isEmpty()) {
           tellWhyThereIsNoSeat(session, sessionKey);
+        } else if (returnToSeat.isForAnotherRoomThan(roomCode.get())) {
+          throw new RejectionException("Dein Platz ist in einem anderen Raum.");
         } else if (!rooms.contains(roomCode.get())) {
           // The saved room could not be read at the restart; the browser keeps its key meanwhile.
           throw new RejectionException("Dieser Raum ist gerade nicht verfügbar.");
@@ -1055,6 +1063,28 @@ class RoomSocketHandler extends TextWebSocketHandler {
     return prepared;
   }
 
+  // In the lobby friends may still come; a game that starts at once has to suit who is there.
+  private Room withGameChanged(Room room, Nickname admin, RoundType<?, ?> game) {
+    boolean aloneWithBots = room.match() != null && room.hasOnePersonAmongBots();
+    if (aloneWithBots
+        && roundTypes.soloPlayOf(game) == SoloPlay.IMPOSSIBLE
+        && !(game.thinkingBotsCanPlay() && room.hasThinkingBots())) {
+      throw new RejectionException("Bots können dieses Spiel noch nicht spielen.");
+    }
+    BotLevel fitting = roundTypes.botLevelFor(game);
+    Room prepared =
+        aloneWithBots && fitting.thinks() && !room.hasThinkingBots()
+            ? room.withBotsAtLevel(fitting)
+            : room;
+    return prepared.withGameChangedBy(
+        admin,
+        game.id(),
+        aloneWithBots ? roundTypes.settingsAgainstBotsOf(game) : roundTypes.defaultSettingsOf(game),
+        clock.instant(),
+        ThreadLocalRandom.current().nextLong(),
+        roundTypes);
+  }
+
   // Alone against bots there is nobody to greet or to wait for, and the library has explained the
   // game already: straight into its round. A room whose game cannot start is gone again.
   private Room startedAtOnce(Room opened, Nickname admin) {
@@ -1523,15 +1553,13 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // The seat is looked up within the turn of its room: it may have moved to a newer connection.
   private void leaveRoom(WebSocketSession session) {
     Seat seat = participants.seatOf(session);
-    Room room =
+    RoomChange change =
         changeKeepingTime(
-                seat.roomCode(),
-                found -> RoomChange.withoutEffects(found.leftBy(seat.nickname(), clock.instant())))
-            .room();
+            seat.roomCode(), found -> found.leftBy(seat.nickname(), clock.instant(), roundTypes));
     participants.surrenderSeatAndSessionKeyOf(session);
-    scheduleDeletionIfAbandoned(room);
+    scheduleDeletionIfAbandoned(change.room());
     participants.reply(session, new RoomLeft());
-    participants.showToEveryoneIn(room);
+    showAndTell(change);
   }
 
   private void removePlayer(WebSocketSession session, String nickname) {

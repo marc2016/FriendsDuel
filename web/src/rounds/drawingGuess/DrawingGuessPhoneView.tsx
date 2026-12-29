@@ -47,7 +47,7 @@ export function DrawingGuessPhoneView({
     return <p className="font-semibold">{roundPointsText(view)}</p>
   }
   return (
-    <div className="flex flex-col gap-3">
+    <div className="beside-the-field flex flex-col gap-3" style={SHEET}>
       <p className="text-[0.875em] text-muted-foreground">
         Bild {view.pictureNumber} von {view.pictureCount} · {roundPointsText(view)}
       </p>
@@ -132,7 +132,7 @@ function SheetWithGuesses({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3',
+        'parts-beside-the-field flex flex-col gap-3',
         guesses && 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(8rem,12rem)]',
       )}
     >

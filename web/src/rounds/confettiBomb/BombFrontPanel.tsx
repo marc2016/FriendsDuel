@@ -31,7 +31,7 @@ export function BombFrontPanel({
     <div
       data-testid="bomb-front"
       data-stage-spot="front"
-      className="panel mx-auto flex w-full max-w-[26em] flex-col gap-[0.5em] p-[0.6em]"
+      className="panel mx-auto flex w-full max-w-[26em] flex-col gap-[0.5em] sideways:max-w-[30em] p-[0.6em]"
     >
       {front.kind === 'WIRES' && (
         <>
@@ -54,7 +54,10 @@ export function BombFrontPanel({
         </>
       )}
       {front.kind === 'SYMBOLS' && (
-        <ul aria-label="Zeichen" className="mx-auto grid grid-cols-2 gap-[0.6em]">
+        <ul
+          aria-label="Zeichen"
+          className="mx-auto grid grid-cols-2 sideways:grid-cols-4 gap-[0.6em]"
+        >
           {front.symbols.map(({ glyph, pressed }, place) => {
             const classes = cn(
               'frame-quiet flex size-[5.4em] items-center justify-center',

@@ -19,7 +19,7 @@ export function WritingSheet({ view, writing, send, problemAt, children }: Writi
   const wide = useWideScreen()
   return (
     <>
-      <div className="grid gap-3 md:grid-cols-2 md:gap-x-6 md:gap-y-2 lg:grid-cols-3">
+      <div className="grid gap-3 sideways:grid-cols-2 sideways:gap-x-3 sideways:gap-y-1 md:grid-cols-2 md:gap-x-6 md:gap-y-2 lg:grid-cols-3">
         {view.categories.map((category, index) => (
           <SheetField
             key={`${view.turnNumber}-${category}`}

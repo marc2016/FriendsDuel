@@ -11,7 +11,7 @@ const SHEET = fieldSize(4 / 3, 6)
 /** What the player has passed on, until the others are done as well. */
 export function FinishedTask({ task }: { task: PictureWhispersTask }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="beside-the-field flex flex-col gap-2" style={SHEET}>
       {task.strokes ? (
         <OwnAnswer label="Deine Beschreibung">{task.ownText}</OwnAnswer>
       ) : (

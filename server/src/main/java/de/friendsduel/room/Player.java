@@ -58,6 +58,10 @@ public record Player(
     this(nickname, team, admin, connected, avatar, null);
   }
 
+  Player withLevel(BotLevel newLevel) {
+    return new Player(nickname, team, admin, connected, avatar, account, newLevel);
+  }
+
   Player withTeam(Team newTeam) {
     return new Player(nickname, newTeam, admin, connected, avatar, account, bot);
   }

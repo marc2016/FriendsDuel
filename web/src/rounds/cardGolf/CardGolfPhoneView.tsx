@@ -39,8 +39,11 @@ export function CardGolfPhoneView({
   const card = hand && chosen !== null ? hand.cards[chosen] : null
 
   return (
-    <div className="grid gap-x-3 gap-y-1 text-center md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:grid-rows-[1fr_auto_1fr] md:gap-x-8 md:gap-y-4">
-      <div className="flex items-baseline justify-between gap-2 md:col-start-2 md:block md:self-end">
+    <div
+      style={FIELD}
+      className="beside-the-field grid gap-x-3 gap-y-1 text-center md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:grid-rows-[1fr_auto_1fr] md:gap-x-8 md:gap-y-4"
+    >
+      <div className="flex items-baseline justify-between gap-2 sideways:flex-col sideways:items-center sideways:gap-0 md:col-start-2 md:block md:self-end">
         <p className="md:text-lg md:text-muted-foreground">
           {captionOf(view)} · Par {par}
         </p>
@@ -91,7 +94,8 @@ export function CardGolfPhoneView({
           className={cn(
             'md:text-lg',
             !result && 'max-md:hidden',
-            players.length > ONE_COLUMN && 'max-md:grid max-md:grid-cols-2 max-md:text-sm',
+            players.length > ONE_COLUMN &&
+              'max-md:grid max-md:grid-cols-2 max-md:text-sm sideways:grid-cols-1',
           )}
         />
       </div>

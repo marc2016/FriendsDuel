@@ -22,7 +22,7 @@ export function ConfettiBombPhoneView({
 }: PhoneViewProps) {
   const view = content as ConfettiBombView
   return (
-    <div className="flex flex-col gap-3 md:text-lg">
+    <div className="flex flex-col gap-3 sideways:gap-1 md:text-lg">
       <ConfettiRain />
       {view.phase === 'defusing' && (
         <>

@@ -23,7 +23,7 @@ export function RankedEstimates({
     <ol
       aria-label="Schätzungen"
       className={cn(
-        'grid gap-1.5 md:grid-flow-col md:grid-cols-2 md:grid-rows-[repeat(var(--rows),auto)] md:gap-x-5',
+        'grid gap-1.5 sideways:grid-cols-2 sideways:gap-1 md:grid-flow-col md:grid-cols-2 md:grid-rows-[repeat(var(--rows),auto)] md:gap-x-5',
         crowded &&
           'grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows),auto)] lg:grid-cols-3 lg:grid-rows-[repeat(var(--rows-of-three),auto)]',
       )}

@@ -55,9 +55,12 @@ export function IslandDuelPhoneView({ content, allowedActions, act, problem }: P
   const send = (text: string) => act(builds ? 'ANSWER' : 'SUGGEST', { text })
 
   return (
-    <div className="flex flex-col gap-1 md:gap-2">
+    <div
+      className="beside-the-field flex flex-col gap-1 md:gap-2"
+      style={fieldSize(BOARD_RATIO, 5)}
+    >
       <Headline view={view} builds={builds} tips={tips} building={building} />
-      <div className="grid gap-1 md:grid-cols-[minmax(0,1fr)_17rem] md:items-center md:gap-4">
+      <div className="parts-beside-the-field grid gap-1 md:grid-cols-[minmax(0,1fr)_17rem] md:items-center md:gap-4">
         <div
           data-stage-spot="field"
           className="studio-field mx-auto w-full max-md:max-w-[calc((100dvh-var(--footer-height,0px)-20rem)*0.87)]"

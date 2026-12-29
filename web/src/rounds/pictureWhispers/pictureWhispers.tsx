@@ -27,6 +27,7 @@ const LAMP_PHASES: PictureWhispersPhase[] = ['CHOOSING', 'PASSING', 'VOTING']
 
 const taskPanel: TaskPanel = {
   camera: 'close',
+  pageAroundField: true,
   progress: (content) => progress(content as PictureWhispersView),
   finished: (content) => {
     const { phase, players, done } = content as PictureWhispersView

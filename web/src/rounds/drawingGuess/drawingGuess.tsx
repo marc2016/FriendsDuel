@@ -57,6 +57,7 @@ export const drawingGuess: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: {
     camera: 'close',
+    pageAroundField: true,
     // The last guess of everybody; with larger teams the guesses stand beside the sheet.
     figures: (content, players) => {
       const { guesses, phase } = content as DrawingGuessView

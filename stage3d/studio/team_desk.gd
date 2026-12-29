@@ -21,6 +21,7 @@ var _built := 0.0
 var _with_sign := false
 var _sharpness := 1.0
 var _flash: Tween
+var _confetti := FinaleConfetti.new()
 
 
 func _init(for_team := "RED") -> void:
@@ -41,7 +42,8 @@ func _init(for_team := "RED") -> void:
 	_front_drawing.team = team
 	_sign_drawing.team = team
 	_sign_drawing.only_points = true
-	for part: Node3D in [_body, _front, _sign, _dome]:
+	_confetti.position.y = HEIGHT
+	for part: Node3D in [_body, _front, _sign, _dome, _confetti]:
 		add_child(part)
 
 
@@ -73,6 +75,12 @@ func show_team(title: String, points: Variant, players: Array, spotlit: Array) -
 		drawing.players = players
 		drawing.spotlit = spotlit
 	_redraw()
+
+
+## Small confetti in the colour of the team for new points.
+func burst() -> void:
+	if visible:
+		_confetti.fountain(team)
 
 
 ## The buzzer lights up and the desk jumps a little.

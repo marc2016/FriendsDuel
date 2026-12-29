@@ -59,6 +59,7 @@ export function IslandDuelPhoneView({ content, allowedActions, act, problem }: P
       <Headline view={view} builds={builds} tips={tips} building={building} />
       <div className="grid gap-1 md:grid-cols-[minmax(0,1fr)_17rem] md:items-center md:gap-4">
         <div
+          data-stage-spot="field"
           className="studio-field mx-auto w-full max-md:max-w-[calc((100dvh-var(--footer-height,0px)-20rem)*0.87)]"
           style={fieldSize(BOARD_RATIO, 5)}
         >

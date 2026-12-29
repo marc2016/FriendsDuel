@@ -50,7 +50,7 @@ export function AnswerOptions({ view, onChoose, className }: AnswerOptionsProps)
           </>
         )
         return (
-          <li key={option} className="min-w-0">
+          <li key={option} data-stage-spot={onChoose && `option-${number}`} className="min-w-0">
             {onChoose ? (
               <button
                 type="button"

@@ -1,6 +1,7 @@
 import { act as inReact, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
+import { useDetailForStage3d } from '@/looks/stage3d/detail'
 import type { SameWavelengthEffectUnion, SameWavelengthView, TeamView } from '@/generated/messages'
 import { positionAt } from '@/rounds/sameWavelength/dialArt'
 import { wavelengthView } from '@/rounds/sameWavelength/fixtures'
@@ -118,6 +119,18 @@ describe('the phone of a guesser', () => {
     expect(act.mock.calls.slice(1)).toEqual([['SUGGEST', { choice: 60 }]])
     inReact(() => vi.advanceTimersByTime(10 * SEND_EVERY_MILLIS))
     expect(act).toHaveBeenCalledTimes(2)
+  })
+
+  it('tells the 3D show where the dial is and where the own needle stands', () => {
+    const Told = () => <output>{JSON.stringify(useDetailForStage3d())}</output>
+    render(<Told />)
+    phoneOf('Ben', wavelengthView({ role: 'GUESSER' }))
+    expect(screen.getByTestId('wavelength-dial')).toHaveAttribute('data-stage-spot', 'dial')
+    expect(screen.getByText('{}')).toBeInTheDocument()
+
+    fireEvent.change(screen.getByLabelText('Dein Zeiger'), { target: { value: '30' } })
+
+    expect(screen.getByText('{"pointer":30}')).toBeInTheDocument()
   })
 
   it('locks the last place without a late move behind it', () => {

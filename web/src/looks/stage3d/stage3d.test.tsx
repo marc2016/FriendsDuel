@@ -20,6 +20,7 @@ const room = {
   serverTime: 0,
   maxPlayers: 12,
   watched: false,
+  directors: [],
   look: 'show3d',
   order: 'FIXED',
   preview: 'SHOWN',
@@ -77,11 +78,11 @@ function studio(look: LookId = 'show3d', shown = room) {
   )
 }
 
-async function godotIsReady() {
+async function godotIsReady(games = ['surveyBoard']) {
   await vi.waitFor(() => expect(startGame).toHaveBeenCalled())
   act(() => {
     window.friendsduelStage!.listen((message) => sent.push(JSON.parse(message)))
-    tell('ready', { scenes: ['studio'], games: ['surveyBoard'] })
+    tell('ready', { scenes: ['studio'], games })
   })
 }
 
@@ -139,6 +140,21 @@ describe('the look 3D-Show', () => {
     await godotIsReady()
 
     expect(document.documentElement.dataset.stage3dWall).toBe('page')
+  })
+
+  it('keeps the page around the field for a player, but not on a television', async () => {
+    const round = { ...room.match!.round!, roundType: 'cardGolf', content: { players: [], par: 3 } }
+    const golf = { ...room, match: { ...room.match!, round } }
+    const { rerender } = render(studio('show3d', golf))
+    await godotIsReady(['cardGolf'])
+    expect(document.documentElement.dataset.stage3dWall).toBe('field')
+
+    const watched = golf.teams.map((team) => ({
+      ...team,
+      players: team.players.map((each) => ({ ...each, self: false })),
+    }))
+    rerender(studio('show3d', { ...golf, teams: watched }))
+    expect(document.documentElement.dataset.stage3dWall).toBe('godot')
   })
 
   it('stays in Trickfilm for a scene that Godot does not draw', async () => {

@@ -49,7 +49,7 @@ export function CardGolfPhoneView({
         </p>
       </div>
       <div className="self-center md:col-start-1 md:row-span-3 md:row-start-1">
-        <div className="studio-field golf-field mx-auto" style={FIELD}>
+        <div data-stage-spot="field" className="studio-field golf-field mx-auto" style={FIELD}>
           <Course key={holeNumber} view={view}>
             <Balls players={players} self={self} />
             {mayPlay && card && chosen !== null && (

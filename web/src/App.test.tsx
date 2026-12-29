@@ -1652,6 +1652,30 @@ describe('App', () => {
     })
   })
 
+  it('lets a guest with the link of a room sign in before joining and keeps a rejection out of the seat form', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'pixel' }))
+
+    await user.click(screen.getByRole('button', { name: 'Konto' }))
+    const dialog = screen.getByRole('dialog', { name: 'Konto' })
+    expect(within(dialog).getByRole('checkbox', { name: 'CRT-Filter' })).toBeInTheDocument()
+    await user.type(within(dialog).getByLabelText('Benutzername'), 'ben_k')
+    await user.type(within(dialog).getByLabelText('Passwort'), 'geheim12')
+    await user.click(within(dialog).getByRole('button', { name: 'Anmelden' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({
+      type: 'signIn',
+      username: 'ben_k',
+      password: 'geheim12',
+    })
+    act(() => FakeWebSocket.latest.receive({ type: 'rejected', message: 'Falsches Passwort.' }))
+    expect(within(dialog).getByRole('alert')).toHaveTextContent('Falsches Passwort.')
+
+    await user.click(within(dialog).getByRole('button', { name: 'Schließen' }))
+    expect(screen.getByRole('form', { name: 'Beitreten' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('puts the account field on the stage of every room view of a player', () => {
     render(<App />)
     for (const view of [

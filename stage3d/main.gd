@@ -3,6 +3,7 @@ extends Node
 
 ## Every scene that Godot draws. The page keeps the Trickfilm drawing of all others.
 const SCENES := {
+	"arrival": preload("res://arrival/arrival.gd"),
 	"lobby": preload("res://studio/studio.gd"),
 	"vote": preload("res://studio/studio.gd"),
 	"studio": preload("res://studio/studio.gd"),

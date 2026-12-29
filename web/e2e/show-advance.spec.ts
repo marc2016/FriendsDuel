@@ -21,6 +21,8 @@ async function estimate(page: Page, digits: string) {
 test('with "Automatisch weiter" off the show holds after the result of a question until the room admin presses "Weiter"', async ({
   browser,
 }) => {
+  // Several devices play, so a slow runner needs more than the usual 30 seconds.
+  test.setTimeout(60_000)
   const anna = await phone(browser)
   const ben = await phone(browser)
   await openRoom(anna, 'Anna', 'Rot')

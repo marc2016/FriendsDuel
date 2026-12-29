@@ -39,8 +39,9 @@ On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in fro
 | `stage_set.gd`       | `StageSet`, the base of every scene, with the keys of the state                  |
 | `bridge/page.gd`     | Autoload `Page`: `server_now()`, `tell(type, data)`, `give_up(reason)`           |
 | `studio/`            | The studio during a round                                                        |
+| `arrival/`           | The guests' arrival by limousine; every frame follows from the time since the intro began |
 | `games/`             | `GameBoard`, the base of a game on the wall; `Games.BOARDS` lists them           |
-| `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text) |
+| `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text), `MeshKit` (rounded models from outlines, joined to few surfaces) |
 | `finale/`            | Standings with rising platforms, and the finale with golden stage, trophy and confetti |
 | `quality/`           | Measures the frame rate and lowers the quality, see below                       |
 | `figures/`           | The players and the host                                                         |

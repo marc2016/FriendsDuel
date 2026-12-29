@@ -21,6 +21,7 @@ func _initialize() -> void:
 	await _feet_stay_on_the_floor()
 	await _movements_while_sitting()
 	await _one_pass_goes_back()
+	_a_quick_figure_runs()
 	await _the_trophy_is_above_the_head()
 	print("Figures: %s" % ("all checks passed" if _failures == 0 else "%d failed" % _failures))
 	quit(1 if _failures else 0)
@@ -152,6 +153,20 @@ func _one_pass_goes_back() -> void:
 	_check(done == ["cheer"], "one pass is reported once")
 	_check(figure._player.current_animation == "sit", "the figure sits again")
 	_check(figure.mood == "idle", "the face is calm again")
+	figure.free()
+
+
+func _a_quick_figure_runs() -> void:
+	var figure := _on_stage(_avatar())
+	figure.play("walk", 0.0)
+	figure.pace = 1.5
+	_check(figure._player.current_animation == "walk", "a pace of 1.5 is walked")
+	_check(is_equal_approx(figure._player.speed_scale, 1.5), "the walk is quicker")
+	figure.pace = 5.0
+	_check(figure._player.current_animation == "run", "a pace of 5 is run")
+	_check(is_equal_approx(figure._player.speed_scale, 1.25), "the run is quicker")
+	figure.play("stand", 0.0)
+	_check(is_equal_approx(figure._player.speed_scale, 1.0), "standing keeps its speed")
 	figure.free()
 
 

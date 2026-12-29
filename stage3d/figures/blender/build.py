@@ -78,21 +78,23 @@ def build_movement(name, seconds, rig):
     action.use_fake_user = True
     rig.animation_data.action = action
     frames = round(seconds * movements.FRAMES_PER_SECOND)
-    # Every second frame is enough, the engine draws the frames between.
-    for frame in range(0, frames + 1, 2):
+    for frame in range(frames + 1):
         pose = movements.pose_of(name, (frame / frames) % 1)
         for bone in rig.pose.bones:
             turn = Matrix(pose.turns[bone.name].tolist())
             bone.rotation_quaternion = turn.to_quaternion()
             bone.location = Vector(pose.moves[bone.name])
             bone.keyframe_insert('rotation_quaternion', frame=frame)
-            bone.keyframe_insert('location', frame=frame)
+            if bone.name in movements.MOVED:
+                bone.keyframe_insert('location', frame=frame)
     rig.animation_data.action = None
 
 
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.render.fps = movements.FRAMES_PER_SECOND
+    # A pose for every frame, straight lines between them.
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
     rig = build_skeleton()
     for part in parts.all_parts():
         build_part(part, rig)

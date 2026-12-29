@@ -81,5 +81,7 @@ func test_draws_the_demos() -> void:
 		check(board.windows.has("main"), "%s has a window" % game)
 		check(board.space.get_child_count() > 1, "%s has a field" % game)
 		Page.picture_shown.emit({"type": "field", "game": game, "part": "main", "picture": null})
+		check(board.windows.has("main"), "%s keeps its window for a moment" % game)
+		board._process(FieldBoard.STAYS / 1000.0)
 		check(not board.windows.has("main"), "%s takes its window away" % game)
 		board.free()

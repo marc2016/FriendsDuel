@@ -5,6 +5,9 @@ extends GameBoard
 ## it; the board only draws it. See README.md in this folder.
 
 const DEPTH := 0.04
+## A part that the page takes away stays for so many milliseconds: between two halves of a game the
+## page starts it anew at once, and the wall should not flash.
+const STAYS := 250.0
 
 var space: FieldSpace
 var room := {}
@@ -14,6 +17,8 @@ var windows := {}
 var time := 0.0
 
 var _world: World3D
+# When the parts leave that the page has taken away.
+var _leaving := {}
 var _scenery := ""
 var _strength := 0.0
 var _shaken_until := 0.0
@@ -60,6 +65,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	time += delta * 1000.0
+	for part: String in _leaving.keys():
+		if time >= _leaving[part]:
+			_leaving.erase(part)
+			windows[part].map(func(window): window.queue_free())
+			windows.erase(part)
 
 
 func show_view(_view: Dictionary, room_now: Dictionary) -> void:
@@ -101,9 +111,9 @@ func _on_picture(message: Dictionary) -> void:
 	var part: String = message.part
 	if message.picture == null:
 		if windows.has(part):
-			windows[part].map(func(window): window.queue_free())
-			windows.erase(part)
+			_leaving[part] = time + STAYS
 		return
+	_leaving.erase(part)
 	if message.has("scenery"):
 		var scenery := JSON.stringify(message.scenery)
 		if scenery != _scenery:
@@ -120,6 +130,7 @@ func _begin(scenery: Dictionary) -> void:
 	for each: Array in windows.values():
 		each.map(func(window): window.free())
 	windows.clear()
+	_leaving.clear()
 	if space:
 		space.free()
 	if not _world:

@@ -21,7 +21,8 @@ func _init(world: World3D, space: FieldSpace) -> void:
 	_space = space
 	viewport.world_3d = world
 	viewport.msaa_3d = Viewport.MSAA_2X
-	viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	# UPDATE_WHEN_VISIBLE would leave the first picture of a new window black.
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(viewport)
 	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	_camera.near = 1.0

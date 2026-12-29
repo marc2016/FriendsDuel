@@ -53,6 +53,7 @@ import de.friendsduel.protocol.ResetPassword;
 import de.friendsduel.protocol.ResumeAccount;
 import de.friendsduel.protocol.ResumeMatch;
 import de.friendsduel.protocol.ResumeRoom;
+import de.friendsduel.protocol.ResumeSiteAdmin;
 import de.friendsduel.protocol.ReturnToLobby;
 import de.friendsduel.protocol.ReturnToSeat;
 import de.friendsduel.protocol.RoomClosed;
@@ -627,7 +628,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.withScoreCorrectedBy(requester, correctScore.team(), correctScore.amount()));
       case SignInAsSiteAdmin signInAsSiteAdmin -> {
         siteAdminSignIn.signIn(deviceOrigins.of(session), signInAsSiteAdmin.secret());
-        siteAdmins.admit(session, SiteAdmin.WITH_SECRET);
+        siteAdmins.signIn(session, SiteAdmin.WITH_SECRET);
         adminLog.add(SiteAdmin.WITH_SECRET, "Angemeldet");
       }
       case SignInAsSuperAdmin signInAsSuperAdmin -> {
@@ -641,9 +642,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
           throw new RejectionException("Dieses Konto ist kein Super-Admin.");
         }
         SiteAdmin admin = SiteAdmin.of(account);
-        siteAdmins.admit(session, admin);
+        siteAdmins.signIn(session, admin);
         adminLog.add(admin, "Angemeldet");
       }
+      case ResumeSiteAdmin resumeSiteAdmin -> siteAdmins.resume(session, resumeSiteAdmin.key());
       case SignOutAsSiteAdmin signOutAsSiteAdmin -> siteAdmins.signOut(session);
       case CloseRoom closeRoom -> {
         SiteAdmin admin = siteAdmins.require(session);

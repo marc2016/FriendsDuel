@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { PixelIcon } from '@/components/settings/PixelIcon'
@@ -13,13 +14,17 @@ export function ReportMenuButton() {
   return report && <MenuButton onClick={report}>{NAME}</MenuButton>
 }
 
-/** The menu of a player who is not the room admin: the way out and the report of a problem. */
-export function ReportMenu() {
+/**
+ * The menu of a player who is not the room admin: the way out and the report of a problem, with
+ * the account field where it has no other place.
+ */
+export function ReportMenu({ accountField }: { accountField?: ReactNode }) {
   const report = useReportProblem()
   const leaving = useLeavingRoom()
   return (
-    (report || leaving) && (
+    (report || leaving || accountField) && (
       <PhoneMenu kind="player">
+        {accountField}
         <LeaveRoomButton />
         <ReportMenuButton />
       </PhoneMenu>

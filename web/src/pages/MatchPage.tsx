@@ -50,6 +50,8 @@ type MatchPageProps = {
   interventions: InterventionControls
   settingsControls: SettingsControls
   accountField?: ReactNode
+  /** The same behind a small icon, for the wall of a large screen. */
+  smallAccountField?: ReactNode
   problem?: string
 }
 
@@ -61,6 +63,7 @@ export function MatchPage({
   interventions,
   settingsControls,
   accountField,
+  smallAccountField,
   problem,
 }: MatchPageProps) {
   const match = room.match!
@@ -207,12 +210,16 @@ export function MatchPage({
       aiKeys: { ...aiKeys, ...controlsSending({ onSave, onUse, onRemove }) },
     }
   }
+  // Beside a task panel a phone has it in the menu, for want of room, and a large screen as an icon
+  // on the wall.
+  const accountInMenu = taskPanel ? accountField : undefined
   const adminBar = viewerIsAdmin && (
     <AdminBar
       room={room}
       controls={controlsSending(interventions)}
       problem={wide && !full ? problemAt('controls') : undefined}
       compact={full}
+      accountField={accountInMenu}
     >
       <RoomSettingsMenu
         room={room}
@@ -248,7 +255,11 @@ export function MatchPage({
           atTurn={atTurn}
           pace={pace}
           input={!wide && taskInput}
-          corner={(!wide || full) && (adminBar || <ReportMenu />)}
+          corner={
+            wide && !full
+              ? smallAccountField
+              : adminBar || <ReportMenu accountField={accountInMenu} />
+          }
         >
           <ControlsSlot value={controlsSlot}>
             <RoundPhoneView

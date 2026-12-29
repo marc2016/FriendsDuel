@@ -211,6 +211,7 @@ public record Room(
                 .toList());
     return joined
         .withRunningEveningChanged(evening -> evening.withLateJoiner(nickname, team))
+        .withLatePlayerInTheRound(nickname)
         .withTeamsBackNoted();
   }
 
@@ -349,11 +350,19 @@ public record Room(
 
   public Room withPlayerBack(Nickname nickname) {
     Room withPlayerBack =
-        withPlayerChanged(nickname, player -> player.withConnected(true)).withTeamsBackNoted();
+        withPlayerChanged(nickname, player -> player.withConnected(true))
+            .withLatePlayerInTheRound(nickname)
+            .withTeamsBackNoted();
     if (!hasAdmin()) {
       return withPlayerBack.withPlayerChanged(nickname, player -> player.withAdmin(true));
     }
     return isAdmin(nickname) ? withPlayerBack.withAdminHandoverAt(null) : withPlayerBack;
+  }
+
+  private Room withLatePlayerInTheRound(Nickname nickname) {
+    return phase() == RoomPhase.ROUND
+        ? withMatch(match.withLatePlayerInTheRound(nickname, teamOf(nickname).orElseThrow()))
+        : this;
   }
 
   public Room withSeatTakenOverBy(Nickname nickname, Avatar avatar) {

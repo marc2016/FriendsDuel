@@ -107,11 +107,18 @@ export function useTypingInAField() {
 }
 
 /** The right end of the bar: link and code of the room for latecomers, and the way to report a problem. */
-export function FooterInvitation({ code }: { code: string }) {
+export function FooterInvitation({
+  code,
+  accountField,
+}: {
+  code: string
+  accountField?: ReactNode
+}) {
   return (
     <div className="flex items-center gap-4">
       <LeaveRoomButton icon />
       <SpectatorCount />
+      {accountField}
       <ShowSoundSwitch />
       <ReportFlag />
       <section aria-label="Mitspieler einladen" className="flex items-center gap-4">

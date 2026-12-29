@@ -254,6 +254,8 @@ function ScreenOfTheMoment({
     window.scrollTo(0, 0)
   }, [phase])
 
+  const accountFieldActions = { ...accountActionsOver(send), onDismissProblem: dismissProblem }
+
   if (room && pageRoom) {
     const interventions: InterventionControls = {
       onPause: () => send({ type: 'pauseMatch' }),
@@ -294,7 +296,10 @@ function ScreenOfTheMoment({
     const viewer = watchedCode ? undefined : viewerIn(room)
     const pause = breakIn(room.match)
     const accountField = (
-      <RoomAccountField account={account} problem={problem} {...accountActionsOver(send)} />
+      <RoomAccountField account={account} problem={problem} {...accountFieldActions} />
+    )
+    const smallAccountField = (
+      <RoomAccountField small account={account} problem={problem} {...accountFieldActions} />
     )
     return (
       <EntrancesContext value={entrances}>
@@ -357,6 +362,7 @@ function ScreenOfTheMoment({
                               interventions={interventions}
                               settingsControls={settingsControls}
                               accountField={accountField}
+                              smallAccountField={smallAccountField}
                               problem={problem}
                             />
                           )}
@@ -389,6 +395,8 @@ function ScreenOfTheMoment({
                             serverClockOffset={serverClockOffset}
                             interventions={interventions}
                             settingsControls={settingsControls}
+                            accountField={accountField}
+                            smallAccountField={smallAccountField}
                             problem={problem}
                           />
                         )}
@@ -448,6 +456,9 @@ function ScreenOfTheMoment({
   if (pendingInvitationCode) {
     return <SpectatorWaitingPage code={pendingInvitationCode} />
   }
+  const accountFieldBeforeJoining = (
+    <RoomAccountField beforeJoining account={account} problem={problem} {...accountFieldActions} />
+  )
   // A problem belongs to the page on which it came up.
   const go = (address: string) => {
     dismissProblem()
@@ -458,6 +469,7 @@ function ScreenOfTheMoment({
   if (openGame) {
     return (
       <GameDetailsPage
+        accountField={accountFieldBeforeJoining}
         key={openGame}
         gameId={openGame}
         games={games}
@@ -476,6 +488,7 @@ function ScreenOfTheMoment({
   if (library.place) {
     return (
       <GameLibraryPage
+        accountField={accountFieldBeforeJoining}
         games={games}
         filter={libraryFilter}
         onFilter={setLibraryFilter}
@@ -488,6 +501,7 @@ function ScreenOfTheMoment({
   if (foundRoomCode) {
     return (
       <JoinPage
+        accountField={accountFieldBeforeJoining}
         code={foundRoomCode}
         problem={problem}
         onJoin={(nickname, team, avatar) =>

@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import {
   chooseLook,
@@ -55,23 +54,30 @@ async function play(browser: Browser, game: string, seconds?: { label: string; m
   return { anna, ben, errors }
 }
 
-/** The pixels around a point of the page, short enough for a readable failure. */
-async function pictureAt(page: Page, { x, y }: { x: number; y: number }) {
+/**
+ * How much gold Godot draws right above a point of the page, from 0 to 1. The needle and the flag
+ * in a gap are golden; what lies below them is not.
+ */
+async function goldAbove(page: Page, { x, y }: { x: number; y: number }) {
   const clip = { x: x - 12, y: y - 40, width: 24, height: 48 }
-  return createHash('sha256')
-    .update(await page.screenshot({ clip }))
-    .digest('hex')
+  const picture = (await page.screenshot({ clip })).toString('base64')
+  return page.evaluate(async (png) => {
+    const image = new Image()
+    image.src = `data:image/png;base64,${png}`
+    await image.decode()
+    const pen = new OffscreenCanvas(image.width, image.height).getContext('2d')!
+    pen.drawImage(image, 0, 0)
+    const { data } = pen.getImageData(0, 0, image.width, image.height)
+    let gold = 0
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] > 200 && data[i + 1] > 140 && data[i + 2] < 130) gold++
+    }
+    return gold / (data.length / 4)
+  }, picture)
 }
 
-async function stillPictureAt(page: Page, point: { x: number; y: number }) {
-  let picture = ''
-  await expect(async () => {
-    picture = await pictureAt(page, point)
-    await page.waitForTimeout(700)
-    expect(await pictureAt(page, point)).toBe(picture)
-  }).toPass({ timeout: 40_000 })
-  return picture
-}
+// Software graphics take long for a new picture.
+const DRAWN = { timeout: 40_000 }
 
 test('on a computer the needle sticks in the 3D map where the player clicks', async ({
   browser,
@@ -83,10 +89,12 @@ test('on a computer the needle sticks in the 3D map where the player clicks', as
   })
   const map = (await anna.getByTestId('pin-board').boundingBox())!
   const point = { x: map.x + map.width * 0.4, y: map.y + map.height * 0.6 }
-  const before = await stillPictureAt(anna, point)
+  const before = await goldAbove(anna, point)
   await shoot(anna, 'pc-map-question')
   await anna.mouse.click(point.x, point.y)
-  await expect.poll(() => pictureAt(anna, point)).not.toBe(before)
+  // First the page takes the place, then Godot draws the needle there.
+  await expect(anna.getByRole('button', { name: 'Hier liegt’s!' })).toBeVisible()
+  await expect.poll(() => goldAbove(anna, point), DRAWN).toBeGreaterThan(before + 0.04)
   await shoot(anna, 'pc-map-needle')
   // By keyboard: a click waits for the button to stand still, which takes many slow frames.
   await anna.getByRole('button', { name: 'Hier liegt’s!' }).press('Enter')
@@ -117,10 +125,10 @@ test('on a computer a click between two cards of the 3D timeline chooses the gap
   }
   const gap = (await anna.getByTestId('gap-0').boundingBox())!
   const point = { x: gap.x + gap.width / 2, y: gap.y + gap.height / 2 }
-  const before = await stillPictureAt(anna, point)
+  const before = await goldAbove(anna, point)
   await anna.mouse.click(point.x, point.y)
   await expect(anna.getByText(/^Dein Tipp: vor /)).toBeVisible()
-  await expect.poll(() => pictureAt(anna, point)).not.toBe(before)
+  await expect.poll(() => goldAbove(anna, point), DRAWN).toBeGreaterThan(before + 0.04)
   await shoot(anna, 'pc-timeline-tip')
   await lockIn.press('Enter')
   await anna.waitForTimeout(1500)

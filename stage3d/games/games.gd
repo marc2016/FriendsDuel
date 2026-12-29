@@ -3,6 +3,7 @@ class_name Games
 
 const BOARDS := {
 	"alienAlarm": preload("res://games/alien_alarm/alien_alarm.gd"),
+	"snowballFight": preload("res://games/snowball_fight/snowball_fight.gd"),
 	"surveyBoard": preload("res://games/survey_board/survey_board.gd"),
 	"pixelRace": preload("res://games/pixel_race/pixel_race.gd"),
 	"pixelSnakes": preload("res://games/pixel_snakes/pixel_snakes.gd"),

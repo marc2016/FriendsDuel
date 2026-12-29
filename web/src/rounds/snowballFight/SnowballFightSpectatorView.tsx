@@ -36,14 +36,14 @@ export function SnowballFightSpectatorView({ content, signalAt }: SpectatorViewP
         aria-live={view.phase === 'playing' ? 'off' : 'polite'}
         className="text-center font-display text-round-answer text-gold"
       >
-        {view.phase === 'ready' && 'Gleich fliegt der Schnee!'}
+        {view.phase === 'ready' && <span data-stage-text>Gleich fliegt der Schnee!</span>}
         {view.phase === 'playing' && (
           <>
-            <span className="text-team-red">Rot {red}</span> ·{' '}
-            <span className="text-team-blue">Blau {blue}</span>
+            <span data-stage-text className="text-team-red">Rot {red}</span> ·{' '}
+            <span data-stage-text className="text-team-blue">Blau {blue}</span>
           </>
         )}
-        {over && resultText(view.roundPoints ?? {})}
+        {over && <span data-stage-text>{resultText(view.roundPoints ?? {})}</span>}
       </h2>
       <div className="min-h-0 w-full flex-1">
         <SnowField watch={watch} className="mx-auto h-full" />

@@ -38,7 +38,7 @@ func arrange() -> void:
 	var top := h / 2.0
 	_progress = _text(Vector2(-w * 0.34, top - h * 0.06), Vector2(w * 0.28, h * 0.07), Look.SOFT, HORIZONTAL_ALIGNMENT_LEFT)
 	_versus = _text(Vector2(0, top - h * 0.05), Vector2(w * 0.3, h * 0.085), Look.WHITE)
-	_to_beat = _text(Vector2(0, top - h * 0.115), Vector2(w * 0.4, h * 0.05), Look.SOFT)
+	_to_beat = _text(Vector2(0, top - h * 0.121), Vector2(w * 0.4, h * 0.05), Look.SOFT)
 	# The buttons of the page stand in the corner above.
 	_badge = _text(Vector2(w * 0.285, top - h * 0.06), Vector2(w * 0.25, h * 0.07), Look.GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
 	_question = _text(Vector2(0, top - h * 0.215), Vector2(w * 0.94, h * 0.14), Look.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 2)

@@ -10,6 +10,7 @@
     "typecheck": "tsc -b",
     "prebuild": "npm run generate:messages",
     "build": "tsc -b && vite build",
+    "stage3d": "node ../stage3d/tools/build.mjs",
     "lint": "eslint --max-warnings 0 .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

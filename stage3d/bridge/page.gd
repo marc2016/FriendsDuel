@@ -13,6 +13,8 @@ signal writing_shown(message: Dictionary)
 
 ## The difference between the clock of the server and of this device, in milliseconds.
 var clock_offset := 0.0
+## The state the page sent last.
+var state := {}
 
 var _stage: JavaScriptObject
 # Held here, because the page loses a callback that nobody in Godot keeps.
@@ -54,7 +56,8 @@ func receive(message: Dictionary) -> void:
 	match message.get("type"):
 		"state":
 			clock_offset = float(message.state.get("serverClockOffset", 0.0))
-			state_changed.emit(message.state)
+			state = message.state
+			state_changed.emit(state)
 		"moment":
 			moment_played.emit(message.moment)
 		"picture":

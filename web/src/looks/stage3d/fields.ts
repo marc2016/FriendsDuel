@@ -40,9 +40,7 @@ export function useFieldIn3d(game: string) {
   const chosen = useContext(Stage3dChosenContext)
   const wide = useMediaQuery(LARGE)
   const { status, scenes, games } = useStage3d()
-  return (
-    chosen && wide && status === 'ready' && scenes.includes('studio') && games.includes(game)
-  )
+  return chosen && wide && status === 'ready' && scenes.includes('studio') && games.includes(game)
 }
 
 /** Sends the field for every picture on the screen until it is stopped. */
@@ -103,14 +101,20 @@ export function tenth(value: number) {
 }
 
 /** A field of which always all is seen, in the middle of the element. */
-export function wholeField({ width, height }: Size, field: Size, middle?: { x: number; y: number }): Seen {
+export function wholeField(
+  { width, height }: Size,
+  field: Size,
+  middle?: { x: number; y: number },
+): Seen {
   const scale = Math.min(width / field.width, height / field.height) || 1
   return [middle?.x ?? field.width / 2, middle?.y ?? field.height / 2, height / scale]
 }
 
 /** How far to look, so that nothing outside of the field is seen as long as there is enough of it. */
 export function insideOf(wanted: number, seen: number, from: number, all: number) {
-  return seen >= all ? from + all / 2 : Math.min(from + all - seen / 2, Math.max(from + seen / 2, wanted))
+  return seen >= all
+    ? from + all / 2
+    : Math.min(from + all - seen / 2, Math.max(from + seen / 2, wanted))
 }
 
 const TURN = 2 * Math.PI

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
 import type { SnakesGame } from './arena/SnakesGame'
 import type { Direction, SnakesWatch } from './arena/SnakesWatch'
 import { startSnakes as startSnakes3d } from './arena/snakes3d'
 import { loadSnakesGame } from './loadSnakesGame'
-import { useFieldIn3d } from '@/looks/stage3d/fields'
 
 type SnakeArenaProps = {
   watch: SnakesWatch

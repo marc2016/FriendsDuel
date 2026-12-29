@@ -37,7 +37,7 @@ func build_scenery(arena: Dictionary) -> void:
 	var w: float = arena.width
 	var h: float = arena.height
 	var mesh := FieldMesh.new(space)
-	mesh.block(w / 2.0, h + 200.0, w + 800.0, h + 400.0, 1.0, Color("140f36"), -9.0)
+	mesh.block(w / 2.0, h + 200.0, w + 800.0, h + 400.0, 1.0, Color("1b1449"), -9.0)
 	mesh.block(w / 2.0, h, w, h, 1.0, FLOOR, -1.0)
 	for row in ceili(h / FIELD):
 		for column in ceili(w / FIELD):

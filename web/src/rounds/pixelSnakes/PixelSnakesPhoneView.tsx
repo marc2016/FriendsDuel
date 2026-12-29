@@ -43,7 +43,9 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
             aria-live="assertive"
             className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center font-display text-2xl text-gold"
           >
-            <span className="panel px-4 py-2">Gleich geht's los</span>
+            <span data-stage-panel data-stage-text className="panel px-4 py-2">
+              Gleich geht's los
+            </span>
           </p>
         )}
       </div>
@@ -70,17 +72,23 @@ function OwnSnake({ watch, name, colour }: OwnSnakeProps) {
   return (
     <>
       <p className="pointer-events-none absolute inset-x-2 top-2 flex justify-between gap-2 font-display text-xl">
-        <span className="panel flex min-w-0 items-center gap-2 px-2">
+        <span data-stage-panel className="panel flex min-w-0 items-center gap-2 px-2">
           <span
             aria-hidden="true"
+            data-stage-panel
             className="block size-4 shrink-0 in-data-[look=animated]:rounded-full"
             style={{ backgroundColor: colour }}
           />
-          <span className="truncate" style={{ color: colour }} data-testid="own-colour">
+          <span
+            data-stage-text
+            className="truncate"
+            style={{ color: colour }}
+            data-testid="own-colour"
+          >
             {name}
           </span>
         </span>
-        <span aria-live="polite" className="panel shrink-0 px-2">
+        <span aria-live="polite" data-stage-panel data-stage-text className="panel shrink-0 px-2">
           Länge {length}
         </span>
       </p>
@@ -89,7 +97,9 @@ function OwnSnake({ watch, name, colour }: OwnSnakeProps) {
           aria-live="polite"
           className="pointer-events-none absolute inset-0 flex items-center justify-center font-display text-xl"
         >
-          <span className="panel px-4 py-2">{restartLine(seconds)}</span>
+          <span data-stage-panel data-stage-text className="panel px-4 py-2">
+            {restartLine(seconds)}
+          </span>
         </p>
       )}
     </>

@@ -59,8 +59,7 @@ export function startSnakes(
     const far = ({ line: [head] }: ShownSnake) => Math.hypot(head.x - x, head.y - y)
     return snakes
       .filter(
-        ({ line: [head] }) =>
-          Math.abs(head.x - x) > wide / 2 || Math.abs(head.y - y) > high / 2,
+        ({ line: [head] }) => Math.abs(head.x - x) > wide / 2 || Math.abs(head.y - y) > high / 2,
       )
       .sort((one, other) => far(one) - far(other))
       .flatMap((snake, order) => {

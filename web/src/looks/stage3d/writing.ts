@@ -68,7 +68,9 @@ export function writingIn(wall: Element, canvas: DOMRect): WritingPart[] {
     const style = getComputedStyle(element)
     if (stagePanel !== undefined) {
       const round = parseFloat(style.borderTopLeftRadius) || 0
-      const share = style.borderTopLeftRadius.endsWith('%') ? round / 100 : round / Math.min(own.width, own.height)
+      const share = style.borderTopLeftRadius.endsWith('%')
+        ? round / 100
+        : round / Math.min(own.width, own.height)
       parts.push({
         kind: 'panel',
         place: partOf(own, canvas),

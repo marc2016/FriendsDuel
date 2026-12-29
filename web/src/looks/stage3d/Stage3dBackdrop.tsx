@@ -6,9 +6,16 @@ import type { RoomView, Team } from '@/generated/messages'
 import { useMediaQuery } from '@/lib/useWideScreen'
 import { viewerIn } from '@/lib/viewer'
 import { sendToStage3d, showStage3dIn, sizeStage3d, useStage3d } from '@/looks/stage3d/engine'
+import { useDetailForStage3d } from '@/looks/stage3d/detail'
 import { FrameRate } from '@/looks/stage3d/FrameRate'
-import { layoutOf } from '@/looks/stage3d/layout'
-import { figuresIn, freeIn, type SceneName, type StageLayout } from '@/looks/stage3d/stageState'
+import { layoutOf, placeIn } from '@/looks/stage3d/layout'
+import {
+  figuresIn,
+  freeIn,
+  type Place,
+  type SceneName,
+  type StageLayout,
+} from '@/looks/stage3d/stageState'
 import { useWritingIn3d } from '@/looks/stage3d/writing'
 import { useAudience } from '@/looks/studioRoom/useAudience'
 
@@ -41,6 +48,8 @@ export function Stage3dBackdrop({
   const still = useMediaQuery('(prefers-reduced-motion: reduce)')
   const { games } = useStage3d()
   const audience = useAudience()
+  const detail = useDetailForStage3d()
+  const [focus, setFocus] = useState<Place>()
   const roundType = room.phase === 'ROUND' ? room.match?.round?.roundType : undefined
   const wall = roundType !== undefined && games.includes(roundType) ? 'godot' : 'page'
   useWritingIn3d(wall === 'godot')
@@ -74,14 +83,35 @@ export function Stage3dBackdrop({
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(canvas)
-    stage.querySelectorAll('[data-stage-part]').forEach((part) => observer.observe(part))
+    stage
+      .querySelectorAll('[data-stage-part], [data-stage-spot]')
+      .forEach((part) => observer.observe(part))
     // The host walks in from the side; his place counts once he stands.
     stage.addEventListener('animationend', measure)
     return () => {
       observer.disconnect()
       stage.removeEventListener('animationend', measure)
     }
-  }, [room, scene])
+  }, [room, scene, detail])
+
+  // The frame around a focused control is as unseen as the control, so Godot draws one.
+  useEffect(() => {
+    const look = () => {
+      const canvas = place.current!
+      const active = document.activeElement
+      const onWall = active?.closest('.studio-wall') && !active.closest('.studio-wall-head')
+      const seen = onWall && active!.matches(':focus-visible')
+      setFocus(seen ? placeIn(canvas.getBoundingClientRect(), active) : undefined)
+    }
+    // While the focus moves on, nothing has it for a moment.
+    const lookSoon = () => queueMicrotask(() => place.current && look())
+    document.addEventListener('focusin', look)
+    document.addEventListener('focusout', lookSoon)
+    return () => {
+      document.removeEventListener('focusin', look)
+      document.removeEventListener('focusout', lookSoon)
+    }
+  }, [])
 
   useEffect(() => {
     if (!layout) return
@@ -100,10 +130,25 @@ export function Stage3dBackdrop({
         ...figuresIn(room),
         moods,
         audience,
+        detail,
+        focus,
         props,
       },
     })
-  }, [scene, room, serverClockOffset, standings, still, layout, wall, moods, audience, props])
+  }, [
+    scene,
+    room,
+    serverClockOffset,
+    standings,
+    still,
+    layout,
+    wall,
+    moods,
+    audience,
+    detail,
+    focus,
+    props,
+  ])
 
   // The moments follow the view they belong to, each once.
   const moments = useContext(ShowMomentsContext)

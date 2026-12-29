@@ -31,6 +31,12 @@ var mood := "idle":
 		mood = value if value in MOODS else "idle"
 		_show_face(mood)
 
+## How fast the movements play. For a faster walk, move the node by WALK_SPEED * pace.
+var pace := 1.0:
+	set(value):
+		pace = value
+		_player.speed_scale = value
+
 var _build := "MEDIUM"
 var _is_host := false
 var _seated := false

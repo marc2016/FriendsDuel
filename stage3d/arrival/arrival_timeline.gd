@@ -1,8 +1,8 @@
 class_name ArrivalTimeline
 extends RefCounted
 ## Where the red carpet stands at a given moment. Everything follows from the time alone, so every
-## screen shows the same frame and a reload joins at the right place. The times are those of
-## web/src/looks/redCarpet/introTimeline.ts and choreography.ts; a test on each side guards them.
+## screen shows the same frame and a reload joins at the right place. The parts are those of
+## web/src/looks/redCarpet/introTimeline.ts, which must change together with these.
 
 const OPENING_MILLIS := 3000.0
 const ARRIVAL_MILLIS := 4000.0
@@ -10,11 +10,13 @@ const CLOSING_MILLIS := 2500.0
 
 # Within one arrival, in milliseconds.
 const DRIVE_IN := Vector2(0, 1100)
+## The camera cuts to the carpet; the guest already stands in the car door then.
+const CUT_TO_CARPET := 1050.0
 const STEP_OUT := Vector2(1100, 1500)
 const DRIVE_OFF := Vector2(1700, 2700)
-const WALK := Vector2(1500, 3400)
-const GO_IN := Vector2(3400, 3900)
-const WAVE := Vector2(2500, 3000)
+const WALK := Vector2(1500, 2450)
+const WAVE := Vector2(2450, 3050)
+const GO_IN := Vector2(3050, 3900)
 const DOOR_SWING_MILLIS := 180.0
 
 const FLASH_MILLIS := 140.0
@@ -29,10 +31,14 @@ const LIMO_DOOR_X := -1.35
 const LIMO_FROM := -26.0
 const LIMO_TO := 30.0
 const LIMO_Z := 1.3
-const GUEST_IN_CAR_Z := 0.75
+const GUEST_IN_CAR_Z := 0.05
 const GUEST_OUT_Z := -0.5
+const WAVE_Z := -2.2
 const DOOR_Z := -6.0
-const GUEST_INSIDE_Z := -7.3
+# The camera cuts after the wave, and the guest is further along the carpet then: the way is too
+# long for a stroll in the time there is.
+const GUEST_AFTER_CUT_Z := -5.1
+const GUEST_INSIDE_Z := -6.8
 
 
 ## The part of the intro ("opening", "arrival" or "closing"), the time since it began and, for an
@@ -85,17 +91,17 @@ static func car_door(t: float) -> float:
 	return smooth(opens) - smooth(closes)
 
 
-## Nobody sees the guest before the car door opens or once inside the show building.
+## Nobody sees the guest before the cut to the car door or once inside the show building.
 static func guest_visible(t: float) -> bool:
-	return t >= STEP_OUT.x and t < GO_IN.y
+	return t >= CUT_TO_CARPET and t < GO_IN.y
 
 
 static func guest_z(t: float) -> float:
 	if t < STEP_OUT.y:
 		return lerpf(GUEST_IN_CAR_Z, GUEST_OUT_Z, smooth(progress(t, STEP_OUT)))
 	if t < GO_IN.x:
-		return lerpf(GUEST_OUT_Z, DOOR_Z + 0.6, progress(t, WALK))
-	return lerpf(DOOR_Z + 0.6, GUEST_INSIDE_Z, progress(t, GO_IN))
+		return lerpf(GUEST_OUT_Z, WAVE_Z, progress(t, WALK))
+	return lerpf(GUEST_AFTER_CUT_Z, GUEST_INSIDE_Z, progress(t, GO_IN))
 
 
 ## How deep the guest still bends in the car while stepping out, from 1 to 0.

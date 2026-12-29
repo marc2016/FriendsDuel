@@ -5,6 +5,8 @@ extends StageSet
 ##
 ## props: {"since": server time in ms, "arrivals": [{"nickname", "avatar", "team"}, ...]}
 
+## The guests stroll faster than a figure usually walks, so their steps are faster too.
+const GUEST_PACE := 1.8
 ## Where the photographers stand: x, z, coat, hair and whether they wear a hat.
 const PHOTOGRAPHERS: Array[Array] = [
 	[-1.95, -1.2, Color("#4f8fc0"), Color("#5a3524"), false],
@@ -99,14 +101,15 @@ func _show_guests(moment: Dictionary) -> void:
 		return
 	var guest: Figure = _guests[moment.index]
 	var crouch := ArrivalTimeline.guest_crouch(t)
-	guest.position = Vector3(0, ArrivalStreet.PAVEMENT_Y + 0.045 - 0.3 * crouch, ArrivalTimeline.guest_z(t))
-	# The guest climbs out sideways and turns to the entrance.
+	guest.position = Vector3(0, ArrivalStreet.PAVEMENT_Y + 0.045, ArrivalTimeline.guest_z(t))
+	# A figure looks towards +z, the entrance lies at -z.
 	guest.rotation.y = PI
-	guest.scale = Vector3(1, 1.0 - 0.25 * crouch, 1)
+	guest.scale = Vector3(1, 1.0 - 0.3 * crouch, 1)
 	var movement := "wave" if ArrivalTimeline.within(t, ArrivalTimeline.WAVE) else "walk"
 	if guest.get_meta("movement", "") != movement:
 		guest.set_meta("movement", movement)
-		guest.play(movement)
+		guest.pace = GUEST_PACE if movement == "walk" else 1.0
+		guest.play(movement, 0.15)
 
 
 func _build_guest(arrival: Dictionary) -> Figure:

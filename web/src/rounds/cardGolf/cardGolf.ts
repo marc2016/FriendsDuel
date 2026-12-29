@@ -55,6 +55,7 @@ export const cardGolf: RoundTypeBlocks = {
   ExampleClip,
   taskPanel: {
     camera: 'close',
+    pageAroundField: true,
     ownAnswerField: () => true,
     figures: (content, players) => {
       const view = content as CardGolfView

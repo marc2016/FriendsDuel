@@ -42,7 +42,7 @@ function besideTheAsked(room: RoomView, pause: BreakPause, view: BreakView, numb
 }
 
 // Once the break ends, the host sets off from where the last line has led.
-function numberAt(pause: BreakPause, serverNow: number) {
+export function numberAt(pause: BreakPause, serverNow: number) {
   const turned = pause.endsAt === null ? Infinity : pause.endsAt - WAY_BACK_MILLIS
   return sentenceNumber(pause, Math.min(serverNow, turned))
 }

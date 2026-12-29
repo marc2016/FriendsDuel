@@ -34,8 +34,38 @@
 }
 
 [data-stage3d-wall='godot'] .studio-wall > :not(.studio-wall-head),
-[data-stage3d-wall='godot'] :is(.studio-wall-round, .studio-wall-title) {
+[data-stage3d-wall]:not([data-stage3d-wall='page']) :is(.studio-wall-round, .studio-wall-title) {
   opacity: 0;
+}
+
+/* 'field': the page draws the texts and buttons on the wall, Godot the field between them. Buttons
+   on the field stay visible, so the rest is unseen piece by piece. The looks style the fields with
+   strong selectors, hence !important. */
+[data-stage3d-wall='field'] [data-stage-spot='field'],
+[data-stage3d-wall='field'] [data-stage-spot='field'] :not(button, button *) {
+  border-color: transparent !important;
+  outline-color: transparent !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: transparent !important;
+}
+
+[data-stage3d-wall='field'] [data-stage-spot='field'] :is(canvas, svg):not(button *) {
+  opacity: 0;
+}
+
+/* The cards of a chain have their buttons in the corner that Godot leaves free, above the unseen
+   drawing, which would take the click otherwise. */
+[data-stage3d-wall='field'] [data-stage-spot='field'] li button {
+  position: absolute;
+  z-index: 1;
+  right: 0.6rem;
+  bottom: 0.6rem;
+}
+
+/* What a game keeps on the page, such as text fields; its board leaves the wall empty meanwhile. */
+[data-stage3d-wall='godot'] .studio-wall > :has([data-stage3d-seen]) {
+  opacity: 1;
 }
 
 .stage3d-frame-rate {
@@ -49,6 +79,91 @@
   background: var(--ink);
   color: var(--foreground);
   font-size: 1rem;
+}
+
+/* Standings: Godot has the platforms and the host, the page its wall and what the host says. */
+[data-stage3d='standings'] :is(.platform, .speaking-host-figure) {
+  opacity: 0;
+}
+
+/* Finale: everything but the buttons and the words of the host. */
+[data-stage3d='finale']
+  :is(
+    .ceremony-place,
+    .ceremony-shared-trophy,
+    .ceremony-crest,
+    .ceremony-result,
+    .speaking-host-figure,
+    .confetti-piece
+  ) {
+  opacity: 0;
+}
+
+[data-stage3d='finale'] .ceremony-wall {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+[data-stage3d='finale'] .ceremony-wall::before,
+[data-stage3d='finale'] .ceremony-wall::after {
+  content: none;
+}
+
+/* While the engine loads, Trickfilm goes on behind this card. */
+.stage3d-loading {
+  position: fixed;
+  z-index: 40;
+  left: 1rem;
+  bottom: calc(var(--footer-height, 0px) + 1rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--gold);
+  border-radius: 1rem;
+  background: var(--ink);
+  color: var(--foreground);
+  pointer-events: none;
+}
+
+.stage3d-loading-trophy {
+  width: 2.25rem;
+}
+
+.stage3d-loading-bar {
+  width: 9rem;
+  height: 0.5rem;
+  margin-top: 0.375rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+.stage3d-loading-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+/* The sofa corner: the picture is the whole screen, and Godot tells where the guests and the host
+   are in it. */
+.break-scene[data-in-3d] {
+  background: none;
+}
+
+.break-scene[data-in-3d] :is(.break-set, .break-picture) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+}
+
+.break-scene[data-in-3d] .break-seat-name {
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  padding: 0 0.5rem;
 }
 
 /* The host is taller there than on the page (HOST_HEIGHT in studio_layout.gd), so what he says

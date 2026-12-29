@@ -20,7 +20,7 @@ type DescribeTaskProps = {
 export function DescribeTask({ task, you, onDraft, onDone, problem }: DescribeTaskProps) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="studio-field" style={SHEET}>
+      <div data-stage-spot="field" className="studio-field" style={SHEET}>
         <DrawingBoard strokes={strokesOf(task.strokes ?? [])} />
       </div>
       <ChainLine task={task} />

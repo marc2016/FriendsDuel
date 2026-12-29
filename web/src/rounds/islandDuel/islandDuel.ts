@@ -56,7 +56,7 @@ export const islandDuel: RoundTypeBlocks = {
   PhoneView: IslandDuelPhoneView,
   SpectatorView: IslandDuelSpectatorView,
   ExampleClip,
-  taskPanel: { camera: 'close', ownAnswerField: () => true },
+  taskPanel: { camera: 'close', pageAroundField: true, ownAnswerField: () => true },
   avatarCues,
   applauds,
   sounds,

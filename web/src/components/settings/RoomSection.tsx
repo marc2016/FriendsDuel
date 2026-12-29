@@ -9,6 +9,7 @@ import { useOwnLook } from '@/looks/ownLook'
 import { CrtFilterSetting } from './CrtFilterSetting'
 import { DelayedNumberSetting } from './DelayedNumberSetting'
 import { SwitchSetting } from './fields'
+import { PlayingSetting, type PlayingControls } from './PlayingSetting'
 
 const MIN_PLAYERS = 2
 const MAX_PLAYERS = 12
@@ -18,6 +19,7 @@ export type RoomControls = {
   onSetShowAdvance: (advance: ShowAdvance) => void
   onSetRoomLook: (look: LookId) => void
   onCloseRoom: () => void
+  playing: PlayingControls
 }
 
 type RoomSectionProps = {
@@ -45,6 +47,7 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
         <InvitationQrCode code={room.code} />
         <CopyLink code={room.code} />
       </section>
+      {editable && <PlayingSetting room={room} controls={controls.playing} />}
       {editable && (
         <section aria-label="Plätze" className="panel flex flex-col gap-3 p-4">
           <DelayedNumberSetting

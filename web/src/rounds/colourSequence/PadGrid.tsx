@@ -51,6 +51,7 @@ export function PadGrid({ lit, size, enabled = false, pressed = null, onTap }: P
           <button
             key={pad}
             type="button"
+            data-stage-spot={`pad-${pad}`}
             aria-label={`${PAD_NAMES[pad]} (${PAD_SYMBOLS[pad]})`}
             data-lit={shine}
             disabled={!enabled}

@@ -11,6 +11,7 @@ const lobby: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   watched: false,
+  directors: [],
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,

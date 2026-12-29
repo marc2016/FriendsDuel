@@ -38,8 +38,8 @@ var _progress := 1.0
 
 func _init() -> void:
 	name = "Studio"
-	add_child(_surroundings())
-	add_child(_sun())
+	add_child(surroundings())
+	add_child(sun())
 	add_child(_camera)
 	add_child(_set)
 	add_child(wall)
@@ -92,6 +92,10 @@ func show_state(state: Dictionary) -> void:
 
 
 func play(moment: Dictionary) -> void:
+	if moment.get("type") == "scoreChanged" and _desks.has(moment.get("team")):
+		var before: Variant = _points_of(_dictionary("room"), moment.team)
+		if not _still and int(moment.points) > (before if before != null else 0):
+			_desks[moment.team].burst()
 	if moment.get("type") != "roundEffect":
 		return
 	var effect: Dictionary = moment.effect
@@ -294,7 +298,8 @@ func _sharpness() -> float:
 	return _canvas().y / maxf(_page_pixels().y, 1.0)
 
 
-func _surroundings() -> WorldEnvironment:
+## Air and light of the studio, for every scene that plays in it.
+static func surroundings() -> WorldEnvironment:
 	var node := WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
@@ -307,7 +312,7 @@ func _surroundings() -> WorldEnvironment:
 
 
 # One lamp without shadows: soft spots under the feet stand in for them, which costs far less.
-func _sun() -> DirectionalLight3D:
+static func sun() -> DirectionalLight3D:
 	var lamp := DirectionalLight3D.new()
 	lamp.rotation_degrees = Vector3(-42, 24, 0)
 	lamp.light_color = Color("fff1d6")

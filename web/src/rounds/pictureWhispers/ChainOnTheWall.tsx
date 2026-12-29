@@ -39,6 +39,7 @@ export function ChainOnTheWall({ chain, onVote }: ChainOnTheWallProps) {
   return (
     <ol
       aria-label={`Kette von ${chain.owner}`}
+      data-stage-spot="field"
       className="grid min-h-0 flex-1 grid-cols-2 gap-[4cqmin]"
       style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
     >

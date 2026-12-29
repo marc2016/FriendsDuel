@@ -32,6 +32,7 @@ export function Ceremony({ room, corner }: { room: RoomView; corner?: ReactNode 
       <section
         aria-label="Ergebnis"
         data-testid="studio-wall"
+        data-stage-part="wall"
         className="studio-wall ceremony-wall"
       >
         {corner && <div className="programme-corner">{corner}</div>}
@@ -68,7 +69,13 @@ export function Ceremony({ room, corner }: { room: RoomView; corner?: ReactNode 
         {room.teams.map((team) => {
           const won = team.id === winner
           return (
-            <div key={team.id} data-team={team.id} data-won={won} className="ceremony-place">
+            <div
+              key={team.id}
+              data-team={team.id}
+              data-stage-part={team.id}
+              data-won={won}
+              className="ceremony-place"
+            >
               <TeamPodium
                 team={team}
                 size={won ? 'desk' : 'tv'}
@@ -83,7 +90,7 @@ export function Ceremony({ room, corner }: { room: RoomView; corner?: ReactNode 
         })}
       </section>
       {!winner && (
-        <div className="ceremony-shared-trophy">
+        <div data-stage-spot="trophy" className="ceremony-shared-trophy">
           <TrophyPicture of="BOTH" className="ceremony-shared-trophy-cup" />
           <div aria-hidden="true" className="ceremony-stage" />
         </div>

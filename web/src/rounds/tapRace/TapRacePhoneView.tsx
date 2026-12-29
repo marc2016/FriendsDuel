@@ -1,6 +1,7 @@
 import { InBar } from '@/components/InBar'
 import { useState } from 'react'
 import type { TapRaceView } from '@/generated/messages'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { OnTheWall } from '@/rounds/OnTheWall'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { Lanes } from '@/rounds/tapRace/Lanes'
@@ -20,6 +21,7 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
   const confirmed = own?.taps ?? 0
   const legEnd = own?.legEnds.find((end) => end > confirmed) ?? view.distance
   const shown = Math.min(legEnd, confirmed + (enabled ? pending : 0))
+  useStage3dDetail({ taps: shown })
 
   return (
     <div className="relative flex flex-col gap-3">

@@ -203,10 +203,11 @@ export function MatchPage({
       problem={sentFromBar ? problemAt('roundView') : undefined}
     />
   )
-  const settingsControlsSending = ({ aiKeys, ...controls }: SettingsControls) => {
+  const settingsControlsSending = ({ aiKeys, playing, ...controls }: SettingsControls) => {
     const { onSave, onUse, onRemove } = aiKeys
     return {
       ...controlsSending(controls),
+      playing,
       aiKeys: { ...aiKeys, ...controlsSending({ onSave, onUse, onRemove }) },
     }
   }

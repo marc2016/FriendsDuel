@@ -191,7 +191,7 @@ func _answers(places: Array[Rect2]) -> void:
 		letter.say(LETTERS[number])
 		card.add_child(letter)
 		var wide := size.x - disc * 3.6
-		label(card, options[number], Vector2(wide, size.y * (0.9 if low else 0.58)), size.y * (0.56 if low else 0.27), Vector2(disc * 1.4, up), Look.WHITE, HORIZONTAL_ALIGNMENT_LEFT, 2)
+		label(card, options[number], Vector2(wide, size.y * (0.9 if low else 0.58)), size.y * (0.56 if low else 0.27), Vector2(disc * 1.4, up), Look.WHITE, HORIZONTAL_ALIGNMENT_LEFT, 2 if low else 3)
 		if takers and not low:
 			_takers(card, takers, size)
 		if view.reveal == null:

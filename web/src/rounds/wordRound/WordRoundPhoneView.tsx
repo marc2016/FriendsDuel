@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { WordRoundRow, WordRoundView } from '@/generated/messages'
 import { PhonePages } from '@/components/PhonePages'
 import { useWideScreen } from '@/lib/useWideScreen'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { CheckRow, CheckTable } from '@/rounds/wordRound/CheckTable'
@@ -22,6 +23,9 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
     setLastSent(control)
     act('SUGGEST', input)
   }
+  // Text fields and the many small buttons of the check stay on the page in the 3D show too.
+  const onPage = view.phase === 'writing' || (view.phase === 'checking' && mayAct)
+  useStage3dDetail({ onPage })
   const problemAt = (control: string) => (lastSent === control ? problem : undefined)
   if (view.turnCount === 0) {
     return <p>Der Katalog hatte nichts für diese Runde.</p>
@@ -45,7 +49,10 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
     <p className="text-[0.875em] text-muted-foreground">Fertig: {view.done.join(', ')}</p>
   )
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 md:gap-2">
+    <div
+      data-stage3d-seen={onPage || undefined}
+      className="mx-auto flex w-full max-w-6xl flex-col gap-3 md:gap-2"
+    >
       <div className="flex items-center gap-[0.75em]">
         <div className="text-[2.5em] md:text-[2em]">
           <p

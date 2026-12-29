@@ -36,6 +36,11 @@
   opacity: 0;
 }
 
+/* What a game keeps on the page, such as text fields; its board leaves the wall empty meanwhile. */
+[data-stage3d-wall='godot'] .studio-wall > :has([data-stage3d-seen]) {
+  opacity: 1;
+}
+
 .stage3d-frame-rate {
   position: fixed;
   z-index: 50;

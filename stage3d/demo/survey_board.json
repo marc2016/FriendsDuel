@@ -1,0 +1,497 @@
+[
+ {
+  "type": "state",
+  "state": {
+   "scene": "studio",
+   "serverClockOffset": 0,
+   "still": false,
+   "standings": false,
+   "wall": "godot",
+   "layout": {
+    "width": 1920,
+    "height": 1080,
+    "wall": [
+     0.17,
+     0.022,
+     0.66,
+     0.6
+    ],
+    "teams": {
+     "RED": [
+      0.02,
+      0.7,
+      0.32,
+      0.28
+     ],
+     "BLUE": [
+      0.66,
+      0.7,
+      0.32,
+      0.28
+     ]
+    },
+    "host": [
+     0.47,
+     0.74,
+     0.06,
+     0.24
+    ]
+   },
+   "spotlit": [
+    "Anna"
+   ],
+   "finished": {},
+   "moods": {},
+   "notes": {},
+   "turn": "Anna ist am Zug",
+   "props": {},
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "surveyBoard",
+      "name": "Umfragebrett"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "surveyBoard",
+      "content": {
+       "phase": "BUZZING",
+       "questionNumber": 2,
+       "questionCount": 3,
+       "question": "Nenne etwas, das man morgens als Erstes macht.",
+       "slots": [
+        {
+         "position": 1,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 2,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 3,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 4,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 5,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 6,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        }
+       ],
+       "front": {
+        "RED": "Anna",
+        "BLUE": "Ben"
+       },
+       "actor": "Anna",
+       "pot": 0,
+       "strikes": 0,
+       "controlTeam": "RED",
+       "stealingTeam": null,
+       "potWinner": null,
+       "lastResult": null,
+       "rankToBeat": null,
+       "roundPoints": {
+        "RED": 45,
+        "BLUE": 20
+       },
+       "suggestions": [],
+       "correction": null
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 0.5
+ },
+ {
+  "type": "state",
+  "state": {
+   "scene": "studio",
+   "serverClockOffset": 0,
+   "still": false,
+   "standings": false,
+   "wall": "godot",
+   "layout": {
+    "width": 1920,
+    "height": 1080,
+    "wall": [
+     0.17,
+     0.022,
+     0.66,
+     0.6
+    ],
+    "teams": {
+     "RED": [
+      0.02,
+      0.7,
+      0.32,
+      0.28
+     ],
+     "BLUE": [
+      0.66,
+      0.7,
+      0.32,
+      0.28
+     ]
+    },
+    "host": [
+     0.47,
+     0.74,
+     0.06,
+     0.24
+    ]
+   },
+   "spotlit": [
+    "Anna"
+   ],
+   "finished": {},
+   "moods": {},
+   "notes": {},
+   "turn": "Anna ist am Zug",
+   "props": {},
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "surveyBoard",
+      "name": "Umfragebrett"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "surveyBoard",
+      "content": {
+       "phase": "TEAM_TURN",
+       "questionNumber": 2,
+       "questionCount": 3,
+       "question": "Nenne etwas, das man morgens als Erstes macht.",
+       "slots": [
+        {
+         "position": 1,
+         "revealed": true,
+         "scored": true,
+         "text": "Kaffee trinken",
+         "points": 38
+        },
+        {
+         "position": 2,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 3,
+         "revealed": true,
+         "scored": true,
+         "text": "Aufs Handy schauen",
+         "points": 15
+        },
+        {
+         "position": 4,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 5,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        },
+        {
+         "position": 6,
+         "revealed": false,
+         "scored": true,
+         "text": null,
+         "points": null
+        }
+       ],
+       "front": {
+        "RED": "Anna",
+        "BLUE": "Ben"
+       },
+       "actor": "Anna",
+       "pot": 53,
+       "strikes": 1,
+       "controlTeam": "RED",
+       "stealingTeam": null,
+       "potWinner": null,
+       "lastResult": {
+        "player": "Anna",
+        "input": "Kaffee",
+        "outcome": "HIT",
+        "position": 1,
+        "text": "Kaffee trinken",
+        "points": 38
+       },
+       "rankToBeat": null,
+       "roundPoints": {
+        "RED": 45,
+        "BLUE": 20
+       },
+       "suggestions": [],
+       "correction": null
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 1.5
+ }
+]

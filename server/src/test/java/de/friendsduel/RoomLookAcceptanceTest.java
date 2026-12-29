@@ -55,6 +55,22 @@ class RoomLookAcceptanceTest {
   }
 
   @Test
+  void theRoomAdminChoosesThe3dShowAndEveryDeviceIsToldIt() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var tv = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      tv.watchRoom(code);
+      skipViews(1, anna);
+
+      anna.setRoomLook("show3d");
+
+      assertThat(tv.nextView().get("look").asString()).isEqualTo("show3d");
+      assertThat(visitor.findRoom(code).get("look").asString()).isEqualTo("show3d");
+    }
+  }
+
+  @Test
   void aPlayerWithoutTheRoleRoomAdminIsRejectedAndNoDeviceChangesItsLook() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);

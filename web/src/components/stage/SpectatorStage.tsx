@@ -121,7 +121,12 @@ function StudioRound({
           {room.teams.map((team) => {
             const score = room.match!.scores.find((each) => each.team === team.id)
             return (
-              <div key={team.id} data-side={team.id} className="studio-team">
+              <div
+                key={team.id}
+                data-side={team.id}
+                data-stage-part={team.id}
+                className="studio-team"
+              >
                 {camera === 'close' && score && <ScoreSign score={score} />}
                 <TeamPodium
                   team={team}
@@ -135,7 +140,12 @@ function StudioRound({
           })}
         </section>
         {camera === 'wide' && (
-          <div aria-hidden="true" data-testid="studio-host" className="studio-host">
+          <div
+            aria-hidden="true"
+            data-testid="studio-host"
+            data-stage-part="host"
+            className="studio-host"
+          >
             <HostFigure />
           </div>
         )}

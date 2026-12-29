@@ -39,6 +39,7 @@ export function AnnouncementCard({ room, announced, corner }: AnnouncementCardPr
     <section
       aria-label="Als Nächstes"
       data-testid="studio-wall"
+      data-stage-part="wall"
       className="studio-wall announcement-wall"
     >
       <header className="studio-wall-head">

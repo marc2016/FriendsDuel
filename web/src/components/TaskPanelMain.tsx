@@ -153,7 +153,7 @@ export function TaskPanelMain({
               spotlit={spotlit}
               notes={notes}
               host={
-                <div aria-hidden="true" className="own-studio-host">
+                <div aria-hidden="true" data-stage-part="host" className="own-studio-host">
                   <HostFigure />
                 </div>
               }

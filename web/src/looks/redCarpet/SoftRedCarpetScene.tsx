@@ -629,7 +629,7 @@ function Limousine({ t, paint }: { t: number; paint: Paint }) {
 
 // ---- texts on the scene --------------------------------------------------------------------------
 
-function LowerThird({ arrival, t }: { arrival: Arrival; t: number }) {
+export function LowerThird({ arrival, t }: { arrival: Arrival; t: number }) {
   const slide = -170 * (1 - easeOut(progress(t, 200, 600)))
   const name = arrival.nickname.slice(0, 14)
   const width = Math.max(110, name.length * 9 + 26)
@@ -685,7 +685,7 @@ function pop(t: number, from: number, size: number) {
   return size * (1 + 0.25 * Math.sin(p * Math.PI) * (1 - p))
 }
 
-function OpeningTitle({ t }: { t: number }) {
+export function OpeningTitle({ t }: { t: number }) {
   return (
     <g data-testid="intro-title">
       {t > 250 && (
@@ -702,7 +702,7 @@ function OpeningTitle({ t }: { t: number }) {
   )
 }
 
-function ClosingTitle({ t }: { t: number }) {
+export function ClosingTitle({ t }: { t: number }) {
   return (
     <g data-testid="intro-title">
       {t > 150 && (

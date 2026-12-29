@@ -2,8 +2,11 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import type { RoomView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { hostBeside } from '@/looks/host/hostWay'
+import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { BOTH_SOFAS, BreakPicture, ownSofa } from './BreakPicture'
 import { WALK_MILLIS, WAY_BACK_MILLIS, type BreakPause } from './breakTimeline'
+import { SofaCorner3d } from './SofaCorner3d'
+import { sofaPlanToTheDesks } from './sofaPlan'
 
 /**
  * After the greeting (issue 198) everyone stands up from the sofas and walks to the desks, together
@@ -21,6 +24,7 @@ export function WayToTheDesks({
   onArrival: () => void
 }) {
   const wide = useWideScreen()
+  const in3d = useStage3dScene('sofas')
   const [leftAt] = useState(() => Date.now() + serverClockOffset)
   useEffect(() => {
     const arriving = setTimeout(onArrival, WAY_BACK_MILLIS)
@@ -48,18 +52,27 @@ export function WayToTheDesks({
       data-testid="way-to-the-desks"
       className="fixed inset-0 z-50 bg-background"
     >
-      <div data-walking className="break-scene sofa-greeting">
+      <div data-walking data-in-3d={in3d || undefined} className="break-scene sofa-greeting">
+        {in3d && (
+          <SofaCorner3d
+            room={room}
+            plan={sofaPlanToTheDesks(lastGuest, leftAt)}
+            serverClockOffset={serverClockOffset}
+          />
+        )}
         <div
           className="break-set"
           style={{ '--view-width': view.width, '--view-height': view.height } as CSSProperties}
         >
           <div className="break-picture">
-            <BreakPicture
-              room={room}
-              pause={wayBack}
-              view={view}
-              serverClockOffset={serverClockOffset}
-            />
+            {!in3d && (
+              <BreakPicture
+                room={room}
+                pause={wayBack}
+                view={view}
+                serverClockOffset={serverClockOffset}
+              />
+            )}
           </div>
           <p className="break-bubble">Auf geht’s an die Pulte!</p>
         </div>

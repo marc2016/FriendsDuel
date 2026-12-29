@@ -24,6 +24,7 @@ func _init() -> void:
 	_rig = _lighting_rig()
 	_rig.position.z = -1.0
 	_cones = _light_beams()
+	_cones.add_to_group(QualityKeeper.EXTRAS)
 	add_child(_rig)
 	add_child(_cones)
 

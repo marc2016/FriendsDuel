@@ -27,7 +27,12 @@ async function shoot(page: Page, name: string) {
 
 /** Anna at a computer and Ben on a phone play this game in the 3D show. */
 async function play(browser: Browser, game: string, seconds?: { label: string; most: number }) {
-  const anna = await (await device(browser, COMPUTER)).newPage()
+  const computer = await device(browser, COMPUTER)
+  // Software graphics are too slow for the show; without this the page would change to Trickfilm.
+  await computer.addInitScript(() =>
+    window.localStorage.setItem('friendsduel.stage3d-quality', 'fixed'),
+  )
+  const anna = await computer.newPage()
   const ben = await phone(browser)
   const errors: string[] = []
   anna.on('pageerror', (error) => errors.push(String(error)))

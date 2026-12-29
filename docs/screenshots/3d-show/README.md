@@ -10,3 +10,29 @@
 
 The figures are placeholders until #424 is in. The frame rate shown is that of a test machine
 without a graphics card.
+
+Question games (#429), taken with the studio of #425:
+
+| Game | Picture |
+| --- | --- |
+| Mehrheit gewinnt | ![Majority game](television-majority.png) |
+| Schätzduell | ![Estimation duel](television-estimate.png) |
+| Stadt Land Fluss | ![Word round](television-word-round.png) |
+| Quiztorte | ![Quiz cake](television-quiz-cake.png) |
+| Quiztorte at the PC of a player | ![Quiz cake at a computer](computer-quiz-cake.png) |
+| Musikquiz | ![Music quiz](television-music-quiz.png) |
+| Bluff-Quiz | ![Bluff quiz](television-bluff-quiz.png) |
+
+# Word and role games (#430)
+
+| Tabu: television | Tabu: computer of the explainer |
+| --- | --- |
+| ![Tabu](tv-taboo.png) | ![Tabu, explainer](pc-taboo-explainer.png) |
+
+| Undercover: clues | Undercover: reveal |
+| --- | --- |
+| ![Clues](tv-undercover-clues.png) | ![Reveal](tv-undercover-reveal.png) |
+
+| Wer bin ich? | Gleiche Welle |
+| --- | --- |
+| ![Wer bin ich?](tv-who-am-i.png) | ![Gleiche Welle](tv-same-wavelength.png) |

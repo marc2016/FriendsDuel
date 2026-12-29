@@ -63,6 +63,9 @@ func _name_of(player: Dictionary, place: Rect2) -> void:
 	var height := minf(place.size.y, 46.0)
 	pill.set_corner_radius_all(int(height / 2))
 	var strip := Rect2(place.position.x, place.get_center().y - height / 2, place.size.x, height)
+	if player.get("own", false):
+		pill.set_border_width_all(3)
+		pill.border_color = Color.WHITE
 	draw_style_box(pill, strip)
 	var text := strip.grow_individual(-height * 0.25, 0, -height * 0.25, 0)
 	var lamp: Variant = player.get("lamp")
@@ -71,10 +74,21 @@ func _name_of(player: Dictionary, place: Rect2) -> void:
 		draw_circle(bulb, height * 0.27, Color("5cff8a") if lamp else Color(0, 0, 0, 0.6), true, -1, true)
 		draw_circle(bulb, height * 0.27, Color.WHITE if lamp else Color(1, 1, 1, 0.55), false, 2.0, true)
 		text = text.grow_individual(-height * 0.55, 0, 0, 0)
+	if player.get("admin", false):
+		_crown(Vector2(strip.end.x - height * 0.5, strip.get_center().y), height * 0.3, StudioLook.INK if lit else StudioLook.GOLD)
+		text = text.grow_individual(0, 0, -height * 0.55, 0)
 	var colour := StudioLook.INK if lit else Color.WHITE
 	if not player.get("connected", true) or player.get("free", false):
 		colour.a = 0.6
 	_line(nickname, text, height * 0.62, colour, StudioLook.text_font())
+
+
+# The sign of the room admin, as on the page.
+func _crown(centre: Vector2, reach: float, colour: Color) -> void:
+	var points := PackedVector2Array()
+	for corner: Vector2 in [Vector2(-1, -0.6), Vector2(-0.45, 0), Vector2(0, -0.9), Vector2(0.45, 0), Vector2(1, -0.6), Vector2(0.8, 0.8), Vector2(-0.8, 0.8)]:
+		points.append(centre + corner * reach)
+	draw_colored_polygon(points, colour)
 
 
 # One line in the middle of `place`, as large as `most` allows and no wider than the place.

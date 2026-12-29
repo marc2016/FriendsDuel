@@ -10,6 +10,7 @@ extends RefCounted
 const WIDE := {"desk": 5.0, "eye": Vector3(0, 3.0, 16.0)}
 const CLOSE := {"desk": 2.0, "eye": Vector3(0, 2.3, 11.0)}
 const FIGURE_HEIGHT := 2.1
+const HOST_HEIGHT := 1.7
 const NARROWEST := 12.0
 const WIDEST := 19.0
 const NEAR := 0.5
@@ -158,9 +159,10 @@ func _read(layout: Dictionary, aspect: float) -> void:
 
 	var host_place := _rect(layout.get("host"), Rect2())
 	if host_place.has_area() and shot != "full":
-		var scale_there := _scale(desk_z - 0.3)
-		host_x = (host_place.get_center().x - 0.5) * width / scale_there
-		host_scale = clampf(host_place.size.y * height / scale_there / FIGURE_HEIGHT, 0.6, 1.15)
+		# He stands in the middle, not where the page saw him while he still walked in. He is a third
+		# taller than on the page, where stage3d.css lifts his speech bubble by as much.
+		host_x = (desk_x["RED"] + desk_x["BLUE"]) / 2
+		host_scale = clampf(host_place.size.y * height / _scale(desk_z - 0.3) * 1.35 / HOST_HEIGHT, 0.5, 1.0)
 
 
 static func _rect(value: Variant, fallback: Rect2) -> Rect2:

@@ -199,6 +199,7 @@ func _show_teams() -> void:
 		var id: String = team["id"]
 		var players: Array = team.get("players", []).map(func(player: Dictionary) -> Dictionary:
 			var shown := player.duplicate()
+			shown["own"] = player["nickname"] == _state.get("viewer")
 			shown["lamp"] = finished.get(player["nickname"])
 			return shown)
 		var free := int(_state.get("free", {}).get(id, 0)) if _state.get("free") is Dictionary else 0

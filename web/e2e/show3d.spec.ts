@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import {
   addSurveyBoard,
   chooseLook,
@@ -22,10 +22,12 @@ const backdropOf = (page: Page) => page.getByTestId('look-backdrop')
 // Software graphics draw slowly, and the engine compiles first.
 const ENGINE_START = { timeout: 60_000 }
 
+type Place = { x: number; y: number; width: number; height: number }
+
 /** The pixels of a part of the screen, short enough for a readable failure. */
-async function pictureOf(part: Locator) {
+async function pictureOf(page: Page, clip: Place) {
   return createHash('sha256')
-    .update(await part.screenshot())
+    .update(await page.screenshot({ clip }))
     .digest('hex')
 }
 
@@ -62,16 +64,17 @@ test('the survey board is played in the 3D studio on television, while phones sh
   await ben.keyboard.press('Enter')
   await expect(screen.getByRole('status').first()).toContainText('nicht auf dem Brett')
   const place = board.getByRole('listitem').first()
+  const clip = (await place.boundingBox())!
   let hidden = ''
   await expect(async () => {
-    hidden = await pictureOf(place)
+    hidden = await pictureOf(screen, clip)
     await screen.waitForTimeout(1_000)
-    expect(await pictureOf(place)).toBe(hidden)
+    expect(await pictureOf(screen, clip)).toBe(hidden)
   }).toPass({ timeout: 40_000 })
   await anna.getByRole('button', { name: 'Doch richtig' }).click()
   await anna.getByRole('button', { name: 'Platz 1' }).click()
   await expect(place).toContainText(/\d+$/)
-  await expect.poll(() => pictureOf(place)).not.toBe(hidden)
+  await expect.poll(() => pictureOf(screen, clip)).not.toBe(hidden)
   expect(errors).toEqual([])
 })
 

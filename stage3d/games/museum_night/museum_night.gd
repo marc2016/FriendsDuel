@@ -60,7 +60,7 @@ func build_scenery(museum: Dictionary) -> void:
 	_shadows = swarm(Shapes.rod(1.0, 1.0, 0.1), true)
 	_bars = swarm(Shapes.box(Vector3.ONE))
 	_torches = swarm(FieldMesh.new().rod_at(Vector3(4, 0, 0), 2.0, 12.0, Color("4a4470"), Vector3(0, 0, -PI / 2.0)).rod_at(Vector3(11, 0, 0), 2.4, 4.0, FieldMesh.glow(Color("fff2b0")), Vector3(0, 0, -PI / 2.0), 3.6).made())
-	_masks = swarm(FieldMesh.new().box_at(Vector3.ZERO, Vector3(17.5, 4.6, 17.5), INK).box_at(Vector3(0, 1.0, -10.5), Vector3(3.0, 2.6, 5.0), INK, Vector3(0.4, 0.5, 0)).made())
+	_masks = swarm(_mask_mesh())
 	_cases = swarm(FieldMesh.new().box_at(Vector3(-1, 0, 0), Vector3(14, 8, 9), Color.WHITE).rod_at(Vector3(8, 0, 0), 3.8, 5.0, INK, Vector3(0, 0, -PI / 2.0)).made())
 	_eyes = swarm(FieldMesh.round_mesh())
 	_loot = swarm(_frame_mesh("sun"))
@@ -222,6 +222,17 @@ func _frame_mesh(kind: String) -> ArrayMesh:
 		_:
 			for stripe in 5:
 				paint.call(-8.8 + stripe * 4.4, 0, 4.4, inner.y, ["ff5a6e", "ffd23f", "3fe0e8", "4be36b", "b77bff"][stripe], 0)
+	return mesh.made()
+
+
+# Around the head, with holes for the eyes and a knot at the back.
+func _mask_mesh() -> Mesh:
+	var mesh := FieldMesh.new()
+	mesh.box_at(Vector3.ZERO, Vector3(17.5, 4.6, 17.5), INK)
+	mesh.box_at(Vector3(0, 1.0, -10.5), Vector3(3.0, 2.6, 5.0), INK, Vector3(0.4, 0.5, 0))
+	for side: int in [-1, 1]:
+		mesh.ball_at(Vector3(side * 3.6, 0, 8.7), Vector3(2.1, 1.7, 0.8), Color.WHITE)
+		mesh.ball_at(Vector3(side * 3.4, -0.1, 9.4), Vector3(0.9, 1.1, 0.5), INK)
 	return mesh.made()
 
 

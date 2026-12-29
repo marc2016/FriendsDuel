@@ -1,5 +1,5 @@
 import type { TrackId } from '@/generated/messages'
-import { GROUNDS, TEAM_PLATES, carColour } from '@/looks/pixelRace/palette'
+import { GROUNDS, PIXEL_RACE_PALETTE as P, TEAM_PLATES, carColour } from '@/looks/pixelRace/palette'
 import { plantsBeside } from '@/looks/pixelRace/trackArt'
 import {
   insideOf,
@@ -81,7 +81,7 @@ export function startRace(parent: HTMLElement, watch: RaceWatch, close: () => bo
             mine: number === mine,
             name: number === mine ? 'Du' : (driver?.nickname ?? ''),
             colour: carColour(number),
-            team: driver ? TEAM_PLATES[driver.team] : '#ffffff',
+            team: driver ? TEAM_PLATES[driver.team] : P.white,
           }
         }),
         boxes: watch.boxes().flatMap(({ x, y }) => [tenth(x), tenth(y)]),

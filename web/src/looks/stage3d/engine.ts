@@ -52,7 +52,7 @@ type Message =
       type: 'field'
       game: string
       part: string
-      scenery?: Record<string, unknown>
+      scenery?: object
       picture: Record<string, unknown> | null
     }
   /** The words around a playing field, see writing.ts. */

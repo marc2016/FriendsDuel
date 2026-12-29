@@ -15,6 +15,8 @@ var time := 0.0
 
 var _world: World3D
 var _scenery := ""
+var _strength := 0.0
+var _shaken_until := 0.0
 
 
 ## The name of the round type.
@@ -153,13 +155,14 @@ func _show_windows(part: String, wanted: Array) -> void:
 		known.append(window)
 		window_opened(part, window)
 	windows[part] = known
+	var jolt := Vector2.ZERO if time > _shaken_until else Vector2.from_angle(randf() * TAU) * _strength
 	var canvas := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1920, 1080)
 	for i in wanted.size():
 		var place: Array = wanted[i].place
 		var seen: Array = wanted[i].seen
 		var before := 0.0 if part == "main" else 0.02
 		known[i].fit(on_the_wall(place), Vector2(place[2], place[3]) * canvas, DEPTH + before)
-		known[i].look(seen[0] , seen[1], seen[2])
+		known[i].look(seen[0] + jolt.x, seen[1] + jolt.y, seen[2])
 
 
 ## For windows that show less or more than the others, such as a map.
@@ -167,6 +170,8 @@ func window_opened(_part: String, _window: FieldWindow) -> void:
 	pass
 
 
-## How much the field shakes now; reduced motion keeps it still.
-func shake(strength: float) -> Vector2:
-	return Vector2.ZERO if still else Vector2.from_angle(randf() * TAU) * strength
+## Shakes what the windows show by up to so many pixels of the field. Reduced motion keeps it still.
+func shake(strength: float, millis: float) -> void:
+	if not still:
+		_strength = strength
+		_shaken_until = time + millis

@@ -83,7 +83,8 @@ func ground(corners: PackedVector2Array, colour: Color, up := 0.1) -> FieldMesh:
 		_points.append(_space.at(corner.x, corner.y, up))
 		_normals.append(Vector3.UP)
 		_colours.append(colour)
-	var parts := Geometry2D.triangulate_polygon(corners)
+	# A narrow bend turns a piece of road inside out, which only the short way copes with.
+	var parts := PackedInt32Array([0, 1, 2, 0, 2, 3]) if corners.size() == 4 else Geometry2D.triangulate_polygon(corners)
 	for i in range(0, parts.size(), 3):
 		var a := corners[parts[i]]
 		var b := corners[parts[i + 1]]

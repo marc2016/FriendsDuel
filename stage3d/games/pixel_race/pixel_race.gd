@@ -91,9 +91,10 @@ func _build_road(mesh: FieldMesh, track: Dictionary) -> void:
 		])
 		mesh.ground(corners, colour, up)
 	for i in count:
-		piece.call(i, -half - KERB - 3.0, half + KERB + 3.0, Color(track.ground.edge), 0.5)
-		piece.call(i, -half - KERB, half + KERB, KERB_RED if i % 2 == 0 else WHITE, 0.8)
-		piece.call(i, -half, half, ROAD, 1.1)
+		for side: int in [-1, 1]:
+			piece.call(i, 0.0, side * (half + KERB + 3.0), Color(track.ground.edge), 0.5)
+			piece.call(i, 0.0, side * (half + KERB), KERB_RED if i % 2 == 0 else WHITE, 0.8)
+			piece.call(i, 0.0, side * half, ROAD, 1.1)
 		if i % 4 < 2:
 			piece.call(i, -1.2, 1.2, ROAD_LINE, 1.3)
 	var way := (line[1] - line[0]).normalized()

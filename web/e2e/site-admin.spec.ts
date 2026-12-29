@@ -39,6 +39,19 @@ test('the start page leads the site admin to the sign-in of the admin area', asy
   await expect(siteAdmin.getByLabel('Geheimnis')).toBeVisible()
 })
 
+test('the site admin stays signed in on the phone until signing out', async ({ browser }) => {
+  const siteAdmin = await phone(browser)
+  await signInAsSiteAdmin(siteAdmin)
+
+  await siteAdmin.reload()
+  await expect(siteAdmin.getByRole('heading', { name: 'Räume' })).toBeVisible()
+
+  await siteAdmin.getByRole('button', { name: 'Abmelden' }).click()
+  await expect(siteAdmin.getByLabel('Geheimnis')).toBeVisible()
+  await siteAdmin.reload()
+  await expect(siteAdmin.getByLabel('Geheimnis')).toBeVisible()
+})
+
 test('the site admin sees a new room appear by itself and closes it, which sends everyone in it to the start page', async ({
   browser,
 }) => {

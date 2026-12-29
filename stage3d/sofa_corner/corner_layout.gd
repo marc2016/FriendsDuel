@@ -5,7 +5,7 @@ extends RefCounted
 
 const FEWEST_SEATS := 3
 const MOST_SEATS := 6
-const SEAT_WIDTH := 0.9
+const SEAT_WIDTH := 0.95
 const SEAT_HEIGHT := 0.45
 const ARM_WIDTH := 0.28
 const SOFA_DEPTH := 1.0
@@ -14,8 +14,8 @@ const SOFA_TURN := deg_to_rad(20.0)
 ## Half of the gap between the inner ends of the sofas, where the host waits.
 const HALF_GAP := 0.75
 ## The feet of a guest who sits, in front of the middle of the sofa.
-const FEET := 0.46
-const HOST_BESIDE := 0.43
+const FEET := 0.48
+const HOST_BESIDE := 0.52
 const HOST_IN_FRONT := 1.12
 const HOST_WAITS := Vector3(0.0, 0.0, 0.1)
 ## The way along the front of the corner, between the table and the camera.

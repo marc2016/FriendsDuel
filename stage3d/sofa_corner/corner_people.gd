@@ -2,18 +2,18 @@
 class_name CornerPeople
 extends Node3D
 
-const FIGURES := "res://figures/figure.gd"
+const FASTEST_STEPS := 3.0
 const TURNS_PER_SECOND := 9.0
 
 var _layout: CornerLayout
 var _guests := {}
-var _host: Node3D
+var _host: Figure
 var _played := {}
 
 
 func _init(layout: CornerLayout) -> void:
 	_layout = layout
-	_host = _host_figure()
+	_host = Figure.host()
 	_host.name = "Host"
 	add_child(_host)
 
@@ -30,7 +30,7 @@ func invite(teams: Array) -> void:
 			var known: Dictionary = _guests.get(nickname, {})
 			if known.is_empty() or known.avatar != player.avatar or known.team != team.id:
 				_dismiss(nickname)
-				known = {"figure": _guest_figure(player.avatar, team.id), "avatar": player.avatar}
+				known = {"figure": Figure.of_avatar(player.avatar, team.id), "avatar": player.avatar}
 				add_child(known.figure)
 			known.merge({"team": team.id, "place": place, "count": players.size()}, true)
 			_guests[nickname] = known
@@ -78,16 +78,16 @@ func place_all(props: Dictionary, now: float, delta: float) -> void:
 
 func _place_guest(nickname: String, share: float, direction: int, waves: bool, delta: float) -> void:
 	var guest: Dictionary = _guests[nickname]
-	var figure: Node3D = guest.figure
+	var figure: Figure = guest.figure
 	var seat := seat_of(nickname)
 	var walked := _layout.way_to_seat(guest.team, guest.place, guest.count)
 	if share >= CornerLayout.SITS_FROM:
 		# Turn around in front of the sofa and sit down.
 		var down := inverse_lerp(CornerLayout.SITS_FROM, 1.0, share)
 		_move(figure, Transform3D(seat.basis, walked[-1].lerp(seat.origin, down)), delta)
-		_play(figure, "sit")
-		if waves and share >= 1.0:
-			_play(figure, "cheer")
+		if _played.get(figure) not in ["sit", "wave"]:
+			_play(figure, "sit")
+		_play(figure, "wave" if waves and share >= 1.0 else "sit")
 		return
 	var at := CornerLayout.along_way(walked, share / CornerLayout.SITS_FROM)
 	_walk(figure, at, direction, delta)
@@ -114,7 +114,10 @@ func _place_host(
 	_play(_host, "stand")
 
 
-func _walk(figure: Node3D, at: Transform3D, direction: int, delta: float) -> void:
+func _walk(figure: Figure, at: Transform3D, direction: int, delta: float) -> void:
+	if delta > 0.0 and "pace" in figure:
+		var speed := figure.position.distance_to(at.origin) / delta
+		figure.set("pace", clampf(speed / Figure.WALK_SPEED, 1.0, FASTEST_STEPS))
 	if direction < 0:
 		at.basis = at.basis.rotated(Vector3.UP, PI)
 	elif direction == 0:
@@ -123,7 +126,7 @@ func _walk(figure: Node3D, at: Transform3D, direction: int, delta: float) -> voi
 	_play(figure, "stand" if direction == 0 else "walk")
 
 
-func _move(figure: Node3D, to: Transform3D, delta: float) -> void:
+func _move(figure: Figure, to: Transform3D, delta: float) -> void:
 	figure.position = to.origin
 	var turn := to.basis.get_euler().y
 	var softly := 1.0 - exp(-TURNS_PER_SECOND * delta) if delta > 0.0 else 1.0
@@ -131,11 +134,11 @@ func _move(figure: Node3D, to: Transform3D, delta: float) -> void:
 
 
 # Only a change starts a movement, so that a loop goes on.
-func _play(figure: Node3D, movement: String) -> void:
+func _play(figure: Figure, movement: String) -> void:
 	if _played.get(figure) == movement:
 		return
 	_played[figure] = movement
-	figure.call("play", movement)
+	figure.play(movement)
 
 
 func _dismiss(nickname: String) -> void:
@@ -143,15 +146,3 @@ func _dismiss(nickname: String) -> void:
 		_played.erase(_guests[nickname].figure)
 		_guests[nickname].figure.queue_free()
 		_guests.erase(nickname)
-
-
-func _guest_figure(avatar: Dictionary, team: String) -> Node3D:
-	if ResourceLoader.exists(FIGURES):
-		return load(FIGURES).of_avatar(avatar, team)
-	return StandIn.new(team)
-
-
-func _host_figure() -> Node3D:
-	if ResourceLoader.exists(FIGURES):
-		return load(FIGURES).host()
-	return StandIn.new("")

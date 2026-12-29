@@ -16,7 +16,7 @@ void vertex() {
 	if (arm) {
 		float hands = max(clapping, shocked);
 		float beat = 0.5 + 0.5 * sin(t * 15.0 + mine * 6.3);
-		VERTEX.y += mix(-0.75, 0.04, hands);
+		VERTEX.y += mix(-0.75, -0.06, hands);
 		VERTEX.x -= side * hands * mix(0.02, 0.2 * beat, clapping);
 	}
 	VERTEX.y += abs(sin(t * 6.0 + mine * 6.3)) * 0.07 * clapping;

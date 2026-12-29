@@ -52,7 +52,7 @@ set reaches from x = -12 to x = 12.
 
 ## Few draw calls
 
-The studio needs about 25 draw calls with 5 players and 40 with 18, figures included. To keep that:
+The studio needs about 35 draw calls with 5 players and 60 with 18, figures included. To keep that:
 
 - Collect the shapes of one material in one `StudioMesh`; colours are written per vertex.
 - Use a `MultiMeshInstance3D` for everything that repeats (audience, bulbs, shadows).

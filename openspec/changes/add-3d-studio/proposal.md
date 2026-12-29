@@ -14,7 +14,7 @@ Das Grundgerüst bringt nur ein grobes Studio mit. Lobby, Ankündigung und alle 
 - **Zwei Kameras:** weit für Fragespiele, nah für Spielfelder und Bilder; im Vollbild nur die Wand. Die Kamera fährt von der einen zur anderen.
 - **LED-Wand:** Spiele, die Godot zeichnet, erscheinen auf der Wand; die übrigen behalten ihre jetzige Zeichnung genau an ihrer Stelle.
 - **Lobby im Studio:** Die Teams stehen an ihren Pulten, freie Plätze sind Umrisse, wer dazukommt, läuft herein.
-- **Wenige Zeichenaufrufe:** 25 bis 40 je Bild statt etwa 1.280 im groben Modell.
+- **Wenige Zeichenaufrufe:** 35 bis 60 je Bild, Figuren mitgezählt, statt etwa 1.280 im groben Modell.
 
 ## Capabilities
 

@@ -5,7 +5,7 @@ extends MultiMeshInstance3D
 const ROWS := 2
 const IN_A_ROW := 26
 ## How much of the height of the picture the heads take.
-const SHOWN := 0.075
+const SHOWN := 0.06
 const HAIR: Array[Color] = [Color("2a1a1a"), Color("5a3a1a"), Color("c8a050"), Color("3a2a3a"), Color("888090"), Color("8a3a1a")]
 const SHIRTS: Array[Color] = [Color("4a3a8a"), Color("2a5a8a"), Color("7a3a6a"), Color("2a6a6a"), Color("8a5a3a")]
 

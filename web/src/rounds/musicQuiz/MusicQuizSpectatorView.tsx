@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import type { MusicQuizView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import type { SpectatorViewProps } from '@/rounds/roundTypes'
 import { Equalizer } from '@/rounds/musicQuiz/Equalizer'
 import { SNIPPET_FAILED } from '@/rounds/musicQuiz/MusicQuizPhoneView'
@@ -15,6 +16,7 @@ export function MusicQuizSpectatorView({ content }: SpectatorViewProps) {
   const view = content as MusicQuizView
   const sound = useSnippetPlayer(view, !rememberedSpectatorMuted())
   useUnlockOnAnyClick(sound.locked, sound.unlock)
+  useStage3dDetail({ snippetFailed: sound.snippet === 'failed' })
   if (view.phase === 'unavailable' || view.songCount === 0) {
     return (
       <p className="m-auto p-[4cqmin] text-center font-display text-[6cqmin]">

@@ -37,7 +37,7 @@ export function ResultPage({
   const corner = wide ? (
     accountField
   ) : (
-    <div className="flex items-center justify-end gap-2">
+    <div className="flex items-center justify-end gap-2 sideways:fixed sideways:top-3 sideways:right-3 sideways:z-20">
       {accountField}
       {settings ? (
         <PhoneMenu kind="admin">

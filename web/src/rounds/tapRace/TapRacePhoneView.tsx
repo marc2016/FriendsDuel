@@ -40,7 +40,7 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
       {view.phase === 'countdown' && (
         <p
           aria-live="assertive"
-          className="flex aspect-square w-full max-w-72 md:absolute md:inset-0 md:m-auto items-center justify-center self-center font-display text-8xl text-gold"
+          className="flex aspect-square w-full max-w-72 sideways:absolute sideways:inset-0 sideways:m-auto sideways:max-w-40 md:absolute md:inset-0 md:m-auto items-center justify-center self-center font-display text-8xl text-gold"
         >
           {view.countdown}
         </p>

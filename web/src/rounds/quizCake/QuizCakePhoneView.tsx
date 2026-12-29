@@ -48,7 +48,7 @@ function Vote({ view, allowedActions, act, problem }: PhaseProps) {
           ? `Welche Themen wollt ihr? Wähle bis zu ${vote.most}. Die sechs beliebtesten kommen in die Torte.`
           : 'Deine Wahl steht. Gleich geht es los.'}
       </p>
-      <ul className="grid grid-cols-2 gap-1 text-sm md:grid-cols-4 md:gap-2 md:text-lg lg:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-1 text-sm sideways:grid-cols-3 md:grid-cols-4 md:gap-2 md:text-lg lg:grid-cols-5">
         {vote.topics.map(({ name, wishes }, topic) => {
           const wished = vote.own.includes(topic)
           return (
@@ -100,7 +100,7 @@ function TopicChoice({ view, allowedActions, act, problem }: PhaseProps) {
       </p>
       <Cakes view={view} onStage={mayChoose} />
       {mayChoose && (
-        <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 md:text-xl">
+        <ul className="grid grid-cols-2 gap-2 sideways:grid-cols-3 md:grid-cols-3 md:text-xl">
           {missingPieces(view).map((piece) => (
             <li key={piece} data-stage-spot={`piece-${piece}`}>
               <button
@@ -170,7 +170,7 @@ function Cakes({ view, onStage = false }: { view: QuizCakeView; onStage?: boolea
           data-stage-spot={onStage ? `cake-${team}` : undefined}
           className="flex flex-col items-center gap-1"
         >
-          <Cake view={view} team={team} className="size-24 md:size-40" />
+          <Cake view={view} team={team} className="size-24 sideways:size-16 md:size-40" />
           <figcaption className="text-sm md:text-lg">
             {TEAM_NAMES[team]} {view.cakes[team]?.length ?? 0} von {view.topics.length}
           </figcaption>

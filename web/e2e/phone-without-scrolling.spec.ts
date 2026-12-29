@@ -81,24 +81,28 @@ test('every game of the settings is checked for scrolling on a phone', async ({ 
   expect(names.filter((name) => !known.includes(name))).toEqual([])
 })
 
-for (const game of GAMES) {
-  test(`nobody has to scroll on a phone during ${game}`, async ({ browser }) => {
-    test.slow()
-    const devices = await fourPhonesPlaying(browser, game)
-    const { anna } = devices
+// The upright phone of all these tests, and a small one held sideways in a browser with its bars.
+const HELD = { '': undefined, ' held sideways': { width: 640, height: 300 } }
 
-    const end = Date.now() + PLAYING_MS
-    while (Date.now() < end) {
-      await Promise.all(Object.values(devices).map(playALittle))
-      await anna.waitForTimeout(500)
-    }
+for (const [held, viewport] of Object.entries(HELD))
+  for (const game of GAMES) {
+    test(`nobody has to scroll on a phone${held} during ${game}`, async ({ browser }) => {
+      test.slow()
+      const devices = await fourPhonesPlaying(browser, game, undefined, viewport)
+      const { anna } = devices
 
-    await expectNoScrollingOn(devices)
-    for (const [name, page] of Object.entries(devices)) {
-      expect(await selectedByPulling(page), `markiert auf dem Handy von ${name}`).toBe('')
-    }
-  })
-}
+      const end = Date.now() + PLAYING_MS
+      while (Date.now() < end) {
+        await Promise.all(Object.values(devices).map(playALittle))
+        await anna.waitForTimeout(500)
+      }
+
+      await expectNoScrollingOn(devices)
+      for (const [name, page] of Object.entries(devices)) {
+        expect(await selectedByPulling(page), `markiert auf dem Handy von ${name}`).toBe('')
+      }
+    })
+  }
 
 // The cards are drawn at random, so the longest ones are put in here (issue 395).
 const LONG_CARD = {
@@ -109,48 +113,53 @@ const NOTICE = 'Das ist gerade nicht erlaubt.'
 const LONG_HINT =
   'Das sagt man, wenn jemand vor lauter Kleinigkeiten das Wichtigste gar nicht mehr sieht'
 
-for (const explaining of ['SPOKEN', 'TYPED'] as const) {
-  test(`nobody has to scroll on a phone during Tabu with long cards and a notice, ${explaining}`, async ({
-    browser,
-  }) => {
-    test.slow()
-    const sockets: WebSocketRoute[] = []
-    const devices = await fourPhonesPlaying(browser, 'Tabu', (page) =>
-      page.routeWebSocket(/\/ws$/, (toPage) => {
-        sockets.push(toPage)
-        toPage
-          .connectToServer()
-          .onMessage((message) => toPage.send(withLongCards(String(message), explaining)))
-      }),
-    )
-    await Promise.any(
-      Object.values(devices).map((page) =>
-        page.getByRole('button', { name: 'Los', exact: true }).click({ timeout: 20_000 }),
-      ),
-    )
-    // The explainer and both guardians see the card. The buzzers come only after the band at the
-    // start of the round, and need room of their own.
-    const phones = Object.values(devices)
-    await expectOn(3, phones, (page) => page.getByRole('region', { name: 'Karte' }))
-    await expectOn(2, phones, (page) => page.getByRole('button', { name: 'BUZZER' }))
-
-    // Any change of the room takes a notice away again, so it is sent until it stands. The explainer
-    // sees one only after pressing a button of the running card.
-    await expect(async () => {
-      for (const socket of sockets) {
-        socket.send(JSON.stringify({ type: 'rejected', message: NOTICE }))
-      }
-      await expectOn(3, phones, (page) => page.getByText(NOTICE), 1_000)
-    }).toPass()
-
-    for (const [name, page] of Object.entries(devices)) {
-      const over = await page.evaluate(
-        () => document.documentElement.scrollHeight - window.innerHeight,
+for (const [held, viewport] of Object.entries(HELD))
+  for (const explaining of ['SPOKEN', 'TYPED'] as const) {
+    test(`nobody has to scroll on a phone${held} during Tabu with long cards and a notice, ${explaining}`, async ({
+      browser,
+    }) => {
+      test.slow()
+      const sockets: WebSocketRoute[] = []
+      const devices = await fourPhonesPlaying(
+        browser,
+        'Tabu',
+        (page) =>
+          page.routeWebSocket(/\/ws$/, (toPage) => {
+            sockets.push(toPage)
+            toPage
+              .connectToServer()
+              .onMessage((message) => toPage.send(withLongCards(String(message), explaining)))
+          }),
+        viewport,
       )
-      expect(over, `Pixel zu viel auf dem Handy von ${name}`).toBeLessThanOrEqual(0)
-    }
-  })
-}
+      await Promise.any(
+        Object.values(devices).map((page) =>
+          page.getByRole('button', { name: 'Los', exact: true }).click({ timeout: 20_000 }),
+        ),
+      )
+      // The explainer and both guardians see the card. The buzzers come only after the band at the
+      // start of the round, and need room of their own.
+      const phones = Object.values(devices)
+      await expectOn(3, phones, (page) => page.getByRole('region', { name: 'Karte' }))
+      await expectOn(2, phones, (page) => page.getByRole('button', { name: 'BUZZER' }))
+
+      // Any change of the room takes a notice away again, so it is sent until it stands. The explainer
+      // sees one only after pressing a button of the running card.
+      await expect(async () => {
+        for (const socket of sockets) {
+          socket.send(JSON.stringify({ type: 'rejected', message: NOTICE }))
+        }
+        await expectOn(3, phones, (page) => page.getByText(NOTICE), 1_000)
+      }).toPass()
+
+      for (const [name, page] of Object.entries(devices)) {
+        const over = await page.evaluate(
+          () => document.documentElement.scrollHeight - window.innerHeight,
+        )
+        expect(over, `Pixel zu viel auf dem Handy von ${name}`).toBeLessThanOrEqual(0)
+      }
+    })
+  }
 
 /** Waits until so many of the phones show it, whoever has which role. */
 async function expectOn(
@@ -191,11 +200,13 @@ async function fourPhonesPlaying(
   browser: Browser,
   game: string,
   prepare: (page: Page) => Promise<unknown> = async () => {},
+  viewport?: { width: number; height: number },
 ) {
-  const anna = await phone(browser)
-  const ben = await phone(browser)
-  const carla = await phone(browser)
-  const dennis = await phone(browser)
+  const options = viewport && { viewport }
+  const anna = await phone(browser, options)
+  const ben = await phone(browser, options)
+  const carla = await phone(browser, options)
+  const dennis = await phone(browser, options)
   const devices = { anna, ben, carla, dennis }
   for (const page of Object.values(devices)) {
     await watchForScrolling(page)
@@ -255,6 +266,7 @@ async function watchForScrolling(page: Page) {
   await page.addInitScript(() => {
     window.scrollingSeen = { checked: false, tooLong: [] }
     let inARow = 0
+    let cutInARow = 0
     setInterval(() => {
       const game = document.querySelector<HTMLElement>('.own-game')
       if (!game) return
@@ -263,6 +275,15 @@ async function watchForScrolling(page: Page) {
       inARow = over > 0 ? inARow + 1 : 0
       if (inARow === 5) {
         window.scrollingSeen.tooLong.push(`${over} px: ${game.innerText.slice(0, 200)}`)
+      }
+      // What sticks out at the side is cut off instead of making the page wider.
+      const cut = [...game.querySelectorAll('button')].find((button) => {
+        const { left, right, width } = button.getBoundingClientRect()
+        return width > 0 && (left < -1 || right > window.innerWidth + 1)
+      })
+      cutInARow = cut ? cutInARow + 1 : 0
+      if (cutInARow === 5) {
+        window.scrollingSeen.tooLong.push(`Abgeschnitten: ${cut!.textContent}`)
       }
     }, 100)
   })

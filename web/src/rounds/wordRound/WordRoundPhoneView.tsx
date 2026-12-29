@@ -51,10 +51,10 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
   return (
     <div
       data-stage3d-seen={onPage || undefined}
-      className="mx-auto flex w-full max-w-6xl flex-col gap-3 md:gap-2"
+      className="mx-auto flex w-full max-w-6xl flex-col gap-3 sideways:gap-1 md:gap-2"
     >
       <div className="flex items-center gap-[0.75em]">
-        <div className="text-[2.5em] md:text-[2em]">
+        <div className="text-[2.5em] sideways:text-[1.25em] md:text-[2em]">
           <p
             data-testid="word-round-letter"
             className="slot-number grid size-[1.5em] place-items-center rounded-lg bg-gold font-display leading-none text-ink"

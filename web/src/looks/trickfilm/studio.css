@@ -150,14 +150,14 @@
   overflow-wrap: normal;
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   [data-look='animated'] .spectator-view .ceremony .ceremony-winner {
     font-size: clamp(2.5rem, 4vw, 5rem);
   }
 }
 
 /* A phone gives a long name of a game the size that leaves room for the number of the question. */
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-md)) or (height < 30rem) {
   [data-look='animated'] .own-studio .studio-wall-title {
     font-size: 1.125rem;
     letter-spacing: 0;
@@ -226,7 +226,7 @@
 
 /* The letters of Trickfilm are wider, so a long name like „Turmverteidigung“ needs a smaller size to
    stay in one line on the wall between the boards. */
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   [data-look='animated'] .standings-game {
     font-size: clamp(1.5rem, 2.6vw, 4rem);
     letter-spacing: 0;

@@ -70,14 +70,14 @@ jobs:
         run: npm run stage3d:test
 
   browser:
-    name: Browser tests (${{ matrix.part }} of 2)
+    name: Browser tests (${{ matrix.part }} of 3)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       # The other part still says what else has failed.
       fail-fast: false
       matrix:
-        part: [1, 2]
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -106,7 +106,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npm run stage3d
-          npm run e2e -- --shard=${{ matrix.part }}/2
+          npm run e2e -- --shard=${{ matrix.part }}/3
 
   compose:
     name: Compose stack

@@ -35,7 +35,7 @@ export default defineConfig({
       },
       {
         extends: true,
-        test: { name: 'browser test setup', environment: 'node', include: ['*.config.test.ts'] },
+        test: { name: 'browser test setup', environment: 'node', include: ['*.test.ts'] },
       },
     ],
   },

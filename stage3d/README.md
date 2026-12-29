@@ -66,6 +66,11 @@ drawing of the page lies on the wall without a gap on every screen.
      `detail.get("place")` on the board. Each change calls `show_view` again.
    - `GameBoard` itself draws the frame around the control that the keyboard is on.
 
+`games/skill/` has what the reaction and skill games share, and it fits others too: `SkillBoard` builds
+a board anew only when its scene changes (`scene_key`) and places parts as fractions of the wall,
+`Swarm` draws many equal solids in one draw call, `Confetti` flies or rains. The signs of the confetti
+bomb in `games/confetti_bomb/signs.json` are the ones of `BombGlyphSign.tsx`; a web test compares them.
+
 ## Adding a scene
 
 1. A class that extends `StageSet`, in a folder of its own, listed in `SCENES` of `main.gd`. The

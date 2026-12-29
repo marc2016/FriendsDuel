@@ -40,3 +40,14 @@ are played sitting; `stand` and `walk` get the figure up again.
   directly below the front edge of the seat, the figure sits behind it (towards -Z) and needs
   0.45 m of depth. For another seat height, move the node up or down by the difference.
 - One figure is one skinned mesh with at most three materials, plus the face.
+
+## Change the figures
+
+- The models and movements are Python scripts for Blender in `blender/`: `parts.py` (all parts),
+  `movements.py`, `skeleton.py`, `shapes.py`. `blender/build.py` writes `figures.glb`; its first
+  lines say how to run it. The same scripts always give the same file. Commit both.
+- Every surface names a colour role. `palette.json` has the colours; a role ending in `_shade` is
+  the darker tone of its colour. A new part or colour of `web/src/avatar/parts.ts` is needed here
+  too, `web/src/avatar/figures3d.test.ts` reminds of it.
+- `figures_test.gd` checks parts, movements and measures without a screen. In `stage3d/`:
+  `godot --headless --import`, then `godot --headless --script res://figures/figures_test.gd`.

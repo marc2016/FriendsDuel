@@ -1,6 +1,5 @@
 class_name Figure
 extends Node3D
-<<<<<<< HEAD
 ## A figure of the show: a player's avatar, the robot of a bot, or the host. See README.md.
 
 signal finished(movement: String)
@@ -18,8 +17,11 @@ const SEAT_HEIGHT := 0.45
 
 const FACES := {"wave": "happy", "cheer": "happy", "lift": "happy", "shocked": "shocked", "sad": "sad"}
 const GETS_UP: Array[String] = ["stand", "walk"]
-## Movements in which the arms hang beside the body and have to keep clear of it.
-const ARMS_DOWN: Array[String] = ["stand", "walk", "sit", "wave", "sad"]
+## Movements in which the left (x) and right (y) arm hang beside the body and keep clear of it.
+const ARMS_DOWN := {
+	"stand": Vector2.ONE, "walk": Vector2.ONE, "sit": Vector2.ONE, "sad": Vector2.ONE,
+	"wave": Vector2.RIGHT
+}
 ## What the builds change on the shared skeleton: how far shoulders and legs move out (metres)
 ## and how far hanging arms are held away from the body (degrees).
 const BUILDS := {
@@ -50,7 +52,7 @@ var _before := ""
 var _once_left := 0.0
 var _blink_in := randf_range(1.0, 5.0)
 var _blinking := false
-var _arms_out := 0.0
+var _arms_out := Vector2.ZERO
 var _arms_tween: Tween
 
 var _skeleton: Skeleton3D
@@ -67,32 +69,11 @@ static func of_avatar(avatar: Dictionary, team := "") -> Figure:
 	figure._assemble()
 	figure.dress(avatar, team)
 	figure.play("stand", 0.0)
-=======
-## Placeholder of the real figures (issue 424), with the same functions. Metres, origin between the
-## feet, looking towards +Z.
-
-const SKINS := {
-	"PORCELAIN": "ffe6d5", "LIGHT": "ffd9b8", "BEIGE": "f2c29a", "TAN": "d79a6a", "BROWN": "a8714a",
-	"DEEP": "6b4430", "SKY": "8ecbff", "MINT": "93e6c0", "LILAC": "c9a8ff", "GOLD": "ffd23f",
-}
-
-var mood := "idle"
-var _arms: Array[Node3D] = []
-var _movement := "stand"
-var _once_until := 0.0
-var _once := ""
-
-
-static func of_avatar(avatar: Dictionary, team: String) -> Figure:
-	var figure := Figure.new()
-	figure.dress(avatar, team)
->>>>>>> origin/423-add-a-3d-show-look-with-godot-starting-with-the-survey-board
 	return figure
 
 
 static func host() -> Figure:
 	var figure := Figure.new()
-<<<<<<< HEAD
 	figure._is_host = true
 	figure._assemble()
 	figure._body.mesh = FigureKit.host_mesh()
@@ -191,14 +172,14 @@ func _fit_skeleton(build: String) -> void:
 	_hold_arms_out(_arms_out)
 
 
-func _hold_arms_out(share: float) -> void:
+func _hold_arms_out(share: Vector2) -> void:
 	_arms_out = share
-	var angle := deg_to_rad(float(BUILDS[_build]["arms"])) * share
+	var angle := deg_to_rad(float(BUILDS[_build]["arms"]))
 	_skeleton.set_bone_pose_rotation(
-		_skeleton.find_bone("shoulder.L"), Quaternion(Vector3.BACK, angle)
+		_skeleton.find_bone("shoulder.L"), Quaternion(Vector3.BACK, angle * share.x)
 	)
 	_skeleton.set_bone_pose_rotation(
-		_skeleton.find_bone("shoulder.R"), Quaternion(Vector3.BACK, -angle)
+		_skeleton.find_bone("shoulder.R"), Quaternion(Vector3.BACK, -angle * share.y)
 	)
 
 
@@ -222,7 +203,7 @@ func _start(movement: String, blend: float) -> void:
 		if movement == "stand" or movement == "sit":
 			# A group of figures does not breathe in step.
 			_player.seek(randf() * _player.current_animation_length)
-	var arms_out := 1.0 if movement in ARMS_DOWN else 0.0
+	var arms_out: Vector2 = ARMS_DOWN.get(movement, Vector2.ZERO)
 	if _arms_tween:
 		_arms_tween.kill()
 	if blend > 0.0 and is_inside_tree():
@@ -258,55 +239,3 @@ func _show_microphone() -> void:
 func _show_face(face: String) -> void:
 	if _face:
 		_face.mesh = FigureKit.face_mesh(face, _build == "ROBOT")
-=======
-	figure._build(Color("ffd9b8"), Color("2a2a5a"), Look.GOLD)
-	return figure
-
-
-func dress(avatar: Dictionary, team: String) -> void:
-	for part in get_children():
-		part.queue_free()
-	_arms.clear()
-	var skin := Color(SKINS.get(avatar.get("skin", ""), "d79a6a"))
-	if avatar.get("build") == "ROBOT":
-		skin = Color("a9b6c9")
-	_build(skin, Look.PANEL, Look.TEAM.get(team, Look.GOLD))
-
-
-func play(movement: String, _blend := 0.25) -> void:
-	_movement = movement
-
-
-func play_once(movement: String) -> void:
-	_once = movement
-	_once_until = Time.get_ticks_msec() / 1000.0 + 1.6
-
-
-func _build(skin: Color, top: Color, scarf: Color) -> void:
-	var trousers := Look.matte(Look.INK)
-	for side in [-1, 1]:
-		add_child(Shapes.node(Shapes.rod(0.09, 0.08, 0.5), trousers, Vector3(side * 0.12, 0.25, 0)))
-		var arm := Node3D.new()
-		arm.position = Vector3(side * 0.27, 1.0, 0)
-		arm.add_child(Shapes.node(Shapes.rod(0.07, 0.06, 0.45), Look.matte(top), Vector3(0, -0.2, 0)))
-		arm.add_child(Shapes.node(Shapes.ball(0.08), Look.matte(skin), Vector3(0, -0.45, 0)))
-		add_child(arm)
-		_arms.append(arm)
-	add_child(Shapes.node(Shapes.rod(0.2, 0.24, 0.6), Look.matte(top), Vector3(0, 0.78, 0)))
-	add_child(Shapes.node(Shapes.rod(0.17, 0.2, 0.1), Look.matte(scarf), Vector3(0, 1.1, 0)))
-	add_child(Shapes.node(Shapes.ball(0.27), Look.matte(skin), Vector3(0, 1.36, 0)))
-	for side in [-1, 1]:
-		add_child(Shapes.node(Shapes.ball(0.035), Look.matte(Look.INK), Vector3(side * 0.1, 1.4, 0.25)))
-
-
-func _process(_delta: float) -> void:
-	var now := Time.get_ticks_msec() / 1000.0
-	var movement := _once if now < _once_until else _movement
-	var raised := 0.0
-	if movement in ["cheer", "wave", "shocked", "lift"]:
-		raised = 2.6 + sin(now * 12.0) * 0.25
-	for i in _arms.size():
-		var side := -1 if i == 0 else 1
-		var up := raised if movement != "wave" or i == 1 else 0.0
-		_arms[i].rotation.z = side * (0.12 + up)
->>>>>>> origin/423-add-a-3d-show-look-with-godot-starting-with-the-survey-board

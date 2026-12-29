@@ -4,7 +4,7 @@
 
 Pixel-Schlangen ist ein kurzes Minispiel als Rundentyp, in dem alle Spieler in Echtzeit je eine Pixel-Schlange durch eine gemeinsame große Arena steuern, Münzen fressen und wachsen; das Team mit den längeren Schlangen bekommt die Punkte. Die Spec legt Einstellungen, Arena, Start, Steuerung, den Ablauf eines Takts, Zusammenstöße, Ende und Wertung sowie die Sichten in beiden Spielmodi fest.
 
-Begriffe in dieser Spec: Die **Arena** ist eine rechteckige Fläche mit einer **Wand** ringsum; Längen stehen in **Einheiten**, eine Schlange ist 12 Einheiten breit. Eine **Schlange** besteht aus dem **Kopf** und dem Weg, den er zuletzt gefahren ist, dem **Körper**; ihre **Länge** ist die Zahl, die zählt, je Länge ist der Körper rund 16 Einheiten lang. Ein **Takt** bewegt alle Schlangen ein kleines Stück; es gibt 20 Takte je Sekunde Spielzeit. Ein **Zusammenstoß** ist ein Takt, in dem der Kopf einer Schlange auf die Wand, einen anderen Körper oder einen anderen Kopf trifft. Als Beispiel dienen Team Rot mit Anna und Ben und Team Blau mit Carla und Dirk, in dieser Reihenfolge der Runde.
+Begriffe in dieser Spec: Die **Arena** ist eine rechteckige Fläche mit einer **Wand** ringsum; Längen stehen in **Einheiten**, eine Schlange ist 12 Einheiten breit. Eine **Schlange** besteht aus dem **Kopf** und dem Weg, den er zuletzt gefahren ist, dem **Körper**; ihre **Länge** ist die Zahl, die zählt, je Länge ist der Körper rund 16 Einheiten lang. Ein **Takt** bewegt alle Schlangen ein kleines Stück; es gibt 20 Takte je Sekunde Spielzeit. Ein **Zusammenstoß** ist ein Takt, in dem der Kopf einer Schlange auf die Wand oder auf Körper oder Kopf einer gegnerischen Schlange trifft. Als Beispiel dienen Team Rot mit Anna und Ben und Team Blau mit Carla und Dirk, in dieser Reihenfolge der Runde.
 
 ## ADDED Requirements
 
@@ -131,7 +131,7 @@ In der Arena SHALL immer so viele Münzen liegen: 2 je Spieler der Runde und 4 w
 - **THEN** liegen 12 Münzen in der Arena
 
 ### Requirement: Zusammenstoß
-Ein Kopf SHALL einen Zusammenstoß haben, wenn er die Wand berührt oder wenn der Körper oder Kopf einer anderen Schlange näher als 9 Einheiten vor ihm liegt. Wer nur von der Seite getroffen wird, SHALL keinen haben. Den eigenen Körper SHALL eine Schlange überqueren dürfen.
+Ein Kopf SHALL einen Zusammenstoß haben, wenn er die Wand berührt oder wenn der Körper oder Kopf einer Schlange des anderen Teams näher als 9 Einheiten vor ihm liegt. Wer nur von der Seite getroffen wird, SHALL keinen haben. Den eigenen Körper und die Schlangen des eigenen Teams SHALL eine Schlange überqueren dürfen.
 
 #### Scenario: Gegen die Wand
 - **GIVEN** Annas Schlange hat Länge 9 und fährt auf die Wand zu
@@ -148,6 +148,11 @@ Ein Kopf SHALL einen Zusammenstoß haben, wenn er die Wand berührt oder wenn de
 - **GIVEN** Bens und Carlas Köpfe fahren aufeinander zu
 - **WHEN** sie sich berühren
 - **THEN** haben beide einen Zusammenstoß
+
+#### Scenario: Durch das eigene Team
+- **GIVEN** Anna und Ben sind beide in Team Rot
+- **WHEN** Annas Kopf auf Bens Körper oder Bens Kopf trifft
+- **THEN** fahren beide unverändert weiter
 
 #### Scenario: Über den eigenen Körper
 - **GIVEN** Annas Schlange ist lang und fährt im Kreis
@@ -276,7 +281,7 @@ Eine Zuschaueransicht SHALL die ganze Arena so groß wie möglich zeigen, mit al
 - **THEN** zeigt sie die ganze Arena und alle 12 Spieler mit ihrer Länge ohne Scrollen
 
 ### Requirement: Anhalten und später Beitritt
-Im angehaltenen Spiel SHALL kein Takt laufen, keine Richtung angenommen werden und weder Countdown, Spielzeit noch Wartezeit vergehen. Wer während der Runde dazukommt, SHALL ab der nächsten Runde mitspielen und keine Schlange bekommen.
+Im angehaltenen Spiel SHALL kein Takt laufen, keine Richtung angenommen werden und weder Countdown, Spielzeit noch Wartezeit vergehen. Wer beim Start der Runde nicht verbunden war und während Countdown oder Spielzeit zurückkommt, oder wer in dieser Zeit neu beitritt, SHALL sofort eine Schlange der Länge 3 in einer eigenen Farbe bekommen, an dem freiesten der 12 Plätze auf dem Startoval, und mitspielen. Nach dem Abpfiff SHALL niemand mehr dazukommen.
 
 #### Scenario: Anhalten
 - **GIVEN** die Spielzeit hat noch 50 Sekunden
@@ -286,8 +291,13 @@ Im angehaltenen Spiel SHALL kein Takt laufen, keine Richtung angenommen werden u
 #### Scenario: Später Beitritt
 - **GIVEN** eine Runde Pixel-Schlangen läuft
 - **WHEN** Fritz Team Rot beitritt
-- **THEN** hat Fritz in dieser Runde keine Schlange und kann nicht steuern
-- **BUT** in der nächsten Runde spielt er mit
+- **THEN** fährt seine Schlange mit Länge 3 los, und Fritz kann sie steuern
+- **AND** seine Länge zählt beim Abpfiff für Team Rot
+
+#### Scenario: Handy beim Start gesperrt
+- **GIVEN** Annas Handy war gesperrt, als die Runde begann
+- **WHEN** Anna es während der Spielzeit entsperrt und es wieder verbunden ist
+- **THEN** sieht sie den Joystick und die Arena um ihre eigene Schlange
 
 ### Requirement: Verbindungsverlust und Entfernen
 Wer die Verbindung verliert, SHALL weiter teilnehmen; seine Schlange SHALL in ihrer Richtung weiterfahren und seine Länge zählen. Wird ein Spieler entfernt, SHALL seine Schlange sofort aus der Arena verschwinden und bei der Wertung nicht zählen. Hat ein Team keinen Spieler mehr, SHALL die Runde bis zum Ende der Spieldauer weiterlaufen.

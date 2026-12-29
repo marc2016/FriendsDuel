@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import de.friendsduel.account.Accounts;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.siteadmin.SiteAdmin;
+import de.friendsduel.siteadmin.SiteAdminKeys;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
@@ -23,7 +24,9 @@ class SiteAdminsTest {
   @Test
   void withoutASignedInSiteAdminAChangeOfARoomTakesNoOverview() {
     RoomRegistry rooms = mock(RoomRegistry.class);
-    try (var siteAdmins = new SiteAdmins(rooms, mock(Participants.class), mock(Accounts.class))) {
+    try (var siteAdmins =
+        new SiteAdmins(
+            rooms, mock(Participants.class), mock(Accounts.class), mock(SiteAdminKeys.class))) {
       siteAdmins.roomsChanged();
 
       verify(rooms, after(300).never()).all();
@@ -33,8 +36,12 @@ class SiteAdminsTest {
   @Test
   void aChangeOfARoomWhileTheServerShutsDownDoesNotFail() {
     var siteAdmins =
-        new SiteAdmins(mock(RoomRegistry.class), mock(Participants.class), mock(Accounts.class));
-    siteAdmins.admit(mock(WebSocketSession.class), SiteAdmin.WITH_SECRET);
+        new SiteAdmins(
+            mock(RoomRegistry.class),
+            mock(Participants.class),
+            mock(Accounts.class),
+            mock(SiteAdminKeys.class));
+    siteAdmins.signIn(mock(WebSocketSession.class), SiteAdmin.WITH_SECRET);
     siteAdmins.close();
 
     assertThatCode(siteAdmins::roomsChanged).doesNotThrowAnyException();
@@ -44,8 +51,10 @@ class SiteAdminsTest {
   void anOverviewThatCannotBeSentIsLogged(CapturedOutput output) {
     RoomRegistry rooms = mock(RoomRegistry.class);
     when(rooms.all()).thenThrow(new IllegalStateException("rooms could not be read"));
-    try (var siteAdmins = new SiteAdmins(rooms, mock(Participants.class), mock(Accounts.class))) {
-      siteAdmins.admit(mock(WebSocketSession.class), SiteAdmin.WITH_SECRET);
+    try (var siteAdmins =
+        new SiteAdmins(
+            rooms, mock(Participants.class), mock(Accounts.class), mock(SiteAdminKeys.class))) {
+      siteAdmins.signIn(mock(WebSocketSession.class), SiteAdmin.WITH_SECRET);
 
       await()
           .atMost(5, SECONDS)

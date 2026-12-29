@@ -19,7 +19,7 @@ public enum Team {
     return displayName;
   }
 
-  static <T> Map<Team, T> perTeam(Function<Team, T> valueOfTeam) {
+  public static <T> Map<Team, T> perTeam(Function<Team, T> valueOfTeam) {
     return Arrays.stream(values())
         .collect(Collectors.toUnmodifiableMap(Function.identity(), valueOfTeam));
   }

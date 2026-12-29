@@ -7,6 +7,18 @@ import { LookContext } from '@/looks/lookContext'
 import { WAY_BACK_MILLIS } from '@/looks/studioBreak/breakTimeline'
 import { RedCarpetIntro } from './RedCarpetIntro'
 
+// Godot needs a real browser; here only what the page hands over counts.
+const stage3d = vi.hoisted(() => ({ draws: false, backdrop: vi.fn() }))
+vi.mock('@/looks/stage3d/stage3dContext', () => ({
+  useStage3dScene: (scene: string) => stage3d.draws && scene === 'arrival',
+}))
+vi.mock('@/looks/stage3d/Stage3dBackdrop', () => ({
+  Stage3dBackdrop: (props: object) => {
+    stage3d.backdrop(props)
+    return <div data-testid="arrival-3d" />
+  },
+}))
+
 const START = 1_000_000
 
 function Intro({
@@ -91,6 +103,51 @@ describe('the red carpet intro', () => {
     )
 
     expect(screen.queryByTestId('red-carpet-intro')).not.toBeInTheDocument()
+  })
+
+  describe('drawn by Godot', () => {
+    beforeEach(() => {
+      stage3d.draws = true
+      stage3d.backdrop.mockClear()
+    })
+    afterEach(() => {
+      stage3d.draws = false
+    })
+
+    it('hands over the start and the guests, and writes who arrives over the picture', () => {
+      at(3_000 + 4_000 + 1_000)
+      render(<Intro pause={introPause} teams={teams} serverClockOffset={0} />)
+
+      expect(screen.getByTestId('arrival-3d')).toBeInTheDocument()
+      expect(screen.queryByTestId('red-carpet-scene')).not.toBeInTheDocument()
+      expect(screen.getByTestId('lower-third')).toHaveTextContent('Ben')
+      expect(screen.getByRole('status')).toHaveTextContent('Ben aus Team Blau')
+      const { props } = stage3d.backdrop.mock.lastCall![0]
+      expect(props.since).toBe(START)
+      expect(props.arrivals.map(({ nickname }: { nickname: string }) => nickname)).toEqual([
+        'Anna',
+        'Ben',
+      ])
+    })
+
+    it('hands over the same object while the time goes on, so that Godot hears nothing new', () => {
+      at(1_000)
+      render(<Intro pause={introPause} teams={teams} serverClockOffset={0} />)
+      act(() => vi.advanceTimersByTime(400))
+
+      const handed = stage3d.backdrop.mock.calls.map(([{ props }]) => props)
+      expect(handed.length).toBeGreaterThan(1)
+      expect(new Set(handed).size).toBe(1)
+    })
+
+    it('can be skipped as in every look', () => {
+      at(1_000)
+      const onSkip = vi.fn()
+      render(<Intro pause={introPause} teams={teams} serverClockOffset={0} onSkip={onSkip} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Intro überspringen' }))
+
+      expect(onSkip).toHaveBeenCalledOnce()
+    })
   })
 
   it('opens with the title of the evening', () => {

@@ -2,10 +2,9 @@ package de.friendsduel.account;
 
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.signin.KeyHash;
-import java.security.SecureRandom;
+import de.friendsduel.signin.RandomKey;
 import java.time.Clock;
 import java.time.Duration;
-import java.util.Base64;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -20,14 +19,11 @@ import org.springframework.web.socket.WebSocketSession;
 @Component
 public class AccountSessions {
 
-  private static final int SIGN_IN_KEY_BYTES = 32;
-
   /** Who does not come back for this long has to sign in again; each return starts it anew. */
-  private static final Duration KEPT_SIGNED_IN = Duration.ofDays(90);
+  private static final Duration KEPT_SIGNED_IN = Duration.ofDays(365);
 
   private final AccountStore store;
   private final Clock clock;
-  private final SecureRandom random = new SecureRandom();
   private final Map<WebSocketSession, String> signInKeyHashes = new HashMap<>();
 
   AccountSessions(AccountStore store, Clock clock) {
@@ -39,7 +35,7 @@ public class AccountSessions {
 
   public synchronized SignInGranted signIn(WebSocketSession connection, Account account) {
     Set<WebSocketSession> signedOutElsewhere = signOut(connection);
-    String signInKey = newSignInKey();
+    String signInKey = RandomKey.next();
     String hash = KeyHash.of(signInKey);
     store.deleteExpiredSignInKeys(clock.instant());
     store.addSignInKey(hash, account.id(), clock.instant().plus(KEPT_SIGNED_IN));
@@ -110,11 +106,5 @@ public class AccountSessions {
 
   public synchronized void forget(WebSocketSession connection) {
     signInKeyHashes.remove(connection);
-  }
-
-  private String newSignInKey() {
-    var bytes = new byte[SIGN_IN_KEY_BYTES];
-    random.nextBytes(bytes);
-    return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
   }
 }

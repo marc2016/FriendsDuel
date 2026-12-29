@@ -5,6 +5,9 @@ import { pixelFigure, type DrawnLayer } from '@/avatar/pixel/pixelFigure'
 import { announcedIn } from '@/components/AnnouncementCard'
 import type { RoomView, Team } from '@/generated/messages'
 import { useLook } from '@/looks/lookContext'
+import { Stage3dBackdrop } from '@/looks/stage3d/Stage3dBackdrop'
+import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
+import { sceneOf } from '@/looks/stage3d/stageState'
 import { SoftStudioBackdrop } from '@/looks/softStudio/SoftStudioBackdrop'
 import { prefersStillness } from '@/looks/studioRoom/stillness'
 import {
@@ -80,12 +83,29 @@ export function StudioBackdrop({
   room,
   calm = false,
   shot = shotOf(room),
+  standings = false,
+  serverClockOffset,
 }: {
   room: RoomView
   calm?: boolean
   shot?: Shot
+  /** The page shows the points of both teams, right after a game. */
+  standings?: boolean
+  serverClockOffset?: number
 }) {
-  return useLook() === 'animated' ? (
+  const look = useLook()
+  const scene = sceneOf(room, shot, standings)
+  if (useStage3dScene(scene)) {
+    return (
+      <Stage3dBackdrop
+        scene={scene}
+        room={room}
+        standings={standings}
+        serverClockOffset={serverClockOffset}
+      />
+    )
+  }
+  return look === 'animated' ? (
     <SoftStudioBackdrop room={room} shot={shot} />
   ) : (
     <PixelStudioBackdrop room={room} calm={calm} shot={shot} />

@@ -33,7 +33,12 @@ export function CloseTeams({ room, finished, spotlit, notes }: CloseTeamsProps) 
       {room.teams.map((team) => {
         const score = scores.find((each) => each.team === team.id)
         return (
-          <div key={team.id} data-team={team.id} className="own-studio-side">
+          <div
+            key={team.id}
+            data-team={team.id}
+            data-stage-part={team.id}
+            className="own-studio-side"
+          >
             {score && <ScoreSign score={score} />}
             <TeamPodium
               team={team}

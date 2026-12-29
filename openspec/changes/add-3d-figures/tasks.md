@@ -5,4 +5,4 @@
 - [x] 3 Bewegungen im Stehen und Sitzen, Gehen und Rennen ohne rutschende Füße.
 - [x] 4 `Figure` und `FigureKit` setzen eine gespeicherte Figur zusammen. Prüfbar: `stage3d/figures/figures_test.gd`.
 - [x] 5 Abgleich mit dem Baukasten im Web. Prüfbar: `web/src/avatar/figures3d.test.ts`.
-- [ ] 6 Im Gerüst der 3D-Show (#423): Prüfung in CI, Eintrag in `stage3d/ASSETS.md`.
+- [x] 6 Im Gerüst der 3D-Show (#423): `figures_test.gd` läuft mit den Tests der 3D-Show, Vermerk in `stage3d/ASSETS.md`.

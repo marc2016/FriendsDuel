@@ -826,8 +826,6 @@ async function expectTeamPlatesUnderTheFigures(
 test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause at the desks below the next game', async ({
   browser,
 }) => {
-  // Several devices play, so a slow runner needs more than the usual 30 seconds.
-  test.setTimeout(60_000)
   // The standings between the two games add six seconds to the evening.
   test.slow()
   const anna = await phone(browser)

@@ -108,6 +108,7 @@ export function HideAndSeekPhoneView({ content, allowedActions, act, problem }: 
 function Line({ children, strong }: { children: React.ReactNode; strong?: boolean }) {
   return (
     <p
+      data-stage-text
       aria-live="polite"
       className={cn('text-center', strong && 'font-display text-2xl text-gold')}
     >

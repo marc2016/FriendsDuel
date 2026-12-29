@@ -28,12 +28,13 @@ func _init(field: Vector2) -> void:
 
 ## Day, or a night in which the dark is so bright. The lights have their own colour and, as alpha,
 ## their brightness.
-func shine(space: FieldSpace, night: float, camera_light: Color, torch_light: Color) -> void:
+func shine(space: FieldSpace, night: float, camera_light: Color, camera_tint: float, torch_light: Color) -> void:
 	var surface := FieldMesh.surface()
 	surface.set_shader_parameter("field_light", get_texture())
 	surface.set_shader_parameter("field_size", Vector3(_field.x, _field.y, space.ground))
 	surface.set_shader_parameter("field_night", night)
 	surface.set_shader_parameter("field_camera_light", camera_light)
+	surface.set_shader_parameter("field_camera_tint", camera_tint)
 	surface.set_shader_parameter("field_torch_light", torch_light)
 
 

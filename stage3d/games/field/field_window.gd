@@ -4,6 +4,8 @@ extends Node3D
 
 const FAR := 6000.0
 const RIM := 0.05
+## What a map shows stands on this layer, see FieldBoard.on_the_map.
+const MAP_LAYER := 2
 
 var viewport := SubViewport.new()
 var _camera := Camera3D.new()
@@ -11,6 +13,8 @@ var _glass := MeshInstance3D.new()
 var _rim := MeshInstance3D.new()
 var _space: FieldSpace
 var _size := Vector2.ZERO
+var _middle := Vector2.ZERO
+var _high := 1.0
 
 
 func _init(world: World3D, space: FieldSpace) -> void:
@@ -23,6 +27,7 @@ func _init(world: World3D, space: FieldSpace) -> void:
 	_camera.near = 1.0
 	_camera.far = FAR
 	_camera.basis = space.facing()
+	_camera.cull_mask = 1
 	viewport.add_child(_camera)
 	_camera.make_current()
 	add_child(_rim)
@@ -40,6 +45,7 @@ func fit(place: Rect2, pixels: Vector2, depth: float) -> void:
 	var points := Vector2i(maxi(2, roundi(pixels.x)), maxi(2, roundi(pixels.y)))
 	if viewport.size != points:
 		viewport.size = points
+		redraw()
 	if place.size.is_equal_approx(_size):
 		return
 	_size = place.size
@@ -52,5 +58,26 @@ func fit(place: Rect2, pixels: Vector2, depth: float) -> void:
 
 ## The middle of what is seen and how much of the field from top to bottom.
 func look(x: float, y: float, high: float) -> void:
+	if Vector2(x, y).is_equal_approx(_middle) and is_equal_approx(high, _high):
+		return
+	_middle = Vector2(x, y)
+	_high = high
 	_camera.size = high
 	_camera.position = _space.at(x, y) + _camera.basis.z * FAR / 2.0
+	redraw()
+
+
+## Shows only what is on the map, and draws it only when it changes: a map stands still.
+func become_map() -> void:
+	_camera.cull_mask = MAP_LAYER
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func redraw() -> void:
+	if _camera.cull_mask == MAP_LAYER:
+		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Where a place of the field is seen, in metres from the middle of the window.
+func seen_at(x: float, y: float) -> Vector2:
+	return Vector2(x - _middle.x, _middle.y - y) * _size.y / _high

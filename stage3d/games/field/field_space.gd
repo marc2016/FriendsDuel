@@ -18,6 +18,8 @@ func _init(degrees: float) -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-52.0, -28.0, 0.0)
 	sun.light_energy = 0.9
+	# A camera sees only the light on its own layers, and the map has a layer of its own.
+	sun.layers = 1 | FieldWindow.MAP_LAYER
 	add_child(sun)
 
 

@@ -6,8 +6,10 @@ import { cn } from '@/lib/utils'
 import { loadWorldGame } from './loadWorldGame'
 import type { Arrow, WorldPicture, WorldWindow } from './world/WorldGame'
 import type { Watch } from './world/Watch'
+import { startWorld as startWorld3d } from './world/world3d'
 import type { Point } from '@/rounds/moving/worldMap'
 import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
 
 const ARROW_MILLIS = 2000
 const STILL = () => ({ x: 0, y: 0 })
@@ -29,6 +31,7 @@ export function WorldWindows({
   className,
 }: WorldWindowsProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('hideAndSeek')
   const place = useRef<HTMLDivElement>(null)
   const picture = useRef<WorldPicture | null>(null)
   const players = useContext(RoomPlayersContext)
@@ -53,7 +56,7 @@ export function WorldWindows({
 
   useEffect(() => {
     let left = false
-    void loadWorldGame().then(
+    void (in3d ? Promise.resolve({ startWorld: startWorld3d }) : loadWorldGame()).then(
       ({ startWorld }) => {
         if (!left && place.current) {
           picture.current = startWorld(
@@ -73,7 +76,7 @@ export function WorldWindows({
       picture.current?.stop()
       picture.current = null
     }
-  }, [look, watch, direction])
+  }, [look, in3d, watch, direction])
 
   useEffect(() => {
     if (giggled?.moment.type !== 'roundEffect' || heard.current === giggled.id) {

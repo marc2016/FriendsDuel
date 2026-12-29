@@ -4,6 +4,7 @@ class_name FieldMesh
 ## White solids for instances that bring their own colour.
 static var _round: Mesh
 static var _surface: ShaderMaterial
+static var _by_day: ShaderMaterial
 
 var _points := PackedVector3Array()
 var _normals := PackedVector3Array()
@@ -27,6 +28,14 @@ static func surface() -> ShaderMaterial:
 		_surface = ShaderMaterial.new()
 		_surface.shader = preload("res://games/field/field_surface.gdshader")
 	return _surface
+
+
+## The same without any night, for maps.
+static func surface_by_day() -> ShaderMaterial:
+	if not _by_day:
+		_by_day = ShaderMaterial.new()
+		_by_day.shader = surface().shader
+	return _by_day
 
 
 func add(mesh: Mesh, place: Transform3D, colour: Color) -> FieldMesh:

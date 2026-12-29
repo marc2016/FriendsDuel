@@ -25,10 +25,12 @@ export type FieldPicture = { windows: FieldWindow[] } & Record<string, unknown>
 type Size = { width: number; height: number }
 
 type Field = {
-  element: HTMLElement
+  element: Element
   game: string
   /** Where several elements show the same field, such as a map in the corner. */
   part?: string
+  /** For what need not move evenly, such as the dots on a map; otherwise with every picture. */
+  everyMillis?: number
   /** What seldom changes, such as the walls. Godot gets it once, and again when it is another. */
   scenery: () => object
   /** What is seen now, in an element of this size in CSS pixels. */
@@ -44,7 +46,14 @@ export function useFieldIn3d(game: string) {
 }
 
 /** Sends the field for every picture on the screen until it is stopped. */
-export function startField3d({ element, game, part = 'main', scenery, picture }: Field) {
+export function startField3d({
+  element,
+  game,
+  part = 'main',
+  everyMillis = 0,
+  scenery,
+  picture,
+}: Field) {
   let known: object | undefined
   let last = performance.now()
   let next = 0
@@ -56,6 +65,7 @@ export function startField3d({ element, game, part = 'main', scenery, picture }:
     next = requestAnimationFrame(show)
     const now = performance.now()
     const millis = now - last
+    if (millis < everyMillis) return
     last = now
     const canvas = canvasBox()
     const box = element.getBoundingClientRect()
@@ -116,6 +126,26 @@ export function insideOf(wanted: number, seen: number, from: number, all: number
   return seen >= all
     ? from + all / 2
     : Math.min(from + all - seen / 2, Math.max(from + seen / 2, wanted))
+}
+
+const RAYS = 24
+
+/** The places that the rays of a light reach, as x, y, x, y, for a light of FieldLight in Godot. */
+export function rimOf(
+  { x, y, angle, halfAngle }: { x: number; y: number; angle: number; halfAngle: number },
+  farAt: (angle: number) => number,
+  more: number[] = [],
+) {
+  const angles = Array.from(
+    { length: RAYS + 1 },
+    (_, ray) => angle + (ray / RAYS) * 2 * halfAngle - halfAngle,
+  )
+  return [...angles, ...more]
+    .sort((one, other) => one - other)
+    .flatMap((ray) => {
+      const far = farAt(ray)
+      return [tenth(x + Math.cos(ray) * far), tenth(y + Math.sin(ray) * far)]
+    })
 }
 
 const TURN = 2 * Math.PI

@@ -122,9 +122,7 @@ export function startFight(parent: HTMLElement, watch: FightWatch): FightGame {
       const { left, top, scale } = wholePicture({ width, height })
       const balloon = watch.balloon()
       return {
-        windows: [
-          { seen: [left + width / scale / 2, top + height / scale / 2, height / scale] },
-        ],
+        windows: [{ seen: [left + width / scale / 2, top + height / scale / 2, height / scale] }],
         pixel: 1 / scale,
         throwers: watch.allThrowers().map(thrownBy),
         walls: watch.walls().map(({ x, z, left: stands }) => ({

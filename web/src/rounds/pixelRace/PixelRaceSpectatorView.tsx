@@ -18,7 +18,9 @@ export function PixelRaceSpectatorView({ content, signalAt }: SpectatorViewProps
   return (
     <div className="flex h-full w-full flex-col gap-[1cqmin] p-[1.5cqmin]">
       <div className="flex items-baseline justify-between gap-[2cqmin] text-round-line">
-        <p data-stage-text className="shrink-0">{racing ? lapsLeftText(lap, view.laps) : lapsText(view.laps)}</p>
+        <p data-stage-text className="shrink-0">
+          {racing ? lapsLeftText(lap, view.laps) : lapsText(view.laps)}
+        </p>
         <h2
           data-stage-text
           aria-live={racing ? 'off' : 'polite'}
@@ -26,7 +28,9 @@ export function PixelRaceSpectatorView({ content, signalAt }: SpectatorViewProps
         >
           {headline}
         </h2>
-        <p data-stage-text className="shrink-0">{TRACK_NAMES[view.track]}</p>
+        <p data-stage-text className="shrink-0">
+          {TRACK_NAMES[view.track]}
+        </p>
       </div>
       {view.phase === 'ready' || racing ? (
         <RaceField

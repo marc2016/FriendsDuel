@@ -17,7 +17,11 @@ export function MuseumNightSpectatorView({ content }: SpectatorViewProps) {
 
   return (
     <div className="flex h-full w-full flex-col gap-[1cqmin] p-[1.5cqmin]">
-      <h2 aria-live="polite" className="text-center font-display text-round-answer text-gold">
+      <h2
+        data-stage-text
+        aria-live="polite"
+        className="text-center font-display text-round-answer text-gold"
+      >
         {view.phase === 'ready' && `${sneakers} schleicht · ${watchers} passt auf`}
         {view.phase === 'playing' && (news ?? outText(view.out, view.places.length))}
         {over && outText(view.out, view.places.length)}

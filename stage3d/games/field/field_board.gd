@@ -153,7 +153,8 @@ func _show_windows(part: String, wanted: Array) -> void:
 		var window := FieldWindow.new(_world, space)
 		add_child(window)
 		known.append(window)
-		window_opened(part, window)
+		if part == "map":
+			window.become_map()
 	windows[part] = known
 	var jolt := Vector2.ZERO if time > _shaken_until else Vector2.from_angle(randf() * TAU) * _strength
 	var canvas := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1920, 1080)
@@ -165,9 +166,35 @@ func _show_windows(part: String, wanted: Array) -> void:
 		known[i].look(seen[0] + jolt.x, seen[1] + jolt.y, seen[2])
 
 
-## For windows that show less or more than the others, such as a map.
-func window_opened(_part: String, _window: FieldWindow) -> void:
-	pass
+## Puts something that stands still on the field and on its map, where it is always day.
+func on_the_map(node: MeshInstance3D) -> void:
+	space.add_child(node)
+	var copy := MeshInstance3D.new()
+	copy.mesh = node.mesh
+	copy.material_override = FieldMesh.surface_by_day()
+	copy.layers = FieldWindow.MAP_LAYER
+	space.add_child(copy)
+
+
+## Shows dots on the part "map": each has a place `x`, `y`, a `colour` and a `size` in pixels of the
+## field; an `edge` is the colour around it.
+func draw_dots(dots: Array) -> void:
+	var map: FieldWindow = windows.map[0]
+	var swarm_of_dots: FieldSwarm = map.get_node_or_null("Dots")
+	if not swarm_of_dots:
+		swarm_of_dots = FieldSwarm.of(FieldMesh.round_mesh())
+		swarm_of_dots.name = "Dots"
+		swarm_of_dots.material_override = FieldMesh.surface_by_day()
+		map.add_child(swarm_of_dots)
+	swarm_of_dots.begin()
+	for i in dots.size():
+		var dot: Dictionary = dots[i]
+		var at := map.seen_at(dot.x, dot.y)
+		var radius := map.seen_at(dot.x + dot.size / 2.0, dot.y).x - at.x
+		var flat := func(size: float) -> Basis: return Basis.from_scale(Vector3(size, size, 0.004))
+		swarm_of_dots.put(Transform3D(flat.call(radius * 1.35), Vector3(at.x, at.y, 0.004 + i * 0.0004)), Color(Color(dot.edge), 0.0))
+		swarm_of_dots.put(Transform3D(flat.call(radius), Vector3(at.x, at.y, 0.009 + i * 0.0004)), Color(Color(dot.colour), 0.0))
+	swarm_of_dots.done()
 
 
 ## Shakes what the windows show by up to so many pixels of the field. Reduced motion keeps it still.

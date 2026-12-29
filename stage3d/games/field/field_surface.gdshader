@@ -11,6 +11,8 @@ uniform vec3 field_size = vec3(1.0);
 // How bright the dark is, 1 by day.
 uniform float field_night = 1.0;
 uniform vec4 field_camera_light;
+// How much of the colour of a camera lies over what it sees.
+uniform float field_camera_tint = 0.16;
 uniform vec4 field_torch_light;
 
 varying vec2 foot;
@@ -28,7 +30,7 @@ void fragment() {
 		vec2 lit = smoothstep(vec2(0.25), vec2(0.6), texture(field_light, foot).rg);
 		float bright = max(field_night, max(lit.r * field_camera_light.a, lit.g * field_torch_light.a));
 		colour *= mix(vec3(0.75, 0.75, 1.3), vec3(1.0), bright) * bright;
-		colour = mix(colour, field_camera_light.rgb, lit.r * (1.0 - lit.g) * 0.16);
+		colour = mix(colour, field_camera_light.rgb, lit.r * (1.0 - lit.g) * field_camera_tint);
 		colour = mix(colour, colour * field_torch_light.rgb, lit.g);
 	}
 	ALBEDO = colour * (1.0 - shine);

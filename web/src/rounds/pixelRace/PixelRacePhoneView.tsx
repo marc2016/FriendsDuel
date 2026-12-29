@@ -43,7 +43,11 @@ export function PixelRacePhoneView({
   if (view.phase === 'result' || view.phase === 'over') {
     return (
       <div className="flex flex-col gap-2">
-        <p aria-live="polite" data-stage-text className="text-center font-display text-2xl text-gold">
+        <p
+          aria-live="polite"
+          data-stage-text
+          className="text-center font-display text-2xl text-gold"
+        >
           {headline}
         </p>
         <RaceResults view={view} />
@@ -55,7 +59,9 @@ export function PixelRacePhoneView({
       {racing && drives ? (
         <OwnRace watch={watch} laps={view.laps} />
       ) : (
-        <p data-stage-text className="text-center font-display text-2xl text-gold">{headline}</p>
+        <p data-stage-text className="text-center font-display text-2xl text-gold">
+          {headline}
+        </p>
       )}
       <div className="studio-field" style={{ aspectRatio: ratio, ...fieldSize(ratio, 5) }}>
         <RaceField
@@ -98,7 +104,9 @@ function OwnRace({ watch, laps }: { watch: RaceWatch; laps: number }) {
   }
   return (
     <p className="flex justify-between gap-3 font-display text-2xl">
-      <span data-stage-text className="text-gold">Platz {place}</span>
+      <span data-stage-text className="text-gold">
+        Platz {place}
+      </span>
       <span data-stage-text className={backwards ? 'text-team-red' : undefined}>
         {backwards
           ? 'Falsche Richtung!'

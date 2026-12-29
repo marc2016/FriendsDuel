@@ -28,7 +28,9 @@ export function RaceResults({ view, large }: { view: PixelRaceView; large?: bool
           const driver = view.drivers.find((each) => each.number === number)!
           return (
             <li key={number} className="flex min-w-0 items-baseline gap-2">
-              <span data-stage-text className="w-[2em] shrink-0 font-display text-gold">{place}.</span>
+              <span data-stage-text className="w-[2em] shrink-0 font-display text-gold">
+                {place}.
+              </span>
               <span
                 data-stage-text
                 className={cn(
@@ -38,8 +40,14 @@ export function RaceResults({ view, large }: { view: PixelRaceView; large?: bool
               >
                 {driver.nickname}
               </span>
-              {!finished && <span data-stage-text className="shrink-0 text-muted-foreground">unterwegs</span>}
-              <span data-stage-text className="shrink-0 font-display">{places.length - place + 1}</span>
+              {!finished && (
+                <span data-stage-text className="shrink-0 text-muted-foreground">
+                  unterwegs
+                </span>
+              )}
+              <span data-stage-text className="shrink-0 font-display">
+                {places.length - place + 1}
+              </span>
             </li>
           )
         })}

@@ -39,8 +39,13 @@ export function SnowballFightSpectatorView({ content, signalAt }: SpectatorViewP
         {view.phase === 'ready' && <span data-stage-text>Gleich fliegt der Schnee!</span>}
         {view.phase === 'playing' && (
           <>
-            <span data-stage-text className="text-team-red">Rot {red}</span> ·{' '}
-            <span data-stage-text className="text-team-blue">Blau {blue}</span>
+            <span data-stage-text className="text-team-red">
+              Rot {red}
+            </span>{' '}
+            ·{' '}
+            <span data-stage-text className="text-team-blue">
+              Blau {blue}
+            </span>
           </>
         )}
         {over && <span data-stage-text>{resultText(view.roundPoints ?? {})}</span>}

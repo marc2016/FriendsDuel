@@ -10,6 +10,8 @@ import type { Point } from '@/rounds/moving/worldMap'
 import { WORLD, openPart } from './world/worldMap'
 import { useLook } from '@/looks/lookContext'
 import { drawPicture } from '@/looks/softPixels'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
+import { startWorldMap } from './world/world3d'
 
 const DOT_MILLIS = 100
 
@@ -56,19 +58,25 @@ export function WorldOverview({
   className,
 }: WorldOverviewProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('hideAndSeek')
+  const map = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [dots, setDots] = useState<Dot[]>([])
   const open = openPart(edge)
   const drawn = JSON.stringify([things ?? [], edge])
 
   useEffect(() => {
+    if (in3d) {
+      const [thingsNow, edgeNow] = JSON.parse(drawn) as [Thing[], WorldEdge]
+      return startWorldMap(map.current!, thingsNow, edgeNow, watch, me)
+    }
     const [thingsNow, edgeNow] = JSON.parse(drawn) as [Thing[], WorldEdge]
     const { x, y, width, height } = openPart(edgeNow)
     drawPicture(canvas.current, { width, height }, look === 'animated', (context) => {
       context.setTransform(1, 0, 0, 1, -x, -y)
       paintWorld(context, thingsNow)
     })
-  }, [look, drawn])
+  }, [look, in3d, drawn, watch, me])
 
   useEffect(() => {
     if (!watch) {
@@ -92,6 +100,7 @@ export function WorldOverview({
 
   return (
     <div
+      ref={map}
       role="img"
       aria-label={label}
       className={cn('relative', className)}

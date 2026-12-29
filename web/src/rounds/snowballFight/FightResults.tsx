@@ -28,11 +28,17 @@ export function FightResults({ view, large }: { view: SnowballFightView; large?:
               </span>{' '}
               · {hitsText(thrower.hits)}
             </span>
-            <span data-stage-text className="font-display">{pointsText(thrower.points)}</span>
+            <span data-stage-text className="font-display">
+              {pointsText(thrower.points)}
+            </span>
           </li>
         ))}
       </ol>
-      {average && <p data-stage-text className="text-center">{average}</p>}
+      {average && (
+        <p data-stage-text className="text-center">
+          {average}
+        </p>
+      )}
       {view.roundPoints && (
         <p className="mt-1 flex justify-center gap-6 font-display">
           {(['RED', 'BLUE'] as const).map((team) => (

@@ -1,7 +1,14 @@
 import type { TrackId } from '@/generated/messages'
 import { GROUNDS, TEAM_PLATES, carColour } from '@/looks/pixelRace/palette'
 import { plantsBeside } from '@/looks/pixelRace/trackArt'
-import { insideOf, inTurns, startField3d, tenth, wholeField, type Seen } from '@/looks/stage3d/fields'
+import {
+  insideOf,
+  inTurns,
+  startField3d,
+  tenth,
+  wholeField,
+  type Seen,
+} from '@/looks/stage3d/fields'
 import { FIELD } from './car'
 import type { RaceGame } from './RaceGame'
 import type { RaceWatch } from './RaceWatch'

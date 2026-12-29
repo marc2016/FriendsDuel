@@ -29,6 +29,7 @@ import de.friendsduel.round.ShowPace;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.signin.KeyHash;
 import de.friendsduel.siteadmin.AdminLog;
+import de.friendsduel.siteadmin.SiteAdminKeys;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.stats.Evenings;
@@ -104,7 +105,7 @@ class RoomSocketHandlerTest {
           (moment, action) -> scheduled.add(action),
           NO_ROUND_TYPES,
           new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
-          new SiteAdmins(rooms, participants, mock(Accounts.class)),
+          new SiteAdmins(rooms, participants, mock(Accounts.class), mock(SiteAdminKeys.class)),
           mock(SiteSettings.class),
           mock(TmdbClient.class),
           ORIGIN_OF_EVERY_DEVICE,
@@ -571,7 +572,7 @@ class RoomSocketHandlerTest {
         (moment, action) -> {},
         NO_ROUND_TYPES,
         new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
-        new SiteAdmins(rooms, participantsWithKey, mock(Accounts.class)),
+        new SiteAdmins(rooms, participantsWithKey, mock(Accounts.class), mock(SiteAdminKeys.class)),
         mock(SiteSettings.class),
         mock(TmdbClient.class),
         ORIGIN_OF_EVERY_DEVICE,

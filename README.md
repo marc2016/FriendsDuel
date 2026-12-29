@@ -17,7 +17,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen die meisten Spiele mit, vom Schätzduell bis zum Versteckspiel, und zählen in keiner Bestenliste.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
 - **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
-- **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit sonnigem Tal, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort. Über Pixel liegt ein Bild wie auf einem alten Röhrenfernseher; jedes Gerät kann diesen CRT-Filter für sich abstellen.
+- **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit einer Stadt in der Abenddämmerung, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort. Über Pixel liegt ein Bild wie auf einem alten Röhrenfernseher; jedes Gerät kann diesen CRT-Filter für sich abstellen.
 - **Antworten rufen statt tippen:** Mit einem KI-Schlüssel im Raum sprichst du deine Antwort nach dem Buzzern einfach ins Handy, beim Umfragebrett, bei Filmplakaten, Bildzoom und im Musikquiz.
 - **Vollbild:** Ein Knopf bringt in jedem Spiel den Spielbereich auf den ganzen Bildschirm, am Fernseher, Rechner und Handy.
 - **Titelmusik:** Auf der Startseite läuft leise eine eigene Spielshow-Melodie, bei dem, der den Raum eröffnet, bis zum Spielstart. Ein Knopf schaltet sie stumm.
@@ -323,7 +323,7 @@ Ein kurzes Minispiel: Eine heiße Kartoffel wandert zwischen den Teams hin und h
 
 ### Pixel-Schlangen
 
-Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange durch eine große Arena. Münzen machen länger, ein Zusammenstoß mit der Wand oder einer anderen Schlange setzt auf Länge 3 zurück.
+Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange durch eine große Arena. Münzen machen länger, ein Zusammenstoß mit der Wand oder einer gegnerischen Schlange setzt auf Länge 3 zurück. Durch Schlangen des eigenen Teams fährst du hindurch.
 
 - Gelenkt wird frei in jede Richtung, mit dem Joystick auf dem Handy, am Rechner mit Pfeiltasten oder W, A, S, D.
 - Dein Gerät zeigt die Arena um deine Schlange, Pfeile am Rand zeigen dir, wo die anderen sind. Der Fernseher zeigt die ganze Arena.

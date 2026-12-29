@@ -207,7 +207,7 @@ Alle Container laufen mit schreibgeschütztem Dateisystem, ohne Sonderrechte und
 - **Je Konto:** Nach 10 falschen Passwörtern für denselben Benutzernamen, egal von wie vielen Geräten, wartet die nächste Anmeldung 30 Sekunden, danach je Fehlversuch doppelt so lange, höchstens 5 Minuten. Wer schon angemeldet ist, merkt davon nichts.
 - **Vergessen:** Fehlversuche eines Geräts verfallen nach 5 Minuten, die eines Kontos nach einer Stunde. Ein Neustart des Servers löscht alle.
 
-Eine Anmeldung mit Konto läuft ab, wenn das Gerät 90 Tage lang nicht vorbeischaut; jeder Besuch beginnt die Frist neu.
+Eine Anmeldung mit Konto läuft ab, wenn das Gerät ein Jahr lang nicht vorbeischaut, eine Anmeldung im Admin-Bereich nach 90 Tagen; jeder Besuch beginnt die Frist neu. Ein neues Geheimnis beendet alle Anmeldungen im Admin-Bereich.
 
 Damit die Sperre nur das richtige Gerät trifft, muss der Server dessen Adresse kennen: `web` hängt sie an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, gehört `FRIENDSDUEL_PROXIES_IN_FRONT=1` in `.env`, bei zweien hintereinander `2`. Ohne diese Angabe hält der Server alle Besucher für ein einziges Gerät, und eine Sperre trifft alle; sein Log warnt dann einmal davor. Der weitere Proxy muss die Adresse des Geräts in `X-Forwarded-For` weitergeben; Caddy und Traefik tun das von selbst, nginx mit `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`. Die Zahl darf nicht zu hoch sein und `web` nicht zusätzlich am Proxy vorbei erreichbar, sonst kann ein Gerät eine fremde Adresse vortäuschen.
 
@@ -269,15 +269,21 @@ Im Katalog stehen nur Bilder unter einer freien Lizenz, die Zeigen und Bearbeite
 ### Musik und Klänge im Studio
 
 Der Fernseher spielt in der Rundenpause leise Talkshow-Musik, Applaus bei Punkten, ein „Oooh“
-bei Fehlern und ein Rauschen, wenn die Kamera durchs Studio fährt. Die Dateien liegen fertig unter
+bei Fehlern und ein Rauschen, wenn die Kamera durchs Studio fährt. Wenn die Limousine vorfährt, läuft
+Gala-Musik, die Kameras klicken zu ihren Blitzen, und die Menge jubelt jedem Gast zu; im Studio
+klatscht das Publikum für jeden Kandidaten, den der Moderator begrüßt. Die Dateien liegen fertig unter
 `web/public/sounds/` und brauchen im Betrieb weder Schlüssel noch Netz:
 
-| Datei                 | Herkunft                                                                         |
-| --------------------- | -------------------------------------------------------------------------------- |
-| `talk-show-music.mp3` | erzeugt mit Google Lyria über die Gemini API (enthält ein SynthID-Wasserzeichen) |
-| `applause.mp3`        | erzeugt mit Google Lyria, auf 3,5 Sekunden gekürzt                               |
-| `ooh.mp3`             | selbst synthetisiert mit `docs/ui-vorschlaege/publikum/ooh.py`                   |
-| `camera-move.mp3`     | selbst synthetisiert mit `docs/ui-vorschlaege/studio-raum/klang.py`              |
+| Datei                  | Herkunft                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `talk-show-music.mp3`  | erzeugt mit Google Lyria über die Gemini API (enthält ein SynthID-Wasserzeichen) |
+| `applause.mp3`         | erzeugt mit Google Lyria, auf 3,5 Sekunden gekürzt                               |
+| `ooh.mp3`              | selbst synthetisiert mit `docs/ui-vorschlaege/publikum/ooh.py`                   |
+| `camera-move.mp3`      | selbst synthetisiert mit `docs/ui-vorschlaege/studio-raum/klang.py`              |
+| `arrival-music.mp3`    | erzeugt mit Google Lyria, als Schleife von 24 Sekunden geschnitten               |
+| `arrival-cheer.mp3`    | erzeugt mit Google Lyria, auf 4 Sekunden gekürzt                                 |
+| `arrival-applause.mp3` | erzeugt mit Google Lyria, auf 4 Sekunden gekürzt                                 |
+| `camera-click.mp3`     | selbst synthetisiert mit `scripts/arrival-sounds/camera_click.py`                |
 
 Die Stimme des Moderators liegt als rund 75 kurze Dateien unter `web/public/sounds/host/`, erzeugt mit
 der Sprachausgabe von Google Gemini (KI-Stimme, Wasserzeichen SynthID). Ihre Texte stehen in

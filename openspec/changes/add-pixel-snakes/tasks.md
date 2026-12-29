@@ -27,7 +27,7 @@
 
 ## 5. Die Runde verhält sich bei Anhalten, Verbindungsverlust, Entfernen, spätem Beitritt und Neustart wie die anderen Rundentypen und bleibt in Echtzeit flüssig
 
-- [ ] 5.1 Im angehaltenen Spiel läuft kein Schritt, keine Eingabe wird angenommen und weder Countdown, Spielzeit noch Wartezeit vergehen; wer die Verbindung verliert, fährt geradeaus weiter und spielt nach dem Wiederverbinden mit; ein entfernter Spieler verschwindet sofort vom Feld, zählt nicht und senkt die Münzzahl; ein Team ohne Spieler lässt die Runde weiterlaufen; wer später beitritt, spielt ab der nächsten Runde (Spec „Anhalten und später Beitritt“, „Verbindungsverlust und Entfernen“, „Größe des Feldes“ – nach dem Entfernen; design.md, Entscheidung 1). Prüfbar an den Szenarien als Raum-Tests.
+- [ ] 5.1 Im angehaltenen Spiel läuft kein Schritt, keine Eingabe wird angenommen und weder Countdown, Spielzeit noch Wartezeit vergehen; wer die Verbindung verliert, fährt geradeaus weiter und spielt nach dem Wiederverbinden mit; ein entfernter Spieler verschwindet sofort vom Feld, zählt nicht und senkt die Münzzahl; ein Team ohne Spieler lässt die Runde weiterlaufen; wer später beitritt, siehe 7.1 (Spec „Anhalten und später Beitritt“, „Verbindungsverlust und Entfernen“, „Größe des Feldes“ – nach dem Entfernen; design.md, Entscheidung 1). Prüfbar an den Szenarien als Raum-Tests.
 - [x] 5.2 Eine laufende Runde übersteht einen Neustart mit Schlangen, Farben, Richtungen, Längen, Münzen, Wartenden und Restzeit, und der nächste Schritt folgt nach dem Fortsetzen im gewohnten Abstand (Spec „Laufende Runde übersteht einen Neustart“; design.md, Entscheidung 1). Prüfbar an einem Test, der den Zustand mit Jackson speichert, liest und mit denselben Werten weiterspielt.
 - [x] 5.3 Die Plattform schickt einem Gerät eine Sicht nur, wenn sie sich ohne Serverzeit von der zuletzt geschickten unterscheidet, Effekte immer; eine Eingabe geht so nur an den eigenen Spieler, eine Eingabe ohne Wirkung an niemanden, und alle bestehenden Rundentypen verhalten sich unverändert (design.md, Entscheidung 3, Risiken). Prüfbar an Tests der Verbindung und an den bestehenden Browser-Tests aller Rundentypen.
 - [x] 5.4 Ein Schritt in einem Raum mit 12 Spielern und offener Zuschaueransicht dauert samt Speichern und Senden im Mittel unter 20 ms und höchstens 80 ms, und eine Runde von 120 Sekunden hat 720 Schritte (Spec „Schritte in Echtzeit“; design.md, Risiken). Prüfbar an einer Messung im Raum-Test nach dem Vorbild von `TickDurationTest`, mit dem Ergebnis im PR der Umsetzung.
@@ -38,6 +38,11 @@
 - [x] 6.2 Bots fahren zur nächsten Münze, weichen aus, und stärkere gewinnen öfter. Prüfbar an `PixelSnakesBotTest`.
 - [x] 6.3 Mitspieler sehen mit Phaser den Teil der Arena um die eigene Schlange, der die ganze Fläche füllt, mit Pfeilen zu den anderen; das Handy scrollt nicht (Spec „Eigene Sicht der Spieler“, „Pfeile zu den anderen“, „Gleichmäßige Bewegung“).
 - [x] 6.4 Der Hauptbildschirm zeigt die ganze Arena mit den Längen daneben oder darunter (Spec „Sicht auf dem Hauptbildschirm“).
+
+## 7. Alle spielen mit, und das eigene Team ist kein Hindernis (#456)
+
+- [x] 7.1 Wer beim Start nicht verbunden war oder später beitritt, bekommt in der laufenden Runde eine Schlange (Spec „Anhalten und später Beitritt“). Prüfbar an `RoomTest`, `PixelSnakesRoundTypeTest` und dem Browser-Test mit gesperrtem Handy.
+- [x] 7.2 Schlangen eines Teams fahren durcheinander hindurch (Spec „Zusammenstoß“). Prüfbar an `TickTest`.
 
 ## Workflow follow-up
 

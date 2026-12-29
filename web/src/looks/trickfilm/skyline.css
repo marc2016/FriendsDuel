@@ -1,0 +1,167 @@
+/* The city of Trickfilm (softSkyline/SoftSkyline.tsx): places its pictures and moves them. Only
+   transform and opacity change, which the browser does without painting the city again. */
+.soft-skyline {
+  /* As high as the window without the address bar of a phone, so that the city stays in place while
+     the bar slides away. 900 units fill that height. */
+  --unit: calc(100vh / 900);
+  --unit: calc(100lvh / 900);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(900 * var(--unit));
+}
+
+.soft-skyline-picture {
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  width: calc(var(--width) * var(--unit));
+  max-width: none;
+  height: calc(var(--height) * var(--unit));
+}
+
+.soft-skyline-beam {
+  transform-origin: 50% 100%;
+}
+
+.soft-skyline-beam-left {
+  transform: rotate(14deg);
+}
+
+.soft-skyline-beam-right {
+  transform: rotate(-18deg);
+}
+
+.soft-skyline-airship {
+  transform: translateX(4vw);
+}
+
+.soft-skyline-waves {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animated-backdrop[data-still='false'] {
+    .soft-skyline-stars {
+      animation: soft-skyline-twinkle 3.5s ease-in-out infinite alternate;
+    }
+
+    .soft-skyline-beam-left {
+      animation: soft-skyline-swing-left 9s ease-in-out infinite alternate;
+    }
+
+    .soft-skyline-beam-right {
+      animation: soft-skyline-swing-right 11s ease-in-out infinite alternate;
+    }
+
+    .soft-skyline-cloud {
+      animation: soft-skyline-drift 50s ease-in-out infinite alternate;
+    }
+
+    .soft-skyline-cloud.soft-skyline-turn-1 {
+      animation-duration: 70s;
+      animation-direction: alternate-reverse;
+    }
+
+    /* Begins on its way, so that it is in the sky as soon as the page opens. */
+    .soft-skyline-airship {
+      animation: soft-skyline-fly 80s linear -26s infinite;
+    }
+
+    .soft-skyline-windows {
+      animation: soft-skyline-lights-out 13s linear infinite;
+    }
+
+    .soft-skyline-waves {
+      animation: soft-skyline-waves 4s ease-in-out infinite alternate;
+    }
+
+    .soft-skyline-neon {
+      animation: soft-skyline-glow 2.6s ease-in-out infinite alternate;
+    }
+
+    .soft-skyline-stars.soft-skyline-turn-1,
+    .soft-skyline-waves.soft-skyline-turn-1 {
+      animation-direction: alternate-reverse;
+    }
+
+    .soft-skyline-windows.soft-skyline-turn-1 {
+      animation-delay: -4s;
+    }
+
+    .soft-skyline-windows.soft-skyline-turn-2 {
+      animation-delay: -9s;
+    }
+  }
+}
+
+@keyframes soft-skyline-twinkle {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@keyframes soft-skyline-swing-left {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(34deg);
+  }
+}
+
+@keyframes soft-skyline-swing-right {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-36deg);
+  }
+}
+
+@keyframes soft-skyline-drift {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(60px);
+  }
+}
+
+@keyframes soft-skyline-fly {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes soft-skyline-lights-out {
+  0%,
+  58% {
+    opacity: 1;
+  }
+  62%,
+  96% {
+    opacity: 0;
+  }
+}
+
+@keyframes soft-skyline-waves {
+  from {
+    opacity: 0.25;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateX(14px);
+  }
+}
+
+@keyframes soft-skyline-glow {
+  from {
+    opacity: 0.55;
+  }
+}

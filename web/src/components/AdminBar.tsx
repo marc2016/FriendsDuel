@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { ReportMenuButton } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
@@ -71,6 +72,7 @@ export function AdminBar({
         <PhoneMenu kind="admin">
           {others}
           {accountField}
+          <LeaveRoomButton />
           <ReportMenuButton />
         </PhoneMenu>
       )}

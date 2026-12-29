@@ -119,8 +119,22 @@ class DirectorTest {
   }
 
   @Test
+  void aDirectorWhoLeavesDuringARoundPassesTheRoleOnAndTheRoundGoesOn() {
+    Room left = roundOfTwo().leftBy(DIRECTOR, START, BuzzForPointsRound::start).room();
+
+    assertThat(left.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(left.isPaused()).isFalse();
+    assertThat(left.directors()).isEmpty();
+    assertThat(admins(left)).containsExactly(ANNA);
+  }
+
+  @Test
   void aRoomWithOnlyItsDirectorIsNotAbandonedUntilTheyAreGoneToo() {
-    Room empty = Room.openedByDirector("ABCDE").joinedBy(ANNA, Team.RED).leftBy(ANNA, START);
+    Room empty =
+        Room.openedByDirector("ABCDE")
+            .joinedBy(ANNA, Team.RED)
+            .leftBy(ANNA, START, BuzzForPointsRound::start)
+            .room();
 
     assertThat(empty.abandonedAt()).isEmpty();
     assertThat(empty.withPlayerAway(DIRECTOR, START).abandonedAt()).isPresent();

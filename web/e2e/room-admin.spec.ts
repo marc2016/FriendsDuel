@@ -10,7 +10,6 @@ import {
   playersIn,
   rememberedSeat,
   roomCode,
-  pressInMenu,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -103,7 +102,7 @@ test('when the room admin leaves the lobby, the player longest in the room becom
   await joinRoom(cleo, 'Cleo', 'Rot')
   await expect(playersIn(ben, 'Rot')).toHaveText(['Anna', 'Cleo'])
 
-  await pressInMenu(anna, 'Raum verlassen')
+  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
 
   for (const page of [ben, cleo]) {
     await expect(page.getByRole('listitem').filter({ hasText: 'Raum-Admin' })).toHaveText(/Ben/)

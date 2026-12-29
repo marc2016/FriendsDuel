@@ -35,7 +35,7 @@ func build() -> void:
 	var ledge := Rect2(row.position.x, row.position.y + row.size.y * 0.16, row.size.x, row.size.y * 0.05)
 	plate(ledge, Look.PANEL, 0.45)
 	var width := row.size.x / maxi(1, players.size())
-	var tall := minf(row.size.y * 0.42, width * 1.7)
+	var tall := minf(row.size.y * 0.47, width * 1.7)
 	for index in players.size():
 		var player: Dictionary = players[index]
 		var guest := figure(player.nickname, player.team, tall)

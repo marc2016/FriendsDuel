@@ -7,6 +7,8 @@ import { BombControls } from '@/rounds/confettiBomb/BombControls'
 import { BombGlyphSign } from '@/rounds/confettiBomb/BombGlyphSign'
 import { GLYPH_NAMES } from '@/rounds/confettiBomb/confettiBombText'
 import { FRONTS } from '@/rounds/confettiBomb/fixtures'
+import { TowerDefensePhoneView } from '@/rounds/towerDefense/TowerDefensePhoneView'
+import { TEAM_ROUND } from '@/rounds/towerDefense/fixtures'
 import { HotPotatoPhoneView } from '@/rounds/hotPotato/HotPotatoPhoneView'
 import { potatoView } from '@/rounds/hotPotato/fixtures'
 import signs from '../../../../stage3d/games/confetti_bomb/signs.json?raw'
@@ -70,5 +72,23 @@ describe('what the 3D show learns from the skill games', () => {
       />,
     )
     expect(spots(container)).toEqual(['picture', 'throw-Carla', 'throw-Dirk'])
+  })
+
+  it('tells what somebody is about to build', () => {
+    const view = TEAM_ROUND
+    const { container } = render(
+      <>
+        <TowerDefensePhoneView content={view} allowedActions={['SUGGEST']} act={vi.fn()} />
+        <Detail />
+      </>,
+    )
+    expect(spots(container)).toEqual(expect.arrayContaining(['breakthroughs', 'coins', 'line']))
+    fireEvent.click(screen.getByRole('button', { name: /^Kanone/ }))
+    expect(detail()).toMatchObject({
+      own: view.players.find(({ nickname }) => nickname === view.me)!.field,
+      plan: { kind: 'CANNON', place: null },
+      text: expect.stringMatching(/^Kanone · \d+: Tipp auf einen Platz\.$/),
+      blocked: false,
+    })
   })
 })

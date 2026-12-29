@@ -175,8 +175,10 @@ func _let_fall(site: Dictionary, effect: Dictionary) -> void:
 func _call_out(site: Dictionary, text: String, colour: Color) -> void:
 	if not is_inside_tree():
 		return
-	var middle: float = site.stack.position.x + site.width / 2.0
-	var words := write(text, Rect2(middle - site.width * 0.4, area.y * 0.06, site.width * 0.8, area.y * 0.12), colour, CENTRE, 1, 0.5)
+	# Beside the title, where it hides neither the brick nor the tower.
+	var title: Words = site.title
+	var place := Rect2(title.position.x, title.position.y - area.y * 0.035, title.room.x / 2.0, area.y * 0.07)
+	var words := write(text, place, colour, RIGHT, 1, 0.12)
 	pop(words)
 	var stay := words.create_tween()
 	stay.tween_interval(1.1)

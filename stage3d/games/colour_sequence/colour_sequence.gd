@@ -163,7 +163,14 @@ func _show_players() -> void:
 	var players := _shown()
 	var rows := Node3D.new()
 	_rows.add_child(rows)
-	var place := part(0.62, 0.12, 0.36, 0.64 if viewer() == "" else 0.86)
+	var place := part(0.62, 0.12, 0.36, 0.64 if viewer() == "" else 0.8)
+	# Beside the keys of the page, which stand in the middle.
+	var keys := spot("pad-BLUE")
+	if keys.has_area():
+		var left := maxf(place.position.x, keys.end.x + area.x * 0.03)
+		place = Rect2(left, place.position.y, place.end.x - left, place.size.y)
+	if place.size.x < area.x * 0.15:
+		return
 	plate(place, Look.PANEL_QUIET, 0.05, 0.0, rows)
 	var line := minf(place.size.y / (players.size() + 1.4), area.y * 0.085)
 	var inner := place.grow(-line * 0.25)

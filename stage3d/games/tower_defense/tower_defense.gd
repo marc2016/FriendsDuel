@@ -75,7 +75,7 @@ func refresh(fresh: bool) -> void:
 		if _fields.has(field.id):
 			_show_field(_fields[field.id], field, fresh)
 	if _plan_line:
-		_plan_line.say(str(detail.get("line", "")))
+		_plan_line.say(str(detail.get("text", "")))
 		_plan_line.modulate = Look.RED_SOFT if detail.get("blocked") else Look.WHITE
 	_draw()
 
@@ -144,15 +144,16 @@ func _build_own() -> void:
 	if purse.has_area() and _fields.has(detail.get("own")):
 		plate(purse, Look.PANEL, 0.08)
 		var own: Dictionary = _fields[detail.own]
-		own.words = write("", purse.grow(-purse.size.y * 0.12), Look.GOLD, CENTRE, 2, 0.11)
-		own.purse = true
+		var inner := purse.grow(-purse.size.y * 0.1)
+		own.words = write("", Rect2(inner.position + Vector2(0, inner.size.y * 0.42), inner.size * Vector2(1, 0.58)), Look.GOLD, CENTRE, 1, 0.11)
+		own.income = write("", Rect2(inner.position, inner.size * Vector2(1, 0.4)), Look.WHITE, CENTRE, 1, 0.11)
 	if view.phase != "finalWhistle":
 		_plan_line = write("", _or(spot("line"), part(0.03, 0.92, 0.94, 0.07)), Look.WHITE, CENTRE, 1, 0.1)
 
 
 func _add_field(field: Dictionary, place: Rect2) -> void:
 	_fields[field.id] = {
-		"place": place, "width": int(field.width), "rows": int(field.rows), "team": field.team, "words": null, "purse": false, "now": field,
+		"place": place, "width": int(field.width), "rows": int(field.rows), "team": field.team, "words": null, "income": null, "now": field,
 		"unit": Vector2(place.size.x / field.width, place.size.y / field.rows),
 		# Each monster by its number: from and to which place it goes, since when, and its health.
 		"seen": {},
@@ -178,8 +179,9 @@ func _lay_floor(field: Dictionary) -> void:
 func _show_field(shown: Dictionary, field: Dictionary, fresh: bool) -> void:
 	shown.now = field
 	var purse := "Teamkasse" if field.player == null else "Münzen"
-	if shown.words and shown.purse:
-		shown.words.say("%s: %d\n+%d je Sek." % [purse, field.coins, field.income])
+	if shown.income:
+		shown.words.say("%s: %d" % [purse, field.coins])
+		shown.income.say("+%d je Sek." % field.income)
 	elif shown.words:
 		shown.words.say("%d %s · %d durch" % [field.coins, purse, field.letThrough])
 	var seen := {}

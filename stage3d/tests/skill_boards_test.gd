@@ -127,6 +127,21 @@ func test_a_monster_glides_from_its_last_place() -> void:
 	board.free()
 
 
+func test_the_own_screen_says_where_one_can_build() -> void:
+	var view: Dictionary = _demo("tower_defense")[0].state.room.match.round.content
+	var board := TowerDefenseBoard.new()
+	board._spots = {"field-f0": Rect2(-2, -1, 1, 2), "coins": Rect2(0, 0, 1, 0.5)}
+	Page.state = {"detail": {"own": "f0", "text": "Hier nicht: Weg wäre zu", "blocked": true, "plan": {"kind": "CANNON", "place": 7.0, "way": null}}}
+	_shown(board, view, _room("Anna"))
+	_says(board, "Hier nicht: Weg wäre zu")
+	_says(board, "Münzen: 12")
+	_says(board, "+2 je Sek.")
+	equal(board._plan_on("f0").get("place"), 7.0, "plan")
+	equal(board._plan_on("f1"), {}, "no plan elsewhere")
+	Page.state = {}
+	board.free()
+
+
 func test_the_front_of_the_bomb_is_only_for_its_player() -> void:
 	var view := {"phase": "defusing", "module": 1.0, "modules": 4.0, "kind": "WIRES", "solved": 0.0, "faults": 0.0, "faultsToPop": 3.0, "faultSeconds": 20.0, "points": 10.0, "operator": "Ben", "front": null, "pages": [], "review": null, "me": null}
 	var board := _shown(ConfettiBombBoard.new(), view)

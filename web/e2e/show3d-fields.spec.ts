@@ -13,16 +13,21 @@ import {
 // The export of stage3d/ has to be there: npm run stage3d.
 test.afterEach(closeOpenDevices)
 
-/** A folder for pictures of all games. Without it only two games are played, to save time. */
+/**
+ * A folder for pictures of all games on television and computer. Without it only two games are
+ * played, and Godot draws only on the television: two pages of it at once stall a slow machine.
+ */
 const SHOTS = process.env.SHOW3D_FIELDS_SHOTS
 
-// Small screens where nobody looks at the pictures, because software graphics pay for every pixel.
-const SMALL = { viewport: { width: 1024, height: 640 } }
-const TELEVISION = SHOTS ? { viewport: { width: 1920, height: 1080 } } : SMALL
-const LAPTOP = SHOTS ? { viewport: { width: 1366, height: 768 } } : SMALL
+// Software graphics pay for every pixel, so the television is small where nobody looks at it.
+const TELEVISION = {
+  viewport: SHOTS ? { width: 1920, height: 1080 } : { width: 1024, height: 640 },
+}
+const PLAYER = { viewport: SHOTS ? { width: 1366, height: 768 } : { width: 360, height: 640 } }
 
 // Software graphics draw slowly, and the engine compiles first.
 const ENGINE_START = { timeout: 60_000 }
+const GAME_END = { timeout: 150_000 }
 
 type Field = { name: string; settings: Record<string, string>; always?: true }
 
@@ -43,10 +48,10 @@ const FIELDS: Field[] = [
 const wallOf = (page: Page) => page.locator("[data-stage-part='wall']")
 const fieldOf = (page: Page) => wallOf(page).getByRole('img').first()
 
-test('the playing fields are drawn in 3D on television and computer', async ({ browser }) => {
+test('the playing fields are drawn in 3D and played to their end', async ({ browser }) => {
   const played = FIELDS.filter(({ always }) => always || SHOTS)
   test.setTimeout(120_000 + played.length * 150_000)
-  const anna = await (await device(browser, LAPTOP)).newPage()
+  const anna = await (await device(browser, PLAYER)).newPage()
   const screen = await (await device(browser, TELEVISION)).newPage()
   const both = [screen, anna]
   const errors: string[] = []
@@ -87,8 +92,8 @@ test('the playing fields are drawn in 3D on television and computer', async ({ b
 
   for (const { name } of played) {
     // While the engine compiles, a page without a graphics card stands still for seconds.
-    await anna.getByRole('button', { name: 'Nächste Runde starten' }).click(ENGINE_START)
-    for (const page of both) {
+    await anna.getByRole('button', { name: 'Nächste Runde starten' }).click(GAME_END)
+    for (const page of SHOTS ? both : [screen]) {
       await expect(page.locator("html[data-stage3d-wall='godot']")).toBeVisible(ENGINE_START)
       await expect(wallOf(page).getByText(name, { exact: true })).toHaveCount(1, ENGINE_START)
       await expect(fieldOf(page)).toBeVisible({ timeout: 30_000 })
@@ -105,9 +110,12 @@ test('the playing fields are drawn in 3D on television and computer', async ({ b
       await shot(name, moment)
     }
     await anna.keyboard.up('ArrowRight')
-    const result = wallOf(screen).getByRole('region', { name: 'Ergebnis' })
-    await expect(result).toBeVisible({ timeout: 150_000 })
-    await shot(name, 'result')
+    if (SHOTS) {
+      await expect(wallOf(screen).getByRole('region', { name: 'Ergebnis' })).toBeVisible(GAME_END)
+      await shot(name, 'result')
+    }
   }
+  // Every game but the last has ended when the next one starts.
+  await expect(screen.getByText('Gewinner des Abends')).toBeVisible(GAME_END)
   expect(errors).toEqual([])
 })

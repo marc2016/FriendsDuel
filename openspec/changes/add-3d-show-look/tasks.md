@@ -8,7 +8,7 @@
 ## 2. Fernseher und PC zeigen das Studio in 3D
 
 - [x] 2.1 Das Projekt `stage3d/` wird mit einem Befehl, im Docker-Bau und in der CI exportiert und gepackt ausgeliefert. Prüfbar: CI, `compose.spec.ts`.
-- [x] 2.2 Wand, Pulte mit Punkten und Lampen, Moderator und Publikum stehen dort, wo die Seite sie hat; andere Spiele liegen auf der Wand. Prüfbar: `stage3d.test.tsx`, `show3d.spec.ts`.
+- [x] 2.2 In der Runde und bei der Ankündigung des nächsten Spiels: Wand, Pulte mit Punkten und Lampen, Moderator und Publikum stehen dort, wo die Seite sie hat; andere Spiele liegen auf der Wand. Prüfbar: `stage3d.test.tsx`, `show3d.spec.ts`.
 - [x] 2.3 Ohne WebGL 2, ohne Export oder nach einem Fehler zeigt das Gerät Trickfilm. Prüfbar: `stage3d.test.tsx`, `show3d.spec.ts`.
 
 ## 3. Das Umfragebrett ist in 3D spielbar

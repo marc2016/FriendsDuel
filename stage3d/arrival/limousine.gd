@@ -70,10 +70,10 @@ func _build_body(body: Node3D) -> void:
 	])
 	MeshKit.add(body, MeshKit.extrude(glass, 0.8, 0.12, 5), MeshKit.paint(GLASS, 0.08, 0.5))
 	var roof := MeshKit.rounded([
-		Vector3(-2.75, 1.36, 0.03), Vector3(1.75, 1.36, 0.03),
-		Vector3(1.4, 1.5, 0.1), Vector3(-2.4, 1.5, 0.1),
+		Vector3(-2.6, 1.36, 0.05), Vector3(1.6, 1.36, 0.05),
+		Vector3(1.52, 1.5, 0.08), Vector3(-2.52, 1.5, 0.08),
 	])
-	MeshKit.add(body, MeshKit.extrude(roof, 0.83, 0.1, 5), gloss)
+	MeshKit.add(body, MeshKit.extrude(roof, 0.81, 0.045, 5), gloss)
 	for x: float in [-1.95, -0.75, 0.35, 1.35]:
 		for side: float in [-1.0, 1.0]:
 			MeshKit.add(body, MeshKit.soft_box(Vector3(0.1, 0.5, 0.05), 0.02), gloss, Vector3(x, 1.15, side * 0.79))

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ChangeGame } from '@/components/ChangeGame'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { ReportMenuButton } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
@@ -39,6 +40,7 @@ export function AdminBar({ room, controls, problem, compact = false, children }:
       {room.phase === 'ROUND' && (
         <MenuButton onClick={controls.onSkipRound}>Runde überspringen</MenuButton>
       )}
+      <ChangeGame room={room} />
       {children}
     </>
   )

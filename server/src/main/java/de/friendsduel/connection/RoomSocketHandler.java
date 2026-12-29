@@ -16,6 +16,7 @@ import de.friendsduel.protocol.BlockAccount;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.CancelVote;
 import de.friendsduel.protocol.CastVotes;
+import de.friendsduel.protocol.ChangeGame;
 import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
@@ -115,6 +116,7 @@ import de.friendsduel.protocol.UseAiProvider;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.protocol.Wave;
 import de.friendsduel.room.Avatar;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.BotTurn;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
@@ -394,6 +396,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case ShowGameCatalog showGameCatalog ->
           participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
       case OpenQuickGame openQuickGame -> openQuickGame(session, openQuickGame);
+      case ChangeGame changeGame -> {
+        RoundType<?, ?> game = requireOnOffer(session, changeGame.game());
+        changeRoomOf(session, (room, requester) -> withGameChanged(room, requester, game));
+      }
       case FindRoom findRoom -> {
         Room found = roomWithCodeTriedBy(session, findRoom.code());
         participants.reply(session, new RoomFound(found.code(), found.look()));
@@ -996,6 +1002,28 @@ class RoomSocketHandler extends TextWebSocketHandler {
       prepared = prepared.withBotAddedBy(admin, null, roundTypes.botLevelFor(game));
     }
     return prepared;
+  }
+
+  // In the lobby friends may still come; a game that starts at once has to suit who is there.
+  private Room withGameChanged(Room room, Nickname admin, RoundType<?, ?> game) {
+    boolean aloneWithBots = room.match() != null && room.hasOnePersonAmongBots();
+    if (aloneWithBots
+        && roundTypes.soloPlayOf(game) == SoloPlay.IMPOSSIBLE
+        && !(game.thinkingBotsCanPlay() && room.hasThinkingBots())) {
+      throw new RejectionException("Bots können dieses Spiel noch nicht spielen.");
+    }
+    BotLevel fitting = roundTypes.botLevelFor(game);
+    Room prepared =
+        aloneWithBots && fitting.thinks() && !room.hasThinkingBots()
+            ? room.withBotsAtLevel(fitting)
+            : room;
+    return prepared.withGameChangedBy(
+        admin,
+        game.id(),
+        aloneWithBots ? roundTypes.settingsAgainstBotsOf(game) : roundTypes.defaultSettingsOf(game),
+        clock.instant(),
+        ThreadLocalRandom.current().nextLong(),
+        roundTypes);
   }
 
   // Alone against bots there is nobody to greet or to wait for, and the library has explained the

@@ -84,6 +84,32 @@ class UsageTest {
   }
 
   @Test
+  void aGameLeftForAnotherIsSkippedAndTheNewOneCountsOnceItStarts() {
+    Room playing = rooms.change(openRoomWithAGame(), UsageTest::inItsRound);
+
+    Room changed =
+        rooms.change(
+            playing.code(),
+            room ->
+                room.withGameChangedBy(
+                    ANNA,
+                    "turnForPoints",
+                    Map.of("points", 10),
+                    time.instant(),
+                    8,
+                    BuzzForPointsRound::start));
+
+    verify(store).endGame(playing.match().evening(), 0, GameEnd.SKIPPED);
+    verify(store, never()).endGame(eq(changed.match().evening()), anyInt(), any());
+
+    rooms.change(
+        playing.code(),
+        room -> room.withNextRoundStartedBy(ANNA, time.instant(), BuzzForPointsRound::start));
+
+    verify(store).addGame(changed.match().evening(), 0, "turnForPoints", time.instant());
+  }
+
+  @Test
   void aGameWhoseRoomIsDeletedIsAbandoned() {
     Room playing = rooms.change(openRoomWithAGame(), UsageTest::inItsRound);
 

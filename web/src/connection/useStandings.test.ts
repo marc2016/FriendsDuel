@@ -21,6 +21,15 @@ describe('useStandings', () => {
     expect(result.current).toBe(false)
   })
 
+  it('shows none when the room admin changed to another game', () => {
+    const { result, rerender } = renderHook(({ room }) => useStandings(room), {
+      initialProps: { room: inPhase('ROUND') },
+    })
+    rerender({ room: { phase: 'ROUND_BREAK', match: { round: null } } as RoomView })
+
+    expect(result.current).toBe(false)
+  })
+
   it('ends them as soon as the next game starts', () => {
     const { result, rerender } = renderHook(({ room }) => useStandings(room), {
       initialProps: { room: inPhase('ROUND') },

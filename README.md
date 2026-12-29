@@ -43,7 +43,7 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
   <img src="docs/screenshots/phone-lobby.png" alt="Lobby auf dem Handy mit Playlist, QR-Code und beiden Teams" width="250">
 </p>
 
-Noch schneller geht es über die Spielebibliothek: Spiel aussuchen, „Schnelles Spiel eröffnen“ und den Link verschicken. Oder allein mit Bots ausprobieren.
+Noch schneller geht es über die Spielebibliothek: Spiel aussuchen, „Schnelles Spiel eröffnen“ und den Link verschicken. Oder allein mit Bots ausprobieren. Mit „Spiel wechseln“ geht es jederzeit mit einem anderen Spiel weiter.
 
 <p>
   <img src="docs/screenshots/game-levels/phone-library.jpg" alt="Spielebibliothek auf dem Handy mit Suche, Filter nach Schwierigkeit und Karten für jedes Spiel" width="250">

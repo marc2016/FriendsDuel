@@ -88,6 +88,19 @@ func seat(layout: StudioLayout, still: bool) -> void:
 	_build_riser(layout, seats)
 
 
+## The page works out who is happy, shocked or sad, as in the other looks.
+func show_moods(moods: Dictionary, still: bool) -> void:
+	for nickname: String in _figures:
+		var mood: String = moods.get(nickname, "idle")
+		var figure: Node3D = _figures[nickname]
+		if figure.get_meta("mood", "idle") == mood:
+			continue
+		figure.set_meta("mood", mood)
+		figure.mood = mood
+		if not still and mood != "idle":
+			figure.play_once({"happy": "cheer", "shocked": "shocked", "sad": "sad"}.get(mood, "cheer"))
+
+
 func cheer() -> void:
 	for nickname: String in _figures:
 		_figures[nickname].play_once("cheer")

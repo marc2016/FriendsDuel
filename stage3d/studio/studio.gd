@@ -5,7 +5,6 @@ extends StageSet
 ## StudioLayout. How a game gets onto the wall is written in README.md.
 
 const SLIDE_SECONDS := 1.4
-const SCENES_WITH_FREE_SEATS: Array[String] = ["lobby"]
 
 var wall := LedWall.new()
 ## For a game with real 3D parts: middle of the wall, z pointing to the camera, in metres.
@@ -23,6 +22,7 @@ var _teams := {"RED": DeskTeam.new("RED"), "BLUE": DeskTeam.new("BLUE")}
 var _host: Node3D
 var _state := {}
 var _still := false
+var _audience_does: Variant = null
 var _measured := {}
 var _seen_canvas := Vector2.ZERO
 var _from: StudioLayout
@@ -83,6 +83,7 @@ func show_state(state: Dictionary) -> void:
 	wall.show_picture(state.get("wall") == "godot" and wall.viewport.get_child_count() > 0)
 	_measure(state.get("layout") if state.get("layout") is Dictionary else {})
 	_show_teams()
+	_show_audience()
 
 
 ## A flat game that adds its Control after show_state calls this, so that the wall shows it.
@@ -188,7 +189,18 @@ func _show_teams() -> void:
 		var free := int(_state.get("free", {}).get(id, 0)) if _state.get("free") is Dictionary else 0
 		_desks[id].show_team(team.get("name", ""), _points_of(room, id), players, spotlit)
 		_teams[id].show_players(players, free, spotlit)
+		_teams[id].show_moods(_state.get("moods") if _state.get("moods") is Dictionary else {}, _still)
 	_seat_teams()
+
+
+# The page works out how the audience reacts, as in the other looks; each reaction plays once.
+func _show_audience() -> void:
+	var reaction: Variant = _state.get("audience")
+	if reaction == _audience_does:
+		return
+	_audience_does = reaction
+	if reaction != null:
+		react("ooh" if reaction == "ooh" else "clap")
 
 
 func _points_of(room: Dictionary, team: String) -> Variant:

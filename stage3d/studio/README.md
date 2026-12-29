@@ -38,6 +38,8 @@ Remove your nodes when the game ends.
 | `show_flat_picture(on)`                       | For a Control that is added after `show_state`               |
 | `buzz(team)`                                  | The buzzer of the desk lights up                             |
 | `scored(team)`                                | The team cheers and the audience claps                       |
+| `state.moods`, `state.audience`                | From the page: `{nickname: "happy"}`, and `"ooh"` or a kind of applause |
+| `state.free`                                  | From the page: free seats per team in the lobby              |
 | `react("clap" / "ooh")`                       | Only the audience                                            |
 | `seat_transform(team, index, count)`          | Feet of a player behind the desk, global                     |
 | `host_transform()`                            | Feet of the host, global                                     |

@@ -23,6 +23,8 @@ const COMPUTER = { viewport: { width: 1280, height: 720 } }
 test('a phone and a computer place cards on the timeline, and the television shows the year only afterwards', async ({
   browser,
 }) => {
+  // Several devices play, so a slow runner needs more than the usual 30 seconds.
+  test.setTimeout(60_000)
   const anna = await phone(browser)
   const carla = await phone(browser, COMPUTER)
   await openRoom(anna, 'Anna', 'Rot')

@@ -4,7 +4,9 @@ import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SpectatorCount;
+import de.friendsduel.room.Director;
 import de.friendsduel.room.MatchEffect;
+import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.round.RoundTypes;
@@ -122,6 +124,16 @@ class Participants {
     }
   }
 
+  /** The device keeps its place and its key under another nickname. */
+  void renameSeat(Seat seat, Nickname nickname) {
+    var renamed = new Seat(seat.roomCode(), nickname);
+    for (String keyHash : keyHashesOf(seat)) {
+      seatsBySessionKeyHash.put(keyHash, renamed);
+      seatKeyStore.save(new SeatKey(keyHash, seat.roomCode(), nickname, false));
+    }
+    seats.replaceAll((session, held) -> held.equals(seat) ? renamed : held);
+  }
+
   Optional<WebSocketSession> withdrawSeat(Seat seat) {
     Optional<WebSocketSession> holder = holderOf(seat);
     holder.ifPresent(seats::remove);
@@ -205,7 +217,8 @@ class Participants {
     Instant now = clock.instant();
     List<RoundTypeView> offered = RoomProjection.roundTypeViews(roundTypes, room.code());
     int spectators = Collections.frequency(roomCodesOfSpectators.values(), room.code());
-    boolean watched = spectators > 0;
+    // A director's device shows the room like a television does.
+    boolean watched = spectators > 0 || room.directors().stream().anyMatch(Director::connected);
     RoomView spectatorView =
         RoomProjection.spectatorViewFor(room, offered, now).shown(now.toEpochMilli(), watched);
     deliverToEveryoneIn(

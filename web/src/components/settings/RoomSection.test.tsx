@@ -12,6 +12,7 @@ const lobbySeenByItsAdmin: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   watched: false,
+  directors: [],
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
@@ -153,6 +154,38 @@ describe('RoomSection: Automatisch weiter', () => {
     expect(onSetShowAdvance).toHaveBeenCalledExactlyOnceWith('AUTOMATIC')
   })
 
+  it('lets the room admin stop playing and keep running the room', async () => {
+    const onStopPlaying = vi.fn()
+    renderSection({ playing: { onStopPlaying, onStartPlaying: vi.fn() } })
+
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Ich spiele selbst mit' }))
+
+    expect(onStopPlaying).toHaveBeenCalledOnce()
+  })
+
+  it('asks a room admin who does not play for nickname and team before they join in', async () => {
+    const user = userEvent.setup()
+    const onStartPlaying = vi.fn()
+    renderSection(
+      { playing: { onStopPlaying: vi.fn(), onStartPlaying } },
+      {
+        ...lobbySeenByItsAdmin,
+        teams: [],
+        directors: [{ nickname: 'Regie', admin: true, self: true, connected: true }],
+      },
+    )
+
+    const playing = screen.getByRole('checkbox', { name: 'Ich spiele selbst mit' })
+    expect(playing).not.toBeChecked()
+    await user.click(playing)
+    await user.clear(screen.getByLabelText('Spitzname'))
+    await user.type(screen.getByLabelText('Spitzname'), 'Marc')
+    await user.click(screen.getByRole('radio', { name: 'Blau' }))
+    await user.click(screen.getByRole('button', { name: 'Mitspielen' }))
+
+    expect(onStartPlaying).toHaveBeenCalledExactlyOnceWith('Marc', 'BLUE', expect.anything())
+  })
+
   it('switches the show back to wait for the room admin, also during the evening', async () => {
     const user = userEvent.setup()
     const onSetShowAdvance = vi.fn()
@@ -176,6 +209,7 @@ function renderSection(
         onSetShowAdvance: vi.fn(),
         onSetRoomLook: vi.fn(),
         onCloseRoom: vi.fn(),
+        playing: { onStopPlaying: vi.fn(), onStartPlaying: vi.fn() },
         ...controls,
       }}
     />,

@@ -19,6 +19,7 @@ function detailsOf(gameId: string, props: Partial<ComponentProps<typeof GameDeta
       games={GAMES}
       onShowCatalog={vi.fn()}
       onStart={vi.fn()}
+      onStartWithoutPlaying={vi.fn()}
       onGo={vi.fn()}
       {...props}
     />
@@ -47,6 +48,21 @@ describe('GameDetailsPage', () => {
     const [nickname, , bots] = onStart.mock.calls[0]
     expect(RANDOM_NICKNAMES).toContain(nickname)
     expect(bots).toBeNull()
+  })
+
+  it('opens a quick game that this device only runs', async () => {
+    const user = userEvent.setup()
+    const onStart = vi.fn()
+    const onStartWithoutPlaying = vi.fn()
+    render(detailsOf('estimationDuel', { onStart, onStartWithoutPlaying }))
+
+    await user.click(screen.getByRole('checkbox', { name: 'Ich spiele selbst mit' }))
+    expect(screen.queryByRole('textbox', { name: 'Du spielst als' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Mit Bots starten' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Schnelles Spiel eröffnen' }))
+
+    expect(onStartWithoutPlaying).toHaveBeenCalledOnce()
+    expect(onStart).not.toHaveBeenCalled()
   })
 
   it('takes nickname and figure of an account that is resumed later', async () => {

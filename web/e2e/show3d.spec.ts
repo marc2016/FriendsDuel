@@ -1,6 +1,7 @@
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, test, type Browser, type Locator, type Page } from '@playwright/test'
 import {
   addSurveyBoard,
+  addTestRound,
   chooseLook,
   closeOpenDevices,
   device,
@@ -8,6 +9,7 @@ import {
   joinRoom,
   openRoom,
   phone,
+  pressInMenu,
   startEvening,
   watchOn,
 } from './lobby'
@@ -22,6 +24,15 @@ const backdropOf = (page: Page) => page.getByTestId('look-backdrop')
 // Software graphics draw slowly, and the engine compiles first.
 const ENGINE_START = { timeout: 60_000 }
 const DRAWN = { timeout: 30_000 }
+
+/** Software graphics are too slow for the show; without this the device would change to Trickfilm. */
+async function televisionWithFixedQuality(browser: Browser) {
+  const television = await device(browser, { ...TELEVISION, reducedMotion: 'reduce' })
+  await television.addInitScript(() =>
+    window.localStorage.setItem('friendsduel.stage3d-quality', 'fixed'),
+  )
+  return television.newPage()
+}
 
 /**
  * How much gold is seen in the middle of a place on the board, from 0 to 1. Godot puts the golden
@@ -60,7 +71,7 @@ test('the survey board is played in the 3D studio on television, while phones sh
   const anna = await phone(browser)
   const ben = await phone(browser)
   // Reduced motion, so that a place opens at once.
-  const screen = await (await device(browser, { ...TELEVISION, reducedMotion: 'reduce' })).newPage()
+  const screen = await televisionWithFixedQuality(browser)
   const errors: string[] = []
   screen.on('pageerror', (error) => errors.push(String(error)))
   await openRoom(anna, 'Anna', 'Rot')
@@ -95,6 +106,69 @@ test('the survey board is played in the 3D studio on television, while phones sh
   await expect(async () => {
     expect(await goldInTheMiddleOf(place)).toBeLessThan(0.02)
   }).toPass(DRAWN)
+  expect(errors).toEqual([])
+})
+
+test('a pause leads the 3D show to the sofas and back to the studio', async ({ browser }) => {
+  test.setTimeout(120_000)
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await televisionWithFixedQuality(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watchOn(screen, anna)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  await chooseLook(anna, '3D-Show')
+  await startEvening(anna)
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'studio', ENGINE_START)
+
+  await pressInMenu(anna, 'Anhalten')
+
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'sofas')
+  const names = screen.getByRole('list', { name: 'Auf den Sofas' }).getByRole('listitem')
+  await expect(names).toHaveText(['Anna', 'Ben'], ENGINE_START)
+  // Godot has told where they sit: Anna on the red sofa at the left, Ben on the blue one.
+  const [red, blue] = await names.evaluateAll((all) =>
+    all.map((name) => name.getBoundingClientRect().x / window.innerWidth),
+  )
+  expect(red).toBeGreaterThan(0)
+  expect(red).toBeLessThan(0.5)
+  expect(blue).toBeGreaterThan(0.5)
+  expect(blue).toBeLessThan(1)
+
+  await anna.getByRole('button', { name: 'Fortsetzen' }).click()
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'studio', ENGINE_START)
+})
+
+test('standings and finale are drawn in 3D, with their texts on the page', async ({ browser }) => {
+  test.setTimeout(180_000)
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await televisionWithFixedQuality(browser)
+  const errors: string[] = []
+  screen.on('pageerror', (error) => errors.push(String(error)))
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watchOn(screen, anna)
+  await addTestRound(anna, 10)
+  await addTestRound(anna, 10)
+  await chooseLook(anna, '3D-Show')
+  await startEvening(anna)
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'studio', ENGINE_START)
+
+  await pressInMenu(anna, 'Runde überspringen')
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'standings')
+  await expect(screen.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
+  await expect(screen.getByTestId('platform').first()).toHaveCSS('opacity', '0')
+
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'studio')
+  await pressInMenu(anna, 'Runde überspringen')
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'finale')
+  await expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeAttached()
+  await expect(screen.locator('.ceremony-result')).toHaveCSS('opacity', '0')
   expect(errors).toEqual([])
 })
 

@@ -22,6 +22,7 @@ export function Standings({ room, corner }: { room: RoomView; corner?: ReactNode
             key={team.id}
             data-testid="platform"
             data-team={team.id}
+            data-stage-part={team.id}
             style={{ '--rise': heights[team.id] } as CSSProperties}
             className="platform"
           >
@@ -38,6 +39,7 @@ export function Standings({ room, corner }: { room: RoomView; corner?: ReactNode
         <section
           aria-label="Als Nächstes"
           data-testid="studio-wall"
+          data-stage-part="wall"
           className="studio-wall standings-wall"
         >
           {corner && <div className="programme-corner">{corner}</div>}

@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { waitingForTheRoomAdmin } from '@/components/PauseNotice'
 import type { PauseView, RoomView, ShowAdvance, TeamView, Waved } from '@/generated/messages'
 import { GreetingScene } from '@/looks/host/GreetingScene'
-import { greetingAt, greetingHasBegun, isWaving } from '@/looks/host/greetingTimeline'
+import { greetingAt, greetingHasBegun, hostWalkTo, isWaving } from '@/looks/host/greetingTimeline'
 import { useLook } from '@/looks/lookContext'
 import { Stage3dBackdrop } from '@/looks/stage3d/Stage3dBackdrop'
 import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
@@ -67,7 +67,8 @@ type IntroProps = RedCarpetIntroProps & {
   onGreet: (nickname: string) => void
 }
 
-function IntroPlaying({ pause, serverClockOffset, ...rest }: IntroProps & { pause: PauseView }) {
+function IntroPlaying({ pause, ...rest }: IntroProps & { pause: PauseView }) {
+  const { serverClockOffset } = rest
   const [serverNow, setServerNow] = useState(() => Date.now() + serverClockOffset)
   useEffect(() => {
     const ticking = setInterval(() => setServerNow(Date.now() + serverClockOffset), FRAME_MILLIS)
@@ -77,20 +78,17 @@ function IntroPlaying({ pause, serverClockOffset, ...rest }: IntroProps & { paus
   return greetingHasBegun(pause, serverNow) ? (
     <GreetingPart pause={pause} serverNow={serverNow} {...rest} />
   ) : (
-    <RedCarpetPart
-      since={pause.since}
-      serverNow={serverNow}
-      serverClockOffset={serverClockOffset}
-      {...rest}
-    />
+    <RedCarpetPart since={pause.since} serverNow={serverNow} {...rest} />
   )
 }
 
-type PartProps = Omit<IntroProps, 'serverClockOffset'> & { serverNow: number }
+type PartProps = IntroProps & { serverNow: number }
 
 function GreetingPart({
   pause,
   serverNow,
+  room,
+  serverClockOffset,
   teams,
   advance,
   onGreet,
@@ -119,6 +117,7 @@ function GreetingPart({
       <GreetingScene
         greeting={greeting}
         teams={teams}
+        for3d={{ room, serverClockOffset, host: hostWalkTo(greeting, pause) }}
         waving={isWaving(wave, greeting.nickname, serverNow)}
         viewerNickname={current && viewerNickname}
         onWave={onWave}
@@ -144,7 +143,7 @@ function RedCarpetPart({
   room,
   teams,
   onSkip,
-}: PartProps & { since: number; serverClockOffset: number }) {
+}: PartProps & { since: number }) {
   const in3d = useStage3dScene('arrival')
   const soft = useLook() === 'animated'
   const Scene = soft ? SoftRedCarpetScene : RedCarpetScene

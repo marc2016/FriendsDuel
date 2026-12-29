@@ -49,7 +49,7 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
       </div>
       {own && (
         <InBar>
-          <div className="flex w-full justify-center">
+          <div className="thumbs flex w-full justify-center">
             <div className="hidden max-md:block pointer-coarse:block">
               <Stick onSteer={steer} colour={snakeColour(own.colour)} />
             </div>

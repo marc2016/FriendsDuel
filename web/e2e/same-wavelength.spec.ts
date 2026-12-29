@@ -26,6 +26,18 @@ const TEAM_OF: Record<string, 'Rot' | 'Blau'> = {
 }
 
 // Set to a folder to keep pictures of the round there, for the pull request and the README.
+// The bar holds the controls of the game and, at its end, those of the room (issue 462).
+async function expectControlsClearOfTheEndOfTheBar(page: Page) {
+  const size = page.viewportSize()!
+  for (const width of [1024, 1280, 1600]) {
+    await page.setViewportSize({ width, height: size.height })
+    const button = (await page.getByRole('button', { name: 'Hier einloggen' }).boundingBox())!
+    const leave = (await page.getByRole('button', { name: 'Raum verlassen' }).boundingBox())!
+    expect(button.x + button.width, `at ${width} pixels`).toBeLessThanOrEqual(leave.x)
+  }
+  await page.setViewportSize(size)
+}
+
 async function shoot(page: Page, name: string) {
   const folder = process.env.WAVELENGTH_SHOTS
   if (folder) {
@@ -117,6 +129,7 @@ test('five players and a main screen play a turn: a hint, pointers that everybod
   await expect(stage.getByRole('img', { name: `Zeiger bei ${own} von 100` })).toBeVisible()
   for (const name of guessers) await shoot(players[name], `guesser-${name}`)
   await shoot(screen, 'tv-adjusting')
+  await expectControlsClearOfTheEndOfTheBar(players.Eva)
   for (const name of guessers) {
     await players[name].getByRole('button', { name: 'Hier einloggen' }).click()
   }

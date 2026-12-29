@@ -1,7 +1,7 @@
 import { InBar } from '@/components/InBar'
 import { Button } from '@/components/ui/button'
 import type { PictureWhispersTask } from '@/generated/messages'
-import { useWideScreen } from '@/lib/useWideScreen'
+import { usePhoneSideways, useWideScreen } from '@/lib/useWideScreen'
 import { DrawingPad } from '@/rounds/drawingGuess/DrawingPad'
 import { strokesOf } from '@/rounds/drawingGuess/strokes'
 import { fieldSize } from '@/rounds/fieldSize'
@@ -22,6 +22,7 @@ type DrawTaskProps = {
 /** The sentence of the step before and the sheet to draw it on. */
 export function DrawTask({ task, passNumber, you, onDraw, problem }: DrawTaskProps) {
   const wide = useWideScreen()
+  const sideways = usePhoneSideways()
   const prompt = (
     <div className="flex flex-col items-center gap-1 text-center">
       <p className="text-muted-foreground">{you ? `${you}, zeichne:` : 'Zeichne:'}</p>
@@ -32,8 +33,8 @@ export function DrawTask({ task, passNumber, you, onDraw, problem }: DrawTaskPro
     </div>
   )
   return (
-    <div className="flex flex-col gap-2">
-      {wide ? prompt : <InBar>{prompt}</InBar>}
+    <div className="beside-the-field flex flex-col gap-2" style={SHEET}>
+      {wide || sideways ? prompt : <InBar>{prompt}</InBar>}
       <div className="studio-field" style={SHEET}>
         <DrawingPad
           pictureNumber={passNumber}

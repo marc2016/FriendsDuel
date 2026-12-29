@@ -63,9 +63,9 @@ export function SteeringControls({ watch, enabled }: { watch: RaceWatch; enabled
   }, [watch, hold])
 
   return (
-    <div className="flex w-full items-stretch justify-center gap-3 select-none">
+    <div className="thumbs flex w-full items-stretch justify-center gap-3 select-none">
       <SteerButton side="left" onHold={hold} />
-      <div className="flex w-28 shrink-0 flex-col items-center justify-end gap-2 md:w-auto md:pointer-fine:flex-row md:pointer-fine:gap-4">
+      <div className="thumb-extra flex w-28 shrink-0 flex-col sideways:w-full items-center justify-end gap-2 md:w-auto md:pointer-fine:flex-row md:pointer-fine:gap-4">
         <p className="hidden md:pointer-fine:block">Pfeiltasten: lenken · Leertaste: Extra</p>
         <ExtraButton extra={extra} enabled={enabled} onUse={() => watch.useExtra()} />
       </div>
@@ -80,7 +80,7 @@ function SteerButton({ side, onHold }: { side: Side; onHold: (side: Side, on: bo
       type="button"
       variant="secondary"
       aria-label={side === 'left' ? 'Nach links lenken' : 'Nach rechts lenken'}
-      className="h-40 min-w-0 flex-1 touch-none text-6xl md:h-24 md:pointer-fine:hidden"
+      className="h-40 min-w-0 flex-1 touch-none text-6xl sideways:h-32 sideways:w-full md:h-24 md:pointer-fine:hidden"
       onPointerDown={(event) => {
         event.preventDefault()
         event.currentTarget.setPointerCapture?.(event.pointerId)
@@ -104,7 +104,7 @@ function ExtraButton({ extra, enabled, onUse }: ExtraButtonProps) {
       disabled={!enabled || !extra}
       title={extra ? EXTRAS[extra].hint : undefined}
       className={cn(
-        'h-full w-full touch-none flex-col gap-2 px-2 text-xl md:pointer-fine:h-14 md:pointer-fine:w-44 md:pointer-fine:flex-row',
+        'h-full w-full touch-none sideways:h-12 sideways:flex-row flex-col gap-2 px-2 text-xl md:pointer-fine:h-14 md:pointer-fine:w-44 md:pointer-fine:flex-row',
         extra && 'motion-safe:animate-pop',
       )}
       // At once when the finger goes down, not when it lets go.

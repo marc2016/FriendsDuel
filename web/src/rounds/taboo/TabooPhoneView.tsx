@@ -66,7 +66,7 @@ export function TabooPhoneView({ content, allowedActions, act, problem }: PhoneV
         </>
       )}
       {view.previousTurn && <PreviousTurn turn={view.previousTurn} />}
-      <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-center md:gap-6">
+      <div className="flex flex-col gap-1 sideways:flex-row sideways:justify-center sideways:gap-4 md:flex-row md:items-baseline md:justify-center md:gap-6">
         {view.phase === 'EXPLAINING' && (
           <p className="text-gold">Punkte dieses Zugs: {view.turnPoints}</p>
         )}

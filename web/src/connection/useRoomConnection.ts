@@ -21,7 +21,13 @@ import {
 } from '@/connection/socket'
 import { isMovement, tellMovement } from '@/connection/movements'
 import { scoresIn, type PreviousScores } from '@/connection/previousScores'
-import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
+import {
+  forgetSessionKey,
+  rememberedSessionKey,
+  rememberedSessionKeyFor,
+  rememberSessionKey,
+  rememberSessionKeyOfRoom,
+} from '@/connection/sessionKey'
 import { isShowMoment, mustBeDrawn, type NumberedShowMoment } from '@/connection/showMoments'
 import {
   invitedRoomCode,
@@ -109,10 +115,13 @@ export function useRoomConnection() {
     let showMomentsSoFar = 0
     let lastMomentToDraw = 0
     let siteAdminNoticesSoFar = 0
-    let ownSessionKey: string | undefined
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
     let clockSamples: ClockSample[] = []
+    // The seat this tab holds. Another tab may sit in another room meanwhile, so a new connection
+    // returns to this one and not to the seat taken last.
+    let ownRoomCode: string | undefined
+    let ownSessionKey: string | undefined
     let clockSyncs: ReturnType<typeof setTimeout>[] = []
     let resync: ReturnType<typeof setInterval> | undefined
 
@@ -176,13 +185,15 @@ export function useRoomConnection() {
           sendNow({ type: 'watchRoom', code: codeToWatch })
           return
         }
-        const sessionKey = rememberedSessionKey()
+        const code = invitedRoomCode()
+        // A link leads to the room it names, also on a device that has a seat in another one.
+        const roomCode = ownRoomCode ?? code ?? null
+        const sessionKey = roomCode ? rememberedSessionKeyFor(roomCode) : rememberedSessionKey()
         if (sessionKey) {
           returnUnanswered = true
           ownSessionKey = sessionKey
-          sendNow({ type: 'returnToSeat', sessionKey })
+          sendNow({ type: 'returnToSeat', sessionKey, roomCode })
         }
-        const code = invitedRoomCode()
         if (code) {
           invitationUnanswered = true
           sendNow({ type: 'findRoom', code })
@@ -199,10 +210,32 @@ export function useRoomConnection() {
         setSiteAdminNotice(undefined)
         setReport(undefined)
       }
-      const forgetRoom = () => {
-        forgetSessionKey(ownSessionKey)
+      // The address of a room just left would lead back to it with the next connection.
+      const leaveOwnRoom = () => {
+        if (ownRoomCode && invitedRoomCode()?.toUpperCase() === ownRoomCode) {
+          leaveInvitationAddress()
+        }
+        ownRoomCode = undefined
         ownSessionKey = undefined
+      }
+      const forgetRoom = () => {
+        if (ownSessionKey) {
+          forgetSessionKey(ownSessionKey)
+        }
+        leaveOwnRoom()
         forgetShownRoom()
+      }
+      const sitIn = (roomCode: string) => {
+        if (!ownSessionKey || ownRoomCode === roomCode) {
+          return
+        }
+        ownRoomCode = roomCode
+        rememberSessionKey(ownSessionKey)
+        rememberSessionKeyOfRoom(roomCode, ownSessionKey)
+        const invited = invitedRoomCode()
+        if (invited && invited.toUpperCase() !== roomCode) {
+          leaveInvitationAddress()
+        }
       }
       const answersAnEarlierStage = () =>
         stageOfOwnAction.current !== undefined && stageOfOwnAction.current !== shownStage.current
@@ -284,6 +317,9 @@ export function useRoomConnection() {
             flushSync(() => setShowMoments((undrawn) => [...undrawn]))
           }
           watchUnanswered.current = false
+          if (!watchedRoomCode()) {
+            sitIn(message.code)
+          }
           setInvitationPending(false)
           setNotice(undefined)
           setRoom(message)
@@ -347,6 +383,7 @@ export function useRoomConnection() {
           setNotice('Dieser Raum wurde geschlossen.')
         } else if (message.type === 'roomDeleted') {
           stopSpectating()
+          leaveOwnRoom()
           forgetShownRoom()
           setNotice('Diesen Raum gibt es nicht mehr.')
         }

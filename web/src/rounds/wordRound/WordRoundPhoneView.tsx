@@ -45,9 +45,9 @@ export function WordRoundPhoneView({ content, allowedActions, act, problem }: Ph
     <p className="text-[0.875em] text-muted-foreground">Fertig: {view.done.join(', ')}</p>
   )
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 md:gap-2">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 sideways:gap-1 md:gap-2">
       <div className="flex items-center gap-[0.75em]">
-        <div className="text-[2.5em] md:text-[2em]">
+        <div className="text-[2.5em] sideways:text-[1.25em] md:text-[2em]">
           <p
             data-testid="word-round-letter"
             className="slot-number grid size-[1.5em] place-items-center rounded-lg bg-gold font-display leading-none text-ink"

@@ -89,7 +89,7 @@ export function HideAndSeekPhoneView({ content, allowedActions, act, problem }: 
       {problem && <Problem>{problem}</Problem>}
       {walks && (
         <InBar>
-          <div className="flex w-full items-center justify-center gap-4">
+          <div className="thumbs flex w-full items-center justify-center gap-4">
             <div className="hidden shrink-0 max-md:block pointer-coarse:block">
               <Stick onSteer={steer} />
             </div>
@@ -192,7 +192,11 @@ function Wardrobe({
   }, [])
 
   return (
-    <div role="group" aria-label="Verkleidung" className="grid min-w-0 grid-cols-2 gap-2 md:flex">
+    <div
+      role="group"
+      aria-label="Verkleidung"
+      className="grid min-w-0 grid-cols-2 gap-2 sideways:gap-1 md:flex"
+    >
       {COSTUMES.map(({ costume, name }, index) => (
         <Button
           key={costume}
@@ -256,7 +260,7 @@ function CatchButton({
     <Button
       type="button"
       disabled={!ready}
-      className="h-20 min-w-40 touch-none text-2xl select-none md:h-14"
+      className="h-20 min-w-40 touch-none sideways:min-w-0 text-2xl select-none md:h-14"
       onPointerDown={(event) => {
         event.preventDefault()
         press.current()

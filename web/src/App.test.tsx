@@ -823,7 +823,9 @@ describe('App', () => {
 
     render(<App />)
     act(() => FakeWebSocket.latest.open())
-    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'returnToSeat', sessionKey: 's3cret', roomCode: null },
+    ])
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
     expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
@@ -837,9 +839,86 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.open())
 
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'returnToSeat', sessionKey: 's3cret' },
+      { type: 'returnToSeat', sessionKey: 's3cret', roomCode: 'K7PQM' },
       { type: 'findRoom', code: 'K7PQM' },
     ])
+  })
+
+  it('shows the join page of the room in the link on a device with a seat in another room and keeps that seat', () => {
+    window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 's3cret')
+    window.history.replaceState(null, '', '/r/OTHER')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'rejected',
+        message: 'Dein Platz ist in einem anderen Raum.',
+      }),
+    )
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'OTHER', look: 'pixel' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum OTHER' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(window.localStorage.getItem(SESSION_KEY_STORAGE_NAME)).toBe('s3cret')
+  })
+
+  it('finds the seat in each room by the link of that room', () => {
+    const first = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 'first' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    first.unmount()
+    const second = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 'second' }))
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, code: 'OTHER' }))
+    second.unmount()
+
+    window.history.replaceState(null, '', '/r/k7pqm')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    expect(FakeWebSocket.latest.sent[0]).toEqual({
+      type: 'returnToSeat',
+      sessionKey: 'first',
+      roomCode: 'k7pqm',
+    })
+  })
+
+  it('returns to the room it shows after a lost connection, although another tab took a seat elsewhere', () => {
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 'first' }))
+      act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+      window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 'second')
+
+      act(() => FakeWebSocket.latest.close())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+
+      expect(FakeWebSocket.latest.sent[0]).toEqual({
+        type: 'returnToSeat',
+        sessionKey: 'first',
+        roomCode: 'K7PQM',
+      })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('forgets only the seat it leaves and the address of its room', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/r/K7PQM')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 'first' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 'second')
+
+    await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
+
+    expect(window.location.pathname).toBe('/')
+    expect(window.localStorage.getItem(SESSION_KEY_STORAGE_NAME)).toBe('second')
+    expect(window.localStorage.getItem('friendsduel.sessionKeysByRoom')).toBeNull()
   })
 
   it('returns to its seat from the waiting screen of an invitation link without showing the start page or the join page', () => {
@@ -868,7 +947,7 @@ describe('App', () => {
 
     expect(FakeWebSocket.latest.sent).toEqual([
       { type: 'resumeAccount', signInKey: 'k3y' },
-      { type: 'returnToSeat', sessionKey: 's3cret' },
+      { type: 'returnToSeat', sessionKey: 's3cret', roomCode: null },
     ])
   })
 
@@ -1110,7 +1189,9 @@ describe('App', () => {
 
       expect(FakeWebSocket.latest).not.toBe(lostConnection)
       act(() => FakeWebSocket.latest.open())
-      expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+      expect(FakeWebSocket.latest.sent).toEqual([
+        { type: 'returnToSeat', sessionKey: 's3cret', roomCode: 'K7PQM' },
+      ])
       expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
     } finally {
       vi.useRealTimers()
@@ -1278,7 +1359,9 @@ describe('App', () => {
     firstVisit.unmount()
     render(<App />)
     act(() => FakeWebSocket.latest.open())
-    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'returnToSeat', sessionKey: 's3cret', roomCode: null },
+    ])
   })
 
   it('asks only once to watch when the visitor chooses to watch while the connection is still being established', async () => {
@@ -1328,7 +1411,9 @@ describe('App', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.open())
 
-    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'returnToSeat', sessionKey: 's3cret', roomCode: null },
+    ])
   })
 
   it('returns to the start page with the reason and keeps its seat when the room is not available after reconnecting', () => {
@@ -1357,7 +1442,9 @@ describe('App', () => {
       firstVisit.unmount()
       render(<App />)
       act(() => FakeWebSocket.latest.open())
-      expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+      expect(FakeWebSocket.latest.sent).toEqual([
+        { type: 'returnToSeat', sessionKey: 's3cret', roomCode: null },
+      ])
     } finally {
       vi.useRealTimers()
     }
@@ -1671,6 +1758,30 @@ describe('App', () => {
       username: 'ben_k',
       password: 'geheim12',
     })
+  })
+
+  it('lets a guest with the link of a room sign in before joining and keeps a rejection out of the seat form', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'pixel' }))
+
+    await user.click(screen.getByRole('button', { name: 'Konto' }))
+    const dialog = screen.getByRole('dialog', { name: 'Konto' })
+    expect(within(dialog).getByRole('checkbox', { name: 'CRT-Filter' })).toBeInTheDocument()
+    await user.type(within(dialog).getByLabelText('Benutzername'), 'ben_k')
+    await user.type(within(dialog).getByLabelText('Passwort'), 'geheim12')
+    await user.click(within(dialog).getByRole('button', { name: 'Anmelden' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({
+      type: 'signIn',
+      username: 'ben_k',
+      password: 'geheim12',
+    })
+    act(() => FakeWebSocket.latest.receive({ type: 'rejected', message: 'Falsches Passwort.' }))
+    expect(within(dialog).getByRole('alert')).toHaveTextContent('Falsches Passwort.')
+
+    await user.click(within(dialog).getByRole('button', { name: 'Schließen' }))
+    expect(screen.getByRole('form', { name: 'Beitreten' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it('puts the account field on the stage of every room view of a player', () => {
@@ -2328,6 +2439,7 @@ describe('App', () => {
       await user.click(screen.getByRole('button', { name: 'Mit Konto anmelden' }))
       const signIn = { type: 'signInAsSuperAdmin', username: 'anna', password: 'geheim12' }
       expect(FakeWebSocket.latest.sent).toEqual([signIn])
+      act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
       act(() =>
         FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: 'anna', rooms: [] }),
       )
@@ -2337,7 +2449,7 @@ describe('App', () => {
       act(() => void vi.advanceTimersByTime(5_000))
       act(() => FakeWebSocket.latest.open())
 
-      expect(FakeWebSocket.latest.sent).toContainEqual(signIn)
+      expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'resumeSiteAdmin', key: 'adm1n' })
     } finally {
       vi.useRealTimers()
     }
@@ -2361,6 +2473,21 @@ describe('App', () => {
       'Dein Zugang zum Admin-Bereich ist beendet.',
     )
     expect(screen.queryByRole('region', { name: 'Raum K7PQM' })).not.toBeInTheDocument()
+  })
+
+  it('returns to the admin area with the key of an earlier visit and forgets the key once the access has ended', () => {
+    window.localStorage.setItem('friendsduel.siteAdminKey', 'adm1n')
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'resumeSiteAdmin', key: 'adm1n' })
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    expect(screen.getByRole('heading', { name: 'Räume' })).toBeInTheDocument()
+
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedOut' }))
+    expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
+    expect(window.localStorage.getItem('friendsduel.siteAdminKey')).toBeNull()
   })
 
   it('signs out of the admin area without a warning', async () => {
@@ -2701,6 +2828,7 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
     act(() =>
       FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
     )
@@ -2712,9 +2840,7 @@ describe('App', () => {
       act(() => FakeWebSocket.latest.open())
 
       expect(FakeWebSocket.latest).not.toBe(lostConnection)
-      expect(FakeWebSocket.latest.sent).toEqual([
-        { type: 'signInAsSiteAdmin', secret: 'Sesam öffne dich' },
-      ])
+      expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'resumeSiteAdmin', key: 'adm1n' })
       expect(screen.getByRole('region', { name: 'Raum K7PQM' })).toBeInTheDocument()
     } finally {
       vi.useRealTimers()
@@ -2727,6 +2853,7 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
     act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
     openArea('Einstellungen')
     act(() =>
@@ -2766,6 +2893,7 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
     act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
     openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
@@ -2999,7 +3127,10 @@ describe('look of the screens', () => {
     render(<App />)
 
     expect(shownLook()).toBe('pixel')
-    expect(Object.keys(window.localStorage)).toEqual([SESSION_KEY_STORAGE_NAME])
+    expect(Object.keys(window.localStorage).sort()).toEqual([
+      SESSION_KEY_STORAGE_NAME,
+      'friendsduel.sessionKeysByRoom',
+    ])
   })
 
   it('asks the server for Trickfilm when the room admin chooses it in the section Raum of the settings menu', async () => {
@@ -3013,7 +3144,7 @@ describe('look of the screens', () => {
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'setRoomLook', look: 'animated' }])
   })
 
-  it('puts the screens of a room in Trickfilm in front of the sunny valley of Trickfilm', () => {
+  it('puts the screens of a room in Trickfilm in front of the backdrop of Trickfilm', () => {
     render(<App />)
 
     act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { ChangeGame } from '@/components/ChangeGame'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { ReportMenu, ReportMenuButton } from '@/components/ReportProblem'
+import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
@@ -35,11 +37,12 @@ export function ResultPage({
   const corner = wide ? (
     accountField
   ) : (
-    <div className="flex items-center justify-end gap-2">
+    <div className="flex items-center justify-end gap-2 sideways:fixed sideways:top-3 sideways:right-3 sideways:z-20">
       {accountField}
       {settings ? (
         <PhoneMenu kind="admin">
           {settings}
+          <LeaveRoomButton />
           <ReportMenuButton />
         </PhoneMenu>
       ) : (
@@ -63,6 +66,7 @@ export function ResultPage({
               <Button className="max-md:flex-1" onClick={onReturnToLobby}>
                 Zurück in die Lobby
               </Button>
+              <ChangeGame room={room} className="max-md:flex-1" />
               {wide && settings}
             </>
           )

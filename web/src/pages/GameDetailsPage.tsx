@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import type { SignedInPlayer } from '@/account/account'
 import { randomAvatar } from '@/avatar/randomAvatar'
 import { rememberAvatar, rememberedAvatar } from '@/avatar/rememberedAvatar'
@@ -39,6 +39,7 @@ type GameDetailsPageProps = {
   onGo: (address: string) => void
   account?: SignedInPlayer
   problem?: string
+  accountField?: ReactNode
   notice?: string
 }
 
@@ -52,6 +53,7 @@ export function GameDetailsPage({
   onGo,
   account,
   problem,
+  accountField,
   notice,
 }: GameDetailsPageProps) {
   useEffect(onShowCatalog, [onShowCatalog])
@@ -59,8 +61,11 @@ export function GameDetailsPage({
 
   return (
     <Stage>
-      <MusicSwitch className="absolute top-3 right-3 z-10" />
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-4 px-4 py-6 max-xl:pt-16 md:max-w-6xl md:px-8">
+      <div className="absolute top-3 right-3 z-10 flex gap-2">
+        {accountField}
+        <MusicSwitch />
+      </div>
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-4 px-4 py-6 max-2xl:pt-16 md:max-w-6xl md:px-8">
         {notice && (
           <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
             {notice}
@@ -168,7 +173,8 @@ function PlayNow({ game, onStart, onStartWithoutPlaying, account, problem }: Pla
   const nickname = ownNickname ?? account?.nickname ?? guest.nickname
   const avatar = ownAvatar ?? account?.avatar ?? guest.avatar
   const [started, setStarted] = useState(false)
-  // A second click would only be rejected; a problem gives the buttons back.
+  // A second click would only be rejected; a problem gives the buttons back, also once it is dismissed.
+  if (started && problem) setStarted(false)
   const starting = started && !problem
 
   function open() {

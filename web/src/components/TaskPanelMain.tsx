@@ -125,8 +125,12 @@ export function TaskPanelMain({
       data-at-the-desk={atTheDesk || undefined}
       className="own-studio own-game mx-auto flex min-h-[calc(var(--screen-height,100dvh)-var(--footer-height,0px))] w-full max-w-md flex-col gap-2 px-4 py-2 md:max-w-7xl md:gap-3 md:px-8 md:py-4"
     >
-      {pauseNotice}
-      {problem && <Problem>{problem}</Problem>}
+      {(pauseNotice || problem) && (
+        <div className="studio-notices">
+          {pauseNotice}
+          {problem && <Problem>{problem}</Problem>}
+        </div>
+      )}
       {close ? (
         <div className="own-studio-close">
           <div className="own-studio-centre">

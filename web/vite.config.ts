@@ -17,6 +17,7 @@ export default defineConfig({
       '/music-snippets': { target: `http://localhost:${serverPort}`, xfwd: true },
       '/music-covers': { target: `http://localhost:${serverPort}`, xfwd: true },
       '/picture-images': { target: `http://localhost:${serverPort}`, xfwd: true },
+      '/device-keys': { target: `http://localhost:${serverPort}`, xfwd: true },
       '/spoken-answers': { target: `http://localhost:${serverPort}`, xfwd: true },
     },
   },
@@ -34,7 +35,7 @@ export default defineConfig({
       },
       {
         extends: true,
-        test: { name: 'browser test setup', environment: 'node', include: ['*.config.test.ts'] },
+        test: { name: 'browser test setup', environment: 'node', include: ['*.test.ts'] },
       },
     ],
   },

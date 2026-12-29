@@ -1,10 +1,12 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { LeavingRoomContext } from '@/connection/leavingRoom'
 import type { RoomView } from '@/generated/messages'
 import { ignoredInterventions, ignoredSettingsControls } from '@/test/rooms'
 import { onLargeScreen } from '@/test/largeScreen'
 import { inMenu } from '@/test/phoneMenu'
 import { roomInRound } from '@/test/roomInRound'
+import { GameChangeContext } from '@/connection/gameChange'
 import { DirectorBar, type DirectorControls } from './DirectorBar'
 
 const DIRECTOR = { nickname: 'Regie', admin: true, self: true, connected: true }
@@ -18,7 +20,6 @@ const IN_LOBBY: RoomView = {
 function controlsWith(own: Partial<DirectorControls> = {}): DirectorControls {
   return {
     onStartMatch: vi.fn(),
-    onLeave: vi.fn(),
     onCloseVote: vi.fn(),
     onCancelVote: vi.fn(),
     onStartNextRound: vi.fn(),
@@ -48,25 +49,31 @@ describe('DirectorBar', () => {
   })
 
   it('keeps everything but the next step in a menu on a small screen', async () => {
-    const onLeave = vi.fn()
-    render(<DirectorBar room={IN_LOBBY} controls={controlsWith({ onLeave })} />)
+    const leave = vi.fn()
+    render(
+      <LeavingRoomContext value={{ leave, duringEvening: false, plays: false }}>
+        <DirectorBar room={IN_LOBBY} controls={controlsWith()} />
+      </LeavingRoomContext>,
+    )
 
     expect(screen.queryByRole('button', { name: 'Raum verlassen' })).not.toBeInTheDocument()
     await userEvent.click(inMenu('Raum verlassen'))
 
-    expect(onLeave).toHaveBeenCalledOnce()
+    expect(leave).toHaveBeenCalledOnce()
   })
 
-  it('has nothing to decide once the role went to a player', () => {
+  it('can only leave the room once the role went to a player, in the lobby and during a game', () => {
     const directors = [{ ...DIRECTOR, admin: false }]
-    const { rerender, container } = render(
-      <DirectorBar room={{ ...IN_LOBBY, directors }} controls={controlsWith()} />,
-    )
-    expect(screen.getAllByRole('button')).toHaveLength(1)
-    expect(screen.getByRole('button', { name: 'Raum verlassen' })).toBeInTheDocument()
-
-    rerender(<DirectorBar room={{ ...roomInRound(), directors }} controls={controlsWith()} />)
-    expect(container).toBeEmptyDOMElement()
+    for (const room of [IN_LOBBY, roomInRound()]) {
+      const { unmount } = render(
+        <LeavingRoomContext value={{ leave: vi.fn(), duringEvening: true, plays: false }}>
+          <DirectorBar room={{ ...room, directors }} controls={controlsWith()} />
+        </LeavingRoomContext>,
+      )
+      expect(screen.getAllByRole('button')).toHaveLength(1)
+      expect(screen.getByRole('button', { name: 'Raum verlassen' })).toBeInTheDocument()
+      unmount()
+    }
   })
 
   it('closes a vote, calls it off and begins the evening after it', async () => {
@@ -110,6 +117,21 @@ describe('DirectorBar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Runde überspringen' }))
     expect(interventions.onSkipRound).toHaveBeenCalledOnce()
     expect(screen.queryByRole('button', { name: 'Antwort anerkennen' })).not.toBeInTheDocument()
+  })
+
+  it.each(['LOBBY', 'ROUND', 'RESULT'] as const)('changes the game in the phase %s', (phase) => {
+    onLargeScreen()
+    const change = { games: [], onShowCatalog: vi.fn(), onChange: vi.fn() }
+    render(
+      <GameChangeContext value={change}>
+        <DirectorBar
+          room={{ ...roomInRound(), phase, directors: [DIRECTOR] }}
+          controls={controlsWith()}
+        />
+      </GameChangeContext>,
+    )
+
+    expect(screen.getByRole('button', { name: /^Spiel (wechseln|wählen)$/ })).toBeInTheDocument()
   })
 
   it('offers to accept an answer after all when the game allows it', async () => {

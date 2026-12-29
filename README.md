@@ -17,7 +17,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen die meisten Spiele mit, vom Schätzduell bis zum Versteckspiel, und zählen in keiner Bestenliste.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
 - **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
-- **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit sonnigem Tal, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort. Über Pixel liegt ein Bild wie auf einem alten Röhrenfernseher; jedes Gerät kann diesen CRT-Filter für sich abstellen.
+- **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit einer Stadt in der Abenddämmerung, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort. Über Pixel liegt ein Bild wie auf einem alten Röhrenfernseher; jedes Gerät kann diesen CRT-Filter für sich abstellen.
 - **Antworten rufen statt tippen:** Mit einem KI-Schlüssel im Raum sprichst du deine Antwort nach dem Buzzern einfach ins Handy, beim Umfragebrett, bei Filmplakaten, Bildzoom und im Musikquiz.
 - **Vollbild:** Ein Knopf bringt in jedem Spiel den Spielbereich auf den ganzen Bildschirm, am Fernseher, Rechner und Handy.
 - **Titelmusik:** Auf der Startseite läuft leise eine eigene Spielshow-Melodie, bei dem, der den Raum eröffnet, bis zum Spielstart. Ein Knopf schaltet sie stumm.
@@ -43,7 +43,7 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
   <img src="docs/screenshots/phone-lobby.png" alt="Lobby auf dem Handy mit Playlist, QR-Code und beiden Teams" width="250">
 </p>
 
-Noch schneller geht es über die Spielebibliothek: Spiel aussuchen, „Schnelles Spiel eröffnen“ und den Link verschicken. Oder allein mit Bots ausprobieren.
+Noch schneller geht es über die Spielebibliothek: Spiel aussuchen, „Schnelles Spiel eröffnen“ und den Link verschicken. Oder allein mit Bots ausprobieren. Mit „Spiel wechseln“ geht es jederzeit mit einem anderen Spiel weiter.
 
 <p>
   <img src="docs/screenshots/game-levels/phone-library.jpg" alt="Spielebibliothek auf dem Handy mit Suche, Filter nach Schwierigkeit und Karten für jedes Spiel" width="250">

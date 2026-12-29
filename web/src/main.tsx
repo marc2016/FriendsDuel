@@ -6,6 +6,7 @@ import './index.css'
 import './looks/trickfilm/room.css'
 import './looks/trickfilm/games.css'
 import './looks/trickfilm/studio.css'
+import './looks/trickfilm/skyline.css'
 import './looks/stage3d/stage3d.css'
 
 layOutForTelevision()

@@ -133,7 +133,7 @@
 }
 
 /* Low signs, so that they end above the heads of the guests, who are larger than in Pixel. */
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   [data-look='animated'] .break-scores .score-sign {
     padding: 0.25rem 1.5rem;
   }

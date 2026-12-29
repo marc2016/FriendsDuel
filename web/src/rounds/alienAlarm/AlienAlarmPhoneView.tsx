@@ -180,7 +180,7 @@ function LaserControls({ watch, enabled }: { watch: AlarmWatch; enabled: boolean
   }, [watch])
 
   return (
-    <div className="flex w-full items-center justify-center gap-4">
+    <div className="thumbs flex w-full items-center justify-center gap-4">
       <div className="hidden shrink-0 max-md:block pointer-coarse:block">
         <Stick
           onSteer={(direction) => {
@@ -281,8 +281,8 @@ function AttackControls({
   }, [onChoose, spendOn])
 
   return (
-    <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:gap-4">
-      <div className="flex items-center gap-3 md:w-40 md:shrink-0 md:flex-col md:items-start md:gap-0">
+    <div className="thumbs flex w-full flex-col gap-2 md:flex-row md:items-center md:gap-4">
+      <div className="flex items-center gap-3 sideways:flex-col sideways:items-start sideways:gap-1 md:w-40 md:shrink-0 md:flex-col md:items-start md:gap-0">
         <p
           role="meter"
           aria-label="Kristalle"
@@ -301,7 +301,7 @@ function AttackControls({
           {missing !== null ? `Es fehlen ${missing} Kristalle.` : `${alien.name}: ${alien.hint}`}
         </p>
       </div>
-      <div className="grid min-w-0 flex-1 grid-cols-4 gap-2 md:grid-cols-8">
+      <div className="grid min-w-0 flex-1 grid-cols-4 gap-2 sideways:grid-cols-2 sideways:gap-1.5 md:grid-cols-8">
         {SENDABLE.map(({ kind, name, price, hint }) => (
           <Purchase
             key={kind}
@@ -360,11 +360,15 @@ function Purchase({
       variant={chosen ? 'default' : 'secondary'}
       aria-pressed={chosen}
       title={hint}
-      className="relative h-20 min-w-0 flex-col gap-0 overflow-hidden px-1 pt-1 pb-2.5 leading-none"
+      className="relative h-20 min-w-0 flex-col gap-0 overflow-hidden px-1 pt-1 pb-2.5 leading-none sideways:h-11 sideways:flex-row sideways:gap-1 sideways:pt-0"
       onClick={onClick}
     >
-      <StillPicture art={art} colour={colour} className={cn('h-7 w-10', !enough && 'opacity-45')} />
-      <span className="text-sm">{name}</span>
+      <StillPicture
+        art={art}
+        colour={colour}
+        className={cn('h-7 w-10 sideways:h-6 sideways:w-8', !enough && 'opacity-45')}
+      />
+      <span className="text-sm sideways:sr-only">{name}</span>
       <span className={cn('flex items-center gap-1 text-base', !enough && 'opacity-70')}>
         <StillPicture art={CRYSTAL} colour={colour} className="h-3.5 w-3" />
         {price}

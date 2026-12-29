@@ -538,7 +538,17 @@ public record Room(
     if (!isInTheRoom(removed) && !isDirector(removed)) {
       throw new RejectionException("Diesen Spieler gibt es in diesem Raum nicht.");
     }
-    RoomChange change = withPlayerTakenOut(removed, now, roundStarter);
+    return withPlayerGone(removed, now, roundStarter);
+  }
+
+  /** Whoever leaves gives up the seat, in every phase; the evening goes on without them. */
+  public RoomChange leftBy(Nickname nickname, Instant now, RoundStarter roundStarter) {
+    return withPlayerGone(nickname, now, roundStarter);
+  }
+
+  // Unlike a player removed by the room admin, this one may be the last one connected.
+  private RoomChange withPlayerGone(Nickname gone, Instant now, RoundStarter roundStarter) {
+    RoomChange change = withPlayerTakenOut(gone, now, roundStarter);
     return new RoomChange(
         change.room().withAbandonmentNoted(now), change.effects(), change.light());
   }
@@ -574,13 +584,6 @@ public record Room(
 
   public void requireClosableBy(Nickname requester) {
     requireAdmin(requester);
-  }
-
-  public Room leftBy(Nickname nickname, Instant now) {
-    if (match != null) {
-      throw new RejectionException("Während des Abends lässt sich der Raum nicht verlassen.");
-    }
-    return without(nickname).withAbandonmentNoted(now).withVoteClosedIfEveryoneIsDone(now);
   }
 
   // Time limits and the absence of an admin who was away already keep the time left at the stop.
@@ -791,6 +794,53 @@ public record Room(
         withIntro
             ? started.inIntroAt(now, greetingsOfTheConnectedPlayers(seed))
             : withLeadIfNeeded(started, now));
+  }
+
+  // ---- A room without a playlist, in which the room admin changes from game to game.
+
+  /** Whether the room plays one game at a time, not an evening of several or voted ones. */
+  public boolean playsSingleGames() {
+    return playlist.size() <= 1 && vote == null && !choice.isByVote();
+  }
+
+  /**
+   * Puts the game in place of the current one. In the lobby it waits there for the start. During or
+   * after a game that one is over without a result, and the new one is announced at once.
+   */
+  public Room withGameChangedBy(
+      Nickname requester,
+      String roundType,
+      Map<String, Object> settings,
+      Instant now,
+      long seed,
+      RoundStarter roundStarter) {
+    requireAdmin(requester);
+    if (!playsSingleGames()) {
+      throw new RejectionException(
+          "Das Spiel lässt sich nur wechseln, wenn der Abend keine Playlist hat.");
+    }
+    // The same game once more keeps what the room admin has set for it.
+    boolean again = !playlist.isEmpty() && playlist.getFirst().roundType().equals(roundType);
+    Room changed = again ? this : withPlaylist(List.of(new PlaylistEntry(roundType, settings, 1)));
+    return match == null
+        ? changed
+        : changed
+            .withRating(ratings, null)
+            .withMatch(null)
+            .startedBy(requester, now, seed, roundStarter);
+  }
+
+  public boolean hasOnePersonAmongBots() {
+    return players.size() > 1 && players.stream().filter(Player::isHuman).count() == 1;
+  }
+
+  public boolean hasThinkingBots() {
+    return players.stream().anyMatch(player -> player.isBot() && player.bot().thinks());
+  }
+
+  public Room withBotsAtLevel(BotLevel level) {
+    return withPlayers(
+        players.stream().map(player -> player.isBot() ? player.withLevel(level) : player).toList());
   }
 
   // ---- The vote of the players for the games, before the evening.

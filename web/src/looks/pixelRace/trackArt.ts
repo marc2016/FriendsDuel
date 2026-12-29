@@ -54,10 +54,23 @@ function colourOfRoad(x: number, y: number, along: number, distance: number, lap
   return x % 12 === 0 && y % 12 === 0 ? P.roadDot : P.road
 }
 
-/** Bushes, trees or cacti on a loose grid, wherever the road leaves room, and one lake. */
+type Spot = { x: number; y: number }
+
 function drawPlants(
   paint: Paint,
   track: TrackId,
+  size: { width: number; height: number },
+  around: AroundRoad,
+) {
+  const { lake, plants } = plantsBeside(size, around)
+  if (lake) {
+    drawLake(paint, lake.x, lake.y, lake.radius)
+  }
+  plants.forEach(({ x, y }) => drawPlant(paint, track, x, y))
+}
+
+/** Bushes, trees or cacti on a loose grid, wherever the road leaves room, and one lake. */
+export function plantsBeside(
   { width, height }: { width: number; height: number },
   around: AroundRoad,
 ) {
@@ -71,9 +84,7 @@ function drawPlants(
     }
   }
   const lake = Math.min(26, lakeAt.distance - HALF_ROAD - KERB - 6)
-  if (lake > 8) {
-    drawLake(paint, lakeAt.x, lakeAt.y, lake)
-  }
+  const plants: Spot[] = []
   let number = 0
   for (let y = 10; y < height; y += 34) {
     for (let x = 12; x < width; x += 38) {
@@ -82,10 +93,11 @@ function drawPlants(
       const top = y + ((number * 5) % 11)
       const fromLake = Math.hypot(left - lakeAt.x, top - lakeAt.y)
       if (around(left, top).distance > ROOM_FOR_A_BUSH && fromLake > lake + 16) {
-        drawPlant(paint, track, left, top)
+        plants.push({ x: left, y: top })
       }
     }
   }
+  return { lake: lake > 8 ? { x: lakeAt.x, y: lakeAt.y, radius: lake } : null, plants }
 }
 
 function drawLake(paint: Paint, x: number, y: number, radius: number) {

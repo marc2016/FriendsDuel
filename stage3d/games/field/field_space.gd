@@ -37,6 +37,11 @@ func heading(angle: float) -> Basis:
 	return Basis(Vector3.UP, -atan2(sin(angle) * ground, cos(angle)))
 
 
+## The same place of the picture, but in front of everything that stands on the field.
+func in_front(x: float, y: float, near := 500.0) -> Vector3:
+	return at(x, y) + facing().z * near
+
+
 static func world() -> World3D:
 	var air := Environment.new()
 	air.background_mode = Environment.BG_COLOR

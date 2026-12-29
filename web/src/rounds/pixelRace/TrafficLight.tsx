@@ -47,12 +47,14 @@ export function TrafficLight({ signalAt, driving }: TrafficLightProps) {
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
       <div
+        data-stage-panel
         className="flex gap-2 border-4 p-2 in-data-[look=animated]:rounded-full"
         style={{ backgroundColor: ink, borderColor: off }}
       >
         {LAMPS.map((lamp) => (
           <span
             key={lamp}
+            data-stage-panel
             className="size-8 in-data-[look=animated]:rounded-full md:size-14"
             style={{ backgroundColor: green ? go : count <= lamp ? red : off }}
           />
@@ -60,6 +62,8 @@ export function TrafficLight({ signalAt, driving }: TrafficLightProps) {
       </div>
       <p
         role="status"
+        data-stage-panel
+        data-stage-text
         className="px-3 in-data-[look=animated]:rounded-full font-display text-4xl text-gold md:text-6xl"
         style={{ backgroundColor: ink }}
       >

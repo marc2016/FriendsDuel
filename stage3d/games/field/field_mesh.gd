@@ -76,6 +76,23 @@ func rod(x: float, y: float, radius: float, high: float, colour: Color, up := 0.
 	return add(mesh, Transform3D(Basis.from_scale(size), _space.at(x, y, up + high / 2.0)), colour)
 
 
+## A flat piece of ground between any corners, `up` pixels above it.
+func ground(corners: PackedVector2Array, colour: Color, up := 0.1) -> FieldMesh:
+	var first := _points.size()
+	for corner in corners:
+		_points.append(_space.at(corner.x, corner.y, up))
+		_normals.append(Vector3.UP)
+		_colours.append(colour)
+	var parts := Geometry2D.triangulate_polygon(corners)
+	for i in range(0, parts.size(), 3):
+		var a := corners[parts[i]]
+		var b := corners[parts[i + 1]]
+		var c := corners[parts[i + 2]]
+		var clockwise := (b - a).cross(c - a) > 0.0
+		_indices.append_array([first + parts[i], first + parts[i + 1 if clockwise else i + 2], first + parts[i + 2 if clockwise else i + 1]])
+	return self
+
+
 ## Plain solids for models that move and turn, around their own origin.
 func box_at(at: Vector3, size: Vector3, colour: Color, turn := Vector3.ZERO) -> FieldMesh:
 	return add(Shapes.box(Vector3.ONE), Transform3D(Basis.from_euler(turn) * Basis.from_scale(size), at), colour)

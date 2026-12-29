@@ -26,6 +26,11 @@ export class Road {
     return this.points.length
   }
 
+  /** The middle line, for drawing it. */
+  get line() {
+    return this.points
+  }
+
   private point(index: number): Point {
     const [x, y] = this.points[((index % this.lap) + this.lap) % this.lap]
     return { x, y }

@@ -42,6 +42,13 @@ func _init() -> void:
 	add_child(writing)
 
 
+## Many equal solids on the field, see FieldSwarm.
+func swarm(shape: Mesh, see_through := false) -> FieldSwarm:
+	var made := FieldSwarm.of(shape, see_through)
+	space.add_child(made)
+	return made
+
+
 func _ready() -> void:
 	Page.picture_shown.connect(_on_picture)
 	Page.writing_shown.connect(_on_writing)

@@ -49,7 +49,7 @@ type Message =
   | { type: 'moment'; moment: ShowMoment }
   /** A playing field at this moment, see fields.ts. */
   | {
-      type: 'picture'
+      type: 'field'
       game: string
       part: string
       scenery?: Record<string, unknown>

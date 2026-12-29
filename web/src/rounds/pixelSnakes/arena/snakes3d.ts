@@ -82,7 +82,7 @@ export function startSnakes(
   const stop = startField3d({
     element: parent,
     game: 'pixelSnakes',
-    scenery: arena,
+    scenery: () => arena,
     picture: ({ width, height }) => {
       if (direction) {
         watch.steer(direction())

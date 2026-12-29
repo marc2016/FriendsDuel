@@ -52,26 +52,20 @@ func build_scenery(arena: Dictionary) -> void:
 		var out := Vector2(-4 if corner.x == 0 else 4, -4 if corner.y == 0 else 4)
 		mesh.ball(corner.x + out.x, corner.y + out.y, 9.0, FieldMesh.glow(Look.GOLD), 7.0)
 	space.add_child(mesh.node())
-	_shadows = _swarm(Shapes.rod(1.0, 1.0, 0.1), true)
-	_rings = _swarm(Shapes.rod(1.0, 1.0, 0.1), true)
-	_links = _swarm(FieldMesh.round_mesh())
-	_coins = _swarm(Shapes.rod(1.0, 1.0, 0.3))
-	_dust = _swarm(FieldMesh.round_mesh(), true)
-	_arrows = _swarm(Shapes.rod(0.0, 1.0, 1.0))
+	_shadows = swarm(Shapes.rod(1.0, 1.0, 0.1), true)
+	_rings = swarm(Shapes.rod(1.0, 1.0, 0.1), true)
+	_links = swarm(FieldMesh.round_mesh())
+	_coins = swarm(Shapes.rod(1.0, 1.0, 0.3))
+	_dust = swarm(FieldMesh.round_mesh(), true)
+	_arrows = swarm(Shapes.rod(0.0, 1.0, 1.0))
 	_signs = FieldSigns.new(space)
 	space.add_child(_signs)
 
 
-func _swarm(shape: Mesh, see_through := false) -> FieldSwarm:
-	var swarm := FieldSwarm.of(shape, see_through)
-	space.add_child(swarm)
-	return swarm
-
-
 func draw(_part: String, picture: Dictionary) -> void:
 	var swarms: Array[FieldSwarm] = [_shadows, _rings, _links, _coins, _dust, _arrows]
-	for swarm in swarms:
-		swarm.begin()
+	for each in swarms:
+		each.begin()
 	_signs.begin()
 	_draw_coins(picture.coins)
 	for snake: Dictionary in picture.snakes:
@@ -80,8 +74,8 @@ func draw(_part: String, picture: Dictionary) -> void:
 		_draw_crash(crash)
 	for arrow: Dictionary in picture.arrows:
 		_draw_arrow(arrow, picture.pixel)
-	for swarm in swarms:
-		swarm.done()
+	for each in swarms:
+		each.done()
 	_signs.done()
 
 
@@ -133,7 +127,7 @@ func _draw_arrow(arrow: Dictionary, pixel: float) -> void:
 	var way := Vector2.from_angle(arrow.angle)
 	# The tip of a cone points up, so it lies down on the glass of the window.
 	var basis := space.facing() * Basis(Vector3.BACK, -arrow.angle - PI / 2.0)
-	_arrows.put(Transform3D(basis.scaled_local(Vector3(size * 0.8, size * 1.7, size * 0.8)), space.at(arrow.x, arrow.y, 40.0) - space.facing().y * 40.0), Color(arrow.colour))
+	_arrows.put(Transform3D(basis.scaled_local(Vector3(size * 0.8, size * 1.7, size * 0.8)), space.in_front(arrow.x, arrow.y)), Color(arrow.colour))
 	if arrow.name:
 		var high := NAME_PIXELS * pixel
 		var inwards := 24.0 * pixel

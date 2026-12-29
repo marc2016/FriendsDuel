@@ -29,8 +29,8 @@ type Field = {
   game: string
   /** Where several elements show the same field, such as a map in the corner. */
   part?: string
-  /** What does not change during a game, such as the walls. Godot gets it once. */
-  scenery: Record<string, unknown>
+  /** What seldom changes, such as the walls. Godot gets it once, and again when it is another. */
+  scenery: () => object
   /** What is seen now, in an element of this size in CSS pixels. */
   picture: (size: Size, millis: number) => FieldPicture
 }
@@ -45,12 +45,12 @@ export function useFieldIn3d(game: string) {
 
 /** Sends the field for every picture on the screen until it is stopped. */
 export function startField3d({ element, game, part = 'main', scenery, picture }: Field) {
-  let known = false
+  let known: object | undefined
   let last = performance.now()
   let next = 0
   // Godot asks when its board is there, which may be after the first picture.
   const stopAnswering = onStage3d('fieldWanted', () => {
-    known = false
+    known = undefined
   })
   const show = () => {
     next = requestAnimationFrame(show)
@@ -63,20 +63,21 @@ export function startField3d({ element, game, part = 'main', scenery, picture }:
     // The game goes on also while nobody sees it, because the own steps are worked out here.
     const { windows, ...rest } = picture(size, millis)
     if (!canvas || !canvas.width || !box.width || !box.height) return
+    const standing = scenery()
     sendToStage3d({
-      type: 'picture',
+      type: 'field',
       game,
       part,
-      ...(!known && { scenery }),
+      ...(known !== standing && { scenery: standing }),
       picture: { ...rest, windows: windows.map((window) => placed(window, box, canvas)) },
     })
-    known = true
+    known = standing
   }
   next = requestAnimationFrame(show)
   return () => {
     cancelAnimationFrame(next)
     stopAnswering()
-    sendToStage3d({ type: 'picture', game, part, picture: null })
+    sendToStage3d({ type: 'field', game, part, picture: null })
   }
 }
 

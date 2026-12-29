@@ -60,7 +60,7 @@ func receive(message: Dictionary) -> void:
 			state_changed.emit(state)
 		"moment":
 			moment_played.emit(message.moment)
-		"picture":
+		"field":
 			picture_shown.emit(message)
 		"writing":
 			writing_shown.emit(message)

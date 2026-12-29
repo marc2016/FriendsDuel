@@ -96,6 +96,11 @@ Where the page keeps something of its own visible on the wall, such as the text 
 round, that element gets `data-stage3d-seen`, and `useStage3dDetail({ onPage: true })` tells the
 board to leave the place empty.
 
+A game of words and cards can extend `WordBoard` (`games/word_games/`) instead: it draws the view anew
+in `build()` on places in metres from the upper left corner, and `group("name", place)` makes a part
+that `play` can move with `pop`, `fly_in` or `turn_up`. Tabu, Undercover, "Wer bin ich?" and "Gleiche
+Welle" do so.
+
 ## Adding a scene
 
 1. A class that extends `StageSet`, in a folder of its own, listed in `SCENES` of `main.gd`. The

@@ -21,6 +21,8 @@ type DialProps = Omit<DialPicture, 'open'> & {
   /** A new number opens the flap over the target once more. */
   opening?: number
   onPoint?: (position: number) => void
+  /** The name under which the 3D show finds the dial, to draw its own one exactly there. */
+  spot?: string
   className?: string
 }
 
@@ -44,6 +46,7 @@ export function Dial({
   target,
   opening,
   onPoint,
+  spot,
   className,
 }: DialProps) {
   const look = useLook()
@@ -93,6 +96,7 @@ export function Dial({
       role="img"
       aria-label={describe({ left, right, needle, target })}
       data-testid="wavelength-dial"
+      data-stage-spot={spot}
       className={cn(
         'block w-full select-none pixel-picture',
         onPoint && 'cursor-pointer touch-none',

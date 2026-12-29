@@ -22,6 +22,9 @@ func _ready() -> void:
 	_quality.level_changed.connect(func(level): Page.tell("quality", {"level": level}))
 	_quality.too_slow.connect(func(): Page.give_up("too slow"))
 	_quality.begin(_level_of_the_page())
+	# Tests on software graphics are slow, but they have to see the 3D show.
+	if "quality=fixed" in OS.get_cmdline_user_args():
+		_quality.set_process(false)
 	if not OS.has_feature("web"):
 		add_child(load("res://demo/demo.gd").new())
 
@@ -53,6 +56,6 @@ func _on_moment(moment: Dictionary) -> void:
 # The page remembers how much this device can show and starts Godot with `-- quality=1`.
 func _level_of_the_page() -> int:
 	for argument in OS.get_cmdline_user_args():
-		if argument.begins_with("quality="):
+		if argument.begins_with("quality=") and argument != "quality=fixed":
 			return argument.trim_prefix("quality=").to_int()
 	return QualityKeeper.HIGH

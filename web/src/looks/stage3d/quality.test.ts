@@ -15,6 +15,12 @@ describe('the quality of the 3D show', () => {
     expect(rememberedQuality()).toBe(0)
   })
 
+  it('can be fixed for tests', () => {
+    window.localStorage.setItem(STORAGE_NAME, 'fixed')
+
+    expect(rememberedQuality()).toBe('fixed')
+  })
+
   it.each(['', '7', 'high'])('takes no notice of the stored value "%s"', (stored) => {
     window.localStorage.setItem(STORAGE_NAME, stored)
 

@@ -51,7 +51,7 @@ test('a visitor is in a game with bots at once and comes back to the game afterw
 
   await pressInMenu(anna, 'Runde überspringen')
   await anna.getByRole('button', { name: 'Zurück in die Lobby' }).click()
-  await pressInMenu(anna, 'Raum verlassen')
+  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
   await expect(anna.getByRole('heading', { name: 'Schätzduell' })).toBeVisible()
 })
 

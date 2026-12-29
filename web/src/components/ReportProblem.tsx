@@ -1,6 +1,8 @@
+import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { PixelIcon } from '@/components/settings/PixelIcon'
 import { Button } from '@/components/ui/button'
+import { useLeavingRoom } from '@/connection/leavingRoom'
 import { useReportProblem } from '@/connection/problemReports'
 
 const NAME = 'Problem melden'
@@ -11,11 +13,14 @@ export function ReportMenuButton() {
   return report && <MenuButton onClick={report}>{NAME}</MenuButton>
 }
 
-/** The menu of a player who has nothing else to find in one. */
+/** The menu of a player who is not the room admin: the way out and the report of a problem. */
 export function ReportMenu() {
+  const report = useReportProblem()
+  const leaving = useLeavingRoom()
   return (
-    useReportProblem() && (
+    (report || leaving) && (
       <PhoneMenu kind="player">
+        <LeaveRoomButton />
         <ReportMenuButton />
       </PhoneMenu>
     )

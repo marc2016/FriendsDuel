@@ -215,7 +215,7 @@ class GameVoteTest {
     assertThat(away.vote().isClosed()).isTrue();
     assertThat(away.vote().votesFor("tower")).isEqualTo(1);
 
-    Room left = waitingForCleo.leftBy(CLEO, START);
+    Room left = waitingForCleo.leftBy(CLEO, START, BuzzForPointsRound::start).room();
     assertThat(left.vote().isClosed()).isTrue();
     assertThat(left.vote().votesFor("tower")).isZero();
 

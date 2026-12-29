@@ -197,7 +197,9 @@ class RoomTest {
             .withPlayerAway(new Nickname("Cleo"), Instant.EPOCH);
 
     Room afterwards =
-        room.leftBy(new Nickname("Anna"), Instant.EPOCH).withPlayerBack(new Nickname("Cleo"));
+        room.leftBy(new Nickname("Anna"), Instant.EPOCH, BuzzForPointsRound::start)
+            .room()
+            .withPlayerBack(new Nickname("Cleo"));
 
     assertThat(afterwards.players())
         .containsExactly(
@@ -725,12 +727,24 @@ class RoomTest {
   }
 
   @Test
-  void aPlayerCannotLeaveTheRoomDuringTheEvening() {
+  void aPlayerWhoLeavesDuringTheEveningGivesUpTheSeatAndTheEveningGoesOn() {
     Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
 
-    assertThatThrownBy(() -> inBreak.leftBy(BEN, Instant.EPOCH))
-        .isInstanceOf(RejectionException.class)
-        .hasMessage("Während des Abends lässt sich der Raum nicht verlassen.");
+    Room left = inBreak.leftBy(BEN, Instant.EPOCH, BuzzForPointsRound::start).room();
+
+    assertThat(left.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(left.players()).extracting(Player::nickname).containsExactlyInAnyOrder(ANNA, CLEO);
+  }
+
+  @Test
+  void theAdminRolePassesOnWhenTheRoomAdminLeavesDuringTheEvening() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room left = inBreak.leftBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start).room();
+
+    assertThat(left.players().stream().filter(Player::admin))
+        .extracting(Player::nickname)
+        .containsExactly(BEN);
   }
 
   @Test
@@ -1761,7 +1775,10 @@ class RoomTest {
   void aRoomLeftByItsLastPlayerIsAbandoned24HoursLater() {
     Instant annaLeft = Instant.EPOCH.plusSeconds(8);
 
-    Room empty = Room.openedBy("ABCDE", ANNA, Team.RED).leftBy(ANNA, annaLeft);
+    Room empty =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .leftBy(ANNA, annaLeft, BuzzForPointsRound::start)
+            .room();
 
     assertThat(empty.isAbandonedAt(annaLeft.plus(Duration.ofHours(24)))).isTrue();
   }

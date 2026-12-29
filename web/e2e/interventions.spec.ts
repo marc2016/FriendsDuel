@@ -41,6 +41,36 @@ test('only the room admin has the control bar and pauses the evening for everyon
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 })
 
+test('during a game a player and the room admin leave after a question, and the others play on', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const cleo = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await followInvitation(cleo, anna)
+  await joinRoom(cleo, 'Cleo', 'Rot')
+  await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Cleo'])
+  await addTestRound(anna, 10)
+  await startEvening(anna)
+  await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+
+  await pressInMenu(anna, 'Raum verlassen')
+  await anna.getByRole('button', { name: 'Ja, verlassen' }).click()
+
+  await expect(anna.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
+  await expect(ben.getByRole('region', CONTROL_BAR)).toBeVisible()
+  await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+  await pressInMenu(cleo, 'Raum verlassen')
+  await cleo.getByRole('button', { name: 'Abbrechen' }).click()
+  await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+  await pressInMenu(cleo, 'Raum verlassen')
+  await cleo.getByRole('button', { name: 'Ja, verlassen' }).click()
+  await expect(cleo.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
+})
+
 test('once the role has moved on, the control bar appears for the new room admin', async ({
   browser,
 }) => {
@@ -53,7 +83,7 @@ test('once the role has moved on, the control bar appears for the new room admin
   await followInvitation(cleo, anna)
   await joinRoom(cleo, 'Cleo', 'Rot')
   await expect(playersIn(ben, 'Rot')).toHaveText(['Anna', 'Cleo'])
-  await pressInMenu(anna, 'Raum verlassen')
+  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
   await expect(ben.getByRole('listitem').filter({ hasText: 'Raum-Admin' })).toHaveText(/Ben/)
 
   await addTestRound(ben, 10)

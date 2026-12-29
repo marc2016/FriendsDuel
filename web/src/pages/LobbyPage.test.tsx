@@ -1,3 +1,4 @@
+import { LeavingRoomContext } from '@/connection/leavingRoom'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
@@ -204,8 +205,8 @@ describe('LobbyPage', () => {
       ).toBeGreaterThan(0)
     }
     expect(playlistEntries()).toHaveLength(2)
+    expect(screen.getByRole('button', { name: 'Raum verlassen' })).toBeInTheDocument()
     expect(inMenu('Zu Rot wechseln')).toBeInTheDocument()
-    expect(inMenu('Raum verlassen')).toBeInTheDocument()
   })
 
   it('stands on the studio stage', () => {
@@ -353,14 +354,14 @@ describe('LobbyPage', () => {
     expect(screen.queryByRole('button', { name: 'Zu Blau wechseln' })).not.toBeInTheDocument()
   })
 
-  it('lets the viewer leave the room', async () => {
+  it('lets the viewer leave the room without opening the menu', async () => {
     const user = userEvent.setup()
-    const onLeave = vi.fn()
-    renderLobby({ onLeave })
+    const leave = vi.fn()
+    render(lobbyWith({}, leave))
 
-    await user.click(inMenu('Raum verlassen'))
+    await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
 
-    expect(onLeave).toHaveBeenCalledOnce()
+    expect(leave).toHaveBeenCalledOnce()
   })
 
   it('offers the room admin no controls on any figure or podium, but starting the evening and the settings menu', () => {
@@ -495,16 +496,17 @@ function renderLobby(props: Partial<ComponentProps<typeof LobbyPage>> = {}) {
   render(lobbyWith(props))
 }
 
-function lobbyWith(props: Partial<ComponentProps<typeof LobbyPage>>) {
+function lobbyWith(props: Partial<ComponentProps<typeof LobbyPage>>, leave = vi.fn()) {
   return (
-    <LobbyPage
-      room={room}
-      onChangeTeam={vi.fn()}
-      onLeave={vi.fn()}
-      settingsControls={ignoredSettingsControls()}
-      onStartMatch={vi.fn()}
-      {...props}
-    />
+    <LeavingRoomContext value={{ leave, duringEvening: false }}>
+      <LobbyPage
+        room={room}
+        onChangeTeam={vi.fn()}
+        settingsControls={ignoredSettingsControls()}
+        onStartMatch={vi.fn()}
+        {...props}
+      />
+    </LeavingRoomContext>
   )
 }
 

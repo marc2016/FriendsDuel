@@ -413,7 +413,17 @@ public record Room(
     if (!isInTheRoom(removed)) {
       throw new RejectionException("Diesen Spieler gibt es in diesem Raum nicht.");
     }
-    RoomChange change = withPlayerTakenOut(removed, now, roundStarter);
+    return withPlayerGone(removed, now, roundStarter);
+  }
+
+  /** Whoever leaves gives up the seat, in every phase; the evening goes on without them. */
+  public RoomChange leftBy(Nickname nickname, Instant now, RoundStarter roundStarter) {
+    return withPlayerGone(nickname, now, roundStarter);
+  }
+
+  // Unlike a player removed by the room admin, this one may be the last one connected.
+  private RoomChange withPlayerGone(Nickname gone, Instant now, RoundStarter roundStarter) {
+    RoomChange change = withPlayerTakenOut(gone, now, roundStarter);
     return new RoomChange(
         change.room().withAbandonmentNoted(now), change.effects(), change.light());
   }
@@ -449,13 +459,6 @@ public record Room(
 
   public void requireClosableBy(Nickname requester) {
     requireAdmin(requester);
-  }
-
-  public Room leftBy(Nickname nickname, Instant now) {
-    if (match != null) {
-      throw new RejectionException("Während des Abends lässt sich der Raum nicht verlassen.");
-    }
-    return without(nickname).withAbandonmentNoted(now).withVoteClosedIfEveryoneIsDone(now);
   }
 
   // Time limits and the absence of an admin who was away already keep the time left at the stop.

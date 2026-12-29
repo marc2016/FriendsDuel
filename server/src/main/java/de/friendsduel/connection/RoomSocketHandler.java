@@ -410,6 +410,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
         Optional<String> roomCode = participants.seatHeldWith(sessionKey).map(Seat::roomCode);
         if (roomCode.isEmpty()) {
           tellWhyThereIsNoSeat(session, sessionKey);
+        } else if (returnToSeat.isForAnotherRoomThan(roomCode.get())) {
+          throw new RejectionException("Dein Platz ist in einem anderen Raum.");
         } else if (!rooms.contains(roomCode.get())) {
           // The saved room could not be read at the restart; the browser keeps its key meanwhile.
           throw new RejectionException("Dieser Raum ist gerade nicht verfügbar.");
@@ -1466,15 +1468,13 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // The seat is looked up within the turn of its room: it may have moved to a newer connection.
   private void leaveRoom(WebSocketSession session) {
     Seat seat = participants.seatOf(session);
-    Room room =
+    RoomChange change =
         changeKeepingTime(
-                seat.roomCode(),
-                found -> RoomChange.withoutEffects(found.leftBy(seat.nickname(), clock.instant())))
-            .room();
+            seat.roomCode(), found -> found.leftBy(seat.nickname(), clock.instant(), roundTypes));
     participants.surrenderSeatAndSessionKeyOf(session);
-    scheduleDeletionIfAbandoned(room);
+    scheduleDeletionIfAbandoned(change.room());
     participants.reply(session, new RoomLeft());
-    participants.showToEveryoneIn(room);
+    showAndTell(change);
   }
 
   private void removePlayer(WebSocketSession session, String nickname) {

@@ -176,6 +176,38 @@ class ReturnToSeatAcceptanceTest {
   }
 
   @Test
+  void browserThatOpensTheLinkOfAnotherRoomIsNotTakenBackAndKeepsItsSeatForLater()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var annaWithTheOtherLink = BrowserConnection.open(port)) {
+      String roomOfAnna = anna.openRoom("Anna");
+      String roomOfBen = ben.openRoom("Ben");
+
+      returnTo(roomOfBen, annaWithTheOtherLink, anna.sessionKey());
+
+      assertThat(annaWithTheOtherLink.nextMessage().get("message").asString())
+          .isEqualTo("Dein Platz ist in einem anderen Raum.");
+      assertThat(annaWithTheOtherLink.joinRoom(roomOfBen, "Anna", "BLUE").get("code").asString())
+          .isEqualTo(roomOfBen);
+      try (var annaWithTheOldLink = BrowserConnection.open(port)) {
+        returnTo(roomOfAnna.toLowerCase(), annaWithTheOldLink, anna.sessionKey());
+
+        assertThat(annaWithTheOldLink.nextMessage().get("code").asString()).isEqualTo(roomOfAnna);
+      }
+    }
+  }
+
+  private static void returnTo(String roomCode, BrowserConnection browser, String sessionKey)
+      throws Exception {
+    browser.send(
+        """
+        {"type":"returnToSeat","sessionKey":"%s","roomCode":"%s"}
+        """
+            .formatted(sessionKey, roomCode));
+  }
+
+  @Test
   void sessionKeyOfAPlayerWhoLeftTheRoomNoLongerLeadsToASeat() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);

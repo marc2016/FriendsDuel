@@ -1,0 +1,73 @@
+{
+  "skins": {
+    "PORCELAIN": "#f6d3b8",
+    "LIGHT": "#ecc0a0",
+    "BEIGE": "#e0ac85",
+    "TAN": "#c98b5e",
+    "BROWN": "#8d5a3b",
+    "DEEP": "#5a3825",
+    "SKY": "#8fd0ff",
+    "MINT": "#9be08b",
+    "LILAC": "#c9a2ff",
+    "GOLD": "#ffd75e"
+  },
+  "hairColours": {
+    "DARK_BROWN": "#2b1a10",
+    "BROWN": "#6b3b1f",
+    "STRAWBERRY_BLOND": "#c98a3e",
+    "BLOND": "#f1d27a",
+    "GREY": "#d9d9d9",
+    "PINK": "#e24a8b",
+    "BLUE": "#4fb6ff",
+    "GREEN": "#46c46a"
+  },
+  "topColours": {
+    "WHITE": "#ffffff",
+    "NAVY": "#2b3a7a",
+    "GOLD": "#ffcc33",
+    "TEAL": "#2ec4a0",
+    "ORANGE": "#ff8a3d",
+    "PURPLE": "#a46bff",
+    "ROSE": "#e9435e",
+    "BLUE": "#3d8bff",
+    "GREEN": "#46c46a",
+    "PINK": "#ff9fd0",
+    "SKY": "#8fd0ff",
+    "GREY": "#a3a9c2"
+  },
+  "scarves": { "RED": "#ff5a5f", "BLUE": "#3fa9ff", "": "#ffc94a" },
+  "fixed": {
+    "beanie": "#ff8a3d",
+    "beanie_brim": "#ffb27a",
+    "top_hat": "#1b1b24",
+    "hat_band": "#e9435e",
+    "gold": "#ffcc33",
+    "jewel": "#e9435e",
+    "headphones": "#a46bff",
+    "dungarees": "#3d6fd6",
+    "white": "#ffffff",
+    "trousers": "#2b2d55",
+    "shoes": "#f2f0ff",
+    "lens": "#d6efff",
+    "sunglasses": "#111111",
+    "freckles": "#a0522d",
+    "blush": "#ff7a86",
+    "metal": "#c4bfe6",
+    "joint": "#8a84b8",
+    "visor": "#17162c",
+    "robot_eyes": "#4dff9a",
+    "dark": "#15174a"
+  },
+  "host": {
+    "skin": "#e8b890",
+    "hair": "#2a1a10",
+    "suit": "#ffd23f",
+    "suit_edge": "#b8862a",
+    "shirt": "#fff4c0",
+    "bow_tie": "#ff3f5a",
+    "trousers": "#1a1030",
+    "shoes": "#e8e2ff",
+    "microphone": "#3a3050",
+    "microphone_grille": "#9a92c0"
+  }
+}

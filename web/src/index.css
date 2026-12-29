@@ -4323,7 +4323,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
   pointer-events: auto;
 }
 
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-lg)) and (height >= 30rem) {
   .director-bar {
     inset: auto 8rem 2rem;
     min-height: 5rem;
@@ -4332,7 +4332,7 @@ button:is(.vote-choice, .vote-back):focus-visible {
 }
 
 /* Read and pressed from the sofa. */
-@media (width >= theme(--breakpoint-xl)) {
+@media (width >= theme(--breakpoint-xl)) and (height >= 30rem) {
   .director-bar button {
     height: 3.5rem;
     padding-inline: 1.5rem;

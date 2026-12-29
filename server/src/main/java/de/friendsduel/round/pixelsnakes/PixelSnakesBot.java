@@ -94,12 +94,14 @@ final class PixelSnakesBot {
         .orElseGet(() -> new Spot(state.arena().width() / 2.0, state.arena().height() / 2.0));
   }
 
-  /** The others' bodies in reach, and where their heads will be soon. */
+  /** The opponents' bodies in reach, and where their heads will be soon. */
   private static List<Spot> obstaclesNear(PixelSnakes state, Snake snake, int ahead) {
     double reach = ahead * PixelSnakesRules.WAY_PER_TICK + KEEPS_AWAY;
     List<Spot> near = new ArrayList<>();
     for (Snake other : state.snakes()) {
-      if (other.player().equals(snake.player()) || !other.inArena()) {
+      if (other.player().equals(snake.player())
+          || state.areTeammates(snake.player(), other.player())
+          || !other.inArena()) {
         continue;
       }
       for (int part = 0; part < other.trail().size(); part += CHECKED_EVERY) {

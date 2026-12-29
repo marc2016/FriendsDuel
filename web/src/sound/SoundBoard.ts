@@ -18,13 +18,27 @@ const DUCK_SECONDS = 0.3
 const VOICE_VOLUME = 0.8
 
 /** Recorded sounds under public/sounds, see docs/betrieb.md for where they come from. */
-export type Recording = 'talkShowMusic' | 'applause' | 'ooh' | 'cameraMove'
+export type Recording =
+  | MusicTrack
+  | 'applause'
+  | 'ooh'
+  | 'cameraMove'
+  | 'cameraClick'
+  | 'arrivalCheer'
+  | 'arrivalApplause'
+
+/** What runs in a loop: the talk show corner has its music, and so has the red carpet. */
+export type MusicTrack = 'talkShowMusic' | 'arrivalMusic'
 
 const RECORDINGS: Record<Recording, string> = {
   talkShowMusic: '/sounds/talk-show-music.mp3',
   applause: '/sounds/applause.mp3',
   ooh: '/sounds/ooh.mp3',
   cameraMove: '/sounds/camera-move.mp3',
+  arrivalMusic: '/sounds/arrival-music.mp3',
+  cameraClick: '/sounds/camera-click.mp3',
+  arrivalCheer: '/sounds/arrival-cheer.mp3',
+  arrivalApplause: '/sounds/arrival-applause.mp3',
 }
 
 const TONES: Record<Sound, Tone[]> = {
@@ -56,11 +70,11 @@ const TONES: Record<Sound, Tone[]> = {
 export class SoundBoard {
   private context?: AudioContext
   private readonly recordings = new Map<Recording, AudioBuffer>()
-  private music?: { source: AudioBufferSourceNode; gain: GainNode }
+  private music?: { track: MusicTrack; source: AudioBufferSourceNode; gain: GainNode }
   private readonly hostLines = new Map<string, AudioBuffer>()
   private hostSpeaks?: { source?: AudioBufferSourceNode }
   private loadedFor?: AudioContext
-  private musicWanted = false
+  private musicWanted?: MusicTrack
   private readonly listeners = new Set<() => void>()
 
   get unlocked() {
@@ -129,29 +143,35 @@ export class SoundBoard {
       }),
     )
     if (this.musicWanted) {
-      this.startMusic()
+      this.startMusic(this.musicWanted)
     }
   }
 
   /** Plays a recording once, after a delay if one is given; says whether it could. */
-  playRecording(recording: Recording, delaySeconds = 0) {
+  playRecording(recording: Recording, delaySeconds = 0, { volume = VOLUME, speed = 1 } = {}) {
     const buffer = this.recordings.get(recording)
     if (!this.context || !buffer) {
       return false
     }
     const source = this.context.createBufferSource()
     source.buffer = buffer
+    if (speed !== 1) {
+      source.playbackRate.value = speed
+    }
     const voice = this.context.createGain()
-    voice.gain.value = VOLUME
+    voice.gain.value = volume
     source.connect(voice).connect(this.context.destination)
     source.start(this.context.currentTime + delaySeconds)
     return true
   }
 
-  /** Lets the talk show music run quietly in a loop, fading in. */
-  startMusic() {
-    this.musicWanted = true
-    const buffer = this.recordings.get('talkShowMusic')
+  /** Lets music run quietly in a loop, fading in; other music that still runs fades out. */
+  startMusic(track: MusicTrack) {
+    if (this.music && this.music.track !== track) {
+      this.stopMusic()
+    }
+    this.musicWanted = track
+    const buffer = this.recordings.get(track)
     if (!this.context || !buffer || this.music) {
       return
     }
@@ -167,12 +187,12 @@ export class SoundBoard {
     )
     source.connect(gain).connect(this.context.destination)
     source.start()
-    this.music = { source, gain }
+    this.music = { track, source, gain }
   }
 
   /** Fades the music out. */
   stopMusic() {
-    this.musicWanted = false
+    this.musicWanted = undefined
     if (!this.context || !this.music) {
       return
     }

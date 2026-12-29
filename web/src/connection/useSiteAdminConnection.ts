@@ -18,14 +18,14 @@ import type {
   SiteSettingsView,
   UsageStatisticsView,
 } from '@/generated/messages'
+import { keyOfDevice } from '@/lib/keyOfDevice'
+
+const siteAdminKey = keyOfDevice('site-admin')
 
 const ACCESS_ENDED = 'Dein Zugang zum Admin-Bereich ist beendet. Melde dich neu an.'
 
 export function useSiteAdminConnection() {
   const socket = useRef<WebSocket | null>(null)
-  // Kept to sign in again after a lost connection, only as long as the page is open.
-  const attemptedSignIn = useRef<ClientMessageUnion>(undefined)
-  const signedInWith = useRef<ClientMessageUnion>(undefined)
   const signingOut = useRef(false)
   const accessEnded = useRef(false)
   const signInAgainUnanswered = useRef(false)
@@ -50,10 +50,12 @@ export function useSiteAdminConnection() {
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
 
-    function forgetSignIn() {
+    function endAccess() {
       accessEnded.current = true
-      attemptedSignIn.current = undefined
-      signedInWith.current = undefined
+      showSignIn()
+    }
+
+    function showSignIn() {
       setRooms(undefined)
       setAccounts(undefined)
       setAccountNotice(undefined)
@@ -71,10 +73,13 @@ export function useSiteAdminConnection() {
       socket.current = connection
       connection.addEventListener('open', () => {
         setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
-        const signInAgain = signedInWith.current
-        if (!givenUp && signInAgain !== undefined) {
+        const key = siteAdminKey.remembered()
+        if (!givenUp && key) {
+          accessEnded.current = false
           signInAgainUnanswered.current = true
-          connection.send(JSON.stringify(signInAgain))
+          connection.send(JSON.stringify({ type: 'resumeSiteAdmin', key }))
+        } else if (!givenUp) {
+          showSignIn()
         }
       })
       connection.addEventListener('message', (event: MessageEvent<string>) => {
@@ -85,18 +90,21 @@ export function useSiteAdminConnection() {
         }
         if (message.type === 'rejected' && signInAgainUnanswered.current) {
           signInAgainUnanswered.current = false
-          forgetSignIn()
+          endAccess()
         } else if (message.type === 'siteAdminSignedOut') {
           signInAgainUnanswered.current = false
           noticeOnceAnswered.current = undefined
-          forgetSignIn()
+          siteAdminKey.forget()
+          endAccess()
           setProblem(signingOut.current ? undefined : ACCESS_ENDED)
           signingOut.current = false
+        } else if (message.type === 'siteAdminSignedIn') {
+          siteAdminKey.keep(message.key)
         } else if (message.type === 'roomOverview') {
           // An overview may still have been on its way when the access ended.
           if (accessEnded.current) return
+          if (signInAgainUnanswered.current) siteAdminKey.keep()
           signInAgainUnanswered.current = false
-          signedInWith.current ??= attemptedSignIn.current
           setRooms(message.rooms)
           setSignedInAs(message.signedInAs ?? undefined)
           setOverviewCurrent(true)
@@ -160,16 +168,14 @@ export function useSiteAdminConnection() {
   const signIn = useCallback(
     (secret: string) => {
       accessEnded.current = false
-      attemptedSignIn.current = { type: 'signInAsSiteAdmin', secret }
-      send(attemptedSignIn.current)
+      send({ type: 'signInAsSiteAdmin', secret })
     },
     [send],
   )
   const signInWithAccount = useCallback(
     (username: string, password: string) => {
       accessEnded.current = false
-      attemptedSignIn.current = { type: 'signInAsSuperAdmin', username, password }
-      send(attemptedSignIn.current)
+      send({ type: 'signInAsSuperAdmin', username, password })
     },
     [send],
   )

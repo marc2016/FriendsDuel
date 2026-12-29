@@ -4,9 +4,9 @@ import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMut
 import { useShowSound } from './useShowSound'
 
 /** The sounds of the television: on from the start, with a switch to mute them. */
-export function useSpectatorSound(phase?: RoomView['phase']) {
+export function useSpectatorSound(phase?: RoomView['phase'], guestsArrive = false) {
   const [muted, setMuted] = useState(rememberedSpectatorMuted)
-  const { unlocked, ...sound } = useShowSound(phase, { open: true, muted })
+  const { unlocked, ...sound } = useShowSound(phase, { open: true, muted, guestsArrive })
   const asksToUnlock = unlocked === false && !muted
   return {
     ...sound,

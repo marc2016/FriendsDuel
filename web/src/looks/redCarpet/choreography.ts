@@ -25,8 +25,8 @@ export const GO_IN = [3_400, 3_900] as const
 export const NAME_TAG = [1_300, 3_500] as const
 export const WAVE = [2_500, 3_000] as const
 export const FLASH_MILLIS = 140
-const ARRIVAL_FLASHES = [1_750, 2_000, 2_300, 2_550, 2_800, 3_050, 3_300]
-const OPENING_FLASHES: [number, number][] = [
+export const ARRIVAL_FLASHES = [1_750, 2_000, 2_300, 2_550, 2_800, 3_050, 3_300]
+export const OPENING_FLASHES: [number, number][] = [
   [900, 1],
   [1_300, 3],
   [1_700, 0],

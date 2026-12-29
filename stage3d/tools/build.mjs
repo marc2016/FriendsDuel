@@ -126,7 +126,6 @@ if (process.argv.includes('--test')) {
   process.exit()
 }
 const templateFile = await template()
-rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 run('--import')
 

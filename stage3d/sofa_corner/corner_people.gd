@@ -2,7 +2,9 @@
 class_name CornerPeople
 extends Node3D
 
-const FASTEST_STEPS := 3.0
+const FASTEST_PACE := 7.0
+## How quickly the steps follow the speed, so that they do not stutter with the frames.
+const PACE_PER_SECOND := 8.0
 const TURNS_PER_SECOND := 9.0
 
 var _layout: CornerLayout
@@ -115,9 +117,10 @@ func _place_host(
 
 
 func _walk(figure: Figure, at: Transform3D, direction: int, delta: float) -> void:
-	if delta > 0.0 and "pace" in figure:
+	if delta > 0.0:
 		var speed := figure.position.distance_to(at.origin) / delta
-		figure.set("pace", clampf(speed / Figure.WALK_SPEED, 1.0, FASTEST_STEPS))
+		var pace := clampf(speed / Figure.WALK_SPEED, 1.0, FASTEST_PACE)
+		figure.pace = lerpf(figure.pace, pace, minf(1.0, PACE_PER_SECOND * delta))
 	if direction < 0:
 		at.basis = at.basis.rotated(Vector3.UP, PI)
 	elif direction == 0:

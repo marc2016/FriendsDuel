@@ -10,6 +10,7 @@ export function SoundUnlock({ sound, soundOn }: { sound: SnippetSound; soundOn: 
   return (
     <Button
       type="button"
+      data-stage-spot="sound-unlock"
       variant="secondary"
       className="w-full"
       onClick={(event: MouseEvent) => {
@@ -32,6 +33,7 @@ export function SoundSwitch({
   return (
     <Button
       type="button"
+      data-stage-spot="sound-switch"
       role="switch"
       aria-checked={soundOn}
       variant="secondary"

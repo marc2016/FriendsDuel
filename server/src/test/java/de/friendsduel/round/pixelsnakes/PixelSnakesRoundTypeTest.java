@@ -34,6 +34,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 class PixelSnakesRoundTypeTest {
 
+  private static final Nickname FRITZ = new Nickname("Fritz");
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final Instant ROUND_START = Instant.parse("2026-12-19T20:00:00Z");
   private static final Instant PLAY_FROM = ROUND_START.plusSeconds(3);
@@ -224,6 +225,44 @@ class PixelSnakesRoundTypeTest {
     assertThat(without.coins()).hasSize(12);
     assertThat(without.coinsWanted()).isEqualTo(10);
     assertThat(snakes.allows(without, DIRK, RoundAction.SUGGEST)).isFalse();
+  }
+
+  @Test
+  void aLatePlayerGetsASnakeWithAnOwnColourAndMaySteer() {
+    PixelSnakes round = playing();
+    for (int tick = 0; tick < 30; tick++) {
+      round = tick(round).state();
+    }
+
+    PixelSnakes joined = snakes.withLatePlayer(round, FRITZ, Team.RED).orElseThrow();
+
+    PixelSnakesView view = snakes.viewFor(joined, new Viewer.Player(FRITZ, Team.RED));
+    assertThat(view.me()).isEqualTo("Fritz");
+    assertThat(view.snakes().getLast().team()).isEqualTo(Team.RED);
+    assertThat(view.snakes().getLast().trail()).hasSize(2 * 18);
+    assertThat(view.snakes()).extracting(PixelSnakesView.SnakeView::colour).doesNotHaveDuplicates();
+    assertThat(snakes.allows(joined, FRITZ, RoundAction.SUGGEST)).isTrue();
+    PixelSnakes steered = tick(steer(joined, FRITZ, joined.tick() + 1, 77)).state();
+    assertThat(steered.snakeOf(FRITZ).orElseThrow().wanted()).isEqualTo(77);
+    assertThat(steered.coins()).hasSize(14);
+  }
+
+  @Test
+  void aPlayerMayComeBackInTheCountdownAndAlsoAfterBeingRemovedInTheOtherTeam() {
+    assertThat(snakes.withLatePlayer(started(), FRITZ, Team.BLUE)).isPresent();
+    PixelSnakes without = snakes.handle(playing(), new PlayerLeft(DIRK, PLAY_FROM)).state();
+
+    PixelSnakes joined = snakes.withLatePlayer(without, DIRK, Team.RED).orElseThrow();
+
+    assertThat(joined.players()).containsEntry(DIRK, Team.RED).hasSize(4);
+    assertThat(joined.areTeammates(DIRK, CARLA)).isFalse();
+  }
+
+  @Test
+  void nobodyGetsInAfterTheFinalWhistle() {
+    PixelSnakes whistled = snakes.handle(playing(), new TimeUp(PLAY_FROM.plusSeconds(120))).state();
+
+    assertThat(snakes.withLatePlayer(whistled, FRITZ, Team.RED)).isEmpty();
   }
 
   @Test

@@ -116,3 +116,53 @@ test('a phone steers with the stick and a computer with the keys through the are
   await shot(screen, 'tv-pixel-snakes-result')
   await expect(scoreboardOf(anna)).toContainText(/\d/, { timeout: 30_000 })
 })
+
+test('a phone that was locked when the round began gets its snake and the stick once it is back', async ({
+  browser,
+}) => {
+  test.setTimeout(90_000)
+  const anna = await (await device(browser)).newPage()
+  const ben = await (await device(browser)).newPage()
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  // Without anyone in a team the evening would pause.
+  const carla = await (await device(browser)).newPage()
+  await followInvitation(carla, anna)
+  await joinRoom(carla, 'Carla', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben', 'Carla'])
+  await watchOn(screen, anna)
+  await addPixelSnakes(anna, 60)
+  const room = ben.url()
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  const next = anna.getByRole('button', { name: 'Nächste Runde starten' })
+  await expect(next).toBeVisible()
+  // A page that is gone is like a locked phone: its connection is closed.
+  await ben.goto('about:blank')
+  await next.click()
+  const rows = screen.getByRole('list', { name: 'Schlangen nach Länge' }).getByRole('listitem')
+  await expect(rows).toHaveCount(2)
+  await expect(screen.getByText("Gleich geht's los")).toBeHidden({ timeout: 10_000 })
+
+  await ben.goto(room)
+
+  const stick = ben.getByTestId('stick')
+  await expect(stick).toBeInViewport({ ratio: 1 })
+  await expect(ben.getByRole('img', { name: 'Die Arena um deine Schlange' })).toBeVisible()
+  await expect(rows.filter({ hasText: 'Ben' })).toBeVisible()
+  // Only a snake that is steered stays in the arena: it reaches the wall within nine seconds.
+  const { x, y, width } = (await stick.boundingBox())!
+  const middle = { x: x + width / 2, y: y + width / 2 }
+  await ben.mouse.move(middle.x, middle.y)
+  await ben.mouse.down()
+  const steeredUntil = Date.now() + 11_000
+  for (let turn = 0; Date.now() < steeredUntil; turn += 0.7) {
+    await ben.mouse.move(middle.x + Math.cos(turn) * 40, middle.y + Math.sin(turn) * 40)
+    await expect(ben.getByText(/^Neustart in/)).toBeHidden({ timeout: 100 })
+    await ben.waitForTimeout(100)
+  }
+  await shot(ben, 'phone-back-in-the-round')
+  await shot(screen, 'tv-back-in-the-round')
+  await ben.mouse.up()
+})

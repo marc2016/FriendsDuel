@@ -1,4 +1,4 @@
-import figures from '../../../stage3d/figures/figures.glb?inline'
+import figures from '../../../stage3d/figures/figures.glb?url&inline'
 import paletteFile from '../../../stage3d/figures/palette.json?raw'
 import {
   BUILDS,

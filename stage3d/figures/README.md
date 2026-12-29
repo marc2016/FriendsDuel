@@ -24,7 +24,6 @@ var host := Figure.host()
 | `figure.play_once(movement)`         | One pass, then back to the movement before; sends `finished(movement)`     |
 | `figure.pace`                        | How many times faster than `WALK_SPEED` `walk` is, 1 by default; from 2 on the figure runs |
 | `figure.mood`                        | Face: `"idle"`, `"happy"`, `"shocked"`, `"sad"`                             |
-| `figure.pace`                        | How fast the movements play, 1.0 as a rule; walking then covers `WALK_SPEED * pace` |
 | `figure.hold(node)`                  | Puts a node (the trophy) between the hands; goes with `lift`. `hold(null)` frees it and returns it |
 
 Movements: `stand`, `walk`, `sit`, `wave`, `cheer`, `shocked`, `sad`, `lift` (both hands hold

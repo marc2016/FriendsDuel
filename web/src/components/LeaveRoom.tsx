@@ -9,7 +9,7 @@ const NAME = 'Raum verlassen'
  * The way out of the room, in every phase (issue 462). In the lobby it leaves at once; during an
  * evening it asks first, because a wrong tap would cost the seat in the running game.
  */
-export function LeaveRoomButton({ className }: { className?: string }) {
+export function LeaveRoomButton({ className, size }: { className?: string; size?: 'sm' }) {
   const leaving = useLeavingRoom()
   const closeMenu = useCloseMenu()
   if (!leaving) return null
@@ -17,6 +17,7 @@ export function LeaveRoomButton({ className }: { className?: string }) {
     return (
       <Button
         variant="secondary"
+        size={size}
         className={className}
         onClick={() => {
           leaving.leave()
@@ -30,7 +31,7 @@ export function LeaveRoomButton({ className }: { className?: string }) {
   return (
     <Dialog.Root onOpenChange={(open) => !open && closeMenu()}>
       <Dialog.Trigger asChild>
-        <Button variant="secondary" className={className}>
+        <Button variant="secondary" size={size} className={className}>
           {NAME}
         </Button>
       </Dialog.Trigger>

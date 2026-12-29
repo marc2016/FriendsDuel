@@ -88,7 +88,7 @@ export function LobbyPage({
     <Stage backdrop={<StudioBackdrop room={room} calm />}>
       <main
         data-testid="own-studio"
-        className="own-studio own-lobby mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
+        className="own-studio own-lobby mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 pt-3 pb-1 md:max-w-7xl md:px-8 md:py-4"
       >
         <ProgrammeWall
           room={room}
@@ -129,7 +129,7 @@ export function LobbyPage({
               <span className="bg-ink px-2 py-0.5">{lobbyLine(room)}</span>
             </p>
             {/* In sight, not in the menu: someone in the wrong room looks for it here (issue 462). */}
-            <LeaveRoomButton className="mt-auto self-center" />
+            <LeaveRoomButton size="sm" className="-mt-1 self-center" />
           </>
         )}
       </main>

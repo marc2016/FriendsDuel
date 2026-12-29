@@ -202,7 +202,9 @@ func _tile(at: Vector2, size: Vector2, place: int, words: String) -> Node3D:
 	board(tile, Vector2(left, 0), Vector2.ONE * disc, Look.GOLD, 0.03, 0.07)
 	write(tile, Vector2(left, 0), Vector2.ONE * disc * 0.8, "ABCDEF"[place], Look.INK, HORIZONTAL_ALIGNMENT_CENTER, 1, 0.11)
 	var room := size.x - size.y * 1.25
-	write(tile, Vector2(size.x / 2.0 - size.y * 0.15 - room / 2.0, 0), Vector2(room, size.y * 0.86), words, Look.WHITE, HORIZONTAL_ALIGNMENT_LEFT, 2, 0.1)
+	# Short titles are not set much larger than those that need two lines.
+	var height := size.y * (0.86 if words.length() > 24 else 0.56)
+	write(tile, Vector2(size.x / 2.0 - size.y * 0.15 - room / 2.0, 0), Vector2(room, height), words, Look.WHITE, HORIZONTAL_ALIGNMENT_LEFT, 2, 0.1)
 	return tile
 
 

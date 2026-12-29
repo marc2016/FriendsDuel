@@ -93,7 +93,7 @@ describe('the picture zoom on the phone', () => {
       matches: query === '(prefers-reduced-motion: reduce)',
       addEventListener: () => {},
       removeEventListener: () => {},
-    })) as typeof window.matchMedia
+    })) as unknown as typeof window.matchMedia
     try {
       renderPhone(ZOOMING)
       expect(screen.queryByTestId('zoom-next-stage')).not.toBeInTheDocument()

@@ -40,6 +40,7 @@ On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in fro
 | `bridge/page.gd`     | Autoload `Page`: `server_now()`, `tell(type, data)`, `give_up(reason)`           |
 | `studio/`            | The studio during a round                                                        |
 | `games/`             | `GameBoard`, the base of a game on the wall; `Games.BOARDS` lists them           |
+| `games/picture_kit/` | For games with pictures and maps: `PictureGame` (layout and signs), framed pictures from the server, outlines |
 | `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text) |
 | `figures/`           | The players and the host                                                         |
 | `web/src/looks/stage3d/` | The side of the page: engine, state, layout, style sheet                     |

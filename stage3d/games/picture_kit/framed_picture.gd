@@ -13,6 +13,9 @@ var _picture := _surface(0.0)
 # While the picture zooms, the next stage lies on top and moves from this one out to its whole part.
 var _next := _surface(0.01)
 var _address := ""
+# Counts the wanted pictures, so that a late one never covers a newer one.
+var _wanted := 0
+var _shown := 0
 var _next_address := ""
 var _zoom: Tween
 var _pictures: PagePictures
@@ -55,12 +58,15 @@ func show_picture(address: String, own_ratio := false) -> void:
 	if address == _address:
 		return
 	_address = address
-	_pictures.fetch(address, _on_picture.bind(own_ratio))
+	_wanted += 1
+	_pictures.fetch(address, _on_picture.bind(_wanted, own_ratio))
 
 
-func _on_picture(address: String, texture: Texture2D, own_ratio: bool) -> void:
-	if address != _address:
+# On a slow device the next picture may be wanted before this one is there: it still shows meanwhile.
+func _on_picture(_loaded: String, texture: Texture2D, number: int, own_ratio: bool) -> void:
+	if number < _shown or (not texture and number < _wanted):
 		return
+	_shown = number
 	_failure.visible = texture == null
 	_picture.visible = texture != null
 	if not texture:

@@ -1,0 +1,540 @@
+[
+ {
+  "type": "state",
+  "state": {
+   "scene": "studio",
+   "serverClockOffset": 0,
+   "still": false,
+   "standings": false,
+   "wall": "godot",
+   "layout": {
+    "width": 1920,
+    "height": 1080,
+    "wall": [
+     0.24,
+     0.09,
+     0.52,
+     0.72
+    ],
+    "teams": {
+     "RED": [
+      0.02,
+      0.3,
+      0.2,
+      0.6
+     ],
+     "BLUE": [
+      0.78,
+      0.3,
+      0.2,
+      0.6
+     ]
+    }
+   },
+   "spotlit": [
+    "Anna"
+   ],
+   "finished": {},
+   "moods": {},
+   "notes": {},
+   "turn": "Anna ist am Zug",
+   "props": {},
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "posterRound",
+      "name": "Filmplakate"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "posterRound",
+      "content": {
+       "phase": "revealing",
+       "posterNumber": 2,
+       "posterCount": 5,
+       "imageUrl": "data:image/jpeg;base64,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",
+       "pointsNow": 60,
+       "answering": null,
+       "answeringTeam": null,
+       "lockedOut": [
+        "Anna"
+       ],
+       "wrongTitles": [
+        {
+         "player": "Anna",
+         "text": "Der weiße Hai"
+        }
+       ],
+       "options": null,
+       "solution": null,
+       "scores": {
+        "RED": 0,
+        "BLUE": 36
+       },
+       "fromTmdb": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 2
+ },
+ {
+  "type": "state",
+  "state": {
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "posterRound",
+      "name": "Filmplakate"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "posterRound",
+      "content": {
+       "phase": "revealing",
+       "posterNumber": 2,
+       "posterCount": 5,
+       "imageUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAC0AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDlqKs+Un939aQxJ6frXJzI84rmkqz5Sen60CJM/d/WjmQytS1a8mP+7+tM8tPSjmQEFFWBEnp+tHlJ6frRzIRXoqx5Sen60eUnp+tHMgK9FWPKT0/Wjyk9P1o5kBXoqx5Sen60eUnp+tHMgK9FWPKT0/WijmQFnyP9r9KPs+f4/wBKseU/939aUQyf3f1rl5/Mom0vQv7S83/SfL8vH8Gc5z7+1acPgvzJQn9oYz38n/7KrPhS2mf7XtTONncf7VdNa2c4uFJj9e49KzlVknozqp0oyim0c1/wgP8A1E//ACB/9lXM/wBm/wDTb/x3/wCvXrf2Wb+5+orzf7PL/c/UUQqSe7FVpxjayMd7Xy3K78474pot8/xfpV6e2m85vk/UVLaaRfXm/wCzwb9mN3zqMZ+p9q1U2zntqZv2f/b/AEo+z/7X6VrT6FqdtC0stttRep3qfb1qp9mm/ufqKOZoGmip9n/2/wBKPs/+3+lWfLf0/Wjyn/u/rS5/MVit9n/2/wBKPs/+3+lWfKf+7+tHlP8A3f1o5/MLFb7P/t/pRVnyn/u/rRRz+YWLFOHSrdJXLzl8pu+Df+Xz/gH/ALNXVW/+vX8f5V59b/xfhVhPvipbudNOpyxSsej15nVuq1OLCpPmsU5v9a1bfhj/AJev+Af1rc0X/kEw/wDAv/QjWzY/x/h/WuuENmKNPW9zmtb/AOQRP/wH/wBCFclXq93/AMez/h/Os2nOF2OdO73PMKUdK1qry/6w1ycxzcpSoq2KWjnDlKdFXKKOYLFnyU/u/rSeTH/d/WrPkf7X6Uot8/x/pXNzHTyeRXVFT7oxmlyRyKlkh2Y+bOfaoZT5cZfrjtTvfYOWw7zH9f0q99lh/ufqaxvtX+x+taP9pf8ATL/x7/61awhJhodjo1tENKh+T+93P941bk/0fHlfLu696o6Hdb9HgbZjO7v/ALRqS/vPK8v93nOe/wBK9GKtFG6tYnErynY5yp6jFO8iL+7+pqha33mXCp5eM553e1aHme1PcDiPs8X9z9TVWaCMSt8v603+1f8Aph/49/8AWqJ73zHLeXjP+1XmSjJIw0H+TH/d/Wk8pP7v606B/P3cbduPephDk43fpWd2tw5fIr+Un939aKtfZv8Ab/Silz+YcnkTbT6VDJeW8LmOSTaw6jBqzWDqX/H/ACfh/IUqcVJ2ZtL3UWrzWdPg2eZcbd2cfIx/pVC51/SzAwF1zx/yzb1+lYuuf8sP+Bf0rGm/1Rr0qWFg4p3ZyzqyTsdL/bmm/wDPz/443+FXP7a07/n4/wDHG/wrhav11Rw8I7GftWevaBrumjRbcG5/vfwN/ePtVq5vra/2/ZpPM2Z3fKRjPTr9K4XQ/wDkDwf8C/8AQjXR6N/y2/4D/Wm4K1jpjN6GnFPHZyiedtkafebBOM8dvrVn/hI9J/5+/wDyG/8AhWVq3/IMm/4D/wChCuboUUOU2mZv9s6f/wA/H/jjf4Uf25po4Nz/AOON/hXLVE/3jSeGg+pye1Z3Nhrum/vP9J9P4G9/ar8Gs6fLMqJcZY9Bsb/CuAsP+Wn4f1rW0z/kIRfj/I1yVcLBXd2awqy0O0+22/8Az0/8dNFZNFcXskb8zMms27/4+X/D+Veif2Dpn/Pt/wCRG/xqpP4c0lpmJtOf+uj/AONezF2Zp9Um+qOBFKOtd0PDekf8+n/kR/8AGl/4RvSP+fT/AMiP/jV86F9Sqd0cLSV3X/COaT/z6f8AkR/8aT/hHNJ/59P/ACI/+NHOg+pVO6OEPWlTvXdf8I3pH/Pp/wCRH/xpR4b0gf8ALp/5Ef8Axo50H1Kp3RwrfdNR13//AAjekHg2n/kR/wDGk/4RnR/+fP8A8iP/AI0c6D6nU7o4Wlruv+Eb0n/n0/8AIj/40n/COaT/AM+n/kR/8aOdD+pVO6OFakru/wDhHNJP/Lp/5Ef/ABpknhzSVQkWnP8A10f/ABo50L6lU7o4aiuz/sDS/wDn1/8AIjf40Ue0RX1Gp3X9fI3vtn/TP9aeq+cvmZ257Vk/2jaf89f/AB0/4Vo2l3A1shD5Bz2PrXJKpZbnrciW6JGj2Y5zmkC54zVbUNZ0+x8v7TcbN+dvyMc4x6D3qC18QaXdXCww3W6Rs4HlsM8Z7imnJx5ibwva5o+V7/pUVSfaYf7/AOhpuxvSo9qurKsh6RblB3Y/ClMOP4v0pUdUQKxwRSSXMKY3PjPsaXtfMpRTdkIY8DOaTbSLcxStsR8segwak2N6U/bLqxShyuzQ3y/emEYOKn2N6VBK6pIVY4Ipe2XRi91bjkTdnnGKju18q2d+uMcfjU1ufM3bOcYzUeqApp8rNwBj+Yo9sr2uNcrehl/a/wDY/Wiqfnx/3v0oq+ddzbkXYo1t6f8A8eMf4/zNYlb+mf8AIPi/H+ZrilsKv8Jz3jD/AJc/+B/+y1meHv8AkOW//Av/AEE12t5/B+NQwf65a76b/wBnt5M81w9+5PWnVCr9ePU6HXEhf75qpefwfjWbqv8AyEpfw/kKyb//AJZ/j/SuiFO6Wp2YWjzVk7/1Y6ay/wCPtPx/lWtXD6H/AMheD/gX/oJrrayrR5ZWNcZS5aiV+hfrNu/+Pl/w/lU1crrX/IWm/wCA/wDoIq8PS55WueBi8R7OCdup1mm/8tPw/rSa3/yCJ/8AgP8A6EK5zQv+W/8AwH+tX77/AI9H/D+Yp1KPLU3FhcRz8um7/UxqKfRV3PdsZ/nSf3v0rYsbudbOMB+Oew9TXN/bP+mf61ettV8uBV8nOM87vf6V0SoTa0RyrEUn8TLer6jdxeTslxndn5R7e1V9P1O8kvo0ebKnORtHofaqOp6h5/lfutu3P8WfT2qpBqX2OZZ/K37P4d2M549K1jTmqfKbqvhOTpf0/wCAdp9qm/v/AKCrX2yf/np+grjf+Et/6cf/ACL/APWqT/hM/wDqH/8Akb/7GuWWGqPp+RyzrUvss2rx2kunZjknHP4VnXvOz8f6Vq6bB/bNhHqG7yfOz8mN2MEjrx6Vfg8I/wBpbv8ATvL8v/plnOf+Be1bwozVro9OhjMLDlu9fR/5HM2DtFexuhwwzg/ga2f7Quv+ev8A46P8Ktah4Q/saxkv/t3neVj5PJ25yQOu4+tYn2r/AGP1pToSk72JxOMw85pp9Oz/AMjoftEv979BVSa0guJWllTc7dTkiuc/4TX/AKh//kb/AOxq1D4p82IP9ixnt5v/ANasY0K0XojxZulJWkr/ACNy3t4rbd5K7d2M8k1HqUjLYSEHnj+YrOh8QeZn/RcY/wCmn/1qbe6v5to6eRjOOd/v9Kf1eu3dr8QhKjBq1l8ir9ol/vfoKKqfav8AY/WitfYT7HX9Zp9/zF/sXUP+ff8A8fX/ABq7b+GdYlgV0s8qc4PmJ6/Wt2uh0v8A5B0X4/zNezGlFs+flXkkecal4e1WDy/Ntdu7OP3in096zptG1Dyj/o//AI+v+Nej+I/+Xb/gX9KwpP8AVmsakVGTSN6dRyimzjP7F1H/AJ9//H1/xqv9kn/ufqK7OufrOOpo3Y7Lwqpj8OWqOMEb8j/gbV1+gRPN9o8sZxtzz9a5Pw9/yBLf/gX/AKEa7Twl/wAvf/AP/Zq6nRjycxgq8uaxW8XwSxeGLx3XCjZk5H99a8y8xPWvWfHX/InX3/bP/wBGLXj9KFGLQTrSucxvX1rYsYnezjZRkHPf3NYVdJpP/IMh/wCBf+hGsIK7NZSaRas7aY78J6dxU0tncNGQI8n6irFh/wAtPw/rVutnFKLJTuYf9nXf/PL/AMeH+NFblFc3MyyxW9pv/HhF+P8AM15R/wAJFq3/AD9/+Q1/wqxF4w16GMRx3+FHQeSn/wATWzdyIqzPULz+D8ajtP8Aj5T8f5VwWn+J9ZvPM+0Xm/Zjb+6QYzn0HtW1o+rX0uqQo8+VO7I2L/dPtWM4OVzWMkpJna1wVdd9pm/v/oK4fzpP736VNGm4Xua16qnaxXu/+Pl/w/lWn4e/5eP+A/1rn724lF24DenYelOs9SvLbf5M23djPyg/zFe1H3oJHjyVpNnTeIf+QJcf8B/9CFcVWnc6re3Vu0M026NsZG0DPOewqjsX0qH7mjNIRc1dDa1LP/j1T8f51X8iL+7+pqJ7iWBjHG21R0GAa8anoz3qmHnY6/w5/wAvP/Af61e1f/kGTf8AAf8A0IVwket6jZZ+z3Gzf975FOcfUe9LL4k1a4jMUt3uRuo8tB/Sui5l7CVrGpRWH/aN3/z1/wDHR/hRSJ+rT7oy6KKKZxmpo3/Lb/gP9a6PQ/8AkLwf8C/9BNFFALc62uJoopocjJvv+Pt/w/kKji70UV6dLZHBU6jz0ptFFZ1/iN8P8Jdqlcf69vw/lRRXjw3PqJ7FabtUY60UVsjne4+iiimUf//Z",
+       "pointsNow": 40,
+       "answering": null,
+       "answeringTeam": null,
+       "lockedOut": [
+        "Anna"
+       ],
+       "wrongTitles": [
+        {
+         "player": "Anna",
+         "text": "Der weiße Hai"
+        }
+       ],
+       "options": [
+        "Findet Nemo",
+        "Zurück in die Zukunft",
+        "Der Herr der Ringe: Die Gefährten",
+        "Kevin – Allein zu Haus"
+       ],
+       "solution": null,
+       "scores": {
+        "RED": 0,
+        "BLUE": 36
+       },
+       "fromTmdb": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "moment",
+  "moment": {
+   "type": "roundEffect",
+   "roundType": "posterRound",
+   "effect": {
+    "type": "helpShown"
+   }
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 2
+ },
+ {
+  "type": "state",
+  "state": {
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "posterRound",
+      "name": "Filmplakate"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "posterRound",
+      "content": {
+       "phase": "resolved",
+       "posterNumber": 2,
+       "posterCount": 5,
+       "imageUrl": "data:image/jpeg;base64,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",
+       "pointsNow": 60,
+       "answering": null,
+       "answeringTeam": null,
+       "lockedOut": [
+        "Anna"
+       ],
+       "wrongTitles": [
+        {
+         "player": "Anna",
+         "text": "Der weiße Hai"
+        }
+       ],
+       "options": null,
+       "solution": {
+        "title": "Zurück in die Zukunft",
+        "originalTitle": "Back to the Future",
+        "solvedBy": "Ben",
+        "team": "BLUE",
+        "points": 40
+       },
+       "scores": {
+        "RED": 0,
+        "BLUE": 76
+       },
+       "fromTmdb": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "moment",
+  "moment": {
+   "type": "roundEffect",
+   "roundType": "posterRound",
+   "effect": {
+    "type": "solved"
+   }
+  }
+ }
+]

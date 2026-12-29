@@ -607,6 +607,24 @@
     font-family: var(--font-sans);
   }
 
+  /* While a game runs, a finger that pulls or holds must not select anything, wherever on the page it
+     starts (issue 467). It takes the whole page: a phone otherwise selects the nearest text that it
+     may. What is typed stays selectable. */
+  body:has(.own-game) {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body:has(.own-game) :is(input, textarea) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  body:has(.own-game) :is(img, a) {
+    -webkit-user-drag: none;
+  }
+
   /* The settings menu, the account field of the room and the figure kit open as dialogs max-w-md
      wide; on screens no wider they cover the whole page, which is then hidden, so that nothing of it
      counts as lying under their text. */

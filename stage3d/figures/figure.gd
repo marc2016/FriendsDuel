@@ -32,6 +32,9 @@ const BUILDS := {
 	"ROBOT": {"shoulders": 0.060, "arms": 0.0, "legs": 0.010},
 }
 
+## Reduced motion: every figure keeps the pose of its movement instead of moving. main.gd sets it.
+static var still := false
+
 var mood := "idle":
 	set(value):
 		mood = value if value in MOODS else "idle"
@@ -107,7 +110,7 @@ func play_once(movement: String) -> void:
 		_before = _movement
 		_mood_before = mood
 	_start(movement, 0.2)
-	_once_left = _player.current_animation_length / _player.speed_scale
+	_once_left = _player.current_animation_length / _speed_of(_player.current_animation)
 
 
 func hold(node: Node3D) -> Node3D:
@@ -125,6 +128,7 @@ func hold(node: Node3D) -> Node3D:
 
 
 func _process(delta: float) -> void:
+	_player.speed_scale = 0.0 if still else _speed_of(_player.current_animation)
 	if _once_left > 0.0:
 		_once_left -= delta
 		if _once_left <= 0.0:
@@ -132,6 +136,8 @@ func _process(delta: float) -> void:
 			_start(_before if _before else "stand", 0.25)
 			mood = _mood_before
 			finished.emit(done)
+	if still and not _blinking:
+		return
 	_blink_in -= delta
 	if _blink_in <= 0.0:
 		_blinking = not _blinking
@@ -199,11 +205,16 @@ func _start(movement: String, blend: float) -> void:
 	mood = FACES.get(movement, "idle")
 	var clip := _clip_for(movement)
 	_player.speed_scale = _speed_of(clip)
+	if still:
+		blend = 0.0
 	if _player.current_animation != clip:
 		_player.play(clip, blend)
 		if blend == 0.0:
 			_player.advance(0.0)
-		if movement == "stand" or movement == "sit":
+		if still:
+			# Arms are up and faces are clear in the first quarter of every movement.
+			_player.seek(_player.current_animation_length / 4.0, true)
+		elif movement == "stand" or movement == "sit":
 			# A group of figures does not breathe in step.
 			_player.seek(randf() * _player.current_animation_length)
 	var arms_out: Vector2 = ARMS_DOWN.get(movement, Vector2.ZERO)

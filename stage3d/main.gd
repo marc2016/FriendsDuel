@@ -39,6 +39,7 @@ func _on_state(state: Dictionary) -> void:
 		if _set:
 			add_child(_set)
 		_quality.scene_changed()
+	Figure.still = state.get("still", false)
 	if _set:
 		_set.show_state(state)
 		# What the scene has just built follows the level, too.

@@ -26,6 +26,8 @@ var host := Figure.host()
 | `figure.mood`                        | Face: `"idle"`, `"happy"`, `"shocked"`, `"sad"`                             |
 | `figure.hold(node)`                  | Puts a node (the trophy) between the hands; goes with `lift`. `hold(null)` frees it and returns it |
 
+With reduced motion (`Figure.still`, set by `main.gd`) every figure keeps one pose of its movement.
+
 Movements: `stand`, `walk`, `sit`, `wave`, `cheer`, `shocked`, `sad`, `lift` (both hands hold
 something above the head). After `sit`, the movements `wave`, `cheer`, `shocked`, `sad` and `lift`
 are played sitting; `stand` and `walk` get the figure up again.

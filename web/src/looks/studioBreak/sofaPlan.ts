@@ -15,6 +15,8 @@ type Move<Place> = {
   millis: number
 }
 
+export type HostWalk = Move<string>
+
 /**
  * What the 3D sofa corner (issue 427) needs to know. It holds beginnings and lengths instead of
  * places, so that it changes only a few times a minute and Godot moves everyone smoothly between.
@@ -63,7 +65,7 @@ export function sofaPlanToTheDesks(lastGuest: string, leftAt: number): SofaPlan 
 }
 
 /** The greeting: everyone sits, and the host walks from the guest before to the one greeted now. */
-export function sofaPlanOfTheGreeting(host: Move<string>, waving: boolean): SofaPlan {
+export function sofaPlanOfTheGreeting(host: HostWalk, waving: boolean): SofaPlan {
   return {
     way: [],
     host,

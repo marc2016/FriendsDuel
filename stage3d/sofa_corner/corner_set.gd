@@ -18,6 +18,7 @@ const WALL_LOW := Color("#38215f")
 const FRAME := Color("#ffcf6b")
 const WOOD := Color("#a8653a")
 const WOOD_DARK := Color("#6e3d26")
+const FLOOR := Color("#5b3a78")
 const RISER := Color("#7a4a86")
 const RUG := Color("#d9b48a")
 const RUG_RING := Color("#c9684a")
@@ -91,6 +92,7 @@ func _wall(mesh: CornerMesh) -> void:
 
 
 func _floor(mesh: CornerMesh) -> void:
+	mesh.box(Vector3(3.0, -0.16, 9.0), Vector3(50.0, 0.2, 24.0), FLOOR, 0.0)
 	# A round, low stage under the corner, and the rug between the sofas.
 	mesh.lathe(
 		Vector3(0.0, -0.06, 0.4),

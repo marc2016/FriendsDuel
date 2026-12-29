@@ -13,7 +13,7 @@ import { breakLine } from '@/looks/studioBreak/breakSentences'
 import { wayToTheSofas } from '@/looks/studioBreak/breakTimeline'
 import { WHOLE_PICTURE, closeUpIn, hostGoalIn, zoomTo } from '@/looks/studioBreak/interview'
 import { SeatNames3d, SofaCorner3d, useSofaPlaces } from '@/looks/studioBreak/SofaCorner3d'
-import { bubbleBesideTheHost } from '@/looks/studioBreak/sofaPlaces'
+import { bubbleAboveTheHost, bubbleBesideTheHost } from '@/looks/studioBreak/sofaPlaces'
 import { sofaPlanOfTheBreak } from '@/looks/studioBreak/sofaPlan'
 import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { nameOfRoundType } from '@/rounds/roundTypes'
@@ -54,7 +54,9 @@ export function BreakScene({
     wide && seated ? bubbleBeside(hostGoalIn(room, pause, view, serverNow), view, shown) : undefined
   const bubbleStyle =
     in3d && seated && places
-      ? bubbleBesideTheHost(places, { guest: closeUp?.guest.nickname, closeUp: Boolean(closeUp) })
+      ? closeUp
+        ? bubbleBesideTheHost(places, closeUp.guest.nickname)
+        : bubbleAboveTheHost(places, true)
       : bubblePlace
 
   return (

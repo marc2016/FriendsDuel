@@ -23,7 +23,7 @@ static func build_into(mesh: CornerMesh, z: float) -> void:
 	for star in 60:
 		var at := Vector3(dice.randf_range(-24.0, 24.0), dice.randf_range(6.0, 14.0), z - 23.5)
 		mesh.pane(at, Vector2.ONE * dice.randf_range(0.04, 0.09), Color("#d8d2ff"))
-	_moon(mesh, Vector3(3.4, 7.7, z - 23.0))
+	_moon(mesh, Vector3(7.5, 5.0, z - 23.0))
 	for row: Dictionary in ROWS:
 		_towers(mesh, dice, row, z)
 

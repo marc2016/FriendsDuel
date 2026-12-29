@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useMemo, useRef, type CSSProperties } from 'react'
 import { pixelFigure } from '@/avatar/pixel/pixelFigure'
 import type { GreetingView, RoomView, Team, TeamView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
@@ -7,8 +7,8 @@ import { arrivalsIn } from '@/looks/redCarpet/introTimeline'
 import { SoftSofaPicture } from '@/looks/softStudio/SoftSofaPicture'
 import { BOTH_SOFAS, ownSofa, type BreakView } from '@/looks/studioBreak/BreakPicture'
 import { SeatNames3d, SofaCorner3d, useSofaPlaces } from '@/looks/studioBreak/SofaCorner3d'
-import { bubbleBesideTheHost } from '@/looks/studioBreak/sofaPlaces'
-import { sofaPlanOfTheGreeting } from '@/looks/studioBreak/sofaPlan'
+import { bubbleAboveTheHost } from '@/looks/studioBreak/sofaPlaces'
+import { sofaPlanOfTheGreeting, type HostWalk } from '@/looks/studioBreak/sofaPlan'
 import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { SeatNames } from '@/looks/studioBreak/SeatNames'
 import { VIEW, paintStudio } from '@/looks/studioRoom/studioRoom'
@@ -16,7 +16,7 @@ import { useStudioCanvas, type PaintStudio } from '@/looks/studioRoom/useStudioC
 import { NameBand, PlayerPanel } from './greetingParts'
 import { greetingSentence } from './greetings'
 import { hostFigure } from './hostFigure'
-import { HOST_WALK_SECONDS, bubbleBeside, hostBeside, hostOnTheWay } from './hostWay'
+import { bubbleBeside, hostBeside, hostOnTheWay } from './hostWay'
 
 const HOST = hostFigure()
 const HOST_FLOOR = 140
@@ -25,9 +25,8 @@ const SOFA_OF = { RED: ownSofa('RED'), BLUE: ownSofa('BLUE') }
 export type GreetingSceneProps = {
   greeting: GreetingView
   teams: TeamView[]
-  /** For the look 3D-Show, which shows the whole room. */
-  room?: RoomView
-  serverClockOffset?: number
+  /** What the look 3D-Show needs besides. */
+  for3d?: { room: RoomView; serverClockOffset: number; host: HostWalk }
   waving?: boolean
   viewerNickname?: string
   onWave?: () => void
@@ -40,8 +39,7 @@ export type GreetingSceneProps = {
 export function GreetingScene({
   greeting,
   teams,
-  room,
-  serverClockOffset = 0,
+  for3d,
   waving = false,
   viewerNickname,
   onWave,
@@ -55,20 +53,19 @@ export function GreetingScene({
     return null
   }
   const view = wide ? BOTH_SOFAS : SOFA_OF[guest.team]
-  const in3d = room !== undefined && godotHasIt
+  const in3d = godotHasIt ? for3d : undefined
   return (
     <div
       data-testid="greeting-scene"
       data-place="sofas"
-      data-in-3d={in3d || undefined}
+      data-in-3d={in3d ? true : undefined}
       className="break-scene sofa-greeting"
     >
       {in3d && (
-        <GreetingIn3d
-          room={room}
-          guest={guest.nickname}
-          waving={waving}
-          serverClockOffset={serverClockOffset}
+        <SofaCorner3d
+          room={in3d.room}
+          plan={sofaPlanOfTheGreeting(in3d.host, waving)}
+          serverClockOffset={in3d.serverClockOffset}
         />
       )}
       <div
@@ -108,7 +105,7 @@ export function GreetingScene({
           className="break-bubble"
           style={
             in3d && places
-              ? bubbleBesideTheHost(places, { guest: guest.nickname })
+              ? bubbleAboveTheHost(places)
               : wide
                 ? bubbleBeside(host, view)
                 : undefined
@@ -126,40 +123,6 @@ export function GreetingScene({
         </div>
       )}
     </div>
-  )
-}
-
-function GreetingIn3d({
-  room,
-  guest,
-  waving,
-  serverClockOffset,
-}: {
-  room: RoomView
-  guest: string
-  waving: boolean
-  serverClockOffset: number
-}) {
-  // The host sets off when another guest is due.
-  const [host, setHost] = useState({ from: guest, to: guest, startedAt: 0, millis: 0 })
-  useEffect(() => {
-    setHost((before) =>
-      before.to === guest
-        ? before
-        : {
-            from: before.to,
-            to: guest,
-            startedAt: Date.now() + serverClockOffset,
-            millis: HOST_WALK_SECONDS * 1000,
-          },
-    )
-  }, [guest, serverClockOffset])
-  return (
-    <SofaCorner3d
-      room={room}
-      plan={sofaPlanOfTheGreeting(host, waving)}
-      serverClockOffset={serverClockOffset}
-    />
   )
 }
 

@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { waitingForTheRoomAdmin } from '@/components/PauseNotice'
 import type { PauseView, RoomView, ShowAdvance, TeamView, Waved } from '@/generated/messages'
 import { GreetingScene } from '@/looks/host/GreetingScene'
-import { greetingAt, greetingHasBegun, isWaving } from '@/looks/host/greetingTimeline'
+import { greetingAt, greetingHasBegun, hostWalkTo, isWaving } from '@/looks/host/greetingTimeline'
 import { useLook } from '@/looks/lookContext'
 import { WayToTheDesks } from '@/looks/studioBreak/WayToTheDesks'
 import { prefersStillness } from '@/looks/studioRoom/stillness'
@@ -114,8 +114,7 @@ function GreetingPart({
       <GreetingScene
         greeting={greeting}
         teams={teams}
-        room={room}
-        serverClockOffset={serverClockOffset}
+        for3d={{ room, serverClockOffset, host: hostWalkTo(greeting, pause) }}
         waving={isWaving(wave, greeting.nickname, serverNow)}
         viewerNickname={current && viewerNickname}
         onWave={onWave}

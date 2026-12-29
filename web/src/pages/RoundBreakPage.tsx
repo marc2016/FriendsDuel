@@ -87,7 +87,7 @@ export function RoundBreakPage({
   )
 
   return (
-    <Stage backdrop={<StudioBackdrop room={room} calm shot="game" />}>
+    <Stage backdrop={<StudioBackdrop room={room} calm shot="game" standings={standings} />}>
       <main
         data-testid="own-studio"
         className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:gap-2 md:px-8 md:py-4"
@@ -103,6 +103,7 @@ export function RoundBreakPage({
           <section
             aria-label="Als Nächstes"
             data-testid="studio-wall"
+            data-stage-part="wall"
             className="studio-wall items-center justify-center gap-2 text-center"
           >
             <NextUp room={room} />

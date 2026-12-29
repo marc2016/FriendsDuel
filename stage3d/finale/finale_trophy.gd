@@ -29,29 +29,25 @@ var _flight: Tween
 
 func _init() -> void:
 	var gold := FinaleLook.gold()
-	add_child(FinaleLook.mesh(turned(OUTLINE, SEGMENTS), gold))
+	add_child(Shapes.node(turned(OUTLINE, SEGMENTS), gold))
 	for side in [-1.0, 1.0]:
 		add_child(_handle(side, gold))
-		var half := FinaleLook.mesh(_half_base(side), null)
+		var half := Shapes.node(_half_base(side), null)
 		_halves.append(half)
 		add_child(half)
 	for front in [1.0, -1.0]:
-		var star := FinaleLook.mesh(star_shape(0.085, 0.04, 0.02), FinaleLook.paint(Color.WHITE, 0.3, 0.5))
+		var star := Shapes.node(star_shape(0.085, 0.04, 0.02), Look.lit(Look.WHITE))
 		star.position = Vector3(0, 0.475, 0.172 * front)
 		star.rotation = Vector3(-0.16, 0 if front > 0 else PI, 0)
 		add_child(star)
 	_paint_base()
 
 
-## Flies in a bow to a new place, both in the space of the parent. Calls
-## [param landed] when it is there, unless another flight replaces this one.
-func fly_to(target: Vector3, still: bool, landed: Callable) -> void:
+## Flies in a bow to a new place in the space of the parent and calls `landed` when it is there,
+## unless another flight begins before.
+func fly_to(target: Vector3, landed: Callable) -> void:
 	if _flight:
 		_flight.kill()
-	if still or not is_inside_tree():
-		position = target
-		landed.call()
-		return
 	var start := position
 	_flight = create_tween()
 	_flight.tween_method(
@@ -67,16 +63,14 @@ static func bow(start: Vector3, target: Vector3, way: float) -> Vector3:
 func _paint_base() -> void:
 	var colours := ["RED", "BLUE"] if team.is_empty() else [team, team]
 	for index in _halves.size():
-		_halves[index].material_override = FinaleLook.paint(
-			FinaleLook.team_colour(colours[index]), 0.35, 0.25
-		)
+		_halves[index].material_override = Look.matte(Look.TEAM[colours[index]], 0.35)
 
 
 func _handle(side: float, material: Material) -> MeshInstance3D:
 	var way := Curve3D.new()
 	way.add_point(Vector3(0.165 * side, 0.55, 0), Vector3.ZERO, Vector3(0.14 * side, 0.05, 0))
 	way.add_point(Vector3(0.13 * side, 0.365, 0), Vector3(0.17 * side, 0.0, 0), Vector3.ZERO)
-	return FinaleLook.mesh(tube(way.tessellate(4, 3), 0.017, 10), material)
+	return Shapes.node(tube(way.tessellate(4, 3), 0.017, 10), material)
 
 
 # Half a round slab, so that both halves can have their own colour.

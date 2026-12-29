@@ -3,15 +3,12 @@ extends MultiMeshInstance3D
 ## Confetti in gold and the colours of the winners. The graphics card moves the pieces, so that a
 ## slow processor has nothing to do for them.
 
-const SHADER := preload("confetti.gdshader")
+const SHADER := preload("res://finale/confetti.gdshader")
 const FALL_SECONDS := 4.6
 const FOUNTAIN_SECONDS := 1.8
 const FULL_PIECES := 700
 const GOLDEN_RATIO := 0.618_033_988_7
 const PLASTIC_RATIO := 0.754_877_666_2
-
-## The share of the pieces that a weaker device draws, 0 to 1.
-var share := 1.0
 
 var _shader := ShaderMaterial.new()
 var _clock := INF
@@ -34,15 +31,15 @@ func _init() -> void:
 
 
 ## Rain from the ceiling over the whole stage.
-func rain(teams: Array, area := Vector3(11, 6.5, 5)) -> void:
-	_scatter(teams, FULL_PIECES, area)
+func rain(teams: Array, area: Vector3) -> void:
+	_scatter(teams, FULL_PIECES)
 	_start(false, area, FALL_SECONDS)
 
 
 ## A small burst from one place, such as the desk of a team that scored.
 func fountain(team: String, height := 1.6) -> void:
 	var area := Vector3(1.5, height, 1.0)
-	_scatter([team], 90, area)
+	_scatter([team], 90)
 	_start(true, area, FOUNTAIN_SECONDS)
 
 
@@ -72,12 +69,12 @@ func _start(upward: bool, area: Vector3, length: float) -> void:
 
 
 # Evenly but irregularly spread, always the same, so no dice are needed.
-func _scatter(teams: Array, pieces: int, _area: Vector3) -> void:
-	var colours: Array[Color] = [FinaleLook.GOLD]
+func _scatter(teams: Array, pieces: int) -> void:
+	var colours: Array[Color] = [Look.GOLD]
 	for team: String in teams:
-		colours.append(FinaleLook.team_colour(team))
-		colours.append(FinaleLook.team_colour(team).lightened(0.45))
-	var count := maxi(int(pieces * clampf(share, 0.0, 1.0)), 1)
+		colours.append(Look.TEAM[team])
+		colours.append(Look.TEAM[team].lightened(0.45))
+	var count := maxi(int(pieces * QualityKeeper.share_of_pieces), 1)
 	multimesh.instance_count = count
 	for piece in count:
 		multimesh.set_instance_transform(piece, Transform3D.IDENTITY)

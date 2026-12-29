@@ -3,6 +3,8 @@
 server/target
 web/node_modules
 web/dist
+web/public/stage3d
+stage3d/.godot
 web/src/generated
 web/test-results
 web/playwright-report

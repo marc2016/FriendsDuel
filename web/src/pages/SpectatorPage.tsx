@@ -53,7 +53,16 @@ export function SpectatorPage({
     <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} onTheWall={full && !pause} />
   )
   return (
-    <Stage backdrop={<StudioBackdrop room={room} shot={standings ? 'game' : undefined} />}>
+    <Stage
+      backdrop={
+        <StudioBackdrop
+          room={room}
+          shot={standings ? 'game' : undefined}
+          standings={standings}
+          serverClockOffset={serverClockOffset}
+        />
+      }
+    >
       <main
         aria-label="Zuschaueransicht"
         data-full={full || undefined}

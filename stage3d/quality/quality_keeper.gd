@@ -3,7 +3,8 @@ extends Node
 ## Measures how fast the show is drawn and lowers its quality until the device keeps up. If even the
 ## lowest level is too slow, it says so, and the page changes to Trickfilm.
 ##
-## A scene that can save something listens to [signal level_changed] or reads [method share_of_pieces].
+## A scene that can save something puts it into one of the two groups below or reads
+## [member share_of_pieces].
 
 signal level_changed(level: int)
 signal too_slow
@@ -11,15 +12,18 @@ signal too_slow
 const LOW := 0
 const MIDDLE := 1
 const HIGH := 2
-const NAMES := ["low", "middle", "high"]
 ## The group of lamps whose shadows are only drawn on the high level.
 const SHADOW_LAMPS := "shadow_lamps"
 ## The group of things that the low level leaves out, such as light beams and people far back.
 const EXTRAS := "quality_extras"
 
+## What the levels cost: pixels, smoothing of edges, and small pieces.
 const RENDER_SCALE := [0.6, 0.8, 1.0]
 const SMOOTHING := [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X]
 const PIECES := [0.25, 0.6, 1.0]
+
+## How much of confetti and other small things is drawn, 0 to 1.
+static var share_of_pieces := 1.0
 
 var _judge := PaceJudge.new(HIGH)
 var _last_micros := 0
@@ -35,10 +39,6 @@ func begin(first: int) -> void:
 
 func level() -> int:
 	return _judge.level
-
-
-func share_of_pieces() -> float:
-	return PIECES[_judge.level]
 
 
 ## To be called when another scene appears: loading it is slow on every device.
@@ -66,6 +66,7 @@ func _process(_delta: float) -> void:
 
 ## Sets the picture and everything in the two groups to the present level.
 func apply() -> void:
+	share_of_pieces = PIECES[_judge.level]
 	if not is_inside_tree():
 		return
 	var viewport := get_viewport()
@@ -75,7 +76,3 @@ func apply() -> void:
 		(lamp as Light3D).shadow_enabled = _judge.level == HIGH
 	for extra in get_tree().get_nodes_in_group(EXTRAS):
 		(extra as Node3D).visible = _judge.level > LOW
-	var world := viewport.find_world_3d()
-	var environment := world.environment if world else null
-	if environment:
-		environment.glow_enabled = _judge.level == HIGH

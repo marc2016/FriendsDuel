@@ -23,7 +23,7 @@ export function StudioWall({ round, roundTypes, progress, corner, children }: St
   const roundType = roundTypeOf(roundTypes, round.roundType)
   const longTitle = roundType?.name.split(' ').some((word) => word.length >= LONG_WORD)
   return (
-    <div data-testid="studio-wall" className="studio-wall">
+    <div data-testid="studio-wall" data-stage-part="wall" className="studio-wall">
       {/* The band announcing the round lies over this head alone, which is tall enough for it. */}
       <header
         data-testid="round-head"

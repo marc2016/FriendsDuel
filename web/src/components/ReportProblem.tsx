@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { PixelIcon } from '@/components/settings/PixelIcon'
 import { Button } from '@/components/ui/button'
@@ -11,11 +12,13 @@ export function ReportMenuButton() {
   return report && <MenuButton onClick={report}>{NAME}</MenuButton>
 }
 
-/** The menu of a player who has nothing else to find in one. */
-export function ReportMenu() {
+/** The menu of a player who is not the room admin, with the account field where it has no other place. */
+export function ReportMenu({ accountField }: { accountField?: ReactNode }) {
+  const report = useReportProblem()
   return (
-    useReportProblem() && (
+    (report || accountField) && (
       <PhoneMenu kind="player">
+        {accountField}
         <ReportMenuButton />
       </PhoneMenu>
     )

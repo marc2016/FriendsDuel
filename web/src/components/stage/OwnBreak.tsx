@@ -3,6 +3,7 @@ import { FooterInvitation } from '@/components/FooterBar'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { ReportMenu } from '@/components/ReportProblem'
 import { BreakScene } from '@/components/stage/BreakScene'
+import type { ReactNode } from 'react'
 import type { PauseView, RoomView } from '@/generated/messages'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
 
@@ -13,6 +14,8 @@ export function OwnBreak({
   serverClockOffset,
   interventions,
   settingsControls,
+  accountField,
+  smallAccountField,
   problem,
 }: {
   room: RoomView
@@ -20,6 +23,8 @@ export function OwnBreak({
   serverClockOffset: number
   interventions: InterventionControls
   settingsControls: SettingsControls
+  accountField?: ReactNode
+  smallAccountField?: ReactNode
   problem?: string
 }) {
   const { admin } = viewerIn(room)
@@ -32,16 +37,21 @@ export function OwnBreak({
       bar={
         <div className="footer-bar break-bar" data-admin={admin || undefined}>
           {admin ? (
-            <AdminBar room={room} controls={interventions} problem={problem}>
+            <AdminBar
+              room={room}
+              controls={interventions}
+              problem={problem}
+              accountField={accountField}
+            >
               <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
             </AdminBar>
           ) : (
             <div className="md:hidden">
-              <ReportMenu />
+              <ReportMenu accountField={accountField} />
             </div>
           )}
           <div className="ml-auto hidden md:block">
-            <FooterInvitation code={room.code} />
+            <FooterInvitation code={room.code} accountField={smallAccountField} />
           </div>
         </div>
       }

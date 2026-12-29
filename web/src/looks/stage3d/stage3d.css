@@ -8,7 +8,8 @@
   pointer-events: none;
 }
 
-[data-stage3d='studio']
+/* Lobby, vote and games play in the same studio. */
+:is([data-stage3d='studio'], [data-stage3d='lobby'], [data-stage3d='vote'])
   :is(
     .studio-team,
     .own-studio-side,
@@ -20,14 +21,15 @@
   opacity: 0;
 }
 
-[data-stage3d-wall='godot'] .studio-wall {
+/* Frame, bulbs and the dark picture behind a drawing of the page belong to the wall in the studio. */
+[data-stage3d] .studio-wall {
   border-color: transparent;
   background: none;
   box-shadow: none;
 }
 
-[data-stage3d-wall='godot'] .studio-wall::before,
-[data-stage3d-wall='godot'] .studio-wall::after {
+[data-stage3d] .studio-wall::before,
+[data-stage3d] .studio-wall::after {
   content: none;
 }
 
@@ -67,4 +69,10 @@
   border-radius: 0.5rem;
   background: color-mix(in srgb, var(--ink) 78%, transparent);
   padding: 0 0.5rem;
+}
+
+/* The host is taller there than on the page (HOST_HEIGHT in studio_layout.gd), so what he says
+   moves up. */
+:is([data-stage3d='studio'], [data-stage3d='lobby'], [data-stage3d='vote']) .speaking-host-bubble {
+  translate: 0 calc(var(--studio-pixel) * -15);
 }

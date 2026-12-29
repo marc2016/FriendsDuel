@@ -90,7 +90,7 @@ export function Ceremony({ room, corner }: { room: RoomView; corner?: ReactNode 
         })}
       </section>
       {!winner && (
-        <div data-stage-part="trophy" className="ceremony-shared-trophy">
+        <div data-stage-spot="trophy" className="ceremony-shared-trophy">
           <TrophyPicture of="BOTH" className="ceremony-shared-trophy-cup" />
           <div aria-hidden="true" className="ceremony-stage" />
         </div>

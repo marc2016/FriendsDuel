@@ -276,7 +276,7 @@ func _add_steps(stage: Node3D, radius: float, shallow: float) -> void:
 
 
 func _add_trophy_stage(layout: Dictionary) -> void:
-	var room := _in_the_studio(layout.get("trophy"), STAGE_DISTANCE)
+	var room := _in_the_studio(layout.get("spots", {}).get("trophy"), STAGE_DISTANCE)
 	var at := room.get_center().x if room.has_area() else 0.0
 	var size := clampf(room.size.y / 2.2, 0.5, 1.2) if room.has_area() else 0.8
 	var stage := Node3D.new()

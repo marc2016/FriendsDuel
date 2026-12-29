@@ -222,6 +222,7 @@ export function forgetStage3d() {
   wings?.remove()
   wings = undefined
   godot = undefined
+  delete window.friendsduelStage
   handlers.clear()
   change(OFF)
 }

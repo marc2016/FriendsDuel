@@ -16,6 +16,7 @@ var _cones: MeshInstance3D
 func _init() -> void:
 	name = "Set"
 	_floor.shader = preload("floor.gdshader")
+	_floor.set_shader_parameter("gold", Vector3(StudioLook.GOLD.r, StudioLook.GOLD.g, StudioLook.GOLD.b))
 	_beams.shader = preload("beam.gdshader")
 	add_child(_ground())
 	add_child(_solid())
@@ -36,6 +37,8 @@ func follow(layout: StudioLayout) -> void:
 	_floor.set_shader_parameter("red_at", Vector2(layout.desk_x["RED"], layout.desk_z))
 	_floor.set_shader_parameter("blue_at", Vector2(layout.desk_x["BLUE"], layout.desk_z))
 	_floor.set_shader_parameter("wall_half", layout.wall_size.x / 2)
+	_floor.set_shader_parameter("wall_middle", Vector2(layout.wall_centre.x, layout.wall_centre.y))
+	_floor.set_shader_parameter("wall_reach", layout.wall_size / 2 + Vector2.ONE * (LedWall.FRAME - LedWall.INSET))
 	_rig.position.y = layout.wall_centre.y + layout.wall_size.y / 2 + 0.35
 	_cones.position.y = _rig.position.y - 8.0
 
@@ -62,8 +65,6 @@ func _solid() -> MeshInstance3D:
 			shade = shade.darkened(0.25)
 		kit.box(Vector3(x, CEILING / 2, BACK + bow), Vector3(HALF * 2 / slats - 0.08, CEILING, 0.3), shade, 0.08)
 	kit.box(Vector3(0, CEILING / 2, BACK - 0.4), Vector3(HALF * 2.2, CEILING, 0.2), StudioLook.NIGHT, 0.0)
-	# A low round stage under the wall.
-	kit.box(Vector3(0, 0.04, -0.6), Vector3(13, 0.08, 3.0), StudioLook.INK.lightened(0.08), 0.04)
 	return kit.instance(StudioMesh.matte())
 
 
@@ -75,7 +76,6 @@ func _lights() -> MeshInstance3D:
 			var x := side * (7.0 + i * 1.12)
 			var bow := pow(absf(x) / HALF, 2.0) * 2.2
 			kit.box(Vector3(x, 4.8 - i * 0.35, BACK + bow + 0.2), Vector3(0.1, 7.6 - i * 1.3, 0.08), StudioLook.TEAM[team].lerp(StudioLook.PURPLE, i * 0.14), 0.04)
-	kit.box(Vector3(0, 0.05, 0.92), Vector3(13, 0.05, 0.04), StudioLook.GOLD, 0.0)
 	return kit.instance(StudioMesh.shining())
 
 

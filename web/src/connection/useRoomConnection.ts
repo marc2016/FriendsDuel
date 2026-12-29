@@ -47,6 +47,7 @@ import type {
   NoticeFromSiteAdmin,
   ProfileView,
   RoomFound,
+  RoomOfAccountView,
   RoomView,
   ServerMessageUnion,
   Waved,
@@ -93,6 +94,7 @@ export function useRoomConnection() {
   const [notice, setNotice] = useState<string>()
   const [siteAdminNotice, setSiteAdminNotice] = useState<NumberedSiteAdminNotice>()
   const [account, setAccount] = useState<SignedInPlayer>()
+  const [ownRooms, setOwnRooms] = useState<RoomOfAccountView[]>()
   const [profile, setProfile] = useState<ProfileView>()
   const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
   const [games, setGames] = useState<CatalogGame[]>()
@@ -259,6 +261,11 @@ export function useRoomConnection() {
         // The catalog may come unasked, right before the rejection of a game no longer on offer.
         if (message.type === 'gameCatalog') {
           setGames(message.games)
+          return
+        }
+        // Asked for again and again, so it answers no action and leaves a rejection shown.
+        if (message.type === 'roomsOfAccount') {
+          setOwnRooms(message.rooms)
           return
         }
         if (message.type === 'spectatorCount') {
@@ -433,6 +440,14 @@ export function useRoomConnection() {
     }
   }, [])
 
+  const showOwnRooms = useCallback(() => {
+    if (socket.current?.readyState === WebSocket.OPEN) {
+      socket.current.send(
+        JSON.stringify({ type: 'showRoomsOfAccount' } satisfies ClientMessageUnion),
+      )
+    }
+  }, [])
+
   const dismissProblem = useCallback(() => setProblem(undefined), [])
   const closeReport = useCallback(() => {
     setReport(undefined)
@@ -456,6 +471,7 @@ export function useRoomConnection() {
     dismissSiteAdminNotice,
     watchedCode,
     account,
+    ownRooms: account && ownRooms,
     profile,
     leaderboard,
     games,
@@ -465,6 +481,7 @@ export function useRoomConnection() {
     spectators,
     closeReport,
     showGameCatalog,
+    showOwnRooms,
     dismissProblem,
     send,
     watch,

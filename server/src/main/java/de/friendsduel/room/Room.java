@@ -137,7 +137,12 @@ public record Room(
 
   /** A room whose room admin does not play: the players are all still to come. */
   public static Room openedByDirector(String code) {
-    return opened(code, List.of(), List.of(new Director(new Nickname(Director.NAME), true, true)));
+    return openedByDirector(code, null);
+  }
+
+  public static Room openedByDirector(String code, @Nullable UUID account) {
+    return opened(
+        code, List.of(), List.of(new Director(new Nickname(Director.NAME), true, true, account)));
   }
 
   private static Room opened(String code, List<Player> players, List<Director> directors) {
@@ -299,9 +304,16 @@ public record Room(
     if (!isPlaying(requester)) {
       throw new RejectionException("Du spielst schon nicht mit.");
     }
+    UUID account =
+        players.stream()
+            .filter(player -> player.nickname().equals(requester))
+            .findFirst()
+            .orElseThrow()
+            .account();
     return withPeople(
         players.stream().filter(player -> !player.nickname().equals(requester)).toList(),
-        Stream.concat(directors.stream(), Stream.of(new Director(directorName, true, true)))
+        Stream.concat(
+                directors.stream(), Stream.of(new Director(directorName, true, true, account)))
             .toList());
   }
 
@@ -342,6 +354,17 @@ public record Room(
     }
   }
 
+  /** Where the account is in the room: the seat it plays on first, then as a director. */
+  public List<Nickname> placesOf(UUID account) {
+    return Stream.concat(
+            seatOf(account).stream(),
+            directors.stream()
+                .filter(director -> account.equals(director.account()))
+                .map(Director::nickname))
+        .toList();
+  }
+
+  /** The seat on which the account plays. */
   public Optional<Nickname> seatOf(UUID account) {
     return players.stream()
         .filter(player -> account.equals(player.account()))
@@ -464,8 +487,10 @@ public record Room(
   }
 
   public Room withAccountEndedAt(Nickname nickname, UUID account) {
-    return withPlayerChanged(
-        nickname, player -> account.equals(player.account()) ? player.withoutAccount() : player);
+    return withPersonChanged(
+        nickname,
+        player -> account.equals(player.account()) ? player.withoutAccount() : player,
+        director -> account.equals(director.account()) ? director.withoutAccount() : director);
   }
 
   public Room withAdminHandedOverIfDue(Instant now) {
@@ -2104,7 +2129,7 @@ public record Room(
     return admin().isPresent();
   }
 
-  private boolean isAdmin(Nickname nickname) {
+  public boolean isAdmin(Nickname nickname) {
     return admin().filter(nickname::equals).isPresent();
   }
 }

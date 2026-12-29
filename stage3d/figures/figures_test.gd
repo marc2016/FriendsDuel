@@ -146,6 +146,22 @@ func test_a_quick_figure_runs() -> void:
 	figure.free()
 
 
+func test_reduced_motion_keeps_the_pose() -> void:
+	Figure.still = true
+	var figure := _on_stage(_avatar())
+	figure.play("cheer")
+	await tree.process_frame
+	var before := _height_of(figure, "hand.L")
+	await tree.create_timer(0.2).timeout
+	check(is_equal_approx(_height_of(figure, "hand.L"), before), "the figure keeps its pose")
+	check(before > 1.2, "the arms are up without a movement (%s)" % before)
+	figure.play_once("wave")
+	figure._process(5.0)
+	check(figure._player.current_animation == "cheer", "one pass ends without motion too")
+	Figure.still = false
+	figure.free()
+
+
 func test_the_trophy_is_above_the_head() -> void:
 	for figure: Figure in [_on_stage(_avatar({"build": "ROUND"})), Figure.host()]:
 		if not figure.is_inside_tree():

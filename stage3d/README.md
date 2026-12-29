@@ -39,6 +39,7 @@ On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in fro
 | `stage_set.gd`       | `StageSet`, the base of every scene, with the keys of the state                  |
 | `bridge/page.gd`     | Autoload `Page`: `server_now()`, `tell(type, data)`, `give_up(reason)`           |
 | `studio/`            | The studio during a round                                                        |
+| `sofa_corner/`       | The sofas for greeting, break and interviews; the page plans the times (`web/src/looks/studioBreak/sofaPlan.ts`) and gets the places of guests and host back for its texts |
 | `arrival/`           | The guests' arrival by limousine; every frame follows from the time since the intro began |
 | `games/`             | `GameBoard`, the base of a game on the wall; `Games.BOARDS` lists them           |
 | `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text), `MeshKit` (rounded models from outlines, joined to few surfaces) |
@@ -74,7 +75,9 @@ drawing of the page lies on the wall without a gap on every screen.
 2. On the page: `useStage3dScene('sofas')` says whether Godot draws it here. If so, render
    `<Stage3dBackdrop scene="sofas" room={room} props={…} />` in place of the present drawing; `props` reach
    Godot as `state.props`. Hide what Godot draws in `stage3d.css` under `[data-stage3d='sofas']`.
-3. `onStage3d('type', handler)` receives what the scene tells with `Page.tell("type", data)`.
+3. A scene that lies over a page, such as the break, calls `useCoverStage3d()`, so that the page below
+   leaves the one canvas to it.
+4. `onStage3d('type', handler)` receives what the scene tells with `Page.tell("type", data)`.
 
 Godot allows each `class_name` once in the whole project, so name helpers after their folder.
 Files from others: see [ASSETS.md](ASSETS.md).

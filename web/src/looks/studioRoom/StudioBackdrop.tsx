@@ -6,6 +6,7 @@ import { announcedIn } from '@/components/AnnouncementCard'
 import type { RoomView, Team } from '@/generated/messages'
 import { useLook } from '@/looks/lookContext'
 import { Stage3dBackdrop } from '@/looks/stage3d/Stage3dBackdrop'
+import { useStage3dCovered } from '@/looks/stage3d/covered'
 import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { sceneOf } from '@/looks/stage3d/stageState'
 import { SoftStudioBackdrop } from '@/looks/softStudio/SoftStudioBackdrop'
@@ -97,9 +98,11 @@ export function StudioBackdrop({
   const scene = sceneOf(room, shot, standings)
   const drawn = useStage3dScene(scene)
   // There is one canvas for the 3D show. During the intro it belongs to the arrival, which lies
-  // above the whole page.
+  // above the whole page, and later to the sofas while they lie above it.
+  const covered = useStage3dCovered()
   if (useStage3dScene('arrival') && room.match?.pause?.intro) return null
   if (drawn) {
+    if (covered) return null
     return (
       <Stage3dBackdrop
         scene={scene}

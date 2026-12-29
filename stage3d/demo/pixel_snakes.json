@@ -168,7 +168,7 @@
   }
  },
  {
-  "type": "picture",
+  "type": "field",
   "game": "pixelSnakes",
   "part": "main",
   "picture": {

@@ -166,7 +166,7 @@
   }
  },
  {
-  "type": "picture",
+  "type": "field",
   "game": "pixelRace",
   "part": "main",
   "picture": {

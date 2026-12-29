@@ -1,7 +1,7 @@
 class_name MeshKit
 extends RefCounted
-## Builds the soft, rounded models of the arrival from outlines, so that the project needs no model
-## files for them.
+## Builds soft, rounded models from outlines, so that a scene such as the arrival needs no model
+## files.
 
 static var _materials := {}
 

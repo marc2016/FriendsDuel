@@ -47,7 +47,7 @@ test('the join page, two phones and a television of a room show Pixel, the telev
   await expect(rootOf(screen)).toHaveAttribute('data-look', 'pixel')
 })
 
-test('when the room admin chooses Trickfilm, the television and two phones show its sunny valley without being reloaded', async ({
+test('when the room admin chooses Trickfilm, the television and two phones show it without being reloaded', async ({
   browser,
 }) => {
   const anna = await phone(browser)

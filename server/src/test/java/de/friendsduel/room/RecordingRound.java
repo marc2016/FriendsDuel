@@ -33,7 +33,10 @@ public final class RecordingRound
   public record Gone(String player) {}
 
   public record Settings(
-      boolean passesTurnOnLeaving, int wakeUpAfterSeconds, int maxAnswerLength) {}
+      boolean passesTurnOnLeaving,
+      int wakeUpAfterSeconds,
+      int maxAnswerLength,
+      boolean takesLatePlayers) {}
 
   public record State(
       Settings settings,
@@ -63,6 +66,18 @@ public final class RecordingRound
           events,
           nextAnswerer,
           new TimeLimit(from, from.plus(TIME_TO_ANSWER)),
+          wakeUpAt);
+    }
+
+    State withLatePlayer(Nickname player, Team team) {
+      return new State(
+          settings,
+          Team.perTeam(
+              each -> each == team ? TurnOrder.appended(teams.get(each), player) : teams.get(each)),
+          TurnOrder.appended(waiting, player),
+          events,
+          answerer,
+          timeLimit,
           wakeUpAt);
     }
 
@@ -110,7 +125,8 @@ public final class RecordingRound
             new Settings(
                 Boolean.TRUE.equals(entry.settings().get("passesTurnOnLeaving")),
                 ((Number) entry.settings().getOrDefault("wakeUpAfterSeconds", 0)).intValue(),
-                ((Number) entry.settings().getOrDefault("maxAnswerLength", 0)).intValue()),
+                ((Number) entry.settings().getOrDefault("maxAnswerLength", 0)).intValue(),
+                Boolean.TRUE.equals(entry.settings().get("takesLatePlayers"))),
             start));
   }
 
@@ -143,7 +159,7 @@ public final class RecordingRound
 
   @Override
   public Settings defaultSettings() {
-    return new Settings(false, 0, 0);
+    return new Settings(false, 0, 0, false);
   }
 
   @Override
@@ -186,6 +202,13 @@ public final class RecordingRound
           case WakeUp wakeUp -> recorded.woken();
           default -> recorded;
         });
+  }
+
+  @Override
+  public Optional<State> withLatePlayer(State state, Nickname player, Team team) {
+    return state.settings().takesLatePlayers()
+        ? Optional.of(state.withLatePlayer(player, team))
+        : Optional.empty();
   }
 
   @Override

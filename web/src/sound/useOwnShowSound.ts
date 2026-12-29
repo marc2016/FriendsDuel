@@ -3,6 +3,7 @@ import type { RoomView } from '@/generated/messages'
 import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { useMicrophoneOpen } from '@/speech/microphone'
 import { rememberedOwnShowSound, rememberOwnShowSound } from './ownShowSoundChoice'
+import { useArrivalSound, useGuestsArrive } from './useArrivalSound'
 import { useHostVoice } from './useHostVoice'
 import { useShowSound } from './useShowSound'
 
@@ -29,8 +30,10 @@ export function useOwnShowSound(
   const speaking = useMicrophoneOpen()
   const sound = useShowSound(breakIn(room.match) ? 'ROUND_BREAK' : room.phase, {
     open: on && !inBackground && !speaking,
+    guestsArrive: useGuestsArrive(room, serverClockOffset),
   })
   useHostVoice(room, standings, serverClockOffset, sound.speak, sound.hostIsSpeaking)
+  useArrivalSound(room, serverClockOffset, sound.playRecording)
 
   const toggle = useCallback(() => {
     rememberOwnShowSound(!on)

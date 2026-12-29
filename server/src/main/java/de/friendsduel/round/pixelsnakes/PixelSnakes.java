@@ -56,6 +56,42 @@ record PixelSnakes(
         settings, teams, seed, colours, arena, nextSnakes, nextCoins, nextTick, removed, phase);
   }
 
+  /** With a new snake for this player, far away from the others. */
+  PixelSnakes withPlayer(Nickname player, Team team) {
+    Map<Team, List<Nickname>> nextTeams =
+        Team.perTeam(each -> {
+          Stream<Nickname> others =
+              teams.getOrDefault(each, List.of()).stream().filter(other -> !other.equals(player));
+          return (each == team ? Stream.concat(others, Stream.of(player)) : others).toList();
+        });
+    Map<String, String> nextColours = new LinkedHashMap<>(colours);
+    nextColours.computeIfAbsent(player.value(), name -> freeColour());
+    List<Snake> present = snakes.stream().filter(Snake::inArena).toList();
+    return new PixelSnakes(
+        settings,
+        nextTeams,
+        seed,
+        Map.copyOf(nextColours),
+        arena,
+        Stream.concat(
+                snakes.stream(), Stream.of(Snake.at(StartPlaces.freest(arena, present), player)))
+            .toList(),
+        coins,
+        tick,
+        removed.stream()
+            .filter(other -> !other.equals(player))
+            .collect(Collectors.toUnmodifiableSet()),
+        phase);
+  }
+
+  private String freeColour() {
+    return PixelSnakesRules.COLOURS.stream()
+        .filter(colour -> !colours.containsValue(colour))
+        .findFirst()
+        .orElseGet(
+            () -> PixelSnakesRules.COLOURS.get(colours.size() % PixelSnakesRules.COLOURS.size()));
+  }
+
   PixelSnakes without(Nickname player) {
     return new PixelSnakes(
         settings,
@@ -79,6 +115,11 @@ record PixelSnakes(
           .forEach(player -> players.put(player, team));
     }
     return players;
+  }
+
+  /** Teammates drive through each other. */
+  boolean areTeammates(Nickname one, Nickname other) {
+    return teams.values().stream().anyMatch(team -> team.contains(one) && team.contains(other));
   }
 
   Optional<Snake> snakeOf(Nickname player) {

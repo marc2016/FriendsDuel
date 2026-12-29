@@ -2,7 +2,7 @@
 
 ### Requirement: 3D-Studio für Lobby und Spiele
 
-Im Look 3D-Show SHALL das System Lobby, Ankündigung und Spiele in einem 3D-Studio mit LED-Wand, Pulten beider Teams, Licht und Publikum zeigen. Jedes Spiel SHALL auf der LED-Wand erscheinen: von Godot gezeichnet oder, solange es noch nicht umgestellt ist, mit seiner jetzigen Zeichnung.
+Im Look 3D-Show SHALL das System Lobby, Abstimmung, Ankündigung und Spiele in einem 3D-Studio mit LED-Wand, Pulten beider Teams, Licht und Publikum zeigen. Jedes Spiel SHALL auf der LED-Wand erscheinen: von Godot gezeichnet oder, solange es noch nicht umgestellt ist, mit seiner jetzigen Zeichnung.
 
 #### Scenario: Fragespiel
 
@@ -28,6 +28,18 @@ Im Look 3D-Show SHALL das System Lobby, Ankündigung und Spiele in einem 3D-Stud
 - **GIVEN** ein Raum im Look 3D-Show ist in der Lobby
 - **WHEN** ein Spieler beitritt
 - **THEN** läuft seine Figur von der Seite seines Teams an das Pult und ersetzt einen freien Platz
+
+#### Scenario: Abstimmung
+
+- **GIVEN** ein Raum im Look 3D-Show lässt über die Spiele abstimmen
+- **WHEN** die Abstimmung läuft
+- **THEN** stehen die Spiele auf der LED-Wand und die Teams an ihren Pulten
+
+#### Scenario: Kleines Fenster
+
+- **GIVEN** ein PC zeigt ein Spiel mit der nahen Kamera in einem kleinen Fenster
+- **WHEN** die Wand tiefer reicht als der Boden des Studios
+- **THEN** bleibt die ganze Wand sichtbar
 
 #### Scenario: Wer fertig ist
 

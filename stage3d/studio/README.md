@@ -30,6 +30,9 @@ always an upright rectangle and lies exactly under the one of the page, on every
 - **Not moved yet**: with `state.wall == "page"` the wall stays dark and quiet, and the page lays its
   present drawing over it.
 
+The floor ends where the wall begins on the screen, so the whole wall is always visible, even when the
+page lets it reach lower than the desks.
+
 Remove your nodes when the game ends.
 
 | Function                                      | Meaning                                                      |
@@ -44,6 +47,11 @@ Remove your nodes when the game ends.
 | `seat_transform(team, index, count)`          | Feet of a player behind the desk, global                     |
 | `host_transform()`                            | Feet of the host, global                                     |
 | `on_screen(point)`                            | Where a global point is on the canvas, as fractions          |
+
+## Signs above the heads
+
+The page sends them as `state.notes`. Signs that Fredoka and Nunito lack, such as ✓ and ▶, are drawn in
+`tools/signs_font.py`; add a new one there.
 
 ## Measures
 

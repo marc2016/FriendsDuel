@@ -81,3 +81,8 @@ func test_lobby_shows_free_seats_and_host() -> void:
 	equal(studio.shot(), "full", "shot in full screen")
 	check(not studio._desks["RED"].visible, "full screen shows the wall alone")
 	studio.free()
+
+
+func test_signs_of_the_games_are_in_the_fonts() -> void:
+	for sign in "✓✗◀▶·–…":
+		check(Words.font_of_the_show().has_char(sign.unicode_at(0)), "the fonts of the show have %s" % sign)

@@ -109,6 +109,38 @@ test('the survey board is played in the 3D studio on television, while phones sh
   expect(errors).toEqual([])
 })
 
+test('a pause leads the 3D show to the sofas and back to the studio', async ({ browser }) => {
+  test.setTimeout(120_000)
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await televisionWithFixedQuality(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watchOn(screen, anna)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  await chooseLook(anna, '3D-Show')
+  await startEvening(anna)
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'studio', ENGINE_START)
+
+  await pressInMenu(anna, 'Anhalten')
+
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'sofas')
+  const names = screen.getByRole('list', { name: 'Auf den Sofas' }).getByRole('listitem')
+  await expect(names).toHaveText(['Anna', 'Ben'], ENGINE_START)
+  // Godot has told where they sit: Anna on the red sofa at the left, Ben on the blue one.
+  const [red, blue] = await names.evaluateAll((all) =>
+    all.map((name) => name.getBoundingClientRect().x / window.innerWidth),
+  )
+  expect(red).toBeGreaterThan(0)
+  expect(red).toBeLessThan(0.5)
+  expect(blue).toBeGreaterThan(0.5)
+  expect(blue).toBeLessThan(1)
+
+  await anna.getByRole('button', { name: 'Fortsetzen' }).click()
+  await expect(backdropOf(screen)).toHaveAttribute('data-scene', 'studio', ENGINE_START)
+})
+
 test('standings and finale are drawn in 3D, with their texts on the page', async ({ browser }) => {
   test.setTimeout(180_000)
   const anna = await phone(browser)

@@ -116,6 +116,26 @@
   background: var(--gold);
 }
 
+/* The sofa corner: the picture is the whole screen, and Godot tells where the guests and the host
+   are in it. */
+.break-scene[data-in-3d] {
+  background: none;
+}
+
+.break-scene[data-in-3d] :is(.break-set, .break-picture) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+}
+
+.break-scene[data-in-3d] .break-seat-name {
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  padding: 0 0.5rem;
+}
+
 /* The host is taller there than on the page (HOST_HEIGHT in studio_layout.gd), so what he says
    moves up. */
 :is([data-stage3d='studio'], [data-stage3d='lobby'], [data-stage3d='vote']) .speaking-host-bubble {

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { GameCover } from '@/components/GameCover'
 import { GameFilterBar } from '@/components/GameFilterBar'
 import { LevelBadge } from '@/components/LevelBadge'
@@ -18,6 +18,7 @@ type GameLibraryPageProps = {
   onFilter: (filter: GameFilter) => void
   onShowCatalog: () => void
   onGo: (address: string) => void
+  accountField?: ReactNode
   notice?: string
 }
 
@@ -34,6 +35,7 @@ export function GameLibraryPage({
   onFilter,
   onShowCatalog,
   onGo,
+  accountField,
   notice,
 }: GameLibraryPageProps) {
   useEffect(onShowCatalog, [onShowCatalog])
@@ -41,7 +43,10 @@ export function GameLibraryPage({
 
   return (
     <Stage>
-      <MusicSwitch className="absolute top-3 right-3 z-10" />
+      <div className="absolute top-3 right-3 z-10 flex gap-2">
+        {accountField}
+        <MusicSwitch />
+      </div>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 py-8 max-md:pt-16 md:max-w-7xl md:px-8">
         <header className="flex flex-col items-center gap-2 text-center">
           <h1 className="font-display text-4xl tracking-wide uppercase md:text-5xl">

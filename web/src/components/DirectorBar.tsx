@@ -1,6 +1,7 @@
 import { Dialog } from 'radix-ui'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
-import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
+import { LeaveRoomButton } from '@/components/LeaveRoom'
+import { PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { ReportMenuButton } from '@/components/ReportProblem'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
@@ -13,7 +14,6 @@ import { ROUND_TYPE_BLOCKS, type Act } from '@/rounds/roundTypes'
 
 export type DirectorControls = {
   onStartMatch: () => void
-  onLeave: () => void
   onCloseVote: () => void
   onCancelVote: () => void
   onStartNextRound: () => void
@@ -40,11 +40,7 @@ export function DirectorBar({ room, controls, problem, compact = false }: Direct
   const inLobby = room.phase === 'LOBBY'
   // Once the role went to a player, this device only shows the evening.
   if (!directorIn(room)?.admin) {
-    return inLobby ? (
-      <Button variant="secondary" onClick={controls.onLeave}>
-        Raum verlassen
-      </Button>
-    ) : null
+    return <LeaveRoomButton />
   }
 
   const { interventions, settingsControls } = controls
@@ -62,6 +58,7 @@ export function DirectorBar({ room, controls, problem, compact = false }: Direct
         <Button variant="secondary" onClick={controls.onCancelVote}>
           {room.vote!.closed ? 'Zurück in die Lobby' : 'Abbrechen'}
         </Button>
+        <LeaveRoomButton icon />
         {shownProblem}
       </>
     )
@@ -71,7 +68,7 @@ export function DirectorBar({ room, controls, problem, compact = false }: Direct
     const others = (
       <>
         {settings}
-        {inLobby && <MenuButton onClick={controls.onLeave}>Raum verlassen</MenuButton>}
+        <LeaveRoomButton />
       </>
     )
     return (
@@ -109,6 +106,7 @@ export function DirectorBar({ room, controls, problem, compact = false }: Direct
       <AdminBar room={room} controls={interventions} problem={problem} compact={compact}>
         {settings}
       </AdminBar>
+      {wide && <LeaveRoomButton icon />}
     </>
   )
 }

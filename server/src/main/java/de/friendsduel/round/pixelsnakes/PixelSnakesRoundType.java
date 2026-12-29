@@ -58,7 +58,7 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
           List.of(
               "Steuere deine Schlange mit dem Joystick auf dem Handy.",
               "Sammle Münzen, dann wirst du länger. Pfeile zeigen dir die anderen.",
-              "Stößt du an andere oder an die Wand, schrumpfst du."),
+              "Durch dein Team fährst du durch. Gegner und Wand lassen dich schrumpfen."),
           Lineup.EVERYONE,
           3);
 
@@ -195,6 +195,14 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
         List.of(
             new ForEveryone(
                 new SnakesWhistled(result.winners(), result.averages(), result.longest()))));
+  }
+
+  /** A round lasts minutes, so nobody has to sit it out because of a phone that was locked. */
+  @Override
+  public Optional<PixelSnakes> withLatePlayer(PixelSnakes state, Nickname player, Team team) {
+    return state.phase() instanceof Countdown || state.phase() instanceof Playing
+        ? Optional.of(state.withPlayer(player, team))
+        : Optional.empty();
   }
 
   /**

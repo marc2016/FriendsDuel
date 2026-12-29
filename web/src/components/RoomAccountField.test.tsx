@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { PhoneMenu } from './PhoneMenu'
 import { RoomAccountField } from './RoomAccountField'
 
 const ACTIONS = { onRegister: vi.fn(), onSignIn: vi.fn(), onSignOut: vi.fn() }
@@ -46,5 +47,34 @@ describe('RoomAccountField', () => {
     expect(screen.getByRole('dialog', { name: 'Konto' })).toHaveTextContent(
       'Du spielst auf deinem Platz weiter. Deinem Konto gehört erst ein Platz, mit dem du angemeldet beitrittst.',
     )
+  })
+
+  it('tells a guest before joining that the evening counts for the account', async () => {
+    const user = userEvent.setup()
+    render(<RoomAccountField {...ACTIONS} beforeJoining />)
+
+    await user.click(screen.getByRole('button', { name: 'Konto' }))
+
+    expect(screen.getByRole('dialog', { name: 'Konto' })).toHaveTextContent(
+      'Melde dich an, bevor du mitspielst, dann zählt der Abend für dein Konto.',
+    )
+  })
+
+  it('takes a problem along when it closes, and closes the menu it stands in', async () => {
+    const user = userEvent.setup()
+    const onDismissProblem = vi.fn()
+    render(
+      <PhoneMenu kind="player">
+        <RoomAccountField {...ACTIONS} onDismissProblem={onDismissProblem} />
+      </PhoneMenu>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Menü' }))
+    await user.click(screen.getByRole('button', { name: 'Konto' }))
+    onDismissProblem.mockClear()
+    await user.click(screen.getByRole('button', { name: 'Schließen' }))
+
+    expect(onDismissProblem).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })

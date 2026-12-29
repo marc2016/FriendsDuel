@@ -94,6 +94,9 @@ for (const game of GAMES) {
     }
 
     await expectNoScrollingOn(devices)
+    for (const [name, page] of Object.entries(devices)) {
+      expect(await selectedByPulling(page), `markiert auf dem Handy von ${name}`).toBe('')
+    }
   })
 }
 
@@ -222,6 +225,23 @@ async function expectNoScrollingOn(devices: Record<string, Page>) {
     const seen = await page.evaluate(() => window.scrollingSeen)
     expect(seen, `auf dem Handy von ${name}`).toEqual({ checked: true, tooLong: [] })
   }
+}
+
+/**
+ * Pulls over the whole page, from the top left to the bottom right, and returns what got selected.
+ * After a short game the evening may be over; its last page is there to be read and copied.
+ */
+async function selectedByPulling(page: Page) {
+  const { width, height } = page.viewportSize()!
+  await page.mouse.move(2, 2)
+  await page.mouse.down()
+  await page.mouse.move(width / 2, height / 2, { steps: 5 })
+  await page.mouse.move(width - 2, height - 2, { steps: 5 })
+  const selected = await page.evaluate(() =>
+    document.querySelector('.own-game') ? window.getSelection()!.toString().trim() : '',
+  )
+  await page.mouse.up()
+  return selected
 }
 
 declare global {

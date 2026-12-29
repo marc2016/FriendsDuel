@@ -10,6 +10,9 @@ const MOVEMENTS: Array[String] = [
 const MOODS: Array[String] = ["idle", "happy", "shocked", "sad"]
 ## Metres per second at which the feet of `walk` do not slide.
 const WALK_SPEED := 1.0
+const RUN_SPEED := 4.0
+## From this pace on, a figure runs instead of walking.
+const RUNS_FROM := 2.0
 const SEAT_HEIGHT := 0.45
 
 const FACES := {"wave": "happy", "cheer": "happy", "lift": "happy", "shocked": "shocked", "sad": "sad"}
@@ -31,11 +34,12 @@ var mood := "idle":
 		mood = value if value in MOODS else "idle"
 		_show_face(mood)
 
-## How fast the movements play. For a faster walk, move the node by WALK_SPEED * pace.
+## How many times faster than WALK_SPEED `walk` is; a quick figure runs.
 var pace := 1.0:
 	set(value):
-		pace = value
-		_player.speed_scale = value
+		pace = maxf(value, 0.1)
+		if _movement == "walk":
+			_start("walk", 0.15)
 
 var _build := "MEDIUM"
 var _is_host := false
@@ -98,7 +102,7 @@ func play_once(movement: String) -> void:
 	if _once_left <= 0.0:
 		_before = _movement
 	_start(movement, 0.2)
-	_once_left = _player.current_animation_length
+	_once_left = _player.current_animation_length / _player.speed_scale
 
 
 func hold(node: Node3D) -> Node3D:
@@ -188,6 +192,7 @@ func _start(movement: String, blend: float) -> void:
 	_show_microphone()
 	mood = FACES.get(movement, "idle")
 	var clip := _clip_for(movement)
+	_player.speed_scale = _speed_of(clip)
 	if _player.current_animation != clip:
 		_player.play(clip, blend)
 		if blend == 0.0:
@@ -207,11 +212,19 @@ func _start(movement: String, blend: float) -> void:
 
 func _clip_for(movement: String) -> String:
 	var clip := movement
+	if movement == "walk" and pace >= RUNS_FROM:
+		clip = "run"
 	if _seated and movement != "sit":
 		clip = "sit_" + movement
 	if _is_host and _microphone.visible and _player.has_animation("host_" + clip):
 		clip = "host_" + clip
 	return clip
+
+
+func _speed_of(clip: String) -> float:
+	if clip.ends_with("walk"):
+		return pace
+	return pace * WALK_SPEED / RUN_SPEED if clip.ends_with("run") else 1.0
 
 
 ## The host puts the microphone away while the hands are needed.

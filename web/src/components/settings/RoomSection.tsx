@@ -88,7 +88,7 @@ function LookChoice({ look, onChoose }: LookChoiceProps) {
     <section aria-label="Look" className="panel flex flex-col gap-4 p-4">
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">Look</legend>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           {Object.values(LOOKS).map((choice) => (
             <label
               key={choice.id}
@@ -106,6 +106,11 @@ function LookChoice({ look, onChoose }: LookChoiceProps) {
           ))}
         </div>
       </fieldset>
+      {look === 'show3d' && (
+        <p className="text-xs text-muted-foreground">
+          Die 3D-Show läuft auf Fernseher, PC und Tablet. Handys zeigen Trickfilm.
+        </p>
+      )}
       {ownLook && (
         <p className="text-xs text-muted-foreground">
           Dein Gerät zeigt weiter {LOOKS[ownLook].name}, denn du hast unter „Konto“ oder auf der

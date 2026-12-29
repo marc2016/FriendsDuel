@@ -58,7 +58,9 @@ export function LeaveRoomButton({
             Raum wirklich verlassen?
           </Dialog.Title>
           <Dialog.Description>
-            Dein Platz im laufenden Spiel wird frei. Die anderen spielen ohne dich weiter.
+            {leaving.plays
+              ? 'Dein Platz im laufenden Spiel wird frei. Die anderen spielen ohne dich weiter.'
+              : 'Die anderen spielen ohne dich weiter.'}
           </Dialog.Description>
           <div className="flex flex-wrap gap-3">
             <Button variant="danger" onClick={leaving.leave}>

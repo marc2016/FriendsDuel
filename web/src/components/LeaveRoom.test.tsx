@@ -10,7 +10,7 @@ describe('leaving the room', () => {
     const user = userEvent.setup()
     const leave = vi.fn()
     render(
-      <LeavingRoomContext value={{ leave, duringEvening: true }}>
+      <LeavingRoomContext value={{ leave, duringEvening: true, plays: true }}>
         <LeaveRoomButton />
       </LeavingRoomContext>,
     )
@@ -28,7 +28,7 @@ describe('leaving the room', () => {
     const user = userEvent.setup()
     const leave = vi.fn()
     render(
-      <LeavingRoomContext value={{ leave, duringEvening: true }}>
+      <LeavingRoomContext value={{ leave, duringEvening: true, plays: true }}>
         <ReportMenu />
       </LeavingRoomContext>,
     )

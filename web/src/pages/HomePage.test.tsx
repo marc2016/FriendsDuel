@@ -5,6 +5,7 @@ import { ANY_AVATAR } from '@/test/rooms'
 import { HomePage } from './HomePage'
 
 const ACCOUNT_ACTIONS = {
+  onOpenRoomWithoutPlaying: vi.fn(),
   onRegister: vi.fn(),
   onSignIn: vi.fn(),
   onSignOut: vi.fn(),
@@ -26,6 +27,27 @@ describe('HomePage', () => {
     render(<HomePage {...ACCOUNT_ACTIONS} onOpenRoom={vi.fn()} onFindRoom={vi.fn()} />)
 
     expect(screen.getByRole('link', { name: 'Admin-Bereich' })).toHaveAttribute('href', '/admin')
+  })
+
+  it('opens a room without a nickname or team for whoever only runs it', async () => {
+    const user = userEvent.setup()
+    const onOpenRoom = vi.fn()
+    const onOpenRoomWithoutPlaying = vi.fn()
+    render(
+      <HomePage
+        {...ACCOUNT_ACTIONS}
+        onOpenRoom={onOpenRoom}
+        onOpenRoomWithoutPlaying={onOpenRoomWithoutPlaying}
+        onFindRoom={vi.fn()}
+      />,
+    )
+
+    await user.click(screen.getByRole('checkbox', { name: 'Ich spiele selbst mit' }))
+    expect(screen.queryByLabelText('Spitzname')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
+
+    expect(onOpenRoomWithoutPlaying).toHaveBeenCalledOnce()
+    expect(onOpenRoom).not.toHaveBeenCalled()
   })
 
   it('stands on the studio stage', () => {

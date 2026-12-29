@@ -36,6 +36,7 @@ import de.friendsduel.protocol.NoticeFromSiteAdmin;
 import de.friendsduel.protocol.OpenContentEntry;
 import de.friendsduel.protocol.OpenQuickGame;
 import de.friendsduel.protocol.OpenRoom;
+import de.friendsduel.protocol.OpenRoomWithoutPlaying;
 import de.friendsduel.protocol.PauseMatch;
 import de.friendsduel.protocol.PauseRoom;
 import de.friendsduel.protocol.RateGame;
@@ -105,6 +106,8 @@ import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.StartPlaying;
+import de.friendsduel.protocol.StopPlaying;
 import de.friendsduel.protocol.SwitchContentEntry;
 import de.friendsduel.protocol.SwitchGame;
 import de.friendsduel.protocol.SwitchMaintenance;
@@ -395,6 +398,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case ShowGameCatalog showGameCatalog ->
           participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
       case OpenQuickGame openQuickGame -> openQuickGame(session, openQuickGame);
+      case OpenRoomWithoutPlaying opening -> openRoomWithoutPlaying(session, opening.game());
+      case StopPlaying stopPlaying ->
+          inTurnOf(participants.seatOf(session).roomCode(), () -> stopPlaying(session));
+      case StartPlaying startPlaying -> {
+        Optional<Account> account = accountSessions.signedInAccount(session);
+        inTurnOf(
+            participants.seatOf(session).roomCode(),
+            () -> startPlaying(session, startPlaying, account));
+      }
       case FindRoom findRoom -> {
         Room found = roomWithCodeTriedBy(session, findRoom.code());
         participants.reply(session, new RoomFound(found.code(), found.look()));
@@ -971,6 +983,49 @@ class RoomSocketHandler extends TextWebSocketHandler {
           takeSeat(session, bots == 0 ? opened : startedAtOnce(opened, nickname), nickname);
           account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, request.avatar()));
         });
+  }
+
+  private void openRoomWithoutPlaying(WebSocketSession session, @Nullable String game) {
+    participants.requireInNoRoom(session);
+    requireNoMaintenance();
+    Optional<RoundType<?, ?>> chosen =
+        Optional.ofNullable(game).map(id -> requireOnOffer(session, id));
+    requireOneMoreRoomFor(session);
+    Room opened =
+        rooms.openForDirector(
+            showAdvance,
+            room ->
+                chosen.map(each -> withGameAndBots(room, directorOf(room), each, 0)).orElse(room));
+    inTurnOf(opened.code(), () -> takeSeat(session, opened, directorOf(opened)));
+  }
+
+  private static Nickname directorOf(Room opened) {
+    return opened.directors().getFirst().nickname();
+  }
+
+  private void stopPlaying(WebSocketSession session) {
+    Seat seat = participants.seatOf(session);
+    Nickname director = rooms.find(seat.roomCode()).freeDirectorName();
+    Room room =
+        rooms.change(
+            seat.roomCode(), found -> found.withPlayingStoppedBy(seat.nickname(), director));
+    participants.renameSeat(seat, director);
+    participants.showToEveryoneIn(room);
+  }
+
+  private void startPlaying(
+      WebSocketSession session, StartPlaying request, Optional<Account> account) {
+    Seat seat = participants.seatOf(session);
+    var nickname = new Nickname(request.nickname());
+    Room room =
+        rooms.change(
+            seat.roomCode(),
+            found ->
+                found.withPlayingStartedBy(
+                    seat.nickname(), nickname, request.team(), request.avatar(), idOf(account)));
+    participants.renameSeat(seat, nickname);
+    participants.showToEveryoneIn(room);
+    account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, request.avatar()));
   }
 
   // A game switched off since the visitor saw the library: they get the current one.

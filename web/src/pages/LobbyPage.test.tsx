@@ -15,6 +15,7 @@ const room: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   watched: false,
+  directors: [],
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
@@ -498,7 +499,7 @@ function renderLobby(props: Partial<ComponentProps<typeof LobbyPage>> = {}) {
 
 function lobbyWith(props: Partial<ComponentProps<typeof LobbyPage>>, leave = vi.fn()) {
   return (
-    <LeavingRoomContext value={{ leave, duringEvening: false }}>
+    <LeavingRoomContext value={{ leave, duringEvening: false, plays: true }}>
       <LobbyPage
         room={room}
         onChangeTeam={vi.fn()}

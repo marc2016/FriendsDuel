@@ -12,5 +12,5 @@
 | --- | --- |
 | ![Computer, card golf](computer-card-golf.png) | ![Computer, island duel](computer-island-duel.png) |
 
-The pictures of the television show the studio of #425 with the messages of `stage3d/demo/`. Those
+The pictures of the television show the finished studio with the messages of `stage3d/demo/`. Those
 of the computer come from the browser, still in the first studio of #423.

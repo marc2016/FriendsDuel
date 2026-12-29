@@ -2,7 +2,7 @@
 // deep blue to peach and the water that mirrors them. Whatever moves is a small picture of its own,
 // so that the browser only shifts or fades it (trickfilm/skyline.css) and never paints the city again.
 import { memo, useId, useMemo, type CSSProperties, type ReactNode } from 'react'
-import { CITY_HEIGHT, SHORE, cityOf, type HouseRow } from './softSkyline'
+import { CITY_HEIGHT, SHORE, cityOf, type HouseRow } from './cityPlan'
 
 const RED = '#ff5a5f'
 const BLUE = '#4fb4ff'

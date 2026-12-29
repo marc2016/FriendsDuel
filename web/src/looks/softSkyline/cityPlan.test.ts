@@ -1,4 +1,4 @@
-import { SHORE, cityOf } from '@/looks/softSkyline/softSkyline'
+import { SHORE, cityOf } from '@/looks/softSkyline/cityPlan'
 
 const PC = 1600
 const PHONE = 440

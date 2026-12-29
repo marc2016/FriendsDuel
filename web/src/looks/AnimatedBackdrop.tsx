@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { SoftSkyline } from '@/looks/softSkyline/SoftSkyline'
-import { CITY_HEIGHT } from '@/looks/softSkyline/softSkyline'
+import { CITY_HEIGHT } from '@/looks/softSkyline/cityPlan'
 
 /** The city grows in steps, so that a window being resized does not build it anew at every pixel. */
 const STEP = 40

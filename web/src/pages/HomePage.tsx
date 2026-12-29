@@ -5,6 +5,8 @@ import { LibraryLink } from '@/components/LibraryLink'
 import { Logo } from '@/components/Logo'
 import { CrtFilterSetting } from '@/components/settings/CrtFilterSetting'
 import { OwnLookSetting } from '@/components/settings/OwnLookSetting'
+import { OwnRooms, type OwnRoomsControls } from '@/components/OwnRooms'
+import { showsOwnRooms } from '@/lib/ownRooms'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
 import { MusicSwitch } from '@/components/MusicSwitch'
@@ -14,8 +16,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Avatar, Team } from '@/generated/messages'
 import { LIBRARY_ADDRESS } from '@/lib/libraryAddress'
+import { cn } from '@/lib/utils'
 
-type HomePageProps = {
+type HomePageProps = OwnRoomsControls & {
   onOpenRoom: (nickname: string, team: Team, avatar: Avatar) => void
   onFindRoom: (code: string) => void
   onRegister: (username: string, password: string) => void
@@ -35,13 +38,22 @@ export function HomePage({
   onSignIn,
   onSignOut,
   onGo,
+  ownRooms,
+  onShowOwnRooms,
+  onEnterRoom,
+  onCloseRoom,
   account,
   problem,
   notice,
 }: HomePageProps) {
   const [code, setCode] = useState('')
-  const [lastAttempt, setLastAttempt] = useState<'findRoom' | 'openRoom' | 'account'>('findRoom')
+  const [lastAttempt, setLastAttempt] = useState<'findRoom' | 'openRoom' | 'account' | 'ownRooms'>(
+    'findRoom',
+  )
   const [missingCode, setMissingCode] = useState(false)
+
+  const roomProblem = lastAttempt === 'ownRooms' ? problem : undefined
+  const showsRooms = account !== undefined && showsOwnRooms(ownRooms, roomProblem)
 
   function findRoom(event: FormEvent) {
     event.preventDefault()
@@ -99,7 +111,32 @@ export function HomePage({
             {notice}
           </p>
         )}
-        <div className="contents md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-4">
+        {/* The own rooms take the height the other column leaves them, and scroll within it. */}
+        <div
+          className={cn(
+            'contents md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-4',
+            showsRooms ? 'md:grid-rows-[minmax(8.5rem,1fr)_auto_auto]' : 'md:grid-rows-[auto_1fr]',
+          )}
+        >
+          {account && (
+            <OwnRooms
+              account={account}
+              ownRooms={ownRooms}
+              onShowOwnRooms={onShowOwnRooms}
+              onEnterRoom={(code) => {
+                setLastAttempt('ownRooms')
+                setMissingCode(false)
+                onEnterRoom(code)
+              }}
+              onCloseRoom={(code) => {
+                setLastAttempt('ownRooms')
+                setMissingCode(false)
+                onCloseRoom(code)
+              }}
+              problem={roomProblem}
+              className="md:h-0 md:min-h-full"
+            />
+          )}
           <form
             aria-label="Mit Code beitreten"
             onSubmit={findRoom}
@@ -125,7 +162,9 @@ export function HomePage({
               problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>
             )}
           </form>
-          <div className="md:col-start-2 md:row-span-2 md:row-start-1 md:grid">
+          <div
+            className={`md:col-start-2 md:row-start-1 md:grid ${showsRooms ? 'md:row-span-3' : 'md:row-span-2'}`}
+          >
             <SeatForm
               submitLabel="Raum eröffnen"
               onSubmit={openRoom}

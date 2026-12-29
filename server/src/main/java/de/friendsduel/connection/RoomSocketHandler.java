@@ -22,10 +22,12 @@ import de.friendsduel.protocol.ClientMessage;
 import de.friendsduel.protocol.ClockSynced;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
+import de.friendsduel.protocol.CloseRoomOfAccount;
 import de.friendsduel.protocol.CloseVote;
 import de.friendsduel.protocol.CorrectScore;
 import de.friendsduel.protocol.DeleteAccount;
 import de.friendsduel.protocol.DeleteOwnAccount;
+import de.friendsduel.protocol.EnterRoomOfAccount;
 import de.friendsduel.protocol.FindRoom;
 import de.friendsduel.protocol.HandOverAdmin;
 import de.friendsduel.protocol.JoinRoom;
@@ -89,6 +91,7 @@ import de.friendsduel.protocol.ShowGameCatalog;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
 import de.friendsduel.protocol.ShowReports;
+import de.friendsduel.protocol.ShowRoomsOfAccount;
 import de.friendsduel.protocol.ShowServerStatus;
 import de.friendsduel.protocol.ShowSiteSettings;
 import de.friendsduel.protocol.ShowUsageStatistics;
@@ -156,6 +159,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -780,6 +784,30 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case CloseOwnRoom closeOwnRoom ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> closeOwnRoom(session));
+      // Asked for again and again, so it is no rejection if the device was signed out meanwhile.
+      case ShowRoomsOfAccount showRooms ->
+          accountSessions
+              .signedInAccount(session)
+              .ifPresent(account -> replyWithRoomsOf(session, account));
+      case EnterRoomOfAccount enterRoom -> {
+        participants.requireInNoRoom(session);
+        Account account = accountSessions.requireSignedIn(session);
+        Seat seat = seatOfAccountIn(enterRoom.code(), account);
+        inTurnOfRoomIfStillThere(
+            seat.roomCode(),
+            () -> {
+              Seat held = seatOfAccountIn(seat.roomCode(), account);
+              Room entered = seatMovedHere(held, room -> room.withPlayerBack(held.nickname()));
+              takeSeat(session, entered, held.nickname());
+            });
+      }
+      case CloseRoomOfAccount closeRoom -> {
+        Account account = accountSessions.requireSignedIn(session);
+        Seat seat = seatOfAccountIn(closeRoom.code(), account);
+        inTurnOfRoomIfStillThere(
+            seat.roomCode(), () -> closeRoomFrom(seatOfAccountIn(seat.roomCode(), account)));
+        replyWithRoomsOf(session, account);
+      }
       case Register register -> {
         limits.requireOneMoreRegistration(deviceOrigins.of(session));
         signIn(session, accounts.register(register.username(), register.password()));
@@ -1189,7 +1217,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
     Nickname seated = earlierSeat.orElse(nickname);
     Room joined =
         earlierSeat.isPresent()
-            ? seatMovedHere(code, seated, request.avatar())
+            ? seatMovedHere(
+                new Seat(code, seated), room -> room.withSeatTakenOverBy(seated, request.avatar()))
             : rooms.change(
                 code,
                 room -> room.joinedBy(nickname, request.team(), request.avatar(), idOf(account)));
@@ -1197,11 +1226,23 @@ class RoomSocketHandler extends TextWebSocketHandler {
     account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, request.avatar()));
   }
 
-  private Room seatMovedHere(String code, Nickname nickname, Avatar avatar) {
+  private Room seatMovedHere(Seat seat, UnaryOperator<Room> takeover) {
     participants
-        .withdrawSeat(new Seat(code, nickname))
+        .withdrawSeat(seat)
         .ifPresent(earlierDevice -> participants.reply(earlierDevice, new SeatMovedAway()));
-    return rooms.change(code, room -> room.withSeatTakenOverBy(nickname, avatar));
+    return rooms.change(seat.roomCode(), takeover);
+  }
+
+  // Does not tell whether there is such a room, or room codes could be tried out here.
+  private Seat seatOfAccountIn(@Nullable String code, Account account) {
+    return Optional.ofNullable(code)
+        .filter(rooms::contains)
+        .flatMap(known -> rooms.find(known).seatOf(account.id()).map(seat -> new Seat(known, seat)))
+        .orElseThrow(() -> new RejectionException("In diesem Raum hast du keinen Platz mehr."));
+  }
+
+  private void replyWithRoomsOf(WebSocketSession session, Account account) {
+    participants.reply(session, RoomProjection.roomsOf(account.id(), rooms.all(), roundTypes));
   }
 
   private static @Nullable UUID idOf(Optional<Account> account) {
@@ -1493,7 +1534,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   private void closeOwnRoom(WebSocketSession session) {
-    Seat seat = participants.seatOf(session);
+    closeRoomFrom(participants.seatOf(session));
+  }
+
+  private void closeRoomFrom(Seat seat) {
     rooms.find(seat.roomCode()).requireClosableBy(seat.nickname());
     delete(seat.roomCode(), new RoomClosed());
   }

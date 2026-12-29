@@ -8,6 +8,9 @@ export function rememberedSessionKey() {
   return window.localStorage.getItem(STORAGE_NAME)
 }
 
-export function forgetSessionKey() {
-  window.localStorage.removeItem(STORAGE_NAME)
+// Another tab may hold a seat with a newer key meanwhile; that key stays.
+export function forgetSessionKey(sessionKey: string | undefined) {
+  if (sessionKey === undefined || rememberedSessionKey() === sessionKey) {
+    window.localStorage.removeItem(STORAGE_NAME)
+  }
 }

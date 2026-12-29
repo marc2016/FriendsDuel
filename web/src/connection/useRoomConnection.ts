@@ -41,6 +41,7 @@ import type {
   NoticeFromSiteAdmin,
   ProfileView,
   RoomFound,
+  RoomOfAccountView,
   RoomView,
   ServerMessageUnion,
   Waved,
@@ -87,6 +88,7 @@ export function useRoomConnection() {
   const [notice, setNotice] = useState<string>()
   const [siteAdminNotice, setSiteAdminNotice] = useState<NumberedSiteAdminNotice>()
   const [account, setAccount] = useState<SignedInPlayer>()
+  const [ownRooms, setOwnRooms] = useState<RoomOfAccountView[]>()
   const [profile, setProfile] = useState<ProfileView>()
   const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
   const [games, setGames] = useState<CatalogGame[]>()
@@ -107,6 +109,7 @@ export function useRoomConnection() {
     let showMomentsSoFar = 0
     let lastMomentToDraw = 0
     let siteAdminNoticesSoFar = 0
+    let ownSessionKey: string | undefined
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
     let clockSamples: ClockSample[] = []
@@ -176,6 +179,7 @@ export function useRoomConnection() {
         const sessionKey = rememberedSessionKey()
         if (sessionKey) {
           returnUnanswered = true
+          ownSessionKey = sessionKey
           sendNow({ type: 'returnToSeat', sessionKey })
         }
         const code = invitedRoomCode()
@@ -196,7 +200,8 @@ export function useRoomConnection() {
         setReport(undefined)
       }
       const forgetRoom = () => {
-        forgetSessionKey()
+        forgetSessionKey(ownSessionKey)
+        ownSessionKey = undefined
         forgetShownRoom()
       }
       const answersAnEarlierStage = () =>
@@ -223,6 +228,11 @@ export function useRoomConnection() {
         // The catalog may come unasked, right before the rejection of a game no longer on offer.
         if (message.type === 'gameCatalog') {
           setGames(message.games)
+          return
+        }
+        // Asked for again and again, so it answers no action and leaves a rejection shown.
+        if (message.type === 'roomsOfAccount') {
+          setOwnRooms(message.rooms)
           return
         }
         if (message.type === 'spectatorCount') {
@@ -298,6 +308,7 @@ export function useRoomConnection() {
         } else if (message.type === 'waved') {
           setWave(message)
         } else if (message.type === 'seatGranted') {
+          ownSessionKey = message.sessionKey
           rememberSessionKey(message.sessionKey)
           setSpectators(0)
         } else if (message.type === 'signedIn' || message.type === 'signedOut') {
@@ -392,6 +403,14 @@ export function useRoomConnection() {
     }
   }, [])
 
+  const showOwnRooms = useCallback(() => {
+    if (socket.current?.readyState === WebSocket.OPEN) {
+      socket.current.send(
+        JSON.stringify({ type: 'showRoomsOfAccount' } satisfies ClientMessageUnion),
+      )
+    }
+  }, [])
+
   const dismissProblem = useCallback(() => setProblem(undefined), [])
   const closeReport = useCallback(() => {
     setReport(undefined)
@@ -415,6 +434,7 @@ export function useRoomConnection() {
     dismissSiteAdminNotice,
     watchedCode,
     account,
+    ownRooms: account && ownRooms,
     profile,
     leaderboard,
     games,
@@ -424,6 +444,7 @@ export function useRoomConnection() {
     spectators,
     closeReport,
     showGameCatalog,
+    showOwnRooms,
     dismissProblem,
     send,
     watch,

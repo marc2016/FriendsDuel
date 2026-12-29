@@ -9,6 +9,9 @@ const ACCOUNT_ACTIONS = {
   onSignIn: vi.fn(),
   onSignOut: vi.fn(),
   onGo: vi.fn(),
+  onShowOwnRooms: vi.fn(),
+  onEnterRoom: vi.fn(),
+  onCloseRoom: vi.fn(),
 }
 
 describe('HomePage', () => {

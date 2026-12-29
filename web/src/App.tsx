@@ -140,8 +140,22 @@ function accountActionsOver(send: (message: ClientMessageUnion) => void) {
   }
 }
 
+function ownRoomActionsOver(send: (message: ClientMessageUnion) => void) {
+  return {
+    onEnterRoom: (code: string) => send({ type: 'enterRoomOfAccount', code }),
+    onCloseRoom: (code: string) => send({ type: 'closeRoomOfAccount', code }),
+  }
+}
+
 function ProfileScreen({ connection }: { connection: ReturnType<typeof useRoomConnection> }) {
-  const { account, profile, problem, notice, send } = connection
+  const { room, account, ownRooms, showOwnRooms, profile, problem, notice, send } = connection
+  // The profile shows no room: the start page returns to the seat just taken.
+  const entered = room !== null
+  useEffect(() => {
+    if (entered) {
+      window.location.assign('/')
+    }
+  }, [entered])
   const showProfile = useCallback(() => send({ type: 'showProfile' }), [send])
   return (
     <ProfilePage
@@ -155,6 +169,9 @@ function ProfileScreen({ connection }: { connection: ReturnType<typeof useRoomCo
         send({ type: 'changePassword', currentPassword, newPassword })
       }
       onDeleteOwnAccount={(password) => send({ type: 'deleteOwnAccount', password })}
+      ownRooms={ownRooms}
+      onShowOwnRooms={showOwnRooms}
+      {...ownRoomActionsOver(send)}
       {...accountActionsOver(send)}
     />
   )
@@ -233,6 +250,8 @@ function ScreenOfTheMoment({
     spectators,
     closeReport,
     showGameCatalog,
+    ownRooms,
+    showOwnRooms,
     dismissProblem,
     send,
     watch,
@@ -503,6 +522,9 @@ function ScreenOfTheMoment({
       onFindRoom={(code) => send({ type: 'findRoom', code })}
       onGo={go}
       account={account}
+      ownRooms={ownRooms}
+      onShowOwnRooms={showOwnRooms}
+      {...ownRoomActionsOver(send)}
       {...accountActionsOver(send)}
     />
   )

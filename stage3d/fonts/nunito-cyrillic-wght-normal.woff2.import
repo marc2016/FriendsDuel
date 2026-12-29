@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dxon8rghpg1jq"
-path="res://.godot/imported/nunito.woff2-3838b48af1e069c092de55b7fd539c21.fontdata"
+uid="uid://mr6731lrxvkm"
+path="res://.godot/imported/nunito-cyrillic-wght-normal.woff2-e6be2c560e980da0c535e1f1f16627d1.fontdata"
 
 [deps]
 
-source_file="res://studio/fonts/nunito.woff2"
-dest_files=["res://.godot/imported/nunito.woff2-3838b48af1e069c092de55b7fd539c21.fontdata"]
+source_file="res://fonts/nunito-cyrillic-wght-normal.woff2"
+dest_files=["res://.godot/imported/nunito-cyrillic-wght-normal.woff2-e6be2c560e980da0c535e1f1f16627d1.fontdata"]
 
 [params]
 

@@ -144,6 +144,7 @@ export function TeamPodium({
       aria-label={`Team ${team.name}`}
       data-size={size}
       data-team={team.id}
+      data-stage-part={size === 'desk' ? team.id : undefined}
       className={cn('@container flex min-w-0 flex-col', TEAM_COLOURS[team.id].team)}
     >
       {seats === 0 && (

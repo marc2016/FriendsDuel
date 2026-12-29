@@ -14,7 +14,7 @@ export function SpeakingHost({
   return (
     <div data-testid={testId} className="speaking-host">
       <p className="speaking-host-bubble">{says}</p>
-      <div className="speaking-host-figure">
+      <div data-stage-part="host" className="speaking-host-figure">
         <HostFigure trophy={trophy} />
       </div>
     </div>

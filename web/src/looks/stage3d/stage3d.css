@@ -1,0 +1,50 @@
+/* The look 3D-Show. Godot draws the studio in a canvas behind the page (stage3d/); the page keeps
+   the same elements below it, unseen, for screen readers and for the measure of the studio.
+   Buttons and what the page alone draws stay visible. */
+#stage3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+[data-stage3d='studio']
+  :is(
+    .studio-team,
+    .own-studio-side,
+    .own-studio-teams > [data-team],
+    .own-studio-host,
+    .speaking-host-figure,
+    .studio-host > :not(.speaking-host)
+  ) {
+  opacity: 0;
+}
+
+[data-stage3d-wall='godot'] .studio-wall {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+[data-stage3d-wall='godot'] .studio-wall::before,
+[data-stage3d-wall='godot'] .studio-wall::after {
+  content: none;
+}
+
+[data-stage3d-wall='godot'] .studio-wall > :not(.studio-wall-head),
+[data-stage3d-wall='godot'] :is(.studio-wall-round, .studio-wall-title) {
+  opacity: 0;
+}
+
+.stage3d-frame-rate {
+  position: fixed;
+  z-index: 50;
+  top: 0.5rem;
+  left: 50%;
+  padding: 0.25rem 0.75rem;
+  transform: translateX(-50%);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--foreground);
+  font-size: 1rem;
+}

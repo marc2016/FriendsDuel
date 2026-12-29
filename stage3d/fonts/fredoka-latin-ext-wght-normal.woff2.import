@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://6fiwrojb0sbl"
-path="res://.godot/imported/fredoka-ext.woff2-2e4ef8cf39387a71684af9f90ba3f8bd.fontdata"
+uid="uid://o4gfajkgogkx"
+path="res://.godot/imported/fredoka-latin-ext-wght-normal.woff2-4bdcce79369a342c0465993f522a7533.fontdata"
 
 [deps]
 
-source_file="res://studio/fonts/fredoka-ext.woff2"
-dest_files=["res://.godot/imported/fredoka-ext.woff2-2e4ef8cf39387a71684af9f90ba3f8bd.fontdata"]
+source_file="res://fonts/fredoka-latin-ext-wght-normal.woff2"
+dest_files=["res://.godot/imported/fredoka-latin-ext-wght-normal.woff2-4bdcce79369a342c0465993f522a7533.fontdata"]
 
 [params]
 

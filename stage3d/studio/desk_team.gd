@@ -8,6 +8,7 @@ const WALK_IN_SECONDS := 1.6
 var team := "RED"
 
 var _figures := {}
+var _notes := {}
 var _order: Array = []
 var _free := 0
 var _spotlit: Array = []
@@ -17,10 +18,6 @@ var _spots := MultiMeshInstance3D.new()
 var _riser := MeshInstance3D.new()
 var _riser_for := Vector3.ZERO
 var _waiting := MultiMeshInstance3D.new()
-
-
-static func make_host() -> Node3D:
-	return Figure.host()
 
 
 func _init(for_team := "RED") -> void:
@@ -49,6 +46,7 @@ func show_players(players: Array, free: int, spotlit: Array) -> void:
 		if not _order.has(nickname):
 			_figures[nickname].queue_free()
 			_figures.erase(nickname)
+			_notes.erase(nickname)
 	for player: Dictionary in players:
 		var nickname: String = player["nickname"]
 		var avatar: Dictionary = player.get("avatar", {})
@@ -92,13 +90,32 @@ func seat(layout: StudioLayout, still: bool) -> void:
 func show_moods(moods: Dictionary, still: bool) -> void:
 	for nickname: String in _figures:
 		var mood: String = moods.get(nickname, "idle")
-		var figure: Node3D = _figures[nickname]
+		var figure: Figure = _figures[nickname]
 		if figure.get_meta("mood", "idle") == mood:
 			continue
 		figure.set_meta("mood", mood)
 		figure.mood = mood
 		if not still and mood != "idle":
 			figure.play_once({"happy": "cheer", "shocked": "shocked", "sad": "sad"}.get(mood, "cheer"))
+
+
+## What stands above the heads, `{nickname: {says, out}}`. Whoever is out leaves the desk.
+func show_notes(notes: Dictionary) -> void:
+	for nickname: String in _figures:
+		var note: Dictionary = notes[nickname] if notes.get(nickname) is Dictionary else {}
+		var figure: Figure = _figures[nickname]
+		figure.visible = not note.get("out", false)
+		var says := str(note["says"]) if note.get("says") != null else ""
+		if says and not _notes.has(nickname):
+			var words := Words.make(Vector2(1.15, 0.5), 0.24, StudioLook.INK, 2)
+			words.outline_size = 40
+			words.outline_modulate = Color.WHITE
+			words.position = Vector3(0, 2.1, 0.3)
+			figure.add_child(words)
+			_notes[nickname] = words
+		if _notes.has(nickname):
+			_notes[nickname].visible = says != ""
+			_notes[nickname].say(says)
 
 
 func cheer() -> void:
@@ -112,7 +129,7 @@ func figure_of(nickname: String) -> Node3D:
 
 # Someone who just came walks in from the side of the team; everyone else moves over at once.
 func _send(nickname: String, place: Transform3D, still: bool) -> void:
-	var figure: Node3D = _figures[nickname]
+	var figure: Figure = _figures[nickname]
 	if still or not _new.has(nickname):
 		if not figure.has_meta("walks"):
 			figure.transform = place

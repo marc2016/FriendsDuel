@@ -26,6 +26,9 @@ var desk_z := 5.0
 ## Per team the middle and the width of its desk, on the floor.
 var desk_x := {}
 var desk_width := {}
+## The middle and the size of the host, who only stands there when the page keeps a place.
+var host_x := 0.0
+var host_scale := 0.0
 
 
 static func from_page(layout: Dictionary, aspect: float) -> StudioLayout:
@@ -49,6 +52,8 @@ static func between(from: StudioLayout, to: StudioLayout, progress: float) -> St
 	for team in TEAMS:
 		mixed.desk_x[team] = lerpf(from.desk_x[team], to.desk_x[team], p)
 		mixed.desk_width[team] = lerpf(from.desk_width[team], to.desk_width[team], p)
+	mixed.host_x = lerpf(from.host_x, to.host_x, p)
+	mixed.host_scale = to.host_scale
 	return mixed
 
 
@@ -108,9 +113,7 @@ func row_height(row: int) -> float:
 
 
 func host() -> Transform3D:
-	if shot == "wide":
-		return Transform3D(Basis.IDENTITY, Vector3(0, 0, desk_z - 0.3))
-	return Transform3D(Basis.IDENTITY, Vector3(0, 0, -6))
+	return Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * maxf(host_scale, 0.1)), Vector3(host_x, 0, desk_z - 0.3))
 
 
 func _narrowest_desk() -> float:
@@ -151,6 +154,13 @@ func _read(layout: Dictionary, aspect: float) -> void:
 		var place: Rect2 = places[team]
 		desk_x[team] = (place.get_center().x - 0.5) * width / s
 		desk_width[team] = clampf(place.size.x * width / s - 0.16, 1.2, 5.4)
+
+
+	var host_place := _rect(layout.get("host"), Rect2())
+	if host_place.has_area() and shot != "full":
+		var scale_there := _scale(desk_z - 0.3)
+		host_x = (host_place.get_center().x - 0.5) * width / scale_there
+		host_scale = clampf(host_place.size.y * height / scale_there / FIGURE_HEIGHT, 0.6, 1.15)
 
 
 static func _rect(value: Variant, fallback: Rect2) -> Rect2:

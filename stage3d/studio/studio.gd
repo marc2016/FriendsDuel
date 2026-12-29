@@ -19,7 +19,9 @@ var _set := StudioSet.new()
 var _audience := Audience.new()
 var _desks := {"RED": TeamDesk.new("RED"), "BLUE": TeamDesk.new("BLUE")}
 var _teams := {"RED": DeskTeam.new("RED"), "BLUE": DeskTeam.new("BLUE")}
-var _host: Node3D
+var _host: Figure
+var _board: GameBoard
+var _board_name := ""
 var _state := {}
 var _still := false
 var _audience_does: Variant = null
@@ -42,7 +44,7 @@ func _init() -> void:
 	for team in StudioLayout.TEAMS:
 		add_child(_desks[team])
 		add_child(_teams[team])
-	_host = DeskTeam.make_host()
+	_host = Figure.host()
 	add_child(_host)
 
 
@@ -80,10 +82,20 @@ func show_state(state: Dictionary) -> void:
 	_set.set_still(_still)
 	_audience.set_still(_still)
 	wall.set_still(_still)
-	wall.show_picture(state.get("wall") == "godot" and wall.viewport.get_child_count() > 0)
 	_measure(state.get("layout") if state.get("layout") is Dictionary else {})
 	_show_teams()
 	_show_audience()
+	_show_game()
+
+
+func play(moment: Dictionary) -> void:
+	if moment.get("type") != "roundEffect":
+		return
+	var effect: Dictionary = moment.effect
+	if effect.get("type") == "buzzed":
+		buzz(_team_of(effect.get("player", effect.get("nickname", ""))))
+	if _board and moment.get("roundType") == _board_name:
+		_board.play(effect)
 
 
 ## A flat game that adds its Control after show_state calls this, so that the wall shows it.
@@ -131,7 +143,7 @@ func _measure(measured: Dictionary) -> void:
 	var same_canvas := canvas == _seen_canvas
 	_measured = measured
 	_seen_canvas = canvas
-	var next := StudioLayout.from_page(measured, canvas.x / maxf(canvas.y, 1.0))
+	var next := StudioLayout.from_page(measured, measured.get("width", canvas.x) / maxf(measured.get("height", canvas.y), 1.0))
 	# Only a new shot slides. A window that changes its size, or a longer text, is followed at once,
 	# because the drawing of the page is already there.
 	var slides := _now != null and same_canvas and next.shot != _now.shot and not _still
@@ -161,7 +173,7 @@ func _place(layout: StudioLayout) -> void:
 		_desks[team].visible = layout.shot != "full"
 		_teams[team].visible = layout.shot != "full"
 	_host.transform = layout.host()
-	_host.visible = layout.shot == "wide"
+	_host.visible = layout.host_scale > 0.0
 
 
 func _settle() -> void:
@@ -169,6 +181,8 @@ func _settle() -> void:
 	for team in StudioLayout.TEAMS:
 		_desks[team].settle(_to.desk_width[team])
 	_seat_teams()
+	_fit_board()
+	wall.show_head(_state.get("room", {}), _round_now() if _board else null)
 
 
 func _seat_teams() -> void:
@@ -179,6 +193,7 @@ func _seat_teams() -> void:
 func _show_teams() -> void:
 	var room: Dictionary = _state.get("room") if _state.get("room") is Dictionary else {}
 	var finished: Dictionary = _state.get("finished") if _state.get("finished") is Dictionary else {}
+	var notes: Dictionary = _state.get("notes") if _state.get("notes") is Dictionary else {}
 	var spotlit: Array = _state.get("spotlit") if _state.get("spotlit") is Array else []
 	for team: Dictionary in room.get("teams", []):
 		var id: String = team["id"]
@@ -189,6 +204,7 @@ func _show_teams() -> void:
 		var free := int(_state.get("free", {}).get(id, 0)) if _state.get("free") is Dictionary else 0
 		_desks[id].show_team(team.get("name", ""), _points_of(room, id), players, spotlit)
 		_teams[id].show_players(players, free, spotlit)
+		_teams[id].show_notes(notes)
 		_teams[id].show_moods(_state.get("moods") if _state.get("moods") is Dictionary else {}, _still)
 	_seat_teams()
 
@@ -203,6 +219,52 @@ func _show_audience() -> void:
 		react("ooh" if reaction == "ooh" else "clap")
 
 
+func _round_now() -> Variant:
+	var match_now: Variant = _state.room.get("match") if _state.get("room") else null
+	return match_now.get("round") if match_now else null
+
+
+func _show_game() -> void:
+	var round_now: Variant = _round_now()
+	var game: String = round_now.roundType if round_now else ""
+	var drawn: bool = _state.get("wall") == "godot" and Games.BOARDS.has(game)
+	if _board and (not drawn or game != _board_name):
+		_board.queue_free()
+		_board = null
+		_board_name = ""
+		show_flat_picture(false)
+	wall.show_head(_state.room, round_now if drawn else null)
+	if not drawn:
+		return
+	if not _board:
+		_board_name = game
+		_board = Games.BOARDS[game].new()
+		_board.still = _still
+		wall_front.add_child(_board)
+		_fit_board()
+	_board.still = _still
+	_board.show_view(round_now.content, _state.room)
+
+
+# The board is built for the wall as it is after the slide and waits at that size.
+func _fit_board() -> void:
+	if not _board or not _to:
+		return
+	var inner := _to.wall_size - Vector2.ONE * LedWall.INSET * 2.0
+	var free := Vector2(inner.x, inner.y * (1.0 - LedWall.HEAD_SHARE))
+	if _board.area != free or not _board.has_meta("arranged"):
+		_board.set_meta("arranged", true)
+		_board.area = free
+		_board.arrange()
+
+
+func _team_of(nickname: String) -> String:
+	for team: Dictionary in _state.get("room", {}).get("teams", []):
+		if team.players.any(func(player: Dictionary) -> bool: return player.nickname == nickname):
+			return team.id
+	return ""
+
+
 func _points_of(room: Dictionary, team: String) -> Variant:
 	if not room.get("match") is Dictionary:
 		return null
@@ -214,11 +276,11 @@ func _points_of(room: Dictionary, team: String) -> Variant:
 
 # How many pixels of the page the canvas is wide and high, and how many real ones each of them takes.
 func _page_pixels() -> Vector2:
-	return _canvas() / _sharpness()
+	return Vector2(_measured.get("width", _canvas().x), _measured.get("height", _canvas().y))
 
 
 func _sharpness() -> float:
-	return maxf(DisplayServer.screen_get_scale(), 1.0) if OS.has_feature("web") else 1.0
+	return _canvas().y / maxf(_page_pixels().y, 1.0)
 
 
 func _surroundings() -> WorldEnvironment:

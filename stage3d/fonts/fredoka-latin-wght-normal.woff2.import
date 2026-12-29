@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://biix3l4afu56i"
-path="res://.godot/imported/nunito-ext.woff2-d43ea6c774ea36d94e8fb5bc0eebc329.fontdata"
+uid="uid://cmxjqdo4w0er1"
+path="res://.godot/imported/fredoka-latin-wght-normal.woff2-ccb570b6d17ad88a01aa21577967a919.fontdata"
 
 [deps]
 
-source_file="res://studio/fonts/nunito-ext.woff2"
-dest_files=["res://.godot/imported/nunito-ext.woff2-d43ea6c774ea36d94e8fb5bc0eebc329.fontdata"]
+source_file="res://fonts/fredoka-latin-wght-normal.woff2"
+dest_files=["res://.godot/imported/fredoka-latin-wght-normal.woff2-ccb570b6d17ad88a01aa21577967a919.fontdata"]
 
 [params]
 

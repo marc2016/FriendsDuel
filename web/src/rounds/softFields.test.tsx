@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { LookContext } from '@/looks/lookContext'
-import type { LookId } from '@/looks/looks'
+import type { DrawnLook } from '@/looks/looks'
 import { PadSymbol } from './colourSequence/PadSymbol'
 import { BombGlyphSign } from './confettiBomb/BombGlyphSign'
 import { CountryMap } from './countryOutlines/CountryMap'
@@ -24,7 +24,7 @@ const PICTURES: [string, ReactNode][] = [
   ['the barrier', <BarrierIcon />],
 ]
 
-function shown(look: LookId, picture: ReactNode) {
+function shown(look: DrawnLook, picture: ReactNode) {
   return render(<LookContext value={look}>{picture}</LookContext>).container
 }
 
@@ -48,7 +48,7 @@ describe('the pictures of the playing fields', () => {
     ['potato', <Potato />],
     ['puff', <Puff />],
   ])('has a %s of its own in Trickfilm', (_, picture) => {
-    const source = (look: LookId) => shown(look, picture).querySelector('img')!.src
+    const source = (look: DrawnLook) => shown(look, picture).querySelector('img')!.src
 
     expect(source('animated')).not.toBe(source('pixel'))
   })

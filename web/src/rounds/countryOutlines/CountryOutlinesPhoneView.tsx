@@ -50,7 +50,7 @@ function PhoneBoard({ view, note }: { view: CountryOutlinesView; note?: string }
   const { solution } = view
   return (
     <div
-      className="flex flex-col items-center gap-1 text-center leading-tight"
+      className="beside-the-field flex flex-col items-center gap-1 text-center leading-tight"
       style={{ '--visible-height': `${height}px` } as CSSProperties}
     >
       <p className="text-sm text-muted-foreground">
@@ -62,7 +62,7 @@ function PhoneBoard({ view, note }: { view: CountryOutlinesView; note?: string }
       {!onTelevision && (
         <CountryMap
           view={view}
-          className="h-[clamp(6rem,calc(var(--visible-height)-var(--footer-height,0px)-26rem),70vw)]"
+          className="picture-beside h-[clamp(6rem,calc(var(--visible-height)-var(--footer-height,0px)-26rem),70vw)]"
           labelClassName="text-lg"
         />
       )}

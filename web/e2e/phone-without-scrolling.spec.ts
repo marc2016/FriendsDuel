@@ -81,24 +81,28 @@ test('every game of the settings is checked for scrolling on a phone', async ({ 
   expect(names.filter((name) => !known.includes(name))).toEqual([])
 })
 
-for (const game of GAMES) {
-  test(`nobody has to scroll on a phone during ${game}`, async ({ browser }) => {
-    test.slow()
-    const devices = await fourPhonesPlaying(browser, game)
-    const { anna } = devices
+// The upright phone of all these tests, and a small one held sideways in a browser with its bars.
+const HELD = { '': undefined, ' held sideways': { width: 640, height: 300 } }
 
-    const end = Date.now() + PLAYING_MS
-    while (Date.now() < end) {
-      await Promise.all(Object.values(devices).map(playALittle))
-      await anna.waitForTimeout(500)
-    }
+for (const [held, viewport] of Object.entries(HELD))
+  for (const game of GAMES) {
+    test(`nobody has to scroll on a phone${held} during ${game}`, async ({ browser }) => {
+      test.slow()
+      const devices = await fourPhonesPlaying(browser, game, undefined, viewport)
+      const { anna } = devices
 
-    await expectNoScrollingOn(devices)
-    for (const [name, page] of Object.entries(devices)) {
-      expect(await selectedByPulling(page), `markiert auf dem Handy von ${name}`).toBe('')
-    }
-  })
-}
+      const end = Date.now() + PLAYING_MS
+      while (Date.now() < end) {
+        await Promise.all(Object.values(devices).map(playALittle))
+        await anna.waitForTimeout(500)
+      }
+
+      await expectNoScrollingOn(devices)
+      for (const [name, page] of Object.entries(devices)) {
+        expect(await selectedByPulling(page), `markiert auf dem Handy von ${name}`).toBe('')
+      }
+    })
+  }
 
 // The cards are drawn at random, so the longest ones are put in here (issue 395).
 const LONG_CARD = {
@@ -191,11 +195,13 @@ async function fourPhonesPlaying(
   browser: Browser,
   game: string,
   prepare: (page: Page) => Promise<unknown> = async () => {},
+  viewport?: { width: number; height: number },
 ) {
-  const anna = await phone(browser)
-  const ben = await phone(browser)
-  const carla = await phone(browser)
-  const dennis = await phone(browser)
+  const options = viewport && { viewport }
+  const anna = await phone(browser, options)
+  const ben = await phone(browser, options)
+  const carla = await phone(browser, options)
+  const dennis = await phone(browser, options)
   const devices = { anna, ben, carla, dennis }
   for (const page of Object.values(devices)) {
     await watchForScrolling(page)
@@ -255,6 +261,7 @@ async function watchForScrolling(page: Page) {
   await page.addInitScript(() => {
     window.scrollingSeen = { checked: false, tooLong: [] }
     let inARow = 0
+    let cutInARow = 0
     setInterval(() => {
       const game = document.querySelector<HTMLElement>('.own-game')
       if (!game) return
@@ -263,6 +270,15 @@ async function watchForScrolling(page: Page) {
       inARow = over > 0 ? inARow + 1 : 0
       if (inARow === 5) {
         window.scrollingSeen.tooLong.push(`${over} px: ${game.innerText.slice(0, 200)}`)
+      }
+      // What sticks out at the side is cut off instead of making the page wider.
+      const cut = [...game.querySelectorAll('button')].find((button) => {
+        const { left, right, width } = button.getBoundingClientRect()
+        return width > 0 && (left < -1 || right > window.innerWidth + 1)
+      })
+      cutInARow = cut ? cutInARow + 1 : 0
+      if (cutInARow === 5) {
+        window.scrollingSeen.tooLong.push(`Abgeschnitten: ${cut!.textContent}`)
       }
     }, 100)
   })

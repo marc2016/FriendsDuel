@@ -62,7 +62,7 @@ export function MuseumNightPhoneView({ content, allowedActions, act, problem }: 
     <div className="flex flex-col gap-2">
       <Headline view={view} watch={watch} />
       <div
-        className="studio-field field-wide relative max-md:h-[clamp(11rem,100svh-33rem,25rem)] md:aspect-video"
+        className="studio-field field-wide field-with-lines relative max-md:h-[clamp(11rem,100svh-33rem,25rem)] md:aspect-video"
         style={fieldSize(16 / 9, 7)}
       >
         <MuseumWindow
@@ -88,7 +88,7 @@ export function MuseumNightPhoneView({ content, allowedActions, act, problem }: 
           {role === 'CAMERA' ? (
             <CameraDesk key={half} view={view} watch={watch} enabled={mayAct} ask={ask} />
           ) : (
-            <div className="flex w-full items-center justify-center gap-4">
+            <div className="thumbs flex w-full items-center justify-center gap-4">
               <div className="hidden shrink-0 max-md:block pointer-coarse:block">
                 <Stick onSteer={steer} />
               </div>
@@ -199,7 +199,7 @@ function SneakerButtons({ view, watch, enabled, ask }: DeskProps) {
       <Button
         type="button"
         disabled={!ready}
-        className="h-16 min-w-40 touch-none text-2xl select-none md:h-14"
+        className="h-16 min-w-40 touch-none text-2xl select-none sideways:w-full sideways:min-w-0 md:h-14"
         {...hang}
       >
         {state === 'full' ? 'Rucksack voll' : 'Abhängen'}
@@ -252,10 +252,10 @@ function CameraDesk({ view, watch, enabled, ask }: DeskProps) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const big = 'h-16 touch-none text-2xl select-none md:h-14'
+  const big = 'h-16 touch-none text-2xl select-none sideways:h-12 sideways:flex-1 md:h-14'
   return (
-    <div className="flex w-full max-w-3xl flex-col items-center justify-center gap-3 md:flex-row">
-      <div className="flex w-full justify-center gap-2 md:w-auto">
+    <div className="flex w-full max-w-3xl flex-col items-center justify-center gap-3 sideways:gap-1.5 md:flex-row">
+      <div className="flex w-full justify-center gap-2 sideways:flex-wrap md:w-auto">
         <Button
           type="button"
           variant="secondary"
@@ -269,7 +269,11 @@ function CameraDesk({ view, watch, enabled, ask }: DeskProps) {
         <Button
           type="button"
           disabled={!powered}
-          className={cn(big, 'min-w-36 flex-1', someone && 'motion-safe:animate-pulse')}
+          className={cn(
+            big,
+            'min-w-36 flex-1 sideways:order-first sideways:flex-[1_0_100%]',
+            someone && 'motion-safe:animate-pulse',
+          )}
           {...alarm}
         >
           Alarm!
@@ -285,7 +289,11 @@ function CameraDesk({ view, watch, enabled, ask }: DeskProps) {
           ›
         </Button>
       </div>
-      <div role="group" aria-label="Kameras" className="flex flex-wrap justify-center gap-2">
+      <div
+        role="group"
+        aria-label="Kameras"
+        className="flex flex-wrap justify-center gap-2 sideways:gap-1 sideways:[&>button]:px-2"
+      >
         {view.cameras.map(({ number, by }) => (
           <Button
             key={number}

@@ -158,7 +158,11 @@ export function DrawingPad({
       />
       {problem && <Problem>{problem}</Problem>}
       <InBar>
-        <div role="toolbar" aria-label="Werkzeuge" className="flex flex-wrap items-center gap-2">
+        <div
+          role="toolbar"
+          aria-label="Werkzeuge"
+          className="drawing-tools flex flex-wrap items-center gap-2 sideways:gap-1.5"
+        >
           {PEN_COLOURS.map((pen) => (
             <button
               key={pen.tool}
@@ -167,7 +171,7 @@ export function DrawingPad({
               aria-pressed={tool === pen.tool}
               onClick={() => setTool(pen.tool)}
               className={cn(
-                'size-10 border-2 md:size-8 border-[var(--outline)]',
+                'size-10 border-2 sideways:size-9 md:size-8 border-[var(--outline)]',
                 tool === pen.tool && 'outline-4 outline-offset-2 outline-[var(--gold)]',
               )}
               style={{ backgroundColor: pen.colour }}

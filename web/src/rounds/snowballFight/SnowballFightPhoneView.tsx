@@ -140,7 +140,7 @@ function Controls({ watch, enabled }: { watch: FightWatch; enabled: boolean }) {
   }, [watch])
 
   return (
-    <div className="flex w-full items-center justify-center gap-3">
+    <div className="thumbs flex w-full items-center justify-center gap-3">
       <div className="hidden shrink-0 max-md:block pointer-coarse:block">
         <Stick onSteer={steer} />
       </div>
@@ -158,7 +158,7 @@ function Controls({ watch, enabled }: { watch: FightWatch; enabled: boolean }) {
         <Button
           type="button"
           disabled={!enabled}
-          className="h-12 w-full touch-none text-xl select-none"
+          className="h-12 w-full touch-none text-xl select-none sideways:px-1 sideways:text-lg"
           onPointerDown={(event) => {
             event.preventDefault()
             event.currentTarget.setPointerCapture?.(event.pointerId)
@@ -173,7 +173,7 @@ function Controls({ watch, enabled }: { watch: FightWatch; enabled: boolean }) {
         >
           {ducked ? 'Loslassen!' : 'Formen (halten)'}
         </Button>
-        <div className="flex items-center justify-between gap-1">
+        <div className="flex items-center justify-between gap-1 sideways:flex-wrap sideways:justify-center">
           <div role="group" aria-label="Schneebälle" className="flex sm:gap-1">
             {balls.map((kind, index) => (
               <BallButton

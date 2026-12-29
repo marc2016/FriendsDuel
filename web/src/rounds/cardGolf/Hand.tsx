@@ -17,7 +17,7 @@ export function Hand({
     <ul
       key={hand.number}
       aria-label="Deine Karten"
-      className="mx-auto grid w-full md:w-104 grid-cols-5 gap-1.5 pt-1.5 md:gap-2.5"
+      className="mx-auto grid w-full md:w-104 grid-cols-5 gap-1.5 pt-1.5 sideways:grid-cols-3 md:gap-2.5"
     >
       {hand.cards.map(({ number }, place) => (
         <li key={place}>

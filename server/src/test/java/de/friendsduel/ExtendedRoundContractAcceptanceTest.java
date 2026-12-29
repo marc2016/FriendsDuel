@@ -164,7 +164,7 @@ class ExtendedRoundContractAcceptanceTest {
           anna,
           ben,
           """
-          {"passesTurnOnLeaving":false,"wakeUpAfterSeconds":0,"maxAnswerLength":80}
+          {"passesTurnOnLeaving":false,"wakeUpAfterSeconds":0,"maxAnswerLength":80,"takesLatePlayers":false}
           """);
       ben.buzz();
       skipViews(1, anna, ben);
@@ -282,7 +282,7 @@ class ExtendedRoundContractAcceptanceTest {
 
   private static String settingsWithWakeUpAfter(int seconds) {
     return """
-    {"passesTurnOnLeaving":false,"wakeUpAfterSeconds":%d,"maxAnswerLength":0}
+    {"passesTurnOnLeaving":false,"wakeUpAfterSeconds":%d,"maxAnswerLength":0,"takesLatePlayers":false}
     """
         .formatted(seconds);
   }

@@ -32,6 +32,14 @@ public record TurnOrder(
         nextTurnPosition);
   }
 
+  /** Whoever is in the order takes part in the running round from now on. */
+  TurnOrder withPlayerInTheRound(Nickname player, Team team) {
+    return new TurnOrder(
+        order,
+        Team.perTeam(each -> each == team ? appended(lineUp.get(each), player) : lineUp.get(each)),
+        nextTurnPosition);
+  }
+
   TurnOrder without(Nickname player) {
     return new TurnOrder(
         Team.perTeam(team -> withoutPlayer(order.get(team), player)),

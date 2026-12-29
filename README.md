@@ -323,7 +323,7 @@ Ein kurzes Minispiel: Eine heiße Kartoffel wandert zwischen den Teams hin und h
 
 ### Pixel-Schlangen
 
-Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange durch eine große Arena. Münzen machen länger, ein Zusammenstoß mit der Wand oder einer anderen Schlange setzt auf Länge 3 zurück.
+Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange durch eine große Arena. Münzen machen länger, ein Zusammenstoß mit der Wand oder einer gegnerischen Schlange setzt auf Länge 3 zurück. Durch Schlangen des eigenen Teams fährst du hindurch.
 
 - Gelenkt wird frei in jede Richtung, mit dem Joystick auf dem Handy, am Rechner mit Pfeiltasten oder W, A, S, D.
 - Dein Gerät zeigt die Arena um deine Schlange, Pfeile am Rand zeigen dir, wo die anderen sind. Der Fernseher zeigt die ganze Arena.

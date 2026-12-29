@@ -112,6 +112,13 @@ class DirectorTest {
   }
 
   @Test
+  void aTelevisionThatLoadsAnewDuringARoundRunsOnWithoutPlaying() {
+    Room round = roundOfTwo();
+
+    assertThat(round.withPlayerAway(DIRECTOR, START).withPlayerBack(DIRECTOR)).isEqualTo(round);
+  }
+
+  @Test
   void aRoomWithOnlyItsDirectorIsNotAbandonedUntilTheyAreGoneToo() {
     Room empty = Room.openedByDirector("ABCDE").joinedBy(ANNA, Team.RED).leftBy(ANNA, START);
 

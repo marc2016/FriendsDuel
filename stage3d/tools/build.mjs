@@ -1,4 +1,5 @@
 // Exports the 3D show for the browser: node stage3d/tools/build.mjs [--out folder] [--gzip]
+// Runs its tests instead: node stage3d/tools/build.mjs --test
 //
 // Godot and its web template come from the releases of Godot on GitHub, checked against the sums
 // below, and stay in ~/.cache/friendsduel. Whoever has Godot 4.8 installed can name it in GODOT; on
@@ -117,11 +118,16 @@ async function template() {
 
 mkdirSync(cache, { recursive: true })
 const program = await godot()
+const run = (...args) =>
+  execFileSync(program, ['--headless', '--path', project, ...args], { stdio: 'inherit' })
+if (process.argv.includes('--test')) {
+  run('--import')
+  run('--script', 'res://tests/run.gd')
+  process.exit()
+}
 const templateFile = await template()
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
-const run = (...args) =>
-  execFileSync(program, ['--headless', '--path', project, ...args], { stdio: 'inherit' })
 run('--import')
 
 // The preset in the repository names no place on a disk, so the export reads a completed copy.

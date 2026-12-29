@@ -24,7 +24,7 @@ Without the page, with Godot 4.8 installed:
 ```bash
 godot --path stage3d -- demo/survey_board.json               # plays messages as the page sends them
 godot --path stage3d -- demo/survey_board.json picture.png   # saves the last picture and ends
-godot --headless --path stage3d --script res://tests/run.gd  # the tests, after one --import
+npm run stage3d:test, in web/                                 # the tests, without Godot installed
 ```
 
 On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in front and add

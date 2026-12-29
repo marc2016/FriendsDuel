@@ -65,7 +65,8 @@ func _process(delta: float) -> void:
 
 func _site(team: String, place: Rect2) -> Dictionary:
 	plate(place, Look.INK, 0.04)
-	var title := write("", Rect2(place.position.x + place.size.x * 0.04, place.end.y - area.y * 0.085, place.size.x * 0.92, area.y * 0.07), Look.TEAM_SOFT[team], LEFT, 1, 0.07)
+	var head := Rect2(place.position.x + place.size.x * 0.04, place.end.y - area.y * 0.085, place.size.x * 0.92, area.y * 0.07)
+	var title := write("", Rect2(head.position, Vector2(head.size.x * 0.63, head.size.y)), Look.TEAM_SOFT[team], LEFT, 1, 0.07)
 	var turn := write("", Rect2(place.position.x + place.size.x * 0.03, place.position.y + area.y * 0.01, place.size.x * 0.94, area.y * 0.065), Look.WHITE, CENTRE, 1, 0.07)
 	var ground := place.position.y + area.y * 0.1
 	var row := (place.end.y - area.y * 0.1 - ground) / ROWS
@@ -85,7 +86,8 @@ func _site(team: String, place: Rect2) -> Dictionary:
 	crane.add_child(trolley)
 	return {
 		"team": team, "title": title, "turn": turn, "stack": stack, "crane": crane, "rope": rope, "trolley": trolley, "row": row, "width": field.size.x,
-		"ground": ground, "bricks": [], "sinks": 0.0, "brick": null, "brick_width": -1.0, "top": 0.0, "tower": {}, "x": null, "started": false,
+		"ground": ground, "bricks": [], "sinks": 0.0, "brick": null, "brick_width": -1.0, "top": 0.0, "tower": {}, "x": null, "started": false, "call_out": null,
+		"aside": Rect2(head.position.x + head.size.x * 0.67, head.position.y, head.size.x * 0.33, head.size.y),
 	}
 
 
@@ -165,7 +167,7 @@ func _let_fall(site: Dictionary, effect: Dictionary) -> void:
 	solid.add_child(piece)
 	var side := 1.0 if effect.cutPosition >= effect.get("position", 0.0) else -1.0
 	var fall := piece.create_tween().set_parallel()
-	fall.tween_property(piece, "position:y", -area.y * 0.62, 0.9).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	fall.tween_property(piece, "position:y", site.ground, 0.9).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	fall.tween_property(piece, "position:x", piece.position.x + side * site.row * 1.6, 0.9)
 	fall.tween_property(piece, "rotation:z", -side * 2.6, 0.9)
 	fall.tween_property(piece, "scale", Vector3.ONE * 0.05, 0.15).set_delay(0.75)
@@ -176,9 +178,10 @@ func _call_out(site: Dictionary, text: String, colour: Color) -> void:
 	if not is_inside_tree():
 		return
 	# Beside the title, where it hides neither the brick nor the tower.
-	var title: Words = site.title
-	var place := Rect2(title.position.x, title.position.y - area.y * 0.035, title.room.x / 2.0, area.y * 0.07)
-	var words := write(text, place, colour, RIGHT, 1, 0.12)
+	var words := write(text, site.aside, colour, RIGHT, 1, 0.12)
+	if is_instance_valid(site.call_out):
+		site.call_out.queue_free()
+	site.call_out = words
 	pop(words)
 	var stay := words.create_tween()
 	stay.tween_interval(1.1)

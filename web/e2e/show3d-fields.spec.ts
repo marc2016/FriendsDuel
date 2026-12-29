@@ -13,10 +13,13 @@ import {
 // The export of stage3d/ has to be there: npm run stage3d.
 test.afterEach(closeOpenDevices)
 
-const TELEVISION = { viewport: { width: 1920, height: 1080 } }
-const LAPTOP = { viewport: { width: 1366, height: 768 } }
 /** A folder for pictures of all games. Without it only two games are played, to save time. */
 const SHOTS = process.env.SHOW3D_FIELDS_SHOTS
+
+// Small screens where nobody looks at the pictures, because software graphics pay for every pixel.
+const SMALL = { viewport: { width: 1024, height: 640 } }
+const TELEVISION = SHOTS ? { viewport: { width: 1920, height: 1080 } } : SMALL
+const LAPTOP = SHOTS ? { viewport: { width: 1366, height: 768 } } : SMALL
 
 // Software graphics draw slowly, and the engine compiles first.
 const ENGINE_START = { timeout: 60_000 }

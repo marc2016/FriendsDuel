@@ -17,6 +17,7 @@ import { LIBRARY_ADDRESS } from '@/lib/libraryAddress'
 
 type HomePageProps = {
   onOpenRoom: (nickname: string, team: Team, avatar: Avatar) => void
+  onOpenRoomWithoutPlaying: () => void
   onFindRoom: (code: string) => void
   onRegister: (username: string, password: string) => void
   onSignIn: (username: string, password: string) => void
@@ -30,6 +31,7 @@ type HomePageProps = {
 
 export function HomePage({
   onOpenRoom,
+  onOpenRoomWithoutPlaying,
   onFindRoom,
   onRegister,
   onSignIn,
@@ -129,6 +131,11 @@ export function HomePage({
             <SeatForm
               submitLabel="Raum eröffnen"
               onSubmit={openRoom}
+              onSubmitWithoutPlaying={() => {
+                setLastAttempt('openRoom')
+                setMissingCode(false)
+                onOpenRoomWithoutPlaying()
+              }}
               account={account}
               problem={lastAttempt === 'openRoom' ? problem : undefined}
             />

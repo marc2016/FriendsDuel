@@ -10,13 +10,15 @@ Jedes Spiel in FriendsDuel soll, wo es irgendwie geht, auf zwei Arten spielbar s
 
 Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, wenn jemand die Zuschaueransicht öffnet; er ist kein Mitspieler und keine Voraussetzung.
 
+Der Hauptbildschirm kann den Raum auch selbst eröffnen und führen (#455): Mit ausgeschaltetem „Ich spiele selbst mit“ ist er Raum-Admin ohne Platz und Team. Er zeigt dann die Zuschaueransicht und unten die Knöpfe des Raum-Admins. Was in einem Spiel nur der Raum-Admin darf, etwa eine Antwort nachträglich gelten lassen, muss deshalb auch dort gehen.
+
 ## Was das für ein Spiel heißt
 
-- **Hauptbildschirm:** zeigt, was alle sehen dürfen, groß und von weitem lesbar, ohne Bedienelemente.
+- **Hauptbildschirm:** zeigt, was alle sehen dürfen, groß und von weitem lesbar, ohne Bedienelemente außer der Leiste des Raum-Admins, der nicht mitspielt.
 - **Handy im Tisch-Modus:** zeigt vor allem, was der Spieler tun kann, und was nur er oder sein Team sehen darf. Was groß auf dem Hauptbildschirm steht, darf dort kleiner sein. Bei Spielen mit Frage oder Bild fehlt es dort, solange ein Hauptbildschirm zuschaut (#224, `taskPanel.onTelevision`); ein Knopf holt es aufs Handy.
 - **Gerät im Online-Modus:** muss beides allein tragen, den Inhalt der Runde und die eigene Steuerung.
 - Geheimes (verdeckte Antworten, Vorschläge eines Teams) gehört nie auf den Hauptbildschirm.
-- **Am Handy wird im Spiel nie gescrollt** (#287), auch nicht bei Abstimmungen und Auflösungen, mit zehn Spielern und mit offener Tastatur. Geprüft wird ab 360 × 640. Nur Erklärungen, Lobby und Listen außerhalb des Spiels dürfen scrollen, wenn es nicht anders geht; der wichtigste Knopf bleibt dort immer sichtbar.
+- **Am Handy wird im Spiel nie gescrollt** (#287), auch nicht bei Abstimmungen und Auflösungen, mit zehn Spielern und mit offener Tastatur. Geprüft wird ab 360 × 640. Das gilt nur beim Spielen: Menüs, Lobby, Erklärungen und Listen dürfen scrollen. Dort wird nichts Wichtiges versteckt, nur damit die Seite kürzer wird; der wichtigste Knopf bleibt sichtbar, und „Raum verlassen“ steht in der Lobby offen (#462).
 
 ### Vollbild (#338)
 
@@ -33,7 +35,7 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 
 - `TaskPanelMain` passt die Seite des Spielers von selbst an: Ist sie zu lang, setzt `useFitOnPhone` am `main` Schritt für Schritt `data-fit` von 1 bis 8, und die Regeln in `web/src/index.css` („Phones (issue 287)“) nehmen zuerst Schmuck, dann Punktestände weg und machen zuletzt alles kleiner. Was in einem neuen Spiel zuerst weichen soll, bekommt dort eine eigene Regel.
 - Was auch so nicht passt, etwa eine Tabelle mit allen Antworten, wird mit `PhonePages` in Seiten zum Blättern geteilt.
-- Die Knöpfe des Raum-Admins stehen am Handy im Menü hinter der Krone (`PhoneMenu`), nicht auf der Seite.
+- Die Knöpfe des Raum-Admins stehen am Handy beim Spielen im Menü hinter der Krone (`PhoneMenu`), nicht auf der Seite. In jedem dieser Menüs steht auch „Raum verlassen“ (`LeaveRoomButton`).
 - Jedes neue Spiel kommt in die Liste `GAMES` in `web/e2e/phone-without-scrolling.spec.ts`. Der Test schlägt fehl, solange es fehlt.
 
 ## Beispiele

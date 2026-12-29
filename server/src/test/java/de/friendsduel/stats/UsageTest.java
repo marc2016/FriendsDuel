@@ -53,7 +53,7 @@ class UsageTest {
     String code = rooms.open(ANNA, Team.RED, null).code();
     rooms.change(code, room -> room.withBotAddedBy(ANNA, Team.BLUE, BotLevel.EASY));
     rooms.change(code, room -> room.joinedBy(BEN, Team.BLUE));
-    rooms.change(code, room -> room.leftBy(BEN, time.instant()));
+    rooms.change(code, room -> room.leftBy(BEN, time.instant(), BuzzForPointsRound::start).room());
 
     verify(store).addRoom(any(), eq(time.instant()), eq(1));
     verify(store).notePlayers(any(), eq(2));

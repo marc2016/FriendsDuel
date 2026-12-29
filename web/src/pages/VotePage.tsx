@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { FooterBar } from '@/components/FooterBar'
+import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { ReportFlag, ReportMenu } from '@/components/ReportProblem'
 import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
@@ -156,6 +157,7 @@ export function VotePage({
         start={start}
         end={
           <>
+            <LeaveRoomButton icon />
             <SpectatorCount />
             <ShowSoundSwitch />
             <ReportFlag />

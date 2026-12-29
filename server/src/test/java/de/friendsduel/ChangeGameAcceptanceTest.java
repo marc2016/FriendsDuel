@@ -106,6 +106,21 @@ class ChangeGameAcceptanceTest {
   }
 
   @Test
+  void aRoomAdminWhoDoesNotPlayChangesTheGameToo() throws Exception {
+    try (var television = BrowserConnection.open(port)) {
+      television.send(
+          """
+          {"type":"openRoomWithoutPlaying","game":"estimationDuel"}
+          """);
+      television.nextViewIn("LOBBY");
+
+      changeGame(television, "taboo");
+
+      assertThat(gameIn(television.nextView())).isEqualTo("taboo");
+    }
+  }
+
+  @Test
   void aGameNotOnOfferIsRejected() throws Exception {
     try (var anna = BrowserConnection.open(port)) {
       openQuickGame(anna, "estimationDuel", null);

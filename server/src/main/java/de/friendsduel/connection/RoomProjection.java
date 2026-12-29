@@ -1,6 +1,7 @@
 package de.friendsduel.connection;
 
 import de.friendsduel.protocol.CatalogGame;
+import de.friendsduel.protocol.DirectorView;
 import de.friendsduel.protocol.EveningFinished;
 import de.friendsduel.protocol.GameCatalog;
 import de.friendsduel.protocol.GameRatingView;
@@ -113,6 +114,14 @@ final class RoomProjection {
         room.phase(),
         now.toEpochMilli(),
         Arrays.stream(Team.values()).map(team -> teamView(room, team, viewer)).toList(),
+        room.directors().stream()
+            .map(director ->
+                new DirectorView(
+                    director.nickname().value(),
+                    director.admin(),
+                    viewer.equals(Optional.of(director.nickname())),
+                    director.connected()))
+            .toList(),
         room.maxPlayers(),
         room.look(),
         room.order(),
@@ -401,7 +410,7 @@ final class RoomProjection {
 
   private static Viewer roundViewer(Room room, Optional<Nickname> viewer) {
     return viewer
-        .<Viewer>map(player -> new Viewer.Player(player, room.teamOf(player).orElseThrow()))
+        .flatMap(player -> room.teamOf(player).<Viewer>map(team -> new Viewer.Player(player, team)))
         .orElseGet(Viewer.Spectator::new);
   }
 

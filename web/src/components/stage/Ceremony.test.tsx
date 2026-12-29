@@ -22,6 +22,7 @@ function resultFor(winner: Team | null, reds = ['Anna', 'Ben', 'Eva']): RoomView
   return {
     type: 'roomView',
     watched: false,
+    directors: [],
     code: 'K7PQM',
     phase: 'RESULT',
     serverTime: 0,

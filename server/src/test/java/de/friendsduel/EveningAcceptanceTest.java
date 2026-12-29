@@ -150,7 +150,7 @@ class EveningAcceptanceTest {
   }
 
   @Test
-  void aPlayerWhoTriesToLeaveTheRoomDuringTheEveningIsRejectedAndKeepsTheSeat() throws Exception {
+  void aPlayerWhoLeavesTheRoomDuringTheEveningGivesUpTheSeat() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       roundBreakOfAnnaInRedAndBenInBlueBeforeTheSecondOf(2, anna, ben);
@@ -160,10 +160,8 @@ class EveningAcceptanceTest {
           {"type":"leaveRoom"}
           """);
 
-      assertThat(ben.nextRejection().get("message").asString())
-          .isEqualTo("Während des Abends lässt sich der Raum nicht verlassen.");
-      ben.acceptAnnouncement();
-      assertThat(nicknamesIn(teamOf(anna.nextView(), "BLUE"))).containsExactly("Ben");
+      ben.nextMessageOfType("roomLeft");
+      assertThat(nicknamesIn(teamOf(anna.nextView(), "BLUE"))).isEmpty();
     }
   }
 

@@ -1,6 +1,7 @@
 import { EveningLead } from '@/components/wheel/EveningLead'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
+import { DirectorBar } from '@/components/DirectorBar'
 import { GameRatingPopup } from '@/components/GameRatingPopup'
 import { ReportDialog } from '@/components/ReportDialog'
 import { RoomAccountField } from '@/components/RoomAccountField'
@@ -8,12 +9,13 @@ import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { OwnBreak } from '@/components/stage/OwnBreak'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { SiteAdminNotice } from '@/components/SiteAdminNotice'
-import { viewerIn } from '@/lib/viewer'
+import { directorIn, viewerIn } from '@/lib/viewer'
 import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { RedCarpetIntro } from '@/looks/redCarpet/RedCarpetIntro'
 import { EntrancesContext } from '@/connection/entrances'
 import { RoomPlayersContext, roomPlayersOf } from '@/connection/roomPlayers'
 import { GameChangeContext } from '@/connection/gameChange'
+import { LeavingRoomContext } from '@/connection/leavingRoom'
 import { ReportProblemContext } from '@/connection/problemReports'
 import { SpectatorsContext } from '@/connection/spectators'
 import { PreviousScoresContext } from '@/connection/previousScores'
@@ -25,7 +27,7 @@ import { useLibraryPlace } from '@/lib/libraryAddress'
 import { useFullGameAreaWhile } from '@/lib/fullGameArea'
 import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
-import type { ClientMessageUnion } from '@/generated/messages'
+import type { ClientMessageUnion, RoomView } from '@/generated/messages'
 import { DEFAULT_LOOK } from '@/looks/looks'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import { useOwnLook } from '@/looks/ownLook'
@@ -43,6 +45,7 @@ import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
 import { SiteAdminPage } from '@/pages/SiteAdminPage'
 import { VotePage } from '@/pages/VotePage'
+import type { Act } from '@/rounds/roundTypes'
 import { NO_FILTER } from '@/rounds/gameFilter'
 import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
 import { OwnShowSound } from '@/sound/OwnShowSound'
@@ -125,8 +128,9 @@ function PlayerAndSpectatorArea() {
   }
   const lookOfTheRoom = connection.room?.look ?? connection.foundRoomLook ?? DEFAULT_LOOK
   // The spectator view is the television of everyone in the room, so it keeps the look of the room.
+  const forEveryone = connection.watchedCode || (connection.room && directorIn(connection.room))
   return (
-    <LookOfTheScreen look={connection.watchedCode ? lookOfTheRoom : (ownLook ?? lookOfTheRoom)}>
+    <LookOfTheScreen look={forEveryone ? lookOfTheRoom : (ownLook ?? lookOfTheRoom)}>
       <PlayerAndSpectatorScreens connection={connection} />
     </LookOfTheScreen>
   )
@@ -179,7 +183,7 @@ function musicPlaceOf(
   { room, watchedCode, pendingInvitationCode, foundRoomCode }: ReturnType<typeof useRoomConnection>,
   inLibrary: boolean,
 ): MusicPlace {
-  if (watchedCode) return 'watch'
+  if (watchedCode || (room && directorIn(room))) return 'watch'
   if (room) return room.phase === 'LOBBY' ? 'lobby' : 'game'
   if (pendingInvitationCode) return 'join'
   return foundRoomCode && !inLibrary ? 'join' : 'start'
@@ -191,14 +195,25 @@ function PlayerAndSpectatorScreens({
   connection: ReturnType<typeof useRoomConnection>
 }) {
   const library = useLibraryPlace()
+  const { games, showGameCatalog, send } = connection
+  const changeGame = useMemo(
+    () => ({
+      games,
+      onShowCatalog: showGameCatalog,
+      onChange: (game: string) => send({ type: 'changeGame', game }),
+    }),
+    [games, showGameCatalog, send],
+  )
   const music = useTitleMusic(musicPlaceOf(connection, library.place !== undefined))
   return (
     <TitleMusicContext value={music.controls}>
-      <ScreenOfTheMoment
-        connection={connection}
-        library={library}
-        onOpeningRoom={music.openingRoom}
-      />
+      <GameChangeContext value={changeGame}>
+        <ScreenOfTheMoment
+          connection={connection}
+          library={library}
+          onOpeningRoom={music.openingRoom}
+        />
+      </GameChangeContext>
     </TitleMusicContext>
   )
 }
@@ -240,16 +255,13 @@ function ScreenOfTheMoment({
   } = connection
   const [libraryFilter, setLibraryFilter] = useState(NO_FILTER)
   const showAiProviders = useCallback(() => send({ type: 'showAiProviders' }), [send])
-  const reportProblem = useCallback(() => send({ type: 'beginReport' }), [send])
-  const changeGame = useMemo(
-    () => ({
-      games,
-      onShowCatalog: showGameCatalog,
-      onChange: (game: string) => send({ type: 'changeGame', game }),
-    }),
-    [games, showGameCatalog, send],
-  )
   const phase = room?.phase
+  const plays = Boolean(room && !directorIn(room))
+  const leavingRoom = useMemo(
+    () => ({ leave: () => send({ type: 'leaveRoom' }), duringEvening: phase !== 'LOBBY', plays }),
+    [send, phase, plays],
+  )
+  const reportProblem = useCallback(() => send({ type: 'beginReport' }), [send])
   useFullGameAreaWhile(phase === 'ROUND' || phase === 'ROUND_BREAK')
   const standings = useStandings(room ?? undefined)
   const pageRoom = useRoomBeforeBreak(room ?? undefined)
@@ -271,6 +283,12 @@ function ScreenOfTheMoment({
       onSetShowAdvance: (advance) => send({ type: 'setShowAdvance', advance }),
       onSetRoomLook: (look) => send({ type: 'setRoomLook', look }),
       onCloseRoom: () => send({ type: 'closeOwnRoom' }),
+      playing: {
+        account,
+        onStopPlaying: () => send({ type: 'stopPlaying' }),
+        onStartPlaying: (nickname, team, avatar) =>
+          send({ type: 'startPlaying', nickname, team, avatar }),
+      },
       onAddPlaylistEntry: (roundType, position) =>
         send({ type: 'addPlaylistEntry', roundType, settings: null, position: position ?? null }),
       onSetEveningOrder: (order) => send({ type: 'setEveningOrder', order }),
@@ -297,7 +315,28 @@ function ScreenOfTheMoment({
       },
       onCorrectScore: (team, amount) => send({ type: 'correctScore', team, amount }),
     }
-    const viewer = watchedCode ? undefined : viewerIn(room)
+    const director = directorIn(room)
+    // On the television and for a room admin who does not play, the screen is there for everyone.
+    const forEveryone = Boolean(watchedCode || director)
+    const viewer = forEveryone ? undefined : viewerIn(room)
+    const viewerIsAdmin = viewer?.admin || director?.admin
+    const act: Act = (action, input) =>
+      send({
+        type: 'actInRound',
+        action,
+        text: input?.text ?? null,
+        choice: input?.choice ?? null,
+        durationMillis: input?.durationMillis ?? null,
+      })
+    const reportDialog = report && (
+      <ReportDialog
+        aboutContent={report.aboutContent}
+        received={report.received}
+        problem={report.problem ?? problem}
+        onSend={(kind, text, device) => send({ type: 'sendReport', kind, text, device })}
+        onClose={closeReport}
+      />
+    )
     const pause = breakIn(room.match)
     const accountField = (
       <RoomAccountField account={account} problem={problem} {...accountFieldActions} />
@@ -316,6 +355,34 @@ function ScreenOfTheMoment({
                   serverClockOffset={serverClockOffset}
                   standings={standings}
                 />
+              ) : director ? (
+                <LeavingRoomContext value={leavingRoom}>
+                  <ReportProblemContext value={reportProblem}>
+                    <SpectatorPage
+                      room={withSurprisesHidden(room)}
+                      serverClockOffset={serverClockOffset}
+                      standings={standings}
+                      directorBar={(compact) => (
+                        <DirectorBar
+                          room={room}
+                          problem={problem}
+                          compact={compact}
+                          controls={{
+                            onStartMatch: () => send({ type: 'startMatch' }),
+                            onCloseVote: () => send({ type: 'closeVote' }),
+                            onCancelVote: () => send({ type: 'cancelVote' }),
+                            onStartNextRound: () => send({ type: 'startNextRound' }),
+                            onReturnToLobby: () => send({ type: 'returnToLobby' }),
+                            onAct: act,
+                            interventions,
+                            settingsControls,
+                          }}
+                        />
+                      )}
+                    />
+                    {reportDialog}
+                  </ReportProblemContext>
+                </LeavingRoomContext>
               ) : (
                 <OwnShowSound
                   room={room}
@@ -323,7 +390,7 @@ function ScreenOfTheMoment({
                   serverClockOffset={serverClockOffset}
                 >
                   <SpectatorsContext value={spectators}>
-                    <GameChangeContext value={changeGame}>
+                    <LeavingRoomContext value={leavingRoom}>
                       <ReportProblemContext value={reportProblem}>
                         {/* The page of the game stays below the break, so that no input is lost. */}
                         <div inert={pause !== undefined} className={pause && 'invisible'}>
@@ -332,7 +399,6 @@ function ScreenOfTheMoment({
                               room={pageRoom}
                               problem={problem}
                               onChangeTeam={(team) => send({ type: 'changeTeam', team })}
-                              onLeave={() => send({ type: 'leaveRoom' })}
                               onStartMatch={() => send({ type: 'startMatch' })}
                               settingsControls={settingsControls}
                               accountField={accountField}
@@ -355,15 +421,7 @@ function ScreenOfTheMoment({
                               room={pageRoom}
                               serverClockOffset={serverClockOffset}
                               onBuzz={() => send({ type: 'buzz' })}
-                              onAct={(action, input) =>
-                                send({
-                                  type: 'actInRound',
-                                  action,
-                                  text: input?.text ?? null,
-                                  choice: input?.choice ?? null,
-                                  durationMillis: input?.durationMillis ?? null,
-                                })
-                              }
+                              onAct={act}
                               interventions={interventions}
                               settingsControls={settingsControls}
                               accountField={accountField}
@@ -410,41 +468,31 @@ function ScreenOfTheMoment({
                           serverClockOffset={serverClockOffset}
                           onRate={(stars) => send({ type: 'rateGame', stars })}
                         />
-                        {report && (
-                          <ReportDialog
-                            aboutContent={report.aboutContent}
-                            received={report.received}
-                            problem={report.problem ?? problem}
-                            onSend={(kind, text, device) =>
-                              send({ type: 'sendReport', kind, text, device })
-                            }
-                            onClose={closeReport}
-                          />
-                        )}
+                        {reportDialog}
                       </ReportProblemContext>
-                    </GameChangeContext>
+                    </LeavingRoomContext>
                   </SpectatorsContext>
                 </OwnShowSound>
               )}
-              <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
+              <ShowMomentOverlays teams={room.teams} large={forEveryone} />
               {siteAdminNotice && (
                 <SiteAdminNotice
                   key={siteAdminNotice.id}
                   notice={siteAdminNotice}
-                  large={Boolean(watchedCode)}
+                  large={forEveryone}
                   onDone={dismissSiteAdminNotice}
                 />
               )}
               <EveningLead
                 room={room}
                 serverClockOffset={serverClockOffset}
-                large={Boolean(watchedCode)}
-                onSkip={!watchedCode && viewerIn(room)?.admin ? interventions.onResume : undefined}
+                large={forEveryone}
+                onSkip={viewerIsAdmin ? interventions.onResume : undefined}
               />
               <RedCarpetIntro
                 room={room}
                 serverClockOffset={serverClockOffset}
-                onSkip={viewer?.admin ? interventions.onResume : undefined}
+                onSkip={viewerIsAdmin ? interventions.onResume : undefined}
                 viewerNickname={viewer?.nickname}
                 onWave={() => send({ type: 'wave' })}
                 wave={wave}
@@ -482,6 +530,10 @@ function ScreenOfTheMoment({
         onStart={(nickname, avatar, bots) => {
           onOpeningRoom()
           send({ type: 'openQuickGame', nickname, team: 'RED', avatar, game: openGame, bots })
+        }}
+        onStartWithoutPlaying={() => {
+          onOpeningRoom()
+          send({ type: 'openRoomWithoutPlaying', game: openGame })
         }}
         onGo={go}
         account={account}
@@ -525,10 +577,28 @@ function ScreenOfTheMoment({
         onOpeningRoom()
         send({ type: 'openRoom', nickname, team, avatar })
       }}
+      onOpenRoomWithoutPlaying={() => {
+        onOpeningRoom()
+        send({ type: 'openRoomWithoutPlaying', game: null })
+      }}
       onFindRoom={(code) => send({ type: 'findRoom', code })}
       onGo={go}
       account={account}
       {...accountActionsOver(send)}
     />
   )
+}
+
+// Everybody looks at the screen of a director, who plans the surprises in the settings.
+function withSurprisesHidden(room: RoomView): RoomView {
+  if (room.preview !== 'SURPRISE' || (room.phase !== 'LOBBY' && room.phase !== 'VOTE')) return room
+  return {
+    ...room,
+    playlist: room.playlist.map((entry) => ({
+      ...entry,
+      roundType: null,
+      settings: null,
+      hidden: true,
+    })),
+  }
 }

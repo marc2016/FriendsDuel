@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { ChangeGame } from '@/components/ChangeGame'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { ReportMenu, ReportMenuButton } from '@/components/ReportProblem'
+import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
@@ -41,6 +42,7 @@ export function ResultPage({
       {settings ? (
         <PhoneMenu kind="admin">
           {settings}
+          <LeaveRoomButton />
           <ReportMenuButton />
         </PhoneMenu>
       ) : (

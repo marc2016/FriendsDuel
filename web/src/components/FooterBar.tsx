@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { ReportFlag } from '@/components/ReportProblem'
 import { ShowSoundSwitch } from '@/components/ShowSoundSwitch'
 import { SpectatorCount } from '@/components/SpectatorCount'
@@ -115,12 +116,13 @@ export function FooterInvitation({
 }) {
   return (
     <div className="flex items-center gap-4">
+      <LeaveRoomButton icon />
       <SpectatorCount />
       {accountField}
       <ShowSoundSwitch />
       <ReportFlag />
       <section aria-label="Mitspieler einladen" className="flex items-center gap-4">
-        <p className="flex flex-col items-end text-sm leading-tight">
+        <p className="hidden flex-col items-end text-sm leading-tight xl:flex">
           <span>Mitspieler einladen</span>
           <span className="invitation-link select-all">{invitationLink(code)}</span>
         </p>

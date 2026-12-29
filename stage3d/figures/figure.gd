@@ -17,8 +17,11 @@ const SEAT_HEIGHT := 0.45
 
 const FACES := {"wave": "happy", "cheer": "happy", "lift": "happy", "shocked": "shocked", "sad": "sad"}
 const GETS_UP: Array[String] = ["stand", "walk"]
-## Movements in which the arms hang beside the body and have to keep clear of it.
-const ARMS_DOWN: Array[String] = ["stand", "walk", "sit", "wave", "sad"]
+## Movements in which the left (x) and right (y) arm hang beside the body and keep clear of it.
+const ARMS_DOWN := {
+	"stand": Vector2.ONE, "walk": Vector2.ONE, "sit": Vector2.ONE, "sad": Vector2.ONE,
+	"wave": Vector2.RIGHT
+}
 ## What the builds change on the shared skeleton: how far shoulders and legs move out (metres)
 ## and how far hanging arms are held away from the body (degrees).
 const BUILDS := {
@@ -49,7 +52,7 @@ var _before := ""
 var _once_left := 0.0
 var _blink_in := randf_range(1.0, 5.0)
 var _blinking := false
-var _arms_out := 0.0
+var _arms_out := Vector2.ZERO
 var _arms_tween: Tween
 
 var _skeleton: Skeleton3D
@@ -169,14 +172,14 @@ func _fit_skeleton(build: String) -> void:
 	_hold_arms_out(_arms_out)
 
 
-func _hold_arms_out(share: float) -> void:
+func _hold_arms_out(share: Vector2) -> void:
 	_arms_out = share
-	var angle := deg_to_rad(float(BUILDS[_build]["arms"])) * share
+	var angle := deg_to_rad(float(BUILDS[_build]["arms"]))
 	_skeleton.set_bone_pose_rotation(
-		_skeleton.find_bone("shoulder.L"), Quaternion(Vector3.BACK, angle)
+		_skeleton.find_bone("shoulder.L"), Quaternion(Vector3.BACK, angle * share.x)
 	)
 	_skeleton.set_bone_pose_rotation(
-		_skeleton.find_bone("shoulder.R"), Quaternion(Vector3.BACK, -angle)
+		_skeleton.find_bone("shoulder.R"), Quaternion(Vector3.BACK, -angle * share.y)
 	)
 
 
@@ -200,7 +203,7 @@ func _start(movement: String, blend: float) -> void:
 		if movement == "stand" or movement == "sit":
 			# A group of figures does not breathe in step.
 			_player.seek(randf() * _player.current_animation_length)
-	var arms_out := 1.0 if movement in ARMS_DOWN else 0.0
+	var arms_out: Vector2 = ARMS_DOWN.get(movement, Vector2.ZERO)
 	if _arms_tween:
 		_arms_tween.kill()
 	if blend > 0.0 and is_inside_tree():

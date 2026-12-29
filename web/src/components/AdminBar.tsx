@@ -20,6 +20,8 @@ type AdminBarProps = {
   problem?: string
   /** Puts the buttons behind the small one on a large screen too, while the wall fills it. */
   compact?: boolean
+  /** Stands in the menu of a phone, where the page has no other place for it. */
+  accountField?: ReactNode
   /** Further controls of the room admin, such as the settings menu, at the end of the bar. */
   children?: ReactNode
 }
@@ -29,7 +31,14 @@ type AdminBarProps = {
  * small button on a phone, where the game needs the room (issue 287). Only "Fortsetzen" stands
  * there on its own, because nothing goes on without it.
  */
-export function AdminBar({ room, controls, problem, compact = false, children }: AdminBarProps) {
+export function AdminBar({
+  room,
+  controls,
+  problem,
+  compact = false,
+  accountField,
+  children,
+}: AdminBarProps) {
   const match = room.match!
   const wide = useWideScreen() && !compact
   const others = (
@@ -63,6 +72,7 @@ export function AdminBar({ room, controls, problem, compact = false, children }:
       ) : (
         <PhoneMenu kind="admin">
           {others}
+          {accountField}
           <ReportMenuButton />
         </PhoneMenu>
       )}

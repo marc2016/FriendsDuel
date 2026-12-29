@@ -76,6 +76,78 @@ class SuperAdminAcceptanceTest {
   }
 
   @Test
+  void aDeviceStaysSignedInToTheAdminAreaUntilItSignsOutWithAllItsPages() throws Exception {
+    try (var firstPage = BrowserConnection.open(port);
+        var secondPage = BrowserConnection.open(port);
+        var thirdPage = BrowserConnection.open(port)) {
+      firstPage.signInAsSiteAdmin(SECRET);
+      String key = firstPage.siteAdminKey();
+
+      assertThat(typeOf(secondPage.resumeSiteAdmin(key))).isEqualTo("roomOverview");
+      ask(firstPage, message("signOutAsSiteAdmin"), "siteAdminSignedOut");
+
+      secondPage.nextMessageOfType("siteAdminSignedOut");
+      assertThat(typeOf(thirdPage.resumeSiteAdmin(key))).isEqualTo("siteAdminSignedOut");
+      assertThat(messageOf(ask(thirdPage, message("showAccounts"), "rejected")))
+          .isEqualTo(ONLY_THE_SITE_ADMIN);
+    }
+  }
+
+  @Test
+  void theSignInToTheAdminAreaExpiresNinetyDaysAfterTheLastVisit() throws Exception {
+    try (var page = BrowserConnection.open(port);
+        var laterPage = BrowserConnection.open(port);
+        var latePage = BrowserConnection.open(port)) {
+      page.signInAsSiteAdmin(SECRET);
+      time.advanceBy(Duration.ofDays(89));
+      assertThat(typeOf(laterPage.resumeSiteAdmin(page.siteAdminKey()))).isEqualTo("roomOverview");
+
+      time.advanceBy(Duration.ofDays(89));
+      assertThat(typeOf(latePage.resumeSiteAdmin(page.siteAdminKey()))).isEqualTo("roomOverview");
+
+      time.advanceBy(Duration.ofDays(90));
+      try (var tooLate = BrowserConnection.open(port)) {
+        assertThat(typeOf(tooLate.resumeSiteAdmin(page.siteAdminKey())))
+            .isEqualTo("siteAdminSignedOut");
+      }
+    }
+  }
+
+  @Test
+  void theKeyOfASuperAdminEndsWithTheRoleAndWithANewPassword() throws Exception {
+    try (var phone = BrowserConnection.open(port);
+        var secret = BrowserConnection.open(port);
+        var anna = BrowserConnection.open(port);
+        var reopened = BrowserConnection.open(port)) {
+      phone.register("anna", PASSWORD);
+      secret.signInAsSiteAdmin(SECRET);
+      ask(secret, setSuperAdmin("anna", true), "accountOverview");
+      anna.signInAsSuperAdmin("anna", PASSWORD);
+      JsonNode overview = reopened.resumeSiteAdmin(anna.siteAdminKey());
+      assertThat(overview.get("signedInAs").asString()).isEqualTo("anna");
+
+      phone.changePassword(PASSWORD, "neues-pw9");
+      try (var again = BrowserConnection.open(port)) {
+        assertThat(typeOf(again.resumeSiteAdmin(anna.siteAdminKey())))
+            .isEqualTo("siteAdminSignedOut");
+      }
+
+      anna.nextMessageOfType("siteAdminSignedOut");
+      anna.signInAsSuperAdmin("anna", "neues-pw9");
+      ask(secret, setSuperAdmin("anna", false), "accountOverview");
+      ask(secret, setSuperAdmin("anna", true), "accountOverview");
+      try (var again = BrowserConnection.open(port)) {
+        assertThat(typeOf(again.resumeSiteAdmin(anna.siteAdminKey())))
+            .isEqualTo("siteAdminSignedOut");
+      }
+    }
+  }
+
+  private static String typeOf(JsonNode message) {
+    return message.get("type").asString();
+  }
+
+  @Test
   void aNewPasswordOrSigningOutEndsTheAccessOfASuperAdmin() throws Exception {
     try (var phone = BrowserConnection.open(port);
         var secret = BrowserConnection.open(port);

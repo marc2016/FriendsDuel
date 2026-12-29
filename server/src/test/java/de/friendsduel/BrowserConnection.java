@@ -38,6 +38,7 @@ final class BrowserConnection implements AutoCloseable {
   private final List<String> everythingReceived = new ArrayList<>();
   private final WebSocketSession session;
   private String sessionKey;
+  private String siteAdminKey;
 
   private BrowserConnection(
       WebSocketSession session,
@@ -164,7 +165,7 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"signInAsSiteAdmin","secret":"%s"}
         """
             .formatted(secret));
-    return nextMessage();
+    return overviewAfterTheKey();
   }
 
   JsonNode register(String username, String password) throws Exception {
@@ -247,6 +248,29 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"signInAsSuperAdmin","username":"%s","password":"%s"}
         """
             .formatted(username, password));
+    return overviewAfterTheKey();
+  }
+
+  JsonNode resumeSiteAdmin(String key) throws Exception {
+    send(
+        """
+        {"type":"resumeSiteAdmin","key":"%s"}
+        """
+            .formatted(key));
+    return nextMessage();
+  }
+
+  /** The key given with the last sign-in to the admin area. */
+  String siteAdminKey() {
+    return siteAdminKey;
+  }
+
+  private JsonNode overviewAfterTheKey() throws Exception {
+    JsonNode answer = nextMessage();
+    if (!answer.get("type").asString().equals("siteAdminSignedIn")) {
+      return answer;
+    }
+    siteAdminKey = answer.get("key").asString();
     return nextMessage();
   }
 

@@ -55,6 +55,7 @@ export function AnswerGroups({ reveal, ownAnswer, onTap, problem }: AnswerGroups
           return (
             <li
               key={group.number}
+              data-stage-spot={onTap && `group-${group.number}`}
               className={cn(
                 'relative flex flex-col gap-[0.25em] rounded-lg px-[0.75em] py-[0.5em]',
                 group.majority ? 'panel-lit' : 'panel-quiet',

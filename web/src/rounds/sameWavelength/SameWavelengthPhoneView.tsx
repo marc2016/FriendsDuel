@@ -5,6 +5,7 @@ import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { SameWavelengthView, WavelengthSide } from '@/generated/messages'
 import { cn } from '@/lib/utils'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { pointerColour } from '@/looks/wavelengthPalette'
 import { fieldSize } from '@/rounds/fieldSize'
 import type { Act, PhoneViewProps } from '@/rounds/roundTypes'
@@ -42,11 +43,13 @@ export function SameWavelengthPhoneView({
   const adjusting = view.role === 'GUESSER' && view.phase === 'ADJUSTING'
   const { own, point, lock } = useOwnPointer(view.turnNumber, act)
 
+  const mine = pointers.find(({ player }) => player === me)
+  const ownPosition = mine?.locked ? mine.position : (own ?? mine?.position ?? null)
+  useStage3dDetail(adjusting && ownPosition !== null ? { pointer: ownPosition } : {})
+
   if (view.left === null || view.right === null) {
     return <p>{TOO_FEW}</p>
   }
-  const mine = pointers.find(({ player }) => player === me)
-  const ownPosition = mine?.locked ? mine.position : (own ?? mine?.position ?? null)
   const canPoint = adjusting && mayAct
   const result = resultTextOf(view)
   const side = sideTextOf(view)
@@ -74,6 +77,7 @@ export function SameWavelengthPhoneView({
           target={view.target}
           opening={view.role === 'GIVER' ? undefined : revealed}
           onPoint={canPoint ? point : undefined}
+          spot="dial"
         />
         <DialEnds
           left={view.left}

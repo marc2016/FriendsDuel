@@ -9,13 +9,16 @@ import skeleton as bones
 from shapes import rotation
 
 FRAMES_PER_SECOND = 30
-WALK_SPEED = 1.0
+WALK_SPEED, RUN_SPEED = 1.0, 4.0
 THIGH, SHIN = bones.HIP_JOINT - bones.KNEE, bones.KNEE - bones.ANKLE
 UPPER_ARM, FOREARM = bones.SHOULDER - bones.ELBOW, bones.ELBOW - 0.60
 SEATED = np.array([0.0, -0.12, -0.18])
 
+# Only these bones are moved; the places of shoulders and legs belong to the build of a figure.
+MOVED = ('hips', 'lower_arm.L', 'lower_arm.R', 'hold')
+
 # Name -> length of one pass in seconds.
-LENGTHS = {'stand': 3.2, 'walk': 1.0, 'sit': 3.6, 'wave': 1.0, 'cheer': 0.8, 'shocked': 1.6, 'sad': 3.2, 'lift': 1.6}
+LENGTHS = {'stand': 3.2, 'walk': 1.0, 'run': 0.5, 'sit': 3.6, 'wave': 1.0, 'cheer': 0.8, 'shocked': 1.6, 'sad': 3.2, 'lift': 1.6}
 
 
 def wave_of(t, times=1, shift=0.0):
@@ -146,6 +149,25 @@ def _walk(pose, t, _seated):
     pose.turn('head', x=-2, y=4 * math.cos(2 * math.pi * t), z=-1.5 * wave_of(t))
 
 
+def _run(pose, t, _seated):
+    # Each foot is on the floor for a part of the pass; between them both are in the air.
+    contact = 0.28
+    half = RUN_SPEED * LENGTHS['run'] * contact / 2
+    middle = 2 * math.pi * (2 * t - contact)
+    pose.moves['hips'] = np.array([0, -0.045 - 0.040 * math.cos(middle), 0])
+    for side, shift in (('.L', 0.0), ('.R', 0.5)):
+        phase = (t + shift) % 1
+        if phase < contact:
+            pose.leg(side, half * (1 - 2 * phase / contact))
+        else:
+            swing = (phase - contact) / (1 - contact)
+            eased = swing - math.sin(2 * math.pi * swing) / (2 * math.pi)
+            pose.leg(side, half * (2 * eased - 1), 0.20 * math.sin(math.pi * swing) ** 0.8, 45 * math.sin(math.pi * swing) * (1 - swing) * 1.6)
+        pose.arm(side, forward=10 - 42 * math.cos(2 * math.pi * (t + shift - contact / 2)), out=10, bend=82)
+    pose.turn('spine', x=9, y=-8 * math.cos(2 * math.pi * (t - contact / 2)))
+    pose.turn('head', x=-6, y=7 * math.cos(2 * math.pi * (t - contact / 2)))
+
+
 def _sit(pose, t, _seated):
     for side in SIDES:
         pose.reach(side, (0.17, 0.73, 0.19), (1, 0.1, -0.7))
@@ -228,5 +250,5 @@ def clips():
     """(name, length in seconds) of every clip."""
     names = list(LENGTHS)
     names += [f'sit_{kind}' for kind in ('wave', 'cheer', 'shocked', 'sad', 'lift')]
-    names += [f'host_{kind}' for kind in ('stand', 'walk', 'sit', 'wave', 'sit_wave')]
+    names += [f'host_{kind}' for kind in ('stand', 'walk', 'run', 'sit', 'wave', 'sit_wave')]
     return [(name, LENGTHS[name.split('_')[-1]]) for name in names]

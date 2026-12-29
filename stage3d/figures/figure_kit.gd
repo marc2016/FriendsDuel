@@ -16,9 +16,7 @@ const SHINY: Array[String] = [
 const GLASS: Array[String] = ["lens"]
 ## Only these bones are moved, all others just turn. The places of shoulders and legs belong to
 ## the build of a figure.
-const MOVED: Array[String] = [
-	"hips", "lower_arm.L", "lower_arm.R", "hand.L", "hand.R", "hold"
-]
+const MOVED: Array[String] = ["hips", "lower_arm.L", "lower_arm.R", "hold"]
 
 static var _parts := {}
 static var _bones: Skeleton3D

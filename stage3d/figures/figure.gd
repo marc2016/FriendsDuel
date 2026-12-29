@@ -10,12 +10,18 @@ const MOVEMENTS: Array[String] = [
 const MOODS: Array[String] = ["idle", "happy", "shocked", "sad"]
 ## Metres per second at which the feet of `walk` do not slide.
 const WALK_SPEED := 1.0
+const RUN_SPEED := 4.0
+## From this pace on, a figure runs instead of walking.
+const RUNS_FROM := 2.0
 const SEAT_HEIGHT := 0.45
 
 const FACES := {"wave": "happy", "cheer": "happy", "lift": "happy", "shocked": "shocked", "sad": "sad"}
 const GETS_UP: Array[String] = ["stand", "walk"]
-## Movements in which the arms hang beside the body and have to keep clear of it.
-const ARMS_DOWN: Array[String] = ["stand", "walk", "sit", "wave", "sad"]
+## Movements in which the left (x) and right (y) arm hang beside the body and keep clear of it.
+const ARMS_DOWN := {
+	"stand": Vector2.ONE, "walk": Vector2.ONE, "sit": Vector2.ONE, "sad": Vector2.ONE,
+	"wave": Vector2.RIGHT
+}
 ## What the builds change on the shared skeleton: how far shoulders and legs move out (metres)
 ## and how far hanging arms are held away from the body (degrees).
 const BUILDS := {
@@ -31,15 +37,23 @@ var mood := "idle":
 		mood = value if value in MOODS else "idle"
 		_show_face(mood)
 
+## How many times faster than WALK_SPEED `walk` is; a quick figure runs.
+var pace := 1.0:
+	set(value):
+		pace = maxf(value, 0.1)
+		if _movement == "walk":
+			_start("walk", 0.15)
+
 var _build := "MEDIUM"
 var _is_host := false
 var _seated := false
 var _movement := ""
 var _before := ""
+var _mood_before := "idle"
 var _once_left := 0.0
 var _blink_in := randf_range(1.0, 5.0)
 var _blinking := false
-var _arms_out := 0.0
+var _arms_out := Vector2.ZERO
 var _arms_tween: Tween
 
 var _skeleton: Skeleton3D
@@ -91,8 +105,9 @@ func play_once(movement: String) -> void:
 	# A second movement during the first still goes back to the lasting one.
 	if _once_left <= 0.0:
 		_before = _movement
+		_mood_before = mood
 	_start(movement, 0.2)
-	_once_left = _player.current_animation_length
+	_once_left = _player.current_animation_length / _player.speed_scale
 
 
 func hold(node: Node3D) -> Node3D:
@@ -115,6 +130,7 @@ func _process(delta: float) -> void:
 		if _once_left <= 0.0:
 			var done := _movement
 			_start(_before if _before else "stand", 0.25)
+			mood = _mood_before
 			finished.emit(done)
 	_blink_in -= delta
 	if _blink_in <= 0.0:
@@ -159,14 +175,14 @@ func _fit_skeleton(build: String) -> void:
 	_hold_arms_out(_arms_out)
 
 
-func _hold_arms_out(share: float) -> void:
+func _hold_arms_out(share: Vector2) -> void:
 	_arms_out = share
-	var angle := deg_to_rad(float(BUILDS[_build]["arms"])) * share
+	var angle := deg_to_rad(float(BUILDS[_build]["arms"]))
 	_skeleton.set_bone_pose_rotation(
-		_skeleton.find_bone("shoulder.L"), Quaternion(Vector3.BACK, angle)
+		_skeleton.find_bone("shoulder.L"), Quaternion(Vector3.BACK, angle * share.x)
 	)
 	_skeleton.set_bone_pose_rotation(
-		_skeleton.find_bone("shoulder.R"), Quaternion(Vector3.BACK, -angle)
+		_skeleton.find_bone("shoulder.R"), Quaternion(Vector3.BACK, -angle * share.y)
 	)
 
 
@@ -182,6 +198,7 @@ func _start(movement: String, blend: float) -> void:
 	_show_microphone()
 	mood = FACES.get(movement, "idle")
 	var clip := _clip_for(movement)
+	_player.speed_scale = _speed_of(clip)
 	if _player.current_animation != clip:
 		_player.play(clip, blend)
 		if blend == 0.0:
@@ -189,7 +206,7 @@ func _start(movement: String, blend: float) -> void:
 		if movement == "stand" or movement == "sit":
 			# A group of figures does not breathe in step.
 			_player.seek(randf() * _player.current_animation_length)
-	var arms_out := 1.0 if movement in ARMS_DOWN else 0.0
+	var arms_out: Vector2 = ARMS_DOWN.get(movement, Vector2.ZERO)
 	if _arms_tween:
 		_arms_tween.kill()
 	if blend > 0.0 and is_inside_tree():
@@ -201,11 +218,19 @@ func _start(movement: String, blend: float) -> void:
 
 func _clip_for(movement: String) -> String:
 	var clip := movement
+	if movement == "walk" and pace >= RUNS_FROM:
+		clip = "run"
 	if _seated and movement != "sit":
 		clip = "sit_" + movement
 	if _is_host and _microphone.visible and _player.has_animation("host_" + clip):
 		clip = "host_" + clip
 	return clip
+
+
+func _speed_of(clip: String) -> float:
+	if clip.ends_with("walk"):
+		return pace
+	return pace * WALK_SPEED / RUN_SPEED if clip.ends_with("run") else 1.0
 
 
 ## The host puts the microphone away while the hands are needed.

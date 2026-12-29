@@ -1,5 +1,6 @@
 import { Dialog } from 'radix-ui'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { ChangeGame } from '@/components/ChangeGame'
 import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { PhoneMenu } from '@/components/PhoneMenu'
 import { Problem } from '@/components/Problem'
@@ -67,6 +68,7 @@ export function DirectorBar({ room, controls, problem, compact = false }: Direct
   if (inLobby || room.phase === 'RESULT') {
     const others = (
       <>
+        <ChangeGame room={room} />
         {settings}
         <LeaveRoomButton />
       </>

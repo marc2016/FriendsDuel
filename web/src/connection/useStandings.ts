@@ -13,7 +13,8 @@ export function useStandings(room: RoomView | undefined) {
   const [shown, setShown] = useState(false)
   if (phase !== seen) {
     setSeen(phase)
-    setShown(seen === 'ROUND' && phase === 'ROUND_BREAK')
+    // A round break without a round before it announces the game that the room admin changed to.
+    setShown(seen === 'ROUND' && phase === 'ROUND_BREAK' && room?.match?.round !== null)
   }
 
   useEffect(() => {

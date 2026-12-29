@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { ChangeGame } from '@/components/ChangeGame'
 import { FooterBar } from '@/components/FooterBar'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { LeaveRoomButton } from '@/components/LeaveRoom'
@@ -56,9 +57,12 @@ export function LobbyPage({
   const largestTeam = Math.max(...room.teams.map((team) => team.players.length))
 
   const start = viewerIsAdmin && (
-    <Button className="max-md:h-12 max-md:flex-1" onClick={onStartMatch}>
-      {room.choice.chooser === 'PLAYERS' ? 'Abstimmung starten' : 'Abend starten'}
-    </Button>
+    <>
+      <Button className="max-md:h-12 max-md:flex-1" onClick={onStartMatch}>
+        {room.choice.chooser === 'PLAYERS' ? 'Abstimmung starten' : 'Abend starten'}
+      </Button>
+      <ChangeGame room={room} className="max-md:h-12 max-md:flex-1" />
+    </>
   )
   const others = (
     <>

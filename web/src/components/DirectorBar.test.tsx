@@ -6,6 +6,7 @@ import { ignoredInterventions, ignoredSettingsControls } from '@/test/rooms'
 import { onLargeScreen } from '@/test/largeScreen'
 import { inMenu } from '@/test/phoneMenu'
 import { roomInRound } from '@/test/roomInRound'
+import { GameChangeContext } from '@/connection/gameChange'
 import { DirectorBar, type DirectorControls } from './DirectorBar'
 
 const DIRECTOR = { nickname: 'Regie', admin: true, self: true, connected: true }
@@ -116,6 +117,21 @@ describe('DirectorBar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Runde überspringen' }))
     expect(interventions.onSkipRound).toHaveBeenCalledOnce()
     expect(screen.queryByRole('button', { name: 'Antwort anerkennen' })).not.toBeInTheDocument()
+  })
+
+  it.each(['LOBBY', 'ROUND', 'RESULT'] as const)('changes the game in the phase %s', (phase) => {
+    onLargeScreen()
+    const change = { games: [], onShowCatalog: vi.fn(), onChange: vi.fn() }
+    render(
+      <GameChangeContext value={change}>
+        <DirectorBar
+          room={{ ...roomInRound(), phase, directors: [DIRECTOR] }}
+          controls={controlsWith()}
+        />
+      </GameChangeContext>,
+    )
+
+    expect(screen.getByRole('button', { name: /^Spiel (wechseln|wählen)$/ })).toBeInTheDocument()
   })
 
   it('offers to accept an answer after all when the game allows it', async () => {

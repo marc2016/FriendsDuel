@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ChangeGame } from '@/components/ChangeGame'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { ReportMenu, ReportMenuButton } from '@/components/ReportProblem'
 import { LeaveRoomButton } from '@/components/LeaveRoom'
@@ -65,6 +66,7 @@ export function ResultPage({
               <Button className="max-md:flex-1" onClick={onReturnToLobby}>
                 Zurück in die Lobby
               </Button>
+              <ChangeGame room={room} className="max-md:flex-1" />
               {wide && settings}
             </>
           )

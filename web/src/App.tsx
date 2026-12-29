@@ -14,6 +14,7 @@ import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { RedCarpetIntro } from '@/looks/redCarpet/RedCarpetIntro'
 import { EntrancesContext } from '@/connection/entrances'
 import { RoomPlayersContext, roomPlayersOf } from '@/connection/roomPlayers'
+import { GameChangeContext } from '@/connection/gameChange'
 import { LeavingRoomContext } from '@/connection/leavingRoom'
 import { ReportProblemContext } from '@/connection/problemReports'
 import { SpectatorsContext } from '@/connection/spectators'
@@ -194,14 +195,25 @@ function PlayerAndSpectatorScreens({
   connection: ReturnType<typeof useRoomConnection>
 }) {
   const library = useLibraryPlace()
+  const { games, showGameCatalog, send } = connection
+  const changeGame = useMemo(
+    () => ({
+      games,
+      onShowCatalog: showGameCatalog,
+      onChange: (game: string) => send({ type: 'changeGame', game }),
+    }),
+    [games, showGameCatalog, send],
+  )
   const music = useTitleMusic(musicPlaceOf(connection, library.place !== undefined))
   return (
     <TitleMusicContext value={music.controls}>
-      <ScreenOfTheMoment
-        connection={connection}
-        library={library}
-        onOpeningRoom={music.openingRoom}
-      />
+      <GameChangeContext value={changeGame}>
+        <ScreenOfTheMoment
+          connection={connection}
+          library={library}
+          onOpeningRoom={music.openingRoom}
+        />
+      </GameChangeContext>
     </TitleMusicContext>
   )
 }

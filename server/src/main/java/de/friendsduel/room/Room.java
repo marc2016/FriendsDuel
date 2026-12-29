@@ -771,6 +771,53 @@ public record Room(
             : withLeadIfNeeded(started, now));
   }
 
+  // ---- A room without a playlist, in which the room admin changes from game to game.
+
+  /** Whether the room plays one game at a time, not an evening of several or voted ones. */
+  public boolean playsSingleGames() {
+    return playlist.size() <= 1 && vote == null && !choice.isByVote();
+  }
+
+  /**
+   * Puts the game in place of the current one. In the lobby it waits there for the start. During or
+   * after a game that one is over without a result, and the new one is announced at once.
+   */
+  public Room withGameChangedBy(
+      Nickname requester,
+      String roundType,
+      Map<String, Object> settings,
+      Instant now,
+      long seed,
+      RoundStarter roundStarter) {
+    requireAdmin(requester);
+    if (!playsSingleGames()) {
+      throw new RejectionException(
+          "Das Spiel lässt sich nur wechseln, wenn der Abend keine Playlist hat.");
+    }
+    // The same game once more keeps what the room admin has set for it.
+    boolean again = !playlist.isEmpty() && playlist.getFirst().roundType().equals(roundType);
+    Room changed = again ? this : withPlaylist(List.of(new PlaylistEntry(roundType, settings, 1)));
+    return match == null
+        ? changed
+        : changed
+            .withRating(ratings, null)
+            .withMatch(null)
+            .startedBy(requester, now, seed, roundStarter);
+  }
+
+  public boolean hasOnePersonAmongBots() {
+    return players.size() > 1 && players.stream().filter(Player::isHuman).count() == 1;
+  }
+
+  public boolean hasThinkingBots() {
+    return players.stream().anyMatch(player -> player.isBot() && player.bot().thinks());
+  }
+
+  public Room withBotsAtLevel(BotLevel level) {
+    return withPlayers(
+        players.stream().map(player -> player.isBot() ? player.withLevel(level) : player).toList());
+  }
+
   // ---- The vote of the players for the games, before the evening.
 
   public Room withGameChoiceSetBy(Nickname requester, GameChoice changed) {

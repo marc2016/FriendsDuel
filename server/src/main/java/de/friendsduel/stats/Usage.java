@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
@@ -47,6 +48,11 @@ public class Usage implements RoomListener {
   public void changing(Room before, Room after) {
     if (peopleIn(after) > peopleIn(before)) {
       recording(() -> store.notePlayers(idOf(after), peopleIn(after)));
+    }
+    if (before.phase() == RoomPhase.ROUND && isAnotherEvening(before.match(), after.match())) {
+      // The room admin changed to another game in the middle of this one.
+      end(before.match(), GameEnd.SKIPPED);
+      return;
     }
     boolean starts = startsAGame(before.match(), after.match());
     if (starts) {
@@ -88,6 +94,10 @@ public class Usage implements RoomListener {
     if (match.evening() != null) {
       recording(() -> store.endGame(match.evening(), match.roundIndex(), end));
     }
+  }
+
+  private static boolean isAnotherEvening(Match before, @Nullable Match after) {
+    return after != null && !Objects.equals(before.evening(), after.evening());
   }
 
   private static boolean startsAGame(@Nullable Match before, @Nullable Match after) {

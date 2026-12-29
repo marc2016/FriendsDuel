@@ -24,11 +24,11 @@ Without the page, with Godot 4.8 installed:
 ```bash
 godot --path stage3d -- demo/survey_board.json               # plays messages as the page sends them
 godot --path stage3d -- demo/survey_board.json picture.png   # saves the last picture and ends
-godot --headless --path stage3d --script res://tests/run.gd  # the tests, after one --import
+npm run stage3d:test, in web/                                 # the tests, without Godot installed
 ```
 
 On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in front and add
-`--rendering-driver opengl3 --audio-driver Dummy`.
+`--rendering-driver opengl3 --audio-driver Dummy`. For pictures also add `--fixed-fps 60`.
 
 ## How it is put together
 
@@ -57,7 +57,13 @@ drawing of the page lies on the wall without a gap on every screen.
    `play(effect)`. After a reload only `show_view` is called. With `still`, nothing moves.
 2. Add it to `Games.BOARDS`, and a list of messages to `demo/`.
 3. Keep the game's own view in React: screen readers read it, Trickfilm shows it. Controls inside
-   the wall are unseen in 3D, so they belong into the bar at the bottom (`taskPanel.Choices`).
+   the wall are unseen in 3D, but they still take clicks and keys. Either they belong into the bar at
+   the bottom (`InBar`, `taskPanel.Choices`), or Godot draws them exactly there:
+   - `data-stage-spot="pad-RED"` on the element; `spot("pad-RED")` is its rectangle on the board in
+     metres. `place_spots()` is called when one has come, gone or moved.
+   - What only this device knows, such as a chosen place: `useStage3dDetail({ place })` in the view,
+     `detail.get("place")` on the board. Each change calls `show_view` again.
+   - `GameBoard` itself draws the frame around the control that the keyboard is on.
 
 ## Adding a scene
 

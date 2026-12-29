@@ -78,13 +78,14 @@ describe('RoomSection', () => {
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 
-  it('offers the room admin Pixel and Trickfilm with the look of the room marked as chosen', () => {
+  it('offers the room admin Pixel, Trickfilm and 3D-Show with the look of the room marked as chosen', () => {
     renderSection({}, { ...lobbySeenByItsAdmin, look: 'animated' })
 
     const looks = screen.getByRole('group', { name: 'Look' })
     const pixel = within(looks).getByRole('radio', { name: 'Pixel' })
     const animated = within(looks).getByRole('radio', { name: 'Trickfilm' })
-    expect(within(looks).getAllByRole('radio')).toEqual([pixel, animated])
+    const show3d = within(looks).getByRole('radio', { name: '3D-Show' })
+    expect(within(looks).getAllByRole('radio')).toEqual([pixel, animated, show3d])
     expect(animated).toBeChecked()
     expect(pixel).not.toBeChecked()
   })
@@ -97,6 +98,14 @@ describe('RoomSection', () => {
     await user.click(screen.getByRole('radio', { name: 'Trickfilm' }))
 
     expect(onSetRoomLook).toHaveBeenCalledExactlyOnceWith('animated')
+  })
+
+  it('says where the 3D show is to be seen once the room has it', () => {
+    renderSection({}, { ...lobbySeenByItsAdmin, look: 'show3d' })
+
+    expect(screen.getByRole('region', { name: 'Look' })).toHaveTextContent(
+      'Die 3D-Show läuft auf Fernseher, PC und Tablet. Handys zeigen Trickfilm.',
+    )
   })
 
   it('closes the room only once the room admin confirms it', async () => {

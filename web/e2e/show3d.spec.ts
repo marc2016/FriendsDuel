@@ -1,0 +1,99 @@
+import { createHash } from 'node:crypto'
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import {
+  addSurveyBoard,
+  chooseLook,
+  closeOpenDevices,
+  device,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  phone,
+  startEvening,
+  watchOn,
+} from './lobby'
+
+// The export of stage3d/ has to be there: npm run stage3d.
+test.afterEach(closeOpenDevices)
+
+const TELEVISION = { viewport: { width: 1600, height: 900 } }
+const backdropOf = (page: Page) => page.getByTestId('look-backdrop')
+
+// Software graphics draw slowly, and the engine compiles first.
+const ENGINE_START = { timeout: 60_000 }
+
+/** The pixels of a part of the screen, short enough for a readable failure. */
+async function pictureOf(part: Locator) {
+  return createHash('sha256')
+    .update(await part.screenshot())
+    .digest('hex')
+}
+
+test('the survey board is played in the 3D studio on television, while phones show Trickfilm', async ({
+  browser,
+}) => {
+  test.setTimeout(180_000)
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  // Reduced motion, so that a picture changes only with the game.
+  const screen = await (await device(browser, { ...TELEVISION, reducedMotion: 'reduce' })).newPage()
+  const errors: string[] = []
+  screen.on('pageerror', (error) => errors.push(String(error)))
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watchOn(screen, anna)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  await chooseLook(anna, '3D-Show')
+  await startEvening(anna)
+
+  await expect(backdropOf(screen)).toHaveAttribute('data-backdrop', 'show3d', ENGINE_START)
+  await expect(screen.locator('html')).toHaveAttribute('data-stage3d-wall', 'godot')
+  await expect(backdropOf(anna)).toHaveAttribute('data-backdrop', 'animated')
+  await expect(anna.locator('#stage3d-canvas')).toHaveCount(0)
+
+  // Unseen, yet there for screen readers.
+  const board = screen.getByRole('list', { name: 'Brett' })
+  await expect(board.getByRole('listitem')).toHaveCount(3)
+
+  // What is seen comes from Godot: an accepted answer changes its picture of the wall.
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await ben.getByLabel('Antwort').fill('Quatsch mit Soße')
+  await ben.keyboard.press('Enter')
+  await expect(screen.getByRole('status').first()).toContainText('nicht auf dem Brett')
+  const place = board.getByRole('listitem').first()
+  let hidden = ''
+  await expect(async () => {
+    hidden = await pictureOf(place)
+    await screen.waitForTimeout(1_000)
+    expect(await pictureOf(place)).toBe(hidden)
+  }).toPass({ timeout: 40_000 })
+  await anna.getByRole('button', { name: 'Doch richtig' }).click()
+  await anna.getByRole('button', { name: 'Platz 1' }).click()
+  await expect(place).toContainText(/\d+$/)
+  await expect.poll(() => pictureOf(place)).not.toBe(hidden)
+  expect(errors).toEqual([])
+})
+
+test('a television without WebGL 2 shows the 3D show in Trickfilm', async ({ browser }) => {
+  const anna = await phone(browser)
+  const television = await device(browser, TELEVISION)
+  await television.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      kind: string,
+      options?: unknown,
+    ) {
+      return kind === 'webgl2' ? null : original.call(this, kind, options)
+    } as typeof original
+  })
+  const screen = await television.newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await watchOn(screen, anna)
+  await chooseLook(anna, '3D-Show')
+
+  await expect(screen.locator('html')).toHaveAttribute('data-look', 'animated')
+  await expect(backdropOf(screen)).toHaveAttribute('data-backdrop', 'animated')
+  await expect(screen.locator('#stage3d-canvas')).toHaveCount(0)
+})

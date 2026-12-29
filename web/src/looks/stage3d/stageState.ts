@@ -22,7 +22,11 @@ export type StageLayout = {
   wall?: Place
   teams: Partial<Record<Team, Place>>
   host?: Place
+  /** What a game has marked with `data-stage-spot`, by its name. */
+  spots: Record<string, Place>
 }
+
+export type StageDetail = Record<string, unknown>
 
 /** All that Godot knows of the show, see stage3d/stage_set.gd. */
 export type StageState = {
@@ -44,6 +48,10 @@ export type StageState = {
   notes: FigureNotes
   moods: Record<string, AvatarMood>
   audience?: AudienceReaction
+  /** What only this device knows of the game, such as a chosen place, see `useStage3dDetail`. */
+  detail: StageDetail
+  /** The control inside the wall that the keyboard is on. Its own frame is unseen there. */
+  focus?: Place
   /** What the page adds for this scene alone. */
   props: Record<string, unknown>
 }

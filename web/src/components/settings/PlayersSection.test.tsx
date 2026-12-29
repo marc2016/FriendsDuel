@@ -12,6 +12,7 @@ const lobbySeenByItsAdmin: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   watched: false,
+  directors: [],
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
@@ -132,6 +133,22 @@ describe('PlayersSection', () => {
     await user.click(screen.getByRole('button', { name: 'Ben zum Raum-Admin machen' }))
 
     expect(onHandOverAdmin).toHaveBeenCalledExactlyOnceWith('Ben')
+  })
+
+  it('hands the role room admin back to the television that runs the room without playing', async () => {
+    const user = userEvent.setup()
+    const onHandOverAdmin = vi.fn()
+    renderSection(
+      { onHandOverAdmin },
+      {
+        ...lobbySeenByItsAdmin,
+        directors: [{ nickname: 'Regie', admin: false, self: false, connected: true }],
+      },
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Regie zum Raum-Admin machen' }))
+
+    expect(onHandOverAdmin).toHaveBeenCalledExactlyOnceWith('Regie')
   })
 
   it('offers the role room admin only to connected players and says why', () => {

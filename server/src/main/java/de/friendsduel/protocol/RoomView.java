@@ -13,6 +13,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * A room as one device sees it.
  *
+ * @param directors who is in the room without playing
  * @param watched whether a spectator view, such as a television, shows the room as well
  * @param rating the game the player at this device can rate now
  */
@@ -21,6 +22,7 @@ public record RoomView(
     RoomPhase phase,
     long serverTime,
     List<TeamView> teams,
+    List<DirectorView> directors,
     int maxPlayers,
     RoomLook look,
     EveningOrder order,
@@ -43,6 +45,7 @@ public record RoomView(
         phase,
         atServerTime,
         teams,
+        directors,
         maxPlayers,
         look,
         order,

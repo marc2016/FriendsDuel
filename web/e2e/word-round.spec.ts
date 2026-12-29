@@ -102,6 +102,7 @@ async function phoneWithReceivedData(browser: Parameters<typeof phone>[0]) {
   return { page, received }
 }
 
+// Exact, because the categories are drawn and one name can be part of another: Spiel, Schauspielstar.
 async function write(page: Page, category: string, word: string) {
   const field = page.getByRole('textbox', { name: category, exact: true })
   await field.fill(word)

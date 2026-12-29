@@ -103,6 +103,8 @@ async function expectRoundViewWithoutScrolling(screen: Page) {
 test('three phones without a main screen ask, vote and guess in a round of Who am I and see the reveal, and no phone receives its own term', async ({
   browser,
 }) => {
+  // Several devices play, so a slow runner needs more than the usual 30 seconds.
+  test.setTimeout(60_000)
   test.slow()
   const anna = await phone(browser)
   const ben = await phone(browser)

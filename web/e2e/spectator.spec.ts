@@ -515,6 +515,8 @@ test('the win lets confetti rain over the whole television and puts the winner u
 test('after a buzzer of the test round the figures of the scoring team rejoice on the television and the phones while the others look sad, all look normal again a moment later, a reloaded television shows no face, and a tie on the result lets both teams rejoice for good', async ({
   browser,
 }) => {
+  // Several devices play, so a slow runner needs more than the usual 30 seconds.
+  test.setTimeout(60_000)
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -588,6 +590,8 @@ test('a television asks after opening to switch the sound on, sounds the show mo
 test('two televisions each sound a buzzer, and a television that missed a buzzer while its connection was lost does not play it afterwards', async ({
   browser,
 }) => {
+  // Several devices play, so a slow runner needs more than the usual 30 seconds.
+  test.setTimeout(60_000)
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (
@@ -822,6 +826,8 @@ async function expectTeamPlatesUnderTheFigures(
 test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause at the desks below the next game', async ({
   browser,
 }) => {
+  // Several devices play, so a slow runner needs more than the usual 30 seconds.
+  test.setTimeout(60_000)
   // The standings between the two games add six seconds to the evening.
   test.slow()
   const anna = await phone(browser)

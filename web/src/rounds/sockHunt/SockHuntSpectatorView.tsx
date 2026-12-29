@@ -36,14 +36,19 @@ export function SockHuntSpectatorView({ content, signalAt }: SpectatorViewProps)
         aria-live={view.phase === 'playing' ? 'off' : 'polite'}
         className="text-center font-display text-round-answer text-gold"
       >
-        {view.phase === 'ready' && 'Sucht euer Fadenkreuz!'}
+        {view.phase === 'ready' && <span data-stage-text>Sucht euer Fadenkreuz!</span>}
         {view.phase === 'playing' && (
           <>
-            <span className="text-team-red">Rot {red}</span> ·{' '}
-            <span className="text-team-blue">Blau {blue}</span>
+            <span data-stage-text className="text-team-red">
+              Rot {red}
+            </span>{' '}
+            ·{' '}
+            <span data-stage-text className="text-team-blue">
+              Blau {blue}
+            </span>
           </>
         )}
-        {over && resultText(view.roundPoints ?? {})}
+        {over && <span data-stage-text>{resultText(view.roundPoints ?? {})}</span>}
       </h2>
       <div className="min-h-0 w-full flex-1 [container-type:size]">
         <SockField watch={watch} className="spread-on-tv mx-auto h-full" />

@@ -9,4 +9,5 @@ const BOARDS := {
 	"museumNight": preload("res://games/museum_night/museum_night.gd"),
 	"pixelRace": preload("res://games/pixel_race/pixel_race.gd"),
 	"pixelSnakes": preload("res://games/pixel_snakes/pixel_snakes.gd"),
+	"sockHunt": preload("res://games/sock_hunt/sock_hunt.gd"),
 }

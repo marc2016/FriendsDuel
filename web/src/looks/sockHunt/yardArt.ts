@@ -6,7 +6,8 @@ const WOOD = '#e8b878'
 const ROPE = '#3a3560'
 const PAPER = '#f4f0ff'
 const LIT = '#ffe9a0'
-const ROOFS: [number, number, number, string][] = [
+/** The far roofs: where they are, how wide and high, and their colour. */
+export const ROOFS: [number, number, number, string][] = [
   [0, 54, 70, '#8a9cc8'],
   [54, 40, 92, '#7c8fc0'],
   [94, 60, 64, '#8a9cc8'],
@@ -20,7 +21,7 @@ const ROOFS: [number, number, number, string][] = [
 const FAR_FOOT = 200
 const HEDGE_FOOT = 280
 /** How wide the houses on both sides are; the washing lines hang between them. */
-const HOUSE = 88
+export const HOUSE = 88
 const LINE_FROM = 88
 const LINE_TO = 392
 
@@ -31,6 +32,19 @@ export const LINES = [
   { y: 112, sag: 14 },
   { y: 176, sag: 16 },
 ] as const
+
+/** The laundry on each line before the hunt is over. */
+export const LAUNDRY: Laundry[][] = [
+  [
+    [110, PAPER, 34, 32],
+    [196, '#ffb84a', 26, 28],
+    [232, '#7ad0c0', 26, 28],
+  ],
+  [
+    [150, '#c89aff', 30, 30],
+    [286, '#ff9aaa', 44, 26],
+  ],
+]
 
 /** The height of a washing line at this place. */
 export function lineAt({ y, sag }: { y: number; sag: number }, x: number) {
@@ -185,30 +199,7 @@ export function drawYard(paint: Paint, emptyLines = false, spread = 1) {
   drawRoofs(paint, spread)
   drawHouse(paint, 0, '#d88a5a', false)
   drawHouse(paint, 480 * spread - HOUSE, '#d8b05a', true)
-  const [upper, lower] = LINES
-  drawLine(
-    paint,
-    upper,
-    emptyLines
-      ? []
-      : [
-          [110, PAPER, 34, 32],
-          [196, '#ffb84a', 26, 28],
-          [232, '#7ad0c0', 26, 28],
-        ],
-    spread,
-  )
-  drawLine(
-    paint,
-    lower,
-    emptyLines
-      ? []
-      : [
-          [150, '#c89aff', 30, 30],
-          [286, '#ff9aaa', 44, 26],
-        ],
-    spread,
-  )
+  LINES.forEach((line, index) => drawLine(paint, line, emptyLines ? [] : LAUNDRY[index], spread))
   drawGarden(paint, spread)
   drawWashingMachine(paint)
 }

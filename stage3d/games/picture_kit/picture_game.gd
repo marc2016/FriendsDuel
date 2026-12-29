@@ -112,27 +112,9 @@ static func write(
 			label = next
 		else:
 			next.free()
-	if lines > 1:
-		label.text = _broken_at_hyphens(label)
 	label.position = Vector3(at.x, at.y, z)
 	parent.add_child(label)
 	return label
-
-
-# In the browser Godot has no rules of languages: it would break "Guggenheim-Museum" at any letter.
-static func _broken_at_hyphens(label: Words) -> String:
-	var wide := func(part: String) -> bool:
-		return label.font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size).x > label.width
-	var words := label.text.split(" ")
-	for i in words.size():
-		var hyphen := words[i].rfind("-")
-		if not wide.call(words[i]):
-			continue
-		while hyphen > 0 and wide.call(words[i].left(hyphen + 1)):
-			hyphen = words[i].rfind("-", hyphen - 1)
-		if hyphen > 0 and hyphen < words[i].length() - 1:
-			words[i] = words[i].insert(hyphen + 1, "\n")
-	return " ".join(words)
 
 
 ## A plate that lies on the wall, or on what is `z` in front of it.

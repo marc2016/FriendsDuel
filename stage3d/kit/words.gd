@@ -12,6 +12,8 @@ var room := Vector2(1.0, 1.0)
 ## The height of the letters, when there is room enough.
 var most := 0.5
 var lines := 1
+# Before it was broken into lines.
+var _said := ""
 
 
 static func font_of_the_show() -> FontVariation:
@@ -45,8 +47,9 @@ static func make(size: Vector2, height: float, colour := Look.WHITE, most_lines 
 
 func say(words: String) -> void:
 	var sayable := _sayable(words)
-	if sayable == text:
+	if sayable == _said:
 		return
+	_said = sayable
 	text = sayable
 	var height := most
 	while height > most * 0.2 and not _fits(height):
@@ -54,6 +57,8 @@ func say(words: String) -> void:
 	pixel_size = height / GLYPH_PIXELS
 	autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if lines > 1 else TextServer.AUTOWRAP_OFF
 	width = room.x / pixel_size
+	if lines > 1:
+		text = _broken_at_hyphens(width)
 	# A label starts at its origin when it is not centred; here the place is always centred.
 	match horizontal_alignment:
 		HORIZONTAL_ALIGNMENT_LEFT:
@@ -65,20 +70,36 @@ func say(words: String) -> void:
 func _fits(height: float) -> bool:
 	var pixel := height / GLYPH_PIXELS
 	if lines == 1:
-		var line := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, GLYPH_PIXELS)
-		return line.x * pixel <= room.x
+		return _wide(text) * pixel <= room.x
 	var wide := room.x / pixel
 	var longest := 0.0
 	for word in text.replace("-", "- ").split(" "):
-		var size := font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, GLYPH_PIXELS)
-		longest = maxf(longest, size.x)
+		longest = maxf(longest, _wide(word))
 	if longest > wide:
 		return false
 	var block := font.get_multiline_string_size(
-		text, HORIZONTAL_ALIGNMENT_LEFT, wide, GLYPH_PIXELS
+		_broken_at_hyphens(wide), HORIZONTAL_ALIGNMENT_LEFT, wide, GLYPH_PIXELS
 	)
 	var used := roundi(block.y / font.get_height(GLYPH_PIXELS))
 	return used <= lines and block.y * pixel <= room.y * LINE_HEIGHT
+
+
+# In the browser Godot has no rules of languages: it would break "Guggenheim-Museum" at any letter.
+func _broken_at_hyphens(line: float) -> String:
+	var words := text.split(" ")
+	for i in words.size():
+		if _wide(words[i]) <= line:
+			continue
+		var hyphen := words[i].rfind("-")
+		while hyphen > 0 and _wide(words[i].left(hyphen + 1)) > line:
+			hyphen = words[i].rfind("-", hyphen - 1)
+		if hyphen > 0 and hyphen < words[i].length() - 1:
+			words[i] = words[i].insert(hyphen + 1, "\n")
+	return " ".join(words)
+
+
+func _wide(part: String) -> float:
+	return font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, GLYPH_PIXELS).x
 
 
 # Signs that the fonts lack, such as emoji in a nickname, would show as boxes.

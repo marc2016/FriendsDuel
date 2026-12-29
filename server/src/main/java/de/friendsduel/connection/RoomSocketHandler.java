@@ -16,6 +16,7 @@ import de.friendsduel.protocol.BlockAccount;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.CancelVote;
 import de.friendsduel.protocol.CastVotes;
+import de.friendsduel.protocol.ChangeGame;
 import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
@@ -36,6 +37,7 @@ import de.friendsduel.protocol.NoticeFromSiteAdmin;
 import de.friendsduel.protocol.OpenContentEntry;
 import de.friendsduel.protocol.OpenQuickGame;
 import de.friendsduel.protocol.OpenRoom;
+import de.friendsduel.protocol.OpenRoomWithoutPlaying;
 import de.friendsduel.protocol.PauseMatch;
 import de.friendsduel.protocol.PauseRoom;
 import de.friendsduel.protocol.RateGame;
@@ -105,6 +107,8 @@ import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.StartPlaying;
+import de.friendsduel.protocol.StopPlaying;
 import de.friendsduel.protocol.SwitchContentEntry;
 import de.friendsduel.protocol.SwitchGame;
 import de.friendsduel.protocol.SwitchMaintenance;
@@ -116,6 +120,7 @@ import de.friendsduel.protocol.UseAiProvider;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.protocol.Wave;
 import de.friendsduel.room.Avatar;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.BotTurn;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
@@ -395,6 +400,19 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case ShowGameCatalog showGameCatalog ->
           participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
       case OpenQuickGame openQuickGame -> openQuickGame(session, openQuickGame);
+      case ChangeGame changeGame -> {
+        RoundType<?, ?> game = requireOnOffer(session, changeGame.game());
+        changeRoomOf(session, (room, requester) -> withGameChanged(room, requester, game));
+      }
+      case OpenRoomWithoutPlaying opening -> openRoomWithoutPlaying(session, opening.game());
+      case StopPlaying stopPlaying ->
+          inTurnOf(participants.seatOf(session).roomCode(), () -> stopPlaying(session));
+      case StartPlaying startPlaying -> {
+        Optional<Account> account = accountSessions.signedInAccount(session);
+        inTurnOf(
+            participants.seatOf(session).roomCode(),
+            () -> startPlaying(session, startPlaying, account));
+      }
       case FindRoom findRoom -> {
         Room found = roomWithCodeTriedBy(session, findRoom.code());
         participants.reply(session, new RoomFound(found.code(), found.look()));
@@ -411,6 +429,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
         Optional<String> roomCode = participants.seatHeldWith(sessionKey).map(Seat::roomCode);
         if (roomCode.isEmpty()) {
           tellWhyThereIsNoSeat(session, sessionKey);
+        } else if (returnToSeat.isForAnotherRoomThan(roomCode.get())) {
+          throw new RejectionException("Dein Platz ist in einem anderen Raum.");
         } else if (!rooms.contains(roomCode.get())) {
           // The saved room could not be read at the restart; the browser keeps its key meanwhile.
           throw new RejectionException("Dieser Raum ist gerade nicht verfügbar.");
@@ -971,6 +991,49 @@ class RoomSocketHandler extends TextWebSocketHandler {
         });
   }
 
+  private void openRoomWithoutPlaying(WebSocketSession session, @Nullable String game) {
+    participants.requireInNoRoom(session);
+    requireNoMaintenance();
+    Optional<RoundType<?, ?>> chosen =
+        Optional.ofNullable(game).map(id -> requireOnOffer(session, id));
+    requireOneMoreRoomFor(session);
+    Room opened =
+        rooms.openForDirector(
+            showAdvance,
+            room ->
+                chosen.map(each -> withGameAndBots(room, directorOf(room), each, 0)).orElse(room));
+    inTurnOf(opened.code(), () -> takeSeat(session, opened, directorOf(opened)));
+  }
+
+  private static Nickname directorOf(Room opened) {
+    return opened.directors().getFirst().nickname();
+  }
+
+  private void stopPlaying(WebSocketSession session) {
+    Seat seat = participants.seatOf(session);
+    Nickname director = rooms.find(seat.roomCode()).freeDirectorName();
+    Room room =
+        rooms.change(
+            seat.roomCode(), found -> found.withPlayingStoppedBy(seat.nickname(), director));
+    participants.renameSeat(seat, director);
+    participants.showToEveryoneIn(room);
+  }
+
+  private void startPlaying(
+      WebSocketSession session, StartPlaying request, Optional<Account> account) {
+    Seat seat = participants.seatOf(session);
+    var nickname = new Nickname(request.nickname());
+    Room room =
+        rooms.change(
+            seat.roomCode(),
+            found ->
+                found.withPlayingStartedBy(
+                    seat.nickname(), nickname, request.team(), request.avatar(), idOf(account)));
+    participants.renameSeat(seat, nickname);
+    participants.showToEveryoneIn(room);
+    account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, request.avatar()));
+  }
+
   // A game switched off since the visitor saw the library: they get the current one.
   private RoundType<?, ?> requireOnOffer(WebSocketSession session, String game) {
     return roundTypes.available().stream()
@@ -998,6 +1061,28 @@ class RoomSocketHandler extends TextWebSocketHandler {
       prepared = prepared.withBotAddedBy(admin, null, roundTypes.botLevelFor(game));
     }
     return prepared;
+  }
+
+  // In the lobby friends may still come; a game that starts at once has to suit who is there.
+  private Room withGameChanged(Room room, Nickname admin, RoundType<?, ?> game) {
+    boolean aloneWithBots = room.match() != null && room.hasOnePersonAmongBots();
+    if (aloneWithBots
+        && roundTypes.soloPlayOf(game) == SoloPlay.IMPOSSIBLE
+        && !(game.thinkingBotsCanPlay() && room.hasThinkingBots())) {
+      throw new RejectionException("Bots können dieses Spiel noch nicht spielen.");
+    }
+    BotLevel fitting = roundTypes.botLevelFor(game);
+    Room prepared =
+        aloneWithBots && fitting.thinks() && !room.hasThinkingBots()
+            ? room.withBotsAtLevel(fitting)
+            : room;
+    return prepared.withGameChangedBy(
+        admin,
+        game.id(),
+        aloneWithBots ? roundTypes.settingsAgainstBotsOf(game) : roundTypes.defaultSettingsOf(game),
+        clock.instant(),
+        ThreadLocalRandom.current().nextLong(),
+        roundTypes);
   }
 
   // Alone against bots there is nobody to greet or to wait for, and the library has explained the
@@ -1468,15 +1553,13 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // The seat is looked up within the turn of its room: it may have moved to a newer connection.
   private void leaveRoom(WebSocketSession session) {
     Seat seat = participants.seatOf(session);
-    Room room =
+    RoomChange change =
         changeKeepingTime(
-                seat.roomCode(),
-                found -> RoomChange.withoutEffects(found.leftBy(seat.nickname(), clock.instant())))
-            .room();
+            seat.roomCode(), found -> found.leftBy(seat.nickname(), clock.instant(), roundTypes));
     participants.surrenderSeatAndSessionKeyOf(session);
-    scheduleDeletionIfAbandoned(room);
+    scheduleDeletionIfAbandoned(change.room());
     participants.reply(session, new RoomLeft());
-    participants.showToEveryoneIn(room);
+    showAndTell(change);
   }
 
   private void removePlayer(WebSocketSession session, String nickname) {

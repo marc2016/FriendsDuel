@@ -76,6 +76,7 @@ class RoomProjectionTest {
             null,
             null,
             null,
+            null,
             null);
 
     RoomView view = RoomProjection.viewFor(room, ben.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
@@ -118,6 +119,7 @@ class RoomProjectionTest {
             null,
             null,
             12,
+            null,
             null,
             null,
             null,
@@ -269,6 +271,7 @@ class RoomProjectionTest {
             null,
             null,
             null,
+            null,
             null);
     var roundStarted = new MatchEffect.RoundStarted(2, 3);
 
@@ -291,6 +294,7 @@ class RoomProjectionTest {
             null,
             null,
             12,
+            null,
             null,
             null,
             null,
@@ -328,6 +332,7 @@ class RoomProjectionTest {
             null,
             null,
             null,
+            null,
             null);
     var corrected = new MatchEffect.ScoreCorrected(Team.BLUE, -20);
 
@@ -351,6 +356,7 @@ class RoomProjectionTest {
             null,
             null,
             12,
+            null,
             null,
             null,
             null,

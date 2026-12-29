@@ -62,7 +62,7 @@ class EveningPlanTest {
     Room saved =
         new Room(
             "ABCDE", List.of(), null, null, List.of(), null, null, null, 12, null, null, null, null,
-            null, null, null, null);
+            null, null, null, null, null);
 
     assertThat(saved.order()).isEqualTo(EveningOrder.FIXED);
     assertThat(saved.preview()).isEqualTo(EveningPreview.SHOWN);

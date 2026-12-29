@@ -53,7 +53,7 @@ class UsageTest {
     String code = rooms.open(ANNA, Team.RED, null).code();
     rooms.change(code, room -> room.withBotAddedBy(ANNA, Team.BLUE, BotLevel.EASY));
     rooms.change(code, room -> room.joinedBy(BEN, Team.BLUE));
-    rooms.change(code, room -> room.leftBy(BEN, time.instant()));
+    rooms.change(code, room -> room.leftBy(BEN, time.instant(), BuzzForPointsRound::start).room());
 
     verify(store).addRoom(any(), eq(time.instant()), eq(1));
     verify(store).notePlayers(any(), eq(2));
@@ -81,6 +81,32 @@ class UsageTest {
 
     verify(store).endGame(playing.match().evening(), 0, GameEnd.SKIPPED);
     verify(store, never()).endGame(any(), anyInt(), eq(GameEnd.ABANDONED));
+  }
+
+  @Test
+  void aGameLeftForAnotherIsSkippedAndTheNewOneCountsOnceItStarts() {
+    Room playing = rooms.change(openRoomWithAGame(), UsageTest::inItsRound);
+
+    Room changed =
+        rooms.change(
+            playing.code(),
+            room ->
+                room.withGameChangedBy(
+                    ANNA,
+                    "turnForPoints",
+                    Map.of("points", 10),
+                    time.instant(),
+                    8,
+                    BuzzForPointsRound::start));
+
+    verify(store).endGame(playing.match().evening(), 0, GameEnd.SKIPPED);
+    verify(store, never()).endGame(eq(changed.match().evening()), anyInt(), any());
+
+    rooms.change(
+        playing.code(),
+        room -> room.withNextRoundStartedBy(ANNA, time.instant(), BuzzForPointsRound::start));
+
+    verify(store).addGame(changed.match().evening(), 0, "turnForPoints", time.instant());
   }
 
   @Test

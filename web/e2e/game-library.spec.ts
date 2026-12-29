@@ -51,8 +51,43 @@ test('a visitor is in a game with bots at once and comes back to the game afterw
 
   await pressInMenu(anna, 'Runde überspringen')
   await anna.getByRole('button', { name: 'Zurück in die Lobby' }).click()
-  await pressInMenu(anna, 'Raum verlassen')
+  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
   await expect(anna.getByRole('heading', { name: 'Schätzduell' })).toBeVisible()
+})
+
+test('the admin changes the game in the lobby, during a game and after it', async ({ browser }) => {
+  test.slow()
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const changeTo = async (name: RegExp) => {
+    await pressInMenu(anna, 'Spiel wechseln')
+    await anna.getByRole('dialog', { name: 'Spiel wechseln' }).getByRole('button', { name }).click()
+    await expect(anna.getByRole('dialog')).toHaveCount(0)
+  }
+
+  await anna.goto('/spiele/estimationDuel')
+  await anna.getByRole('button', { name: 'Schnelles Spiel eröffnen' }).click()
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await changeTo(/Tipp-Rennen/)
+  await expect(playlistOf(ben)).toContainText('Tipp-Rennen')
+  await expect(ben.getByRole('button', { name: 'Spiel wechseln' })).toHaveCount(0)
+  await changeTo(/Schätzduell/)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(ben.getByText(/^Frage 1 von 5/)).toBeVisible()
+
+  await changeTo(/Mehrheit/)
+  await expect(ben.getByText(/Mehrheit/).first()).toBeVisible()
+  await ben.getByRole('button', { name: 'Annehmen' }).click()
+  await anna.getByRole('button', { name: 'Annehmen' }).click()
+  await pressInMenu(anna, 'Runde überspringen')
+
+  await expect(anna.getByRole('button', { name: 'Zurück in die Lobby' })).toBeVisible()
+  await changeTo(/Schätzduell/)
+  await expect(ben.getByRole('button', { name: 'Annehmen' })).toBeVisible()
 })
 
 test('a visitor finds games by level and name, also after a look at one of them', async ({

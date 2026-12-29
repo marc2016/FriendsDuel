@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
+import { ChangeGame } from '@/components/ChangeGame'
 import { FooterBar } from '@/components/FooterBar'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
+import { LeaveRoomButton } from '@/components/LeaveRoom'
 import { MenuButton, PhoneMenu } from '@/components/PhoneMenu'
 import { MusicSwitch } from '@/components/MusicSwitch'
 import { ReportFlag, ReportMenuButton } from '@/components/ReportProblem'
@@ -25,7 +27,6 @@ import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 type LobbyPageProps = {
   room: RoomView
   onChangeTeam: (team: Team) => void
-  onLeave: () => void
   onStartMatch: () => void
   settingsControls: SettingsControls
   accountField?: ReactNode
@@ -45,7 +46,6 @@ const MOST_IN_ONE_ROW = 6
 export function LobbyPage({
   room,
   onChangeTeam,
-  onLeave,
   onStartMatch,
   settingsControls,
   accountField,
@@ -57,9 +57,12 @@ export function LobbyPage({
   const largestTeam = Math.max(...room.teams.map((team) => team.players.length))
 
   const start = viewerIsAdmin && (
-    <Button className="max-md:h-12 max-md:flex-1" onClick={onStartMatch}>
-      {room.choice.chooser === 'PLAYERS' ? 'Abstimmung starten' : 'Abend starten'}
-    </Button>
+    <>
+      <Button className="max-md:h-12 max-md:flex-1" onClick={onStartMatch}>
+        {room.choice.chooser === 'PLAYERS' ? 'Abstimmung starten' : 'Abend starten'}
+      </Button>
+      <ChangeGame room={room} className="max-md:h-12 max-md:flex-1" />
+    </>
   )
   const others = (
     <>
@@ -73,7 +76,6 @@ export function LobbyPage({
             Zu {team.name} wechseln
           </MenuButton>
         ))}
-      <MenuButton onClick={onLeave}>Raum verlassen</MenuButton>
     </>
   )
   const size = wide || largestTeam <= MOST_IN_ONE_ROW ? 'desk' : 'hero'
@@ -90,7 +92,7 @@ export function LobbyPage({
     <Stage backdrop={<StudioBackdrop room={room} calm />}>
       <main
         data-testid="own-studio"
-        className="own-studio own-lobby mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
+        className="own-studio own-lobby mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 pt-3 pb-1 md:max-w-7xl md:px-8 md:py-4"
       >
         <ProgrammeWall
           room={room}
@@ -130,6 +132,8 @@ export function LobbyPage({
             <p className="text-center">
               <span className="bg-ink px-2 py-0.5">{lobbyLine(room)}</span>
             </p>
+            {/* In sight, not in the menu: someone in the wrong room looks for it here (issue 462). */}
+            <LeaveRoomButton size="sm" className="-mt-1 self-center" />
           </>
         )}
       </main>
@@ -139,6 +143,7 @@ export function LobbyPage({
             <>
               {start}
               {others}
+              <LeaveRoomButton />
             </>
           ) : (
             start

@@ -46,7 +46,8 @@ public record Room(
     GameChoice choice,
     @Nullable GameVote vote,
     RatingSettings ratings,
-    @Nullable GameRating rating) {
+    @Nullable GameRating rating,
+    List<Director> directors) {
 
   private static final int MIN_PLAYERS = 2;
   public static final int MAX_PLAYERS = 12;
@@ -111,6 +112,10 @@ public record Room(
     if (ratings == null) {
       ratings = RatingSettings.DEFAULT;
     }
+    // Rooms saved before the room admin could leave the playing to others have only players.
+    if (directors == null) {
+      directors = List.of();
+    }
     if (match != null) {
       match = match.withOrderIfMissing(playlist.size());
     }
@@ -126,9 +131,19 @@ public record Room(
 
   public static Room openedBy(
       String code, Nickname nickname, Team team, Avatar avatar, @Nullable UUID account) {
+    return opened(
+        code, List.of(new Player(nickname, team, true, true, avatar, account)), List.of());
+  }
+
+  /** A room whose room admin does not play: the players are all still to come. */
+  public static Room openedByDirector(String code) {
+    return opened(code, List.of(), List.of(new Director(new Nickname(Director.NAME), true, true)));
+  }
+
+  private static Room opened(String code, List<Player> players, List<Director> directors) {
     return new Room(
         code,
-        List.of(new Player(nickname, team, true, true, avatar, account)),
+        players,
         null,
         null,
         List.of(),
@@ -143,7 +158,8 @@ public record Room(
         GameChoice.DEFAULT,
         null,
         RatingSettings.DEFAULT,
-        null);
+        null,
+        directors);
   }
 
   Room withOpenedAndLastActiveAt(Instant moment) {
@@ -164,7 +180,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   Room withLastActivityAt(Instant moment) {
@@ -185,7 +202,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -200,7 +218,7 @@ public record Room(
     if (players.size() >= maxPlayers) {
       throw new RejectionException("Der Raum ist voll.");
     }
-    if (players.stream().anyMatch(player -> player.nickname().isSameAs(nickname))) {
+    if (isTaken(nickname)) {
       throw new RejectionException("Dieser Name ist schon vergeben.");
     }
     Room joined =
@@ -246,10 +264,81 @@ public record Room(
     for (int round = 1; ; round++) {
       for (String name : BOT_NAMES) {
         var candidate = new Nickname(round == 1 ? name : name + " " + round);
-        if (players.stream().noneMatch(player -> player.nickname().isSameAs(candidate))) {
+        if (!isTaken(candidate)) {
           return candidate;
         }
       }
+    }
+  }
+
+  private boolean isTaken(Nickname nickname) {
+    return Stream.concat(
+            players.stream().map(Player::nickname), directors.stream().map(Director::nickname))
+        .anyMatch(taken -> taken.isSameAs(nickname));
+  }
+
+  // ---- The room admin who runs the evening without playing.
+
+  /** What the next one who stops playing is called. */
+  public Nickname freeDirectorName() {
+    return IntStream.iterate(1, number -> number + 1)
+        .mapToObj(
+            number -> new Nickname(number == 1 ? Director.NAME : Director.NAME + " " + number))
+        .filter(name -> !isTaken(name))
+        .findFirst()
+        .orElseThrow();
+  }
+
+  /**
+   * The room admin gives up place and team and only runs the evening from now on. The own nickname
+   * is free again, for joining with the phone.
+   */
+  public Room withPlayingStoppedBy(Nickname requester, Nickname directorName) {
+    requireAdmin(requester);
+    requireLobbyToChangeWhoPlays();
+    if (!isPlaying(requester)) {
+      throw new RejectionException("Du spielst schon nicht mit.");
+    }
+    return withPeople(
+        players.stream().filter(player -> !player.nickname().equals(requester)).toList(),
+        Stream.concat(directors.stream(), Stream.of(new Director(directorName, true, true)))
+            .toList());
+  }
+
+  /** A director takes a place as a player and stays room admin, if they are. */
+  public Room withPlayingStartedBy(
+      Nickname requester,
+      Nickname nickname,
+      Team team,
+      @Nullable Avatar avatar,
+      @Nullable UUID account) {
+    requireLobbyToChangeWhoPlays();
+    Director director =
+        directors.stream()
+            .filter(each -> each.nickname().equals(requester))
+            .findFirst()
+            .orElseThrow(() -> new RejectionException("Du spielst schon mit."));
+    if (account != null && seatOf(account).isPresent()) {
+      throw new RejectionException("Du spielst schon auf einem anderen Gerät mit.");
+    }
+    // Joining takes over the role of a room admin who is gone.
+    return withPeople(players, directors.stream().filter(each -> !each.equals(director)).toList())
+        .joinedBy(nickname, team, avatar, account);
+  }
+
+  private void requireLobbyToChangeWhoPlays() {
+    if (phase() != RoomPhase.LOBBY) {
+      throw new RejectionException("Ob du mitspielst, lässt sich nur in der Lobby ändern.");
+    }
+  }
+
+  private boolean isPlaying(Nickname nickname) {
+    return players.stream().anyMatch(player -> player.nickname().equals(nickname));
+  }
+
+  private void requirePlaying(Nickname nickname) {
+    if (!isPlaying(nickname)) {
+      throw new RejectionException("Du spielst nicht mit.");
     }
   }
 
@@ -289,7 +378,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   public Room withLookSetBy(Nickname requester, RoomLook changedLook) {
@@ -311,7 +401,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -338,7 +429,7 @@ public record Room(
 
   public Room withPlayerAway(Nickname nickname, Instant now) {
     Room withPlayerAway =
-        withPlayerChanged(nickname, player -> player.withConnected(false))
+        withConnected(nickname, false)
             .withPauseIfATeamIsMissing(now)
             .withAbandonmentNoted(now)
             .withVoteClosedIfEveryoneIsDone(now)
@@ -350,19 +441,21 @@ public record Room(
 
   public Room withPlayerBack(Nickname nickname) {
     Room withPlayerBack =
-        withPlayerChanged(nickname, player -> player.withConnected(true))
-            .withLatePlayerInTheRound(nickname)
-            .withTeamsBackNoted();
+        withConnected(nickname, true).withLatePlayerInTheRound(nickname).withTeamsBackNoted();
     if (!hasAdmin()) {
-      return withPlayerBack.withPlayerChanged(nickname, player -> player.withAdmin(true));
+      return withPlayerBack.withAdminRoleFor(nickname);
     }
     return isAdmin(nickname) ? withPlayerBack.withAdminHandoverAt(null) : withPlayerBack;
   }
 
+  // A director who comes back has no team and stays out of the round.
   private Room withLatePlayerInTheRound(Nickname nickname) {
-    return phase() == RoomPhase.ROUND
-        ? withMatch(match.withLatePlayerInTheRound(nickname, teamOf(nickname).orElseThrow()))
-        : this;
+    if (phase() != RoomPhase.ROUND) {
+      return this;
+    }
+    return teamOf(nickname)
+        .map(team -> withMatch(match.withLatePlayerInTheRound(nickname, team)))
+        .orElse(this);
   }
 
   public Room withSeatTakenOverBy(Nickname nickname, Avatar avatar) {
@@ -402,9 +495,7 @@ public record Room(
     if (isBot(successor)) {
       throw new RejectionException("Ein Bot kann nicht Raum-Admin werden.");
     }
-    return withoutAdmin()
-        .withAdminHandoverAt(null)
-        .withPlayerChanged(successor, player -> player.withAdmin(true));
+    return withoutAdmin().withAdminHandoverAt(null).withAdminRoleFor(successor);
   }
 
   public RoomChange withPlayerRemovedBy(
@@ -419,10 +510,20 @@ public record Room(
   /** Removes any player, also the room admin or the last one connected, for the site admin. */
   public RoomChange withPlayerRemovedBySiteAdmin(
       Nickname removed, Instant now, RoundStarter roundStarter) {
-    if (!isInTheRoom(removed)) {
+    if (!isInTheRoom(removed) && !isDirector(removed)) {
       throw new RejectionException("Diesen Spieler gibt es in diesem Raum nicht.");
     }
-    RoomChange change = withPlayerTakenOut(removed, now, roundStarter);
+    return withPlayerGone(removed, now, roundStarter);
+  }
+
+  /** Whoever leaves gives up the seat, in every phase; the evening goes on without them. */
+  public RoomChange leftBy(Nickname nickname, Instant now, RoundStarter roundStarter) {
+    return withPlayerGone(nickname, now, roundStarter);
+  }
+
+  // Unlike a player removed by the room admin, this one may be the last one connected.
+  private RoomChange withPlayerGone(Nickname gone, Instant now, RoundStarter roundStarter) {
+    RoomChange change = withPlayerTakenOut(gone, now, roundStarter);
     return new RoomChange(
         change.room().withAbandonmentNoted(now), change.effects(), change.light());
   }
@@ -460,13 +561,6 @@ public record Room(
     requireAdmin(requester);
   }
 
-  public Room leftBy(Nickname nickname, Instant now) {
-    if (match != null) {
-      throw new RejectionException("Während des Abends lässt sich der Raum nicht verlassen.");
-    }
-    return without(nickname).withAbandonmentNoted(now).withVoteClosedIfEveryoneIsDone(now);
-  }
-
   // Time limits and the absence of an admin who was away already keep the time left at the stop.
   // Whoever was connected until the stop counts as away from the restart on, so that the role
   // room admin does not pass on merely because the server was down; nobody is connected since
@@ -480,6 +574,11 @@ public record Room(
     for (Player player : players) {
       if (player.connected() && player.isHuman()) {
         restarted = restarted.withPlayerAway(player.nickname(), now);
+      }
+    }
+    for (Director director : directors) {
+      if (director.connected()) {
+        restarted = restarted.withPlayerAway(director.nickname(), now);
       }
     }
     return restarted.withNobodyConnectedSince(
@@ -531,7 +630,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   public Room withEveningPreviewSetBy(Nickname requester, EveningPreview changed) {
@@ -554,7 +654,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   /** The room as opened, with how the show goes on as the server sets it for new rooms. */
@@ -576,7 +677,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   /**
@@ -669,6 +771,53 @@ public record Room(
             : withLeadIfNeeded(started, now));
   }
 
+  // ---- A room without a playlist, in which the room admin changes from game to game.
+
+  /** Whether the room plays one game at a time, not an evening of several or voted ones. */
+  public boolean playsSingleGames() {
+    return playlist.size() <= 1 && vote == null && !choice.isByVote();
+  }
+
+  /**
+   * Puts the game in place of the current one. In the lobby it waits there for the start. During or
+   * after a game that one is over without a result, and the new one is announced at once.
+   */
+  public Room withGameChangedBy(
+      Nickname requester,
+      String roundType,
+      Map<String, Object> settings,
+      Instant now,
+      long seed,
+      RoundStarter roundStarter) {
+    requireAdmin(requester);
+    if (!playsSingleGames()) {
+      throw new RejectionException(
+          "Das Spiel lässt sich nur wechseln, wenn der Abend keine Playlist hat.");
+    }
+    // The same game once more keeps what the room admin has set for it.
+    boolean again = !playlist.isEmpty() && playlist.getFirst().roundType().equals(roundType);
+    Room changed = again ? this : withPlaylist(List.of(new PlaylistEntry(roundType, settings, 1)));
+    return match == null
+        ? changed
+        : changed
+            .withRating(ratings, null)
+            .withMatch(null)
+            .startedBy(requester, now, seed, roundStarter);
+  }
+
+  public boolean hasOnePersonAmongBots() {
+    return players.size() > 1 && players.stream().filter(Player::isHuman).count() == 1;
+  }
+
+  public boolean hasThinkingBots() {
+    return players.stream().anyMatch(player -> player.isBot() && player.bot().thinks());
+  }
+
+  public Room withBotsAtLevel(BotLevel level) {
+    return withPlayers(
+        players.stream().map(player -> player.isBot() ? player.withLevel(level) : player).toList());
+  }
+
   // ---- The vote of the players for the games, before the evening.
 
   public Room withGameChoiceSetBy(Nickname requester, GameChoice changed) {
@@ -692,7 +841,8 @@ public record Room(
         changed,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   /** Whether the room admin starting the evening first opens the vote for its games. */
@@ -715,6 +865,7 @@ public record Room(
 
   public Room withVotesBy(Nickname player, List<String> games, boolean done, Instant now) {
     requireVote();
+    requirePlaying(player);
     return withVote(vote.withBallot(player, games, done)).withVoteClosedIfEveryoneIsDone(now);
   }
 
@@ -760,8 +911,7 @@ public record Room(
   // With a team missing the evening waits for the room admin to start it.
   public RoomChange withVotedEveningStartedIfDue(
       Instant now, long seed, RoundStarter roundStarter, boolean withIntro) {
-    Optional<Nickname> admin =
-        players.stream().filter(Player::admin).map(Player::nickname).findFirst();
+    Optional<Nickname> admin = admin();
     boolean due = votedEveningStartsAt().filter(start -> !now.isBefore(start)).isPresent();
     return RoomChange.withoutEffects(
         due && admin.isPresent() && missingTeams().isEmpty()
@@ -821,7 +971,8 @@ public record Room(
         choice,
         changed,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   // ---- The rating of a game by its players, right after it.
@@ -916,7 +1067,8 @@ public record Room(
         choice,
         vote,
         changedSettings,
-        changedRating);
+        changedRating,
+        directors);
   }
 
   // ---- The lead before a round: the wheel spins, then the next game is revealed.
@@ -974,9 +1126,15 @@ public record Room(
   /**
    * Whether a participant may not see the game at this position yet: with surprises, everyone but
    * the room admin sees only the entries that have started, and the next one once the wheel stops.
+   * The screen of a director is there for all to see, so it knows more only in the lobby, to plan.
    */
   public boolean isHiddenFrom(int position, Optional<Nickname> viewer, Instant now) {
-    if (preview != EveningPreview.SURPRISE || viewer.filter(this::isAdmin).isPresent()) {
+    boolean maySee =
+        viewer
+            .filter(this::isAdmin)
+            .filter(admin -> match == null || !isDirector(admin))
+            .isPresent();
+    if (preview != EveningPreview.SURPRISE || maySee) {
       return false;
     }
     return !revealedPositions(now).contains(position);
@@ -1187,6 +1345,7 @@ public record Room(
   public Room withReadyDeclaredBy(Nickname player, Instant now, RoundStarter roundStarter) {
     requireRoundBreak();
     requireNotPaused();
+    requirePlaying(player);
     return withMatch(match.withReady(player))
         .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
   }
@@ -1620,14 +1779,16 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   private Room without(Nickname nickname) {
     boolean adminLeft = isAdmin(nickname);
     Room remaining =
-        withPlayers(
-            players.stream().filter(player -> !player.nickname().equals(nickname)).toList());
+        withPeople(
+            players.stream().filter(player -> !player.nickname().equals(nickname)).toList(),
+            directors.stream().filter(each -> !each.nickname().equals(nickname)).toList());
     if (phase() == RoomPhase.VOTE) {
       remaining = remaining.withVote(vote.withoutBallotOf(nickname));
     }
@@ -1637,31 +1798,59 @@ public record Room(
   }
 
   private Room withoutAdmin() {
-    return withPlayers(players.stream().map(player -> player.withAdmin(false)).toList());
+    return withPeople(
+        players.stream().map(player -> player.withAdmin(false)).toList(),
+        directors.stream().map(director -> director.withAdmin(false)).toList());
   }
 
+  // A director only if no player is there: the one who comes next then finds a room admin.
   private Room withAdminRoleForTheConnectedPlayerLongestInTheRoom() {
-    return players.stream()
-        .filter(Player::connected)
-        .filter(Player::isHuman)
+    return Stream.concat(
+            players.stream().filter(Room::isConnectedHuman).map(Player::nickname),
+            directors.stream().filter(Director::connected).map(Director::nickname))
         .findFirst()
-        .map(successor -> withPlayerChanged(successor.nickname(), player -> player.withAdmin(true)))
+        .map(this::withAdminRoleFor)
         .orElse(this);
   }
 
-  private Room withPlayerChanged(Nickname nickname, UnaryOperator<Player> change) {
-    return withPlayers(
+  private Room withAdminRoleFor(Nickname nickname) {
+    return withPersonChanged(
+        nickname, player -> player.withAdmin(true), director -> director.withAdmin(true));
+  }
+
+  private Room withConnected(Nickname nickname, boolean connected) {
+    return withPersonChanged(
+        nickname,
+        player -> player.withConnected(connected),
+        director -> director.withConnected(connected));
+  }
+
+  private Room withPersonChanged(
+      Nickname nickname, UnaryOperator<Player> change, UnaryOperator<Director> directorChange) {
+    return withPeople(
         players.stream()
             .map(player -> player.nickname().equals(nickname) ? change.apply(player) : player)
+            .toList(),
+        directors.stream()
+            .map(director ->
+                director.nickname().equals(nickname) ? directorChange.apply(director) : director)
             .toList());
   }
 
+  private Room withPlayerChanged(Nickname nickname, UnaryOperator<Player> change) {
+    return withPersonChanged(nickname, change, UnaryOperator.identity());
+  }
+
   private Room withPlayers(List<Player> changedPlayers) {
+    return withPeople(changedPlayers, directors);
+  }
+
+  private Room withPeople(List<Player> changedPlayers, List<Director> changedDirectors) {
     return new Room(
         code,
         changedPlayers,
         adminHandoverAt,
-        changedPlayers.stream().anyMatch(Room::isConnectedHuman) ? null : nobodyConnectedSince,
+        anyoneConnected(changedPlayers, changedDirectors) ? null : nobodyConnectedSince,
         playlist,
         match,
         openedAt,
@@ -1674,7 +1863,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        changedDirectors);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
@@ -1695,7 +1885,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
@@ -1712,7 +1903,7 @@ public record Room(
   }
 
   private Room withAbandonmentNoted(Instant now) {
-    return players.stream().anyMatch(Room::isConnectedHuman) || nobodyConnectedSince != null
+    return anyoneConnected(players, directors) || nobodyConnectedSince != null
         ? this
         : withNobodyConnectedSince(now);
   }
@@ -1735,7 +1926,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -1766,7 +1958,8 @@ public record Room(
         choice,
         vote,
         ratings,
-        rating);
+        rating,
+        directors);
   }
 
   public void requireAdmin(Nickname requester) {
@@ -1824,6 +2017,11 @@ public record Room(
             && levelOf(nickname)
                 .map(level -> level.thinks() ? thinkingBotsCanPlay : botsCanPlay)
                 .orElse(true);
+  }
+
+  private static boolean anyoneConnected(List<Player> players, List<Director> directors) {
+    return players.stream().anyMatch(Room::isConnectedHuman)
+        || directors.stream().anyMatch(Director::connected);
   }
 
   private static boolean isConnectedHuman(Player player) {
@@ -1885,16 +2083,28 @@ public record Room(
   }
 
   private boolean isConnected(Nickname nickname) {
-    return players.stream()
-        .anyMatch(player -> player.nickname().equals(nickname) && player.connected());
+    return Stream.concat(
+            players.stream().filter(Player::connected).map(Player::nickname),
+            directors.stream().filter(Director::connected).map(Director::nickname))
+        .anyMatch(nickname::equals);
+  }
+
+  private boolean isDirector(Nickname nickname) {
+    return directors.stream().anyMatch(director -> director.nickname().equals(nickname));
+  }
+
+  private Optional<Nickname> admin() {
+    return Stream.concat(
+            players.stream().filter(Player::admin).map(Player::nickname),
+            directors.stream().filter(Director::admin).map(Director::nickname))
+        .findFirst();
   }
 
   private boolean hasAdmin() {
-    return players.stream().anyMatch(Player::admin);
+    return admin().isPresent();
   }
 
   private boolean isAdmin(Nickname nickname) {
-    return players.stream()
-        .anyMatch(player -> player.nickname().equals(nickname) && player.admin());
+    return admin().filter(nickname::equals).isPresent();
   }
 }

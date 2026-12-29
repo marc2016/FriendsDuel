@@ -60,6 +60,7 @@ export function ignoredSettingsControls(): SettingsControls {
     onMovePlayer: vi.fn(),
     onHandOverAdmin: vi.fn(),
     onCorrectScore: vi.fn(),
+    playing: { onStopPlaying: vi.fn(), onStartPlaying: vi.fn() },
     aiKeys: {
       checking: false,
       onShow: vi.fn(),

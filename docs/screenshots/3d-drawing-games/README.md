@@ -2,7 +2,7 @@
 
 | Zeichnen & Raten | Stille Post |
 | --- | --- |
-| ![Drawing](television-drawing.png) | ![Picture whispers](television-picture-whispers.png) |
+| ![Drawing](television-drawing.png) | ![Picture whispers](television-whispers.png) |
 
 | Kartengolf | Insel-Duell |
 | --- | --- |

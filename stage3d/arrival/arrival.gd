@@ -52,7 +52,7 @@ func show_state(state: Dictionary) -> void:
 	var arrivals: Array = props.get("arrivals", [])
 	if arrivals != _arrivals:
 		for index: int in _guests:
-			_guests[index].queue_free()
+			_guests[index].free()
 		_guests.clear()
 		_arrivals = arrivals
 

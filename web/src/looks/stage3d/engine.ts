@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { ShowMoment } from '@/connection/showMoments'
+import { rememberQuality, rememberedQuality } from '@/looks/stage3d/quality'
 import type { StageState } from '@/looks/stage3d/stageState'
 
 /**
@@ -18,6 +19,7 @@ type EngineSettings = {
   args: string[]
   canvasResizePolicy: number
   focusCanvas: boolean
+  onProgress: (loaded: number, total: number) => void
   onExit: () => void
 }
 type GodotEngine = { startGame(settings: EngineSettings): Promise<void> }
@@ -42,6 +44,8 @@ export type Stage3d = {
   scenes: string[]
   /** The round types that Godot draws on the wall. */
   games: string[]
+  /** While it loads, how much is there, from 0 to 1. */
+  loaded?: number
 }
 
 type Message =
@@ -104,10 +108,18 @@ function hear(type: string, data: unknown) {
   if (type === 'ready') {
     if (stage.status === 'loading')
       change({ status: 'ready', ...(data as Omit<Stage3d, 'status'>) })
+  } else if (type === 'quality') {
+    rememberQuality((data as { level: number }).level)
   } else if (type === 'gaveUp') {
     fail(data)
   }
   handlers.get(type)?.forEach((handler) => handler(data as never))
+}
+
+// In steps, so that the page is not drawn anew for every packet.
+function onProgress(part: number) {
+  const loaded = Math.min(1, Math.floor(part * 20) / 20)
+  if (stage.status === 'loading' && stage.loaded !== loaded) change({ ...stage, loaded })
 }
 
 /** Loads the engine once; the state tells when it runs or that it cannot. */
@@ -141,7 +153,10 @@ export function startStage3d() {
       engine.startGame({
         canvas: surface,
         executable: `${FOLDER}stage3d`,
-        args: ['--audio-driver', 'Dummy'],
+        args: ['--audio-driver', 'Dummy', '--', `quality=${rememberedQuality()}`],
+        onProgress: (loaded, total) => {
+          if (total > 0) onProgress(loaded / total)
+        },
         // The page sizes the canvas, see `sizeStage3d`.
         canvasResizePolicy: 0,
         focusCanvas: false,

@@ -22,6 +22,7 @@ export function layoutOf(stage: Element, canvas: DOMRect): StageLayout {
     wall: placeOf('wall'),
     teams: { RED: placeOf('RED'), BLUE: placeOf('BLUE') },
     host: placeOf('host'),
+    trophy: placeOf('trophy'),
   }
 }
 

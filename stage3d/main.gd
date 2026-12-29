@@ -38,6 +38,8 @@ func _on_state(state: Dictionary) -> void:
 		_quality.scene_changed()
 	if _set:
 		_set.show_state(state)
+		# What the scene has just built follows the level, too.
+		_quality.apply()
 		var camera := _set.camera()
 		if camera and not camera.current:
 			camera.make_current()

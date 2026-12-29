@@ -44,7 +44,6 @@ func level() -> int:
 ## To be called when another scene appears: loading it is slow on every device.
 func scene_changed() -> void:
 	_judge.settle()
-	apply()
 
 
 func _process(_delta: float) -> void:

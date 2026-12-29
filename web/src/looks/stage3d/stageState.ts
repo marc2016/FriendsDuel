@@ -22,6 +22,8 @@ export type StageLayout = {
   wall?: Place
   teams: Partial<Record<Team, Place>>
   host?: Place
+  /** The stage of the trophy between the teams after a tie. */
+  trophy?: Place
 }
 
 /** All that Godot knows of the show, see stage3d/stage_set.gd. */

@@ -5,6 +5,7 @@ import { pixelFigure, type DrawnLayer } from '@/avatar/pixel/pixelFigure'
 import { announcedIn } from '@/components/AnnouncementCard'
 import type { RoomView, Team } from '@/generated/messages'
 import { useLook } from '@/looks/lookContext'
+import { FinaleBackdrop } from '@/looks/stage3d/FinaleBackdrop'
 import { Stage3dBackdrop } from '@/looks/stage3d/Stage3dBackdrop'
 import { useStage3dScene } from '@/looks/stage3d/stage3dContext'
 import { sceneOf } from '@/looks/stage3d/stageState'
@@ -95,7 +96,11 @@ export function StudioBackdrop({
 }) {
   const look = useLook()
   const scene = sceneOf(room, shot, standings)
-  if (useStage3dScene(scene)) {
+  const drawnByGodot = useStage3dScene(scene)
+  if (drawnByGodot && scene === 'finale') {
+    return <FinaleBackdrop room={room} serverClockOffset={serverClockOffset} />
+  }
+  if (drawnByGodot) {
     return (
       <Stage3dBackdrop
         scene={scene}

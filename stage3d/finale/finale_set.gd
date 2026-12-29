@@ -13,6 +13,7 @@ extends StageSet
 ## the wall: [small, large, small]).
 
 const WALL_DISTANCE := 12.0
+const LEAST_WALL := 0.36
 const STAGE_DISTANCE := 8.8
 const HOST_DISTANCE := 9.0
 const STEPS := [0.22, 0.44, 0.66]
@@ -135,6 +136,11 @@ func _arrange(layout: Dictionary, finale: bool) -> void:
 	var place := _in_the_studio(layout.get("wall"), WALL_DISTANCE)
 	if not place.has_area():
 		place = _in_the_studio([0.17, 0.02, 0.66, 0.5], WALL_DISTANCE)
+	# On small screens the teams leave the page little room for the result; here the wall can go on
+	# behind them.
+	var least := _in_the_studio([0, 0, 1, LEAST_WALL], WALL_DISTANCE).size.y
+	if finale and place.size.y < least:
+		place = Rect2(place.position.x, place.end.y - least, place.size.x, least)
 	_wall.position = Vector3(place.get_center().x, place.get_center().y, -WALL_DISTANCE)
 	_wall.build(place.size)
 	_wall.show_head({}, null)

@@ -25,8 +25,8 @@ func _init(team: Dictionary, space: Vector2, below: float, least_wide := 0.0) ->
 	for rows in range(1, clampi(team.players.size(), 1, 4) + 1):
 		_rows = rows
 		var size := minf(space.x / (wide() + 0.2), space.y / (below + tall()))
-		# A further row has to be worth it.
-		if size > best * 1.05:
+		# A further row has to be worth it, a third one more so: there the names cover faces.
+		if size > best * (1.05 if rows < 3 else 1.3):
 			best = size
 			fitting = minf(size, 1.6)
 			figures.clear()

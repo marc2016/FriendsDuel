@@ -22,6 +22,7 @@ var host := Figure.host()
 | `figure.dress(avatar, team)`         | Changes clothes and scarf of a figure that is already there                |
 | `figure.play(movement, blend := 0.25)` | Loops a movement, fading over in `blend` seconds                         |
 | `figure.play_once(movement)`         | One pass, then back to the movement before; sends `finished(movement)`     |
+| `figure.pace`                        | How many times faster than `WALK_SPEED` `walk` is, 1 by default; from 2 on the figure runs |
 | `figure.mood`                        | Face: `"idle"`, `"happy"`, `"shocked"`, `"sad"`                             |
 | `figure.hold(node)`                  | Puts a node (the trophy) between the hands; goes with `lift`. `hold(null)` frees it and returns it |
 
@@ -33,8 +34,8 @@ are played sitting; `stand` and `walk` get the figure up again.
 
 - 1 unit is 1 metre. The origin is on the floor between the feet and the figure looks towards **+Z**.
 - About 1.6 m tall without hair, 1.9 m with the tallest hat, at most 0.95 m wide with hanging arms.
-- `walk` stays on the spot. Move the node by `Figure.WALK_SPEED` metres per second so that the feet
-  do not slide.
+- `walk` stays on the spot. Move the node by `Figure.WALK_SPEED * figure.pace` metres per second so
+  that the feet do not slide.
 - `sit` is made for a seat **0.45 m** high (`Figure.SEAT_HEIGHT`). The origin is on the floor
   directly below the front edge of the seat, the figure sits behind it (towards -Z) and needs
   0.45 m of depth. For another seat height, move the node up or down by the difference.

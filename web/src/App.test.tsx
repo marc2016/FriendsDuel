@@ -2307,6 +2307,7 @@ describe('App', () => {
       await user.click(screen.getByRole('button', { name: 'Mit Konto anmelden' }))
       const signIn = { type: 'signInAsSuperAdmin', username: 'anna', password: 'geheim12' }
       expect(FakeWebSocket.latest.sent).toEqual([signIn])
+      act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
       act(() =>
         FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: 'anna', rooms: [] }),
       )
@@ -2316,7 +2317,7 @@ describe('App', () => {
       act(() => void vi.advanceTimersByTime(5_000))
       act(() => FakeWebSocket.latest.open())
 
-      expect(FakeWebSocket.latest.sent).toContainEqual(signIn)
+      expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'resumeSiteAdmin', key: 'adm1n' })
     } finally {
       vi.useRealTimers()
     }
@@ -2340,6 +2341,21 @@ describe('App', () => {
       'Dein Zugang zum Admin-Bereich ist beendet.',
     )
     expect(screen.queryByRole('region', { name: 'Raum K7PQM' })).not.toBeInTheDocument()
+  })
+
+  it('returns to the admin area with the key of an earlier visit and forgets the key once the access has ended', () => {
+    window.localStorage.setItem('friendsduel.siteAdminKey', 'adm1n')
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'resumeSiteAdmin', key: 'adm1n' })
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    expect(screen.getByRole('heading', { name: 'Räume' })).toBeInTheDocument()
+
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedOut' }))
+    expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
+    expect(window.localStorage.getItem('friendsduel.siteAdminKey')).toBeNull()
   })
 
   it('signs out of the admin area without a warning', async () => {
@@ -2680,6 +2696,7 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
     act(() =>
       FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
     )
@@ -2691,9 +2708,7 @@ describe('App', () => {
       act(() => FakeWebSocket.latest.open())
 
       expect(FakeWebSocket.latest).not.toBe(lostConnection)
-      expect(FakeWebSocket.latest.sent).toEqual([
-        { type: 'signInAsSiteAdmin', secret: 'Sesam öffne dich' },
-      ])
+      expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'resumeSiteAdmin', key: 'adm1n' })
       expect(screen.getByRole('region', { name: 'Raum K7PQM' })).toBeInTheDocument()
     } finally {
       vi.useRealTimers()
@@ -2706,6 +2721,7 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
     act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
     openArea('Einstellungen')
     act(() =>
@@ -2745,6 +2761,7 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedIn', key: 'adm1n' }))
     act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
     openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
@@ -2992,7 +3009,7 @@ describe('look of the screens', () => {
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'setRoomLook', look: 'animated' }])
   })
 
-  it('puts the screens of a room in Trickfilm in front of the sunny valley of Trickfilm', () => {
+  it('puts the screens of a room in Trickfilm in front of the backdrop of Trickfilm', () => {
     render(<App />)
 
     act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))

@@ -47,6 +47,22 @@ test('a player who registers stays signed in after closing and opening the brows
   await expect(reopened.getByRole('button', { name: 'Registrieren' })).toBeVisible()
 })
 
+test('a player stays signed in when the browser has emptied the local storage', async ({
+  browser,
+}) => {
+  const username = uniqueUsername()
+  const page = await phone(browser)
+  await register(page, username, 'geheim12')
+  await expect
+    .poll(async () => (await page.context().cookies()).map((cookie) => cookie.name))
+    .toContain('friendsduel.signInKey')
+
+  await page.evaluate(() => window.localStorage.clear())
+  await page.reload()
+
+  await expect(account(page)).toContainText(`Angemeldet als ${username}`)
+})
+
 test('a registered player signs in on another phone with the username in capitals', async ({
   browser,
 }) => {

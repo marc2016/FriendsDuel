@@ -269,6 +269,7 @@ describe('the state for Godot', () => {
       wall: [0.1, 0.1, 0.6, 0.4],
       teams: { RED: undefined, BLUE: undefined },
       host: undefined,
+      spots: {},
     })
   })
 })

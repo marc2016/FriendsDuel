@@ -52,9 +52,11 @@
   opacity: 0;
 }
 
-/* The cards of a chain have their buttons in the corner that Godot leaves free. */
+/* The cards of a chain have their buttons in the corner that Godot leaves free, above the unseen
+   drawing, which would take the click otherwise. */
 [data-stage3d-wall='field'] [data-stage-spot='field'] li button {
   position: absolute;
+  z-index: 1;
   right: 0.6rem;
   bottom: 0.6rem;
 }

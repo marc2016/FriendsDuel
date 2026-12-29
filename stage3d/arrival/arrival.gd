@@ -100,12 +100,16 @@ func _show_guests(moment: Dictionary) -> void:
 	if not ArrivalTimeline.guest_visible(t) or moment.index < 0:
 		return
 	var guest: Figure = _guests[moment.index]
-	var crouch := ArrivalTimeline.guest_crouch(t)
-	guest.position = Vector3(0, ArrivalStreet.PAVEMENT_Y + 0.045, ArrivalTimeline.guest_z(t))
+	# With reduced motion a figure keeps its pose, so the guest does not glide along the carpet: only
+	# the cut takes them from the car to the entrance.
+	var crouch := 0.0 if _still else ArrivalTimeline.guest_crouch(t)
+	var z := ArrivalTimeline.guest_z(ArrivalTimeline.still_time(t) if _still else t)
+	guest.position = Vector3(0, ArrivalStreet.PAVEMENT_Y + 0.045, z)
 	# A figure looks towards +z, the entrance lies at -z.
 	guest.rotation.y = PI
 	guest.scale = Vector3(1, 1.0 - 0.3 * crouch, 1)
-	var movement := "wave" if ArrivalTimeline.within(t, ArrivalTimeline.WAVE) else "walk"
+	var waves := ArrivalTimeline.within(ArrivalTimeline.still_time(t) if _still else t, ArrivalTimeline.WAVE)
+	var movement := "wave" if waves else "walk"
 	if guest.get_meta("movement", "") != movement:
 		guest.set_meta("movement", movement)
 		guest.pace = GUEST_PACE if movement == "walk" else 1.0

@@ -104,6 +104,12 @@ static func guest_z(t: float) -> float:
 	return lerpf(GUEST_AFTER_CUT_Z, GUEST_INSIDE_Z, progress(t, GO_IN))
 
 
+## The one moment of a shot at which the guest stands with reduced motion: waving, then at the
+## entrance.
+static func still_time(t: float) -> float:
+	return WAVE.x if t < GO_IN.x else GO_IN.x
+
+
 ## How deep the guest still bends in the car while stepping out, from 1 to 0.
 static func guest_crouch(t: float) -> float:
 	return 1.0 - ease_out(progress(t, STEP_OUT))

@@ -21,7 +21,7 @@ Im Look 3D-Show SHALL das System den Einzug der Gäste in 3D zeigen: Eine Limous
 
 - **GIVEN** ein Gerät bittet um weniger Bewegung
 - **WHEN** der Einzug läuft
-- **THEN** steht die Kamera in jeder Einstellung still und kein Blitz geht los
+- **THEN** stehen Kamera und Gast in jeder Einstellung still und kein Blitz geht los
 
 #### Scenario: Intro überspringen
 

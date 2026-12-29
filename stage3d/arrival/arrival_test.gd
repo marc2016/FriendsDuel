@@ -94,6 +94,17 @@ func _flashes(scene: Arrival) -> int:
 	return seen
 
 
+func test_guests_do_not_glide_with_reduced_motion() -> void:
+	var scene := _scene()
+	scene.show_state(_state(true))
+	var places := {}
+	for t in range(int(ArrivalTimeline.CUT_TO_CARPET), int(ArrivalTimeline.GO_IN.y), 50):
+		scene.show_at(ArrivalTimeline.OPENING_MILLIS + t)
+		places[scene._guests[0].transform] = true
+	check(places.size() == 2, "the guest has one place per shot")
+	scene.free()
+
+
 func test_reduced_motion_has_no_flashes() -> void:
 	var scene := _scene()
 	scene.show_state(_state(false))

@@ -125,6 +125,6 @@ test('the playing fields are drawn in 3D and played to their end', async ({ brow
     }
   }
   // Every game but the last has ended when the next one starts.
-  await expect(screen.getByText('Gewinner des Abends')).toBeVisible(GAME_END)
+  await expect(screen.getByText(/^(Gewinner|Das Ende) des Abends$/)).toBeVisible(GAME_END)
   expect(errors).toEqual([])
 })

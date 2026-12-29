@@ -22,6 +22,9 @@ var _leaving := {}
 var _scenery := ""
 var _strength := 0.0
 var _shaken_until := 0.0
+var _written: Array = []
+# The whole screen on this wall when the words were placed.
+var _screen := Rect2()
 
 
 ## The name of the round type.
@@ -70,6 +73,9 @@ func _process(delta: float) -> void:
 			_leaving.erase(part)
 			windows[part].map(func(window): window.queue_free())
 			windows.erase(part)
+	# The page sends its words once, but the studio may still move the wall to its new place.
+	if _written and not on_the_wall([0, 0, 1, 1]).is_equal_approx(_screen):
+		_write()
 
 
 func show_view(_view: Dictionary, room_now: Dictionary) -> void:
@@ -102,7 +108,13 @@ func _hit(part: Vector2) -> Vector2:
 
 
 func _on_writing(message: Dictionary) -> void:
-	writing.show_parts(message.parts, room)
+	_written = message.parts
+	_write()
+
+
+func _write() -> void:
+	_screen = on_the_wall([0, 0, 1, 1])
+	writing.show_parts(_written, room)
 
 
 func _on_picture(message: Dictionary) -> void:

@@ -59,6 +59,28 @@ func test_places_windows_with_a_shifted_lens() -> void:
 	camera.free()
 
 
+## The studio moves its camera when the page makes the wall larger, after the words were sent.
+func test_words_follow_the_camera() -> void:
+	await tree.process_frame
+	var camera := Camera3D.new()
+	tree.root.add_child(camera)
+	camera.make_current()
+	var board := FieldBoard.new()
+	board.position = Vector3(0, 0, -10)
+	tree.root.add_child(board)
+	var place := [0.4, 0.1, 0.2, 0.05]
+	Page.writing_shown.emit({"type": "writing", "parts": [
+		{"kind": "text", "place": place, "text": "Unentschieden!", "colour": "#ffffffff", "size": 0.8, "lines": 1},
+	]})
+	camera.position = Vector3(0, 1, 0)
+	board._process(0.0)
+	var middle: Vector2 = board.on_the_wall(place).get_center()
+	var words: Node3D = board.writing.get_child(-1)
+	check(Vector2(words.position.x, words.position.y).is_equal_approx(middle), "words at %s, seen at %s" % [words.position, middle])
+	board.free()
+	camera.free()
+
+
 ## Every field game draws what the page sends in its demo, and forgets it again.
 func test_draws_the_demos() -> void:
 	await tree.process_frame

@@ -149,6 +149,83 @@ class RoomsOfAccountAcceptanceTest {
     }
   }
 
+  @Test
+  void aRoomRunWithoutPlayingIsListedAndCanBeRunOnAnotherDeviceAndClosed() throws Exception {
+    try (var television = BrowserConnection.open(port);
+        var laptop = BrowserConnection.open(port)) {
+      television.register("marc_l", "geheim12");
+      String code = openWithoutPlaying(television);
+      laptop.signIn("marc_l", "geheim12");
+
+      List<JsonNode> shown = roomsOf(laptop);
+      assertThat(shown).extracting(room -> room.get("code").asString()).containsExactly(code);
+      assertThat(shown.getFirst().get("others").size()).isZero();
+      assertThat(shown.getFirst().get("closable").asBoolean()).isTrue();
+
+      enter(laptop, code);
+      JsonNode director = laptop.nextView().get("directors").get(0);
+      assertThat(director.get("self").asBoolean()).isTrue();
+      assertThat(director.get("admin").asBoolean()).isTrue();
+      assertThat(television.nextMessageOfType("seatMovedAway")).isNotNull();
+
+      close(television, code);
+      assertThat(laptop.nextMessageOfType("roomClosed")).isNotNull();
+      assertThat(rooms.contains(code)).isFalse();
+    }
+  }
+
+  @Test
+  void whoRunsTheRoomAtTheTelevisionAndPlaysByPhoneSeesItOnceEntersTheSeatAndMayClose()
+      throws Exception {
+    try (var television = BrowserConnection.open(port);
+        var phone = BrowserConnection.open(port);
+        var laptop = BrowserConnection.open(port)) {
+      television.register("marc_l", "geheim12");
+      String code = openWithoutPlaying(television);
+      phone.signIn("marc_l", "geheim12");
+      phone.joinRoom(code, "Marc", "RED");
+      laptop.signIn("marc_l", "geheim12");
+
+      List<JsonNode> shown = roomsOf(laptop);
+      assertThat(shown).hasSize(1);
+      assertThat(shown.getFirst().get("others").size()).isZero();
+      assertThat(shown.getFirst().get("closable").asBoolean()).isTrue();
+
+      enter(laptop, code);
+      assertThat(selfIn(laptop.nextView())).isEqualTo("Marc");
+      assertThat(phone.nextMessageOfType("seatMovedAway")).isNotNull();
+
+      close(phone, code);
+      assertThat(television.nextMessageOfType("roomClosed")).isNotNull();
+    }
+  }
+
+  @Test
+  void aRoomStaysListedWhenItsRoomAdminStopsPlayingAndGoesOnceTheAccountSignsOutThere()
+      throws Exception {
+    try (var television = BrowserConnection.open(port);
+        var laptop = BrowserConnection.open(port)) {
+      television.register("marc_l", "geheim12");
+      String code = television.openRoom("Marc");
+      laptop.signIn("marc_l", "geheim12");
+
+      television.send("{\"type\":\"stopPlaying\"}");
+      television.nextViewWhere(view -> !view.get("directors").isEmpty());
+      assertThat(roomsOf(laptop))
+          .extracting(room -> room.get("code").asString())
+          .containsExactly(code);
+
+      television.send("{\"type\":\"signOut\"}");
+      television.nextMessageOfType("signedOut");
+      assertThat(roomsOf(laptop)).isEmpty();
+    }
+  }
+
+  private static String openWithoutPlaying(BrowserConnection device) throws Exception {
+    device.send("{\"type\":\"openRoomWithoutPlaying\",\"game\":null}");
+    return device.nextView().get("code").asString();
+  }
+
   private static void enter(BrowserConnection device, String code) throws Exception {
     device.send("{\"type\":\"enterRoomOfAccount\",\"code\":\"%s\"}".formatted(code));
   }

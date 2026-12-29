@@ -238,14 +238,14 @@ final class RoomProjection {
   static RoomsOfAccount roomsOf(UUID account, Collection<Room> rooms, RoundTypes roundTypes) {
     return new RoomsOfAccount(
         rooms.stream()
-            .filter(room -> room.seatOf(account).isPresent())
+            .filter(room -> !room.placesOf(account).isEmpty())
             .sorted(Comparator.comparing(Room::lastActivityAt).reversed())
-            .map(room -> roomOfAccountView(room, room.seatOf(account).orElseThrow(), roundTypes))
+            .map(room -> roomOfAccountView(room, room.placesOf(account), roundTypes))
             .toList());
   }
 
   private static RoomOfAccountView roomOfAccountView(
-      Room room, Nickname seat, RoundTypes roundTypes) {
+      Room room, List<Nickname> places, RoundTypes roundTypes) {
     return new RoomOfAccountView(
         room.code(),
         room.phase(),
@@ -259,11 +259,11 @@ final class RoomProjection {
             : null,
         room.players().stream()
             .map(Player::nickname)
-            .filter(nickname -> !nickname.equals(seat))
+            .filter(nickname -> !places.contains(nickname))
             .map(Nickname::value)
             .toList(),
         room.lastActivityAt().toEpochMilli(),
-        isAdmin(room, seat));
+        places.stream().anyMatch(room::isAdmin));
   }
 
   static Optional<ServerMessage> effectFor(MatchEffect effect, Room room, Nickname viewer) {

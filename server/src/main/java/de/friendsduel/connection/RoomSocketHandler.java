@@ -815,9 +815,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case CloseRoomOfAccount closeRoom -> {
         Account account = accountSessions.requireSignedIn(session);
-        Seat seat = seatOfAccountIn(closeRoom.code(), account);
-        inTurnOfRoomIfStillThere(
-            seat.roomCode(), () -> closeRoomFrom(seatOfAccountIn(seat.roomCode(), account)));
+        String code = seatOfAccountIn(closeRoom.code(), account).roomCode();
+        inTurnOfRoomIfStillThere(code, () -> closeRoomOf(account, code));
         replyWithRoomsOf(session, account);
       }
       case Register register -> {
@@ -1017,6 +1016,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     requireOneMoreRoomFor(session);
     Room opened =
         rooms.openForDirector(
+            idOf(accountSessions.signedInAccount(session)),
             showAdvance,
             room ->
                 chosen.map(each -> withGameAndBots(room, directorOf(room), each, 0)).orElse(room));
@@ -1203,8 +1203,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private void endAccountIn(String roomCode, UUID account) {
     rooms
         .find(roomCode)
-        .seatOf(account)
-        .ifPresent(seat -> rooms.change(roomCode, room -> room.withAccountEndedAt(seat, account)));
+        .placesOf(account)
+        .forEach(place -> rooms.change(roomCode, room -> room.withAccountEndedAt(place, account)));
   }
 
   private void replyWithAccountOverview(WebSocketSession session) {
@@ -1292,8 +1292,22 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private Seat seatOfAccountIn(@Nullable String code, Account account) {
     return Optional.ofNullable(code)
         .filter(rooms::contains)
-        .flatMap(known -> rooms.find(known).seatOf(account.id()).map(seat -> new Seat(known, seat)))
+        .flatMap(known ->
+            rooms.find(known).placesOf(account.id()).stream()
+                .findFirst()
+                .map(place -> new Seat(known, place)))
         .orElseThrow(() -> new RejectionException("In diesem Raum hast du keinen Platz mehr."));
+  }
+
+  // The account may play on one device and be the room admin on another, such as the television.
+  private void closeRoomOf(Account account, String code) {
+    Room room = rooms.find(code);
+    closeRoomFrom(
+        room.placesOf(account.id()).stream()
+            .filter(room::isAdmin)
+            .findFirst()
+            .map(admin -> new Seat(code, admin))
+            .orElseGet(() -> seatOfAccountIn(code, account)));
   }
 
   private void replyWithRoomsOf(WebSocketSession session, Account account) {

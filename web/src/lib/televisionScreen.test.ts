@@ -1,4 +1,4 @@
-import { isTelevision } from './PlayAlongSwitch'
+import { isTelevision, layOutForTelevision } from './televisionScreen'
 
 describe('isTelevision', () => {
   it.each([
@@ -15,4 +15,30 @@ describe('isTelevision', () => {
   ])('takes everything else for a device of a player: %s', (userAgent) =>
     expect(isTelevision(userAgent)).toBe(false),
   )
+})
+
+describe('layOutForTelevision', () => {
+  const viewport = document.createElement('meta')
+
+  beforeEach(() => {
+    viewport.name = 'viewport'
+    viewport.content = 'width=device-width'
+    document.head.append(viewport)
+  })
+
+  afterEach(() => {
+    viewport.remove()
+    vi.restoreAllMocks()
+  })
+
+  it('gives a television with a small page the layout of a large screen', () => {
+    vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('SMART-TV')
+    layOutForTelevision()
+    expect(viewport.content).toBe('width=1920')
+  })
+
+  it('leaves phones and computers alone', () => {
+    layOutForTelevision()
+    expect(viewport.content).toBe('width=device-width')
+  })
 })

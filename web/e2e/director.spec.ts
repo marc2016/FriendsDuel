@@ -24,6 +24,13 @@ async function television(browser: Browser) {
   return context.newPage()
 }
 
+async function openQuickGameWithoutPlaying(tv: Page) {
+  await tv.goto('/spiele/estimationDuel')
+  const playAlong = tv.getByRole('checkbox', { name: 'Ich spiele selbst mit' })
+  if (await playAlong.isChecked()) await playAlong.click()
+  await tv.getByRole('button', { name: 'Schnelles Spiel eröffnen' }).click()
+}
+
 async function twoPhonesJoin(browser: Browser, tv: Page) {
   const anna = await phone(browser)
   const ben = await phone(browser)
@@ -93,4 +100,40 @@ test('a quick game is run from the television as well, and its admin can join in
   await tv.getByRole('button', { name: 'Vollbild' }).click()
   await pressInMenu(tv, 'Anhalten')
   await tv.getByRole('button', { name: 'Fortsetzen' }).click()
+})
+
+test('on a television with a page of only 960 × 540 the whole round is visible above the buttons', async ({
+  browser,
+}) => {
+  const tv = await (
+    await device(browser, {
+      viewport: { width: 960, height: 540 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      userAgent: TELEVISION,
+    })
+  ).newPage()
+  await openQuickGameWithoutPlaying(tv)
+  await twoPhonesJoin(browser, tv)
+  await startEvening(tv)
+
+  const skip = tv.getByRole('button', { name: 'Runde überspringen' })
+  await expect(skip).toBeInViewport({ ratio: 1 })
+  await expect(tv.getByTestId('studio-round')).toBeInViewport({ ratio: 1 })
+  const round = (await tv.getByTestId('studio-round').boundingBox())!
+  expect(round.y + round.height).toBeLessThanOrEqual((await skip.boundingBox())!.y)
+})
+
+test('in a window of 960 × 540 the buttons of the room admin cover nothing of the round', async ({
+  browser,
+}) => {
+  const tv = await (await device(browser, { viewport: { width: 960, height: 540 } })).newPage()
+  await openQuickGameWithoutPlaying(tv)
+  await twoPhonesJoin(browser, tv)
+  await startEvening(tv)
+
+  const skip = tv.getByRole('button', { name: 'Runde überspringen' })
+  await expect(skip).toBeInViewport({ ratio: 1 })
+  const view = (await tv.getByRole('main', { name: 'Zuschaueransicht' }).boundingBox())!
+  expect(view.y + view.height).toBeLessThanOrEqual((await skip.boundingBox())!.y)
 })

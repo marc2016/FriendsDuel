@@ -1,13 +1,6 @@
 import { useState } from 'react'
 import { SwitchSetting } from '@/components/settings/fields'
-
-// Browsers on televisions, streaming sticks and boxes, by what they call themselves.
-const TELEVISION =
-  /smart-?tv|hbbtv|web0s|netcast|tizen.+tv|googletv|google tv|android ?tv|bravia|crkey|\baft[a-z]/i
-
-export function isTelevision(userAgent = window.navigator.userAgent) {
-  return TELEVISION.test(userAgent)
-}
+import { isTelevision } from '@/lib/televisionScreen'
 
 /** Whether who opens a room plays as well; on a television they most likely do not. */
 export function usePlayAlong() {

@@ -73,6 +73,10 @@ export function SpectatorPage({
         inert={pause !== undefined}
         className={cn(
           'spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32',
+          // A small screen scrolls above the buttons of the room admin, which cover nothing of it.
+          directorBar &&
+            !besideTheWall &&
+            'max-lg:h-[calc(100dvh-5rem)] max-lg:min-h-0 max-lg:overflow-y-auto max-lg:pb-4',
           pause && 'invisible',
         )}
       >

@@ -157,7 +157,7 @@ export function VotePage({
         start={start}
         end={
           <>
-            <LeaveRoomButton />
+            <LeaveRoomButton icon />
             <SpectatorCount />
             <ShowSoundSwitch />
             <ReportFlag />

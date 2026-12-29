@@ -38,7 +38,7 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 
 ### Handy im Querformat (#468)
 
-- Ein quer gehaltenes Handy ist so breit wie ein Tablet, aber nur 300 bis 430 px hoch. Es zählt deshalb als Handy: `md`, `lg` und `xl` gelten erst ab 30rem Höhe, in den Klassen, in den Media Queries und in `useWideScreen`. Eine Media Query nur auf die Breite ist ein Fehler, ein Test in `useWideScreen.test.ts` findet sie.
+- Ein quer gehaltenes Handy ist so breit wie ein Tablet, aber nur 300 bis 430 px hoch. Es zählt deshalb als Handy: `md`, `lg` und `xl` gelten erst ab 30rem Höhe, in den Klassen, in den Media Queries und in `useWideScreen`. Eine Media Query nur auf die Breite ist ein Fehler, der Test `web/breakpoints.test.ts` findet sie.
 - Alles Übrige für diese Lage steht am Ende von `web/src/index.css` und in der Variante `sideways:`. Die Wand hat die ganze Höhe, daneben stehen rechts Zeit, Punkte und Eingabe.
 - Steuert ein Spiel mit beiden Daumen, bekommt die Leiste in `InBar` die Klasse `thumbs`: Das erste Element steht dann links neben der Wand, das zweite rechts, ein Element mit `thumb-extra` rechts darüber.
 - Braucht ein Bild oder Feld die ganze Höhe, bekommt der Behälter die Klasse `beside-the-field`: Der Text steht dann links vom Bild statt darüber. Das Bild ist ein `studio-field` oder trägt `picture-beside`. Ein Feld mit einer Zeile darunter bekommt `field-with-lines`.

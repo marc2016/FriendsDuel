@@ -113,48 +113,53 @@ const NOTICE = 'Das ist gerade nicht erlaubt.'
 const LONG_HINT =
   'Das sagt man, wenn jemand vor lauter Kleinigkeiten das Wichtigste gar nicht mehr sieht'
 
-for (const explaining of ['SPOKEN', 'TYPED'] as const) {
-  test(`nobody has to scroll on a phone during Tabu with long cards and a notice, ${explaining}`, async ({
-    browser,
-  }) => {
-    test.slow()
-    const sockets: WebSocketRoute[] = []
-    const devices = await fourPhonesPlaying(browser, 'Tabu', (page) =>
-      page.routeWebSocket(/\/ws$/, (toPage) => {
-        sockets.push(toPage)
-        toPage
-          .connectToServer()
-          .onMessage((message) => toPage.send(withLongCards(String(message), explaining)))
-      }),
-    )
-    await Promise.any(
-      Object.values(devices).map((page) =>
-        page.getByRole('button', { name: 'Los', exact: true }).click({ timeout: 20_000 }),
-      ),
-    )
-    // The explainer and both guardians see the card. The buzzers come only after the band at the
-    // start of the round, and need room of their own.
-    const phones = Object.values(devices)
-    await expectOn(3, phones, (page) => page.getByRole('region', { name: 'Karte' }))
-    await expectOn(2, phones, (page) => page.getByRole('button', { name: 'BUZZER' }))
-
-    // Any change of the room takes a notice away again, so it is sent until it stands. The explainer
-    // sees one only after pressing a button of the running card.
-    await expect(async () => {
-      for (const socket of sockets) {
-        socket.send(JSON.stringify({ type: 'rejected', message: NOTICE }))
-      }
-      await expectOn(3, phones, (page) => page.getByText(NOTICE), 1_000)
-    }).toPass()
-
-    for (const [name, page] of Object.entries(devices)) {
-      const over = await page.evaluate(
-        () => document.documentElement.scrollHeight - window.innerHeight,
+for (const [held, viewport] of Object.entries(HELD))
+  for (const explaining of ['SPOKEN', 'TYPED'] as const) {
+    test(`nobody has to scroll on a phone${held} during Tabu with long cards and a notice, ${explaining}`, async ({
+      browser,
+    }) => {
+      test.slow()
+      const sockets: WebSocketRoute[] = []
+      const devices = await fourPhonesPlaying(
+        browser,
+        'Tabu',
+        (page) =>
+          page.routeWebSocket(/\/ws$/, (toPage) => {
+            sockets.push(toPage)
+            toPage
+              .connectToServer()
+              .onMessage((message) => toPage.send(withLongCards(String(message), explaining)))
+          }),
+        viewport,
       )
-      expect(over, `Pixel zu viel auf dem Handy von ${name}`).toBeLessThanOrEqual(0)
-    }
-  })
-}
+      await Promise.any(
+        Object.values(devices).map((page) =>
+          page.getByRole('button', { name: 'Los', exact: true }).click({ timeout: 20_000 }),
+        ),
+      )
+      // The explainer and both guardians see the card. The buzzers come only after the band at the
+      // start of the round, and need room of their own.
+      const phones = Object.values(devices)
+      await expectOn(3, phones, (page) => page.getByRole('region', { name: 'Karte' }))
+      await expectOn(2, phones, (page) => page.getByRole('button', { name: 'BUZZER' }))
+
+      // Any change of the room takes a notice away again, so it is sent until it stands. The explainer
+      // sees one only after pressing a button of the running card.
+      await expect(async () => {
+        for (const socket of sockets) {
+          socket.send(JSON.stringify({ type: 'rejected', message: NOTICE }))
+        }
+        await expectOn(3, phones, (page) => page.getByText(NOTICE), 1_000)
+      }).toPass()
+
+      for (const [name, page] of Object.entries(devices)) {
+        const over = await page.evaluate(
+          () => document.documentElement.scrollHeight - window.innerHeight,
+        )
+        expect(over, `Pixel zu viel auf dem Handy von ${name}`).toBeLessThanOrEqual(0)
+      }
+    })
+  }
 
 /** Waits until so many of the phones show it, whoever has which role. */
 async function expectOn(

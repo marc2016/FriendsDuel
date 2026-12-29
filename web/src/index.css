@@ -5511,6 +5511,12 @@ button:is(.vote-choice, .vote-back):focus-visible {
     padding-inline: 1rem;
   }
 
+  /* A notice while playing covers the head of the wall alone. */
+  .own-game > .studio-notices:has(> [role='alert']:only-child) {
+    align-self: start;
+    padding-inline: 0;
+  }
+
   .own-game > .studio-notices > [role='alert'] {
     background: var(--wall-strip);
     padding: 0.25rem 0.5rem;
@@ -5644,6 +5650,14 @@ button:is(.vote-choice, .vote-back):focus-visible {
 
   .own-game:not([data-fit='0']) [aria-label='Runde'] > .flex-col {
     gap: 0.375rem;
+  }
+
+  .own-game[data-fit='8'] .last-on-tight-phones {
+    display: none;
+  }
+
+  .own-game[data-fit='8'] [aria-label='Runde'] > .flex-col {
+    gap: 0.1875rem;
   }
 
   .own-game[data-full] > * {

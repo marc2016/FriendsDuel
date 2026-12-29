@@ -178,6 +178,14 @@ static func grid(place: Rect2, count: int, columns: int, gap: float, most_height
 	return places
 
 
+# Moves rows that do not need the whole height to the middle of their place.
+static func _in_the_middle(place: Rect2, places: Array[Rect2]) -> Array[Rect2]:
+	var spare := place.end.y - places[-1].end.y if places else 0.0
+	for i in places.size():
+		places[i].position.y += spare / 2.0
+	return places
+
+
 static func own_name_in(any_room: Dictionary) -> String:
 	for team: Dictionary in any_room.get("teams", []):
 		for player: Dictionary in team.get("players", []):

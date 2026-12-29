@@ -152,7 +152,7 @@ func _build_reveal(place: Rect2) -> void:
 	var h := area.y
 	var terms: Array = view.reveal.terms
 	var list := place.grow_individual(0, 0, 0, -h * 0.13)
-	var places := grid(list, terms.size(), 2 if terms.size() > 4 and _broad() else 1, h * 0.02, h * 0.2)
+	var places := _in_the_middle(list, grid(list, terms.size(), 2 if terms.size() > 4 and _broad() else 1, h * 0.02, h * 0.2))
 	for i in terms.size():
 		var entry: Dictionary = terms[i]
 		var at := places[i]

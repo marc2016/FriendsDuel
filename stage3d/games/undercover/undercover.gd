@@ -94,7 +94,7 @@ func _build_players(body: Rect2) -> void:
 	var gap := area.y * 0.02
 	var columns := columns_for(players.size(), body.size)
 	var clues: Array = view.clues
-	var places := grid(body, players.size(), columns, gap, area.y * (0.16 + 0.12 * maxi(1, clues.size())))
+	var places := _in_the_middle(body, grid(body, players.size(), columns, gap, area.y * (0.2 + 0.14 * clues.size())))
 	for i in players.size():
 		var player: Dictionary = players[i]
 		var at := places[i]
@@ -121,7 +121,7 @@ func _build_players(body: Rect2) -> void:
 func _build_votes(body: Rect2) -> void:
 	var answers: Array = view.suspense.answers
 	var many := answers.size() > 4
-	var places := grid(body, answers.size(), 2 if many else 1, area.y * 0.02, area.y * 0.18)
+	var places := _in_the_middle(body, grid(body, answers.size(), 2 if many else 1, area.y * 0.02, area.y * 0.18))
 	for i in answers.size():
 		var vote: Dictionary = answers[i]
 		var at := places[i]

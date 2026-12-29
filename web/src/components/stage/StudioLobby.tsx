@@ -17,7 +17,7 @@ export function StudioLobby({ room, invitation }: { room: RoomView; invitation: 
     >
       <div className="studio-teams">
         {room.teams.map((team) => (
-          <div key={team.id} data-side={team.id} className="studio-team">
+          <div key={team.id} data-side={team.id} data-stage-part={team.id} className="studio-team">
             <TeamPodium
               team={team}
               size={wide ? 'desk' : 'tv'}

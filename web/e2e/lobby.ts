@@ -88,7 +88,7 @@ export function invitationLink(page: Page) {
   return page.locator('dt:text-is("Einladungslink") + dd')
 }
 
-export async function chooseLook(page: Page, look: 'Pixel' | 'Trickfilm') {
+export async function chooseLook(page: Page, look: 'Pixel' | 'Trickfilm' | '3D-Show') {
   const menu = await openSettings(page, 'Raum')
   await menu.getByRole('radio', { name: look }).click()
   await expect(menu.getByRole('radio', { name: look })).toBeChecked()

@@ -7,7 +7,7 @@ import {
 import type { RoomView } from '@/generated/messages'
 import { strongestReaction, type AudienceReaction } from '@/rounds/audience'
 import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
-import { SoundBoard, type Sound, type Tone } from './SoundBoard'
+import { SoundBoard, type Recording, type Sound, type Tone } from './SoundBoard'
 
 const NOTHING_TO_SUBSCRIBE = () => () => {}
 
@@ -31,7 +31,11 @@ const COLLECTING_MILLIS = 150
  */
 export function useShowSound(
   phase: RoomView['phase'] | undefined,
-  { open, muted = false }: { open: boolean; muted?: boolean },
+  {
+    open,
+    muted = false,
+    guestsArrive = false,
+  }: { open: boolean; muted?: boolean; guestsArrive?: boolean },
 ) {
   const [board] = useState(() => ('AudioContext' in window ? new SoundBoard() : undefined))
   const unlocked = useSyncExternalStore(
@@ -60,15 +64,15 @@ export function useShowSound(
   }, [board, audible])
 
   // Quiet talk show music while the guests sit in the talk show corner between two rounds, and while
-  // the players vote for the games.
+  // the players vote for the games. The red carpet has music of its own.
   const musicRuns = (phase === 'ROUND_BREAK' || phase === 'VOTE') && audible
   useEffect(() => {
     if (!board || !musicRuns) {
       return
     }
-    board.startMusic()
+    board.startMusic(guestsArrive ? 'arrivalMusic' : 'talkShowMusic')
     return () => board.stopMusic()
-  }, [board, musicRuns])
+  }, [board, musicRuns, guestsArrive])
 
   // The camera moves between the talk show corner and the game area when a round starts or ends.
   const shot = phase === 'ROUND' ? 'game' : 'talk'
@@ -169,9 +173,19 @@ export function useShowSound(
     [board, muted],
   )
 
+  const playRecording = useCallback(
+    (recording: Recording, options?: { volume?: number; speed?: number }) => {
+      if (board?.unlocked && !muted) {
+        board.playRecording(recording, 0, options)
+      }
+    },
+    [board, muted],
+  )
+
   return {
     available: board !== undefined,
     play,
+    playRecording,
     speak,
     hostIsSpeaking: useCallback(() => board?.hostIsSpeaking ?? false, [board]),
     unlocked,

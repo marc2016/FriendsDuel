@@ -6,8 +6,8 @@ extends Node3D
 const COLUMNS := 200
 const ROWS := 150
 const FINENESS := 6.0
-const RADAR := "#17144a"
-const RADAR_LINE := "#2a2b7c"
+const RADAR := "#232a86"
+const RADAR_LINE := "#4450c8"
 const SEA := "#1d5fae"
 const WAVE := "#3b82d6"
 const LAND := "#6f62b8"

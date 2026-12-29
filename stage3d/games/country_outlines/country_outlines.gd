@@ -69,8 +69,8 @@ func play(effect: Dictionary) -> void:
 
 
 func _place_table(place: Rect2) -> void:
-	_map.fit(place.size * 0.93)
-	_table.position = Vector3(place.get_center().x, place.get_center().y, 0.12)
+	_map.fit(place.size * 0.87)
+	_table.position = Vector3(place.get_center().x, place.get_center().y, 0.1 + _map.size.y / 2.0 * sin(-TILT))
 	_table.rotation.x = TILT
 	clear(_back)
 	var edge := _map.size.y * 0.045

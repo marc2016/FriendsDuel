@@ -8,10 +8,12 @@ import { pointsOfBothTeams, stakeLine, taskLine, tipLines } from '@/rounds/timel
 type TimelineWallProps = {
   view: TimelineView
   onChoose?: (gap: number) => void
+  /** On the own screen, where the gaps take clicks. */
+  own?: boolean
 }
 
 /** The whole game on a large screen: the card in play, the line below it and what the team says. */
-export function TimelineWall({ view, onChoose }: TimelineWallProps) {
+export function TimelineWall({ view, onChoose, own }: TimelineWallProps) {
   return (
     <div className="flex h-full w-full flex-col justify-between gap-[1cqmin] overflow-hidden p-[1cqmin]">
       {view.teamAtTurn && (
@@ -26,7 +28,7 @@ export function TimelineWall({ view, onChoose }: TimelineWallProps) {
       )}
       <OpenCard view={view} size="large" />
       {view.reveal && <RevealText view={view} size="large" />}
-      <TimelineBoard view={view} onChoose={onChoose} />
+      <TimelineBoard view={view} onChoose={onChoose} own={own} />
       <div className="text-center text-[max(1rem,3.2cqmin)] leading-tight">
         {!view.reveal && (
           <>

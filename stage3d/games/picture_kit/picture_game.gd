@@ -11,6 +11,7 @@ var unit := 4.0
 
 var _view := {}
 var _room := {}
+var _drawn_detail := {}
 
 
 func arrange() -> void:
@@ -23,7 +24,29 @@ func show_view(view: Dictionary, room: Dictionary) -> void:
 	var before := _view
 	_view = view
 	_room = room
+	# The state comes for every mood of a figure, too, and must not cut off what moves.
+	if before == view and _drawn_detail == detail:
+		return
+	_drawn_detail = detail
 	_draw(before)
+
+
+## The controls of the page have moved, and what lies below them moves along.
+func place_spots() -> void:
+	if _view:
+		_draw({})
+
+
+## A place of the page, for something that is drawn `z` in front of the board: seen from the camera
+## it covers the same part of the screen.
+func raised(place: Rect2, z: float) -> Rect2:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if not camera:
+		return place
+	var eye := to_local(camera.global_position)
+	var nearer := (eye.z - z) / eye.z
+	var middle := Vector2(eye.x, eye.y)
+	return Rect2(middle + (place.position - middle) * nearer, place.size * nearer)
 
 
 ## Draws the view. `_before` is the last one, or empty when everything has to be built.

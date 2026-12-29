@@ -47,7 +47,7 @@ export function TimelinePhoneView({ content, allowedActions, act, problem }: Pho
       <OnTheWall rest={3}>
         {(size) =>
           size === 'large' ? (
-            <TimelineWall view={view} onChoose={choose} />
+            <TimelineWall view={view} onChoose={choose} own />
           ) : (
             <div className="flex flex-col gap-2">
               <OpenCard view={view} size="small" />

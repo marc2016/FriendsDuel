@@ -12,9 +12,9 @@ var _cross: Node3D
 var _new_card: Node3D
 var _result: Node3D
 var _marks := {}
-# The middle of every gap, and the size of all of them.
-var _gaps: Array[Vector2] = []
-var _gap_size := Vector2.ZERO
+var _cards: Array[Rect2] = []
+var _gaps: Array[Rect2] = []
+var _card_since := 0
 
 
 func _init() -> void:
@@ -24,7 +24,6 @@ func _init() -> void:
 func _draw(before: Dictionary) -> void:
 	clear(_solid)
 	_marks.clear()
-	_gaps.clear()
 	_open = null
 	_cross = null
 	_new_card = null
@@ -36,14 +35,19 @@ func _draw(before: Dictionary) -> void:
 		notice(_solid, both_points(_view.roundPoints))
 		return
 	var place := whole()
-	var rows := _rows()
-	var line_high := place.size.y * (0.4 if rows == 1 else 0.52)
 	var foot := unit * (0.05 if _view.reveal != null else 0.15)
-	_draw_foot(Rect2(place.position, Vector2(place.size.x, foot)))
-	_draw_line(Rect2(place.position + Vector2(0, foot), Vector2(place.size.x, line_high)), rows)
-	var above := place.position.y + foot + line_high + unit * 0.03
+	var line_high := place.size.y * (0.4 if _rows() == 1 else 0.52)
+	_arrange_line(Rect2(place.position + Vector2(0, foot), Vector2(place.size.x, line_high)))
+	_draw_line()
+	var top := _cards[0].end.y
+	var bottom := _cards[-1].position.y - unit * 0.045
+	_draw_foot(Rect2(place.position.x, bottom - foot, place.size.x, foot))
+	var above := top + unit * 0.03
 	_draw_open(Rect2(place.position.x, above, place.size.x, place.end.y - above))
 	if before and before.cardNumber != _view.cardNumber:
+		_card_since = Time.get_ticks_msec()
+	# The page moves its gaps right after the new view, and everything is drawn once more.
+	if _card_since and Time.get_ticks_msec() - _card_since < 150:
 		flip(_open)
 
 
@@ -118,36 +122,56 @@ func _rows() -> int:
 	return 2 if count > MOST_CARDS_IN_ONE_ROW else 1
 
 
-func _draw_line(place: Rect2, rows: int) -> void:
-	var line: Array = _view.line
-	var each := ceili(float(line.size()) / rows)
+# Where the cards and the gaps between them go. On the own screen the page has buttons in the gaps,
+# so that everything lies there; elsewhere the cards share the place.
+func _arrange_line(place: Rect2) -> void:
+	_cards.clear()
+	_gaps.clear()
+	var count: int = _view.line.size()
+	if spot("gap-0").has_area():
+		for index in count:
+			_cards.append(spot("card-%d" % index))
+		for index in count + 1:
+			_gaps.append(spot("gap-%d" % index))
+		return
+	var rows := _rows()
+	var each := ceili(float(count) / rows)
 	var high := place.size.y / rows
 	var gap := unit * 0.075
-	# Wide gaps with few cards would look lost, so the cards stay at the size of six in a row.
-	var wide := minf((place.size.x - gap * (each + 1)) / each, high * 0.8)
-	var rail := high * 0.1
-	_gap_size = Vector2(gap, high - rail)
+	# Few cards stay slim instead of filling the wall.
+	var wide := minf((place.size.x - gap * (each + 1)) / each, high * 1.1)
+	var card_high := high * 0.87
 	for row in rows:
-		var cards := line.slice(row * each, (row + 1) * each)
-		var middle := place.end.y - high * (row + 0.5) + rail / 2.0
-		var length := cards.size() * (wide + gap) + gap
-		var left := -length / 2.0
-		_draw_rail(Vector2(0, middle - _gap_size.y / 2.0 - rail * 0.35), place.size.x, rail)
+		var in_row := mini(each, count - row * each)
+		var bottom := place.end.y - high * row - card_high
+		var left := -(in_row * (wide + gap) + gap) / 2.0
 		if row == 0:
-			_gaps.append(Vector2(left + gap / 2.0, middle))
-		for index in cards.size():
-			var card: Dictionary = cards[index]
-			var x := left + gap + index * (wide + gap) + wide / 2.0
-			var position_in_line := row * each + index
-			var is_new: bool = _view.reveal != null and int(_view.reveal.position) == position_in_line
-			var drawn := TimelineCard.new()
-			drawn.position = Vector3(x, middle, 0.02)
-			_solid.add_child(drawn)
-			drawn.build(Vector2(wide, _gap_size.y * 0.97), card.title, year_text(card), card.icon, is_new)
-			_solid.add_child(Shapes.node(Shapes.ball(rail * 0.3), Look.lit(Look.GOLD if is_new else Look.WHITE), Vector3(x, middle - _gap_size.y / 2.0 - rail * 0.35, 0.09)))
-			if is_new:
-				_new_card = drawn
-			_gaps.append(Vector2(x + wide / 2.0 + gap / 2.0, middle))
+			_gaps.append(Rect2(left, bottom, gap, card_high))
+		for index in in_row:
+			var x := left + gap + index * (wide + gap)
+			_cards.append(Rect2(x, bottom, wide, card_high))
+			_gaps.append(Rect2(x + wide, bottom, gap, card_high))
+
+
+func _draw_line() -> void:
+	var line: Array = _view.line
+	var rail := unit * 0.045
+	var last_rail := INF
+	for index in line.size():
+		var card: Dictionary = line[index]
+		var place := _cards[index]
+		var is_new: bool = _view.reveal != null and int(_view.reveal.position) == index
+		var drawn := TimelineCard.new()
+		drawn.position = Vector3(place.get_center().x, place.get_center().y, 0.02)
+		_solid.add_child(drawn)
+		drawn.build(place.size, card.title, year_text(card), card.icon, is_new)
+		if is_new:
+			_new_card = drawn
+		var below := place.position.y - rail * 0.4
+		if absf(below - last_rail) > 0.01:
+			last_rail = below
+			_draw_rail(Vector2(0, below), area.x - unit * 0.04, rail)
+		_solid.add_child(Shapes.node(Shapes.ball(rail * 0.35), Look.lit(Look.GOLD if is_new else Look.WHITE), Vector3(place.get_center().x, below, 0.09)))
 	for index in _gaps.size():
 		_draw_gap(index)
 
@@ -160,9 +184,11 @@ func _draw_rail(at: Vector2, length: float, thick: float) -> void:
 
 # A gap somebody is for shines, with the number of tips on a coin.
 func _draw_gap(index: int) -> void:
-	var at := _gaps[index]
+	var at := _gaps[index].get_center()
+	var size := _gaps[index].size
+	size.x = minf(size.x, unit * 0.09)
 	if _view.wrongGap != null and int(_view.wrongGap) == index:
-		_cross = Cross.make(_gap_size.x * 1.5)
+		_cross = Cross.make(size.x * 1.5)
 		Cross.light(_cross, true)
 		_cross.position = Vector3(at.x, at.y, 0.25)
 		_solid.add_child(_cross)
@@ -174,9 +200,9 @@ func _draw_gap(index: int) -> void:
 	mark.position = Vector3(at.x, at.y, 0.1)
 	_solid.add_child(mark)
 	_marks[index] = mark
-	mark.add_child(Shapes.node(Shapes.plate(Vector3(_gap_size.x * 0.2, _gap_size.y, 0.04), _gap_size.x * 0.1, 0.01), Look.lit(Look.GOLD)))
-	board(mark, Vector2(0, _gap_size.y * 0.3), Vector2.ONE * _gap_size.x * 1.15, Look.GOLD, 0.08, 0.05)
-	write(mark, Vector2(0, _gap_size.y * 0.3), Vector2.ONE * _gap_size.x * 0.95, str(tips), Look.INK, HORIZONTAL_ALIGNMENT_CENTER, 1, 0.15)
+	mark.add_child(Shapes.node(Shapes.plate(Vector3(size.x * 0.2, size.y, 0.04), size.x * 0.1, 0.01), Look.lit(Look.GOLD)))
+	board(mark, Vector2(0, size.y * 0.3), Vector2.ONE * size.x * 1.15, Look.GOLD, 0.08, 0.05)
+	write(mark, Vector2(0, size.y * 0.3), Vector2.ONE * size.x * 0.95, str(tips), Look.INK, HORIZONTAL_ALIGNMENT_CENTER, 1, 0.15)
 
 
 func _draw_foot(place: Rect2) -> void:

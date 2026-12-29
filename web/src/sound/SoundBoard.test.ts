@@ -77,7 +77,7 @@ describe('SoundBoard recordings', () => {
   it('loads the recordings only once', async () => {
     const { board, fetch } = boardWith()
     await Promise.all([board.load(), board.load()])
-    expect(fetch).toHaveBeenCalledTimes(4)
+    expect(fetch).toHaveBeenCalledTimes(8)
   })
 
   it('loads what is missing after it was closed while loading', async () => {
@@ -94,7 +94,7 @@ describe('SoundBoard recordings', () => {
     )
     board.open()
     await board.load()
-    expect(fetch).toHaveBeenCalledTimes(5)
+    expect(fetch).toHaveBeenCalledTimes(9)
     expect(fetch).toHaveBeenLastCalledWith('/sounds/talk-show-music.mp3')
   })
 
@@ -137,7 +137,7 @@ describe('SoundBoard recordings', () => {
 
   it('starts the music wanted before the recordings arrived, in a loop, and fades it out', async () => {
     const { board, sources } = boardWith()
-    board.startMusic()
+    board.startMusic('talkShowMusic')
     expect(sources).toHaveLength(0)
     await board.load()
     expect(sources).toHaveLength(1)
@@ -146,9 +146,19 @@ describe('SoundBoard recordings', () => {
     expect(sources[0].stop).toHaveBeenCalledWith(1.5)
   })
 
+  it('changes from the music of the red carpet to that of the studio', async () => {
+    const { board, sources } = boardWith()
+    await board.load()
+    board.startMusic('arrivalMusic')
+    board.startMusic('talkShowMusic')
+    expect(sources).toHaveLength(2)
+    expect(sources[0].stop).toHaveBeenCalledWith(1.5)
+    expect(sources[1].stop).not.toHaveBeenCalled()
+  })
+
   it('does not start music that was stopped before the recordings arrived', async () => {
     const { board, sources } = boardWith()
-    board.startMusic()
+    board.startMusic('talkShowMusic')
     board.stopMusic()
     await board.load()
     expect(sources).toHaveLength(0)

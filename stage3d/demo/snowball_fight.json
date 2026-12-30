@@ -1,0 +1,507 @@
+[
+ {
+  "type": "state",
+  "state": {
+   "scene": "studio",
+   "serverClockOffset": 0,
+   "still": false,
+   "standings": false,
+   "wall": "godot",
+   "layout": {
+    "width": 1920,
+    "height": 1080,
+    "wall": [
+     0.17,
+     0.03,
+     0.66,
+     0.8
+    ],
+    "teams": {
+     "RED": [
+      0.01,
+      0.5,
+      0.15,
+      0.46
+     ],
+     "BLUE": [
+      0.84,
+      0.5,
+      0.15,
+      0.46
+     ]
+    },
+    "host": null
+   },
+   "spotlit": [],
+   "finished": {},
+   "moods": {},
+   "notes": {},
+   "turn": "",
+   "props": {},
+   "room": {
+    "code": "ABCD",
+    "phase": "ROUND",
+    "roundTypes": [
+     {
+      "id": "snowballFight",
+      "name": "Schneeballschlacht"
+     }
+    ],
+    "teams": [
+     {
+      "id": "RED",
+      "name": "Rot",
+      "players": [
+       {
+        "nickname": "Anna",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "TAN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Christian",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "LIGHT",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Dora",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "SKY",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     },
+     {
+      "id": "BLUE",
+      "name": "Blau",
+      "players": [
+       {
+        "nickname": "Ben",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "BROWN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       },
+       {
+        "nickname": "Friederike-Charlotte",
+        "admin": false,
+        "self": false,
+        "connected": true,
+        "avatar": {
+         "build": "MEDIUM",
+         "skin": "PORCELAIN",
+         "hair": "SHORT",
+         "hairColour": "BROWN",
+         "top": "TEE",
+         "topColour": "TEAL",
+         "extras": []
+        },
+        "bot": null
+       }
+      ]
+     }
+    ],
+    "match": {
+     "scores": [
+      {
+       "team": "RED",
+       "name": "Rot",
+       "points": 120
+      },
+      {
+       "team": "BLUE",
+       "name": "Blau",
+       "points": 85
+      }
+     ],
+     "round": {
+      "number": 1,
+      "count": 4,
+      "multiplier": 1,
+      "roundType": "snowballFight",
+      "content": {}
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "field",
+  "game": "snowballFight",
+  "part": "main",
+  "picture": {
+   "windows": [
+    {
+     "place": [
+      0.1832,
+      0.22264,
+      0.6336,
+      0.58464
+     ],
+     "seen": [
+      240,
+      135,
+      270
+     ]
+    }
+   ],
+   "pixel": 0.42761357416529827,
+   "throwers": [
+    {
+     "name": "Anna",
+     "colour": "#ff9aa4",
+     "leftSide": true,
+     "way": null,
+     "ducked": false,
+     "frozen": false,
+     "safe": false,
+     "growing": 0,
+     "x": 78,
+     "y": 146
+    },
+    {
+     "name": "Christian",
+     "colour": "#ffd23f",
+     "leftSide": true,
+     "way": null,
+     "ducked": true,
+     "frozen": false,
+     "safe": false,
+     "growing": 5,
+     "x": 114,
+     "y": 190
+    },
+    {
+     "name": "Ben",
+     "colour": "#9ad4ff",
+     "leftSide": false,
+     "way": null,
+     "ducked": false,
+     "frozen": true,
+     "safe": false,
+     "growing": 0,
+     "x": 384,
+     "y": 157
+    },
+    {
+     "name": "Friederike-Charlotte",
+     "colour": "#9ad4ff",
+     "leftSide": false,
+     "way": 3.5,
+     "ducked": false,
+     "frozen": false,
+     "safe": false,
+     "growing": 0,
+     "x": 366,
+     "y": 212
+    }
+   ],
+   "walls": [
+    {
+     "up": 0,
+     "part": 3,
+     "x": 150,
+     "y": 146
+    },
+    {
+     "up": 0,
+     "part": 2,
+     "x": 159.0,
+     "y": 212
+    },
+    {
+     "up": 0,
+     "part": 1,
+     "x": 321.0,
+     "y": 151.5
+    },
+    {
+     "up": 0,
+     "part": 3,
+     "x": 330,
+     "y": 201
+    }
+   ],
+   "balls": [
+    {
+     "up": 60,
+     "radius": 6,
+     "giant": false,
+     "x": 222,
+     "y": 168
+    },
+    {
+     "up": 30,
+     "radius": 4,
+     "giant": false,
+     "x": 276,
+     "y": 190
+    },
+    {
+     "up": 85,
+     "radius": 7,
+     "giant": true,
+     "x": 186,
+     "y": 212
+    }
+   ],
+   "balloon": {
+    "up": 40,
+    "x": 240,
+    "y": 179
+   },
+   "bursts": [
+    {
+     "up": 20,
+     "size": 3,
+     "part": 0.4,
+     "x": 384,
+     "y": 157
+    }
+   ],
+   "notes": [
+    {
+     "up": 20,
+     "text": "+3",
+     "colour": "#ffd23f",
+     "high": 22,
+     "part": 0.3,
+     "x": 384,
+     "y": 157
+    }
+   ],
+   "aim": []
+  },
+  "scenery": {
+   "width": 480,
+   "height": 270,
+   "left": 24,
+   "back": 124,
+   "right": 456,
+   "front": 245
+  }
+ },
+ {
+  "type": "pause",
+  "seconds": 0.3
+ },
+ {
+  "type": "field",
+  "game": "snowballFight",
+  "part": "main",
+  "picture": {
+   "windows": [
+    {
+     "place": [
+      0.1832,
+      0.22264,
+      0.6336,
+      0.58464
+     ],
+     "seen": [
+      240,
+      135,
+      270
+     ]
+    }
+   ],
+   "pixel": 0.42761357416529827,
+   "throwers": [
+    {
+     "name": "Anna",
+     "colour": "#ff9aa4",
+     "leftSide": true,
+     "way": null,
+     "ducked": false,
+     "frozen": false,
+     "safe": false,
+     "growing": 0,
+     "x": 78,
+     "y": 146
+    },
+    {
+     "name": "Christian",
+     "colour": "#ffd23f",
+     "leftSide": true,
+     "way": null,
+     "ducked": true,
+     "frozen": false,
+     "safe": false,
+     "growing": 5,
+     "x": 114,
+     "y": 190
+    },
+    {
+     "name": "Ben",
+     "colour": "#9ad4ff",
+     "leftSide": false,
+     "way": null,
+     "ducked": false,
+     "frozen": true,
+     "safe": false,
+     "growing": 0,
+     "x": 384,
+     "y": 157
+    },
+    {
+     "name": "Friederike-Charlotte",
+     "colour": "#9ad4ff",
+     "leftSide": false,
+     "way": 3.5,
+     "ducked": false,
+     "frozen": false,
+     "safe": false,
+     "growing": 0,
+     "x": 366,
+     "y": 212
+    }
+   ],
+   "walls": [
+    {
+     "up": 0,
+     "part": 3,
+     "x": 150,
+     "y": 146
+    },
+    {
+     "up": 0,
+     "part": 2,
+     "x": 159.0,
+     "y": 212
+    },
+    {
+     "up": 0,
+     "part": 1,
+     "x": 321.0,
+     "y": 151.5
+    },
+    {
+     "up": 0,
+     "part": 3,
+     "x": 330,
+     "y": 201
+    }
+   ],
+   "balls": [
+    {
+     "up": 60,
+     "radius": 6,
+     "giant": false,
+     "x": 222,
+     "y": 168
+    },
+    {
+     "up": 30,
+     "radius": 4,
+     "giant": false,
+     "x": 276,
+     "y": 190
+    },
+    {
+     "up": 85,
+     "radius": 7,
+     "giant": true,
+     "x": 186,
+     "y": 212
+    }
+   ],
+   "balloon": {
+    "up": 40,
+    "x": 240,
+    "y": 179
+   },
+   "bursts": [
+    {
+     "up": 20,
+     "size": 3,
+     "part": 0.4,
+     "x": 384,
+     "y": 157
+    }
+   ],
+   "notes": [
+    {
+     "up": 20,
+     "text": "+3",
+     "colour": "#ffd23f",
+     "high": 22,
+     "part": 0.3,
+     "x": 384,
+     "y": 157
+    }
+   ],
+   "aim": []
+  }
+ },
+ {
+  "type": "writing",
+  "parts": [
+   {
+    "kind": "text",
+    "place": [
+     0.37328000000000006,
+     0.14200000000000002,
+     0.11404800000000001,
+     0.06720000000000001
+    ],
+    "text": "Rot 12",
+    "colour": "#ff6a7aff",
+    "size": 0.7,
+    "lines": 1
+   },
+   {
+    "kind": "text",
+    "place": [
+     0.512672,
+     0.14200000000000002,
+     0.11404800000000001,
+     0.06720000000000001
+    ],
+    "text": "Blau 9",
+    "colour": "#4db8ffff",
+    "size": 0.7,
+    "lines": 1
+   }
+  ]
+ }
+]

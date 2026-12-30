@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import type { MapPinView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import { fieldSize } from '@/rounds/fieldSize'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { asText, MAP_RATIO, type MapPosition } from '@/rounds/mapPin/germanyMap'
 import { useRevealMoment } from '@/rounds/mapPin/mapPinEffects'
 import { PinBoard } from '@/rounds/mapPin/PinBoard'
@@ -29,6 +30,9 @@ export function MapPinPhoneView({
   const [moved, setMoved] = useState<{ place: number; pin: MapPosition } | null>(null)
   const self = teams.flatMap((team) => team.players).find((player) => player.self)?.nickname
   const { question, reveal, ownPin, placeNumber, showStates } = view
+  const locked = ownPin?.locked ?? false
+  const own = moved?.place === placeNumber && !locked ? moved.pin : ownPin
+  useStage3dDetail(own && !reveal ? { pin: own } : {})
   if (question === null) {
     return <p>{NO_PLACES}</p>
   }
@@ -54,8 +58,6 @@ export function MapPinPhoneView({
     )
   }
 
-  const locked = ownPin?.locked ?? false
-  const own = moved?.place === placeNumber && !locked ? moved.pin : ownPin
   const mayMove = allowedActions.includes('SUGGEST') && !locked
   return (
     <Layout
@@ -146,6 +148,7 @@ function Layout({
       </div>
       <div className="self-center md:col-start-1 md:row-span-3 md:row-start-1">
         <div
+          data-stage-spot="map"
           className="studio-field mx-auto max-md:max-w-[calc((100dvh-var(--footer-height,0px)-20.5rem)*0.75)]"
           style={FIELD}
         >

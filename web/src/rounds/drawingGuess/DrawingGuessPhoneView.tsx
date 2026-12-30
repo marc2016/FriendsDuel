@@ -90,7 +90,7 @@ export function DrawingGuessPhoneView({
       {view.phase === 'DRAWING' && !canDraw && (
         <>
           <p className="font-semibold">{view.drawer} zeichnet</p>
-          <SheetWithGuesses guesses={guesses}>
+          <SheetWithGuesses guesses={guesses} watched>
             <DrawingBoard strokes={fromServer} />
           </SheetWithGuesses>
           {view.ownNearGuesses.length > 0 && (
@@ -109,7 +109,7 @@ export function DrawingGuessPhoneView({
         <>
           <TermCard label={resultText(view)} term={view.term} />
           {pointsText(view) && <p className="font-semibold">{pointsText(view)}</p>}
-          <div className="studio-field" style={SHEET}>
+          <div data-stage-spot="field" className="studio-field" style={SHEET}>
             <DrawingBoard strokes={fromServer} />
           </div>
         </>
@@ -119,7 +119,16 @@ export function DrawingGuessPhoneView({
 }
 
 /** The sheet with the latest guesses: beside it on a large screen, below it on a phone. */
-function SheetWithGuesses({ guesses, children }: { guesses: ReactNode; children: ReactNode }) {
+function SheetWithGuesses({
+  guesses,
+  watched = false,
+  children,
+}: {
+  guesses: ReactNode
+  /** In the 3D show Godot draws a sheet that is only watched; the own one stays on the page. */
+  watched?: boolean
+  children: ReactNode
+}) {
   return (
     <div
       className={cn(
@@ -127,7 +136,7 @@ function SheetWithGuesses({ guesses, children }: { guesses: ReactNode; children:
         guesses && 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(8rem,12rem)]',
       )}
     >
-      <div className="studio-field" style={SHEET}>
+      <div data-stage-spot={watched ? 'field' : undefined} className="studio-field" style={SHEET}>
         {children}
       </div>
       {guesses}

@@ -4,9 +4,9 @@ import type { Point } from '@/rounds/moving/worldMap'
 export const CELL = 4
 
 // The server only sends what lies in this light and its soft rim, see Torch.java.
-const GLOW = 34
-const REACH = 142
-const HALF_ANGLE = 0.42
+export const GLOW = 34
+export const REACH = 142
+export const HALF_ANGLE = 0.42
 const RIM = 22
 
 export type Torch = Point & { angle: number }

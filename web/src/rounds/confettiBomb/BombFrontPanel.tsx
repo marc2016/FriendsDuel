@@ -30,14 +30,17 @@ export function BombFrontPanel({
   return (
     <div
       data-testid="bomb-front"
+      data-stage-spot="front"
       className="panel mx-auto flex w-full max-w-[26em] flex-col gap-[0.5em] sideways:max-w-[30em] p-[0.6em]"
     >
       {front.kind === 'WIRES' && (
         <>
-          <p className="text-right text-gold">Nummer {front.serial}</p>
+          <p data-stage-spot="serial" className="text-right text-gold">
+            Nummer {front.serial}
+          </p>
           <ol aria-label="Drähte" className="flex flex-col gap-[0.25em]">
             {front.wires.map((colour, place) => (
-              <li key={place}>
+              <li key={place} data-stage-spot={`wire-${place}`}>
                 <Wire
                   colour={colour}
                   place={place}
@@ -62,7 +65,7 @@ export function BombFrontPanel({
             )
             const sign = <BombGlyphSign glyph={glyph} className="size-[3.6em]" />
             return (
-              <li key={glyph}>
+              <li key={glyph} data-stage-spot={`symbol-${place}`}>
                 {onSymbol ? (
                   <button
                     type="button"
@@ -153,6 +156,7 @@ export function Lamp({ colour }: { colour: BombColour | null }) {
   return (
     <p
       data-testid="bomb-lamp"
+      data-stage-spot="lamp"
       className={cn(
         'mx-auto flex h-[2.4em] w-[9em] items-center justify-center in-data-[look=animated]:rounded-xl border-2 border-ink font-display',
         colour ? COLOUR_BACKGROUNDS[colour] : 'bg-ink',
@@ -190,6 +194,7 @@ export function BlinkingLights({ lights }: { lights: BombColour[] }) {
     <div className="flex flex-col items-center gap-[0.3em]">
       <p
         data-testid="blinking-light"
+        data-stage-spot="light"
         className={cn(
           'flex h-[3.4em] w-[10em] items-center justify-center in-data-[look=animated]:rounded-xl border-2 border-ink font-display text-[1.2em] text-ink',
           colour ? COLOUR_BACKGROUNDS[colour] : 'bg-ink',
@@ -197,7 +202,7 @@ export function BlinkingLights({ lights }: { lights: BombColour[] }) {
       >
         {colour && COLOUR_NAMES[colour]}
       </p>
-      <p className="text-muted-foreground">
+      <p data-stage-spot="light-line" className="text-muted-foreground">
         {step < count ? `Licht ${step + 1} von ${count}` : 'Und von vorn …'}
       </p>
     </div>

@@ -1,6 +1,8 @@
 import type { PictureZoomView } from '@/generated/messages'
 import { useOnTelevision } from '@/lib/television'
 import { cn } from '@/lib/utils'
+import { InBar } from '@/components/InBar'
+import { useDrawnByGodot } from '@/looks/stage3d/stage3dContext'
 import { Attribution } from '@/rounds/pictureZoom/Attribution'
 import {
   OVER_NOTICE,
@@ -19,6 +21,7 @@ import type { PhoneViewProps } from '@/rounds/roundTypes'
 export function PictureZoomPhoneView({ content }: PhoneViewProps) {
   const view = content as PictureZoomView
   const onTelevision = useOnTelevision()
+  const drawnByGodot = useDrawnByGodot('pictureZoom')
   if (view.phase === 'unavailable') {
     return <p className="text-center text-xl font-bold">{UNAVAILABLE_NOTICE}</p>
   }
@@ -64,7 +67,14 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
               ? `${solution.solvedBy} lag richtig: ${solution.points} Punkte für ${TEAM_NAMES[solution.team]}`
               : 'Niemand hat das Bild erkannt.'}
           </p>
-          <Attribution solution={solution} className="text-xs" />
+          {/* The links have to stay within reach where Godot draws the wall. */}
+          {drawnByGodot ? (
+            <InBar>
+              <Attribution solution={solution} className="text-xs" />
+            </InBar>
+          ) : (
+            <Attribution solution={solution} className="text-xs" />
+          )}
         </div>
       ) : (
         <p className="text-2xl font-extrabold">

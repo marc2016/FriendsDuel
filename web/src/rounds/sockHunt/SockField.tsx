@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { cn } from '@/lib/utils'
+import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
+import { startHunt as startHunt3d } from './game/hunt3d'
 import type { HuntGame } from './game/HuntGame'
 import type { HuntWatch } from './game/HuntWatch'
 import type { Point } from './game/yard'
 import { loadHuntGame } from './loadHuntGame'
-import { useLook } from '@/looks/lookContext'
 
 /** So far a finger may slip and still taps instead of looking around. */
 const TAP_REACH = 8
@@ -21,6 +23,7 @@ type SockFieldProps = {
 /** The yard. Phaser draws it and is loaded only for this. */
 export function SockField({ watch, className, closeUp = false, plays = false }: SockFieldProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('sockHunt') && !closeUp
   const place = useRef<HTMLDivElement>(null)
   const game = useRef<HuntGame | null>(null)
   const finger = useRef<{ from: Point; last: Point; looksAround: boolean } | null>(null)
@@ -28,7 +31,7 @@ export function SockField({ watch, className, closeUp = false, plays = false }: 
 
   useEffect(() => {
     let left = false
-    void loadHuntGame().then(
+    void (in3d ? Promise.resolve({ startHunt: startHunt3d }) : loadHuntGame()).then(
       ({ startHunt }) => {
         if (!left && place.current) {
           game.current = startHunt(place.current, watch, closeUp)
@@ -42,7 +45,7 @@ export function SockField({ watch, className, closeUp = false, plays = false }: 
       game.current?.stop()
       game.current = null
     }
-  }, [look, watch, closeUp])
+  }, [look, in3d, watch, closeUp])
 
   const placeOf = (event: PointerEvent): Point => {
     const { left, top } = place.current!.getBoundingClientRect()

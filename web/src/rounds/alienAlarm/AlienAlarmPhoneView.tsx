@@ -123,6 +123,7 @@ function Headline({
   }
   return (
     <p
+      data-stage-text
       aria-live={view.phase === 'playing' ? 'off' : 'polite'}
       className="text-center font-display text-2xl text-gold"
       style={

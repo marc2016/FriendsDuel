@@ -53,7 +53,9 @@ export function PixelSnakesSpectatorView({ content }: SpectatorViewProps) {
             aria-live="assertive"
             className="absolute inset-0 flex items-center justify-center font-display text-[10cqmin] text-gold"
           >
-            <span className="panel px-[3cqmin]">Gleich geht's los</span>
+            <span data-stage-panel data-stage-text className="panel px-[3cqmin]">
+              Gleich geht's los
+            </span>
           </p>
         )}
       </div>
@@ -69,7 +71,12 @@ function Lengths({ watch }: { watch: SnakesWatch }) {
     <aside className="snakes-on-tv-lengths">
       <ul aria-label="Durchschnitt je Team">
         {(['RED', 'BLUE'] as const).map((team) => (
-          <li key={team} className={cn('panel px-[1cqmin] font-display text-round-line', of(team))}>
+          <li
+            key={team}
+            data-stage-panel
+            data-stage-text
+            className={cn('panel px-[1cqmin] font-display text-round-line', of(team))}
+          >
             {TEAM_NAMES[team]}: Ø {formatAverage(averageOf(snakes, team))}
           </li>
         ))}
@@ -92,8 +99,14 @@ type SnakeRowProps = ReturnType<SnakesWatch['lengths']>[number] & { crashed: boo
 function SnakeRow({ nickname, team, colour, length, waiting, crashed }: SnakeRowProps) {
   const player = useRoomPlayer(nickname)
   return (
-    <li className="panel flex min-w-0 items-center gap-[1cqmin] px-[1cqmin] text-round-detail">
-      <span className="snakes-on-tv-figure block h-[4.5cqmin] shrink-0 [&>svg]:h-full [&>svg]:w-auto">
+    <li
+      data-stage-panel
+      className="panel flex min-w-0 items-center gap-[1cqmin] px-[1cqmin] text-round-detail"
+    >
+      <span
+        data-stage-figure={player && nickname}
+        className="snakes-on-tv-figure block h-[4.5cqmin] shrink-0 [&>svg]:h-full [&>svg]:w-auto"
+      >
         {player && (
           <AvatarFigure
             avatar={player.avatar}
@@ -105,11 +118,16 @@ function SnakeRow({ nickname, team, colour, length, waiting, crashed }: SnakeRow
       </span>
       <span
         aria-hidden="true"
+        data-stage-panel
         className="block size-[2cqmin] shrink-0 in-data-[look=animated]:rounded-full"
         style={{ backgroundColor: snakeColour(colour) }}
       />
-      <span className={cn('min-w-0 flex-1 truncate', of(team))}>{nickname}</span>
-      <span className="font-display">{waiting ? 'Neustart' : length}</span>
+      <span data-stage-text className={cn('min-w-0 flex-1 truncate', of(team))}>
+        {nickname}
+      </span>
+      <span data-stage-text className="font-display">
+        {waiting ? 'Neustart' : length}
+      </span>
     </li>
   )
 }

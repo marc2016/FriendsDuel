@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { ownPressText } from '@/rounds/reactionRound/reactionTimes'
 import { useSignal } from '@/rounds/reactionRound/useSignal'
 import type { Act, SignalAt } from '@/rounds/roundTypes'
@@ -123,10 +124,13 @@ export function ReactionButton({ heat, signalAt, ownPress, mayPress, act }: Reac
   } else {
     label = 'Warten …'
   }
+  // Godot shows the signal by its own clock and has to be told only what this device measured.
+  useStage3dDetail({ press: pressed !== null || local.missed ? label : '', tooEarly })
 
   return (
     <button
       type="button"
+      data-stage-spot="signal"
       aria-label={`Reaktionsknopf: ${label}`}
       data-signal={signalShown && pressed === null ? 'on' : 'off'}
       onPointerDown={(event) => {

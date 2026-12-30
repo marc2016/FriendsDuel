@@ -21,7 +21,7 @@ export function HideAndSeekSpectatorView({ content }: SpectatorViewProps) {
   if (view.phase === 'hiding') {
     return (
       <div className="flex h-full w-full flex-col items-center gap-[1.5cqmin] p-[2cqmin]">
-        <h2 className="font-display text-round-answer text-gold">
+        <h2 data-stage-text className="font-display text-round-answer text-gold">
           {hiders} versteckt sich · {seekers} merkt sich, was wo steht
         </h2>
         <WorldOverview
@@ -38,7 +38,11 @@ export function HideAndSeekSpectatorView({ content }: SpectatorViewProps) {
     const { windows, map } = tvLayout(names)
     return (
       <div className="flex h-full w-full flex-col gap-[1cqmin] p-[1.5cqmin]">
-        <h2 aria-live="polite" className="text-center font-display text-round-answer text-gold">
+        <h2
+          data-stage-text
+          aria-live="polite"
+          className="text-center font-display text-round-answer text-gold"
+        >
           {caught ?? `Team ${seekers} sucht · ${foundText(view)}`}
         </h2>
         <div className="relative min-h-0 flex-1">
@@ -51,6 +55,8 @@ export function HideAndSeekSpectatorView({ content }: SpectatorViewProps) {
           {windows.map((window) => (
             <p
               key={String(window.follow)}
+              data-stage-panel
+              data-stage-text
               className="absolute px-[1cqmin] font-display text-round-line"
               style={{
                 left: `${window.x * 100}%`,
@@ -83,7 +89,11 @@ export function HideAndSeekSpectatorView({ content }: SpectatorViewProps) {
   }
   return (
     <div className="flex h-full w-full flex-col gap-[1.5cqmin] p-[2cqmin]">
-      <h2 aria-live="polite" className="text-center font-display text-round-answer text-gold">
+      <h2
+        data-stage-text
+        aria-live="polite"
+        className="text-center font-display text-round-answer text-gold"
+      >
         {view.phase === 'reveal' ? revealText(view) || 'Licht an!' : 'Alle Verstecke sind auf'}
       </h2>
       <div className="relative min-h-0 flex-1">

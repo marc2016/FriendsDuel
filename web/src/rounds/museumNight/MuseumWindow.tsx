@@ -6,8 +6,10 @@ import { cn } from '@/lib/utils'
 import type { Point } from '@/rounds/moving/worldMap'
 import type { MuseumPicture, Shown } from './game/MuseumGame'
 import type { MuseumWatch } from './game/MuseumWatch'
+import { startMuseum as startMuseum3d } from './game/museum3d'
 import { loadMuseumGame } from './loadMuseumGame'
 import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
 
 const STILL = () => ({ x: 0, y: 0 })
 
@@ -28,6 +30,7 @@ export function MuseumWindow({
   className,
 }: MuseumWindowProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('museumNight')
   const place = useRef<HTMLDivElement>(null)
   const picture = useRef<MuseumPicture | null>(null)
   const players = useContext(RoomPlayersContext)
@@ -50,7 +53,7 @@ export function MuseumWindow({
 
   useEffect(() => {
     let left = false
-    void loadMuseumGame().then(
+    void (in3d ? Promise.resolve({ startMuseum: startMuseum3d }) : loadMuseumGame()).then(
       ({ startMuseum }) => {
         if (!left && place.current) {
           picture.current = startMuseum(
@@ -70,7 +73,7 @@ export function MuseumWindow({
       picture.current?.stop()
       picture.current = null
     }
-  }, [look, watch, direction])
+  }, [look, in3d, watch, direction])
 
   useEffect(() => {
     if (alarm?.moment.type !== 'roundEffect' || heard.current === alarm.id) {

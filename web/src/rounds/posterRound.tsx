@@ -21,6 +21,7 @@ import type {
   Team,
 } from '@/generated/messages'
 import { cn } from '@/lib/utils'
+import { useDrawnByGodot } from '@/looks/stage3d/stage3dContext'
 import { posterName, roundScores, TEAM_NAMES } from '@/rounds/poster/names'
 import { usePosterShowMoment } from '@/rounds/poster/posterEffects'
 import { PosterImage } from '@/rounds/poster/PosterImage'
@@ -342,7 +343,16 @@ const showsPoster = ({ phase }: PosterRoundView) => phase !== 'unavailable' && p
 function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) {
   const wide = useWideScreen()
   const onTelevision = useOnTelevision()
+  const drawnByGodot = useDrawnByGodot('posterRound')
   const poster = content as PosterRoundView
+  const mayAnswer = allowedActions.includes('ANSWER')
+  const help = poster.options && (
+    <Help
+      options={poster.options}
+      className="text-base"
+      onTap={mayAnswer ? (title) => act('ANSWER', { text: title }) : undefined}
+    />
+  )
   return (
     <div className="beside-the-field flex flex-col items-center gap-2">
       {poster.phase === 'unavailable' && (
@@ -375,17 +385,7 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
           )}
           {poster.solution && <Solution solution={poster.solution} className="text-2xl" />}
           {poster.answering && <Answerer name={poster.answering} className="text-xl font-bold" />}
-          {poster.options && (
-            <Help
-              options={poster.options}
-              className="text-base"
-              onTap={
-                allowedActions.includes('ANSWER')
-                  ? (title) => act('ANSWER', { text: title })
-                  : undefined
-              }
-            />
-          )}
+          {help && (mayAnswer && drawnByGodot ? <InBar>{help}</InBar> : help)}
           <Guesses poster={poster} className="text-sm" />
         </>
       )}

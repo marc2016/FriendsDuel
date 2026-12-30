@@ -4,8 +4,10 @@ import type { SignalAt } from '@/rounds/roundTypes'
 import { loadRaceGame } from './loadRaceGame'
 import type { RaceGame } from './race/RaceGame'
 import type { RaceWatch } from './race/RaceWatch'
+import { startRace as startRace3d } from './race/race3d'
 import { TrafficLight } from './TrafficLight'
 import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
 
 type RaceFieldProps = {
   watch: RaceWatch
@@ -19,13 +21,14 @@ type RaceFieldProps = {
 /** The track with the cars. Phaser draws it and is loaded only for this. */
 export function RaceField({ watch, signalAt, driving, close = false, className }: RaceFieldProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('pixelRace')
   const place = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'loading' | 'shown' | 'failed'>('loading')
 
   useEffect(() => {
     let left = false
     let game: RaceGame | undefined
-    void loadRaceGame().then(
+    void (in3d ? Promise.resolve({ startRace: startRace3d }) : loadRaceGame()).then(
       ({ startRace }) => {
         if (!left && place.current) {
           game = startRace(place.current, watch, () => close)
@@ -38,7 +41,7 @@ export function RaceField({ watch, signalAt, driving, close = false, className }
       left = true
       game?.stop()
     }
-  }, [look, watch, close])
+  }, [look, in3d, watch, close])
 
   return (
     <div

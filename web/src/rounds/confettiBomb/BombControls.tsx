@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { BombFront } from '@/generated/messages'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { COLOUR_BACKGROUNDS } from '@/rounds/confettiBomb/bombColours'
 import { BlinkingLights, BombFrontPanel, Lamp } from '@/rounds/confettiBomb/BombFrontPanel'
 import { COLOURS, COLOUR_NAMES } from '@/rounds/confettiBomb/confettiBombText'
@@ -38,7 +39,7 @@ export function BombControls({ front, enabled, act, clockEnd }: ControlsProps) {
       return (
         <BombFrontPanel front={front}>
           <BlinkingLights lights={front.lights} />
-          <p aria-live="polite" className="text-center">
+          <p aria-live="polite" className="text-center" data-stage-spot="entered">
             {front.entered} von {front.lights.length} richtig gedrückt
           </p>
           <ul
@@ -49,6 +50,7 @@ export function BombControls({ front, enabled, act, clockEnd }: ControlsProps) {
               <li key={colour}>
                 <button
                   type="button"
+                  data-stage-spot={`press-${colour}`}
                   disabled={!enabled}
                   onClick={() => act('SUGGEST', { text: 'light', choice })}
                   className={cn(
@@ -69,6 +71,7 @@ export function BombControls({ front, enabled, act, clockEnd }: ControlsProps) {
 /** Cutting takes two steps, so that a slip of the finger costs nothing. */
 function Wires({ front, enabled, act }: Omit<ControlsProps, 'clockEnd'>) {
   const [selected, setSelected] = useState<number | null>(null)
+  useStage3dDetail({ wire: selected })
   const colour = selected === null ? undefined : front.wires[selected]
   return (
     <div className="flex flex-col gap-3 sideways:flex-row sideways:items-center sideways:gap-2">
@@ -76,6 +79,7 @@ function Wires({ front, enabled, act }: Omit<ControlsProps, 'clockEnd'>) {
       {/* Right below the wires: in the bar a small phone would push it off the screen. */}
       <Button
         size="lg"
+        data-stage-spot="cut"
         disabled={!enabled || selected === null}
         onClick={() => {
           if (selected === null) return
@@ -99,6 +103,7 @@ function Wires({ front, enabled, act }: Omit<ControlsProps, 'clockEnd'>) {
 function HoldButton({ front, enabled, act, clockEnd }: ControlsProps) {
   const [down, setDown] = useState(false)
   const holding = useRef(false)
+  useStage3dDetail({ held: down })
 
   function press() {
     if (!enabled || holding.current) return
@@ -129,6 +134,7 @@ function HoldButton({ front, enabled, act, clockEnd }: ControlsProps) {
         type="button"
         disabled={!enabled}
         aria-pressed={down}
+        data-stage-spot="hold"
         onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
           event.preventDefault()
           event.currentTarget.setPointerCapture?.(event.pointerId)
@@ -155,7 +161,7 @@ function HoldButton({ front, enabled, act, clockEnd }: ControlsProps) {
       </button>
       {/* The server does not learn that the device took the touch away. */}
       <Lamp colour={down ? front.lamp : null} />
-      <p className="text-center text-muted-foreground">
+      <p data-stage-spot="hold-line" className="text-center text-muted-foreground">
         {down ? 'Festhalten! Welche Farbe hat die Lampe?' : 'Knopf gedrückt halten'}
       </p>
     </>

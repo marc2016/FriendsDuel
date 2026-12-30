@@ -1,8 +1,10 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
 import { MUSEUM_PALETTE } from '@/looks/museumNight/palette'
 import { MUSEUM } from './game/museum'
 import type { MuseumWatch } from './game/MuseumWatch'
+import { startMuseumPlan } from './game/museum3d'
 import { useWatched } from './useMuseumWatch'
 
 type Dot = { nickname: string; x: number; y: number; guards: boolean }
@@ -20,6 +22,9 @@ export function MuseumPlan({
   className?: string
 }) {
   const soft = useLook() === 'animated'
+  const in3d = useFieldIn3d('museumNight')
+  const plan = useRef<SVGSVGElement>(null)
+  useEffect(() => (in3d ? startMuseumPlan(plan.current!, watch, me) : undefined), [in3d, watch, me])
   const known = useWatched(
     useCallback(
       () =>
@@ -38,6 +43,7 @@ export function MuseumPlan({
 
   return (
     <svg
+      ref={plan}
       role="img"
       aria-label="Kleiner Plan"
       viewBox={`0 0 ${MUSEUM.width} ${MUSEUM.height}`}

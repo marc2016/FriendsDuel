@@ -18,6 +18,7 @@ export function AlienAlarmSpectatorView({ content }: SpectatorViewProps) {
   return (
     <div className="flex h-full w-full flex-col gap-[1cqmin] p-[1.5cqmin]">
       <h2
+        data-stage-text
         aria-live={view.phase === 'playing' ? 'off' : 'polite'}
         className="text-center font-display text-round-answer text-gold"
       >

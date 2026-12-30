@@ -9,6 +9,7 @@ export function RaceResults({ view, large }: { view: PixelRaceView; large?: bool
   const places = [...view.picture.cars].sort((one, other) => one.place - other.place)
   return (
     <section
+      data-stage-panel
       aria-label="Ergebnis"
       className={cn(
         'panel-lit flex flex-col gap-2 p-3',
@@ -27,8 +28,11 @@ export function RaceResults({ view, large }: { view: PixelRaceView; large?: bool
           const driver = view.drivers.find((each) => each.number === number)!
           return (
             <li key={number} className="flex min-w-0 items-baseline gap-2">
-              <span className="w-[2em] shrink-0 font-display text-gold">{place}.</span>
+              <span data-stage-text className="w-[2em] shrink-0 font-display text-gold">
+                {place}.
+              </span>
               <span
+                data-stage-text
                 className={cn(
                   'min-w-0 flex-1 truncate',
                   driver.nickname === view.me ? 'text-gold' : TEAM_COLOURS[driver.team],
@@ -36,16 +40,22 @@ export function RaceResults({ view, large }: { view: PixelRaceView; large?: bool
               >
                 {driver.nickname}
               </span>
-              {!finished && <span className="shrink-0 text-muted-foreground">unterwegs</span>}
-              <span className="shrink-0 font-display">{places.length - place + 1}</span>
+              {!finished && (
+                <span data-stage-text className="shrink-0 text-muted-foreground">
+                  unterwegs
+                </span>
+              )}
+              <span data-stage-text className="shrink-0 font-display">
+                {places.length - place + 1}
+              </span>
             </li>
           )
         })}
       </ol>
       <p className="flex flex-wrap justify-center gap-x-6 font-display">
-        <span>Durchschnitt:</span>
+        <span data-stage-text>Durchschnitt:</span>
         {(['RED', 'BLUE'] as const).map((team) => (
-          <span key={team} className={TEAM_COLOURS[team]}>
+          <span key={team} data-stage-text className={TEAM_COLOURS[team]}>
             {TEAM_NAMES[team]} {pointsText(view.points[team] ?? 0)}
           </span>
         ))}

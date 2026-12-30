@@ -141,6 +141,12 @@ export type TaskPanel = {
    * by default they stand at their desks below it. Its phone view hands its controls to `InBar`.
    */
   camera?: StudioCamera
+  /**
+   * In the 3D show, on the own screen: the page keeps its texts and buttons on the wall, and Godot
+   * draws only what lies in the element with `data-stage-spot="field"`. Buttons on the field stay
+   * visible. While there is no such element, the page draws everything on the wall.
+   */
+  pageAroundField?: boolean
   /** The controls the phone view leaves to the bar at the bottom of a large screen. */
   Choices?: ComponentType<ChoicesProps>
 }

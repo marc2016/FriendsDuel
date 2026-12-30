@@ -2,6 +2,8 @@ import { useContext, useEffect, useRef, useState, type PointerEvent } from 'reac
 import { RoomPlayersContext } from '@/connection/roomPlayers'
 import { cn } from '@/lib/utils'
 import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
+import { startFight as startFight3d } from './game/fight3d'
 import type { FightGame } from './game/FightGame'
 import type { FightWatch } from './game/FightWatch'
 import type { Point } from './game/field'
@@ -17,6 +19,7 @@ type SnowFieldProps = {
 /** The snowy field. Phaser draws it and is loaded only for this. */
 export function SnowField({ watch, className, plays = false }: SnowFieldProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('snowballFight')
   const players = useContext(RoomPlayersContext)
   const playersNow = useRef(players)
   const place = useRef<HTMLDivElement>(null)
@@ -30,7 +33,7 @@ export function SnowField({ watch, className, plays = false }: SnowFieldProps) {
 
   useEffect(() => {
     let left = false
-    void loadFightGame().then(
+    void (in3d ? Promise.resolve({ startFight: startFight3d }) : loadFightGame()).then(
       ({ startFight }) => {
         if (!left && place.current) {
           game.current = startFight(place.current, watch, () => playersNow.current)
@@ -44,7 +47,7 @@ export function SnowField({ watch, className, plays = false }: SnowFieldProps) {
       game.current?.stop()
       game.current = null
     }
-  }, [look, watch])
+  }, [look, in3d, watch])
 
   const pressed = (event: PointerEvent) => {
     if (event.button !== 0) {

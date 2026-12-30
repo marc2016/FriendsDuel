@@ -42,6 +42,7 @@ On a machine without a screen, put `xvfb-run -s "-screen 0 1920x1080x24"` in fro
 | `sofa_corner/`       | The sofas for greeting, break and interviews; the page plans the times (`web/src/looks/studioBreak/sofaPlan.ts`) and gets the places of guests and host back for its texts |
 | `arrival/`           | The guests' arrival by limousine; every frame follows from the time since the intro began |
 | `games/`             | `GameBoard`, the base of a game on the wall; `Games.BOARDS` lists them           |
+| `games/picture_kit/` | For games with pictures and maps: `PictureGame` (layout and signs), framed pictures from the server, outlines |
 | `kit/`               | `Look` (colours, materials), `Shapes` (solids made in code), `Words` (fitting text), `MeshKit` (rounded models from outlines, joined to few surfaces) |
 | `finale/`            | Standings with rising platforms, and the finale with golden stage, trophy and confetti |
 | `quality/`           | Measures the frame rate and lowers the quality, see below                       |
@@ -85,7 +86,18 @@ shadows into `SHADOW_LAMPS`, and multiplies numbers of small pieces by
      metres. `place_spots()` is called when one has come, gone or moved.
    - What only this device knows, such as a chosen place: `useStage3dDetail({ place })` in the view,
      `detail.get("place")` on the board. Each change calls `show_view` again.
+   - A game with many controls around a playing field sets `pageAroundField: true` in its
+     `taskPanel`, marks the field with `data-stage-spot="field"` and extends `DrawnBoard`. On own
+     screens the page then keeps its texts and buttons, and the board draws only its `field`.
    - `GameBoard` itself draws the frame around the control that the keyboard is on.
+
+Games on a playing field, in which everything moves at once, share more: see
+[games/field/README.md](games/field/README.md).
+
+`games/skill/` has what the reaction and skill games share, and it fits others too: `SkillBoard` builds
+a board anew only when its scene changes (`scene_key`) and places parts as fractions of the wall,
+`Swarm` draws many equal solids in one draw call, `Confetti` flies or rains. The signs of the confetti
+bomb in `games/confetti_bomb/signs.json` are the ones of `BombGlyphSign.tsx`; a web test compares them.
 
 For a game made of a question, cards and names, `games/question_kit/` has a base, `QuestionBoard`:
 it builds the whole picture anew on each change, and movements go by the time since the step began.

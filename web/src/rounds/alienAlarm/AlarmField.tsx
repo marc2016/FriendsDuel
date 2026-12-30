@@ -4,9 +4,11 @@ import { useLatestShowMoment } from '@/connection/showMoments'
 import { cn } from '@/lib/utils'
 import { fieldPoint, type AlarmWatch } from './game/AlarmWatch'
 import type { AlarmGame } from './game/AlarmGame'
+import { startAlarm as startAlarm3d } from './game/alarm3d'
 import type { Point } from './game/field'
 import { loadAlarmGame } from './loadAlarmGame'
 import { useLook } from '@/looks/lookContext'
+import { useFieldIn3d } from '@/looks/stage3d/fields'
 
 type AlarmFieldProps = {
   watch: AlarmWatch
@@ -20,6 +22,7 @@ type AlarmFieldProps = {
 /** The moon with the station. Phaser draws it and is loaded only for this. */
 export function AlarmField({ watch, label, className, onPoint, onLetGo }: AlarmFieldProps) {
   const look = useLook()
+  const in3d = useFieldIn3d('alienAlarm')
   const place = useRef<HTMLDivElement>(null)
   const game = useRef<AlarmGame | null>(null)
   const players = useContext(RoomPlayersContext)
@@ -35,7 +38,7 @@ export function AlarmField({ watch, label, className, onPoint, onLetGo }: AlarmF
 
   useEffect(() => {
     let left = false
-    void loadAlarmGame().then(
+    void (in3d ? Promise.resolve({ startAlarm: startAlarm3d }) : loadAlarmGame()).then(
       ({ startAlarm }) => {
         if (!left && place.current) {
           game.current = startAlarm(place.current, watch, () => playersNow.current)
@@ -49,7 +52,7 @@ export function AlarmField({ watch, label, className, onPoint, onLetGo }: AlarmF
       game.current?.stop()
       game.current = null
     }
-  }, [look, watch])
+  }, [look, in3d, watch])
 
   const waveId = wave?.id
   useEffect(() => {

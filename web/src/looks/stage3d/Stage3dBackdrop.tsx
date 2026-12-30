@@ -16,6 +16,8 @@ import {
   type SceneName,
   type StageLayout,
 } from '@/looks/stage3d/stageState'
+import { useWritingIn3d } from '@/looks/stage3d/writing'
+import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { useAudience } from '@/looks/studioRoom/useAudience'
 
 type Stage3dBackdropProps = {
@@ -51,6 +53,11 @@ export function Stage3dBackdrop({
   const [focus, setFocus] = useState<Place>()
   const roundType = room.phase === 'ROUND' ? room.match?.round?.roundType : undefined
   const wall = roundType !== undefined && games.includes(roundType) ? 'godot' : 'page'
+  useWritingIn3d(wall === 'godot')
+  const pageAroundField =
+    wall === 'godot' &&
+    viewerIn(room) !== undefined &&
+    ROUND_TYPE_BLOCKS[roundType!]?.taskPanel?.pageAroundField === true
   const tellMood = useCallback(
     (nickname: string, mood: AvatarMood) =>
       setMoods((known) => (known[nickname] === mood ? known : { ...known, [nickname]: mood })),
@@ -62,12 +69,12 @@ export function Stage3dBackdrop({
   useLayoutEffect(() => {
     const { dataset } = document.documentElement
     dataset.stage3d = scene
-    dataset.stage3dWall = wall
+    dataset.stage3dWall = pageAroundField ? 'field' : wall
     return () => {
       delete dataset.stage3d
       delete dataset.stage3dWall
     }
-  }, [scene, wall])
+  }, [scene, wall, pageAroundField])
 
   // After every view of the room, and whenever something changes its size in between.
   useLayoutEffect(() => {

@@ -9,6 +9,7 @@ import type {
 } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
+import { useStage3dDetail } from '@/looks/stage3d/detail'
 import { fieldSize } from '@/rounds/fieldSize'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { Breakthroughs } from '@/rounds/towerDefense/Breakthroughs'
@@ -38,16 +39,12 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
   const opponentFlash = useLatestBreakthrough(opponent?.id)
   const { place: fieldsPlace, wide, fields: wideFields } = useWideFields(own?.width ?? 1)
 
-  if (!me || !own) {
-    return <Watching view={view} />
-  }
-
   const price = (kind: TowerDefenseBuildingKind) =>
     kind === 'CANNON' ? view.rules.cannon : view.rules.barrier
-  const blocked = new Set(own.buildings.map((building) => building.place))
-  const occupied = new Set(own.monsters.map((monster) => monster.place))
+  const blocked = new Set(own?.buildings.map((building) => building.place))
+  const occupied = new Set(own?.monsters.map((monster) => monster.place))
   const preview =
-    plan && plan.place !== null
+    own && plan && plan.place !== null
       ? previewOf(
           own.width,
           blocked,
@@ -56,6 +53,16 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
         )
       : null
   const placeFree = plan?.place != null && !blocked.has(plan.place) && !occupied.has(plan.place)
+  useStage3dDetail({
+    own: own?.id ?? null,
+    plan: plan && { ...plan, way: preview?.way ?? null },
+    ...planLine(plan, preview, placeFree, price),
+  })
+
+  if (!me || !own) {
+    return <Watching view={view} />
+  }
+
   const opponentFull =
     opponent !== undefined &&
     opponent.monsters.length + opponent.waiting >= (opponent.player === null ? 60 : 30)
@@ -96,6 +103,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
             colours={colours}
             monsterHealth={view.rules.monsterHealth}
             size="large"
+            onStage
             spread={wideFields?.spread}
             className={cn(wideFields && 'h-full')}
             flash={ownFlash}
@@ -114,7 +122,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
           )}
           style={wideFields && { width: wideFields.side }}
         >
-          <div className="panel-lit rounded-md p-2 text-center">
+          <div data-stage-spot="coins" className="panel-lit rounded-md p-2 text-center">
             <p className="text-[0.8em] tracking-widest text-muted-foreground uppercase">
               {own.player === null ? 'Teamkasse' : 'Münzen'}
             </p>
@@ -125,7 +133,10 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
           </div>
           {opponent ? (
             <div className="flex flex-row-reverse items-center justify-end gap-2 md:flex-col md:items-stretch md:gap-1">
-              <p className="text-center text-[0.8em] tracking-widest uppercase max-md:sr-only">
+              <p
+                data-stage-spot={`name-${opponent.id}`}
+                className="text-center text-[0.8em] tracking-widest uppercase max-md:sr-only"
+              >
                 Bei {opponent.owner}
               </p>
               <div
@@ -139,6 +150,7 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
                   colours={colours}
                   monsterHealth={view.rules.monsterHealth}
                   size="small"
+                  onStage
                   spread={wideFields?.spread}
                   flash={opponentFlash}
                 />
@@ -242,6 +254,24 @@ function PlanLine({
   placeFree: boolean
   price: (kind: TowerDefenseBuildingKind) => number
 }) {
+  const { text, blocked } = planLine(plan, preview, placeFree, price)
+  return (
+    <p
+      aria-live="polite"
+      data-stage-spot="line"
+      className={cn('text-center font-semibold', blocked && 'text-destructive')}
+    >
+      {text}
+    </p>
+  )
+}
+
+function planLine(
+  plan: Plan | null,
+  preview: ReturnType<typeof previewOf> | null,
+  placeFree: boolean,
+  price: (kind: TowerDefenseBuildingKind) => number,
+) {
   let text = 'Bau eine Kanone oder Barriere, oder schick ein Monster.'
   let blocked = false
   if (plan && plan.place === null) {
@@ -256,14 +286,7 @@ function PlanLine({
     const longer = preview.longerBy === 1 ? 'Weg +1 Platz' : `Weg +${preview.longerBy} Plätze`
     text = `${KIND_NAMES[plan.kind]} hier: ${longer}`
   }
-  return (
-    <p
-      aria-live="polite"
-      className={cn('text-center font-semibold', blocked && 'text-destructive')}
-    >
-      {text}
-    </p>
-  )
+  return { text, blocked }
 }
 
 function OtherFields({
@@ -279,11 +302,17 @@ function OtherFields({
     <section aria-label="Andere Felder" className="grid grid-cols-5 gap-1.5">
       {fields.map((field) => (
         <div key={field.id} className="flex min-w-0 flex-col gap-0.5">
-          <p className="truncate text-center text-[0.75em]">
+          <p data-stage-spot={`name-${field.id}`} className="truncate text-center text-[0.75em]">
             {field.owner} · {field.coins}
           </p>
           <div className={cn('rounded-sm p-0.5', TEAM_COLOURS[field.team].glass)}>
-            <FieldGrid field={field} colours={colours} monsterHealth={monsterHealth} size="small" />
+            <FieldGrid
+              field={field}
+              colours={colours}
+              monsterHealth={monsterHealth}
+              size="small"
+              onStage
+            />
           </div>
         </div>
       ))}

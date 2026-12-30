@@ -108,6 +108,7 @@ export function MuseumNightPhoneView({ content, allowedActions, act, problem }: 
 function Line({ children, strong }: { children: ReactNode; strong?: boolean }) {
   return (
     <p
+      data-stage-text
       aria-live="polite"
       className={cn('min-h-6 text-center', strong && 'min-h-8 font-display text-2xl text-gold')}
     >

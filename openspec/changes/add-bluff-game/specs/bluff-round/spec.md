@@ -245,23 +245,23 @@ Das System SHALL für jede Stimme auf einen Bluff jedem Urheber dieses Bluffs, d
 - **AND** Team Blau bekommt 5 Punkte für Anna, die auf Dirks Bluff hereinfiel
 
 ### Requirement: Auflösung in drei Schritten
-Das System SHALL die Auflösung einer Frage allen Teilnehmern gleichzeitig in drei Schritten zeigen: zuerst bei jeder Antwort der Auswahl, wer sie gewählt hat; 5 Sekunden später zusätzlich bei jeder Antwort, wer sie geschrieben hat, und welche Antworten Köder sind; weitere 5 Sekunden später, welche Antwort richtig ist, mit ihrer Quelle, und die Punkte der Frage je Team. 18 Sekunden nach Beginn der Auflösung SHALL die nächste Frage beginnen, nach der letzten Frage SHALL die Runde enden.
+Das System SHALL die Auflösung einer Frage allen Teilnehmern gleichzeitig in drei Schritten zeigen: zuerst bei jeder Antwort der Auswahl, wer sie gewählt hat; 2 Sekunden später zusätzlich bei jeder Antwort, wer sie geschrieben hat, und welche Antworten Köder sind; weitere 2 Sekunden später, welche Antwort richtig ist, mit ihrer Quelle, und die Punkte der Frage je Team. 12 Sekunden nach Beginn der Auflösung SHALL die nächste Frage beginnen, nach der letzten Frage SHALL die Runde enden.
 
 #### Scenario: Schritte der Auflösung
 - **GIVEN** bei der Pömpel-Frage haben alle wie im Szenario „Gemischte Stimmen“ geblufft und gewählt
 - **WHEN** die Auflösung beginnt
 - **THEN** sehen alle sofort, dass Anna „Saugglocke“, Ben „Schlafmütze“, Carla „Nachttopf“ und Dirk „Ofenhaken“ gewählt hat, ohne Urheber und ohne Lösung
-- **AND** nach 5 Sekunden sehen sie, wer welche Antwort geschrieben hat
-- **AND** nach 10 Sekunden sehen sie „Saugglocke“ als richtige Antwort mit Quelle und die Punkte 20 für Team Rot und 5 für Team Blau
+- **AND** nach 2 Sekunden sehen sie, wer welche Antwort geschrieben hat
+- **AND** nach 4 Sekunden sehen sie „Saugglocke“ als richtige Antwort mit Quelle und die Punkte 20 für Team Rot und 5 für Team Blau
 
 #### Scenario: Weiter zur nächsten Frage
 - **GIVEN** die erste von 3 Fragen wird aufgelöst
-- **WHEN** 18 Sekunden seit Beginn der Auflösung vergangen sind
+- **WHEN** 12 Sekunden seit Beginn der Auflösung vergangen sind
 - **THEN** beginnt die zweite Frage, und alle dürfen wieder bluffen
 
 #### Scenario: Letzte Frage
 - **GIVEN** die letzte Frage der Runde wird aufgelöst
-- **WHEN** 18 Sekunden seit Beginn der Auflösung vergangen sind
+- **WHEN** 12 Sekunden seit Beginn der Auflösung vergangen sind
 - **THEN** endet die Runde, und der Abend geht mit der Rundenpause oder dem Ergebnis weiter
 
 ### Requirement: Bluffs und Lösung bleiben beim Bluffen verdeckt

@@ -65,9 +65,9 @@ class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
           Lineup.EVERYONE,
           10);
 
-  static final Duration REVEAL = Duration.ofSeconds(18);
-  static final Duration AUTHORS_AFTER = Duration.ofSeconds(5);
-  static final Duration TRUTH_AFTER = Duration.ofSeconds(10);
+  static final Duration REVEAL = Duration.ofSeconds(12);
+  static final Duration AUTHORS_AFTER = Duration.ofSeconds(2);
+  static final Duration TRUTH_AFTER = Duration.ofSeconds(4);
   static final String HIT_TRUTH = "Das ist die richtige Antwort! Denk dir eine andere aus.";
 
   private final BluffCatalog catalog;

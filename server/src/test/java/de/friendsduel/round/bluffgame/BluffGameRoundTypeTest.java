@@ -275,8 +275,8 @@ class BluffGameRoundTypeTest {
     assertThat(effectsOf(revealed))
         .containsExactly(new BluffGameVoted("Dirk"), new BluffGameVotesShown(4));
     BluffGame stepOne = revealed.state();
-    assertThat(bluffGame.wakeUpAt(stepOne)).contains(start.plusSeconds(5));
-    assertThat(bluffGame.timeLimit(stepOne)).contains(new TimeLimit(start, start.plusSeconds(18)));
+    assertThat(bluffGame.wakeUpAt(stepOne)).contains(start.plusSeconds(2));
+    assertThat(bluffGame.timeLimit(stepOne)).contains(new TimeLimit(start, start.plusSeconds(12)));
     BluffGameView.BluffGameReveal one = bluffGame.viewFor(stepOne, SPECTATOR).reveal();
     assertThat(one.step()).isEqualTo(1);
     assertThat(one.truth()).isNull();
@@ -286,7 +286,7 @@ class BluffGameRoundTypeTest {
         .extracting(BluffGameView.BluffGamePlayer::nickname)
         .containsExactly("Ben", "Carla");
 
-    RoundStep<BluffGame> authors = bluffGame.handle(stepOne, new WakeUp(start.plusSeconds(5)));
+    RoundStep<BluffGame> authors = bluffGame.handle(stepOne, new WakeUp(start.plusSeconds(2)));
     assertThat(effectsOf(authors))
         .containsExactly(new BluffGameAuthorsShown(Map.of("Anna", List.of("Ben", "Carla"))));
     BluffGameView.BluffGameReveal two = bluffGame.viewFor(authors.state(), SPECTATOR).reveal();
@@ -295,10 +295,10 @@ class BluffGameRoundTypeTest {
         .containsExactly("Anna");
     assertThat(revealedAnswer(two, truth).kind()).isNull();
     assertThat(two.source()).isNull();
-    assertThat(bluffGame.wakeUpAt(authors.state())).contains(start.plusSeconds(10));
+    assertThat(bluffGame.wakeUpAt(authors.state())).contains(start.plusSeconds(4));
 
     RoundStep<BluffGame> truthShown =
-        bluffGame.handle(authors.state(), new WakeUp(start.plusSeconds(10)));
+        bluffGame.handle(authors.state(), new WakeUp(start.plusSeconds(4)));
     Map<Team, Integer> points = Map.of(Team.RED, 15, Team.BLUE, 10);
     assertThat(effectsOf(truthShown)).containsExactly(new BluffGameTruthShown(points));
     BluffGameView.BluffGameReveal three = bluffGame.viewFor(truthShown.state(), AS_BEN).reveal();
@@ -311,7 +311,7 @@ class BluffGameRoundTypeTest {
     assertThat(bluffGame.viewFor(truthShown.state(), AS_BEN).roundPoints()).isEqualTo(points);
 
     BluffGame next =
-        bluffGame.handle(truthShown.state(), new TimeUp(start.plusSeconds(18))).state();
+        bluffGame.handle(truthShown.state(), new TimeUp(start.plusSeconds(12))).state();
     assertThat(next.current()).isEqualTo(1);
     assertThat(next.phase()).isInstanceOf(BluffPhase.Bluffing.class);
     assertThat(bluffGame.viewFor(next, AS_ANNA).ownBluff()).isNull();
@@ -373,7 +373,7 @@ class BluffGameRoundTypeTest {
     BluffGame round =
         bluffGame.handle(voting, suggest(CARLA, numberOf(voting, "Saugglocke"), 10)).state();
     round = bluffGame.handle(round, new TimeUp(ROUND_START.plusSeconds(34))).state();
-    round = bluffGame.handle(round, new WakeUp(ROUND_START.plusSeconds(39))).state();
+    round = bluffGame.handle(round, new WakeUp(ROUND_START.plusSeconds(36))).state();
     BluffGame hit = bluffGame.handle(started(), answer(BEN, "Pümpel", 1)).state();
 
     for (BluffGame state : List.of(voting, round, hit)) {

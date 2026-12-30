@@ -57,7 +57,7 @@ Ablauf in `handle`:
 | `PlayerLeft` | `Revealing` | Spieler als entfernt merken, damit die nächsten Fragen nicht auf ihn warten. Ergebnis der laufenden Frage bleibt. |
 | jedes | `Over` | Keine Änderung. |
 
-„Abstimmung beginnen“ ruft `BallotBuilder`, legt die Auswahl in `Voting` ab, setzt das Zeitlimit auf die Sekunden zum Abstimmen ab `at` und schickt den Effekt `votingStarted`. „Auflösen“ ruft `BluffScoring`, legt Ergebnis und `step` 1 in `Revealing` ab, addiert die Punkte der Frage zu den Punkten der Runde, setzt das Zeitlimit auf 18 Sekunden ab `at` und schickt den Effekt `votesShown`. `wakeUpAt` nennt in `Revealing` mit `step` 1 den Beginn plus 5 Sekunden, mit `step` 2 plus 10 Sekunden, sonst nichts. `pointsOnceOver` liefert die Summe genau in `Over`; eine Runde ohne Fragen beginnt gleich in `Over`.
+„Abstimmung beginnen“ ruft `BallotBuilder`, legt die Auswahl in `Voting` ab, setzt das Zeitlimit auf die Sekunden zum Abstimmen ab `at` und schickt den Effekt `votingStarted`. „Auflösen“ ruft `BluffScoring`, legt Ergebnis und `step` 1 in `Revealing` ab, addiert die Punkte der Frage zu den Punkten der Runde, setzt das Zeitlimit auf 12 Sekunden ab `at` und schickt den Effekt `votesShown`. `wakeUpAt` nennt in `Revealing` mit `step` 1 den Beginn plus 2 Sekunden, mit `step` 2 plus 4 Sekunden, sonst nichts. `pointsOnceOver` liefert die Summe genau in `Over`; eine Runde ohne Fragen beginnt gleich in `Over`.
 
 `allows(ANSWER)` gilt nur in `Bluffing` für Spieler aus `teams`, die nicht entfernt sind und noch keinen angenommenen Bluff haben. `allows(SUGGEST)` gilt nur in `Voting` für Spieler aus `teams`, die nicht entfernt sind und noch nicht abgestimmt haben. `BUZZ` und `ACCEPT_ANSWER` erlaubt das Bluff-Quiz nie.
 

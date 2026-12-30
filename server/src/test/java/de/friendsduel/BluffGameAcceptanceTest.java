@@ -121,10 +121,10 @@ class BluffGameAcceptanceTest {
 
       JsonNode stepOne = viewWhere(screen, view -> stepIn(view) == 1);
       assertThat(contentIn(stepOne).get("reveal").get("truth").isNull()).isTrue();
-      time.advanceBy(Duration.ofSeconds(5));
+      time.advanceBy(Duration.ofSeconds(2));
       JsonNode stepTwo = viewWhere(screen, view -> stepIn(view) == 2);
       assertThat(contentIn(stepTwo).get("reveal").get("source").isNull()).isTrue();
-      time.advanceBy(Duration.ofSeconds(5));
+      time.advanceBy(Duration.ofSeconds(2));
       JsonNode stepThree = contentIn(viewWhere(screen, view -> stepIn(view) == 3)).get("reveal");
       assertThat(stepThree.get("truth").asString()).isEqualTo("Saugglocke");
       assertThat(stepThree.get("source").asString()).isEqualTo("Duden online");
